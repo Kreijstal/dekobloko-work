@@ -437,6 +437,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ak",
+      "originalName": "ak",
+      "to": "DisplayMode",
+      "evidence": "Represents a fullscreen display mode decoded from a four-int platform tuple of width, height, color depth and refresh rate.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:al",
       "originalName": "al",
       "to": "ValidationStatusWidget",
@@ -742,6 +749,13 @@
       "originalName": "fn",
       "to": "BinaryBitmapFont",
       "evidence": "Uses byte masks to decide which glyph pixels receive the supplied colour.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:g",
+      "originalName": "g",
+      "to": "RadialSelectorWidget",
+      "evidence": "Projects pointer coordinates onto a discrete circular control and wraps the selected step into the configured range.",
       "confidence": "reviewed"
     },
     {
@@ -1207,6 +1221,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:pd",
+      "originalName": "pd",
+      "to": "AudioBackendMarker",
+      "evidence": "Empty marker interface implemented by the legacy DirectSound audio backend.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:pe",
       "originalName": "pe",
       "to": "ProgressDialog",
@@ -1330,6 +1351,13 @@
       "originalName": "rm",
       "to": "VorbisFloor",
       "evidence": "Vorbis floor type1: constructor reads and requires16-bit type1,partition classes,subclass codebooks,multiplier and x coordinates. Owns shared x/y/active scratch and inverse-dB/range tables;decodes presence and scalar y values,unpacks predicted residuals,sorts linked points and applies the floor curve to the spectrum. Full owning constructor,all instance/related static bodies,field associations,own/helper calls and typed consumers reviewed. Identifier-only naming change. Preserve all original argument widths,guards,integer overflow,FP evaluation/casts,partial writes,shared aliases,allocation/call/exception order,modifiers and override bindings. Existing meaningful names and native signatures stay unchanged. No whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:sc",
+      "originalName": "sc",
+      "to": "AsyncUrlDownload",
+      "evidence": "Runs a bounded URL download on a worker, retaining the asynchronous connection and read state and the resulting packet buffer.",
       "confidence": "reviewed"
     },
     {
@@ -6261,6 +6289,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:je.a(Lfd;I)[Lak;",
+      "originalName": "a",
+      "to": "enumerateDisplayModes",
+      "evidence": "Source-purpose review: Waits for the platform query and unpacks each supported fullscreen display mode from its four-int record.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jf.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -8662,6 +8697,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sc.b(B)Lvi;",
+      "originalName": "b",
+      "to": "getDownloadedResponse",
+      "evidence": "Source-purpose review: Returns the response buffer only after the asynchronous worker reports success.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sc.b(I)Z",
+      "originalName": "b",
+      "to": "pollDownloadCompletion",
+      "evidence": "Source-purpose review: Polls the connection and worker tasks and reports completion or a terminal failure.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sd.a(IIILag;Z)V",
       "originalName": "a",
       "to": "paintWidget",
@@ -9614,6 +9663,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ui.a(ILjava/awt/Canvas;BI)V",
+      "originalName": "a",
+      "to": "drawRasterToCanvas",
+      "evidence": "Source-purpose review: Gets the canvas graphics, draws the current raster and requests a repaint if drawing fails.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:uj.c(I)V",
       "originalName": "c",
       "to": "clearStaticReferences",
@@ -9723,6 +9779,13 @@
       "originalName": "a",
       "to": "read",
       "evidence": "Source-purpose review: Reads a sector-chain cache entry using its six-byte index record and validates key/chunk/archive/next-sector headers. Preserve original input-derived scratch indexes and byte mask,shared scratch array,small/large key formats,all bounds/guards/IO order,null/IOException paths and int multiplication before longcasts. Owning body/abstract declaration and bound incoming contexts reviewed;preserve modifiers,descriptors,unselected leaves and all literal values.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:um.a(III)I",
+      "originalName": "a",
+      "to": "floorDivideByPositiveDivisor",
+      "evidence": "Source-purpose review: Uses the dividend sign to round the quotient down when the divisor is positive.",
       "confidence": "reviewed"
     },
     {
@@ -11149,7 +11212,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-hostilespawn_vengeance-rules.mjs": "bd4983d008d73d23ae1bead320db5b9066cb068364feecec10df25c10ddbff04",
-      "hostilespawn_vengeance-names.json": "e0c54c39da5e3bb9ac28d23c649a7a1019fcaa00fc3bf9446cec6675c28304f7",
+      "hostilespawn_vengeance-names.json": "06d168721220d9f7f0db58ecdf8b01cf88cd196e07d683697f679fc2f79cc1a0",
       "reproduce-hostilespawn_vengeance.mjs": "40c77f27ca968e11d14121fe671373284e37e0393b0fc20f781e4df14ef88438",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

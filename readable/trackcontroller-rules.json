@@ -353,6 +353,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ej",
+      "originalName": "ej",
+      "to": "AsyncUrlDownload",
+      "evidence": "Runs a bounded URL download on a worker, retaining the asynchronous connection and read state and the resulting packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ek",
       "originalName": "ek",
       "to": "WidgetDragListener",
@@ -609,6 +616,13 @@
       "originalName": "jg",
       "to": "TextHotspotListener",
       "evidence": "Receives activation of a tagged link within a text widget and uses its tag ID to choose the intended action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ji",
+      "originalName": "ji",
+      "to": "DisplayMode",
+      "evidence": "Represents a fullscreen display mode decoded from a four-int platform tuple of width, height, color depth and refresh rate.",
       "confidence": "reviewed"
     },
     {
@@ -1141,6 +1155,13 @@
       "originalName": "tk",
       "to": "AsyncRequest",
       "evidence": "Abstract request with a volatile completion flag, a byte[] result accessor and a status accessor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tl",
+      "originalName": "tl",
+      "to": "AudioBackendMarker",
+      "evidence": "Empty marker interface implemented by the legacy DirectSound audio backend.",
       "confidence": "reviewed"
     },
     {
@@ -4049,6 +4070,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ej.a(B)Z",
+      "originalName": "a",
+      "to": "pollDownloadCompletion",
+      "evidence": "Source-purpose review: Polls the connection and worker tasks and reports completion or a terminal failure.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a(I)Lbe;",
+      "originalName": "a",
+      "to": "getDownloadedResponse",
+      "evidence": "Source-purpose review: Returns the response buffer only after the asynchronous worker reports success.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ej.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -6541,6 +6576,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mf.a(ILbe;)V",
+      "originalName": "a",
+      "to": "readPackedScoreRow",
+      "evidence": "Source-purpose review: Reads the four packed values in a scoreboard row, combining bit fragments spread across the packet bytes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mf.b(B)V",
       "originalName": "b",
       "to": "resetStaticState",
@@ -7934,6 +7976,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qd.a(Ljava/awt/Canvas;III)V",
+      "originalName": "a",
+      "to": "drawRasterToCanvas",
+      "evidence": "Source-purpose review: Gets the canvas graphics, draws the current raster and requests a repaint if drawing fails.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qd.a([BB)[B",
       "originalName": "a",
       "to": "copyBytes",
@@ -8491,6 +8540,13 @@
       "originalName": "h",
       "to": "shutdown",
       "evidence": "GameApplet calls it from the destroy path just before clearStatics; TrackController closes its audio state there.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rf.a(Luf;Z)[Lji;",
+      "originalName": "a",
+      "to": "enumerateDisplayModes",
+      "evidence": "Source-purpose review: Waits for the platform query and unpacks each supported fullscreen display mode from its four-int record.",
       "confidence": "reviewed"
     },
     {
@@ -10239,7 +10295,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-trackcontroller-rules.mjs": "edecc20b3dd537cbdadc180da58728d07ddf4bc1fa73dcc98ff0087cc65ddc08",
-      "trackcontroller-names.json": "32508a1505cdff85e76ab84091178a7ea7f1510d9ff0ee7f2015af8db2ac7f42",
+      "trackcontroller-names.json": "f4539cfc38987ff01e748e99bcdd21121cdd9362beeb5ddfeb044236e5f36b36",
       "reproduce-trackcontroller.mjs": "a19aeb34065d45283fe3ccc739656e3d43ea775242fdbecb34698f86b84538b9",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

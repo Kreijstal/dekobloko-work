@@ -168,7 +168,12 @@
     ["ff","AwtFullscreenDisplay","Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen."],
     ["jm","AwtCursorController","Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors."],
     ["re","MicrosoftDirectSoundBackend","Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API."],
-    ["ub","CacheFileLocator","Stores cache initialization state and locates cache files in the applet cache namespace."]
+    ["ub","CacheFileLocator","Stores cache initialization state and locates cache files in the applet cache namespace."],
+    ["jh","RadialSelectorWidget","Projects pointer coordinates onto a discrete circular control and wraps the selected step into the configured range."],
+    ["pk","AsyncUrlDownload","Runs a bounded URL download on a worker, retaining the asynchronous connection and read state and the resulting packet buffer."],
+    ["tl","DisplayMode","Represents a fullscreen display mode decoded from a four-int platform tuple of width, height, color depth and refresh rate."],
+    ["va","EmailValidationError","Identity token returned by the email syntax checks to distinguish input errors. Successful validation returns null."],
+    ["qb","AudioBackendMarker","Empty marker interface implemented by the legacy DirectSound audio backend."]
   ],
   "methods": [
     ["aa","a","(I)V","clearStaticReferences","Complete cleanup statement proof reviewed: 2 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 949d6acc48a1e275445afcf06af37fb725624f34709abfad7c1ac71fbcd54636."],
@@ -1800,7 +1805,14 @@
     ["vh","a","(II)I","sampleFixedPointSine","Source-purpose review: Samples the signed sine for an angle in an 8192-step turn using a mirrored quarter-wave table."],
     ["ec","a","(ILjava/lang/String;Ljava/net/URL;Ljava/lang/String;I)Ljava/net/URL;","rewriteAppletUrlContext","Source-purpose review: Rewrites the language and application context segments of an applet URL before resolving the rewritten path."],
     ["ol","a","(Ljava/lang/StringBuilder;IIC)Ljava/lang/StringBuilder;","resizeBuilderWithPadding","Source-purpose review: Changes the length of the builder and fills newly added positions with the supplied padding character."],
-    ["tb","a","(ILkg;I)Ljava/lang/String;","readHuffmanCompressedText","Source-purpose review: Reads the clipped length, decodes Huffman bytes and advances by the compressed bytes consumed before converting the decoded bytes to text."]
+    ["tb","a","(ILkg;I)Ljava/lang/String;","readHuffmanCompressedText","Source-purpose review: Reads the clipped length, decodes Huffman bytes and advances by the compressed bytes consumed before converting the decoded bytes to text."],
+    ["pk","b","(I)Z","pollDownloadCompletion","Source-purpose review: Polls the connection and worker tasks and reports completion or a terminal failure."],
+    ["hh","a","(Ldf;I)[Ltl;","enumerateDisplayModes","Source-purpose review: Waits for the platform query and unpacks each supported fullscreen display mode from its four-int record."],
+    ["ik","a","(BLjava/lang/String;)Lva;","validateEmailDomainLabel","Source-purpose review: Checks one domain label for length, leading and trailing dashes, and permitted characters."],
+    ["ll","a","(BLjava/lang/String;)Lva;","validateEmailDomain","Source-purpose review: Splits the domain into dot-separated labels and checks each label and the top-level domain."],
+    ["ll","a","(Ljava/lang/String;Z)Lva;","validateEmailLocalPart","Source-purpose review: Checks the mailbox part of an email address, including the length limit, quoted-string escapes and dot separators."],
+    ["nl","a","(ILjava/lang/String;)Lva;","validateEmailAddress","Source-purpose review: Splits an email address into its mailbox and domain parts and returns the first validation error."],
+    ["ll","a","(IILjava/awt/Canvas;I)V","drawRasterToCanvas","Source-purpose review: Gets the canvas graphics, draws the current raster and requests a repaint if drawing fails."]
   ],
   "fields": [
     ["kg","field_m","[B","payload","Constructors and every owned I/O body reviewed: caller array or allocated pooled byte array is backing payload. Preserve array identity and all references."],

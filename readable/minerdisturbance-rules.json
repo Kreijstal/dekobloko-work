@@ -717,6 +717,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:gj",
+      "originalName": "gj",
+      "to": "EmailValidationError",
+      "evidence": "Identity token returned by the email syntax checks to distinguish input errors. Successful validation returns null.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hc",
       "originalName": "hc",
       "to": "InteractiveWidget",
@@ -917,6 +924,13 @@
       "originalName": "ld",
       "to": "CipherPacketBuffer",
       "evidence": "PacketBuffer subclass with an IsaacRandom opcode cipher and bit cursor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:lf",
+      "originalName": "lf",
+      "to": "AsyncUrlDownload",
+      "evidence": "Runs a bounded URL download on a worker, retaining the asynchronous connection and read state and the resulting packet buffer.",
       "confidence": "reviewed"
     },
     {
@@ -1277,6 +1291,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:s",
+      "originalName": "s",
+      "to": "RadialSelectorWidget",
+      "evidence": "Projects pointer coordinates onto a discrete circular control and wraps the selected step into the configured range.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:sb",
       "originalName": "sb",
       "to": "PacketBuffer",
@@ -1459,6 +1480,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:vk",
+      "originalName": "vk",
+      "to": "DisplayMode",
+      "evidence": "Represents a fullscreen display mode decoded from a four-int platform tuple of width, height, color depth and refresh rate.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:vl",
       "originalName": "vl",
       "to": "DiskArchiveRequest",
@@ -1512,6 +1540,13 @@
       "originalName": "wj",
       "to": "AgeValidator",
       "evidence": "Checks that the age input parses as an integer in the supported range and supplies feedback for invalid input.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wl",
+      "originalName": "wl",
+      "to": "AudioBackendMarker",
+      "evidence": "Empty marker interface implemented by the legacy DirectSound audio backend.",
       "confidence": "reviewed"
     },
     {
@@ -2929,6 +2964,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cl.a(Ljava/awt/Canvas;III)V",
+      "originalName": "a",
+      "to": "drawRasterToCanvas",
+      "evidence": "Source-purpose review: Gets the canvas graphics, draws the current raster and requests a repaint if drawing fails.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cl.a(Ljava/lang/String;I)V",
       "originalName": "a",
       "to": "setAccountAndClearPassword",
@@ -3038,6 +3080,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 5 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 97d3ff6c1cb082583b4b16c5b68b883203ee907d9f95405bd62fa5a218568ad2.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dg.a(Ljava/lang/String;I)Lgj;",
+      "originalName": "a",
+      "to": "validateEmailAddress",
+      "evidence": "Source-purpose review: Splits an email address into its mailbox and domain parts and returns the first validation error.",
       "confidence": "reviewed"
     },
     {
@@ -4427,6 +4476,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fg.a(BLsb;)V",
+      "originalName": "a",
+      "to": "readPackedScoreRow",
+      "evidence": "Source-purpose review: Reads the four packed values in a scoreboard row, combining bit fragments spread across the packet bytes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fg.a(IC)Z",
       "originalName": "a",
       "to": "isAsciiLetterOrDigit",
@@ -4812,6 +4868,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gn.a(ILvf;)[Lvk;",
+      "originalName": "a",
+      "to": "enumerateDisplayModes",
+      "evidence": "Source-purpose review: Waits for the platform query and unpacks each supported fullscreen display mode from its four-int record.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gn.a(I[BZ)I",
       "originalName": "a",
       "to": "computeCrc32Prefix",
@@ -4823,6 +4886,13 @@
       "originalName": "a",
       "to": "normalizeAccountNameCharacter",
       "evidence": "Source-purpose review: Canonicalizes account-name separators, letter case and supported accented characters.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(ILjava/lang/String;)Lgj;",
+      "originalName": "a",
+      "to": "validateEmailLocalPart",
+      "evidence": "Source-purpose review: Checks the mailbox part of an email address, including the length limit, quoted-string escapes and dot separators.",
       "confidence": "reviewed"
     },
     {
@@ -5075,6 +5145,13 @@
       "originalName": "a",
       "to": "readRememberedLoginMethod",
       "evidence": "Source-purpose review: Reads the remembered login-method cookie and resolves it to a supported method.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hm.a(Ljava/lang/String;Z)Lgj;",
+      "originalName": "a",
+      "to": "validateEmailDomain",
+      "evidence": "Source-purpose review: Splits the domain into dot-separated labels and checks each label and the top-level domain.",
       "confidence": "reviewed"
     },
     {
@@ -6272,6 +6349,20 @@
       "originalName": "$cfr$sneakyThrow",
       "to": "throwUnchecked",
       "evidence": "Complete declaration/body verified against exact source-reviewed private static<T extends Throwable> RuntimeException helper with throws T and body throw(T)throwable. Preserve generic exception signature, original Throwable identity, null behavior, annotation and every explicit type argument/call site; do not wrap or convert checked exceptions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lf.a(B)Z",
+      "originalName": "a",
+      "to": "pollDownloadCompletion",
+      "evidence": "Source-purpose review: Polls the connection and worker tasks and reports completion or a terminal failure.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lf.a(I)Lsb;",
+      "originalName": "a",
+      "to": "getDownloadedResponse",
+      "evidence": "Source-purpose review: Returns the response buffer only after the asynchronous worker reports success.",
       "confidence": "reviewed"
     },
     {
@@ -8809,6 +8900,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rg.a(Ljava/lang/String;Z)Lgj;",
+      "originalName": "a",
+      "to": "validateEmailDomainLabel",
+      "evidence": "Source-purpose review: Checks one domain label for length, leading and trailing dashes, and permitted characters.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rg.i(B)V",
       "originalName": "i",
       "to": "showConnectionFailure",
@@ -10841,7 +10939,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-minerdisturbance-rules.mjs": "16fcf2e48a0b24b7a3b5adfaa84bb4d835098253436d0d71784385c2e1228b80",
-      "minerdisturbance-names.json": "adbafcfd0edcfdedcd4800d0bc8ae71ba9bda12164ddb5d3acf09b9009324fd7",
+      "minerdisturbance-names.json": "66a14ac3269c50e4c094ed6bd9eaf7c650afd478f134f14693609ad15dbdebe5",
       "reproduce-minerdisturbance.mjs": "9c29b772086ae02805a24c9b493bfd651e742e7206976e902e269a1ae4c1e5d3",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

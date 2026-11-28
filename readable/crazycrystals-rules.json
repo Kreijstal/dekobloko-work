@@ -234,6 +234,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ai",
+      "originalName": "ai",
+      "to": "AsyncUrlDownload",
+      "evidence": "Runs a bounded URL download on a worker, retaining the asynchronous connection and read state and the resulting packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:al",
+      "originalName": "al",
+      "to": "DisplayMode",
+      "evidence": "Represents a fullscreen display mode decoded from a four-int platform tuple of width, height, color depth and refresh rate.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ap",
       "originalName": "ap",
       "to": "SocketArchiveNetworkClient",
@@ -469,6 +483,13 @@
       "originalName": "eg",
       "to": "ArrayBlockSupport",
       "evidence": "Implements in-place fills and overlap-safe array copies with unrolled loops.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:eh",
+      "originalName": "eh",
+      "to": "AudioBackendMarker",
+      "evidence": "Empty marker interface implemented by the legacy DirectSound audio backend.",
       "confidence": "reviewed"
     },
     {
@@ -773,6 +794,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:jp",
+      "originalName": "jp",
+      "to": "EmailValidationError",
+      "evidence": "Identity token returned by the email syntax checks to distinguish input errors. Successful validation returns null.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:k",
       "originalName": "k",
       "to": "VorbisCodebook",
@@ -1071,6 +1099,13 @@
       "originalName": "p",
       "to": "PauseMenu",
       "evidence": "The pause overlay handles resuming, leaving the puzzle, adjusting both volume sliders and selecting other options.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:pa",
+      "originalName": "pa",
+      "to": "RadialSelectorWidget",
+      "evidence": "Projects pointer coordinates onto a discrete circular control and wraps the selected step into the configured range.",
       "confidence": "reviewed"
     },
     {
@@ -1767,6 +1802,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ab.a(Ljava/lang/String;B)Ljp;",
+      "originalName": "a",
+      "to": "validateEmailAddress",
+      "evidence": "Source-purpose review: Splits an email address into its mailbox and domain parts and returns the first validation error.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ab.b(III)V",
       "originalName": "b",
       "to": "drawDialogBackground",
@@ -1935,10 +1977,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ai.a(B)Lng;",
+      "originalName": "a",
+      "to": "getDownloadedResponse",
+      "evidence": "Source-purpose review: Returns the response buffer only after the asynchronous worker reports success.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ai.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 6 null writes to 6 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 f94fdd2ee0eacb3d71216317d07f57c6f100b8d3a1233b46a01b28f272a1e339.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ai.b(I)Z",
+      "originalName": "b",
+      "to": "pollDownloadCompletion",
+      "evidence": "Source-purpose review: Polls the connection and worker tasks and reports completion or a terminal failure.",
       "confidence": "reviewed"
     },
     {
@@ -2387,6 +2443,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 7 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 254bb60d8bf1045084a02a1566d0127532728f1d781dccdbb7274e50c804d905.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bq.a(Ljava/awt/Canvas;III)V",
+      "originalName": "a",
+      "to": "drawRasterToCanvas",
+      "evidence": "Source-purpose review: Gets the canvas graphics, draws the current raster and requests a repaint if drawing fails.",
       "confidence": "reviewed"
     },
     {
@@ -5859,6 +5922,13 @@
       "originalName": "a",
       "to": "attach",
       "evidence": "Complete handler registration body and abstract contract reviewed. Preserve null dereferences, early returns, accumulator writes and guard arithmetic in their original order.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jm.a(Ljava/lang/String;Z)Ljp;",
+      "originalName": "a",
+      "to": "validateEmailLocalPart",
+      "evidence": "Source-purpose review: Checks the mailbox part of an email address, including the length limit, quoted-string escapes and dot separators.",
       "confidence": "reviewed"
     },
     {
@@ -9509,6 +9579,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rd.a(ZLjava/lang/String;)Ljp;",
+      "originalName": "a",
+      "to": "validateEmailDomain",
+      "evidence": "Source-purpose review: Splits the domain into dot-separated labels and checks each label and the top-level domain.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:re.a(ZLjava/lang/String;)Z",
       "originalName": "a",
       "to": "openHttpUrlOnWindows",
@@ -9618,6 +9695,13 @@
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 c6808db0ea0163e7463036df9ed1b27652fc759d42eddd964dec022970e2ffe8.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ri.a(Lun;B)[Lal;",
+      "originalName": "a",
+      "to": "enumerateDisplayModes",
+      "evidence": "Source-purpose review: Waits for the platform query and unpacks each supported fullscreen display mode from its four-int record.",
       "confidence": "reviewed"
     },
     {
@@ -10101,6 +10185,13 @@
       "originalName": "a",
       "to": "getTextOffsetAt",
       "evidence": "Source-purpose review: Finds the line covering the supplied Y coordinate, resolves the nearest character boundary at X, and adds the lengths of preceding lines.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tb.a(ILng;)V",
+      "originalName": "a",
+      "to": "readPackedScoreRow",
+      "evidence": "Source-purpose review: Reads the four packed values in a scoreboard row, combining bit fragments spread across the packet bytes.",
       "confidence": "reviewed"
     },
     {
@@ -11154,6 +11245,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:w.a(BLjava/lang/String;)Ljp;",
+      "originalName": "a",
+      "to": "validateEmailDomainLabel",
+      "evidence": "Source-purpose review: Checks one domain label for length, leading and trailing dashes, and permitted characters.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wa.$cfr$lcmp(JJ)I",
       "originalName": "$cfr$lcmp",
       "to": "compareLongs",
@@ -11758,7 +11856,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-crazycrystals-rules.mjs": "53fc8845bc15628f5f09948271dc7c15e829375009e924a68e220f175e8a3a65",
-      "crazycrystals-names.json": "b915ce1988ab8f65fa452d3436bd4769f1e9d46a1893f18735ff3e2ae27e814c",
+      "crazycrystals-names.json": "d83ba90bdbbc0f78486de2bb8f934c10acf20f7e4535a4024fa7d224df1856b5",
       "reproduce-crazycrystals.mjs": "c436bdc5e8146e9c16d3dfc08e0152874a520d245840468c38a313fe58094a1c",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "game-export.mjs": "1878ebe8e0a08f4571439a303871ce38714994ea4cef817184aafb0ce78894c7",

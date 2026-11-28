@@ -752,6 +752,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:im",
+      "originalName": "im",
+      "to": "AudioBackendMarker",
+      "evidence": "Empty marker interface implemented by the legacy DirectSound audio backend.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ja",
       "originalName": "ja",
       "to": "DirectByteStorage",
@@ -1214,6 +1221,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:qk",
+      "originalName": "qk",
+      "to": "AsyncUrlDownload",
+      "evidence": "Runs a bounded URL download on a worker, retaining the asynchronous connection and read state and the resulting packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ql",
       "originalName": "ql",
       "to": "ByteArrayPoolSupport",
@@ -1365,6 +1379,13 @@
       "originalName": "tj",
       "to": "EmailFormatValidator",
       "evidence": "Checks the account email address and supplies feedback when the format is invalid.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tm",
+      "originalName": "tm",
+      "to": "DisplayMode",
+      "evidence": "Represents a fullscreen display mode decoded from a four-int platform tuple of width, height, color depth and refresh rate.",
       "confidence": "reviewed"
     },
     {
@@ -4735,6 +4756,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hf.a(III)I",
+      "originalName": "a",
+      "to": "floorDivideByPositiveDivisor",
+      "evidence": "Source-purpose review: Uses the dividend sign to round the quotient down when the divisor is positive.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hf.a(ZLjava/lang/CharSequence;II)Z",
       "originalName": "a",
       "to": "canParseIntInRadix",
@@ -5859,6 +5887,13 @@
       "originalName": "b",
       "to": "nextValue",
       "evidence": "Regenerates the batch when the countdown is exhausted, then returns the next stored result.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kf.a(IBLjava/awt/Canvas;I)V",
+      "originalName": "a",
+      "to": "drawRasterToCanvas",
+      "evidence": "Source-purpose review: Gets the canvas graphics, draws the current raster and requests a repaint if drawing fails.",
       "confidence": "reviewed"
     },
     {
@@ -8039,6 +8074,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nj.a(BLp;)V",
+      "originalName": "a",
+      "to": "readPackedScoreRow",
+      "evidence": "Source-purpose review: Reads the four packed values in a scoreboard row, combining bit fragments spread across the packet bytes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nj.c(I)V",
       "originalName": "c",
       "to": "clearStaticReferences",
@@ -9229,10 +9271,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qk.a(I)Z",
+      "originalName": "a",
+      "to": "pollDownloadCompletion",
+      "evidence": "Source-purpose review: Polls the connection and worker tasks and reports completion or a terminal failure.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qk.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qk.b(I)Lp;",
+      "originalName": "b",
+      "to": "getDownloadedResponse",
+      "evidence": "Source-purpose review: Returns the response buffer only after the asynchronous worker reports success.",
       "confidence": "reviewed"
     },
     {
@@ -10234,6 +10290,13 @@
       "originalName": "a",
       "to": "correctedCurrentTimeMillis",
       "evidence": "Read System.currentTimeMillis,apply the original retained correction when the sampled clock goes backwards,update the retained sample and return the corrected time where the original guard permits. Preserve synchronization and every game-specific guard,sentinel,recursive call,arithmetic trap and update order. Complete original-body SHA256 e6c58f90f5bb19e8e4b4d0e2be3631fc7b7951e30531f557ae9e73500ac94e93. Naming only;preserve full original JVM parameter widths/domains,all operators/constants/diagnostic strings,integer overflow,FP/cast order,shared aliases,partial writes,allocation/call/exception order,and declared modifiers. No class,field,parameter,local,native or class-name-literal changes. Existing meaningful aliases remain unchanged except the one explicitly reviewed Wizard Run correction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ud.a(ILjk;)[Ltm;",
+      "originalName": "a",
+      "to": "enumerateDisplayModes",
+      "evidence": "Source-purpose review: Waits for the platform query and unpacks each supported fullscreen display mode from its four-int record.",
       "confidence": "reviewed"
     },
     {
@@ -11856,7 +11919,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-chess-rules.mjs": "96e89726e9752b6c32c9c36b36b5bed50f637c08bf0e2c3963477590a7927127",
-      "chess-names.json": "383986cde010004a437f7181d6bcdc90f4fa60e2ee58724931647be060935a18",
+      "chess-names.json": "ddf74319b7a6bd0ffd9364a8babf4752facd1b8ff9d96f68a45ec6d68fb344cc",
       "reproduce-chess.mjs": "83586202a6788e331bbadf9d01041fd32d100e7110eccafcbf80b4a91364ad46",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "game-export.mjs": "1878ebe8e0a08f4571439a303871ce38714994ea4cef817184aafb0ce78894c7",
