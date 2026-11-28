@@ -169,7 +169,8 @@
     ["op","ViewportResizeListener","Receives resize requests from the viewport sizing controller."],
     ["bg","AwtFullscreenDisplay","Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen."],
     ["up","AwtCursorController","Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors."],
-    ["ki","MicrosoftDirectSoundBackend","Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API."]
+    ["ki","MicrosoftDirectSoundBackend","Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API."],
+    ["lh","CacheFileLocator","Stores cache initialization state and locates cache files in the applet cache namespace."]
   ],
   "methods": [
     ["aa","a","(I)V","clearStaticReferences","Complete cleanup statement proof reviewed: 3 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 860a6640a0040623dc715c9df38faebec011d486fd06448cd3bee8ff33ccce22."],
@@ -1572,7 +1573,10 @@
     ["oa","a","(IBI)V","setRequestedSize","Source-purpose review: Stores the requested viewport width and height for the next resize."],
     ["op","a","(III)V","resizeViewport","Source-purpose review: Declares the callback that receives viewport resize requests from the sizing controller."],
     ["oa","a","(B)V","restoreWindowedSize","Source-purpose review: Passes the saved width and height to the resize callback when switching out of fullscreen."],
-    ["bg","a","(Ljava/awt/Frame;I)V","setFullscreenWindow","Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit."]
+    ["bg","a","(Ljava/awt/Frame;I)V","setFullscreenWindow","Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit."],
+    ["lh","a","(ILjava/lang/String;I)V","initializeCachePath","Source-purpose review: Stores the cache namespace and ID, then initializes the user home path and cache state."],
+    ["lh","a","(Ljava/lang/String;I)Ljava/io/File;","resolveCacheFile","Source-purpose review: Resolves the cache filename using the currently initialized cache namespace and cache ID."],
+    ["lh","a","(Ljava/lang/String;ILjava/lang/String;I)Ljava/io/File;","resolveLauncherCacheFile","Source-purpose review: Resolves the supplied cache namespace and filename through the existing launcher redirect hook."]
   ],
   "fields": [
     ["ng","field_h","[B","payload","Constructors and every owned I/O body reviewed: caller array or allocated pooled byte array is backing payload. Preserve array identity and all references."],

@@ -717,6 +717,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:gq",
+      "originalName": "gq",
+      "to": "CacheFileLocator",
+      "evidence": "Stores cache initialization state and locates cache files in the applet cache namespace.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:gr",
       "originalName": "gr",
       "to": "FullscreenStatusDialog",
@@ -6132,6 +6139,27 @@
       "originalName": "g",
       "to": "releaseDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(BLjava/lang/String;I)V",
+      "originalName": "a",
+      "to": "initializeCachePath",
+      "evidence": "Source-purpose review: Stores the cache namespace and ID, then initializes the user home path and cache state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(IILjava/lang/String;Ljava/lang/String;)Ljava/io/File;",
+      "originalName": "a",
+      "to": "resolveLauncherCacheFile",
+      "evidence": "Source-purpose review: Resolves the supplied cache namespace and filename through the existing launcher redirect hook.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(Ljava/lang/String;I)Ljava/io/File;",
+      "originalName": "a",
+      "to": "resolveCacheFile",
+      "evidence": "Source-purpose review: Resolves the cache filename using the currently initialized cache namespace and cache ID.",
       "confidence": "reviewed"
     },
     {
@@ -13487,7 +13515,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-vertigo2-rules.mjs": "dd6eb8cdf3928ef27046e7fe98dc389e3192977de79343b58e7e832c8a7bce4a",
-      "vertigo2-names.json": "d09ba6ab3519b2307dc6606fe5d2745d38ea054fcf6014b1eb67dfd749d59098",
+      "vertigo2-names.json": "20fac39dcbb6dfa23d7e7ed5be42b0f2bfac683b3c7f67dcc6b9b22d95efb93f",
       "reproduce-vertigo2.mjs": "c16a8b53427e79d4dcb3e40a4a42b4d3ec37e412469473382b608d53f95beae2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

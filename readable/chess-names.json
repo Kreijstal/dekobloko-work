@@ -167,7 +167,8 @@
     ["bm","ViewportResizeListener","Receives resize requests from the viewport sizing controller."],
     ["wd","AwtFullscreenDisplay","Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen."],
     ["sm","AwtCursorController","Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors."],
-    ["kc","MicrosoftDirectSoundBackend","Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API."]
+    ["kc","MicrosoftDirectSoundBackend","Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API."],
+    ["ul","CacheFileLocator","Stores cache initialization state and locates cache files in the applet cache namespace."]
   ],
   "methods": [
     ["Chess","v","(I)V","clearStaticReferences","Complete cleanup statement proof reviewed: 4 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 e0ea65b249a209337d86c8869f9b25c29ecbe703ff53b413e4f869c68abc8c1d."],
@@ -1531,7 +1532,10 @@
     ["bm","a","(IIB)V","resizeViewport","Source-purpose review: Declares the callback that receives viewport resize requests from the sizing controller."],
     ["gg","c","(I)V","clearViewportStaticReferences","Source-purpose review: Client teardown clears the viewport owner's class-wide reference fields including its byte arrays."],
     ["gg","b","(B)V","readServiceResponse","Source-purpose review: Decodes service response subtypes, verifies a response checksum, and matches responses to queued requests."],
-    ["wd","a","(Ljava/awt/Frame;I)V","setFullscreenWindow","Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit."]
+    ["wd","a","(Ljava/awt/Frame;I)V","setFullscreenWindow","Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit."],
+    ["ul","a","(BLjava/lang/String;)Ljava/io/File;","resolveCacheFile","Source-purpose review: Resolves the cache filename using the currently initialized cache namespace and cache ID."],
+    ["ul","a","(ILjava/lang/String;I)V","initializeCachePath","Source-purpose review: Stores the cache namespace and ID, then initializes the user home path and cache state."],
+    ["ul","a","(Ljava/lang/String;ILjava/lang/String;B)Ljava/io/File;","resolveLauncherCacheFile","Source-purpose review: Resolves the supplied cache namespace and filename through the existing launcher redirect hook."]
   ],
   "fields": [
     ["oe","field_g","I","rotation","Accumulator updated by wheel event, returned/reset by poll; preserve per-game reset/guard differences."],
