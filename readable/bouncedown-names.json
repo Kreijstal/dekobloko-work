@@ -211,7 +211,13 @@
     ["wg","PasswordFieldStyle","Extends the text field style with a masked label made of one asterisk per character."],
     ["of","MenuOverlay","Controls the raster backdrop and the shared drawing entry point for the menu."],
     ["pe","LeaderboardQueries","Looks up and queues leaderboard queries, including the query kept for the active leaderboard panel."],
-    ["bb","AchievementDescriptions","Holds the descriptions of the ten achievements shown in the achievements panel and populated by the text loader."]
+    ["bb","AchievementDescriptions","Holds the descriptions of the ten achievements shown in the achievements panel and populated by the text loader."],
+    ["lh","ArchiveLoadStep","Carries the archive, required group or resource name, and progress labels for one loading step."],
+    ["ld","AchievementStatusRequest","Represents a pending request whose completed response supplies the achievement mask and flags."],
+    ["nc","SpriteArchiveLoader","Resolves archive group and file names and loads the requested sprite for the client."],
+    ["ph","LoginMethodPreference","Represents a login-method cookie value and can persist it through the applet cookie bridge."],
+    ["pj","CheckboxStyle","Paints a checkbox border and places the checkmark sprite when the toggle is selected."],
+    ["nl","LoadingTextLabels","Holds translated startup text for the loading progress display."]
   ],
   "methods": [
     ["ab","b","(B)V","clearStaticReferences","Complete cleanup statement proof reviewed: 1 null writes to 1 declared own static reference fields, with parameter guards/returns/braces only. Own-field declaration, qualification and absent parameter/local shadow establish every target; preserve partial/duplicate cleanup and write order. Published pre-rename body SHA256 100b3a6a165e64b3ded080ec0f696f75a382f92c59f7b42efe45ddbfcda5b071."],
@@ -1657,7 +1663,27 @@
     ["of","a","(ZZB)V","drawMenuOverlay","Source-purpose review: Clears or dims the software raster before drawing the menu."],
     ["pe","a","(IIIII)Lsa;","getOrQueueLeaderboardQuery","Source-purpose review: Returns an existing query with the matching ID or enqueues and sends a new leaderboard query."],
     ["pe","b","(I)[Lwe;","createIndexedSpritesFromDecodedSheet","Source-purpose review: Constructs the indexed sprites from the shared sheet metadata and pixel data before clearing the decode buffers."],
-    ["bb","a","(I)Ljava/lang/String;","getLoginNameForAccountFlow","Source-purpose review: Selects the account name from the active dialog or the current account request state."]
+    ["bb","a","(I)Ljava/lang/String;","getLoginNameForAccountFlow","Source-purpose review: Selects the account name from the active dialog or the current account request state."],
+    ["lh","a","(I)Z","isDisplayNameRequestPending","Source-purpose review: Checks whether the display-name request is in its pending state."],
+    ["lh","a","(II[Ljava/lang/CharSequence;I)Ljava/lang/String;","concatenateTextRange","Source-purpose review: Joins a consecutive range of text entries and uses the literal null representation for absent values."],
+    ["ld","b","(B)V","readAccountServiceResponse","Source-purpose review: Handles the account service reply subtypes, verifies the response checksum, and clears the completed request."],
+    ["nc","a","(I)V","clearSharedRenderBuffer","Source-purpose review: Releases the class’s shared render buffer during teardown."],
+    ["nc","a","(Ljava/lang/String;Lgk;Ljava/lang/String;I)Ltg;","loadSpriteByName","Source-purpose review: Looks up the archive group and file by name and loads the sprite at those IDs."],
+    ["ph","a","(B)J","getLoginRequestElapsedMillis","Source-purpose review: Returns the elapsed time used for the login request timeout check."],
+    ["ph","a","(ILjava/applet/Applet;)V","saveLoginMethodCookie","Source-purpose review: Writes the selected login method to its one-year applet cookie."],
+    ["ph","a","(Ljava/lang/String;I)Z","matchesLoginMethod","Source-purpose review: Tests whether the saved login-method value matches the supplied string."],
+    ["ph","a","(Ljava/lang/String;Ljava/applet/Applet;B)V","updateSessionCookie","Source-purpose review: Updates the applet session value and cookie, setting an expiration when the value is cleared."],
+    ["pj","a","(B)Z","isEmailUpdatesOptedIn","Source-purpose review: Reads the value submitted by the account form’s email updates checkbox."],
+    ["pj","a","(Lgk;IZLrb;)V","initializeStartupLogo","Source-purpose review: Loads the startup logo’s audio and graphic resources and initializes its display timing."],
+    ["pj","a","(ZCLjava/lang/CharSequence;)I","countCharacterOccurrences","Source-purpose review: Counts occurrences of the requested character in the supplied text."],
+    ["pj","a","(ZI)V","drawMenuRoot","Source-purpose review: Draws the root of the menu interface at the raster origin."],
+    ["nl","a","(B)V","resumeOfflinePlay","Source-purpose review: Restores play from the offline menu, resets the input state, and updates the client mode."],
+    ["re","a","(BLke;I)V","enqueueAchievementSubmission","Source-purpose review: Adds a previously constructed achievement submission to the queue and starts sending it."],
+    ["re","a","(ILii;)Z","readBooleanBit","Source-purpose review: Reads one bit and interprets it as a boolean value."],
+    ["va","a","(I)V","returnToLobby","Source-purpose review: Prepares the lobby interface and switches the client to its lobby mode."],
+    ["va","b","(I)Z","isPacketPayloadAvailable","Source-purpose review: Reads the incoming packet length when needed and checks that the entire payload is ready."],
+    ["qg","a","(II)I","handleArchiveConnectionFailure","Source-purpose review: Resets the socket handshake, swaps the retry ports, and updates the archive connection error status."],
+    ["qg","a","(Z[BILii;)[B","readPackedByteArray","Source-purpose review: Reads the element count, base byte, and bit width, then reconstructs the byte values from packed offsets."]
   ],
   "fields": [
     ["wi","field_i","[B","payload","Constructors and every owned I/O body reviewed: caller array or allocated pooled byte array is backing payload. Preserve array identity and all references."],

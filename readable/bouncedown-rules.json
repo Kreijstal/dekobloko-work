@@ -983,6 +983,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ld",
+      "originalName": "ld",
+      "to": "AchievementStatusRequest",
+      "evidence": "Represents a pending request whose completed response supplies the achievement mask and flags.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:lf",
       "originalName": "lf",
       "to": "NetworkArchiveRequest",
@@ -994,6 +1001,13 @@
       "originalName": "lg",
       "to": "FullscreenNoticeType",
       "evidence": "Distinguishes the status messages selected by the fullscreen notice dialog.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:lh",
+      "originalName": "lh",
+      "to": "ArchiveLoadStep",
+      "evidence": "Carries the archive, required group or resource name, and progress labels for one loading step.",
       "confidence": "reviewed"
     },
     {
@@ -1116,6 +1130,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:nc",
+      "originalName": "nc",
+      "to": "SpriteArchiveLoader",
+      "evidence": "Resolves archive group and file names and loads the requested sprite for the client.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:nd",
       "originalName": "nd",
       "to": "NameSuggestionsPanel",
@@ -1169,6 +1190,13 @@
       "originalName": "nk",
       "to": "BouncedownMenuEntry",
       "evidence": "Represents one animated menu or leaderboard entry and implements its drawing, pointer handling and action dispatch.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:nl",
+      "originalName": "nl",
+      "to": "LoadingTextLabels",
+      "evidence": "Holds translated startup text for the loading progress display.",
       "confidence": "reviewed"
     },
     {
@@ -1277,10 +1305,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ph",
+      "originalName": "ph",
+      "to": "LoginMethodPreference",
+      "evidence": "Represents a login-method cookie value and can persist it through the applet cookie bridge.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:pi",
       "originalName": "pi",
       "to": "RawPcmStream",
       "evidence": "Signed-byte PCM sample playback stream with retained fixed-point sample position/step,loop boundaries/count and ping-pong state,target/current mono and stereo gains,and gain ramps. Both original private constructors retain the sample and loop metadata,set full-width speed/volume and supplied or8192 pan,zero position and recompute gains in original order. Reviewed constructor SHA256s 47b5c783feca3bb589568859946f73af07ff9f6971c55f918dd26ac4c6d17d16,b4d0eaba5a13e86f92f70cf4d3af55a4a04efed5e770284b394c15c372d1eb64. Naming only. Complete owning PCM API and directly supporting bodies,all91 candidate constructor bodies and independent selected native/class-name-literal scans reviewed. Preserve original fields and default/declaration state,constructor chaining,all JVM widths/domains,guards,literals,overflow,FP/casts,aliases,partial writes,allocation/call/exception ordering,visibility/modifiers and native/override binding identities. No intentional literal/native edits or whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:pj",
+      "originalName": "pj",
+      "to": "CheckboxStyle",
+      "evidence": "Paints a checkbox border and places the checkmark sprite when the toggle is selected.",
       "confidence": "reviewed"
     },
     {
@@ -6821,6 +6863,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ld.b(B)V",
+      "originalName": "b",
+      "to": "readAccountServiceResponse",
+      "evidence": "Source-purpose review: Handles the account service reply subtypes, verifies the response checksum, and clears the completed request.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:le.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -6870,10 +6919,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lh.a(I)Z",
+      "originalName": "a",
+      "to": "isDisplayNameRequestPending",
+      "evidence": "Source-purpose review: Checks whether the display-name request is in its pending state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lh.a(III[B)Ljava/lang/String;",
       "originalName": "a",
       "to": "decodeCp1252String",
       "evidence": "Source-purpose review: Decodes a supplied byte span using the CP1252 extension table and compacts the output by skipping zero bytes on the normal path. Allocate before the int guard that returns null for values other than -3789.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.a(II[Ljava/lang/CharSequence;I)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "concatenateTextRange",
+      "evidence": "Source-purpose review: Joins a consecutive range of text entries and uses the literal null representation for absent values.",
       "confidence": "reviewed"
     },
     {
@@ -7689,6 +7752,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nc.a(I)V",
+      "originalName": "a",
+      "to": "clearSharedRenderBuffer",
+      "evidence": "Source-purpose review: Releases the class’s shared render buffer during teardown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nc.a(Ljava/lang/String;Lgk;Ljava/lang/String;I)Ltg;",
+      "originalName": "a",
+      "to": "loadSpriteByName",
+      "evidence": "Source-purpose review: Looks up the archive group and file by name and loads the sprite at those IDs.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nd.a(BIIILwd;)V",
       "originalName": "a",
       "to": "onWidgetActivated",
@@ -7987,6 +8064,13 @@
       "originalName": "a",
       "to": "updateAnimationAndPointer",
       "evidence": "Source-purpose review: Animates the entry towards its visible or hidden position, updates pointer selection and dispatches enabled mouse actions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nl.a(B)V",
+      "originalName": "a",
+      "to": "resumeOfflinePlay",
+      "evidence": "Source-purpose review: Restores play from the offline menu, resets the input state, and updates the client mode.",
       "confidence": "reviewed"
     },
     {
@@ -8690,10 +8774,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ph.a(B)J",
+      "originalName": "a",
+      "to": "getLoginRequestElapsedMillis",
+      "evidence": "Source-purpose review: Returns the elapsed time used for the login request timeout check.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ph.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 3 declared own static reference fields, with parameter guards/returns/braces only. Own-field declaration, qualification and absent parameter/local shadow establish every target; preserve partial/duplicate cleanup and write order. Published pre-rename body SHA256 c9fbaf9926bc89dfce3c8f6e17b4b3ec3b4ce76c2aca37a9ad73b4be80335b7d.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.a(ILjava/applet/Applet;)V",
+      "originalName": "a",
+      "to": "saveLoginMethodCookie",
+      "evidence": "Source-purpose review: Writes the selected login method to its one-year applet cookie.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.a(Ljava/lang/String;I)Z",
+      "originalName": "a",
+      "to": "matchesLoginMethod",
+      "evidence": "Source-purpose review: Tests whether the saved login-method value matches the supplied string.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.a(Ljava/lang/String;Ljava/applet/Applet;B)V",
+      "originalName": "a",
+      "to": "updateSessionCookie",
+      "evidence": "Source-purpose review: Updates the applet session value and cookie, setting an expiration when the value is cleared.",
       "confidence": "reviewed"
     },
     {
@@ -9026,6 +9138,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pj.a(B)Z",
+      "originalName": "a",
+      "to": "isEmailUpdatesOptedIn",
+      "evidence": "Source-purpose review: Reads the value submitted by the account form’s email updates checkbox.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pj.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -9037,6 +9156,27 @@
       "originalName": "a",
       "to": "paintWidget",
       "evidence": "Source-purpose review: Paints the supplied widget at its origin. The base widget chooses when to call the painter and supplies the render flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pj.a(Lgk;IZLrb;)V",
+      "originalName": "a",
+      "to": "initializeStartupLogo",
+      "evidence": "Source-purpose review: Loads the startup logo’s audio and graphic resources and initializes its display timing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pj.a(ZCLjava/lang/CharSequence;)I",
+      "originalName": "a",
+      "to": "countCharacterOccurrences",
+      "evidence": "Source-purpose review: Counts occurrences of the requested character in the supplied text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pj.a(ZI)V",
+      "originalName": "a",
+      "to": "drawMenuRoot",
+      "evidence": "Source-purpose review: Draws the root of the menu interface at the raster origin.",
       "confidence": "reviewed"
     },
     {
@@ -9523,6 +9663,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qg.a(II)I",
+      "originalName": "a",
+      "to": "handleArchiveConnectionFailure",
+      "evidence": "Source-purpose review: Resets the socket handshake, swaps the retry ports, and updates the archive connection error status.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qg.a(Z[BILii;)[B",
+      "originalName": "a",
+      "to": "readPackedByteArray",
+      "evidence": "Source-purpose review: Reads the element count, base byte, and bit width, then reconstructs the byte values from packed offsets.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qg.b(B)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -9849,6 +10003,20 @@
       "originalName": "a",
       "to": "copyBytes",
       "evidence": "Complete same-length allocation/copy wrapper and underlying byte-copy implementation reviewed. Clone helper wrong guard>=-66 returns null before input dereference. Extraction guard0 check after null but before all type cases; wrapper clears guard global before null. Preserve original allocation/guard/exception ordering and byte identity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.a(BLke;I)V",
+      "originalName": "a",
+      "to": "enqueueAchievementSubmission",
+      "evidence": "Source-purpose review: Adds a previously constructed achievement submission to the queue and starts sending it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.a(ILii;)Z",
+      "originalName": "a",
+      "to": "readBooleanBit",
+      "evidence": "Source-purpose review: Reads one bit and interprets it as a boolean value.",
       "confidence": "reviewed"
     },
     {
@@ -11259,6 +11427,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:va.a(I)V",
+      "originalName": "a",
+      "to": "returnToLobby",
+      "evidence": "Source-purpose review: Prepares the lobby interface and switches the client to its lobby mode.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:va.b(I)Z",
+      "originalName": "b",
+      "to": "isPacketPayloadAvailable",
+      "evidence": "Source-purpose review: Reads the incoming packet length when needed and checks that the entire payload is ready.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:va.c(I)V",
       "originalName": "c",
       "to": "resetStaticState",
@@ -12157,7 +12339,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-bouncedown-rules.mjs": "2f48a66379a1e9046ebdec2a983954dc4b48f4a3c7642cc7adf3ee7e7b2ad179",
-      "bouncedown-names.json": "3cac5a987541a2100fcd64de209b3525d53c75f021a5ad686bdd29be56542267",
+      "bouncedown-names.json": "1a3c4a00cfe1b230a94582b8c638a3b44aa270eb51c35d50b5041cc8005bbb43",
       "reproduce-bouncedown.mjs": "89c194601fe0f7b85ed7428d5b44c4f17fa7d44a38cd1416f73331078232c08f",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
