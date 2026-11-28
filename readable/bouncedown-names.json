@@ -202,7 +202,16 @@
     ["h","DirectSoundBackend","Empty interface implemented by the DirectSound backend that constructs the sound buffer and cursor descriptors."],
     ["hk","AwtFullscreenDisplay","Chooses a fullscreen-capable AWT graphics device, enumerates its modes, and saves and restores the desktop display mode around exclusive fullscreen."],
     ["sc","AwtCursorController","Moves the OS mouse through AWT Robot and manages the visible, hidden and custom cursors for the client component."],
-    ["rh","MicrosoftDirectSoundBackend","Initializes the Microsoft DirectSound classes and creates the two channel buffer and cursor descriptor sets."]
+    ["rh","MicrosoftDirectSoundBackend","Initializes the Microsoft DirectSound classes and creates the two channel buffer and cursor descriptor sets."],
+    ["kd","CacheFileLocator","Stores the cache namespace and resolves its cache files through the launcher hook."],
+    ["qk","SoftwareRasterViewport","Maintains software raster clipping dimensions and scanline offsets used by the triangle rasterizer."],
+    ["n","RasterStateSnapshot","Stores the pixel buffer, dimensions, and clip bounds for the software raster state stack."],
+    ["r","LinkTextStyle","Renders an underlined label with hover and focus colors and draws a focus outline when selected."],
+    ["tc","TextFieldStyle","Draws the inset frame around editable fields before delegating label painting to its base style."],
+    ["wg","PasswordFieldStyle","Extends the text field style with a masked label made of one asterisk per character."],
+    ["of","MenuOverlay","Controls the raster backdrop and the shared drawing entry point for the menu."],
+    ["pe","LeaderboardQueries","Looks up and queues leaderboard queries, including the query kept for the active leaderboard panel."],
+    ["bb","AchievementDescriptions","Holds the descriptions of the ten achievements shown in the achievements panel and populated by the text loader."]
   ],
   "methods": [
     ["ab","b","(B)V","clearStaticReferences","Complete cleanup statement proof reviewed: 1 null writes to 1 declared own static reference fields, with parameter guards/returns/braces only. Own-field declaration, qualification and absent parameter/local shadow establish every target; preserve partial/duplicate cleanup and write order. Published pre-rename body SHA256 100b3a6a165e64b3ded080ec0f696f75a382f92c59f7b42efe45ddbfcda5b071."],
@@ -1634,7 +1643,21 @@
     ["wi","g","(I)V","initializeKeyCodeMappings","Source-purpose review: Sets the platform key mappings for punctuation and related keys during client startup."],
     ["wi","a","(Ltj;Ljava/lang/String;IZLbh;)V","populateTextCharacterOffsets","Source-purpose review: Fills the character X offsets in the line metrics using substring widths, spacing adjustments, and markup boundaries."],
     ["wi","e","(B)Z","hasAppletStartupMarker","Source-purpose review: Checks the applet startup marker through the browser cookie helper."],
-    ["hk","a","(Ljava/awt/Frame;I)V","setFullscreenWindow","Source-purpose review: Assigns the AWT fullscreen window and clears it when leaving fullscreen."]
+    ["hk","a","(Ljava/awt/Frame;I)V","setFullscreenWindow","Source-purpose review: Assigns the AWT fullscreen window and clears it when leaving fullscreen."],
+    ["kd","a","(Ljava/lang/String;I)Ljava/io/File;","resolveCacheFile","Source-purpose review: Resolves a cache filename using the stored cache namespace and ID."],
+    ["kd","a","(Ljava/lang/String;Ljava/lang/String;ZI)Ljava/io/File;","resolveCacheFile","Source-purpose review: Delegates the cache path and filename to the launcher redirect hook."],
+    ["kd","a","(IILjava/lang/String;)V","initializeCachePath","Source-purpose review: Stores the cache namespace and ID and initializes the home path used by the cache locator."],
+    ["qk","c","()V","syncRasterClip","Source-purpose review: Applies the current raster clipping rectangle to the software raster viewport."],
+    ["qk","a","(IIII)V","setViewportBounds","Source-purpose review: Stores the clip dimensions and rebuilds the pixel index for the start of each visible scanline."],
+    ["qk","a","()V","updateViewportCenter","Source-purpose review: Derives the center coordinates by halving the viewport width and height."],
+    ["n","a","(IIIIIII[I)V","captureRasterState","Source-purpose review: Copies the pixel buffer reference, raster dimensions, and clipping values into the snapshot for restoration."],
+    ["r","a","(Ltj;[Ljava/lang/String;Ljava/lang/String;II)I","wrapTextByWidth","Source-purpose review: Wraps text at spaces or hyphens according to measured widths and honors explicit line breaks."],
+    ["tc","a","(Ljava/applet/Applet;I)V","openQuitPage","Source-purpose review: Opens the quit page in the top browser frame using the applet navigation URL."],
+    ["wg","b","(Z)Z","hasActiveGameConnection","Source-purpose review: Requires an open game socket and a live game session state before sending logout traffic."],
+    ["of","a","(ZZB)V","drawMenuOverlay","Source-purpose review: Clears or dims the software raster before drawing the menu."],
+    ["pe","a","(IIIII)Lsa;","getOrQueueLeaderboardQuery","Source-purpose review: Returns an existing query with the matching ID or enqueues and sends a new leaderboard query."],
+    ["pe","b","(I)[Lwe;","createIndexedSpritesFromDecodedSheet","Source-purpose review: Constructs the indexed sprites from the shared sheet metadata and pixel data before clearing the decode buffers."],
+    ["bb","a","(I)Ljava/lang/String;","getLoginNameForAccountFlow","Source-purpose review: Selects the account name from the active dialog or the current account request state."]
   ],
   "fields": [
     ["wi","field_i","[B","payload","Constructors and every owned I/O body reviewed: caller array or allocated pooled byte array is backing payload. Preserve array identity and all references."],

@@ -297,6 +297,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:bb",
+      "originalName": "bb",
+      "to": "AchievementDescriptions",
+      "evidence": "Holds the descriptions of the ten achievements shown in the achievements panel and populated by the text loader.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:bc",
       "originalName": "bc",
       "to": "IntrusiveDeque",
@@ -899,6 +906,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:kd",
+      "originalName": "kd",
+      "to": "CacheFileLocator",
+      "evidence": "Stores the cache namespace and resolves its cache files through the launcher hook.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ke",
       "originalName": "ke",
       "to": "AchievementSubmission",
@@ -1088,6 +1102,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:n",
+      "originalName": "n",
+      "to": "RasterStateSnapshot",
+      "evidence": "Stores the pixel buffer, dimensions, and clip bounds for the software raster state stack.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:na",
       "originalName": "na",
       "to": "SoftwareRasterizer",
@@ -1179,6 +1200,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:of",
+      "originalName": "of",
+      "to": "MenuOverlay",
+      "evidence": "Controls the raster backdrop and the shared drawing entry point for the menu.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:oh",
       "originalName": "oh",
       "to": "NineSliceSprite",
@@ -1232,6 +1260,13 @@
       "originalName": "pc",
       "to": "BufferedSocket",
       "evidence": "Source-purpose review: final Runnable Socket wrapper retains InputStream/OutputStream,private5000-default circular output storage and asynchronous writer-task state;performs direct input reads with queued output writes,error-latch handling and close/join/finalizer lifecycle. All110instance bodies across11games human read,including22constructors and11writer loops/finalizers;all278incoming method references compiler-bound,66representative method callers and21construction contexts human read. Preserve callbacks run/finalize,constructor visibility and defaults,full primitive/byte-array domains,IO/EOF behavior,monitor and task/join semantics,guard/sentinel/partial-write/diagnostic/exception order. Unrelated static bodies preserved without claiming semantic review.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:pe",
+      "originalName": "pe",
+      "to": "LeaderboardQueries",
+      "evidence": "Looks up and queues leaderboard queries, including the query kept for the active leaderboard panel.",
       "confidence": "reviewed"
     },
     {
@@ -1302,6 +1337,20 @@
       "originalName": "qj",
       "to": "GzipDecompressor",
       "evidence": "Owned private Inflater and reviewed gzip inflate operation/constructors,typed shared caller/singleton construction. Gzip header magic checked before lazy Inflater(true) allocation;preserve fixed10byte header/8byte footer range,unused inflate return,reset on success and caught Exception,RuntimeException wrappers/catch order,61/((byte+40)/55) after lazy allocation,all null/index/buffer/primitive/partial effects and literals. Public ctor delegates(-1,1000000,1000000) to empty private ctor;do not remove supplied arguments. Incoming caller synchronizes shared decoder before inflate;construction remains static singleton allocation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:qk",
+      "originalName": "qk",
+      "to": "SoftwareRasterViewport",
+      "evidence": "Maintains software raster clipping dimensions and scanline offsets used by the triangle rasterizer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:r",
+      "originalName": "r",
+      "to": "LinkTextStyle",
+      "evidence": "Renders an underlined label with hover and focus colors and draws a focus outline when selected.",
       "confidence": "reviewed"
     },
     {
@@ -1463,6 +1512,13 @@
       "originalName": "tb",
       "to": "SocketArchiveNetworkClient",
       "evidence": "Implements the archive request lifecycle over a buffered socket.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tc",
+      "originalName": "tc",
+      "to": "TextFieldStyle",
+      "evidence": "Draws the inset frame around editable fields before delegating label painting to its base style.",
       "confidence": "reviewed"
     },
     {
@@ -1673,6 +1729,13 @@
       "originalName": "wf",
       "to": "PcmStream",
       "evidence": "Abstract PCM stream node:virtual mix/skip,child enumeration,scheduler work cost and priority;retains next scheduled stream,sample,priority andvolatile active flag. Constructor initializes active true;conditional wrapper dispatches mix versus skip. Naming only. Complete original owning/supporting bodies,compiler-bound fields/calls,root constructor/wrapper and selected override families source-reviewed. Preserve all JVM argument widths and domains,operators/constants/diagnostic literals,int overflow,FP/cast order,shared aliases,partial mutations,allocation/call/exception ordering,visibility/modifiers and native/override bindings. No fields,parameters,locals,method bodies or intentional native/class-name-literal edits. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wg",
+      "originalName": "wg",
+      "to": "PasswordFieldStyle",
+      "evidence": "Extends the text field style with a masked label made of one asterisk per character.",
       "confidence": "reviewed"
     },
     {
@@ -2667,6 +2730,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 3 null writes to 1 declared own static reference fields, with parameter guards/returns/braces only. Own-field declaration, qualification and absent parameter/local shadow establish every target; preserve partial/duplicate cleanup and write order. Published pre-rename body SHA256 e588e83fcf60403a00681b4e604d974cc23ef585c6a0d376d6155d8b71a96be3.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bb.a(I)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getLoginNameForAccountFlow",
+      "evidence": "Source-purpose review: Selects the account name from the active dialog or the current account request state.",
       "confidence": "reviewed"
     },
     {
@@ -6205,6 +6275,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kd.a(IILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "initializeCachePath",
+      "evidence": "Source-purpose review: Stores the cache namespace and ID and initializes the home path used by the cache locator.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(Ljava/lang/String;I)Ljava/io/File;",
+      "originalName": "a",
+      "to": "resolveCacheFile",
+      "evidence": "Source-purpose review: Resolves a cache filename using the stored cache namespace and ID.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(Ljava/lang/String;Ljava/lang/String;ZI)Ljava/io/File;",
+      "originalName": "a",
+      "to": "resolveCacheFile",
+      "evidence": "Source-purpose review: Delegates the cache path and filename to the launcher redirect hook.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ke.a(I)V",
       "originalName": "a",
       "to": "clearAchievementSharedReferences",
@@ -7402,6 +7493,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:n.a(IIIIIII[I)V",
+      "originalName": "a",
+      "to": "captureRasterState",
+      "evidence": "Source-purpose review: Copies the pixel buffer reference, raster dimensions, and clipping values into the snapshot for restoration.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:na.a()V",
       "originalName": "a",
       "to": "clearRaster",
@@ -8130,6 +8228,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:of.a(ZZB)V",
+      "originalName": "a",
+      "to": "drawMenuOverlay",
+      "evidence": "Source-purpose review: Clears or dims the software raster before drawing the menu.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:og.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -8505,6 +8610,20 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 5 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pe.a(IIIII)Lsa;",
+      "originalName": "a",
+      "to": "getOrQueueLeaderboardQuery",
+      "evidence": "Source-purpose review: Returns an existing query with the matching ID or enqueues and sends a new leaderboard query.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pe.b(I)[Lwe;",
+      "originalName": "b",
+      "to": "createIndexedSpritesFromDecodedSheet",
+      "evidence": "Source-purpose review: Constructs the indexed sprites from the shared sheet metadata and pixel data before clearing the decode buffers.",
       "confidence": "reviewed"
     },
     {
@@ -9544,10 +9663,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qk.a()V",
+      "originalName": "a",
+      "to": "updateViewportCenter",
+      "evidence": "Source-purpose review: Derives the center coordinates by halving the viewport width and height.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qk.a(IIII)V",
+      "originalName": "a",
+      "to": "setViewportBounds",
+      "evidence": "Source-purpose review: Stores the clip dimensions and rebuilds the pixel index for the start of each visible scanline.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qk.b()V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 5 null writes to 5 declared own static reference fields, with parameter guards/returns/braces only. Own-field declaration, qualification and absent parameter/local shadow establish every target; preserve partial/duplicate cleanup and write order. Published pre-rename body SHA256 eb374fc9da5df1929cfaa126db5ee161755bdb0d97802eae1fefbdeed971094e.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qk.c()V",
+      "originalName": "c",
+      "to": "syncRasterClip",
+      "evidence": "Source-purpose review: Applies the current raster clipping rectangle to the software raster viewport.",
       "confidence": "reviewed"
     },
     {
@@ -9569,6 +9709,13 @@
       "originalName": "a",
       "to": "createAccountSuccessResult",
       "evidence": "Complete declaration/body, five-field instance shape and boolean constructor reviewed with account-creation UI and its exact Account created successfully! label. Success factory always allocates success=true before guard5579, with null return and no secondary-flag assignment on wrong guard. Error factory tests guard1 before allocation. Suggestion factory passes caller-controlled success boolean, not fixed false. Poller clears unrelated String for false guard before idle/ready comparisons, then consumes ready state. Preserve every arithmetic expression, guard path, allocation/write/call order, object/array identity, RuntimeException wrapping and unrelated static effect; identifiers only.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(Ltj;[Ljava/lang/String;Ljava/lang/String;II)I",
+      "originalName": "a",
+      "to": "wrapTextByWidth",
+      "evidence": "Source-purpose review: Wraps text at spaces or hyphens according to measured widths and honors explicit line breaks.",
       "confidence": "reviewed"
     },
     {
@@ -10248,6 +10395,13 @@
       "originalName": "a",
       "to": "paintWidget",
       "evidence": "Source-purpose review: Paints the supplied widget at its origin. The base widget chooses when to call the painter and supplies the render flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.a(Ljava/applet/Applet;I)V",
+      "originalName": "a",
+      "to": "openQuitPage",
+      "evidence": "Source-purpose review: Opens the quit page in the top browser frame using the applet navigation URL.",
       "confidence": "reviewed"
     },
     {
@@ -11609,6 +11763,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wg.b(Z)Z",
+      "originalName": "b",
+      "to": "hasActiveGameConnection",
+      "evidence": "Source-purpose review: Requires an open game socket and a live game session state before sending logout traffic.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wh.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -11996,7 +12157,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-bouncedown-rules.mjs": "2f48a66379a1e9046ebdec2a983954dc4b48f4a3c7642cc7adf3ee7e7b2ad179",
-      "bouncedown-names.json": "70e928408f77d33cfd2d3e7ca00fe6a4cb315ad8f7da1cdca21337afd9300b25",
+      "bouncedown-names.json": "3cac5a987541a2100fcd64de209b3525d53c75f021a5ad686bdd29be56542267",
       "reproduce-bouncedown.mjs": "89c194601fe0f7b85ed7428d5b44c4f17fa7d44a38cd1416f73331078232c08f",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
