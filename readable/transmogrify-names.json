@@ -654,6 +654,36 @@
       "pk",
       "MicrosoftDirectSoundBackend",
       "Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API."
+    ],
+    [
+      "pc",
+      "NamedSpriteLoader",
+      "Loads a sprite from a named archive group and file for the game and menu assets."
+    ],
+    [
+      "vf",
+      "LoadingProgressState",
+      "Updates the loading screen label and progress fraction and holds the progress border style."
+    ],
+    [
+      "rd",
+      "StartupMenuSupport",
+      "Initializes the startup logo intensity table and checks when the account menu can close."
+    ],
+    [
+      "ng",
+      "LoadingCanvasPresenter",
+      "Updates the startup dialog, draws the loading state and presents the raster to the applet canvas."
+    ],
+    [
+      "ha",
+      "AppletHostLookup",
+      "Resolves the active applet for the browser and AWT helpers, using the main applet as a fallback."
+    ],
+    [
+      "gb",
+      "AppletSessionCookieWriter",
+      "Stores the current session and writes it to the appropriately prefixed browser cookie."
     ]
   ],
   "methods": [
@@ -9091,6 +9121,349 @@
       "(Ljava/lang/String;I)Ljava/io/File;",
       "resolveCacheFile",
       "Source-purpose review: Resolves the cache filename using the currently initialized cache namespace and cache ID."
+    ],
+    [
+      "e",
+      "a",
+      "(JB)Ljava/lang/String;",
+      "formatCookieExpiryDate",
+      "Source-purpose review: Formats the timestamp in GMT for a browser cookie expiry."
+    ],
+    [
+      "lj",
+      "a",
+      "(ZLjava/lang/String;Ljava/applet/Applet;)Ljava/lang/String;",
+      "getCookieValue",
+      "Source-purpose review: Returns the value of the cookie whose name matches the requested key."
+    ],
+    [
+      "ol",
+      "a",
+      "(Ljava/applet/Applet;I)V",
+      "reloadAppletPage",
+      "Source-purpose review: Opens the reload page in the current browser frame and preserves the applet query string."
+    ],
+    [
+      "v",
+      "a",
+      "(BLjava/applet/Applet;)V",
+      "openSupportPage",
+      "Source-purpose review: Opens the relative support page in the browser’s top-level frame."
+    ],
+    [
+      "v",
+      "a",
+      "(ILjava/lang/String;Ljava/applet/Applet;)V",
+      "writeAppletSettingsCookie",
+      "Source-purpose review: Writes the launcher settings cookie with the applet’s cookie prefix, host and expiry."
+    ],
+    [
+      "vh",
+      "a",
+      "(Ljava/applet/Applet;I)Z",
+      "isAppletStartupMarkerSet",
+      "Source-purpose review: Checks the browser cookie and applet parameter for the existing startup marker."
+    ],
+    [
+      "wk",
+      "a",
+      "(Ljava/applet/Applet;B)Ljava/lang/String;",
+      "readSavedAppletSettings",
+      "Source-purpose review: Reads the prefixed settings cookie or falls back to the applet’s settings parameter."
+    ],
+    [
+      "ad",
+      "b",
+      "(B[C)Z",
+      "containsNoRestrictedWords",
+      "Source-purpose review: Checks candidate letter sequences in both directions against the restricted-word trie."
+    ],
+    [
+      "ad",
+      "a",
+      "(I[[BZ)Z",
+      "isTerminalWordNode",
+      "Source-purpose review: Tests the node marker for a complete word in the packed trie."
+    ],
+    [
+      "ad",
+      "a",
+      "(IIIII)[Lti;",
+      "createSolidPanelSprites",
+      "Source-purpose review: Creates the nine-part panel sprite array with its two edge colors and optional center fill."
+    ],
+    [
+      "ad",
+      "a",
+      "(Loa;I)V",
+      "readPackedDictionary",
+      "Source-purpose review: Loads the standard and restricted tries and the per-character sampling tables from the dictionary buffer."
+    ],
+    [
+      "ad",
+      "a",
+      "(IIB[[B)I",
+      "findTrieChild",
+      "Source-purpose review: Scans the packed transition list and returns the child index for the requested encoded character."
+    ],
+    [
+      "ad",
+      "a",
+      "([CLjava/util/Random;ZI)V",
+      "generateAllowedLetterSequence",
+      "Source-purpose review: Samples dictionary-weighted characters and retries sequences that contain restricted words."
+    ],
+    [
+      "ad",
+      "a",
+      "(I[CB)I",
+      "longestDictionaryWordLength",
+      "Source-purpose review: Walks from the supplied character position and returns the longest prefix that forms a complete dictionary word."
+    ],
+    [
+      "ad",
+      "a",
+      "(Ljc;IILci;)V",
+      "initializeStartupLogo",
+      "Source-purpose review: Loads the startup animation resources and initializes the render state and animation clock."
+    ],
+    [
+      "j",
+      "a",
+      "(ZII[[II)V",
+      "drawTilesInClipRegions",
+      "Source-purpose review: Draws the requested moving or stationary tiles within each supplied clip rectangle."
+    ],
+    [
+      "nf",
+      "a",
+      "(B[C)V",
+      "generatePlayableLetters",
+      "Source-purpose review: Generates letters until the sequence includes a vowel and each character occurs fewer than four times."
+    ],
+    [
+      "sj",
+      "b",
+      "(B)V",
+      "clearSharedTileResources",
+      "Source-purpose review: Clears the shared tile labels and related resources during shutdown."
+    ],
+    [
+      "sj",
+      "d",
+      "(I)V",
+      "recycleTile",
+      "Source-purpose review: Returns the letter tile to the reusable tile pool."
+    ],
+    [
+      "sj",
+      "a",
+      "(IILjl;)V",
+      "writeAchievementSubmission",
+      "Source-purpose review: Writes the queued achievement submission and finalizes the outbound packet length."
+    ],
+    [
+      "sj",
+      "e",
+      "(I)Z",
+      "isMasterIndexReady",
+      "Source-purpose review: Checks whether the shared archive master index has loaded."
+    ],
+    [
+      "pc",
+      "a",
+      "(ZLig;B)I",
+      "pollAccountMenuActions",
+      "Source-purpose review: Polls the account menu for the next action using the supplied client state."
+    ],
+    [
+      "pc",
+      "a",
+      "(I)V",
+      "closeGameConnection",
+      "Source-purpose review: Closes the current game socket and clears its shared reference."
+    ],
+    [
+      "pc",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lci;I)Lti;",
+      "loadSpriteByName",
+      "Source-purpose review: Resolves the archive group and file names and loads their sprite."
+    ],
+    [
+      "pc",
+      "b",
+      "(I)Z",
+      "pollKeyEvent",
+      "Source-purpose review: Consumes the next queued key and exposes its code and character for the current frame."
+    ],
+    [
+      "vf",
+      "a",
+      "(BFLjava/lang/String;)V",
+      "setLoadingProgress",
+      "Source-purpose review: Stores the loading label and progress fraction for the next paint."
+    ],
+    [
+      "vf",
+      "a",
+      "(Lpg;III)V",
+      "setProgressDialogBorder",
+      "Source-purpose review: Stores the progress dialog border and its horizontal and vertical padding."
+    ],
+    [
+      "vf",
+      "a",
+      "(Z)V",
+      "clearLoadingProgressResources",
+      "Source-purpose review: Releases the shared sprite and loading state resources during shutdown."
+    ],
+    [
+      "vf",
+      "b",
+      "(Z)V",
+      "clearRasterFaceBucketCounts",
+      "Source-purpose review: Zeroes the shared face bucket count array before the next model draw."
+    ],
+    [
+      "ee",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/String;Lci;Ljava/lang/String;)Ljava/lang/String;",
+      "formatArchiveLoadingStatus",
+      "Source-purpose review: Returns the fallback loading label or reports the named resource group load percentage."
+    ],
+    [
+      "kl",
+      "a",
+      "(IIIIIIIIIBIIIIII)V",
+      "drawShadedTriangle",
+      "Source-purpose review: Orders the triangle vertices before sending the interpolated vertex color and coordinates to the software rasterizer."
+    ],
+    [
+      "kl",
+      "a",
+      "(I)V",
+      "clearSharedClientReferences",
+      "Source-purpose review: Clears the shared client references during shutdown."
+    ],
+    [
+      "kl",
+      "a",
+      "(IILfe;III)Ljava/awt/Frame;",
+      "enterFullscreenDisplayMode",
+      "Source-purpose review: Selects a supported display mode and requests the host fullscreen frame."
+    ],
+    [
+      "kl",
+      "a",
+      "(Lci;BLjava/lang/String;Ljava/lang/String;)[Lti;",
+      "loadSpriteFramesByName",
+      "Source-purpose review: Resolves the named archive group and file and loads the corresponding sprite frames."
+    ],
+    [
+      "kl",
+      "b",
+      "(ILci;)[Lad;",
+      "loadWordDictionaries",
+      "Source-purpose review: Reads the dictionary index and populates the packed dictionary for each language."
+    ],
+    [
+      "rd",
+      "a",
+      "(Z)V",
+      "initializeLogoRasterization",
+      "Source-purpose review: Sets the startup logo projection shift and prepares the intensity conversion table."
+    ],
+    [
+      "rd",
+      "a",
+      "(Ljava/lang/String;Z)V",
+      "startLoginWithSelectedName",
+      "Source-purpose review: Stores the selected name and opens the corresponding login progress view."
+    ],
+    [
+      "rd",
+      "b",
+      "(I)Z",
+      "shouldKeepAccountMenuOpen",
+      "Source-purpose review: Checks the loading stage and unread-message state to determine whether to keep the account menu open."
+    ],
+    [
+      "ng",
+      "a",
+      "(ZLjava/awt/Canvas;)V",
+      "paintLoadingScreen",
+      "Source-purpose review: Updates the loading dialog as needed and presents the raster to the applet canvas."
+    ],
+    [
+      "ha",
+      "b",
+      "(I)Ljava/applet/Applet;",
+      "getActiveApplet",
+      "Source-purpose review: Returns the selected applet or the main applet fallback."
+    ],
+    [
+      "gb",
+      "a",
+      "(Ljava/applet/Applet;BLjava/lang/String;)V",
+      "writeAppletSessionCookie",
+      "Source-purpose review: Writes the prefixed browser session cookie and refreshes the applet session state."
+    ],
+    [
+      "gb",
+      "a",
+      "(ILjava/lang/CharSequence;)I",
+      "hashCp1252Text",
+      "Source-purpose review: Computes the string hash using the CP1252 byte value for each character."
+    ],
+    [
+      "gb",
+      "a",
+      "(Lfe;B)[Lnb;",
+      "listFullscreenDisplayModes",
+      "Source-purpose review: Requests the available fullscreen display modes and packs their dimensions, depth and refresh rate into mode entries."
+    ],
+    [
+      "gb",
+      "a",
+      "(IILjava/lang/String;)V",
+      "showLoginFailure",
+      "Source-purpose review: Updates the login form and reports the selected failure message for the server response code."
+    ],
+    [
+      "gb",
+      "a",
+      "(B)V",
+      "queueBrowserPacketAction",
+      "Source-purpose review: Queues the client action that handles the applet browser destination packet."
+    ],
+    [
+      "gb",
+      "a",
+      "(Loa;Z)V",
+      "appendCachedClientSeed",
+      "Source-purpose review: Reads the cached client seed and appends its 24 bytes to the supplied buffer."
+    ],
+    [
+      "el",
+      "b",
+      "(I)V",
+      "resetFrameTimingAndInputHistory",
+      "Source-purpose review: Resets the frame clock and clears the stored frame and input timestamps."
+    ],
+    [
+      "el",
+      "a",
+      "(IBLjava/lang/String;[Ljava/lang/String;)V",
+      "handleAccountServiceResponse",
+      "Source-purpose review: Routes account service result codes to the name suggestions, failure or success view."
+    ],
+    [
+      "el",
+      "a",
+      "(I)Z",
+      "isRegistrationEmailOptInEnabled",
+      "Source-purpose review: Returns whether the account registration form selected email updates."
     ]
   ],
   "fields": [

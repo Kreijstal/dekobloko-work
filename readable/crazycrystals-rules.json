@@ -1893,6 +1893,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ah.a(ILjava/lang/String;Ljava/applet/Applet;)V",
+      "originalName": "a",
+      "to": "writeAppletSettingsCookie",
+      "evidence": "Source-purpose review: Writes the launcher settings cookie with the applet’s cookie prefix, host and expiry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ah.a(ZLjava/applet/Applet;Ljava/lang/String;)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getCookieValue",
+      "evidence": "Source-purpose review: Returns the value of the cookie whose name matches the requested key.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ah.a([BZI)V",
       "originalName": "a",
       "to": "finishDigest",
@@ -2684,6 +2698,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:d.a(Ljava/applet/Applet;BLjava/lang/String;)V",
+      "originalName": "a",
+      "to": "writeAppletSessionCookie",
+      "evidence": "Source-purpose review: Writes or expires the launcher’s session cookie using the applet’s cookie prefix and host.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:da.a(ZZ)I",
       "originalName": "a",
       "to": "updateMembershipSlides",
@@ -3031,6 +3052,13 @@
       "originalName": "a",
       "to": "encodeCp1252Character",
       "evidence": "Source-purpose review: Encodes a UTF-16 code unit as a signed CP1252 byte for text hashes and byte-indexed glyph lookup. Crazy Crystals reads the game flag and branches on int 17176. The alternate branch clears field_a before any mapping. Retain all duplicated decisions and local lifetimes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dg.a(ZI)V",
+      "originalName": "a",
+      "to": "setTargetFrameRate",
+      "evidence": "Source-purpose review: Sets the frame interval in nanoseconds from the requested frames per second.",
       "confidence": "reviewed"
     },
     {
@@ -7192,6 +7220,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mf.a(Ljava/applet/Applet;I)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "readSavedAppletSettings",
+      "evidence": "Source-purpose review: Reads the prefixed settings cookie or falls back to the applet’s settings parameter.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mf.b(B)I",
       "originalName": "b",
       "to": "getProgressPercent",
@@ -9040,6 +9075,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(ILjava/applet/Applet;)V",
+      "originalName": "a",
+      "to": "reloadAppletPage",
+      "evidence": "Source-purpose review: Opens the reload page in the current browser frame and preserves the applet query string.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qf.e(B)V",
       "originalName": "e",
       "to": "clearDeclaredStaticReferences",
@@ -9821,6 +9863,13 @@
       "originalName": "a",
       "to": "copyBytes",
       "evidence": "Complete same-length allocation/copy wrapper and underlying byte-copy implementation reviewed. Wrapper false boolean guard returns null before checking input. Extraction wrong guard clears String before null/type checks. Clone arithmetic precedes length/allocation. Preserve original allocation/guard/exception ordering and byte identity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sm.a(JB)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatCookieExpiryDate",
+      "evidence": "Source-purpose review: Formats the timestamp in GMT for a browser cookie expiry.",
       "confidence": "reviewed"
     },
     {
@@ -10930,6 +10979,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vn.a(Ljava/applet/Applet;B)V",
+      "originalName": "a",
+      "to": "openSupportPage",
+      "evidence": "Source-purpose review: Opens the relative support page in the browser’s top-level frame.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vn.c(I)V",
       "originalName": "c",
       "to": "clearStaticReferences",
@@ -11548,7 +11604,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-crazycrystals-rules.mjs": "53fc8845bc15628f5f09948271dc7c15e829375009e924a68e220f175e8a3a65",
-      "crazycrystals-names.json": "fa59ba3d6d154f2877b854bd57de7b0093bfa4ae1b726a58afe06a4a147a4c10",
+      "crazycrystals-names.json": "ea356aa142aa50b025029c5b2edd1e0ea33fdbc911119954874f3e26cfd896e8",
       "reproduce-crazycrystals.mjs": "c436bdc5e8146e9c16d3dfc08e0152874a520d245840468c38a313fe58094a1c",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "game-export.mjs": "1878ebe8e0a08f4571439a303871ce38714994ea4cef817184aafb0ce78894c7",
