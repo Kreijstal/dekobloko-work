@@ -2243,6 +2243,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ae.a(Ljava/applet/Applet;B)V",
+      "originalName": "a",
+      "to": "setAppletStartupMarker",
+      "evidence": "Source-purpose review: Writes the existing launcher startup marker through the applet cookie helper.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ae.d(B)V",
       "originalName": "d",
       "to": "clearStaticReferences",
@@ -4378,10 +4385,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ga.a(BC)C",
+      "originalName": "a",
+      "to": "normalizeAccountNameCharacter",
+      "evidence": "Source-purpose review: Canonicalizes account-name separators, letter case and supported accented characters.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ga.a(I)V",
       "originalName": "a",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 1 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ga.a(ZLjava/lang/CharSequence;ZI)I",
+      "originalName": "a",
+      "to": "parseIntInRadix",
+      "evidence": "Source-purpose review: Reads a signed integer in the requested radix and throws a format error for invalid digits, missing digits or overflow.",
       "confidence": "reviewed"
     },
     {
@@ -5505,6 +5526,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ij.a(ZILjava/lang/CharSequence;I)Z",
+      "originalName": "a",
+      "to": "canParseIntInRadix",
+      "evidence": "Source-purpose review: Tests whether the text is a signed integer in the requested radix and fits in an int.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ij.b(BLjava/lang/String;)Z",
       "originalName": "b",
       "to": "containsEmailComponent",
@@ -6408,6 +6436,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kp.a(BJ)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "decodeBase37DisplayName",
+      "evidence": "Source-purpose review: Decodes a base-37 name to display text and restores word capitalization.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:l.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -7182,6 +7217,13 @@
       "originalName": "$cfr$sneakyThrow",
       "to": "throwUnchecked",
       "evidence": "Complete declaration/body verified against exact source-reviewed private static<T extends Throwable> RuntimeException helper with throws T and body throw(T)throwable. Preserve generic exception signature, original Throwable identity, null behavior, annotation and every explicit type argument/call site; do not wrap or convert checked exceptions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mm.a(Ljava/lang/CharSequence;B)J",
+      "originalName": "a",
+      "to": "encodeBase37AccountName",
+      "evidence": "Source-purpose review: Encodes account-name characters as base-37 digits and removes trailing zero digits.",
       "confidence": "reviewed"
     },
     {
@@ -9138,6 +9180,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ro.a(BLla;Lla;Lla;)Z",
+      "originalName": "a",
+      "to": "areStartupUiAssetsReady",
+      "evidence": "Source-purpose review: Checks whether both common UI archive groups and the button artwork are ready before startup advances.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ro.g(B)V",
       "originalName": "g",
       "to": "resetStaticState",
@@ -9198,6 +9247,13 @@
       "originalName": "a",
       "to": "handleKey",
       "evidence": "Source-purpose review: Handles a key code or typed character in the receiving widget using the caller’s root widget for focus handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sc.a(ILjava/awt/Color;ZBLjava/lang/String;)V",
+      "originalName": "a",
+      "to": "drawStartupProgressBar",
+      "evidence": "Source-purpose review: Draws the colored startup progress bar and its label to the applet canvas.",
       "confidence": "reviewed"
     },
     {
@@ -11359,7 +11415,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "fc8d1d7a627b6e948afcf443091c36efe06a5686bc229768c96ae497533dfb29",
+      "torquing-names.json": "d946a7a1c60f6529bd49b2deeee1040efe6894c139d67cb7351553b078f49535",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
