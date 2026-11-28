@@ -6194,6 +6194,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:dj",
+      "originalName": "dj",
+      "to": "ViewportResizeListener",
+      "evidence": "Receives resize requests from the viewport sizing controller.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:dk",
       "originalName": "dk",
       "to": "DiskCacheWorker",
@@ -6261,6 +6268,13 @@
       "originalName": "ed",
       "to": "OpenGlTexture2D",
       "evidence": "OpenGlTexture constructed with target 3553 (GL_TEXTURE_2D) implementing HardwareTexture2D; uploads with glTexSubImage2D.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ef",
+      "originalName": "ef",
+      "to": "ViewportSizingController",
+      "evidence": "Owns the requested and active viewport dimensions and applies adaptive resizing through the viewport callback.",
       "confidence": "reviewed"
     },
     {
@@ -13768,6 +13782,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dj.a(IZI)V",
+      "originalName": "a",
+      "to": "resizeViewport",
+      "evidence": "Source-purpose review: Declares the callback that receives viewport resize requests from the sizing controller.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dk.a(B)V",
       "originalName": "a",
       "to": "shutdown",
@@ -14122,6 +14143,48 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 3 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 079dcf414c3473c370617e1a89d9f7acb86198ca7b40e73c1c65a103d0348888.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ef.a(B)V",
+      "originalName": "a",
+      "to": "applyAdaptiveSize",
+      "evidence": "Source-purpose review: Applies the configured viewport bounds and aspect ratio and requests a resize when the dimensions change.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ef.a(III)V",
+      "originalName": "a",
+      "to": "setRequestedSize",
+      "evidence": "Source-purpose review: Stores the requested viewport width and height for the next resize.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ef.a(Z)Z",
+      "originalName": "a",
+      "to": "canUseAdaptiveSize",
+      "evidence": "Source-purpose review: Checks the heap and client mode conditions for adaptive viewport sizing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ef.b(B)Lhj;",
+      "originalName": "b",
+      "to": "enterFullscreen",
+      "evidence": "Source-purpose review: Saves the current viewport dimensions, requests fullscreen dimensions, and restores the saved size if canvas creation fails.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ef.b(I)V",
+      "originalName": "b",
+      "to": "updateViewport",
+      "evidence": "Source-purpose review: Updates the windowed viewport, choosing adaptive sizing or restoring the configured fixed dimensions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ef.c(I)V",
+      "originalName": "c",
+      "to": "restoreWindowedSize",
+      "evidence": "Source-purpose review: Requests the viewport dimensions saved before fullscreen entry.",
       "confidence": "reviewed"
     },
     {
@@ -31515,7 +31578,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-aceofskies-rules.mjs": "f144b046334021de717312bcc4655ec2e74a95a9df7e13f2aeb66eacf195148a",
-      "aceofskies-names.json": "6b21982c27eadfbe4b36f06add1ef676c85b6b7074a9f93e7f4e73545f87ded8",
+      "aceofskies-names.json": "ca7d6b9db684e027910a2c18c01edd06c37cffdabe76c7e8418714d8fc141b25",
       "reproduce-aceofskies.mjs": "52beddb283ae2c5e91461d2e696de92b83b07de1f5db1491c26999469bda4599",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "tests/test-aceofskies-core.mjs": "411552405573a5228962211d3e8ee1d080550c058b6e2505f5ccd939b2122427",
