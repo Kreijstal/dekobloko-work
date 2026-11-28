@@ -304,6 +304,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:bm",
+      "originalName": "bm",
+      "to": "AwtCursorController",
+      "evidence": "Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:c",
       "originalName": "c",
       "to": "ArchiveSourceManager",
@@ -836,6 +843,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:oc",
+      "originalName": "oc",
+      "to": "MicrosoftDirectSoundBackend",
+      "evidence": "Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:oe",
       "originalName": "oe",
       "to": "ViewportSizingController",
@@ -1015,6 +1029,13 @@
       "originalName": "sb",
       "to": "RichTextLayout",
       "evidence": "Concrete text layout that wraps and aligns formatted text with the selected bitmap font, caches its inputs, and records per-line caret positions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:se",
+      "originalName": "se",
+      "to": "AwtFullscreenDisplay",
+      "evidence": "Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen.",
       "confidence": "reviewed"
     },
     {
@@ -6429,6 +6450,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:oe.a(B)V",
+      "originalName": "a",
+      "to": "resetFrameTiming",
+      "evidence": "Source-purpose review: Resets the game clock, clears both 32-frame timestamp histories and zeros the timing counter.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:oe.a(I)V",
       "originalName": "a",
       "to": "applyAdaptiveSize",
@@ -6440,6 +6468,13 @@
       "originalName": "a",
       "to": "setRequestedSize",
       "evidence": "Source-purpose review: Stores the requested viewport width and height for the next resize.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oe.a(Lm;IB)V",
+      "originalName": "a",
+      "to": "writePlayerStatsRequest",
+      "evidence": "Source-purpose review: Writes the service opcode followed by the ID and second byte from a pending player statistics request. The reply handler matches the ID to the same queue and reads its results.",
       "confidence": "reviewed"
     },
     {
@@ -6461,6 +6496,13 @@
       "originalName": "d",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 2 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oe.e(I)V",
+      "originalName": "e",
+      "to": "restoreWindowedSize",
+      "evidence": "Source-purpose review: On fullscreen exit calls the resize listener with the saved windowed dimensions.",
       "confidence": "reviewed"
     },
     {
@@ -7546,6 +7588,13 @@
       "originalName": "$cfr$sneakyThrow",
       "to": "throwUnchecked",
       "evidence": "Complete declaration/body verified against exact source-reviewed private static<T extends Throwable> RuntimeException helper with throws T and body throw(T)throwable. Preserve generic exception signature, original Throwable identity, null behavior, annotation and every explicit type argument/call site; do not wrap or convert checked exceptions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:se.a(ILjava/awt/Frame;)V",
+      "originalName": "a",
+      "to": "setFullscreenWindow",
+      "evidence": "Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit.",
       "confidence": "reviewed"
     },
     {
@@ -9294,7 +9343,7 @@
   ],
   "classNameLiterals": {
     "policy": "direct-owned-class-for-name",
-    "expectedEdits": 2
+    "expectedEdits": 11
   },
   "labels": {
     "policy": "lexical-targets",
@@ -9308,7 +9357,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-monkeypuzzle2-rules.mjs": "a154933fc70d5d77c29762fb11f9501883dedcb625fc9fbb629e20e15db5bc32",
-      "monkeypuzzle2-names.json": "39c8132bf79a99efe22a2f8df1355daf12f6704ece61219c0b14eb5b309407d9",
+      "monkeypuzzle2-names.json": "059581557ca35acc9810f2388c8eebd646bf5aa716953fe6157f73ddeb3c2b2a",
       "reproduce-monkeypuzzle2.mjs": "e80c78fab2aa134de669a604ee7bc1d540df41c2a2d8e81e346e709c4914c594",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

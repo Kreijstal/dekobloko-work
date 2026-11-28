@@ -395,6 +395,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:eh",
+      "originalName": "eh",
+      "to": "AwtFullscreenDisplay",
+      "evidence": "Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ei",
       "originalName": "ei",
       "to": "MidiPcmStream",
@@ -549,6 +556,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:he",
+      "originalName": "he",
+      "to": "MicrosoftDirectSoundBackend",
+      "evidence": "Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hk",
       "originalName": "hk",
       "to": "VorbisSample",
@@ -588,6 +602,13 @@
       "originalName": "ie",
       "to": "RawPcmStream",
       "evidence": "Signed-byte PCM sample playback stream with retained fixed-point sample position/step,loop boundaries/count and ping-pong state,target/current mono and stereo gains,and gain ramps. Both original private constructors retain the sample and loop metadata,set full-width speed/volume and supplied or8192 pan,zero position and recompute gains in original order. Reviewed constructor SHA256s 2d9f99f03d79dd13469b5fe446f9b99d90dea6b74c53d87e5d54c9d42ba934fc,a340d32915371984886bf24e155ddae2c268993784391ef0a2501c7cbf15da0f. Naming only. Complete owning PCM API and directly supporting bodies,all91 candidate constructor bodies and independent selected native/class-name-literal scans reviewed. Preserve original fields and default/declaration state,constructor chaining,all JVM widths/domains,guards,literals,overflow,FP/casts,aliases,partial writes,allocation/call/exception ordering,visibility/modifiers and native/override binding identities. No intentional literal/native edits or whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ig",
+      "originalName": "ig",
+      "to": "AwtCursorController",
+      "evidence": "Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors.",
       "confidence": "reviewed"
     },
     {
@@ -3556,6 +3577,13 @@
       "originalName": "$cfr$sneakyThrow",
       "to": "throwUnchecked",
       "evidence": "Complete declaration/body verified against exact source-reviewed private static<T extends Throwable> RuntimeException helper with throws T and body throw(T)throwable. Preserve generic exception signature, original Throwable identity, null behavior, annotation and every explicit type argument/call site; do not wrap or convert checked exceptions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eh.a(ILjava/awt/Frame;)V",
+      "originalName": "a",
+      "to": "setFullscreenWindow",
+      "evidence": "Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit.",
       "confidence": "reviewed"
     },
     {
@@ -9348,6 +9376,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:va.a(IIIIIBI[II)Lbh;",
+      "originalName": "a",
+      "to": "queueLeaderboardSubmission",
+      "evidence": "Source-purpose review: Creates a leaderboard submission from the payload values, adds it to the pending queue and starts sending it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:va.b(B)V",
+      "originalName": "b",
+      "to": "clearViewportStaticReferences",
+      "evidence": "Source-purpose review: Invoked from the game teardown and clears four class-owned shared references.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:va.b(I)Lvb;",
       "originalName": "b",
       "to": "enterFullscreen",
@@ -9959,7 +10001,7 @@
   ],
   "classNameLiterals": {
     "policy": "direct-owned-class-for-name",
-    "expectedEdits": 2
+    "expectedEdits": 11
   },
   "labels": {
     "policy": "lexical-targets",
@@ -9973,7 +10015,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-fleacircus-rules.mjs": "3571dfc1819af06339a362abfbbea0548fcee4d30cc87325631cf51df11ca831",
-      "fleacircus-names.json": "90efe3f563f715a644eb7274a56b6c383fd69430bb787288cf6e3a48f054329f",
+      "fleacircus-names.json": "98834253b620599dd48cf5277aec26b7d383abbea64723d82f17a220fa032351",
       "reproduce-fleacircus.mjs": "f9b33bab5d0ce8492e00e3654e2ea6dd17c6e6fa2ad9d811f295323e567ca043",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

@@ -472,6 +472,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ff",
+      "originalName": "ff",
+      "to": "AwtFullscreenDisplay",
+      "evidence": "Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:fj",
       "originalName": "fj",
       "to": "UiWidget",
@@ -700,6 +707,13 @@
       "originalName": "jl",
       "to": "DualLinkNode",
       "evidence": "Same shared role as Ace DualLinkNode: IntrusiveNode with an independent secondary key/link pair and secondary-only unlink.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:jm",
+      "originalName": "jm",
+      "to": "AwtCursorController",
+      "evidence": "Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors.",
       "confidence": "reviewed"
     },
     {
@@ -1120,6 +1134,13 @@
       "originalName": "rb",
       "to": "AwtRasterBuffer",
       "evidence": "Abstract AWT raster buffer with exactly four instance fields:two dimension ints,int pixel array,and Image. Declares initialization/drawing operations implemented by ImageProducer and BufferedImage subclasses,and a final method installing its pixels/dimensions as the software raster target. Entire class source and instance/static member context reviewed;all616class-use spans inventoried and70representative contexts read. Preserve modifiers,implicit constructor/default state,all unrelated statics/field names,full primitive domains/guards/aliases/allocation/exception order and native/override bindings.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:re",
+      "originalName": "re",
+      "to": "MicrosoftDirectSoundBackend",
+      "evidence": "Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API.",
       "confidence": "reviewed"
     },
     {
@@ -3759,6 +3780,13 @@
       "originalName": "$cfr$sneakyThrow",
       "to": "throwUnchecked",
       "evidence": "Complete declaration/body verified against exact source-reviewed private static<T extends Throwable> RuntimeException helper with throws T and body throw(T)throwable. Preserve generic exception signature, original Throwable identity, null behavior, annotation and every explicit type argument/call site; do not wrap or convert checked exceptions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ff.a(BLjava/awt/Frame;)V",
+      "originalName": "a",
+      "to": "setFullscreenWindow",
+      "evidence": "Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit.",
       "confidence": "reviewed"
     },
     {
@@ -12652,6 +12680,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wi.a(II)V",
+      "originalName": "a",
+      "to": "resendPendingServiceRequests",
+      "evidence": "Source-purpose review: On service connection setup, walks two pending queues and emits a request packet for each entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wi.a(Z)Z",
+      "originalName": "a",
+      "to": "hasReadyReflectionCheck",
+      "evidence": "Source-purpose review: Tests the head reflection check and returns false while any field or method lookup is still pending.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wi.b(B)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -12670,6 +12712,13 @@
       "originalName": "c",
       "to": "applyAdaptiveSize",
       "evidence": "Source-purpose review: Applies the configured viewport bounds and aspect ratio and requests a resize when the dimensions change.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wi.c(I)Ljava/lang/String;",
+      "originalName": "c",
+      "to": "getActiveLoginName",
+      "evidence": "Source-purpose review: Selects the current name for the active login mode and passes it to credential handling.",
       "confidence": "reviewed"
     },
     {
@@ -12794,7 +12843,7 @@
   ],
   "classNameLiterals": {
     "policy": "direct-owned-class-for-name",
-    "expectedEdits": 2
+    "expectedEdits": 11
   },
   "labels": {
     "policy": "lexical-targets",
@@ -12808,7 +12857,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-confined-rules.mjs": "a08806d13e3259a5e4a49e9de85dc6561b20a6ffc335a49925ea5169596b7ee2",
-      "confined-names.json": "35c1b405bb05aa2ec444555077f53f25136193b272b91cf317bfa0fbc12da255",
+      "confined-names.json": "5c9c042cad5e0e64ec8f61a30cc7855798686c591e84b962c23fe2494fe31c78",
       "reproduce-confined.mjs": "9b3831fbe343e76865b33804d8980f36e4b2b1bbbf79b4539c6903b6f9ec7e92",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

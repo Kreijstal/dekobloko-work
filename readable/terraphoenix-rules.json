@@ -1494,6 +1494,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:lc",
+      "originalName": "lc",
+      "to": "MicrosoftDirectSoundBackend",
+      "evidence": "Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ld",
       "originalName": "ld",
       "to": "TextLayout",
@@ -1900,6 +1907,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ti",
+      "originalName": "ti",
+      "to": "AwtFullscreenDisplay",
+      "evidence": "Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:tj",
       "originalName": "tj",
       "to": "AccountCreationResultPanel",
@@ -1925,6 +1939,13 @@
       "originalName": "ua",
       "to": "SectorCacheStore",
       "evidence": "Source-purpose review: Sector-chain archive store binds archive index,data file,index file and entry-length limit. Six-byte index records point into520-byte sectors;small keys use8-byte headers/512payload and large keys10-byte headers/510payload. All constructor/read/write/chain-writer/toString bodies and construction/call contexts reviewed. Preserve index-before-payload writes,shared scratch buffer,original512next-link test even for510payload,EOF/IOException and guard paths,int multiplication-before-longcast and exact partial effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ub",
+      "originalName": "ub",
+      "to": "AwtCursorController",
+      "evidence": "Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors.",
       "confidence": "reviewed"
     },
     {
@@ -8473,10 +8494,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pj.a(BZIII)V",
+      "originalName": "a",
+      "to": "blendRasterPixel",
+      "evidence": "Source-purpose review: Alpha-blends a supplied RGB color with the current pixel and writes the combined color back into the raster.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pj.a(I)V",
       "originalName": "a",
       "to": "restoreWindowedSize",
       "evidence": "Source-purpose review: Requests the viewport dimensions saved before fullscreen entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pj.a(ILjava/lang/String;)Loa;",
+      "originalName": "a",
+      "to": "validateEmailDomainLabel",
+      "evidence": "Source-purpose review: Checks for an empty or oversized email domain label and rejects a leading or trailing hyphen or an unsupported character.",
       "confidence": "reviewed"
     },
     {
@@ -9709,6 +9744,13 @@
       "originalName": "$cfr$sneakyThrow",
       "to": "throwUnchecked",
       "evidence": "Complete declaration/body verified against exact source-reviewed private static<T extends Throwable> RuntimeException helper with throws T and body throw(T)throwable. Preserve generic exception signature, original Throwable identity, null behavior, annotation and every explicit type argument/call site; do not wrap or convert checked exceptions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.a(Ljava/awt/Frame;I)V",
+      "originalName": "a",
+      "to": "setFullscreenWindow",
+      "evidence": "Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit.",
       "confidence": "reviewed"
     },
     {
@@ -11373,7 +11415,7 @@
   ],
   "classNameLiterals": {
     "policy": "direct-owned-class-for-name",
-    "expectedEdits": 2
+    "expectedEdits": 11
   },
   "labels": {
     "policy": "lexical-targets",
@@ -11387,7 +11429,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-terraphoenix-rules.mjs": "2b9ef0307d7e8ad8295f9a6d9e8e1d74cc01f0b1d1f8bbcad95b45bfce2e3b38",
-      "terraphoenix-names.json": "7c1b65ee0d049590657931b125575c49c5e266cfc63be85a98f24a8aca6ec398",
+      "terraphoenix-names.json": "23501bff17093e744bbfbd54e87a414e4b84746ed43d73d24cc0a63abbbf449b",
       "reproduce-terraphoenix.mjs": "26ebcd63f823ab4b28fe91b15329343bbc2ebca2f78d4652cffe0e8f8baf425a",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

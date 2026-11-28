@@ -166,7 +166,10 @@
     ["wj","IndexedSprite","Stores the indexed pixels and palette and draws the image into the clipped raster."],
     ["wi","IndexedSpriteState","Holds the indexed sprite dimensions and offsets and declares the two drawing operations."],
     ["oa","ViewportSizingController","Owns the requested and active viewport dimensions and applies adaptive resizing through the viewport callback."],
-    ["op","ViewportResizeListener","Receives resize requests from the viewport sizing controller."]
+    ["op","ViewportResizeListener","Receives resize requests from the viewport sizing controller."],
+    ["bg","AwtFullscreenDisplay","Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen."],
+    ["up","AwtCursorController","Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors."],
+    ["ki","MicrosoftDirectSoundBackend","Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API."]
   ],
   "methods": [
     ["aa","a","(I)V","clearStaticReferences","Complete cleanup statement proof reviewed: 3 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 860a6640a0040623dc715c9df38faebec011d486fd06448cd3bee8ff33ccce22."],
@@ -1567,7 +1570,9 @@
     ["oa","b","(Z)Z","canUseAdaptiveSize","Source-purpose review: Checks the heap and client mode conditions for adaptive viewport sizing."],
     ["oa","a","(Z)V","updateViewport","Source-purpose review: Updates the windowed viewport, choosing adaptive sizing or restoring the configured fixed dimensions."],
     ["oa","a","(IBI)V","setRequestedSize","Source-purpose review: Stores the requested viewport width and height for the next resize."],
-    ["op","a","(III)V","resizeViewport","Source-purpose review: Declares the callback that receives viewport resize requests from the sizing controller."]
+    ["op","a","(III)V","resizeViewport","Source-purpose review: Declares the callback that receives viewport resize requests from the sizing controller."],
+    ["oa","a","(B)V","restoreWindowedSize","Source-purpose review: Passes the saved width and height to the resize callback when switching out of fullscreen."],
+    ["bg","a","(Ljava/awt/Frame;I)V","setFullscreenWindow","Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit."]
   ],
   "fields": [
     ["ng","field_h","[B","payload","Constructors and every owned I/O body reviewed: caller array or allocated pooled byte array is backing payload. Preserve array identity and all references."],

@@ -164,7 +164,10 @@
     ["qn","HighscoresRequest","An intrusive queued request that retains completion state plus player names, ranking values, and identifiers."],
     ["ld","IndexedSpriteState","Holds the indexed sprite dimensions and offsets and declares the two drawing operations."],
     ["wi","ViewportSizingController","Owns the requested and active viewport dimensions and applies adaptive resizing through the viewport callback."],
-    ["bb","ViewportResizeListener","Receives resize requests from the viewport sizing controller."]
+    ["bb","ViewportResizeListener","Receives resize requests from the viewport sizing controller."],
+    ["ff","AwtFullscreenDisplay","Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen."],
+    ["jm","AwtCursorController","Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors."],
+    ["re","MicrosoftDirectSoundBackend","Constructs Microsoft DirectSound channel buffer and cursor descriptors through the legacy platform API."]
   ],
   "methods": [
     ["aa","a","(I)V","clearStaticReferences","Complete cleanup statement proof reviewed: 2 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 949d6acc48a1e275445afcf06af37fb725624f34709abfad7c1ac71fbcd54636."],
@@ -1758,7 +1761,11 @@
     ["wi","a","(IBI)V","setRequestedSize","Source-purpose review: Stores the requested viewport width and height for the next resize."],
     ["wi","a","(I)Lgj;","enterFullscreen","Source-purpose review: Saves the current viewport dimensions, requests fullscreen dimensions, and restores the saved size if canvas creation fails."],
     ["wi","a","(B)V","restoreWindowedSize","Source-purpose review: Requests the viewport dimensions saved before fullscreen entry."],
-    ["bb","a","(III)V","resizeViewport","Source-purpose review: Declares the callback that receives viewport resize requests from the sizing controller."]
+    ["bb","a","(III)V","resizeViewport","Source-purpose review: Declares the callback that receives viewport resize requests from the sizing controller."],
+    ["wi","c","(I)Ljava/lang/String;","getActiveLoginName","Source-purpose review: Selects the current name for the active login mode and passes it to credential handling."],
+    ["wi","a","(II)V","resendPendingServiceRequests","Source-purpose review: On service connection setup, walks two pending queues and emits a request packet for each entry."],
+    ["wi","a","(Z)Z","hasReadyReflectionCheck","Source-purpose review: Tests the head reflection check and returns false while any field or method lookup is still pending."],
+    ["ff","a","(BLjava/awt/Frame;)V","setFullscreenWindow","Source-purpose review: Assigns the native AWT fullscreen window and clears it on fullscreen exit."]
   ],
   "fields": [
     ["kg","field_m","[B","payload","Constructors and every owned I/O body reviewed: caller array or allocated pooled byte array is backing payload. Preserve array identity and all references."],
