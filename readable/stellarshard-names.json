@@ -664,6 +664,61 @@
       "wa",
       "WeightedObjectCache",
       "Stores entries by long key and maintains a second queue for recency-based eviction."
+    ],
+    [
+      "bk",
+      "AccountNameValidationResult",
+      "Retains the requested account identifier and whether a completed validation response accepts it."
+    ],
+    [
+      "ff",
+      "AlternateBase37LoginCredentials",
+      "Inherits the name-encoded login payload and returns the alternate credential opcode token."
+    ],
+    [
+      "gj",
+      "ObjectCacheEntry",
+      "Defines the weighted entry interface used by the object cache, including the value and reference kind."
+    ],
+    [
+      "hc",
+      "WidgetThemeAndTooltipStyle",
+      "Builds the client widget theme and draws either wrapped or single-line tooltips."
+    ],
+    [
+      "hf",
+      "EmailLoginCredentials",
+      "Stores the textual identifier and password serialized by the email login variant."
+    ],
+    [
+      "ld",
+      "StrongObjectCacheEntry",
+      "Keeps a strong reference to its cached object and reports that the reference is not soft."
+    ],
+    [
+      "n",
+      "StartupLogoMesh",
+      "Stores the logo mesh vertices and faces and computes their transformed bounds."
+    ],
+    [
+      "nh",
+      "Base37LoginCredentials",
+      "Serializes the encoded name as a long and the associated account password as a string."
+    ],
+    [
+      "sk",
+      "LoginCredentials",
+      "Defines the shared credential kind and packet serialization interface."
+    ],
+    [
+      "tc",
+      "StatefulSpriteWidgetRenderer",
+      "Resolves state-specific appearance values and renders the resulting sprite-backed style."
+    ],
+    [
+      "ua",
+      "LoginCredentialKind",
+      "Represents the numeric credential discriminator used in login headers."
     ]
   ],
   "methods": [
@@ -8996,6 +9051,405 @@
       "(JB)V",
       "remove",
       "Source-purpose review: Finds and removes the entry stored under the supplied key."
+    ],
+    [
+      "bk",
+      "a",
+      "(ILjava/lang/String;ZLjava/lang/String;)V",
+      "showLoginDialogWithCredentials",
+      "Source-purpose review: Stores the account name and password then shows the login dialog."
+    ],
+    [
+      "bk",
+      "a",
+      "(IZILka;I)V",
+      "writeUpdateServerHandshake",
+      "Source-purpose review: Writes the fixed update opcode and the supplied version and mode fields."
+    ],
+    [
+      "bk",
+      "a",
+      "(ZZ)V",
+      "setValidationResponse",
+      "Source-purpose review: Stores the acceptance flag and marks the response ready as directed."
+    ],
+    [
+      "bk",
+      "b",
+      "(I)Z",
+      "isNameAvailable",
+      "Source-purpose review: Reads whether the completed account-name response accepted the requested name."
+    ],
+    [
+      "bk",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getRequestedName",
+      "Source-purpose review: Returns the identifier retained for the validation request."
+    ],
+    [
+      "bk",
+      "a",
+      "(IIIII)Lhk;",
+      "getOrRequestRankingTable",
+      "Source-purpose review: Reuses a pending ranking query by ID or creates and queues one before sending it."
+    ],
+    [
+      "bk",
+      "a",
+      "(Z)Z",
+      "hasValidationResponse",
+      "Source-purpose review: Reports whether the result has been populated with a response."
+    ],
+    [
+      "ff",
+      "a",
+      "(I)Lua;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the alternate name-encoded credential discriminator."
+    ],
+    [
+      "ff",
+      "a",
+      "(II)V",
+      "writeSavedDataQueryPacket",
+      "Source-purpose review: Writes the saved-data query opcode and payload selectors."
+    ],
+    [
+      "ff",
+      "a",
+      "(ZB)Lnj;",
+      "readChatMessagePacket",
+      "Source-purpose review: Decodes the message type, sender identity and chat payload into a record."
+    ],
+    [
+      "gj",
+      "a",
+      "(Lqe;IZLqe;)Z",
+      "entitySpriteBoundsOverlap",
+      "Source-purpose review: Tests overlap between the two entities using extents derived from their current sprites."
+    ],
+    [
+      "gj",
+      "f",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Defines the reference-kind test used when reading from the weighted cache."
+    ],
+    [
+      "gj",
+      "e",
+      "(I)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Defines extraction of the value stored by the cache entry."
+    ],
+    [
+      "hc",
+      "a",
+      "(IIIIIIB)V",
+      "fillWidgetRectangleAlpha",
+      "Source-purpose review: Delegates the rectangle fill using a supplied color and opacity."
+    ],
+    [
+      "hc",
+      "a",
+      "(ILjava/lang/String;II)V",
+      "drawWrappedTooltip",
+      "Source-purpose review: Wraps the tooltip to its width limit and paints the bordered multiline box."
+    ],
+    [
+      "hc",
+      "a",
+      "(IIIIII)V",
+      "drawWidgetLine",
+      "Source-purpose review: Draws the configured line segment into the widget raster."
+    ],
+    [
+      "hc",
+      "a",
+      "(BLjava/lang/String;II)V",
+      "drawSingleLineTooltip",
+      "Source-purpose review: Measures the label and draws a single-line tooltip fitted inside the screen."
+    ],
+    [
+      "hc",
+      "a",
+      "(Lpf;Lpf;Lpf;ZB)V",
+      "initializeAccountInterface",
+      "Source-purpose review: Creates the initial validation result and loads the resources used by the client account UI."
+    ],
+    [
+      "hc",
+      "a",
+      "(Ljava/lang/String;IIB)V",
+      "drawTooltip",
+      "Source-purpose review: Dispatches to the wrapped or single-line tooltip renderer for this theme."
+    ],
+    [
+      "hc",
+      "a",
+      "(ILbd;)V",
+      "initializeDefaultWidgetTheme",
+      "Source-purpose review: Constructs the default widget renderers and their state-specific frames, colors and sprites."
+    ],
+    [
+      "hf",
+      "c",
+      "(I)V",
+      "advanceStartupLogoAnimation",
+      "Source-purpose review: Advances the time counter used by the startup logo renderer."
+    ],
+    [
+      "hf",
+      "a",
+      "(Lfk;II)V",
+      "queueAchievementUnlock",
+      "Source-purpose review: Queues the pending achievement unlock record and writes its request."
+    ],
+    [
+      "hf",
+      "a",
+      "(ILka;)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the textual email credential fields to the provided packet buffer."
+    ],
+    [
+      "hf",
+      "a",
+      "(B)Ljava/applet/Applet;",
+      "getActiveApplet",
+      "Source-purpose review: Returns the current delegated applet or the main game applet."
+    ],
+    [
+      "hf",
+      "b",
+      "(I)V",
+      "clearEmailCredentialSupportReferences",
+      "Source-purpose review: Releases the static references held by the email credential support code."
+    ],
+    [
+      "hf",
+      "a",
+      "(I)Lua;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the discriminator for email login credentials."
+    ],
+    [
+      "hf",
+      "a",
+      "(IZIB)Z",
+      "rankingRowPrecedes",
+      "Source-purpose review: Compares scores and tie-break columns for the selected ranking view."
+    ],
+    [
+      "ld",
+      "f",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Always reports a strong cache entry."
+    ],
+    [
+      "ld",
+      "e",
+      "(I)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Returns the cached object held by the strong entry."
+    ],
+    [
+      "ld",
+      "e",
+      "(B)V",
+      "resetTooltipState",
+      "Source-purpose review: Clears the active hover target, stored pointer position and display timing."
+    ],
+    [
+      "n",
+      "a",
+      "(IBI)V",
+      "drawStartupLogoAnimation",
+      "Source-purpose review: Renders the logo at its animated time with the associated opacity effect."
+    ],
+    [
+      "n",
+      "b",
+      "(B)V",
+      "ensureMeshBounds",
+      "Source-purpose review: Computes the coordinate minima and maxima when cached bounds are invalid."
+    ],
+    [
+      "n",
+      "a",
+      "(B)V",
+      "invalidateMeshBounds",
+      "Source-purpose review: Clears the cached bounds flag after changing the mesh coordinates."
+    ],
+    [
+      "n",
+      "a",
+      "(IIIII)V",
+      "scaleVertices",
+      "Source-purpose review: Multiplies the mesh coordinates by separate axis factors over a common denominator."
+    ],
+    [
+      "n",
+      "a",
+      "(Lpb;BZ)Lpb;",
+      "decodePalettePackedSprite",
+      "Source-purpose review: Reconstructs a sprite by reading its dimensions and palette and expanding its encoded pixel indexes."
+    ],
+    [
+      "n",
+      "d",
+      "(B)V",
+      "handleContactListPacket",
+      "Source-purpose review: Updates the contact records from the packet and creates their name index when needed."
+    ],
+    [
+      "n",
+      "c",
+      "(B)V",
+      "clearLogoMeshSupportReferences",
+      "Source-purpose review: Drops the retained shared widget theme reference at shutdown."
+    ],
+    [
+      "n",
+      "a",
+      "(BIII)V",
+      "translateVertices",
+      "Source-purpose review: Adds the supplied offsets to all mesh coordinates and invalidates its bounds."
+    ],
+    [
+      "n",
+      "a",
+      "(I)Lam;",
+      "buildAccountNameLookupIdentifier",
+      "Source-purpose review: Constructs the account lookup identifier from the active account name and validation state."
+    ],
+    [
+      "nh",
+      "a",
+      "(IZ)Z",
+      "pollGameConnectionRequest",
+      "Source-purpose review: Starts the asynchronous game socket request and waits for its result."
+    ],
+    [
+      "nh",
+      "a",
+      "(I)Lua;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the discriminator for base-37 account credentials."
+    ],
+    [
+      "nh",
+      "a",
+      "(ILka;)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the encoded account identifier followed by the stored password string."
+    ],
+    [
+      "nh",
+      "a",
+      "(Lle;BI)V",
+      "writeByteArrayRequestPacket",
+      "Source-purpose review: Writes an optional byte array and its checksum into the pending request packet."
+    ],
+    [
+      "nh",
+      "a",
+      "(Ljava/lang/CharSequence;Z)Ljava/lang/String;",
+      "normalizeAccountName",
+      "Source-purpose review: Trims and normalizes the account-name characters for comparison and lookup."
+    ],
+    [
+      "nh",
+      "c",
+      "(I)V",
+      "clearMeshFaceDepthBuckets",
+      "Source-purpose review: Zeros the depth bucket counts used when ordering faces for rendering."
+    ],
+    [
+      "sk",
+      "a",
+      "(CI)Z",
+      "isAccountNameSeparator",
+      "Source-purpose review: Recognizes the four space and separator characters accepted around account names."
+    ],
+    [
+      "sk",
+      "a",
+      "(ZILjava/lang/CharSequence;)Z",
+      "hasValidDisplayNameCharacters",
+      "Source-purpose review: Checks the candidate structure and tests each character against the accepted alphabet."
+    ],
+    [
+      "sk",
+      "a",
+      "(I)Lua;",
+      "getCredentialKind",
+      "Source-purpose review: Defines the credential-kind discriminator used in the login packet."
+    ],
+    [
+      "sk",
+      "a",
+      "(ILka;)V",
+      "writeCredentials",
+      "Source-purpose review: Defines the credential serialization operation for the login packet."
+    ],
+    [
+      "tc",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getAccountLoginIdentifier",
+      "Source-purpose review: Selects the account identifier according to the current login and validation states."
+    ],
+    [
+      "tc",
+      "a",
+      "(BI)Ldb;",
+      "createStateStyle",
+      "Source-purpose review: Creates and installs a style for the supplied widget state."
+    ],
+    [
+      "tc",
+      "a",
+      "(I[Lpb;)V",
+      "setFrameSpritesForAllStates",
+      "Source-purpose review: Replaces the frame sprites on all configured state styles."
+    ],
+    [
+      "tc",
+      "d",
+      "(I)V",
+      "checkRendererInitializationGuard",
+      "Source-purpose review: Checks the renderer initialization guard and assigns the fallback sentinel on a mismatch."
+    ],
+    [
+      "tc",
+      "a",
+      "(II[Lpb;)V",
+      "setStateFrameSprites",
+      "Source-purpose review: Sets the frame sprites for one state, creating an empty state style when required."
+    ],
+    [
+      "tc",
+      "a",
+      "(ZLpb;)V",
+      "setContentSpriteForAllStates",
+      "Source-purpose review: Updates the content sprite used by each configured state."
+    ],
+    [
+      "tc",
+      "a",
+      "(ZILtc;)V",
+      "copyStateStylesTo",
+      "Source-purpose review: Copies the base renderer properties and the six optional state styles to another renderer."
+    ],
+    [
+      "ua",
+      "a",
+      "(IILpb;III)V",
+      "drawSpriteWithHorizontalOpacityGradient",
+      "Source-purpose review: Blends a sprite into the clipped raster with opacity interpolated across its width."
     ]
   ],
   "fields": [
