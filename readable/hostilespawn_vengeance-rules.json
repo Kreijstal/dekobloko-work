@@ -661,6 +661,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:dc",
+      "originalName": "dc",
+      "to": "StartupLogoAndProgressDisplay",
+      "evidence": "Draws the animated startup logo and opens the progress overlay when requested.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:dd",
       "originalName": "dd",
       "to": "BridgeMissionScript",
@@ -693,6 +700,13 @@
       "originalName": "dh",
       "to": "DiskCacheWorker",
       "evidence": "Source-purpose review: Runnable disk-cache worker owns ordinary queue/thread/stop/count state,starts a platform-service thread task,and services opcode2 writes/opcode3 reads outside the queue monitor. Source bodies,queue/stop/thread/counter/pending-field links and all bound incoming method contexts/construction sites reviewed. Keep run ABI,constructor visibility,nonvolatile fields,queue and IO order,ignored write bool,completion-on-error paths,all primitive domains/guards/partial effects and diagnostic wrapping.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:di",
+      "originalName": "di",
+      "to": "ShadedMeshRenderer",
+      "evidence": "Computes per-vertex lighting and rasterizes the projected mesh faces using their material colors.",
       "confidence": "reviewed"
     },
     {
@@ -962,6 +976,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:gj",
+      "originalName": "gj",
+      "to": "StartupProgressAndMeshMaterials",
+      "evidence": "Sets the startup progress message and percentage and decodes the materials used by the startup mesh renderer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:gk",
       "originalName": "gk",
       "to": "ArgbSprite",
@@ -1106,6 +1127,13 @@
       "originalName": "jb",
       "to": "PcmSample",
       "evidence": "Signed-byte PCM sample data with retained sample rate,byte-array identity,loop start/end and ping-pong flag. Complete original constructors preserve direct byte-array aliases or exact new-byte-array allocation,assignment order,default booleans and full argument domains;no validation or copies added. Original constructor SHA256s 7e0ccece379cb51dea6f9ba8cf9d991c4f6aaf78d0ef25deb3aba109753d9303,d6c0f622ad53b243af0d885d97181724ac79f8c1c8b192ba690b084d3aedd86f. Naming only. Complete selected sample classes,all50selected constructor bodies,20resampling bodies and115field declarations source-reviewed against immutable compiler-bound definitions. Preserve every original field/body,literal,guard,JVM width/domain,int/long overflow,FP/cast,alias,partial write,allocation/call/exception order,modifier and native/override binding. Existing meaningful aliases stay unchanged;native and class-name-literal intentional edit allowlists empty;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:jc",
+      "originalName": "jc",
+      "to": "MeshFaceBucketsAndSoundEffects",
+      "evidence": "Flattens mesh face depth buckets or groups them by priority, and holds the gameplay sound sample table.",
       "confidence": "reviewed"
     },
     {
@@ -1578,6 +1606,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:pf",
+      "originalName": "pf",
+      "to": "LogoMesh",
+      "evidence": "Stores the vertex coordinates, triangle indices and per-face attributes of a startup logo mesh and computes its bounds.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:pg",
       "originalName": "pg",
       "to": "IndexedSprite",
@@ -1760,6 +1795,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:rl",
+      "originalName": "rl",
+      "to": "MissionSelectionAndResourceAccess",
+      "evidence": "Tracks the current mission index and related state and resolves entries for sprite and leaderboard requests.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:rm",
       "originalName": "rm",
       "to": "VorbisFloor",
@@ -1771,6 +1813,13 @@
       "originalName": "sa",
       "to": "TileLightingAndMenuResources",
       "evidence": "Calculates tile brightness and holds resources for the main menu, text renderer and campaign prompts.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:sb",
+      "originalName": "sb",
+      "to": "RasterAndKeyboardOperations",
+      "evidence": "Updates the key-state snapshot and provides sprite raster setup and interpolated color blending.",
       "confidence": "reviewed"
     },
     {
@@ -1865,6 +1914,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:tf",
+      "originalName": "tf",
+      "to": "LogoMeshDecoder",
+      "evidence": "Allocates a mesh and decodes its coordinates, face indices and attributes from the packed logo resource.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tg",
+      "originalName": "tg",
+      "to": "TriangleRasterizer",
+      "evidence": "Interpolates and clips triangle edges and fills the resulting scanlines in the software raster.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:tj",
       "originalName": "tj",
       "to": "PcmStream",
@@ -1893,6 +1956,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:u",
+      "originalName": "u",
+      "to": "LogoMeshMaterial",
+      "evidence": "Holds the decoded material color used to shade faces of the startup logo mesh.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ua",
       "originalName": "ua",
       "to": "PcmOutputWorker",
@@ -1904,6 +1974,13 @@
       "originalName": "ub",
       "to": "AccountConnectionPhase",
       "evidence": "Uses singleton identities to represent account connection phases and tests membership in the established phases.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:uc",
+      "originalName": "uc",
+      "to": "StartupLogoMeshRenderer",
+      "evidence": "Orders the logo mesh parts by depth and projects and shades each part using the animation and pointer lighting.",
       "confidence": "reviewed"
     },
     {
@@ -4616,6 +4693,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dc.a(B)V",
+      "originalName": "a",
+      "to": "showProgressOverlay",
+      "evidence": "Source-purpose review: Clears the current overlay and opens the shared progress view.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dc.a(BII)V",
+      "originalName": "a",
+      "to": "drawStartupLogoAnimation",
+      "evidence": "Source-purpose review: Renders the animated startup logo and applies the fade determined by the logo timer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dc.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -4865,6 +4956,27 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 2 null writes to 1 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 40ea5d3ce0130c48c06be638fe61367e6c47dbe77bdb1f48db40d6b796743bc9.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:di.a(DIDD)I",
+      "originalName": "a",
+      "to": "traceWallFacing",
+      "evidence": "Source-purpose review: Steps along a direction until it hits a map wall and returns the detected facing in angle units.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:di.a(I)V",
+      "originalName": "a",
+      "to": "clearSharedSpritesAndText",
+      "evidence": "Source-purpose review: Clears the shared icon array and strings during cleanup.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:di.a(IILpf;IIIII)V",
+      "originalName": "a",
+      "to": "shadeAndRasterizeMesh",
+      "evidence": "Source-purpose review: Applies directional shading and material colors and draws the projected triangles.",
       "confidence": "reviewed"
     },
     {
@@ -5474,6 +5586,13 @@
       "originalName": "a",
       "to": "openSocketThroughProxy",
       "evidence": "Source-purpose review: Opens a connection using the supplied direct, HTTP, or SOCKS proxy configuration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:el.a([I[IIZLpf;ZZ)V",
+      "originalName": "a",
+      "to": "projectMeshAndQueueFaces",
+      "evidence": "Source-purpose review: Projects the mesh and transforms the lighting vectors before queuing its faces.",
       "confidence": "reviewed"
     },
     {
@@ -6716,6 +6835,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gj.a(DI)D",
+      "originalName": "a",
+      "to": "tileXToScreenX",
+      "evidence": "Source-purpose review: Converts a fractional tile x coordinate to the horizontal screen coordinate and offsets the sprite origin.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gj.a(I)[Lnd;",
+      "originalName": "a",
+      "to": "listQuickChatParameterTypes",
+      "evidence": "Source-purpose review: Returns the configured set of quick-chat parameter descriptors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gj.a(IIII)Z",
+      "originalName": "a",
+      "to": "isMarkedTileNearPlayer",
+      "evidence": "Source-purpose review: Checks whether the tile is marked in the mission map and lies within the player proximity bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gj.a(ILjava/lang/String;F)V",
+      "originalName": "a",
+      "to": "setStartupProgress",
+      "evidence": "Source-purpose review: Stores the progress percentage and status label shown during startup.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gj.a(ZLen;)[Lu;",
+      "originalName": "a",
+      "to": "decodeLogoMeshMaterials",
+      "evidence": "Source-purpose review: Reads material colors from the packed logo and resolves entries that refer to an earlier material.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gk.a(IIII)V",
       "originalName": "a",
       "to": "drawScaled",
@@ -7857,10 +8011,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jc.a(I)V",
+      "originalName": "a",
+      "to": "compactFaceDepthBuckets",
+      "evidence": "Source-purpose review: Copies the occupied parts of the depth buckets into one contiguous face list.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jc.a(Lgb;III)Lbd;",
+      "originalName": "a",
+      "to": "loadFirstRgbSprite",
+      "evidence": "Source-purpose review: Decodes the sprite sheet for an archive ID and returns its first RGB sprite.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jc.a(Z)Ljj;",
       "originalName": "a",
       "to": "pollAccountCreationResult",
       "evidence": "Complete source declaration/body, five-field DTO instance contract, boolean constructor and all account-result panel instance methods reviewed, with exact account-created success label. Success factory guard=true clears unrelated String before allocating and copying secondary flag. Error factory allocates false before wrong-int guard float write, then message/status assignments. Suggestion false guard recursively calls itself with null,false before allocation; preserve StackOverflowError and RuntimeException-only catch. Poller idle throw precedes optional Boolean-guard static cleanup and ready consumption. UI handled flag takes caller boolean rather than fixed true, and suggestion callback receives its negation; preserve both identities,248 fallback, all call/write/allocation order and exceptions. Identifier edits only; retain caller array/object identity, defaults, original guard domains, all operators/branches and failure behavior.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jc.a([III[BI)V",
+      "originalName": "a",
+      "to": "groupFacesByPriority",
+      "evidence": "Source-purpose review: Walks the depth buckets and appends each face to the group for its stored priority.",
       "confidence": "reviewed"
     },
     {
@@ -10090,10 +10265,87 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pf.a(B)V",
+      "originalName": "a",
+      "to": "invalidateVertexBounds",
+      "evidence": "Source-purpose review: Marks the cached mesh bounds as stale after the vertex coordinates change.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(I)Z",
+      "originalName": "a",
+      "to": "requestConnectionAndCheckReady",
+      "evidence": "Source-purpose review: Sets the connection request flag and timeout and returns whether the client is already ready.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(IBII)V",
+      "originalName": "a",
+      "to": "translateVertices",
+      "evidence": "Source-purpose review: Offsets each vertex along the three coordinate axes and marks bounds stale.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(IIBII)V",
+      "originalName": "a",
+      "to": "scaleVertices",
+      "evidence": "Source-purpose review: Scales all vertex coordinates by the supplied per-axis ratios and invalidates the stored bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(IIIII)V",
+      "originalName": "a",
+      "to": "drawMirroredHudIcon",
+      "evidence": "Source-purpose review: Draws an icon with horizontal reflection and applies the optional dimmed palette.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(IZLp;I)V",
+      "originalName": "a",
+      "to": "drawExplosionEffectFrame",
+      "evidence": "Source-purpose review: Selects the explosion sprite frame from the object type and age, then draws it with the current effect mode.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(Ljava/lang/CharSequence;IZ)Z",
+      "originalName": "a",
+      "to": "isValidDisplayName",
+      "evidence": "Source-purpose review: Checks the name rules and verifies each character.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pf.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 3 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 55f0188550165f94a222e951afa0d298f51afea5955cebc1f2a90323b91b553b.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a([IZ)V",
+      "originalName": "a",
+      "to": "clearIntArray",
+      "evidence": "Source-purpose review: Sets every element of the supplied array to zero.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.b(B)V",
+      "originalName": "b",
+      "to": "showAccountModeLoginDialog",
+      "evidence": "Source-purpose review: Resets account state, enables the account mode and opens the login dialog.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.b(I)V",
+      "originalName": "b",
+      "to": "pushRasterState",
+      "evidence": "Source-purpose review: Saves the active raster and clip rectangle in a pooled state record.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.c(I)V",
+      "originalName": "c",
+      "to": "computeVertexBounds",
+      "evidence": "Source-purpose review: Recomputes the minimum and maximum vertex coordinate for each axis when the bounds are stale.",
       "confidence": "reviewed"
     },
     {
@@ -11539,6 +11791,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rl.a(IIIIIII)V",
+      "originalName": "a",
+      "to": "setStrokeClipBounds",
+      "evidence": "Source-purpose review: Stores the stroke endpoints and computes their raster-clipped bounding box.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rl.a(ILgb;II)Z",
+      "originalName": "a",
+      "to": "decodeSpriteSheetFromArchive",
+      "evidence": "Source-purpose review: Retrieves the requested archive entry and decodes it into sprite staging buffers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rl.a(ILic;I)V",
+      "originalName": "a",
+      "to": "writeLeaderboardRequest",
+      "evidence": "Source-purpose review: Writes the leaderboard lookup selector and pagination values to the outgoing buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rm.a()Z",
       "originalName": "a",
       "to": "decodeFloor",
@@ -11616,10 +11889,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sb.a(I)V",
+      "originalName": "a",
+      "to": "publishKeyboardState",
+      "evidence": "Source-purpose review: Publishes the queued key transitions into the pressed-key array under the keyboard lock.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.a(Lbd;I)V",
+      "originalName": "a",
+      "to": "pushSpriteRaster",
+      "evidence": "Source-purpose review: Saves the active raster and makes the supplied sprite the current drawing target.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sb.a(ZLjava/lang/Object;Z)[B",
       "originalName": "a",
       "to": "extractBytes",
       "evidence": "Complete wrapper/extractor, storage instance contracts and copy helpers reviewed from pinned source. Preserve null/type handling, byte[] alias versus optional copy, direct storage allocation, exact caller-dependent thresholds/arguments, every guard and exception ordering. Wrapper null/large-array cases precede <=104 guard returning null. Extraction false guard recursively invokes null extraction before checking input. Clone reads length before optional static String clear and allocation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.a([IIIIIIIIIB)V",
+      "originalName": "a",
+      "to": "blendInterpolatedRgbSpan",
+      "evidence": "Source-purpose review: Blends each destination pixel halfway with the source color and steps the color across the span.",
       "confidence": "reviewed"
     },
     {
@@ -12281,10 +12575,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:tf.a(ILen;)Lpf;",
+      "originalName": "a",
+      "to": "decodeLogoMesh",
+      "evidence": "Source-purpose review: Reads mesh counts, vertex coordinates, face indices and optional attributes from the packed data.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tg.a(B)V",
+      "originalName": "a",
+      "to": "shutdownInputAndConnection",
+      "evidence": "Source-purpose review: Releases input services, sends the disconnect notification when connected and closes the game transport.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:tg.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tg.a(II)V",
+      "originalName": "a",
+      "to": "floodFillConnectedTiles",
+      "evidence": "Source-purpose review: Marks the connected tile region from the supplied starting tile and refreshes routefinding.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tg.a(IIIIIIIIIII[IIIIII)V",
+      "originalName": "a",
+      "to": "rasterizeBlendedTriangle",
+      "evidence": "Source-purpose review: Walks the triangle edges by scanline and interpolates the color passed to the blend routine.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tg.a(I[Lbd;III)V",
+      "originalName": "a",
+      "to": "drawTiledHorizontalFrame",
+      "evidence": "Source-purpose review: Draws the two frame end caps and tiles the middle sprite between them within the clip.",
       "confidence": "reviewed"
     },
     {
@@ -12414,6 +12743,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:u.a(ILoc;ZILog;I)V",
+      "originalName": "a",
+      "to": "spawnRadialEffects",
+      "evidence": "Source-purpose review: Creates pairs of effect objects around the supplied tile and fractional position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:u.a(Loc;Loc;II)V",
+      "originalName": "a",
+      "to": "updateLinkedEntityMovement",
+      "evidence": "Source-purpose review: Updates the linked entity group when the active mission allows it and selects its movement state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:u.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -12467,6 +12810,13 @@
       "originalName": "a",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 2 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uc.b(I)V",
+      "originalName": "b",
+      "to": "drawStartupLogoMeshes",
+      "evidence": "Source-purpose review: Orders the logo meshes, projects each one and applies lighting before rasterizing it.",
       "confidence": "reviewed"
     },
     {
@@ -14390,7 +14740,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-hostilespawn_vengeance-rules.mjs": "bd4983d008d73d23ae1bead320db5b9066cb068364feecec10df25c10ddbff04",
-      "hostilespawn_vengeance-names.json": "a2c8c78c7902939ce75b359d0a9209a394f7891a6cb58c091ad722f2978c6622",
+      "hostilespawn_vengeance-names.json": "8c40cec0f2a01a6f0d0f9e8bf88a9652f16c27d3af92d9bb102be62e72258cfc",
       "reproduce-hostilespawn_vengeance.mjs": "40c77f27ca968e11d14121fe671373284e37e0393b0fc20f781e4df14ef88438",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

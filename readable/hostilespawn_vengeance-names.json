@@ -1149,6 +1149,61 @@
       "ac",
       "QuickChatPhraseArchive",
       "Loads and caches phrase definitions from the local or alternate archive according to the phrase ID."
+    ],
+    [
+      "pf",
+      "LogoMesh",
+      "Stores the vertex coordinates, triangle indices and per-face attributes of a startup logo mesh and computes its bounds."
+    ],
+    [
+      "tf",
+      "LogoMeshDecoder",
+      "Allocates a mesh and decodes its coordinates, face indices and attributes from the packed logo resource."
+    ],
+    [
+      "di",
+      "ShadedMeshRenderer",
+      "Computes per-vertex lighting and rasterizes the projected mesh faces using their material colors."
+    ],
+    [
+      "jc",
+      "MeshFaceBucketsAndSoundEffects",
+      "Flattens mesh face depth buckets or groups them by priority, and holds the gameplay sound sample table."
+    ],
+    [
+      "uc",
+      "StartupLogoMeshRenderer",
+      "Orders the logo mesh parts by depth and projects and shades each part using the animation and pointer lighting."
+    ],
+    [
+      "dc",
+      "StartupLogoAndProgressDisplay",
+      "Draws the animated startup logo and opens the progress overlay when requested."
+    ],
+    [
+      "gj",
+      "StartupProgressAndMeshMaterials",
+      "Sets the startup progress message and percentage and decodes the materials used by the startup mesh renderer."
+    ],
+    [
+      "u",
+      "LogoMeshMaterial",
+      "Holds the decoded material color used to shade faces of the startup logo mesh."
+    ],
+    [
+      "sb",
+      "RasterAndKeyboardOperations",
+      "Updates the key-state snapshot and provides sprite raster setup and interpolated color blending."
+    ],
+    [
+      "tg",
+      "TriangleRasterizer",
+      "Interpolates and clips triangle edges and fills the resulting scanlines in the software raster."
+    ],
+    [
+      "rl",
+      "MissionSelectionAndResourceAccess",
+      "Tracks the current mission index and related state and resolves entries for sprite and leaderboard requests."
     ]
   ],
   "methods": [
@@ -13198,6 +13253,279 @@
       "(ZZILjava/lang/String;)V",
       "openAccountLoginPanel",
       "Source-purpose review: Resets the account UI and opens the login controller in the shared widget container."
+    ],
+    [
+      "pf",
+      "a",
+      "(IIBII)V",
+      "scaleVertices",
+      "Source-purpose review: Scales all vertex coordinates by the supplied per-axis ratios and invalidates the stored bounds."
+    ],
+    [
+      "pf",
+      "b",
+      "(I)V",
+      "pushRasterState",
+      "Source-purpose review: Saves the active raster and clip rectangle in a pooled state record."
+    ],
+    [
+      "pf",
+      "a",
+      "(IZLp;I)V",
+      "drawExplosionEffectFrame",
+      "Source-purpose review: Selects the explosion sprite frame from the object type and age, then draws it with the current effect mode."
+    ],
+    [
+      "pf",
+      "a",
+      "([IZ)V",
+      "clearIntArray",
+      "Source-purpose review: Sets every element of the supplied array to zero."
+    ],
+    [
+      "pf",
+      "b",
+      "(B)V",
+      "showAccountModeLoginDialog",
+      "Source-purpose review: Resets account state, enables the account mode and opens the login dialog."
+    ],
+    [
+      "pf",
+      "a",
+      "(Ljava/lang/CharSequence;IZ)Z",
+      "isValidDisplayName",
+      "Source-purpose review: Checks the name rules and verifies each character."
+    ],
+    [
+      "pf",
+      "a",
+      "(IIIII)V",
+      "drawMirroredHudIcon",
+      "Source-purpose review: Draws an icon with horizontal reflection and applies the optional dimmed palette."
+    ],
+    [
+      "pf",
+      "a",
+      "(IBII)V",
+      "translateVertices",
+      "Source-purpose review: Offsets each vertex along the three coordinate axes and marks bounds stale."
+    ],
+    [
+      "pf",
+      "a",
+      "(I)Z",
+      "requestConnectionAndCheckReady",
+      "Source-purpose review: Sets the connection request flag and timeout and returns whether the client is already ready."
+    ],
+    [
+      "pf",
+      "a",
+      "(B)V",
+      "invalidateVertexBounds",
+      "Source-purpose review: Marks the cached mesh bounds as stale after the vertex coordinates change."
+    ],
+    [
+      "pf",
+      "c",
+      "(I)V",
+      "computeVertexBounds",
+      "Source-purpose review: Recomputes the minimum and maximum vertex coordinate for each axis when the bounds are stale."
+    ],
+    [
+      "tf",
+      "a",
+      "(ILen;)Lpf;",
+      "decodeLogoMesh",
+      "Source-purpose review: Reads mesh counts, vertex coordinates, face indices and optional attributes from the packed data."
+    ],
+    [
+      "di",
+      "a",
+      "(IILpf;IIIII)V",
+      "shadeAndRasterizeMesh",
+      "Source-purpose review: Applies directional shading and material colors and draws the projected triangles."
+    ],
+    [
+      "di",
+      "a",
+      "(I)V",
+      "clearSharedSpritesAndText",
+      "Source-purpose review: Clears the shared icon array and strings during cleanup."
+    ],
+    [
+      "di",
+      "a",
+      "(DIDD)I",
+      "traceWallFacing",
+      "Source-purpose review: Steps along a direction until it hits a map wall and returns the detected facing in angle units."
+    ],
+    [
+      "jc",
+      "a",
+      "([III[BI)V",
+      "groupFacesByPriority",
+      "Source-purpose review: Walks the depth buckets and appends each face to the group for its stored priority."
+    ],
+    [
+      "jc",
+      "a",
+      "(Lgb;III)Lbd;",
+      "loadFirstRgbSprite",
+      "Source-purpose review: Decodes the sprite sheet for an archive ID and returns its first RGB sprite."
+    ],
+    [
+      "jc",
+      "a",
+      "(I)V",
+      "compactFaceDepthBuckets",
+      "Source-purpose review: Copies the occupied parts of the depth buckets into one contiguous face list."
+    ],
+    [
+      "uc",
+      "b",
+      "(I)V",
+      "drawStartupLogoMeshes",
+      "Source-purpose review: Orders the logo meshes, projects each one and applies lighting before rasterizing it."
+    ],
+    [
+      "dc",
+      "a",
+      "(B)V",
+      "showProgressOverlay",
+      "Source-purpose review: Clears the current overlay and opens the shared progress view."
+    ],
+    [
+      "dc",
+      "a",
+      "(BII)V",
+      "drawStartupLogoAnimation",
+      "Source-purpose review: Renders the animated startup logo and applies the fade determined by the logo timer."
+    ],
+    [
+      "gj",
+      "a",
+      "(IIII)Z",
+      "isMarkedTileNearPlayer",
+      "Source-purpose review: Checks whether the tile is marked in the mission map and lies within the player proximity bounds."
+    ],
+    [
+      "gj",
+      "a",
+      "(ILjava/lang/String;F)V",
+      "setStartupProgress",
+      "Source-purpose review: Stores the progress percentage and status label shown during startup."
+    ],
+    [
+      "gj",
+      "a",
+      "(DI)D",
+      "tileXToScreenX",
+      "Source-purpose review: Converts a fractional tile x coordinate to the horizontal screen coordinate and offsets the sprite origin."
+    ],
+    [
+      "gj",
+      "a",
+      "(I)[Lnd;",
+      "listQuickChatParameterTypes",
+      "Source-purpose review: Returns the configured set of quick-chat parameter descriptors."
+    ],
+    [
+      "gj",
+      "a",
+      "(ZLen;)[Lu;",
+      "decodeLogoMeshMaterials",
+      "Source-purpose review: Reads material colors from the packed logo and resolves entries that refer to an earlier material."
+    ],
+    [
+      "sb",
+      "a",
+      "(I)V",
+      "publishKeyboardState",
+      "Source-purpose review: Publishes the queued key transitions into the pressed-key array under the keyboard lock."
+    ],
+    [
+      "sb",
+      "a",
+      "([IIIIIIIIIB)V",
+      "blendInterpolatedRgbSpan",
+      "Source-purpose review: Blends each destination pixel halfway with the source color and steps the color across the span."
+    ],
+    [
+      "sb",
+      "a",
+      "(Lbd;I)V",
+      "pushSpriteRaster",
+      "Source-purpose review: Saves the active raster and makes the supplied sprite the current drawing target."
+    ],
+    [
+      "tg",
+      "a",
+      "(I[Lbd;III)V",
+      "drawTiledHorizontalFrame",
+      "Source-purpose review: Draws the two frame end caps and tiles the middle sprite between them within the clip."
+    ],
+    [
+      "tg",
+      "a",
+      "(IIIIIIIIIII[IIIIII)V",
+      "rasterizeBlendedTriangle",
+      "Source-purpose review: Walks the triangle edges by scanline and interpolates the color passed to the blend routine."
+    ],
+    [
+      "tg",
+      "a",
+      "(B)V",
+      "shutdownInputAndConnection",
+      "Source-purpose review: Releases input services, sends the disconnect notification when connected and closes the game transport."
+    ],
+    [
+      "tg",
+      "a",
+      "(II)V",
+      "floodFillConnectedTiles",
+      "Source-purpose review: Marks the connected tile region from the supplied starting tile and refreshes routefinding."
+    ],
+    [
+      "rl",
+      "a",
+      "(IIIIIII)V",
+      "setStrokeClipBounds",
+      "Source-purpose review: Stores the stroke endpoints and computes their raster-clipped bounding box."
+    ],
+    [
+      "rl",
+      "a",
+      "(ILic;I)V",
+      "writeLeaderboardRequest",
+      "Source-purpose review: Writes the leaderboard lookup selector and pagination values to the outgoing buffer."
+    ],
+    [
+      "rl",
+      "a",
+      "(ILgb;II)Z",
+      "decodeSpriteSheetFromArchive",
+      "Source-purpose review: Retrieves the requested archive entry and decodes it into sprite staging buffers."
+    ],
+    [
+      "u",
+      "a",
+      "(Loc;Loc;II)V",
+      "updateLinkedEntityMovement",
+      "Source-purpose review: Updates the linked entity group when the active mission allows it and selects its movement state."
+    ],
+    [
+      "u",
+      "a",
+      "(ILoc;ZILog;I)V",
+      "spawnRadialEffects",
+      "Source-purpose review: Creates pairs of effect objects around the supplied tile and fractional position."
+    ],
+    [
+      "el",
+      "a",
+      "([I[IIZLpf;ZZ)V",
+      "projectMeshAndQueueFaces",
+      "Source-purpose review: Projects the mesh and transforms the lighting vectors before queuing its faces."
     ]
   ],
   "fields": [
