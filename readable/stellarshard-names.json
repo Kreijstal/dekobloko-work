@@ -1149,6 +1149,166 @@
       "wd",
       "AccountCreationActions",
       "Starts account creation by opening the progress dialog and saving the form data for submission."
+    ],
+    [
+      "aa",
+      "AppletStartupMarker",
+      "Reads the applet account hint and writes the startup marker to the browser cookie."
+    ],
+    [
+      "bi",
+      "ClientRecordNode",
+      "Provides the secondary-linked base node for client records and hosts shared contact and cookie support."
+    ],
+    [
+      "bj",
+      "PerspectiveModel",
+      "Defines the draw entry point for a perspective-rendered model."
+    ],
+    [
+      "fl",
+      "RepeatedCharacterCheck",
+      "Checks whether a string consists of one repeated character."
+    ],
+    [
+      "hd",
+      "KeyCodeMap",
+      "Holds the native-to-client key lookup populated by the platform key mapping initializer."
+    ],
+    [
+      "hh",
+      "DialRenderer",
+      "Draws a circular dial, its pointer, its previous marker and the adjacent text."
+    ],
+    [
+      "jd",
+      "MembershipPriceOverlay",
+      "Retains the rendered overlay composited onto the membership page."
+    ],
+    [
+      "ji",
+      "PasswordNameComparison",
+      "Compares the password and its reverse with an account name after removing the requested separator."
+    ],
+    [
+      "l",
+      "FaceNormal",
+      "Stores the three components of a normalized face cross product."
+    ],
+    [
+      "lb",
+      "PendingReflectionCheck",
+      "Stores the queue entry for a reflection check, with operation fields and platform lookup results."
+    ],
+    [
+      "lg",
+      "AccountTextCharacterCheck",
+      "Checks whether account text contains characters outside the ASCII letters and digits."
+    ],
+    [
+      "li",
+      "QuickChatParameterType",
+      "Stores the type identifier and payload argument count used to decode dynamic phrase parameters."
+    ],
+    [
+      "mc",
+      "RadixParsingSupport",
+      "Provides the signed radix parser used when decoding numeric text and inline colors."
+    ],
+    [
+      "mf",
+      "StarfieldTiles",
+      "Holds the sprite tiles cut from the four starfield backgrounds."
+    ],
+    [
+      "mk",
+      "PendingClientRecord",
+      "Represents the queued client record removed by the acknowledgement handler."
+    ],
+    [
+      "ng",
+      "CookieMonthNames",
+      "Provides the English abbreviated month names used when formatting browser cookie expiry dates."
+    ],
+    [
+      "ni",
+      "StartupUiState",
+      "Maintains the logo animation counter and checks the archives used by the startup interface."
+    ],
+    [
+      "nk",
+      "VertexNormal",
+      "Accumulates the adjacent face normals and a contribution count for each vertex."
+    ],
+    [
+      "ob",
+      "GameSocketState",
+      "Holds the active buffered game socket and other shared client state."
+    ],
+    [
+      "oc",
+      "ReflectionCheckQueue",
+      "Holds the queue the client uses to track and drain pending reflection checks."
+    ],
+    [
+      "oe",
+      "FullscreenFrameFactory",
+      "Selects a supported display mode and opens a fullscreen AWT frame."
+    ],
+    [
+      "og",
+      "ProxySocketConnectorFactory",
+      "Initializes a proxy-aware socket connector with the destination host and port."
+    ],
+    [
+      "qi",
+      "GameTickState",
+      "Holds the game tick counter and the index for frame measurements."
+    ],
+    [
+      "qj",
+      "GameFontResources",
+      "Holds the bitmap font used for the in-game display and HUD."
+    ],
+    [
+      "ra",
+      "MouseHandlerCleanup",
+      "Drops the shared mouse handler under its monitor during client shutdown."
+    ],
+    [
+      "t",
+      "ClientShutdown",
+      "Tears down input and fullscreen, flushes the disconnect packet and releases the active session."
+    ],
+    [
+      "tg",
+      "AppletUrlContext",
+      "Rewrites the applet URL path with the requested language and context components."
+    ],
+    [
+      "uf",
+      "HighscorePlayerInfo",
+      "Holds a highscore player name, optional secondary name and a flag for row matching."
+    ],
+    [
+      "ve",
+      "MembershipOfferBackdrop",
+      "Holds the background sprite used to composite the membership offer art."
+    ],
+    [
+      "vg",
+      "TextFieldRenderer",
+      "Paints the text field background before drawing its current text and widget state."
+    ],
+    [
+      "wb",
+      "AccountValidationStatus",
+      "Provides distinct status marker objects used by account-field validation."
+    ],
+    [
+      "wi",
+      "FixedPointMath",
+      "Multiplies fixed-point quantities by combining the whole and fractional parts."
     ]
   ],
   "methods": [
@@ -12281,6 +12441,125 @@
       "(I)Ljava/lang/Boolean;",
       "takeNameValidationResponse",
       "Source-purpose review: Returns the pending account-name validation response and clears the slot."
+    ],
+    [
+      "aa",
+      "a",
+      "(Ljava/applet/Applet;I)V",
+      "checkAppletUsernameParameter",
+      "Source-purpose review: Reads the optional username parameter and checks its base-37 value."
+    ],
+    [
+      "fl",
+      "a",
+      "(Ljava/lang/String;B)Z",
+      "hasUniformCharacters",
+      "Source-purpose review: Returns whether every character matches the leading character."
+    ],
+    [
+      "ji",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)Z",
+      "containsNameOrReverseWithoutSeparator",
+      "Source-purpose review: Removes the selected separator from the name and searches the candidate and its reverse."
+    ],
+    [
+      "lg",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "containsNonAsciiAlphanumeric",
+      "Source-purpose review: Reports whether the string includes any character other than an ASCII letter or digit."
+    ],
+    [
+      "mc",
+      "a",
+      "(BILjava/lang/CharSequence;)I",
+      "parseSignedIntInRadix",
+      "Source-purpose review: Parses signed text using the requested radix."
+    ],
+    [
+      "mk",
+      "a",
+      "([Ljava/lang/String;Z)V",
+      "publishAccountNameSuggestions",
+      "Source-purpose review: Forwards account name suggestions to any open account creation or name selection panel."
+    ],
+    [
+      "ni",
+      "a",
+      "(I)V",
+      "clearStartupUiSupportReferences",
+      "Source-purpose review: Releases the static text and scratch arrays held by the startup UI."
+    ],
+    [
+      "nk",
+      "a",
+      "(I)Lhc;",
+      "getDefaultWidgetTheme",
+      "Source-purpose review: Initializes the default widget theme once and returns the cached result."
+    ],
+    [
+      "ob",
+      "a",
+      "(IIIIII)V",
+      "tintGreenRasterPixels",
+      "Source-purpose review: Clips the region and applies the supplied tint to green raster pixels."
+    ],
+    [
+      "oe",
+      "a",
+      "(Lej;IIIII)Ljava/awt/Frame;",
+      "openFullscreenFrame",
+      "Source-purpose review: Finds a matching display mode and asks the platform dispatcher to open its fullscreen frame."
+    ],
+    [
+      "og",
+      "a",
+      "(BLjava/lang/String;I)Lnl;",
+      "createProxySocketConnector",
+      "Source-purpose review: Creates a proxy-aware socket connector and sets the destination host and port."
+    ],
+    [
+      "qj",
+      "a",
+      "(CLjava/lang/String;I)[Ljava/lang/String;",
+      "splitOnCharacter",
+      "Source-purpose review: Counts separators and splits the string into the corresponding number of pieces."
+    ],
+    [
+      "ra",
+      "a",
+      "(I)V",
+      "releaseMouseHandler",
+      "Source-purpose review: Clears the shared mouse listener reference while holding its monitor."
+    ],
+    [
+      "t",
+      "a",
+      "(Z)V",
+      "shutdownGameConnectionAndInput",
+      "Source-purpose review: Restores windowed mode, releases input handlers and closes the game connection."
+    ],
+    [
+      "tg",
+      "a",
+      "(B)Z",
+      "pollMasterArchiveIndex",
+      "Source-purpose review: Polls the archive source manager for the master index needed by startup."
+    ],
+    [
+      "wb",
+      "a",
+      "(IILpf;I)[Lpb;",
+      "loadRgbSpriteFramesById",
+      "Source-purpose review: Decodes the requested archive sprite sheet and expands its frames to RGB."
+    ],
+    [
+      "wi",
+      "a",
+      "(IBI)I",
+      "multiplyFixedPoint16",
+      "Source-purpose review: Multiplies two fixed-point values and returns the product with 16 fractional bits."
     ]
   ],
   "fields": [
