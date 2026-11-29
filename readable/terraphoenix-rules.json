@@ -1718,6 +1718,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:pc",
+      "originalName": "pc",
+      "to": "ArmorSelection",
+      "evidence": "Holds the selected armor type assigned to the squad member.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:pd",
       "originalName": "pd",
       "to": "AccountServiceResult",
@@ -1848,6 +1855,13 @@
       "originalName": "ri",
       "to": "BufferedImageRasterBuffer",
       "evidence": "AWT raster buffer backed by inherited int pixel storage through DataBufferInt/DirectColorModel/WritableRaster/BufferedImage,and drawn through Graphics.drawImage using retained Component observer. Complete class,public empty no-argument constructor,and both initialization/drawing bodies reviewed;exactly one own nonstatic Component field and four inherited dimension/pixel/image fields verified with bound platform APIs. Preserve finality/visibility,all method/field leaves except constructor class-name display,full primitive domains,guard paths,int overflow and pixel-array size,Lexicominos supplied premultiplication boolean,aliases,partial writes and allocation/call/exception order. Exactly one bound Class.forName string must follow this class rename;other literals unchanged. Deko already has provisional RenderingSupport013 alias,so its existing literal edit is refined rather than counted twice.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:rk",
+      "originalName": "rk",
+      "to": "SquadInventory",
+      "evidence": "Stores the available equipment and armor quantities for the campaign.",
       "confidence": "reviewed"
     },
     {
@@ -5939,10 +5953,66 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ga.a(B)V",
+      "originalName": "a",
+      "to": "generateRecruitName",
+      "evidence": "Source-purpose review: Selects a recruit name from the available name pools.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ga.a(II)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatRecruitNameToWidth",
+      "evidence": "Source-purpose review: Formats the recruit name and rank marker and fits the result to the available text width.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ga.a(Lrk;I)V",
+      "originalName": "a",
+      "to": "replenishCarriedEquipment",
+      "evidence": "Source-purpose review: Restores the carried weapons to their default ammunition and the consumable count to its minimum.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ga.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 7 null writes to 6 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 886d91f2ea5742ca1615969a8b86e134ec05c59f1c3aa35080a2ff0dcc3717cd.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ga.b(B)V",
+      "originalName": "b",
+      "to": "exitFullscreen",
+      "evidence": "Source-purpose review: Restores the normal canvas when leaving fullscreen and returns keyboard focus to it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ga.b(I)Ljava/lang/String;",
+      "originalName": "b",
+      "to": "getRecruitNameWithRank",
+      "evidence": "Source-purpose review: Returns the recruit name with the applicable rank prefix.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ga.c(B)V",
+      "originalName": "c",
+      "to": "deriveRecruitPortraitIndex",
+      "evidence": "Source-purpose review: Maps the encoded recruit name choices to the appropriate portrait index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ga.c(I)V",
+      "originalName": "c",
+      "to": "restoreRecruitName",
+      "evidence": "Source-purpose review: Reconstructs the recruit name from the stored name indices and profile flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ga.d(B)I",
+      "originalName": "d",
+      "to": "recalculateEquipmentLoad",
+      "evidence": "Source-purpose review: Totals the armor and equipment load and updates its effect on usable action points.",
       "confidence": "reviewed"
     },
     {
@@ -6261,6 +6331,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gi.a(B)Lgi;",
+      "originalName": "a",
+      "to": "advanceProjectile",
+      "evidence": "Source-purpose review: Updates projectile flight or impact and returns null when the effect has ended.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gi.a(BJ)V",
       "originalName": "a",
       "to": "sleepMillis",
@@ -6272,6 +6349,20 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 f3f0bb0cad22fbf42b90597fa8fef003c40eb1305b56f182a234a993a60fc908.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gi.c(I)V",
+      "originalName": "c",
+      "to": "drawProjectileAndImpact",
+      "evidence": "Source-purpose review: Projects the projectile or its impact animation into the isometric view.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gi.d(I)V",
+      "originalName": "d",
+      "to": "handleHighscoreResponsePacket",
+      "evidence": "Source-purpose review: Decodes a highscore reply and matches it to the pending request.",
       "confidence": "reviewed"
     },
     {
@@ -9894,10 +9985,199 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:r.a(B)Lci;",
+      "originalName": "a",
+      "to": "buildSquadUnitSprite",
+      "evidence": "Source-purpose review: Composes the unit sprite with the equipped item, facing and animation state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(BI)V",
+      "originalName": "a",
+      "to": "applyDamage",
+      "evidence": "Source-purpose review: Passes standard damage through to the armor and health handling routine.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(BII)V",
+      "originalName": "a",
+      "to": "applyArmorAndHealthDamage",
+      "evidence": "Source-purpose review: Uses armor to absorb the incoming damage and applies the remainder to the unit.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(BZ)V",
+      "originalName": "a",
+      "to": "updateForwardFieldOfView",
+      "evidence": "Source-purpose review: Updates map visibility from the tiles in front of the unit’s current facing direction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(I)Z",
+      "originalName": "a",
+      "to": "advanceUnitMovement",
+      "evidence": "Source-purpose review: Advances movement offsets and consumes the next path step when the unit reaches the current one.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(IB)V",
+      "originalName": "a",
+      "to": "spawnEquipmentProjectile",
+      "evidence": "Source-purpose review: Creates a projectile for the selected equipment and adds it to the active battle.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(Z)V",
+      "originalName": "a",
+      "to": "revealSurroundingTiles",
+      "evidence": "Source-purpose review: Marks the surrounding tiles visible from the unit across nearby layers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(ZB)V",
+      "originalName": "a",
+      "to": "advanceUnitAction",
+      "evidence": "Source-purpose review: Updates the unit’s movement, weapon and death animations, and advances its current action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(ZII)V",
+      "originalName": "a",
+      "to": "faceTile",
+      "evidence": "Source-purpose review: Sets the unit’s facing direction toward the requested tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.b(B)V",
+      "originalName": "b",
+      "to": "updateSquadSightDistances",
+      "evidence": "Source-purpose review: Reapplies the unit’s ground sight lines to the shared visibility grid.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.b(I)V",
+      "originalName": "b",
+      "to": "resetUnitForTurn",
+      "evidence": "Source-purpose review: Refreshes action points, applies queued recovery and resets the transient unit state for the turn.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.b(IB)V",
+      "originalName": "b",
+      "to": "updateNearbyEnemyReactions",
+      "evidence": "Source-purpose review: Accounts for action points and queues reactions for visible idle enemies.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.b(Z)Lci;",
+      "originalName": "b",
+      "to": "buildGruntSprite",
+      "evidence": "Source-purpose review: Composes the directional body and equipment sprites for the base hostile unit type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.c(B)I",
+      "originalName": "c",
+      "to": "getWeaponAccuracyPercent",
+      "evidence": "Source-purpose review: Returns the current weapon accuracy modifier as an integer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.c(I)I",
+      "originalName": "c",
+      "to": "getCollisionHalfWidth",
+      "evidence": "Source-purpose review: Returns the horizontal half-width used when testing projectile and sight-line intersections.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.c(Z)I",
+      "originalName": "c",
+      "to": "getWeaponActionCost",
+      "evidence": "Source-purpose review: Computes an attack action cost from the equipment, stance and unit statistics.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.d(B)V",
+      "originalName": "d",
+      "to": "spawnLobbedProjectile",
+      "evidence": "Source-purpose review: Computes a lobbed trajectory for the thrown item and queues the projectile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.d(I)V",
+      "originalName": "d",
+      "to": "fireEquippedWeapon",
+      "evidence": "Source-purpose review: Spends ammunition and spawns the projectile or burst for the selected weapon.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.d(Z)D",
+      "originalName": "d",
+      "to": "computeWeaponAccuracy",
+      "evidence": "Source-purpose review: Computes the accuracy modifier using the weapon definition, stance and accumulated aim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.e(B)V",
+      "originalName": "e",
+      "to": "drawBattleUnit",
+      "evidence": "Source-purpose review: Projects the unit position to screen space and selects the appropriate sprite and animation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.e(I)Lci;",
+      "originalName": "e",
+      "to": "buildEnemyUnitSprite",
+      "evidence": "Source-purpose review: Composes the directional sprite for the hostile unit type and current action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.f(B)Z",
+      "originalName": "f",
+      "to": "canCrouchInCover",
+      "evidence": "Source-purpose review: Checks the unit type, equipped item, stance and cover before choosing the crouched profile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.g(I)I",
+      "originalName": "g",
+      "to": "getReadyModeActionCost",
+      "evidence": "Source-purpose review: Computes the action points spent on switching the unit to ready mode.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.h(I)I",
+      "originalName": "h",
+      "to": "getCollisionHeight",
+      "evidence": "Source-purpose review: Returns the height used for projectile collisions, with a shorter height when crouched.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.i(I)Ljava/lang/String;",
+      "originalName": "i",
+      "to": "formatInboundPacketDiagnostic",
+      "evidence": "Source-purpose review: Formats packet identifiers and the received bytes for a client log message.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.j(I)Lci;",
+      "originalName": "j",
+      "to": "buildZombieSprite",
+      "evidence": "Source-purpose review: Draws the zombie frame from the directional walk sheet.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:r.k(I)V",
       "originalName": "k",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 8 null writes to 8 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 b66ebc37b423d3e3981957af54d6e95d743f0aafa45d7982e7b5de8f89883be4.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.l(I)V",
+      "originalName": "l",
+      "to": "executeThrow",
+      "evidence": "Source-purpose review: Launches the thrown equipment, chooses the trajectory for the line of sight and spends a charge.",
       "confidence": "reviewed"
     },
     {
@@ -10930,10 +11210,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ue.a(IIIB)V",
+      "originalName": "a",
+      "to": "appendMovementStep",
+      "evidence": "Source-purpose review: Adds the supplied relative step and cost to the end of the path.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ue.a(ILue;)V",
+      "originalName": "a",
+      "to": "appendMovementPath",
+      "evidence": "Source-purpose review: Joins a path to the end of the existing movement steps.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ue.a(Ljava/lang/String;I)Z",
       "originalName": "a",
       "to": "openHttpUrlOnWindows",
       "evidence": "Source-purpose review: Opens an HTTP or HTTPS URL through the Windows launcher after checking its character set.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ue.a(Z)I",
+      "originalName": "a",
+      "to": "getTotalPathCost",
+      "evidence": "Source-purpose review: Sums the cost of every linked movement step.",
       "confidence": "reviewed"
     },
     {
@@ -12360,7 +12661,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-terraphoenix-rules.mjs": "2b9ef0307d7e8ad8295f9a6d9e8e1d74cc01f0b1d1f8bbcad95b45bfce2e3b38",
-      "terraphoenix-names.json": "ec75dbbd9cedfeef0c9ae153d4234c476fff5625c5958cbe9f2589ad3f8e52f2",
+      "terraphoenix-names.json": "27c9cecbd0115421ae631d993ea7c2a6cd6472ca60e73ec3a63a471e475bf405",
       "reproduce-terraphoenix.mjs": "26ebcd63f823ab4b28fe91b15329343bbc2ebca2f78d4652cffe0e8f8baf425a",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

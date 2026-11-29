@@ -629,6 +629,16 @@
       "gi",
       "BattleProjectile",
       "Stores a projectile and its active state during battlefield updates."
+    ],
+    [
+      "rk",
+      "SquadInventory",
+      "Stores the available equipment and armor quantities for the campaign."
+    ],
+    [
+      "pc",
+      "ArmorSelection",
+      "Holds the selected armor type assigned to the squad member."
     ]
   ],
   "methods": [
@@ -9682,6 +9692,293 @@
       "(ILTerraphoenix;)V",
       "advanceBattleSimulation",
       "Source-purpose review: Ticks the battle, including projectiles and unit updates, and advances the enemy phase when needed."
+    ],
+    [
+      "ga",
+      "d",
+      "(B)I",
+      "recalculateEquipmentLoad",
+      "Source-purpose review: Totals the armor and equipment load and updates its effect on usable action points."
+    ],
+    [
+      "ga",
+      "a",
+      "(Lrk;I)V",
+      "replenishCarriedEquipment",
+      "Source-purpose review: Restores the carried weapons to their default ammunition and the consumable count to its minimum."
+    ],
+    [
+      "ga",
+      "c",
+      "(B)V",
+      "deriveRecruitPortraitIndex",
+      "Source-purpose review: Maps the encoded recruit name choices to the appropriate portrait index."
+    ],
+    [
+      "ga",
+      "b",
+      "(B)V",
+      "exitFullscreen",
+      "Source-purpose review: Restores the normal canvas when leaving fullscreen and returns keyboard focus to it."
+    ],
+    [
+      "ga",
+      "a",
+      "(B)V",
+      "generateRecruitName",
+      "Source-purpose review: Selects a recruit name from the available name pools."
+    ],
+    [
+      "ga",
+      "c",
+      "(I)V",
+      "restoreRecruitName",
+      "Source-purpose review: Reconstructs the recruit name from the stored name indices and profile flag."
+    ],
+    [
+      "ga",
+      "a",
+      "(II)Ljava/lang/String;",
+      "formatRecruitNameToWidth",
+      "Source-purpose review: Formats the recruit name and rank marker and fits the result to the available text width."
+    ],
+    [
+      "ga",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getRecruitNameWithRank",
+      "Source-purpose review: Returns the recruit name with the applicable rank prefix."
+    ],
+    [
+      "gi",
+      "c",
+      "(I)V",
+      "drawProjectileAndImpact",
+      "Source-purpose review: Projects the projectile or its impact animation into the isometric view."
+    ],
+    [
+      "gi",
+      "a",
+      "(B)Lgi;",
+      "advanceProjectile",
+      "Source-purpose review: Updates projectile flight or impact and returns null when the effect has ended."
+    ],
+    [
+      "gi",
+      "d",
+      "(I)V",
+      "handleHighscoreResponsePacket",
+      "Source-purpose review: Decodes a highscore reply and matches it to the pending request."
+    ],
+    [
+      "r",
+      "b",
+      "(B)V",
+      "updateSquadSightDistances",
+      "Source-purpose review: Reapplies the unit’s ground sight lines to the shared visibility grid."
+    ],
+    [
+      "r",
+      "a",
+      "(B)Lci;",
+      "buildSquadUnitSprite",
+      "Source-purpose review: Composes the unit sprite with the equipped item, facing and animation state."
+    ],
+    [
+      "r",
+      "a",
+      "(IB)V",
+      "spawnEquipmentProjectile",
+      "Source-purpose review: Creates a projectile for the selected equipment and adds it to the active battle."
+    ],
+    [
+      "r",
+      "e",
+      "(I)Lci;",
+      "buildEnemyUnitSprite",
+      "Source-purpose review: Composes the directional sprite for the hostile unit type and current action."
+    ],
+    [
+      "r",
+      "c",
+      "(I)I",
+      "getCollisionHalfWidth",
+      "Source-purpose review: Returns the horizontal half-width used when testing projectile and sight-line intersections."
+    ],
+    [
+      "r",
+      "f",
+      "(B)Z",
+      "canCrouchInCover",
+      "Source-purpose review: Checks the unit type, equipped item, stance and cover before choosing the crouched profile."
+    ],
+    [
+      "r",
+      "j",
+      "(I)Lci;",
+      "buildZombieSprite",
+      "Source-purpose review: Draws the zombie frame from the directional walk sheet."
+    ],
+    [
+      "r",
+      "a",
+      "(BI)V",
+      "applyDamage",
+      "Source-purpose review: Passes standard damage through to the armor and health handling routine."
+    ],
+    [
+      "r",
+      "l",
+      "(I)V",
+      "executeThrow",
+      "Source-purpose review: Launches the thrown equipment, chooses the trajectory for the line of sight and spends a charge."
+    ],
+    [
+      "r",
+      "b",
+      "(Z)Lci;",
+      "buildGruntSprite",
+      "Source-purpose review: Composes the directional body and equipment sprites for the base hostile unit type."
+    ],
+    [
+      "r",
+      "e",
+      "(B)V",
+      "drawBattleUnit",
+      "Source-purpose review: Projects the unit position to screen space and selects the appropriate sprite and animation."
+    ],
+    [
+      "r",
+      "g",
+      "(I)I",
+      "getReadyModeActionCost",
+      "Source-purpose review: Computes the action points spent on switching the unit to ready mode."
+    ],
+    [
+      "r",
+      "a",
+      "(BII)V",
+      "applyArmorAndHealthDamage",
+      "Source-purpose review: Uses armor to absorb the incoming damage and applies the remainder to the unit."
+    ],
+    [
+      "r",
+      "h",
+      "(I)I",
+      "getCollisionHeight",
+      "Source-purpose review: Returns the height used for projectile collisions, with a shorter height when crouched."
+    ],
+    [
+      "r",
+      "a",
+      "(ZII)V",
+      "faceTile",
+      "Source-purpose review: Sets the unit’s facing direction toward the requested tile."
+    ],
+    [
+      "r",
+      "d",
+      "(I)V",
+      "fireEquippedWeapon",
+      "Source-purpose review: Spends ammunition and spawns the projectile or burst for the selected weapon."
+    ],
+    [
+      "r",
+      "a",
+      "(ZB)V",
+      "advanceUnitAction",
+      "Source-purpose review: Updates the unit’s movement, weapon and death animations, and advances its current action."
+    ],
+    [
+      "r",
+      "c",
+      "(B)I",
+      "getWeaponAccuracyPercent",
+      "Source-purpose review: Returns the current weapon accuracy modifier as an integer."
+    ],
+    [
+      "r",
+      "b",
+      "(IB)V",
+      "updateNearbyEnemyReactions",
+      "Source-purpose review: Accounts for action points and queues reactions for visible idle enemies."
+    ],
+    [
+      "r",
+      "i",
+      "(I)Ljava/lang/String;",
+      "formatInboundPacketDiagnostic",
+      "Source-purpose review: Formats packet identifiers and the received bytes for a client log message."
+    ],
+    [
+      "r",
+      "d",
+      "(B)V",
+      "spawnLobbedProjectile",
+      "Source-purpose review: Computes a lobbed trajectory for the thrown item and queues the projectile."
+    ],
+    [
+      "r",
+      "a",
+      "(Z)V",
+      "revealSurroundingTiles",
+      "Source-purpose review: Marks the surrounding tiles visible from the unit across nearby layers."
+    ],
+    [
+      "r",
+      "b",
+      "(I)V",
+      "resetUnitForTurn",
+      "Source-purpose review: Refreshes action points, applies queued recovery and resets the transient unit state for the turn."
+    ],
+    [
+      "r",
+      "a",
+      "(BZ)V",
+      "updateForwardFieldOfView",
+      "Source-purpose review: Updates map visibility from the tiles in front of the unit’s current facing direction."
+    ],
+    [
+      "r",
+      "a",
+      "(I)Z",
+      "advanceUnitMovement",
+      "Source-purpose review: Advances movement offsets and consumes the next path step when the unit reaches the current one."
+    ],
+    [
+      "r",
+      "c",
+      "(Z)I",
+      "getWeaponActionCost",
+      "Source-purpose review: Computes an attack action cost from the equipment, stance and unit statistics."
+    ],
+    [
+      "r",
+      "d",
+      "(Z)D",
+      "computeWeaponAccuracy",
+      "Source-purpose review: Computes the accuracy modifier using the weapon definition, stance and accumulated aim."
+    ],
+    [
+      "ue",
+      "a",
+      "(Z)I",
+      "getTotalPathCost",
+      "Source-purpose review: Sums the cost of every linked movement step."
+    ],
+    [
+      "ue",
+      "a",
+      "(IIIB)V",
+      "appendMovementStep",
+      "Source-purpose review: Adds the supplied relative step and cost to the end of the path."
+    ],
+    [
+      "ue",
+      "a",
+      "(ILue;)V",
+      "appendMovementPath",
+      "Source-purpose review: Joins a path to the end of the existing movement steps."
     ]
   ],
   "fields": [
