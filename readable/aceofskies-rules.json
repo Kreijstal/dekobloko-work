@@ -13404,6 +13404,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:co.a(IIIII)V",
+      "originalName": "a",
+      "to": "drawClippedDottedRectangle",
+      "evidence": "Source-purpose review: Writes alternating white pixels along the clipped vertical and horizontal rectangle edges.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:co.a(Z)I",
       "originalName": "a",
       "to": "getRightX",
@@ -13450,6 +13457,62 @@
       "originalName": "a",
       "to": "convertPaletteToCoverage",
       "evidence": "Reviewed glyph constructors, metric decoding, style tags, baseline placement, wrapping and clipped raster writes; software roles match GeoBlox, while renderer-backed fonts retain their separate metrics/renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cq.a(BII[II)V",
+      "originalName": "a",
+      "to": "uploadPackedIntMipLevels",
+      "evidence": "Source-purpose review: Uploads mip levels from packed integer pixels and downsamples the channels between uploads.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cq.a(II)V",
+      "originalName": "a",
+      "to": "updateTextureMemoryAccounting",
+      "evidence": "Source-purpose review: Replaces the previous texture allocation estimate in the renderer total.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cq.a(II[BIB)V",
+      "originalName": "a",
+      "to": "uploadByteMipLevels",
+      "evidence": "Source-purpose review: Uploads and downsamples the mip levels from byte pixel data.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cq.a(Z)I",
+      "originalName": "a",
+      "to": "getGlInternalTextureFormat",
+      "evidence": "Source-purpose review: Maps the texture component layout and storage type to an OpenGL internal format.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cq.a([FZIII)V",
+      "originalName": "a",
+      "to": "uploadFloatMipLevels",
+      "evidence": "Source-purpose review: Uploads each mip level from the float pixel array and downsamples for the next level.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cq.b(I)V",
+      "originalName": "b",
+      "to": "queueTextureDeletion",
+      "evidence": "Source-purpose review: Enqueues deletion for the texture ID with its allocation estimate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cq.c(I)I",
+      "originalName": "c",
+      "to": "estimateTextureMemoryBytes",
+      "evidence": "Source-purpose review: Computes the base texture size and applies the existing mipmap memory multiplier.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cq.d(B)V",
+      "originalName": "d",
+      "to": "applyTextureFilterParameters",
+      "evidence": "Source-purpose review: Applies nearest or linear texture filtering, selecting the mipmapped variant when available.",
       "confidence": "reviewed"
     },
     {
@@ -14076,6 +14139,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:du.k(I)V",
+      "originalName": "k",
+      "to": "initializePunctuationKeyMappings",
+      "evidence": "Source-purpose review: Maps AWT punctuation key codes to the game’s internal key codes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:e.w(Z)V",
       "originalName": "w",
       "to": "dispose",
@@ -14234,6 +14304,27 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 3 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 079dcf414c3473c370617e1a89d9f7acb86198ca7b40e73c1c65a103d0348888.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(BIIIIII[I)V",
+      "originalName": "a",
+      "to": "uploadIntTextureRegion",
+      "evidence": "Source-purpose review: Uploads a region from an integer pixel array and restores the row length setting.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(IIIIB[BLhd;II)V",
+      "originalName": "a",
+      "to": "uploadByteTextureRegion",
+      "evidence": "Source-purpose review: Uploads pixel bytes using the selected input format and restores both pixel store settings.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a([FBIIIIILhd;I)V",
+      "originalName": "a",
+      "to": "uploadFloatTextureRegion",
+      "evidence": "Source-purpose review: Uploads a region from a float array and restores the row length setting.",
       "confidence": "reviewed"
     },
     {
@@ -15343,10 +15434,73 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gq.a(B)Ljava/lang/Object;",
+      "originalName": "a",
+      "to": "firstCachedValue",
+      "evidence": "Source-purpose review: Starts cache iteration and returns the first live value.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(BI)V",
+      "originalName": "a",
+      "to": "demoteIdleCacheEntries",
+      "evidence": "Source-purpose review: Ages cache entries, replaces old strong entries with soft entries, and removes cleared entries.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(IJ)V",
+      "originalName": "a",
+      "to": "removeCachedValue",
+      "evidence": "Source-purpose review: Looks up the cache key and removes the associated entry and weight.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(ILhe;)V",
+      "originalName": "a",
+      "to": "removeEntryAndRestoreCapacity",
+      "evidence": "Source-purpose review: Unlinks an entry from the map and recency queue and restores its weight to the free capacity.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gq.a(I[Ljava/lang/CharSequence;II)Ljava/lang/String;",
       "originalName": "a",
       "to": "joinTextRange",
       "evidence": "Source-purpose review: Joins the requested range of text entries, rendering a missing entry as null text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(JBILjava/lang/Object;)V",
+      "originalName": "a",
+      "to": "putWeightedValue",
+      "evidence": "Source-purpose review: Reserves capacity for the entry by evicting old values, then inserts it with the requested weight.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(JI)Ljava/lang/Object;",
+      "originalName": "a",
+      "to": "getCachedValue",
+      "evidence": "Source-purpose review: Looks up the value, drops a cleared entry, and refreshes the recency of a hit.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(JLjava/lang/Object;I)V",
+      "originalName": "a",
+      "to": "putUnitWeightValue",
+      "evidence": "Source-purpose review: Inserts a value with the default weight of one.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.a(Lhd;I)I",
+      "originalName": "a",
+      "to": "getGlPixelFormat",
+      "evidence": "Source-purpose review: Converts the component layout to its OpenGL pixel format.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gq.b(I)Ljava/lang/Object;",
+      "originalName": "b",
+      "to": "nextCachedValue",
+      "evidence": "Source-purpose review: Continues iteration to the next live entry, removing any cleared entries encountered.",
       "confidence": "reviewed"
     },
     {
@@ -19655,6 +19809,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:po.a(Ljava/applet/Applet;B)V",
+      "originalName": "a",
+      "to": "openServerListPage",
+      "evidence": "Source-purpose review: Navigates the applet’s top frame to the server list relative to its codebase.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:po.c(I)V",
       "originalName": "c",
       "to": "resetStaticState",
@@ -20723,6 +20884,13 @@
       "originalName": "d",
       "to": "getFullWidth",
       "evidence": "Reviewed JavaSoftwareRenderSprite: a/b return the trimmed field_o/field_p while d/c add the left/right and top/bottom padding, and scaled draws divide the full size by the destination size. Resolved override family.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rr.a(BLjava/applet/Applet;)V",
+      "originalName": "a",
+      "to": "openQuitPage",
+      "evidence": "Source-purpose review: Navigates the applet’s top frame to the quit page relative to its codebase.",
       "confidence": "reviewed"
     },
     {
@@ -22042,10 +22210,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ua.a(Ljaggl/MapBuffer;B)Z",
+      "originalName": "a",
+      "to": "finishBufferWrite",
+      "evidence": "Source-purpose review: Uploads a staged write or unmaps the native buffer and clears the write state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ua.a(Ljaggl/MapBuffer;ZI)Ljaclib/memory/Buffer;",
+      "originalName": "a",
+      "to": "mapBufferForWrite",
+      "evidence": "Source-purpose review: Returns staging memory or a mapped buffer for writing and records how it was mapped.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ua.b(B)J",
+      "originalName": "b",
+      "to": "getClientBufferAddress",
+      "evidence": "Source-purpose review: Returns the native memory address when the buffer uses client storage.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ua.b(I)V",
+      "originalName": "b",
+      "to": "bindBufferObject",
+      "evidence": "Source-purpose review: Binds the OpenGL buffer when the renderer supports buffer objects.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ua.d(I)V",
       "originalName": "d",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 6 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ua.f(I)V",
+      "originalName": "f",
+      "to": "createBufferObjectIfNeeded",
+      "evidence": "Source-purpose review: Creates and binds an OpenGL buffer object on first use, or records the client-memory fallback.",
       "confidence": "reviewed"
     },
     {
@@ -23348,6 +23551,55 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wj.a(IB)V",
+      "originalName": "a",
+      "to": "detachAttachment",
+      "evidence": "Source-purpose review: Disconnects the attachment in the given slot and clears its mask bit.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wj.a(IIILnr;)V",
+      "originalName": "a",
+      "to": "attachTextureImageWithDimensions",
+      "evidence": "Source-purpose review: Checks texture attachment dimensions, binds the attachment, and updates the framebuffer slot mask.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wj.a(ILnr;I)V",
+      "originalName": "a",
+      "to": "attachTextureImage",
+      "evidence": "Source-purpose review: Attaches the supplied texture at the specified framebuffer slot.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wj.a(ILrk;Ljava/awt/Component;IZLjt;II)V",
+      "originalName": "a",
+      "to": "initializeClientAudioOutputs",
+      "evidence": "Source-purpose review: Configures audio, creates both output slots, and connects their root streams.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wj.a(Lcu;IB)V",
+      "originalName": "a",
+      "to": "attachRenderbuffer",
+      "evidence": "Source-purpose review: Validates the renderbuffer dimensions and attaches it to the framebuffer slot.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wj.d(B)Z",
+      "originalName": "d",
+      "to": "isFramebufferComplete",
+      "evidence": "Source-purpose review: Checks that the bound framebuffer reports the complete status.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wj.d(I)I",
+      "originalName": "d",
+      "to": "getActiveFramebufferTarget",
+      "evidence": "Source-purpose review: Selects the framebuffer target from the current read, draw, and combined binding flags.",
       "confidence": "reviewed"
     },
     {
@@ -31935,7 +32187,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-aceofskies-rules.mjs": "f144b046334021de717312bcc4655ec2e74a95a9df7e13f2aeb66eacf195148a",
-      "aceofskies-names.json": "263e6c8865bd00e0d5467e9715cfd666b976fbae1df0a97d4a1e49f13be1a182",
+      "aceofskies-names.json": "8122f19d61e3e0e65d801df4051054e4d815d251b8dd992d33508fafa81f85ff",
       "reproduce-aceofskies.mjs": "52beddb283ae2c5e91461d2e696de92b83b07de1f5db1491c26999469bda4599",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "tests/test-aceofskies-core.mjs": "411552405573a5228962211d3e8ee1d080550c058b6e2505f5ccd939b2122427",
