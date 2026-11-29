@@ -919,6 +919,41 @@
       "tb",
       "PlaceGoldOreEditorTool",
       "Selects gold ore as the material to place."
+    ],
+    [
+      "ml",
+      "MineMenuPage",
+      "Handles menu rendering, item selection and page transitions in Miner Disturbance."
+    ],
+    [
+      "ql",
+      "MineDepthProfile",
+      "Stores the terrain and ore parameters consumed by the mine generator for a depth band."
+    ],
+    [
+      "kd",
+      "MembershipExpansionPanel",
+      "Renders the membership expansion screen and handles its benefits and subscription controls."
+    ],
+    [
+      "lc",
+      "HighscoreRequest",
+      "Tracks a queued highscore request and the received rows once the response completes."
+    ],
+    [
+      "fd",
+      "WidgetStyleProperties",
+      "Stores optional style values and copies the properties supplied by a parent style."
+    ],
+    [
+      "ag",
+      "MineHintAndSpriteState",
+      "Routes contextual mine hints to the correct queue and stores miner sprite assets."
+    ],
+    [
+      "fg",
+      "CsvAndClientPacketSupport",
+      "Groups comma-separated data parsing with the existing client packet helpers."
     ]
   ],
   "methods": [
@@ -11092,6 +11127,412 @@
       "(I)V",
       "clearMineEditorSharedText",
       "Source-purpose review: Releases the shared text references held by the mine editor class."
+    ],
+    [
+      "MinerDisturbance",
+      "a",
+      "(IB)V",
+      "recordLongestExplosionFreeStreak",
+      "Source-purpose review: Stores the longest streak measured by the simulation’s explosion timer."
+    ],
+    [
+      "MinerDisturbance",
+      "v",
+      "(I)I",
+      "getTicksSinceExplosion",
+      "Source-purpose review: Reads the current tick count from the stored explosion timer."
+    ],
+    [
+      "MinerDisturbance",
+      "a",
+      "(BI)V",
+      "setTicksSinceExplosion",
+      "Source-purpose review: Stores the current tick count for the explosion timer."
+    ],
+    [
+      "di",
+      "a",
+      "(Z)I",
+      "getLongestExplosionFreeStreak",
+      "Source-purpose review: Reads the longest recorded streak used for comparison with the current timer."
+    ],
+    [
+      "MinerDisturbance",
+      "s",
+      "(I)V",
+      "captureReplayPromptPointer",
+      "Source-purpose review: Records the pointer coordinates used to keep the replay prompt active until the pointer moves."
+    ],
+    [
+      "MinerDisturbance",
+      "q",
+      "(I)V",
+      "submitScoreAndResetMine",
+      "Source-purpose review: Submits the last score before restoring the mine state for another run."
+    ],
+    [
+      "MinerDisturbance",
+      "a",
+      "(IZII)V",
+      "drawScoreRankAndBadge",
+      "Source-purpose review: Chooses and draws the rank title and badge for the score and volcano mode."
+    ],
+    [
+      "MinerDisturbance",
+      "y",
+      "(I)V",
+      "drawMiningTargetHighlights",
+      "Source-purpose review: Highlights the neighboring rocks that can be targeted with the miner’s current controls."
+    ],
+    [
+      "MinerDisturbance",
+      "d",
+      "(Z)V",
+      "drawEndGameScreen",
+      "Source-purpose review: Draws the end-game transition, collected gemstone totals, rank and replay prompt."
+    ],
+    [
+      "MinerDisturbance",
+      "e",
+      "(Z)V",
+      "drawMineMinimap",
+      "Source-purpose review: Draws the narrow mine map, colors the exposed tiles and marks the miner at the current depth."
+    ],
+    [
+      "MinerDisturbance",
+      "l",
+      "(B)V",
+      "handleMineKeyboardShortcuts",
+      "Source-purpose review: Handles keyboard shortcuts for gameplay options, the replay screen and the development editor."
+    ],
+    [
+      "MinerDisturbance",
+      "g",
+      "(B)V",
+      "drawMineHud",
+      "Source-purpose review: Draws the in-run title, depth display, status graphics and other game HUD elements."
+    ],
+    [
+      "MinerDisturbance",
+      "e",
+      "(B)V",
+      "finishMineRun",
+      "Source-purpose review: Marks the run inactive and chooses the end-game message for the current outcome."
+    ],
+    [
+      "ml",
+      "a",
+      "(Lsb;BLsb;)V",
+      "loadMineDepthProfiles",
+      "Source-purpose review: Parses the two volcano configuration tables into the generator’s per-depth profiles."
+    ],
+    [
+      "ml",
+      "a",
+      "(BI)V",
+      "setHighscoreVolcanoMode",
+      "Source-purpose review: Selects which volcano’s score list the menu displays."
+    ],
+    [
+      "ml",
+      "b",
+      "(III)V",
+      "drawMenuPage",
+      "Source-purpose review: Draws the page and its active panel transition for the selected menu."
+    ],
+    [
+      "ml",
+      "b",
+      "(B)V",
+      "resetMenuPage",
+      "Source-purpose review: Resets the menu subpage and clears any panel transition."
+    ],
+    [
+      "ml",
+      "a",
+      "(IIILjava/lang/String;ILvm;IIZ)V",
+      "drawOutlinedMenuText",
+      "Source-purpose review: Draws an outline around a menu label and selects its foreground color."
+    ],
+    [
+      "ml",
+      "d",
+      "(II)V",
+      "beginMenuPanelTransition",
+      "Source-purpose review: Selects the transition and resets its horizontal offset."
+    ],
+    [
+      "ml",
+      "c",
+      "(III)I",
+      "findVerticalMenuItemAtPoint",
+      "Source-purpose review: Finds which menu item contains the pointer by using each label’s measured width and row bounds."
+    ],
+    [
+      "ml",
+      "d",
+      "(I)V",
+      "resetMenuPanelTransition",
+      "Source-purpose review: Returns the page panel and its animation to their initial state."
+    ],
+    [
+      "ml",
+      "a",
+      "(I)Z",
+      "isMenuPanelTransitionActive",
+      "Source-purpose review: Reports whether a menu panel transition is in progress."
+    ],
+    [
+      "ml",
+      "a",
+      "(IB)I",
+      "lookupFixedPointSine",
+      "Source-purpose review: Returns the sine lookup indexed by the angle wrapped to the table length."
+    ],
+    [
+      "ml",
+      "a",
+      "(BILea;Lea;)V",
+      "copySpriteWithRecoloredEdges",
+      "Source-purpose review: Copies visible sprite pixels and replaces edge colors where a neighboring source pixel is transparent."
+    ],
+    [
+      "ml",
+      "c",
+      "(II)V",
+      "initializeMenuSelection",
+      "Source-purpose review: Restores the starting item for the page and initializes pointer-selection state."
+    ],
+    [
+      "ml",
+      "a",
+      "(III)I",
+      "findHorizontalMenuItemAtPoint",
+      "Source-purpose review: Returns the hit item for a horizontal menu based on its layout and label widths."
+    ],
+    [
+      "ml",
+      "a",
+      "(IZIB)V",
+      "drawHighscorePanel",
+      "Source-purpose review: Requests and draws the score list for the selected volcano during the menu transition."
+    ],
+    [
+      "ml",
+      "a",
+      "(IIILlc;II)V",
+      "drawHighscoreRows",
+      "Source-purpose review: Draws received score rows or the loading text while waiting for the request."
+    ],
+    [
+      "ml",
+      "b",
+      "(I)I",
+      "updateMenuPointerSelection",
+      "Source-purpose review: Updates menu transition and pointer selection before executing a selected action."
+    ],
+    [
+      "ml",
+      "d",
+      "(III)Ljava/lang/String;",
+      "getScoreRankTitle",
+      "Source-purpose review: Returns the rank label for the current score band and volcano mode."
+    ],
+    [
+      "ml",
+      "a",
+      "(IIILvm;IILjava/lang/String;IZ)V",
+      "drawCenteredOutlinedMenuText",
+      "Source-purpose review: Draws centered text with an outline and highlights the active label."
+    ],
+    [
+      "fd",
+      "a",
+      "(Lfd;I)V",
+      "applyDefinedStyleProperties",
+      "Source-purpose review: Copies the specified properties from the inherited style while preserving unset values."
+    ],
+    [
+      "fd",
+      "a",
+      "(II)V",
+      "updateStartupLogoRotation",
+      "Source-purpose review: Computes the starting logo rotation from the current animation frame."
+    ],
+    [
+      "fd",
+      "a",
+      "(III)Lql;",
+      "getMineDepthProfile",
+      "Source-purpose review: Returns the configured profile for a volcano and depth band when available."
+    ],
+    [
+      "ql",
+      "a",
+      "(III)[I",
+      "buildFixedPointRotationMatrix",
+      "Source-purpose review: Builds a rotation matrix using the fixed-point sine and cosine values for two angles."
+    ],
+    [
+      "ql",
+      "a",
+      "(Lld;B)Z",
+      "readBooleanBit",
+      "Source-purpose review: Reads one bit from the packet and returns its boolean value."
+    ],
+    [
+      "ql",
+      "a",
+      "(ZLjava/lang/String;)Lgj;",
+      "rejectNumericEmailDomainSuffix",
+      "Source-purpose review: Returns the validation error when the top-level email domain contains only digits."
+    ],
+    [
+      "fg",
+      "a",
+      "(ILsb;)[[Ljava/lang/String;",
+      "parseCsvTable",
+      "Source-purpose review: Reads comma-separated rows from the supplied buffer into a table."
+    ],
+    [
+      "lm",
+      "a",
+      "(Lsb;B)[Ljava/lang/String;",
+      "readCsvRow",
+      "Source-purpose review: Collects the parsed fields until the row delimiter is reached."
+    ],
+    [
+      "ag",
+      "a",
+      "(ZIII)V",
+      "queueMineHintIfEligible",
+      "Source-purpose review: Queues a positional hint after checking the game mode, visibility, and prior hint state."
+    ],
+    [
+      "ne",
+      "a",
+      "(Z)I",
+      "getGameScoreMultiplier",
+      "Source-purpose review: Returns the current score multiplier used for gem value and the results screen."
+    ],
+    [
+      "ne",
+      "a",
+      "(II)V",
+      "playMineSound",
+      "Source-purpose review: Plays the selected mine sound at the default pan and volume."
+    ],
+    [
+      "fn",
+      "a",
+      "(Z)Z",
+      "isMinerInOilTile",
+      "Source-purpose review: Checks whether the miner’s current tile contains oil."
+    ],
+    [
+      "pa",
+      "a",
+      "(ZLjava/lang/String;F)V",
+      "setStartupProgress",
+      "Source-purpose review: Stores the current loading message and percent for the startup display."
+    ],
+    [
+      "od",
+      "a",
+      "(IIII)V",
+      "playMineSoundWithPan",
+      "Source-purpose review: Queues the selected sound with a playback rate, volume, and pan while honoring loop state."
+    ],
+    [
+      "kd",
+      "a",
+      "(IB)V",
+      "initializeExpansionMenuSelection",
+      "Source-purpose review: Initializes selection on the associated expansion menu page."
+    ],
+    [
+      "kd",
+      "a",
+      "(ZZ)V",
+      "resetExpansionSlideshow",
+      "Source-purpose review: Resets the expansion slideshow progress and button selection."
+    ],
+    [
+      "kd",
+      "c",
+      "(B)V",
+      "openExpansionSubscriptionPage",
+      "Source-purpose review: Opens the existing membership subscription page."
+    ],
+    [
+      "kd",
+      "a",
+      "(ZLjava/lang/String;Ljava/applet/Applet;Z[Lln;[Ljava/lang/String;)V",
+      "configureMembershipExpansionPanel",
+      "Source-purpose review: Reads the currency setting and installs the expansion artwork, labels, and button state."
+    ],
+    [
+      "kd",
+      "d",
+      "(I)V",
+      "drawMembershipExpansionPanel",
+      "Source-purpose review: Draws the framed membership expansion layout and loads its presentation assets."
+    ],
+    [
+      "kd",
+      "a",
+      "(III)I",
+      "findExpansionButtonAtPoint",
+      "Source-purpose review: Tests the pointer against the two expansion panel buttons."
+    ],
+    [
+      "lc",
+      "a",
+      "(BILlc;)V",
+      "writeHighscoreRequestPacket",
+      "Source-purpose review: Writes the score list request and its range parameters to the outgoing buffer."
+    ],
+    [
+      "fn",
+      "a",
+      "(I)V",
+      "readHighscoreResponse",
+      "Source-purpose review: Finds the pending highscore request, parses rows, and marks it complete."
+    ],
+    [
+      "gk",
+      "a",
+      "(IIIII)Llc;",
+      "getOrRequestHighscoreRows",
+      "Source-purpose review: Reuses a pending score list request or queues a new one with the supplied list and range."
+    ],
+    [
+      "jf",
+      "a",
+      "(Lbj;Lbj;BLbj;)V",
+      "loadSharedInterfaceAssets",
+      "Source-purpose review: Loads frame sprites, button art, validation graphics and fonts for the common UI."
+    ],
+    [
+      "vh",
+      "a",
+      "(I[Lln;)V",
+      "createMembershipExpansionPanel",
+      "Source-purpose review: Creates the membership expansion panel with the supplied screenshot art and localized labels."
+    ],
+    [
+      "wc",
+      "b",
+      "(B)Z",
+      "isLoginCheckPending",
+      "Source-purpose review: Checks whether the current login check has yet to complete."
+    ],
+    [
+      "tb",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lbj;I)[Lln;",
+      "loadNamedIndexedSpriteFrames",
+      "Source-purpose review: Resolves archive and file names then loads the indexed sprite frames."
     ]
   ],
   "fields": [
