@@ -614,6 +614,21 @@
       "oh",
       "EquipmentInstance",
       "Keeps an item type and its current charge or ammunition from the equipment definition."
+    ],
+    [
+      "ue",
+      "MovementPathStep",
+      "Linked path step holding two relative tile coordinates and a traversal cost."
+    ],
+    [
+      "th",
+      "BattleMessage",
+      "Linked battle message holding its identifier, displayed text and timing state."
+    ],
+    [
+      "gi",
+      "BattleProjectile",
+      "Stores a projectile and its active state during battlefield updates."
     ]
   ],
   "methods": [
@@ -9408,6 +9423,265 @@
       "(I)V",
       "rebuildTileMovementFlags",
       "Source-purpose review: Rebuilds traversal flags from the tile terrain and its edge objects."
+    ],
+    [
+      "dk",
+      "a",
+      "(IIIIIBI)Z",
+      "traceTileLineOfSight",
+      "Source-purpose review: Samples the three-dimensional segment between tiles and rejects blocked edges and intervening floors."
+    ],
+    [
+      "dk",
+      "a",
+      "(ZIIIII)V",
+      "recordGroundSightLine",
+      "Source-purpose review: Traces the ground sight line and records the nearest visible distance before any blocking edge."
+    ],
+    [
+      "dk",
+      "c",
+      "(I)V",
+      "drawCornerMinimap",
+      "Source-purpose review: Draws the battlefield minimap at its standard position."
+    ],
+    [
+      "dk",
+      "a",
+      "(IIIIZIIZ)Lue;",
+      "findMovementPath",
+      "Source-purpose review: Passes the start, destination, and search options through to the movement route finder."
+    ],
+    [
+      "dk",
+      "a",
+      "(ZIIIIII)Lue;",
+      "findPathOnLayer",
+      "Source-purpose review: Fills the movement cost grid and follows the cost gradient back to produce a path on the current layer."
+    ],
+    [
+      "dk",
+      "c",
+      "(B)V",
+      "recenterFromMinimapPointer",
+      "Source-purpose review: Maps the minimap pointer to the corresponding tile and updates the battle camera position when clicked."
+    ],
+    [
+      "dk",
+      "a",
+      "(ILr;Lr;Z)Z",
+      "testUnitLineOfSight",
+      "Source-purpose review: Checks visibility between the units using their current or proposed positions and tile occlusion."
+    ],
+    [
+      "dk",
+      "a",
+      "(IIIIIII)Z",
+      "hasTileLineOfSight",
+      "Source-purpose review: Tests the tile line in both directions to resolve edge occlusion."
+    ],
+    [
+      "dk",
+      "a",
+      "(ZIIBI)Z",
+      "isTileBlockedForMovement",
+      "Source-purpose review: Checks whether the target tile is outside the battlefield or blocked by terrain or an occupying unit."
+    ],
+    [
+      "dk",
+      "a",
+      "(IZII)Z",
+      "isTileOccupiedOrBlocked",
+      "Source-purpose review: Checks the target tile treating any occupying unit as an obstruction."
+    ],
+    [
+      "dk",
+      "a",
+      "(Z)[B",
+      "encodeMapTiles",
+      "Source-purpose review: Serializes map dimensions and each tile stack with its terrain and object identifiers."
+    ],
+    [
+      "dk",
+      "a",
+      "(ZIIIZIIII)Lue;",
+      "findRouteAcrossLayers",
+      "Source-purpose review: Finds the next path segment on the current layer and joins successive segments when the destination is on a different layer."
+    ],
+    [
+      "dk",
+      "b",
+      "(B)V",
+      "refreshSquadVisibilityGrid",
+      "Source-purpose review: Clears the visibility grid and reapplies sight calculations from the active squad."
+    ],
+    [
+      "dk",
+      "a",
+      "(IIIILjava/lang/String;)V",
+      "drawOutlinedBattleLabel",
+      "Source-purpose review: Draws the centered battlefield label with a one-pixel outline."
+    ],
+    [
+      "dk",
+      "d",
+      "(I)V",
+      "drawEditorMap",
+      "Source-purpose review: Renders the map through the editor drawing path."
+    ],
+    [
+      "dk",
+      "a",
+      "(IIII)Ldl;",
+      "getTileAtLayer",
+      "Source-purpose review: Returns the tile at the requested map coordinates and vertical layer if present."
+    ],
+    [
+      "dk",
+      "a",
+      "(IBI[B)V",
+      "decodeMapTilesAtOffset",
+      "Source-purpose review: Decodes the serialized tile stacks and inserts them at the requested map offset."
+    ],
+    [
+      "dk",
+      "b",
+      "(I)V",
+      "clearLevelMapSharedResources",
+      "Source-purpose review: Releases the map-level text and lookup arrays."
+    ],
+    [
+      "dk",
+      "a",
+      "(BLr;Lr;)Z",
+      "hasUnitLineOfSight",
+      "Source-purpose review: Checks visibility between two units at their current positions."
+    ],
+    [
+      "dk",
+      "a",
+      "(IIIIIIZ)Lue;",
+      "findCostedPathToTile",
+      "Source-purpose review: Fills the path cost grid and reconstructs an allowed route to the requested tile."
+    ],
+    [
+      "dk",
+      "b",
+      "(IIII)Z",
+      "hasTerrainTileAtLayer",
+      "Source-purpose review: Checks whether the tile at the requested coordinates and layer has a terrain sprite."
+    ],
+    [
+      "dk",
+      "a",
+      "(ZZ)V",
+      "drawIsometricBattlefield",
+      "Source-purpose review: Renders the visible isometric tiles and battlefield effects relative to the camera."
+    ],
+    [
+      "dk",
+      "a",
+      "(IBI)V",
+      "drawBattleMinimap",
+      "Source-purpose review: Draws the bordered overhead map and its battlefield markers."
+    ],
+    [
+      "dl",
+      "a",
+      "(IILci;II)V",
+      "drawBrightnessLimitedSprite",
+      "Source-purpose review: Draws the sprite at full intensity or uses the clipped dimmed raster path."
+    ],
+    [
+      "e",
+      "a",
+      "(ZLr;)V",
+      "moveUnitAwayFromVisibleTiles",
+      "Source-purpose review: Finds a neighboring traversable tile with lower exposure and queues movement for the unit."
+    ],
+    [
+      "e",
+      "a",
+      "(II)V",
+      "expireBattleMessageById",
+      "Source-purpose review: Finds the matching message and starts its expiry timer."
+    ],
+    [
+      "e",
+      "a",
+      "(BLr;Lr;)I",
+      "getUnitTileDistance",
+      "Source-purpose review: Returns the integer distance between the units’ horizontal tile coordinates."
+    ],
+    [
+      "e",
+      "a",
+      "(LTerraphoenix;Z)V",
+      "updateBattleInteraction",
+      "Source-purpose review: Processes the active battle input and player interaction with the map and controls."
+    ],
+    [
+      "e",
+      "a",
+      "(BI)V",
+      "handleBattleKey",
+      "Source-purpose review: Dispatches keyboard actions to the current battle controls."
+    ],
+    [
+      "e",
+      "b",
+      "(I)V",
+      "clearBattleStateSharedResources",
+      "Source-purpose review: Clears shared battle graphics, text and lookup arrays during shutdown."
+    ],
+    [
+      "e",
+      "a",
+      "(Lgi;I)V",
+      "addActiveProjectile",
+      "Source-purpose review: Places a projectile into the first free battle projectile slot."
+    ],
+    [
+      "e",
+      "a",
+      "(I)V",
+      "updateVisibleEnemyIndicators",
+      "Source-purpose review: Updates hostile unit visibility indicators relative to the selected unit."
+    ],
+    [
+      "e",
+      "a",
+      "(ZZ)V",
+      "drawBattleView",
+      "Source-purpose review: Draws the map, units, combat effects and battlefield controls."
+    ],
+    [
+      "e",
+      "b",
+      "(B)V",
+      "clearBattleTargetingState",
+      "Source-purpose review: Clears the current battle interaction target and its associated selection indices."
+    ],
+    [
+      "e",
+      "a",
+      "(ILjava/lang/String;I)V",
+      "addUniqueBattleMessage",
+      "Source-purpose review: Adds a battle message if the same text is not already in the list."
+    ],
+    [
+      "e",
+      "a",
+      "(LTerraphoenix;B)V",
+      "advanceBattleTurn",
+      "Source-purpose review: Clears turn-local state, switches the active side and advances the round counter."
+    ],
+    [
+      "e",
+      "b",
+      "(ILTerraphoenix;)V",
+      "advanceBattleSimulation",
+      "Source-purpose review: Ticks the battle, including projectiles and unit updates, and advances the enemy phase when needed."
     ]
   ],
   "fields": [
