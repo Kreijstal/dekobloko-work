@@ -874,6 +874,46 @@
       "id",
       "ClientTimingAndPacketState",
       "Keeps the incoming packet buffer and provides the client frame timing reset."
+    ],
+    [
+      "c",
+      "LoadingDialogAndSpriteEffects",
+      "Builds the loading dialog and draws sprites with horizontal opacity ramps."
+    ],
+    [
+      "nb",
+      "ConnectionAndVolumeSupport",
+      "Flushes the outgoing game connection and applies changes to the shared music volume."
+    ],
+    [
+      "lh",
+      "QuickChatPhrase",
+      "Stores the phrase template, dynamic fields and links decoded from its archive definition."
+    ],
+    [
+      "sf",
+      "QuickChatPhraseArchive",
+      "Loads and caches phrase definitions from the regular or extended phrase archives."
+    ],
+    [
+      "hc",
+      "CheckboxWidget",
+      "Stores a toggle state and inverts it on activation."
+    ],
+    [
+      "mc",
+      "CheckboxRenderer",
+      "Renders checkbox state, its label and the highlight from the theme."
+    ],
+    [
+      "e",
+      "SoundEffectPlayback",
+      "Wraps the active sample stream and remembers the sound’s unscaled volume."
+    ],
+    [
+      "hl",
+      "ClientClockAndInterfaceSupport",
+      "Holds the shared frame clock and configures interface fonts and account result presentation."
     ]
   ],
   "methods": [
@@ -12538,6 +12578,286 @@
       "(I)V",
       "drawMenuBorder",
       "Source-purpose review: Places the menu’s border sprites around the edge of the game raster."
+    ],
+    [
+      "c",
+      "a",
+      "(IIIILka;I)V",
+      "drawSpriteWithHorizontalAlphaGradient",
+      "Source-purpose review: Draws a clipped sprite with alpha interpolated across columns."
+    ],
+    [
+      "c",
+      "a",
+      "(III)I",
+      "floorDivideByPositiveDivisor",
+      "Source-purpose review: Rounds a signed dividend toward negative infinity for a positive divisor."
+    ],
+    [
+      "c",
+      "a",
+      "(I)V",
+      "refreshLevelUnlockFlags",
+      "Source-purpose review: Rebuilds level selection flags from membership, offline mode and saved progress."
+    ],
+    [
+      "c",
+      "a",
+      "(ZZ)V",
+      "drawDialogLayers",
+      "Source-purpose review: Draws the shared stack of dialog layers."
+    ],
+    [
+      "c",
+      "a",
+      "(Ljava/lang/String;IZF)V",
+      "showLoadingProgressDialog",
+      "Source-purpose review: Creates or updates the loading dialog and draws its updated progress."
+    ],
+    [
+      "c",
+      "b",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases shared render sprites and cache arrays."
+    ],
+    [
+      "nb",
+      "a",
+      "(IZ)V",
+      "notifyBrowserResizing",
+      "Source-purpose review: Passes the resizing state to the browser bridge."
+    ],
+    [
+      "nb",
+      "a",
+      "(I)Z",
+      "shouldReconnectGameSocket",
+      "Source-purpose review: Checks the game state and connection readiness before polling the reconnect flow."
+    ],
+    [
+      "nb",
+      "b",
+      "(II)V",
+      "setMusicVolume",
+      "Source-purpose review: Updates the saved volume and applies it to any live music streams."
+    ],
+    [
+      "nb",
+      "a",
+      "(II)V",
+      "flushOutgoingGamePackets",
+      "Source-purpose review: Writes queued bytes to the game connection and sends the keepalive after an idle interval."
+    ],
+    [
+      "lh",
+      "b",
+      "(Z)Ljava/lang/String;",
+      "getPhrasePreviewText",
+      "Source-purpose review: Joins the literal phrase segments with ellipses for dynamic parameters."
+    ],
+    [
+      "lh",
+      "a",
+      "(Luf;B)V",
+      "decodePhraseDefinition",
+      "Source-purpose review: Reads each tagged phrase field until the terminator."
+    ],
+    [
+      "lh",
+      "a",
+      "(ILuf;I)V",
+      "decodePhraseField",
+      "Source-purpose review: Decodes the tagged phrase template, link identifiers and response argument data."
+    ],
+    [
+      "lh",
+      "d",
+      "(I)V",
+      "markExtendedPhraseLinks",
+      "Source-purpose review: Marks each linked phrase identifier as belonging to the extended archive."
+    ],
+    [
+      "lh",
+      "e",
+      "(I)I",
+      "pollAccountDialogAction",
+      "Source-purpose review: Processes input for the account dialogs and returns the next action from the current account state."
+    ],
+    [
+      "lh",
+      "f",
+      "(I)V",
+      "readShortValueResponse",
+      "Source-purpose review: Consumes the short-value response and removes the first pending request."
+    ],
+    [
+      "sf",
+      "a",
+      "(IB)Llh;",
+      "getPhraseDefinition",
+      "Source-purpose review: Looks up a phrase in the cache and decodes it from the appropriate archive on a cache miss."
+    ],
+    [
+      "sf",
+      "a",
+      "(Lka;[Lka;IIIIB)V",
+      "drawNineSliceIntoSprite",
+      "Source-purpose review: Binds the supplied sprite and fills its frame with the nine-slice pieces."
+    ],
+    [
+      "mc",
+      "a",
+      "(II)V",
+      "processAccountDialogInput",
+      "Source-purpose review: Runs the active account dialog’s input processing for its side effects."
+    ],
+    [
+      "mc",
+      "a",
+      "(I)V",
+      "showConnectionFailure",
+      "Source-purpose review: Updates account dialog state and displays the connection failure or retry information."
+    ],
+    [
+      "mc",
+      "a",
+      "(Ljava/net/URL;ILjava/applet/Applet;)Ljava/net/URL;",
+      "applySessionOverridesToUrl",
+      "Source-purpose review: Applies changed session and settings values to an applet destination URL."
+    ],
+    [
+      "ob",
+      "b",
+      "(I)V",
+      "closeGameSocket",
+      "Source-purpose review: Closes the game connection and clears its shared reference."
+    ],
+    [
+      "hd",
+      "a",
+      "(ILjava/lang/String;IIIIIILuj;)V",
+      "initializeArchiveServices",
+      "Source-purpose review: Installs archive connection settings, creates the stream service and starts the cache manager."
+    ],
+    [
+      "v",
+      "a",
+      "(IIIILuj;I)Ljava/awt/Frame;",
+      "openFullscreenFrame",
+      "Source-purpose review: Chooses a matching display mode and waits for the platform fullscreen frame."
+    ],
+    [
+      "dd",
+      "a",
+      "(ILuj;IIII)Lad;",
+      "openFullscreenCanvas",
+      "Source-purpose review: Opens the fullscreen frame and attaches the canvas with its focus listener."
+    ],
+    [
+      "v",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;Llj;)[Lka;",
+      "loadTrimmedNineSliceFramesByName",
+      "Source-purpose review: Loads frame assets and adjusts their logical dimensions to the trimmed edge sprites."
+    ],
+    [
+      "v",
+      "e",
+      "(III)V",
+      "drawStartupLogoSequence",
+      "Source-purpose review: Draws the timed logo animation and fades using the startup tick counter."
+    ],
+    [
+      "v",
+      "a",
+      "(BLjk;ILlj;)V",
+      "prepareStartupLogoSequence",
+      "Source-purpose review: Converts the intro audio delay to ticks and loads the logo audio, meshes and image effects."
+    ],
+    [
+      "ef",
+      "a",
+      "(I)V",
+      "drawStartupLogoMeshes",
+      "Source-purpose review: Sets up logo projection and light direction and draws the projected startup meshes."
+    ],
+    [
+      "ef",
+      "c",
+      "(I)V",
+      "clearMeshPriorityBucketCounts",
+      "Source-purpose review: Clears the counts used while grouping the projected faces by priority."
+    ],
+    [
+      "ef",
+      "a",
+      "(ILqe;)V",
+      "registerLevelEntity",
+      "Source-purpose review: Allocates or grows the level entity table, assigns an index and updates the tile index."
+    ],
+    [
+      "td",
+      "b",
+      "(B)V",
+      "buildStartupLogoGlowSprite",
+      "Source-purpose review: Renders the logo to a temporary sprite and blurs it to build the intro glow."
+    ],
+    [
+      "t",
+      "c",
+      "(I)V",
+      "advanceStartupIntroTick",
+      "Source-purpose review: Advances the software-rendered startup animation by one tick."
+    ],
+    [
+      "gb",
+      "b",
+      "(I)I",
+      "getAudioBufferDurationMillis",
+      "Source-purpose review: Returns the time spanned by the configured audio output buffer."
+    ],
+    [
+      "we",
+      "a",
+      "(Lnc;I)Le;",
+      "registerSoundEffectStream",
+      "Source-purpose review: Adds the playback handle to the active sound list and the stream to the shared mixer."
+    ],
+    [
+      "wh",
+      "a",
+      "(III)V",
+      "playIndexedTowerSound",
+      "Source-purpose review: Selects the sound and its playback setting from the tower sound tables."
+    ],
+    [
+      "uc",
+      "a",
+      "(Lej;IZI)V",
+      "playMusicTrack",
+      "Source-purpose review: Applies a track transition to the music player and updates the current track."
+    ],
+    [
+      "hl",
+      "a",
+      "(Leg;Leg;II)V",
+      "configureOverlayFonts",
+      "Source-purpose review: Stores the two interface fonts and updates centered placement and font metrics."
+    ],
+    [
+      "qi",
+      "a",
+      "(Llj;Ljava/lang/String;Llj;Ljava/lang/String;I)Lqj;",
+      "loadBitmapFontByName",
+      "Source-purpose review: Resolves the named font and loads its glyphs and metrics from the two archives."
+    ],
+    [
+      "qb",
+      "a",
+      "(B[Lka;)V",
+      "trimSpriteTransparentBorders",
+      "Source-purpose review: Trims transparent borders from each sprite in the supplied frame array."
     ]
   ],
   "fields": [

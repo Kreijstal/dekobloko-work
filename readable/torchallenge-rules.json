@@ -528,6 +528,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:c",
+      "originalName": "c",
+      "to": "LoadingDialogAndSpriteEffects",
+      "evidence": "Builds the loading dialog and draws sprites with horizontal opacity ramps.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:cb",
       "originalName": "cb",
       "to": "TowerPassageAndCombatState",
@@ -651,6 +658,13 @@
       "originalName": "dl",
       "to": "MusicPatchNode",
       "evidence": "Carries the sample, envelope, playback stream and timing state of an active MIDI note.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:e",
+      "originalName": "e",
+      "to": "SoundEffectPlayback",
+      "evidence": "Wraps the active sample stream and remembers the sound’s unscaled volume.",
       "confidence": "reviewed"
     },
     {
@@ -878,6 +892,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:hc",
+      "originalName": "hc",
+      "to": "CheckboxWidget",
+      "evidence": "Stores a toggle state and inverts it on activation.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hd",
       "originalName": "hd",
       "to": "GzipDecoder",
@@ -910,6 +931,13 @@
       "originalName": "hj",
       "to": "WidgetDragListener",
       "evidence": "Receives notifications from draggable widgets as they move.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:hl",
+      "originalName": "hl",
+      "to": "ClientClockAndInterfaceSupport",
+      "evidence": "Holds the shared frame clock and configures interface fonts and account result presentation.",
       "confidence": "reviewed"
     },
     {
@@ -1151,6 +1179,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:lh",
+      "originalName": "lh",
+      "to": "QuickChatPhrase",
+      "evidence": "Stores the phrase template, dynamic fields and links decoded from its archive definition.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:li",
       "originalName": "li",
       "to": "NameSuggestionsPanel",
@@ -1190,6 +1225,13 @@
       "originalName": "ma",
       "to": "TextFieldValidator",
       "evidence": "Checks whether the attached text field is empty and delegates status and feedback to the concrete text rules.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:mc",
+      "originalName": "mc",
+      "to": "CheckboxRenderer",
+      "evidence": "Renders checkbox state, its label and the highlight from the theme.",
       "confidence": "reviewed"
     },
     {
@@ -1246,6 +1288,13 @@
       "originalName": "na",
       "to": "NumericLoginCredentials",
       "evidence": "Stores the numeric account identifier and accompanying password text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:nb",
+      "originalName": "nb",
+      "to": "ConnectionAndVolumeSupport",
+      "evidence": "Flushes the outgoing game connection and applies changes to the shared music volume.",
       "confidence": "reviewed"
     },
     {
@@ -1610,6 +1659,13 @@
       "originalName": "se",
       "to": "AbstractAudioSample",
       "evidence": "Abstract intrusive sound-data node retaining the original single int scheduling counter and empty package-visible constructor,shared by the sample reference in the PCM stream scheduler. Preserve default field state and inherited node semantics. Original constructor SHA256s 9265619237dc049c9efd5c01a5c74a7e99db1a67aa7ef3e2e396e54563e1bc57. Naming only. Complete selected sample classes,all50selected constructor bodies,20resampling bodies and115field declarations source-reviewed against immutable compiler-bound definitions. Preserve every original field/body,literal,guard,JVM width/domain,int/long overflow,FP/cast,alias,partial write,allocation/call/exception order,modifier and native/override binding. Existing meaningful aliases stay unchanged;native and class-name-literal intentional edit allowlists empty;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:sf",
+      "originalName": "sf",
+      "to": "QuickChatPhraseArchive",
+      "evidence": "Loads and caches phrase definitions from the regular or extended phrase archives.",
       "confidence": "reviewed"
     },
     {
@@ -3328,10 +3384,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:c.a(I)V",
+      "originalName": "a",
+      "to": "refreshLevelUnlockFlags",
+      "evidence": "Source-purpose review: Rebuilds level selection flags from membership, offline mode and saved progress.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:c.a(III)I",
+      "originalName": "a",
+      "to": "floorDivideByPositiveDivisor",
+      "evidence": "Source-purpose review: Rounds a signed dividend toward negative infinity for a positive divisor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:c.a(IIIILka;I)V",
+      "originalName": "a",
+      "to": "drawSpriteWithHorizontalAlphaGradient",
+      "evidence": "Source-purpose review: Draws a clipped sprite with alpha interpolated across columns.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:c.a(IJ)V",
       "originalName": "a",
       "to": "sleepMillis",
       "evidence": "Retain the guarded millisecond delay helper,including the original delay-1 then1 split for multiples of ten where specified. Preserve parameter-derived threshold/modulo behavior,inner helper arguments,all guard effects,early returns and exception wrappers. Complete original-body SHA256 2b00357bc264be9cc6da1aac3929d5bb63fa4fae661cbf27d0dd1690a01ac8a1. Naming only;preserve full original JVM parameter widths/domains,all operators/constants/diagnostic strings,integer overflow,FP/cast order,shared aliases,partial writes,allocation/call/exception order,and declared modifiers. No class,field,parameter,local,native or class-name-literal changes. Existing meaningful aliases remain unchanged except the one explicitly reviewed Wizard Run correction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:c.a(Ljava/lang/String;IZF)V",
+      "originalName": "a",
+      "to": "showLoadingProgressDialog",
+      "evidence": "Source-purpose review: Creates or updates the loading dialog and draws its updated progress.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:c.a(ZZ)V",
+      "originalName": "a",
+      "to": "drawDialogLayers",
+      "evidence": "Source-purpose review: Draws the shared stack of dialog layers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:c.b(I)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases shared render sprites and cache arrays.",
       "confidence": "reviewed"
     },
     {
@@ -3815,6 +3913,13 @@
       "originalName": "a",
       "to": "initialize",
       "evidence": "Source-purpose review: Allocates the pixel array and creates the AWT image for the requested canvas size.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dd.a(ILuj;IIII)Lad;",
+      "originalName": "a",
+      "to": "openFullscreenCanvas",
+      "evidence": "Source-purpose review: Opens the fullscreen frame and attaches the canvas with its focus listener.",
       "confidence": "reviewed"
     },
     {
@@ -4651,10 +4756,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ef.a(I)V",
+      "originalName": "a",
+      "to": "drawStartupLogoMeshes",
+      "evidence": "Source-purpose review: Sets up logo projection and light direction and draws the projected startup meshes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ef.a(ILqe;)V",
+      "originalName": "a",
+      "to": "registerLevelEntity",
+      "evidence": "Source-purpose review: Allocates or grows the level entity table, assigns an index and updates the tile index.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ef.a(I[BII)I",
       "originalName": "a",
       "to": "computeCrc32",
       "evidence": "Complete helper/table initialization reviewed:256entries, eight reflected shifts/XORs with polynomial-306674912; seed-1, table[(crc XOR byte)&255] XOR crc>>>8, complemented result. Preserve caller range, original scalar writes/callbacks/sentinels/recursive failures, mutable table, arithmetic and exception wrappers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ef.c(I)V",
+      "originalName": "c",
+      "to": "clearMeshPriorityBucketCounts",
+      "evidence": "Source-purpose review: Clears the counts used while grouping the projected faces by priority.",
       "confidence": "reviewed"
     },
     {
@@ -5680,6 +5806,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gb.b(I)I",
+      "originalName": "b",
+      "to": "getAudioBufferDurationMillis",
+      "evidence": "Source-purpose review: Returns the time spanned by the configured audio output buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gd.a(BIIIILee;)V",
       "originalName": "a",
       "to": "paintSelection",
@@ -6072,6 +6205,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hd.a(ILjava/lang/String;IIIIIILuj;)V",
+      "originalName": "a",
+      "to": "initializeArchiveServices",
+      "evidence": "Source-purpose review: Installs archive connection settings, creates the stream service and starts the cache manager.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hd.a(ILuj;Ljava/lang/Object;)V",
       "originalName": "a",
       "to": "postEventQueueWakeup",
@@ -6230,6 +6370,13 @@
       "originalName": "a",
       "to": "writeAppletSettingsCookie",
       "evidence": "Source-purpose review: Writes the launcher settings cookie with the applet’s cookie prefix, host and expiry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(Leg;Leg;II)V",
+      "originalName": "a",
+      "to": "configureOverlayFonts",
+      "evidence": "Source-purpose review: Stores the two interface fonts and updates centered placement and font metrics.",
       "confidence": "reviewed"
     },
     {
@@ -8340,6 +8487,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lh.a(ILuf;I)V",
+      "originalName": "a",
+      "to": "decodePhraseField",
+      "evidence": "Source-purpose review: Decodes the tagged phrase template, link identifiers and response argument data.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.a(Luf;B)V",
+      "originalName": "a",
+      "to": "decodePhraseDefinition",
+      "evidence": "Source-purpose review: Reads each tagged phrase field until the terminator.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.b(Z)Ljava/lang/String;",
+      "originalName": "b",
+      "to": "getPhrasePreviewText",
+      "evidence": "Source-purpose review: Joins the literal phrase segments with ellipses for dynamic parameters.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.d(I)V",
+      "originalName": "d",
+      "to": "markExtendedPhraseLinks",
+      "evidence": "Source-purpose review: Marks each linked phrase identifier as belonging to the extended archive.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.e(I)I",
+      "originalName": "e",
+      "to": "pollAccountDialogAction",
+      "evidence": "Source-purpose review: Processes input for the account dialogs and returns the next action from the current account state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.f(I)V",
+      "originalName": "f",
+      "to": "readShortValueResponse",
+      "evidence": "Source-purpose review: Consumes the short-value response and removes the first pending request.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lh.g(I)V",
       "originalName": "g",
       "to": "clearStaticReferences",
@@ -8704,10 +8893,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mc.a(I)V",
+      "originalName": "a",
+      "to": "showConnectionFailure",
+      "evidence": "Source-purpose review: Updates account dialog state and displays the connection failure or retry information.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mc.a(II)V",
+      "originalName": "a",
+      "to": "processAccountDialogInput",
+      "evidence": "Source-purpose review: Runs the active account dialog’s input processing for its side effects.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mc.a(Lee;IIBZ)V",
       "originalName": "a",
       "to": "paintWidget",
       "evidence": "Source-purpose review: Paints the supplied widget at its origin. The base widget chooses when to call the painter and supplies the render flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mc.a(Ljava/net/URL;ILjava/applet/Applet;)Ljava/net/URL;",
+      "originalName": "a",
+      "to": "applySessionOverridesToUrl",
+      "evidence": "Source-purpose review: Applies changed session and settings values to an applet destination URL.",
       "confidence": "reviewed"
     },
     {
@@ -8935,10 +9145,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nb.a(I)Z",
+      "originalName": "a",
+      "to": "shouldReconnectGameSocket",
+      "evidence": "Source-purpose review: Checks the game state and connection readiness before polling the reconnect flow.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nb.a(II)V",
+      "originalName": "a",
+      "to": "flushOutgoingGamePackets",
+      "evidence": "Source-purpose review: Writes queued bytes to the game connection and sends the keepalive after an idle interval.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nb.a(IZ)V",
+      "originalName": "a",
+      "to": "notifyBrowserResizing",
+      "evidence": "Source-purpose review: Passes the resizing state to the browser bridge.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nb.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 1 null writes to 1 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 dab2fd76892b32eb81d48016ce9e024788326b1a4a700794edf080c56dfb93ff.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nb.b(II)V",
+      "originalName": "b",
+      "to": "setMusicVolume",
+      "evidence": "Source-purpose review: Updates the saved volume and applies it to any live music streams.",
       "confidence": "reviewed"
     },
     {
@@ -9723,6 +9961,13 @@
       "originalName": "a",
       "to": "readPackedScoreRow",
       "evidence": "Source-purpose review: Reads the four packed values in a scoreboard row, combining bit fragments spread across the packet bytes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ob.b(I)V",
+      "originalName": "b",
+      "to": "closeGameSocket",
+      "evidence": "Source-purpose review: Closes the game connection and clears its shared reference.",
       "confidence": "reviewed"
     },
     {
@@ -10895,6 +11140,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qb.a(B[Lka;)V",
+      "originalName": "a",
+      "to": "trimSpriteTransparentBorders",
+      "evidence": "Source-purpose review: Trims transparent borders from each sprite in the supplied frame array.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qb.a(CZ)Z",
       "originalName": "a",
       "to": "isAsciiDigit",
@@ -12015,6 +12267,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qi.a(Llj;Ljava/lang/String;Llj;Ljava/lang/String;I)Lqj;",
+      "originalName": "a",
+      "to": "loadBitmapFontByName",
+      "evidence": "Source-purpose review: Resolves the named font and loads its glyphs and metrics from the two archives.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qi.b(B)I",
       "originalName": "b",
       "to": "getRightX",
@@ -12708,6 +12967,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sf.a(IB)Llh;",
+      "originalName": "a",
+      "to": "getPhraseDefinition",
+      "evidence": "Source-purpose review: Looks up a phrase in the cache and decodes it from the appropriate archive on a cache miss.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sf.a(Lka;[Lka;IIIIB)V",
+      "originalName": "a",
+      "to": "drawNineSliceIntoSprite",
+      "evidence": "Source-purpose review: Binds the supplied sprite and fills its frame with the nine-slice pieces.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sg.a(Lng;IIIZ)V",
       "originalName": "a",
       "to": "onWidgetActivated",
@@ -13009,6 +13282,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:t.c(I)V",
+      "originalName": "c",
+      "to": "advanceStartupIntroTick",
+      "evidence": "Source-purpose review: Advances the software-rendered startup animation by one tick.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:t.d(I)Ljava/lang/String;",
       "originalName": "d",
       "to": "getQueuedAccountPagePath",
@@ -13097,6 +13377,13 @@
       "originalName": "a",
       "to": "finishDigest",
       "evidence": "Source-purpose review: Pads the final block, appends the accumulated bit length, and writes the digest bytes to the caller’s output buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:td.b(B)V",
+      "originalName": "b",
+      "to": "buildStartupLogoGlowSprite",
+      "evidence": "Source-purpose review: Renders the logo to a temporary sprite and blurs it to build the intro glow.",
       "confidence": "reviewed"
     },
     {
@@ -13314,6 +13601,13 @@
       "originalName": "a",
       "to": "enumerateDisplayModes",
       "evidence": "Source-purpose review: Waits for the platform query and unpacks each supported fullscreen display mode from its four-int record.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uc.a(Lej;IZI)V",
+      "originalName": "a",
+      "to": "playMusicTrack",
+      "evidence": "Source-purpose review: Applies a track transition to the music player and updates the current track.",
       "confidence": "reviewed"
     },
     {
@@ -13961,10 +14255,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:v.a(BLjk;ILlj;)V",
+      "originalName": "a",
+      "to": "prepareStartupLogoSequence",
+      "evidence": "Source-purpose review: Converts the intro audio delay to ticks and loads the logo audio, meshes and image effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(IIIILuj;I)Ljava/awt/Frame;",
+      "originalName": "a",
+      "to": "openFullscreenFrame",
+      "evidence": "Source-purpose review: Chooses a matching display mode and waits for the platform fullscreen frame.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:v.a(IIIZ)V",
       "originalName": "a",
       "to": "resizeDialog",
       "evidence": "Source-purpose review: Sets the target width and height and starts or applies a centered resize.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(Ljava/lang/String;ILjava/lang/String;Llj;)[Lka;",
+      "originalName": "a",
+      "to": "loadTrimmedNineSliceFramesByName",
+      "evidence": "Source-purpose review: Loads frame assets and adjusts their logical dimensions to the trimmed edge sprites.",
       "confidence": "reviewed"
     },
     {
@@ -14000,6 +14315,13 @@
       "originalName": "d",
       "to": "finishResize",
       "evidence": "Source-purpose review: Applies the target dialog size and runs the resize completion callback.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.e(III)V",
+      "originalName": "e",
+      "to": "drawStartupLogoSequence",
+      "evidence": "Source-purpose review: Draws the timed logo animation and fades using the startup tick counter.",
       "confidence": "reviewed"
     },
     {
@@ -14458,6 +14780,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:we.a(Lnc;I)Le;",
+      "originalName": "a",
+      "to": "registerSoundEffectStream",
+      "evidence": "Source-purpose review: Adds the playback handle to the active sound list and the stream to the shared mixer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:we.a(Z)Z",
       "originalName": "a",
       "to": "pollDownloadCompletion",
@@ -14588,6 +14917,13 @@
       "originalName": "a",
       "to": "hashCp1252Text",
       "evidence": "Source-purpose review: Builds the archive-name hash from the encoded Windows-1252 characters.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wh.a(III)V",
+      "originalName": "a",
+      "to": "playIndexedTowerSound",
+      "evidence": "Source-purpose review: Selects the sound and its playback setting from the tower sound tables.",
       "confidence": "reviewed"
     },
     {
@@ -14733,7 +15069,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torchallenge-rules.mjs": "c696ff6221c68e3b0e602236621fbd79c0e8903c027337dfc07ecd80a8291783",
-      "torchallenge-names.json": "2cdc540fa2c9ca70c384d0af9a21a642974494e3928110bf23aec1d99ae3f029",
+      "torchallenge-names.json": "a388dda3fe9ec0ac14b6e734e2455b3ccae48e848fe69b0e9ee5c7e3745c0ca3",
       "reproduce-torchallenge.mjs": "b3388fa5e2619e82e11f0eae304b9ea97a779afb046e7272b5997c73407bf7be",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
