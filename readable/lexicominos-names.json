@@ -904,6 +904,86 @@
       "aj",
       "QuickChatParameterType",
       "Stores the quick-chat parameter kind and its number of configuration values."
+    ],
+    [
+      "sj",
+      "HighScoreTable",
+      "Stores the requested table identifier and batches of ranking names, scores and account identifiers."
+    ],
+    [
+      "nc",
+      "PendingHighScoreSubmission",
+      "Stores an outgoing high-score submission, its sequence identifier and the values that identify the submitted score."
+    ],
+    [
+      "hc",
+      "SocialContactEntry",
+      "Stores the names and insertion order for an entry in the incoming friends or secondary contacts lists."
+    ],
+    [
+      "ui",
+      "WidgetStyleProperties",
+      "Stores optional widget colors, sprites and other style values and inherits those supplied by a parent style."
+    ],
+    [
+      "qd",
+      "ChatPacketDecoder",
+      "Decodes ordinary or quick-chat message payloads and constructs the chat message record."
+    ],
+    [
+      "df",
+      "ChatMessage",
+      "Stores the sender, message, channel and optional quick-chat links for the chat history."
+    ],
+    [
+      "rh",
+      "WeightedCacheEntry",
+      "Defines access to a cached value and its reference type while retaining the entry weight."
+    ],
+    [
+      "gj",
+      "StrongCacheEntry",
+      "Retains a strong reference to the cache value and reports that the entry is not a soft reference."
+    ],
+    [
+      "ce",
+      "LocalizedGameTextLoader",
+      "Reads locale-specific text files and fills the corresponding game and menu string resources."
+    ],
+    [
+      "de",
+      "ClientRuntimeException",
+      "Wraps the original throwable and the caller-supplied context retained for client error reporting."
+    ],
+    [
+      "gb",
+      "AccountRequestValue",
+      "Pairs account form text with a flag indicating whether it should be included in the request."
+    ],
+    [
+      "la",
+      "LoginIdentifier",
+      "Retains the identifier alongside its validation completion and result flags."
+    ],
+    [
+      "og",
+      "SliderWidgetPainter",
+      "Paints the track, tick marks and optional caption for the slider widget."
+    ],
+    [
+      "ga",
+      "ClientCanvasRenderer",
+      "Draws the startup or current client view using the active state and the supplied AWT canvas."
+    ],
+    [
+      "pa",
+      "SocialUpdateHandler",
+      "Processes updates for the contact lists and their connection state."
+    ],
+    [
+      "wi",
+      "SliderWidget",
+      "Stores a slider range and positions and converts a pointer press into a position along its track."
     ]
   ],
   "methods": [
@@ -10720,6 +10800,356 @@
       "(BLke;Lke;)Lke;",
       "joinAndAmplifyPcmSamples",
       "Source-purpose review: Concatenates the two sample buffers, doubles the values, and sets the loop endpoint at the end of the first buffer."
+    ],
+    [
+      "sj",
+      "a",
+      "(ILjava/lang/String;)V",
+      "updateTooltipState",
+      "Source-purpose review: Records the pointer state and updates the tooltip text and timer when the hovered text changes."
+    ],
+    [
+      "sj",
+      "a",
+      "(IIIIIZI)Z",
+      "isPointInsideRectangle",
+      "Source-purpose review: Checks the coordinates against both axes of a rectangle with exclusive right and bottom bounds."
+    ],
+    [
+      "nc",
+      "a",
+      "(ILjava/lang/String;)Ltf;",
+      "validateEmailDomainLabel",
+      "Source-purpose review: Rejects an empty or overlong domain label, misplaced hyphens and characters outside the accepted set."
+    ],
+    [
+      "hc",
+      "a",
+      "(IILgb;ILgb;Ljava/lang/String;Z)I",
+      "pollAccountRequest",
+      "Source-purpose review: Advances the account request exchange and chooses the packet contents from the supplied account form values."
+    ],
+    [
+      "hc",
+      "a",
+      "(BLsh;Lsh;II)Lmj;",
+      "loadCoverageBitmapFontById",
+      "Source-purpose review: Loads glyph and font metric files by group and file identifiers and passes the metrics to the coverage font builder."
+    ],
+    [
+      "hc",
+      "f",
+      "(I)I",
+      "getOverlayDialogHeight",
+      "Source-purpose review: Returns the vertical distance between the active overlay dialog bounds."
+    ],
+    [
+      "hc",
+      "h",
+      "(I)V",
+      "clearMouseInputHandler",
+      "Source-purpose review: Clears the mouse handler reference while holding its existing monitor."
+    ],
+    [
+      "ui",
+      "a",
+      "(BLjava/lang/String;)Ltf;",
+      "validateEmailAddress",
+      "Source-purpose review: Validates the local and domain parts of the email and returns the corresponding error token when invalid."
+    ],
+    [
+      "ui",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;B)Z",
+      "passesPasswordRestrictions",
+      "Source-purpose review: Checks the password against the password rules and its relationship to the account name."
+    ],
+    [
+      "ui",
+      "a",
+      "(I[BI)Lwf;",
+      "transposePixelBytes",
+      "Source-purpose review: Writes the source pixels into a new buffer with the rows and columns transposed."
+    ],
+    [
+      "ui",
+      "d",
+      "(I)V",
+      "showProgressDialogWithResult",
+      "Source-purpose review: Opens the shared progress dialog and stores the account dialog result code."
+    ],
+    [
+      "ui",
+      "a",
+      "(BLui;)V",
+      "inheritDefinedStyleProperties",
+      "Source-purpose review: Copies explicit style values while preserving defaults for omitted fields."
+    ],
+    [
+      "qd",
+      "a",
+      "(Z)Lgb;",
+      "createIdentifierRequestValue",
+      "Source-purpose review: Pairs the active account identifier with the flag used by the account request writer."
+    ],
+    [
+      "qd",
+      "a",
+      "(IIIIIIII)Lvb;",
+      "queueAchievementSubmission",
+      "Source-purpose review: Creates the pending achievement entry, queues it and writes the outgoing submission."
+    ],
+    [
+      "qd",
+      "a",
+      "(IZ)Ldf;",
+      "decodeIncomingChatMessage",
+      "Source-purpose review: Reads the channel header, sender and text or Quick Chat phrase data to produce a message."
+    ],
+    [
+      "df",
+      "a",
+      "(I)I",
+      "getChatHistoryCategory",
+      "Source-purpose review: Groups the message for chat history limits according to its type, sender and contact status."
+    ],
+    [
+      "df",
+      "a",
+      "(B)[Ldb;",
+      "buildDecodedRgbOrArgbSprites",
+      "Source-purpose review: Converts decoded indexed pixels into RGB or alpha-aware sprite frames according to each frame flag."
+    ],
+    [
+      "df",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lsh;B)Ldb;",
+      "loadRgbSpriteByName",
+      "Source-purpose review: Resolves the named group and file before loading the first decoded RGB sprite."
+    ],
+    [
+      "rh",
+      "a",
+      "(ILjava/util/Random;I)I",
+      "nextIntBelowBound",
+      "Source-purpose review: Returns a bounded random integer with a power-of-two shortcut and rejection sampling otherwise."
+    ],
+    [
+      "rh",
+      "c",
+      "(B)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Provides access to the underlying value for either reference type."
+    ],
+    [
+      "rh",
+      "d",
+      "(B)Z",
+      "isSoftReference",
+      "Source-purpose review: Lets the cache distinguish soft references from strong references."
+    ],
+    [
+      "rh",
+      "a",
+      "(Lsh;BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "formatArchiveGroupLoadingProgress",
+      "Source-purpose review: Returns the index-waiting label or the named archive group progress with a percentage."
+    ],
+    [
+      "gj",
+      "c",
+      "(B)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Returns the value retained by this strong reference entry."
+    ],
+    [
+      "gj",
+      "d",
+      "(B)Z",
+      "isSoftReference",
+      "Source-purpose review: Reports the reference kind as strong."
+    ],
+    [
+      "gj",
+      "a",
+      "(IIZI)[Ldb;",
+      "buildWidgetFrameSprites",
+      "Source-purpose review: Builds the nine-slice parts with the supplied border colors and optional fill."
+    ],
+    [
+      "ce",
+      "b",
+      "(I)V",
+      "showGameOverlayIfEnabled",
+      "Source-purpose review: Opens the requested overlay when game overlays are enabled."
+    ],
+    [
+      "ce",
+      "a",
+      "(II)Lvi;",
+      "queueAchievementQuery",
+      "Source-purpose review: Creates and queues a pending achievement query and writes the query packet."
+    ],
+    [
+      "ce",
+      "a",
+      "(I)V",
+      "clearLocalizedTextSupportReferences",
+      "Source-purpose review: Releases the static arrays and resource references retained by the locale loader."
+    ],
+    [
+      "de",
+      "a",
+      "(Ldb;I)V",
+      "pushSpriteRasterTarget",
+      "Source-purpose review: Saves the current raster state and binds the pixel array of the supplied sprite."
+    ],
+    [
+      "de",
+      "a",
+      "(ILsh;)V",
+      "loadStartupLogoMeshesAndMaterials",
+      "Source-purpose review: Loads the startup logo model and material data and centers each mesh around its bounding box."
+    ],
+    [
+      "de",
+      "a",
+      "(ZFLjava/lang/String;Z)V",
+      "showLoadingProgressDialog",
+      "Source-purpose review: Creates the loading dialog if needed, updates its progress and refreshes the raster."
+    ],
+    [
+      "gb",
+      "a",
+      "(II)Laj;",
+      "findQuickChatParameterType",
+      "Source-purpose review: Searches the registered parameter type list for the supplied identifier."
+    ],
+    [
+      "gb",
+      "a",
+      "(I)Z",
+      "shouldIncludeValue",
+      "Source-purpose review: Returns the flag used by the account request writer to decide whether to include the text."
+    ],
+    [
+      "gb",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getText",
+      "Source-purpose review: Returns the text carried by the account form value."
+    ],
+    [
+      "la",
+      "a",
+      "(BILwf;II)V",
+      "writeAccountServiceHandshakeHeader",
+      "Source-purpose review: Writes the shared account service handshake header before the caller appends its request details."
+    ],
+    [
+      "la",
+      "a",
+      "(Z)Ljava/lang/String;",
+      "getIdentifier",
+      "Source-purpose review: Returns the identifier text retained by this validation state."
+    ],
+    [
+      "la",
+      "a",
+      "(BZ)V",
+      "setValidationResult",
+      "Source-purpose review: Records the result and marks the validation as having completed."
+    ],
+    [
+      "la",
+      "b",
+      "(I)Z",
+      "hasValidationResult",
+      "Source-purpose review: Tells the account form whether the validation result is available."
+    ],
+    [
+      "la",
+      "a",
+      "(I)Z",
+      "isIdentifierValid",
+      "Source-purpose review: Reads the validation result for the stored identifier."
+    ],
+    [
+      "og",
+      "a",
+      "(I)Z",
+      "hasStartupLogoIntroElapsed",
+      "Source-purpose review: Returns whether the startup animation counter has passed the threshold for showing the active client view."
+    ],
+    [
+      "ga",
+      "a",
+      "(Lnc;II)V",
+      "writeHighScoreSubmission",
+      "Source-purpose review: Writes the score sequence, score data and checksum to the outgoing buffer with its packet length."
+    ],
+    [
+      "ga",
+      "b",
+      "(I)V",
+      "showAccountEntryPanel",
+      "Source-purpose review: Replaces the current account dialog content with the account entry panel."
+    ],
+    [
+      "ga",
+      "a",
+      "(I)V",
+      "clearCanvasSupportReferences",
+      "Source-purpose review: Releases the archive and text references retained by the client canvas renderer."
+    ],
+    [
+      "pa",
+      "a",
+      "(IB)Z",
+      "isPowerOfTwoOrZero",
+      "Source-purpose review: Checks whether the value consists only of its lowest set bit, including zero."
+    ],
+    [
+      "pa",
+      "b",
+      "(I)V",
+      "clearSocialSupportReferences",
+      "Source-purpose review: Releases the static sprite and text resources held by the social update handler."
+    ],
+    [
+      "pa",
+      "a",
+      "(I)V",
+      "handleSocialUpdatePacket",
+      "Source-purpose review: Reads the update type and dispatches contact and social state updates."
+    ],
+    [
+      "wi",
+      "a",
+      "(IB)I",
+      "getTickValue",
+      "Source-purpose review: Returns the slider tick value at the requested index or a sentinel when outside its bounds."
+    ],
+    [
+      "wi",
+      "i",
+      "(I)I",
+      "getMaximumValue",
+      "Source-purpose review: Returns the upper value used to scale positions along the slider track."
+    ],
+    [
+      "wi",
+      "e",
+      "(Z)I",
+      "getTickCount",
+      "Source-purpose review: Returns the number of tick values held by the slider."
+    ],
+    [
+      "wi",
+      "a",
+      "(IIBLle;IIIII[Ldb;[Ldb;)V",
+      "requestClientLoadingOverlay",
+      "Source-purpose review: Delegates to the client transition that marks the loading overlay as requested."
     ]
   ],
   "fields": [
