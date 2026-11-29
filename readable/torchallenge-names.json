@@ -914,6 +914,46 @@
       "hl",
       "ClientClockAndInterfaceSupport",
       "Holds the shared frame clock and configures interface fonts and account result presentation."
+    ],
+    [
+      "bf",
+      "ReceivedChatMessage",
+      "Stores the sender, decoded text, chat channel and optional quick-chat fields."
+    ],
+    [
+      "cf",
+      "GameConnectionState",
+      "Represents an identity-based game connection state and recognizes the states that can still carry game traffic."
+    ],
+    [
+      "o",
+      "ShortValueRequest",
+      "Holds the values sent by a queued short-value request and links it into the pending queue."
+    ],
+    [
+      "ch",
+      "TowerAndPanelRenderSupport",
+      "Clears tower rendering data and draws clipped panel borders from their edge sprites."
+    ],
+    [
+      "ba",
+      "SpriteAndPanelRenderSupport",
+      "Decodes indexed sprite sheets and draws menu panel frames."
+    ],
+    [
+      "p",
+      "TowerProjectionAndSpriteState",
+      "Projects tower strips into screen positions and clears the shared decode buffers."
+    ],
+    [
+      "qb",
+      "PointerAndTowerProjectionSupport",
+      "Keeps the current pointer coordinate and projects fractional tower-grid positions into screen space."
+    ],
+    [
+      "wc",
+      "RankingAndTowerRenderState",
+      "Keeps the cloud placements, shared sound settings and the ranking sort support."
     ]
   ],
   "methods": [
@@ -12858,6 +12898,370 @@
       "(B[Lka;)V",
       "trimSpriteTransparentBorders",
       "Source-purpose review: Trims transparent borders from each sprite in the supplied frame array."
+    ],
+    [
+      "ra",
+      "b",
+      "(I)V",
+      "generateCloudPlacements",
+      "Source-purpose review: Distributes cloud sprites across the wrapped background with randomized positions and variants."
+    ],
+    [
+      "og",
+      "a",
+      "(III)V",
+      "drawScrollingBackgroundClouds",
+      "Source-purpose review: Wraps the cloud layer based on camera offsets and draws visible cloud sprites."
+    ],
+    [
+      "p",
+      "a",
+      "(IIIIIIII)V",
+      "projectTowerStripEdges",
+      "Source-purpose review: Projects the strip endpoints at the requested camera offset and stores the resulting bounds."
+    ],
+    [
+      "qb",
+      "a",
+      "(IIIIIII)V",
+      "projectFractionalTowerPosition",
+      "Source-purpose review: Projects a tower tile plus its fractional offsets into screen coordinates."
+    ],
+    [
+      "sh",
+      "a",
+      "(II[II[[I[[II)V",
+      "shadeTowerStripSprites",
+      "Source-purpose review: Builds the tower strip sprites using per-column brightness and shades the adjacent edge pieces."
+    ],
+    [
+      "si",
+      "a",
+      "(I[[II[[[III)V",
+      "shadeTowerFaceTiles",
+      "Source-purpose review: Builds shaded tile faces for the tower using the stored edge bounds."
+    ],
+    [
+      "tk",
+      "b",
+      "(IIIII)V",
+      "drawTowerStripDoorways",
+      "Source-purpose review: Reads the doorway bits on the strip and its neighbors before rendering their shared door edges."
+    ],
+    [
+      "b",
+      "a",
+      "(BIIIIII)V",
+      "drawClippedTowerStrip",
+      "Source-purpose review: Clips the already shaded tower strip to its projected edges before drawing."
+    ],
+    [
+      "nb",
+      "a",
+      "(B[[I)V",
+      "bucketVisibleEntitiesByTile",
+      "Source-purpose review: Rebuilds visible tile buckets for pickups, active enemies and defeated entities."
+    ],
+    [
+      "cf",
+      "a",
+      "(I[I[IIZ)V",
+      "resampleTowerShadeColumns",
+      "Source-purpose review: Reduces a source brightness row to the projected strip width by averaging its contributing columns."
+    ],
+    [
+      "lb",
+      "a",
+      "(III)V",
+      "drawAttackHitPuffs",
+      "Source-purpose review: Projects the active attack hit puffs and draws the current animation frame."
+    ],
+    [
+      "pg",
+      "d",
+      "(I)Z",
+      "hasHelpPostEntity",
+      "Source-purpose review: Checks for the help-post entity type in the current level."
+    ],
+    [
+      "o",
+      "a",
+      "(IIIIIIIBI)Z",
+      "rectanglesOverlap",
+      "Source-purpose review: Tests whether the horizontal and vertical extents of two axis-aligned rectangles intersect."
+    ],
+    [
+      "rc",
+      "a",
+      "(IIZIIIIII)V",
+      "spawnAttackHitPuffs",
+      "Source-purpose review: Places the hit puffs around the midpoint between the two entities, accounting for the tower seam."
+    ],
+    [
+      "af",
+      "a",
+      "(II)Z",
+      "isBossAttackState",
+      "Source-purpose review: Recognizes the animation states used for active boss attacks."
+    ],
+    [
+      "e",
+      "b",
+      "(BI)I",
+      "nextGameRandomInt",
+      "Source-purpose review: Returns a bounded random value from the game’s shared generator."
+    ],
+    [
+      "oa",
+      "a",
+      "(BILjava/util/Random;)I",
+      "nextBoundedRandomInt",
+      "Source-purpose review: Draws a bounded pseudorandom integer using the power-of-two path or rejection sampling."
+    ],
+    [
+      "i",
+      "a",
+      "(II)Z",
+      "hasSingleBitSetOrZero",
+      "Source-purpose review: Checks the single-bit identity used before the bounded-random multiplication path."
+    ],
+    [
+      "v",
+      "d",
+      "(III)I",
+      "floorModByPositiveDivisor",
+      "Source-purpose review: Returns a nonnegative remainder for a signed dividend and positive divisor."
+    ],
+    [
+      "fj",
+      "a",
+      "(III)I",
+      "multiplyFixed16",
+      "Source-purpose review: Multiplies two 16.16 fixed-point numbers while preserving the fractional product."
+    ],
+    [
+      "hh",
+      "b",
+      "(III)[I",
+      "buildRotationTransform",
+      "Source-purpose review: Constructs a fixed-point rotation transform from the two supplied angles."
+    ],
+    [
+      "ab",
+      "a",
+      "(I)Ljava/awt/Canvas;",
+      "getActiveCanvas",
+      "Source-purpose review: Returns the active canvas from the fullscreen or embedded game surface."
+    ],
+    [
+      "kj",
+      "e",
+      "(B)Z",
+      "pollKeyboardEvent",
+      "Source-purpose review: Reads one queued key and character event under the keyboard lock."
+    ],
+    [
+      "kj",
+      "a",
+      "(BLjava/lang/CharSequence;I)I",
+      "parseSignedIntInRadix",
+      "Source-purpose review: Parses signed text in the supplied radix using the shared integer parser."
+    ],
+    [
+      "qh",
+      "a",
+      "(Ljava/lang/CharSequence;B)I",
+      "parseSignedDecimalInt",
+      "Source-purpose review: Parses signed decimal text through the shared integer parser."
+    ],
+    [
+      "cg",
+      "a",
+      "(B)V",
+      "clearKeyboardListenerReference",
+      "Source-purpose review: Clears the keyboard handler while holding its input monitor."
+    ],
+    [
+      "tc",
+      "c",
+      "(I)V",
+      "clearMouseListenerReference",
+      "Source-purpose review: Clears the mouse handler while holding its monitor."
+    ],
+    [
+      "bc",
+      "a",
+      "(IIIII)V",
+      "pushIntersectedRasterClip",
+      "Source-purpose review: Saves the current raster state and intersects the clip with the new widget bounds."
+    ],
+    [
+      "hh",
+      "a",
+      "(III)V",
+      "allocateRankingRowBuffers",
+      "Source-purpose review: Allocates or grows the arrays needed to decode and sort ranking rows."
+    ],
+    [
+      "hl",
+      "a",
+      "(BI)V",
+      "sortAndLimitRankingRows",
+      "Source-purpose review: Sorts both ranking groups and limits the number of rows kept for display."
+    ],
+    [
+      "wc",
+      "a",
+      "(ZZIIIII)V",
+      "sortRankingRowIndices",
+      "Source-purpose review: Partitions ranking row indices into score order within the requested range."
+    ],
+    [
+      "dd",
+      "a",
+      "(IIIIII)V",
+      "appendDecodedRankingRow",
+      "Source-purpose review: Stores the row’s rank fields and updates the tracked score bounds."
+    ],
+    [
+      "rc",
+      "d",
+      "(I)V",
+      "handleContactListPacket",
+      "Source-purpose review: Applies contact-list updates and preserves the ordering of the visible list."
+    ],
+    [
+      "rc",
+      "a",
+      "(IIZI)I",
+      "pollAccountUiAction",
+      "Source-purpose review: Returns the action reported by the active account dialogs."
+    ],
+    [
+      "pi",
+      "a",
+      "(B)V",
+      "readLocalDisplayName",
+      "Source-purpose review: Reads the player display name and stores its normalized form."
+    ],
+    [
+      "ch",
+      "a",
+      "([I[II)V",
+      "sortPairedIntArraysDescending",
+      "Source-purpose review: Sorts keys in descending order and applies the same permutation to the values."
+    ],
+    [
+      "qh",
+      "a",
+      "(I[IB[II)V",
+      "quicksortPairedIntRangeDescending",
+      "Source-purpose review: Partitions integer keys in descending order while keeping their associated values aligned."
+    ],
+    [
+      "e",
+      "a",
+      "(IIIIIIIII)[Lka;",
+      "buildBeveledNineSliceSprites",
+      "Source-purpose review: Creates nine frame pieces with independent background and bevel colors."
+    ],
+    [
+      "ma",
+      "a",
+      "(IIIIZ)[Lka;",
+      "buildSolidColorNineSliceSprites",
+      "Source-purpose review: Builds a frame from solid-colored sprites used for its border and center."
+    ],
+    [
+      "v",
+      "a",
+      "(IIII)[Lka;",
+      "createSolidPanelSprites",
+      "Source-purpose review: Builds a solid nine-slice theme frame from the supplied colors."
+    ],
+    [
+      "bf",
+      "a",
+      "(IBIII)[Lka;",
+      "createBeveledPanelSprites",
+      "Source-purpose review: Builds the beveled nine-slice frame with the supplied palette."
+    ],
+    [
+      "ba",
+      "c",
+      "(B)V",
+      "showProgressDialog",
+      "Source-purpose review: Closes the existing dialogs and activates the shared progress dialog."
+    ],
+    [
+      "ih",
+      "f",
+      "(B)Z",
+      "isMainUiReady",
+      "Source-purpose review: Returns the readiness flag checked before entering the main game UI."
+    ],
+    [
+      "cf",
+      "b",
+      "(I)Z",
+      "acceptsGameConnectionTraffic",
+      "Source-purpose review: Checks whether this is one of the connection states that can carry game traffic."
+    ],
+    [
+      "cf",
+      "a",
+      "(ILjava/lang/String;)V",
+      "printClientError",
+      "Source-purpose review: Prints the client error after escaping line breaks."
+    ],
+    [
+      "ob",
+      "a",
+      "(Ljava/lang/String;Ljava/applet/Applet;B)V",
+      "openAppletRelativePage",
+      "Source-purpose review: Resolves a destination relative to the applet and opens it with the current settings."
+    ],
+    [
+      "ch",
+      "b",
+      "(Z)V",
+      "clearTowerSceneCaches",
+      "Source-purpose review: Releases the cached tower strips, previews and stage graphics when resetting the scene."
+    ],
+    [
+      "ch",
+      "a",
+      "(I)V",
+      "clearStartupRenderReferences",
+      "Source-purpose review: Releases the shared AWT font and sprite references when startup assets finish loading."
+    ],
+    [
+      "vd",
+      "c",
+      "(I)I",
+      "getRegistrationAge",
+      "Source-purpose review: Returns the age supplied to the account registration flow."
+    ],
+    [
+      "o",
+      "a",
+      "(I)I",
+      "getInterfaceContentHeight",
+      "Source-purpose review: Returns the content height used to lay out the modal panel."
+    ],
+    [
+      "qb",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases shared text, preference arrays and game support data."
+    ],
+    [
+      "tc",
+      "a",
+      "(Lh;Lh;BIII)V",
+      "configureDialogFrameBorders",
+      "Source-purpose review: Installs the shared frame borders and their layout insets."
     ]
   ],
   "fields": [
