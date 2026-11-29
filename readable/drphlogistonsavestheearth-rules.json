@@ -339,6 +339,20 @@
       "confidence": "structural"
     },
     {
+      "symbol": "C:a",
+      "originalName": "a",
+      "to": "AccountCredentialValue",
+      "evidence": "Wraps a credential string with an inclusion flag used by the login packet writer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ac",
+      "originalName": "ac",
+      "to": "QuickChatPhraseRepository",
+      "evidence": "Looks up local or global quick-chat phrase definitions and caches the decoded entries.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ad",
       "originalName": "ad",
       "to": "PasswordValidator",
@@ -385,6 +399,13 @@
       "originalName": "ak",
       "to": "PcmMixerListener",
       "evidence": "Intrusive listener with a frame deadline and callback used by both PCM mixer fill and skip. A negative callback result removes it from the mixer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:al",
+      "originalName": "al",
+      "to": "ClientResourceFactories",
+      "evidence": "Creates configured game archive handles and creates an AWT raster buffer with a fallback implementation.",
       "confidence": "reviewed"
     },
     {
@@ -637,6 +658,13 @@
       "originalName": "ei",
       "to": "TextFieldValidator",
       "evidence": "Checks whether the attached text field is empty and delegates status and feedback to the concrete text rules.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ek",
+      "originalName": "ek",
+      "to": "RasterStateSnapshot",
+      "evidence": "Pooled node holding the active pixel array, dimensions and clipping bounds.",
       "confidence": "reviewed"
     },
     {
@@ -1480,6 +1508,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:s",
+      "originalName": "s",
+      "to": "StartupPresentation",
+      "evidence": "Controls the startup logo timing and raster drawing helpers and configures the menu presentation when starting the game.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:sb",
+      "originalName": "sb",
+      "to": "ResourceLoadingProgress",
+      "evidence": "Tracks requested resource loads, the active step, and the loading text and position displayed in the progress UI.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:sc",
       "originalName": "sc",
       "to": "ByteArrayPoolSupport",
@@ -2285,6 +2327,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:a.a(B)Z",
+      "originalName": "a",
+      "to": "shouldIncludeCredential",
+      "evidence": "Source-purpose review: Returns whether the caller should include the text when writing optional credentials.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:a.a(BZ)V",
+      "originalName": "a",
+      "to": "drawDialogLayers",
+      "evidence": "Source-purpose review: Draws the active layered dialog interface at the raster origin.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:a.a(IIB)V",
+      "originalName": "a",
+      "to": "setInterfaceCenter",
+      "evidence": "Source-purpose review: Stores the horizontal and vertical interface anchors used by centered layouts.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:a.a(ILjava/lang/String;[Ljava/lang/String;)Ljava/lang/String;",
       "originalName": "a",
       "to": "substituteIndexedPlaceholders",
@@ -2292,10 +2355,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:a.a(Lhe;[IB)Lhe;",
+      "originalName": "a",
+      "to": "copyIndexedSpriteWithPalette",
+      "evidence": "Source-purpose review: Copies the sprite geometry and shares its indices while setting a different palette.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:a.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 6 null writes to 6 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 00a707380dd212c2cce18c3fe1bd46aac7ae81cc6c50eb4374a1dd4596b61c32.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:a.c(I)Ljava/lang/String;",
+      "originalName": "c",
+      "to": "getCredentialText",
+      "evidence": "Source-purpose review: Returns the credential text used by the account packet builder.",
       "confidence": "reviewed"
     },
     {
@@ -2310,6 +2387,20 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 1 null writes to 1 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 db26d77dd9430911fffdc111030b8f68eab35288f23bf3bb47983a57e22c554b.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ac.a(B)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the class-level arrays and interface resources during shutdown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ac.a(IB)Lai;",
+      "originalName": "a",
+      "to": "getQuickChatPhrase",
+      "evidence": "Source-purpose review: Gets a decoded phrase from the cache or loads its archive entry according to the local or global flag.",
       "confidence": "reviewed"
     },
     {
@@ -2373,6 +2464,27 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 9 null writes to 5 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 45b3cff7ab2b2d5607dc2756c12c35ad11945efe7dcac57d236643c3ac4e0de1.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:af.a(IIIBI)[Lnh;",
+      "originalName": "a",
+      "to": "buildSolidNineSliceFrame",
+      "evidence": "Source-purpose review: Creates the nine frame positions using solid edge sprites and an optional fill.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:af.a(I[B)Lbm;",
+      "originalName": "a",
+      "to": "createBitmapFontFromDecodedGlyphs",
+      "evidence": "Source-purpose review: Combines font data with the decoded glyph arrays, then clears the working sprite buffers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:af.b(I)V",
+      "originalName": "b",
+      "to": "exitFullscreen",
+      "evidence": "Source-purpose review: Disposes the fullscreen surface, clears the reference, and restores focus to the normal canvas.",
       "confidence": "reviewed"
     },
     {
@@ -2796,6 +2908,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ah.a(Lvk;II)V",
+      "originalName": "a",
+      "to": "playPannedSoundEffect",
+      "evidence": "Source-purpose review: Starts a sound effect if one is present, using the provided stereo pan.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ah.g(B)V",
+      "originalName": "g",
+      "to": "drawStartupLogoMeshes",
+      "evidence": "Source-purpose review: Sets the logo transformation and renders the meshes of the animated startup logo.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ah.i(I)V",
       "originalName": "i",
       "to": "submitDisplayName",
@@ -2880,6 +3006,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:aj.a(Lnh;B)V",
+      "originalName": "a",
+      "to": "pushSpriteRasterTarget",
+      "evidence": "Source-purpose review: Saves the current raster state and uses the sprite pixel buffer as the new render target.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:aj.a(Z)V",
+      "originalName": "a",
+      "to": "pushRasterState",
+      "evidence": "Source-purpose review: Obtains a raster state snapshot and pushes the current dimensions, buffer and clipping coordinates onto the stack.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ak.a()V",
       "originalName": "a",
       "to": "onRemovedFromMixer",
@@ -2891,6 +3031,34 @@
       "originalName": "a",
       "to": "onScheduledEvent",
       "evidence": "Run the scheduled mixer listener callback and return the original next frame delay or negative unschedule result. Preserve the retained virtual dispatch and caller monitor. Concrete tracker callbacks first call their original state updater,conditionally return minus one,and otherwise compute ((sampleRate<<9)+(sampleRate<<7))/(tempo*scale) with original int overflow and division behavior. Original abstract declaration SHA256 51ee6dc3356eca24041e0555deccaec228d08f1b9b230abbb74f6697e7fe9215. Naming only. Entire original selected bodies and compiler-bound calls/fields were source-reviewed;support/owning PCM contracts and exact game-specific exceptional branches retained. Preserve all JVM widths/domains,original literals/operators,overflow,FP/casts,shared aliases,partial writes,allocation/call/exception order,visibility/modifiers,native and override bindings. No bodies,fields,parameters,locals or intentional native/class-name literals change. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(B)V",
+      "originalName": "a",
+      "to": "refreshStoryMenuOptions",
+      "evidence": "Source-purpose review: Recreates the menu page with the matching story option and preserves the previous selection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(BILjava/awt/Component;I)Lna;",
+      "originalName": "a",
+      "to": "createComponentRasterBuffer",
+      "evidence": "Source-purpose review: Creates and initializes an AWT raster buffer, using the alternate implementation when necessary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(I)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatInboundPacketDiagnostic",
+      "evidence": "Source-purpose review: Builds diagnostic text from the active and previous packet identifiers and received bytes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(II)Lvj;",
+      "originalName": "a",
+      "to": "createGameArchive",
+      "evidence": "Source-purpose review: Creates a game resource archive using the supplied archive index and default load options.",
       "confidence": "reviewed"
     },
     {
@@ -2912,6 +3080,13 @@
       "originalName": "a",
       "to": "firstChildStream",
       "evidence": "Begin enumeration of immediate child PCM streams using the original null/raw,linked-mixer,voice-deque or paired-stream contract. Preserve all mutable iterator cursors,guard/global exceptional paths,casts and exact null behavior. Complete original-body SHA256 e6134747943b4c77b646b3ea8fef226650f911800a7f0aee4e1a3234b84f1f5e. Naming only. Complete original owning/supporting bodies,compiler-bound fields/calls,root constructor/wrapper and selected override families source-reviewed. Preserve all JVM argument widths and domains,operators/constants/diagnostic literals,int overflow,FP/cast order,shared aliases,partial mutations,allocation/call/exception ordering,visibility/modifiers and native/override bindings. No fields,parameters,locals,method bodies or intentional native/class-name-literal edits. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.a(III[Lnh;II)V",
+      "originalName": "a",
+      "to": "drawNineSliceFrame",
+      "evidence": "Source-purpose review: Draws frame corners and tiles the interior and edges under the necessary clipping bounds.",
       "confidence": "reviewed"
     },
     {
@@ -2961,6 +3136,20 @@
       "originalName": "f",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.g(I)V",
+      "originalName": "g",
+      "to": "readCurrentDisplayName",
+      "evidence": "Source-purpose review: Reads the display name from the inbound packet and updates its normalized form.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.h(I)Ljava/lang/String;",
+      "originalName": "h",
+      "to": "getCurrentDisplayName",
+      "evidence": "Source-purpose review: Returns the display name, with an empty string when the client has no current name.",
       "confidence": "reviewed"
     },
     {
@@ -3720,6 +3909,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cd.a(B)D",
+      "originalName": "a",
+      "to": "getDifficultyScale",
+      "evidence": "Source-purpose review: Computes the difficulty factor used by scoring and level actors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cd.a(Ljava/lang/String;ILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "replaceLoginPanel",
+      "evidence": "Source-purpose review: Closes the previous account dialog, creates a fresh login panel, and replaces the dialog content.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cd.b(B)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the class-level startup and text references during shutdown.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ce.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -4343,6 +4553,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dl.a(ZDD)D",
+      "originalName": "a",
+      "to": "vectorMagnitude",
+      "evidence": "Source-purpose review: Returns the Euclidean length of a two-dimensional vector.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dl.a(ZI)Lfg;",
+      "originalName": "a",
+      "to": "readIncomingChatRecord",
+      "evidence": "Source-purpose review: Decodes the fields of an incoming chat record from the packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dl.a([IIIIIIB)V",
+      "originalName": "a",
+      "to": "defineMenuPageLayout",
+      "evidence": "Source-purpose review: Stores a game menu page option list and its layout coordinates and spacing.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dl.j(I)V",
       "originalName": "j",
       "to": "clearDeclaredStaticReferences",
@@ -4385,10 +4616,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:eb.a(B)V",
+      "originalName": "a",
+      "to": "sendDeferredProgressAndQueueLoad",
+      "evidence": "Source-purpose review: Sends progress queued before login and creates the active load request.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the class-level dialog, text and resource references on shutdown.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:eb.a(Lbl;Z)[Lfl;",
       "originalName": "a",
       "to": "enumerateDisplayModes",
       "evidence": "Source-purpose review: Waits for the platform query and unpacks each supported fullscreen display mode from its four-int record.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a(Ljava/lang/String;ZZI)V",
+      "originalName": "a",
+      "to": "showAccountLoginDialog",
+      "evidence": "Source-purpose review: Closes the current dialogs and creates a new login panel inside its dialog container.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a(Lod;I)Z",
+      "originalName": "a",
+      "to": "readBooleanByte",
+      "evidence": "Source-purpose review: Reads a boolean represented as a byte from the buffer.",
       "confidence": "reviewed"
     },
     {
@@ -4525,6 +4784,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:eg.a(B)V",
+      "originalName": "a",
+      "to": "closeClientSocket",
+      "evidence": "Source-purpose review: Closes the active client socket and clears its reference.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eg.a(BIII)[Lnh;",
+      "originalName": "a",
+      "to": "createDefaultNineSliceFrame",
+      "evidence": "Source-purpose review: Creates a solid frame with the supplied edge and center colors and single-pixel edges.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:eg.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -4536,6 +4809,13 @@
       "originalName": "a",
       "to": "alignLengthToEightBytes",
       "evidence": "Source-purpose review: Adds enough padding to round the supplied payload length up to an eight-byte boundary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eg.a(IILjava/lang/CharSequence;)I",
+      "originalName": "a",
+      "to": "parseIntInRadix",
+      "evidence": "Source-purpose review: Parses the supplied number in the requested radix.",
       "confidence": "reviewed"
     },
     {
@@ -4613,6 +4893,34 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 6 null writes to 6 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 029f7e8ef0949e321e4bde44ae0c9b060ae3bc3de9132b424b22a11b580de181.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ek.a(IZI)V",
+      "originalName": "a",
+      "to": "switchGameMenuPage",
+      "evidence": "Source-purpose review: Changes the active game menu page, initializes its selection, and handles page transitions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ek.a(I[IIIBIII)V",
+      "originalName": "a",
+      "to": "captureRasterState",
+      "evidence": "Source-purpose review: Stores the active pixels, raster dimensions, and clipping coordinates for later restoration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ek.a(ZZ)Z",
+      "originalName": "a",
+      "to": "pollClientSocketConnection",
+      "evidence": "Source-purpose review: Starts or polls an asynchronous connection to the game service and handles the successful result.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ek.d(I)V",
+      "originalName": "d",
+      "to": "disposeAudioOutputs",
+      "evidence": "Source-purpose review: Disposes the primary and secondary audio output instances.",
       "confidence": "reviewed"
     },
     {
@@ -5344,6 +5652,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:h.d(I)V",
+      "originalName": "d",
+      "to": "resetLoginPanel",
+      "evidence": "Source-purpose review: Replaces the login panel with empty credentials.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ha.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -5894,6 +6209,27 @@
       "originalName": "a",
       "to": "resolveTypeDescriptor",
       "evidence": "Source-purpose review: Returns the Java class for a primitive descriptor or for the named reference type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ia.a(B)V",
+      "originalName": "a",
+      "to": "serviceAudioAndPruneStreams",
+      "evidence": "Source-purpose review: Services both audio outputs and periodically unlinks streams that have ended.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ia.a(I)V",
+      "originalName": "a",
+      "to": "snapshotPointerInputForFrame",
+      "evidence": "Source-purpose review: Copies live pointer state to the frame variables and resets pending button input under the input lock.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ia.b(I)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the class-level resources during shutdown.",
       "confidence": "reviewed"
     },
     {
@@ -10853,6 +11189,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:s.a(B)Z",
+      "originalName": "a",
+      "to": "hasStartupLogoFinished",
+      "evidence": "Source-purpose review: Checks whether the startup logo counter has passed its final frame.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:s.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the class-level menu labels and resources on shutdown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:s.a(ZB)V",
+      "originalName": "a",
+      "to": "configureStartupMenuPresentation",
+      "evidence": "Source-purpose review: Selects the startup display mode, attempts fullscreen when eligible, and configures the menu interface.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:s.a(Z[IZ[IZLja;I)V",
+      "originalName": "a",
+      "to": "projectMeshAndBucketFaces",
+      "evidence": "Source-purpose review: Transforms mesh coordinates into the camera space used to bucket and draw the model faces.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:s.c(B)V",
+      "originalName": "c",
+      "to": "initializeMenuOptionLabels",
+      "evidence": "Source-purpose review: Populates the localized text for the game menu options and choice labels.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sa.a(B[Ljava/lang/String;)Log;",
       "originalName": "a",
       "to": "createAccountSuggestionsResult",
@@ -10864,6 +11235,41 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 8 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 5d6c0d597a38ed4e1543a2f9ccc0ab0fcaedc07af2761ab9781ad05365c4aa97.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.a(B)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the class-level loading resources during shutdown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.a(I)Z",
+      "originalName": "a",
+      "to": "pollResourceLoading",
+      "evidence": "Source-purpose review: Checks each loading step, updates displayed progress when it is pending, and reports when all steps are ready.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.a(Luf;IB)V",
+      "originalName": "a",
+      "to": "updateDisplayedLoadProgress",
+      "evidence": "Source-purpose review: Calculates overall loading progress and displays the current resource label with any available group percentage.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.b(B)V",
+      "originalName": "b",
+      "to": "shutDownDisplayAndSession",
+      "evidence": "Source-purpose review: Leaves fullscreen, detaches the canvas listeners, and sends the final client message before closing the connection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.b(I)Z",
+      "originalName": "b",
+      "to": "canAttemptAutomaticReconnect",
+      "evidence": "Source-purpose review: Checks that login already reached the required phase and reconnect is available.",
       "confidence": "reviewed"
     },
     {
@@ -12463,10 +12869,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vg.a(Lvj;Z)V",
+      "originalName": "a",
+      "to": "loadStartupLogoMeshes",
+      "evidence": "Source-purpose review: Reads the startup logo mesh definitions and transforms from the named archive file.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vg.a(Z)Z",
       "originalName": "a",
       "to": "isFocused",
       "evidence": "Source-purpose review: Reports the keyboard focus state. The root input dispatch checks this before handling keys and pointer-driven focus changes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.a(ZIIIIII[II)Lbg;",
+      "originalName": "a",
+      "to": "queueAndSendScoreSubmission",
+      "evidence": "Source-purpose review: Creates the score submission, adds it to the pending deque, and sends its packet.",
       "confidence": "reviewed"
     },
     {
@@ -12481,6 +12901,13 @@
       "originalName": "c",
       "to": "blur",
       "evidence": "Source-purpose review: Clears keyboard focus during a pointer-driven focus change or keyboard traversal.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.d(B)V",
+      "originalName": "d",
+      "to": "clearMeshFaceBucketCounts",
+      "evidence": "Source-purpose review: Zeros the mesh face bucket counts before drawing.",
       "confidence": "reviewed"
     },
     {
@@ -13312,7 +13739,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-drphlogistonsavestheearth-rules.mjs": "cdff48475b3699f7d2746754f9b5638184e39f503c7e52e9a27ce61ac7f4e854",
-      "drphlogistonsavestheearth-names.json": "be2987eb4843e617664b2a5573c145fc7045d510e5b539e57bd99c62848d64b9",
+      "drphlogistonsavestheearth-names.json": "1db1e59cc0b175d803fc6399d9abdf037aba220cf11044658ec09b1644f971c1",
       "reproduce-drphlogistonsavestheearth.mjs": "4eb61234c8f693a5901143e23655851f6692c61799a49e6912b51d62f66d5dfb",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
