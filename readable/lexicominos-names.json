@@ -754,6 +754,36 @@
       "oj",
       "WordBoardDictionary",
       "Connects the language dictionary to the board by choosing falling letters and finding words across rows and columns."
+    ],
+    [
+      "bf",
+      "WeightedLruCache",
+      "Maintains a keyed cache, a recency list and a remaining weight budget."
+    ],
+    [
+      "ci",
+      "DualLinkDeque",
+      "Maintains a sentinel-based deque over the secondary node links."
+    ],
+    [
+      "fh",
+      "WidgetThemeAndTooltipStyle",
+      "Initializes widget frame styles and renders the active tooltip using shared colors, padding and font."
+    ],
+    [
+      "he",
+      "DualLinkHashTable",
+      "Stores secondary-linked nodes in hash buckets and remembers an active lookup for duplicate keys."
+    ],
+    [
+      "n",
+      "WidgetStateStyle",
+      "Stores sprite frame, icon, text, offsets and opacity for one widget state and can combine it with the active layer."
+    ],
+    [
+      "ta",
+      "IntrusiveDequeCursor",
+      "Traverses a deque in either direction with an independent cursor."
     ]
   ],
   "methods": [
@@ -9506,6 +9536,328 @@
       "([[CI)Lng;",
       "findCompletedBoardWords",
       "Source-purpose review: Scans the rows and columns and returns the positions and lengths of the completed words."
+    ],
+    [
+      "bf",
+      "b",
+      "(B)V",
+      "snapshotPointerInput",
+      "Source-purpose review: Copies the current pointer event state into the frame variables and consumes transient events under the mouse monitor."
+    ],
+    [
+      "bf",
+      "a",
+      "(Ljava/lang/Object;IJ)V",
+      "putWithUnitWeight",
+      "Source-purpose review: Inserts the value using the default cache weight of one."
+    ],
+    [
+      "bf",
+      "a",
+      "([ILjb;I)Ljb;",
+      "copyIndexedSpriteWithPalette",
+      "Source-purpose review: Copies metadata and pixel indices from the supplied sprite and applies the replacement palette."
+    ],
+    [
+      "bf",
+      "a",
+      "(JI)Ljava/lang/Object;",
+      "get",
+      "Source-purpose review: Looks up and promotes the entry or drops the expired reference and restores its weight."
+    ],
+    [
+      "bf",
+      "a",
+      "(JBILjava/lang/Object;)V",
+      "putWeighted",
+      "Source-purpose review: Adds an entry of the specified weight and evicts entries until it fits within the budget."
+    ],
+    [
+      "bf",
+      "b",
+      "(JI)V",
+      "removeByKey",
+      "Source-purpose review: Looks up the requested cache entry and removes it when present."
+    ],
+    [
+      "bf",
+      "a",
+      "(B)V",
+      "clearCacheSupportReferences",
+      "Source-purpose review: Clears shared cache support text and scratch storage."
+    ],
+    [
+      "bf",
+      "a",
+      "(Lrh;B)V",
+      "unlinkCacheEntryAndRestoreWeight",
+      "Source-purpose review: Unlinks the entry from both lists and restores its weight to the budget."
+    ],
+    [
+      "ci",
+      "a",
+      "(Ljava/lang/String;B)Ljava/lang/String;",
+      "reverseString",
+      "Source-purpose review: Copies the characters of the source string in reverse order."
+    ],
+    [
+      "ci",
+      "a",
+      "(B)Lca;",
+      "removeFirst",
+      "Source-purpose review: Unlinks and returns the first node unless the deque contains only its sentinel."
+    ],
+    [
+      "ci",
+      "a",
+      "(ILca;)V",
+      "addLast",
+      "Source-purpose review: Unlinks an already linked node and inserts it at the end of the secondary-link deque."
+    ],
+    [
+      "ci",
+      "a",
+      "(Z)Lca;",
+      "beginForward",
+      "Source-purpose review: Returns the first node and sets the cursor to the next node."
+    ],
+    [
+      "ci",
+      "b",
+      "(I)I",
+      "size",
+      "Source-purpose review: Counts nodes from the head until the traversal reaches the sentinel."
+    ],
+    [
+      "ci",
+      "a",
+      "(I)Lca;",
+      "nextForward",
+      "Source-purpose review: Returns the current forward cursor node and advances it to the next link."
+    ],
+    [
+      "fh",
+      "a",
+      "(Lle;I)V",
+      "initializeDefaultWidgetTheme",
+      "Source-purpose review: Builds the default styles, frame sprites and colors using the supplied bitmap font."
+    ],
+    [
+      "fh",
+      "a",
+      "(IIIIIII)V",
+      "drawTranslucentWidgetRectangle",
+      "Source-purpose review: Draws a filled widget rectangle with the supplied alpha value."
+    ],
+    [
+      "fh",
+      "a",
+      "(BIILjava/lang/String;)V",
+      "drawWrappedTooltip",
+      "Source-purpose review: Measures and wraps long tooltip text before drawing the tooltip panel."
+    ],
+    [
+      "fh",
+      "a",
+      "(BIIIII)V",
+      "drawWidgetLine",
+      "Source-purpose review: Passes the widget line coordinates and color to the rasterizer."
+    ],
+    [
+      "fh",
+      "a",
+      "(IIILjava/lang/String;)V",
+      "drawSingleLineTooltip",
+      "Source-purpose review: Positions the single-line tooltip inside the raster bounds and draws its frame and text."
+    ],
+    [
+      "fh",
+      "a",
+      "(IILjava/lang/String;I)V",
+      "drawTooltip",
+      "Source-purpose review: Chooses between wrapped and single-line tooltip rendering for the current theme."
+    ],
+    [
+      "he",
+      "a",
+      "(Lca;JB)V",
+      "put",
+      "Source-purpose review: Unlinks the node, inserts it into the bucket selected by the key and updates that key."
+    ],
+    [
+      "he",
+      "a",
+      "(ILpk;IIZ)V",
+      "bucketVisibleMeshFacesByDepth",
+      "Source-purpose review: Places visible projected faces into depth buckets for back-to-front rendering."
+    ],
+    [
+      "he",
+      "b",
+      "(I)Lca;",
+      "nextMatchingKey",
+      "Source-purpose review: Returns the next matching node in the active key lookup."
+    ],
+    [
+      "he",
+      "a",
+      "(I)V",
+      "clearHashTableSupportReferences",
+      "Source-purpose review: Releases retained static support arrays and text."
+    ],
+    [
+      "he",
+      "a",
+      "(JZ)Lca;",
+      "get",
+      "Source-purpose review: Searches the selected hash bucket and records the cursor for later matches."
+    ],
+    [
+      "n",
+      "a",
+      "(Ln;I)V",
+      "copyStyleTo",
+      "Source-purpose review: Copies the frame, icon, text and layout properties to the destination style."
+    ],
+    [
+      "n",
+      "a",
+      "(BI)Ln;",
+      "setTextShadowColor",
+      "Source-purpose review: Stores the text shadow color used for drawing the styled widget."
+    ],
+    [
+      "n",
+      "b",
+      "(BI)Ln;",
+      "setVerticalContentOffset",
+      "Source-purpose review: Stores the vertical offset applied to both the icon and its text."
+    ],
+    [
+      "n",
+      "a",
+      "(ZI)Ln;",
+      "setFlushPreviousLayer",
+      "Source-purpose review: Controls whether the current accumulated style is drawn and reset before this layer is applied."
+    ],
+    [
+      "n",
+      "a",
+      "(I)V",
+      "resetStyle",
+      "Source-purpose review: Resets the style fields to their drawing defaults and clears the sprites."
+    ],
+    [
+      "n",
+      "a",
+      "(II)Ln;",
+      "setHorizontalContentOffset",
+      "Source-purpose review: Stores the horizontal offset applied to both the icon and its text."
+    ],
+    [
+      "n",
+      "a",
+      "(Llh;Lw;III)V",
+      "drawWidgetStyleLayer",
+      "Source-purpose review: Draws the nine-slice frame, aligned icon and text for the supplied widget."
+    ],
+    [
+      "n",
+      "a",
+      "(IB)Ln;",
+      "setTextColor",
+      "Source-purpose review: Stores the foreground color used when drawing the widget’s text."
+    ],
+    [
+      "n",
+      "a",
+      "(B[Ldb;)Ln;",
+      "setFrameSprites",
+      "Source-purpose review: Stores the sprites used to draw the widget frame."
+    ],
+    [
+      "n",
+      "c",
+      "(I)Z",
+      "isAdaptiveCanvasResizeAvailable",
+      "Source-purpose review: Checks whether the display adapter supports adaptive canvas sizing."
+    ],
+    [
+      "n",
+      "b",
+      "(II)V",
+      "resendQueuedLookupRequests",
+      "Source-purpose review: Traverses the pending request list and writes both lookup values for each request again."
+    ],
+    [
+      "n",
+      "a",
+      "(ILn;BILlh;Lw;)V",
+      "applyWidgetStyleLayer",
+      "Source-purpose review: Optionally draws and resets the previous layer before applying this layer’s defined fields."
+    ],
+    [
+      "ta",
+      "b",
+      "(I)Lkd;",
+      "beginBackward",
+      "Source-purpose review: Starts iteration from the deque tail."
+    ],
+    [
+      "ta",
+      "a",
+      "(Lkd;B)Lkd;",
+      "beginForwardAt",
+      "Source-purpose review: Starts forward traversal at the given node or at the head of the deque."
+    ],
+    [
+      "ta",
+      "e",
+      "(I)Lkd;",
+      "nextBackward",
+      "Source-purpose review: Returns the current backward node and advances its cursor toward the head."
+    ],
+    [
+      "ta",
+      "c",
+      "(I)Lkd;",
+      "nextForward",
+      "Source-purpose review: Returns the current forward node and advances its cursor toward the tail."
+    ],
+    [
+      "ta",
+      "a",
+      "(I)Lkd;",
+      "beginForward",
+      "Source-purpose review: Starts forward iteration from the deque head."
+    ],
+    [
+      "ta",
+      "d",
+      "(I)V",
+      "advanceStartupLogoTick",
+      "Source-purpose review: Advances the animation tick used to draw the startup logo."
+    ],
+    [
+      "ta",
+      "a",
+      "(III)V",
+      "setTooltipAnchor",
+      "Source-purpose review: Stores the coordinates used to anchor the tooltip."
+    ],
+    [
+      "ta",
+      "f",
+      "(I)V",
+      "clearDequeCursorSupportReferences",
+      "Source-purpose review: Clears the cursor class’s shared support resources."
+    ],
+    [
+      "ta",
+      "a",
+      "(Lkd;I)Lkd;",
+      "beginBackwardAt",
+      "Source-purpose review: Starts backward traversal at the given node or at the tail of the deque."
     ]
   ],
   "fields": [
