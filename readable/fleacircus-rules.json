@@ -143,6 +143,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ad",
+      "originalName": "ad",
+      "to": "LoginHandshakeValue",
+      "evidence": "Holds a string and the optional inclusion flag read by the login handshake.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ae",
       "originalName": "ae",
       "to": "AccountRequestState",
@@ -224,6 +231,13 @@
       "originalName": "bf",
       "to": "SecondaryNodeQueue",
       "evidence": "Links queued requests through their secondary links and supplies FIFO removal and traversal.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:bh",
+      "originalName": "bh",
+      "to": "HighscoreSubmission",
+      "evidence": "Carries a player score and the verification values serialized for submission.",
       "confidence": "reviewed"
     },
     {
@@ -430,6 +444,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ed",
+      "originalName": "ed",
+      "to": "LoginProtocolState",
+      "evidence": "Provides the identity tokens used for phases of the client login protocol.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ee",
       "originalName": "ee",
       "to": "DialControlPainter",
@@ -528,6 +549,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:fi",
+      "originalName": "fi",
+      "to": "LevelProgressRequest",
+      "evidence": "Holds the requested difficulty, completion flag and unlocked-level response values.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:fk",
       "originalName": "fk",
       "to": "NetworkArchiveRequest",
@@ -612,10 +640,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:gm",
+      "originalName": "gm",
+      "to": "ContactEntry",
+      "evidence": "Stores the contact name, alternate name and world or ordering value used by the contact list.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:h",
       "originalName": "h",
       "to": "ContextualRuntimeException",
       "evidence": "RuntimeException subclass retaining a context string and the wrapped Throwable.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ha",
+      "originalName": "ha",
+      "to": "DelayedInboundPacket",
+      "evidence": "Holds the buffered packet payload, packet type and release timestamp for delayed packet processing.",
       "confidence": "reviewed"
     },
     {
@@ -658,6 +700,13 @@
       "originalName": "hg",
       "to": "RankingRequest",
       "evidence": "Retains the request ID and requested result count used to match and read the ranking reply.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:hi",
+      "originalName": "hi",
+      "to": "AchievementUnlockRequest",
+      "evidence": "Stores the requested award and session verification values awaiting submission.",
       "confidence": "reviewed"
     },
     {
@@ -1088,6 +1137,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:oa",
+      "originalName": "oa",
+      "to": "PendingBinarySubmission",
+      "evidence": "Carries a byte payload and the checksum used to identify its acknowledgement.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:od",
       "originalName": "od",
       "to": "PlatformTask",
@@ -1239,6 +1295,20 @@
       "originalName": "qj",
       "to": "DropTargetWidgetContainer",
       "evidence": "Tests pointer release inside its bounds and sends an accepted drag to a drop listener.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:qk",
+      "originalName": "qk",
+      "to": "SecondaryNodeHashTable",
+      "evidence": "Indexes dual-link nodes by key using the secondary link chain in each bucket.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ql",
+      "originalName": "ql",
+      "to": "LevelProgressUpdate",
+      "evidence": "Carries the difficulty, unlocked level and verification values for a queued progress update.",
       "confidence": "reviewed"
     },
     {
@@ -1571,6 +1641,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:wd",
+      "originalName": "wd",
+      "to": "LoginPacketSupport",
+      "evidence": "Writes the login handshake and holds the cookie and pending request support used during login.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:we",
       "originalName": "we",
       "to": "IntrusiveDequeCursor",
@@ -1900,6 +1977,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ad.a(I)Z",
+      "originalName": "a",
+      "to": "shouldIncludeInHandshake",
+      "evidence": "Source-purpose review: Reads the flag controlling whether this value can be included in the optional handshake field.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ad.a(Ljava/lang/String;I)[B",
+      "originalName": "a",
+      "to": "readNamedTextResource",
+      "evidence": "Source-purpose review: Fetches the named text file from the shared text archive.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ad.b(I)Ljava/lang/String;",
+      "originalName": "b",
+      "to": "getText",
+      "evidence": "Source-purpose review: Returns the text stored by the handshake value.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ae.a(B)V",
       "originalName": "a",
       "to": "releaseStatics",
@@ -2124,10 +2222,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ak.a(IIZLad;ILjava/lang/String;Lad;)I",
+      "originalName": "a",
+      "to": "pollAccountServiceHandshake",
+      "evidence": "Source-purpose review: Advances the account service request and reads its response status.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ak.a(ILll;I)V",
       "originalName": "a",
       "to": "writeHighscoreTableRequest",
       "evidence": "Source-purpose review: Writes the request opcode and the pending highscore table ID and dimensions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ak.a(Z)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatPacketDiagnostic",
+      "evidence": "Source-purpose review: Builds the protocol diagnostic from the recent and current opcodes and any available packet bytes.",
       "confidence": "reviewed"
     },
     {
@@ -2474,10 +2586,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bh.a(BZLjava/lang/CharSequence;)Z",
+      "originalName": "a",
+      "to": "isValidAccountNameShape",
+      "evidence": "Source-purpose review: Checks the account name length and permitted positions of separators.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bh.a(I)V",
       "originalName": "a",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bh.a(ZLjava/applet/Applet;)V",
+      "originalName": "a",
+      "to": "checkAppletUsernameParameter",
+      "evidence": "Source-purpose review: Reads the requested username from the applet parameters and checks its base-37 representation.",
       "confidence": "reviewed"
     },
     {
@@ -3297,6 +3423,20 @@
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cl.a(B)V",
+      "originalName": "a",
+      "to": "handleAwardServiceResponse",
+      "evidence": "Source-purpose review: Applies returned award data to the pending request or acknowledges the queued unlock.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cl.a(I)V",
+      "originalName": "a",
+      "to": "clearAwardServiceStaticReferences",
+      "evidence": "Source-purpose review: Clears the static resources and queues held by the award response handler.",
       "confidence": "reviewed"
     },
     {
@@ -4224,10 +4364,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ec.a(Lhg;BI)V",
+      "originalName": "a",
+      "to": "writeRankingRequest",
+      "evidence": "Source-purpose review: Writes the ranking request opcode, request ID and requested number of rows.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ed.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(II)Lia;",
+      "originalName": "a",
+      "to": "requestSavedAwards",
+      "evidence": "Source-purpose review: Enqueues a request for the saved award mask and sends the request opcode.",
       "confidence": "reviewed"
     },
     {
@@ -4987,6 +5141,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fc.d(I)Lad;",
+      "originalName": "d",
+      "to": "createAccountNameHandshakeValue",
+      "evidence": "Source-purpose review: Builds the account name and inclusion flag for the account service handshake.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fd.a()I",
       "originalName": "a",
       "to": "trackCount",
@@ -5208,6 +5369,20 @@
       "originalName": "a",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 4 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fi.a(Ljava/lang/CharSequence;ZB)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getDisplayNameFormatError",
+      "evidence": "Source-purpose review: Checks display-name shape and normalization and returns the matching validation error.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fi.a(Lrh;Lrh;Ljava/lang/String;Ljava/lang/String;B)Ln;",
+      "originalName": "a",
+      "to": "loadAlphaBitmapFontByName",
+      "evidence": "Source-purpose review: Looks up the font’s archive IDs by name before decoding its glyph and metric data.",
       "confidence": "reviewed"
     },
     {
@@ -5705,6 +5880,13 @@
       "originalName": "h",
       "to": "blurRectangle",
       "evidence": "Source-purpose review: Run the in-place horizontal smoothing kernel followed by the vertical smoothing kernel on the supplied rectangle with separate X/Y radii. Retain full integer domains, scratch allocation, RGB sums, clamp/edge/division behavior and first-pass partial writes if the second pass fails. Original body SHA256 002c731a6482da0c10f0acc715e714f9536ed3e50adab6f728208d5395aab684. Reviewed reference/alternative body,parameter slots,all shared field roles,callee/helper contracts and representative incoming contexts. Naming only;preserve full original JVM primitive domains,modifiers,operators/constants,strings,integer overflow,FP/casts,guards,aliases,allocation,partial writes and exceptions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gd.a(B)Z",
+      "originalName": "a",
+      "to": "loadArchiveMasterIndex",
+      "evidence": "Source-purpose review: Asks the resource archive service to load its master index and returns readiness.",
       "confidence": "reviewed"
     },
     {
@@ -6279,6 +6461,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 791318ec98f2cde282a9df7d9b030f528be494f3e2fb6c4e2266f9faa9ed6b42.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hj.a(Ljava/lang/String;Ljava/lang/String;I)Z",
+      "originalName": "a",
+      "to": "excludesTextAndItsReverse",
+      "evidence": "Source-purpose review: Checks that the text contains neither the supplied substring nor its reverse.",
       "confidence": "reviewed"
     },
     {
@@ -9481,6 +9670,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pg.a(II)V",
+      "originalName": "a",
+      "to": "resendPendingBinarySubmissions",
+      "evidence": "Source-purpose review: Resends the queued binary records and repeats the corresponding data requests.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pg.a(II[BI)Ljava/lang/String;",
       "originalName": "a",
       "to": "decodeCp1252String",
@@ -9502,10 +9698,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pi.a(IIII)Lfi;",
+      "originalName": "a",
+      "to": "requestLevelProgress",
+      "evidence": "Source-purpose review: Allocates the response slots for the requested difficulty, queues it and sends its request.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pi.b(B)I",
       "originalName": "b",
       "to": "getRightX",
       "evidence": "Source-purpose review: Returns the final horizontal character position for the line.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.c(B)V",
+      "originalName": "c",
+      "to": "readPlayerDisplayNameUpdate",
+      "evidence": "Source-purpose review: Reads the new display name and stores its normalized form.",
       "confidence": "reviewed"
     },
     {
@@ -9866,10 +10076,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qb.a(IBLql;)V",
+      "originalName": "a",
+      "to": "writeLevelProgressUpdate",
+      "evidence": "Source-purpose review: Writes the queued progress values and their checksum with the correct packet length.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qb.a(II)V",
       "originalName": "a",
       "to": "setTargetFrameRate",
       "evidence": "Source-purpose review: Sets the frame interval in nanoseconds from the requested frames per second.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qb.a(Ljava/lang/CharSequence;B)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "normalizeAsciiAccountIdentifier",
+      "evidence": "Source-purpose review: Limits the identifier to 20 characters, lowercases ASCII letters and replaces disallowed characters with underscores.",
       "confidence": "reviewed"
     },
     {
@@ -10003,6 +10227,27 @@
       "originalName": "i",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 5 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qk.a(I)Lpa;",
+      "originalName": "a",
+      "to": "findNextByKey",
+      "evidence": "Source-purpose review: Continues the previous lookup through the same bucket and yields the next matching node.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qk.a(JI)Lpa;",
+      "originalName": "a",
+      "to": "findFirstByKey",
+      "evidence": "Source-purpose review: Selects the key’s bucket and returns the first matching secondary node.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qk.a(Lpa;IJ)V",
+      "originalName": "a",
+      "to": "put",
+      "evidence": "Source-purpose review: Unlinks the existing secondary links and inserts the node into the bucket for the key.",
       "confidence": "reviewed"
     },
     {
@@ -10143,6 +10388,20 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 5 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.a(ILfi;B)V",
+      "originalName": "a",
+      "to": "writeLevelProgressRequest",
+      "evidence": "Source-purpose review: Writes the level progress request for the stored difficulty.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.a(Lql;II)V",
+      "originalName": "a",
+      "to": "queueLevelProgressUpdate",
+      "evidence": "Source-purpose review: Queues the update for acknowledgement and sends it with the supplied opcode.",
       "confidence": "reviewed"
     },
     {
@@ -10538,6 +10797,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:s.a(IILbh;)V",
+      "originalName": "a",
+      "to": "writeHighscoreSubmission",
+      "evidence": "Source-purpose review: Writes the score fields, score values, checksum and payload length.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:s.a(Loa;IZ)V",
+      "originalName": "a",
+      "to": "writeBinarySubmission",
+      "evidence": "Source-purpose review: Writes the pending byte payload and stores its checksum for acknowledgement.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sa.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -10552,6 +10825,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sc.a(I)V",
+      "originalName": "a",
+      "to": "snapshotKeyboardInput",
+      "evidence": "Source-purpose review: Moves pending key transitions into the per-tick pressed-key state and updates its idle counter.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sc.a(II)I",
       "originalName": "a",
       "to": "bitwiseAnd",
@@ -10559,10 +10839,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sc.a(ILhi;I)V",
+      "originalName": "a",
+      "to": "writeAchievementUnlockRequest",
+      "evidence": "Source-purpose review: Writes the unlock ID and the session verification values to the outgoing packet.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sd.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 1 null writes to 1 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 b6d263430c1422a6e4eafedc22f74b56c13c6f1371e2bc8d4668ec7fdea8bedd.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sd.a(Lni;I)Z",
+      "originalName": "a",
+      "to": "readBooleanByte",
+      "evidence": "Source-purpose review: Returns whether the next unsigned byte is the true marker.",
       "confidence": "reviewed"
     },
     {
@@ -11126,10 +11420,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:td.a(II)V",
+      "originalName": "a",
+      "to": "resendPendingLevelProgressRequests",
+      "evidence": "Source-purpose review: Resends queued progress updates and progress queries after reconnecting.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:td.a(I[BIZ)V",
       "originalName": "a",
       "to": "readFully",
       "evidence": "Source-purpose review: Reads repeatedly into the requested destination range and throws EOFException when the stream ends early.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:td.a(Z)I",
+      "originalName": "a",
+      "to": "getTicksSinceKeyboardInput",
+      "evidence": "Source-purpose review: Returns the keyboard counter used for the client inactivity threshold.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:td.b(I)V",
+      "originalName": "b",
+      "to": "advanceToNextLevel",
+      "evidence": "Source-purpose review: Closes out the previous level and updates progress before loading the next level or showing game completion.",
       "confidence": "reviewed"
     },
     {
@@ -11756,6 +12071,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vb.a(Ljava/lang/String;B)Lgm;",
+      "originalName": "a",
+      "to": "findIgnoredContactByName",
+      "evidence": "Source-purpose review: Looks up a normalized alias by hash and checks candidate names in the ignore list.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vc.a(B)Llh;",
       "originalName": "a",
       "to": "removeLast",
@@ -12127,6 +12449,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wa.a(Z)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatLevelBonusTimer",
+      "evidence": "Source-purpose review: Formats the remaining bonus time as minutes and seconds with the animated separator.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wa.a([BIB)V",
       "originalName": "a",
       "to": "finishDigest",
@@ -12278,6 +12607,27 @@
       "originalName": "a",
       "to": "formatCookieExpiryDate",
       "evidence": "Source-purpose review: Formats the timestamp in GMT for a browser cookie expiry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wd.a(II)V",
+      "originalName": "a",
+      "to": "resendPendingAchievementUnlocks",
+      "evidence": "Source-purpose review: Walks the pending unlock queue and sends each request.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wd.a(Z)V",
+      "originalName": "a",
+      "to": "clearLoginPacketSupportReferences",
+      "evidence": "Source-purpose review: Releases the login support class’s cached button and cookie helper.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wd.a(ZILkc;IZ)V",
+      "originalName": "a",
+      "to": "writeLoginHandshakePacket",
+      "evidence": "Source-purpose review: Writes the login session header and delegates serialization of the selected credentials.",
       "confidence": "reviewed"
     },
     {
@@ -12542,7 +12892,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-fleacircus-rules.mjs": "3571dfc1819af06339a362abfbbea0548fcee4d30cc87325631cf51df11ca831",
-      "fleacircus-names.json": "9d1df3731c8bf765e9e426a905b50b18b1cfb7ab8a8803afa39c132c84a5a844",
+      "fleacircus-names.json": "87b91aeeb6e30df9c8c181d33db859ce76a503821ce43eeda103a74368a5faf2",
       "reproduce-fleacircus.mjs": "f9b33bab5d0ce8492e00e3654e2ea6dd17c6e6fa2ad9d811f295323e567ca043",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
