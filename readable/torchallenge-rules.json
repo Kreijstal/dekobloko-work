@@ -598,6 +598,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:cl",
+      "originalName": "cl",
+      "to": "ButtonSpriteRenderer",
+      "evidence": "Selects a button tint from its current state and draws the button sprite strip and caption.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:d",
       "originalName": "d",
       "to": "GameClientBase",
@@ -962,6 +969,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:hk",
+      "originalName": "hk",
+      "to": "AmbientSoundController",
+      "evidence": "Manages looping positional sound channels and ramps their volumes as the game state changes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hl",
       "originalName": "hl",
       "to": "ClientClockAndInterfaceSupport",
@@ -1001,6 +1015,13 @@
       "originalName": "id",
       "to": "ClientTimingAndPacketState",
       "evidence": "Keeps the incoming packet buffer and provides the client frame timing reset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ie",
+      "originalName": "ie",
+      "to": "RasterStateAndInterfaceResources",
+      "evidence": "Restores saved raster targets and holds shared UI resources used during rendering.",
       "confidence": "reviewed"
     },
     {
@@ -1127,6 +1148,13 @@
       "originalName": "kc",
       "to": "ConfirmedEmailAvailabilityValidator",
       "evidence": "Checks matching email fields and caches the availability result.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:kd",
+      "originalName": "kd",
+      "to": "SavedRasterState",
+      "evidence": "Stores the raster target, dimensions and clip bounds while drawing into temporary targets.",
       "confidence": "reviewed"
     },
     {
@@ -1274,6 +1302,13 @@
       "originalName": "mf",
       "to": "LevelDecoder",
       "evidence": "Decodes the level byte array into LevelEntity objects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:mg",
+      "originalName": "mg",
+      "to": "AchievementAndSoundSupport",
+      "evidence": "Writes achievement submissions and plays sounds from the character cue table.",
       "confidence": "reviewed"
     },
     {
@@ -1442,6 +1477,13 @@
       "originalName": "$CfrPartitionedBody",
       "to": "ClientTextLoader",
       "evidence": "Local loader carries the resource archive and temporary decode state across 4 sections with 744 bound shared client interface text lookups.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ol",
+      "originalName": "ol",
+      "to": "ClientTimingAndPlayback",
+      "evidence": "Provides frame timing and creates sound playback through the shared audio services.",
       "confidence": "reviewed"
     },
     {
@@ -1704,6 +1746,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:sd",
+      "originalName": "sd",
+      "to": "LoopingSoundAndInputSupport",
+      "evidence": "Stops the shared looping sound streams and provides keyboard listener cleanup.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:se",
       "originalName": "se",
       "to": "AbstractAudioSample",
@@ -1932,6 +1981,13 @@
       "originalName": "vb",
       "to": "ArchiveNetworkClient",
       "evidence": "Owns pending and in-flight archive requests and defines connection lifecycle operations.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ve",
+      "originalName": "ve",
+      "to": "AudioVolumeControls",
+      "evidence": "Applies steps to the game’s music and sound-effect volume controls.",
       "confidence": "reviewed"
     },
     {
@@ -2705,10 +2761,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ad.a(ILka;)V",
+      "originalName": "a",
+      "to": "pushSpriteRasterTarget",
+      "evidence": "Source-purpose review: Saves the current raster state and binds the supplied sprite as the draw target.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ad.a(Ljava/awt/Component;I)V",
       "originalName": "a",
       "to": "attachKeyboardListeners",
       "evidence": "Source-purpose review: Attaches the game keyboard listener and its focus listener to the supplied component.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ad.a(Llj;Llj;Ljava/lang/String;Ljava/lang/String;Z)Lnf;",
+      "originalName": "a",
+      "to": "loadBitmapFontByArchiveName",
+      "evidence": "Source-purpose review: Finds the named glyph files and loads the bitmap font using the companion metrics archive.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ad.a(Luj;I)V",
+      "originalName": "a",
+      "to": "exitFullscreen",
+      "evidence": "Source-purpose review: Exits fullscreen and disposes the frame associated with the canvas.",
       "confidence": "reviewed"
     },
     {
@@ -3300,6 +3377,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bf.a(IIB)V",
+      "originalName": "a",
+      "to": "decreaseVolumeStep",
+      "evidence": "Source-purpose review: Moves the sound-effect or music control down one step and applies the new volume.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bg.a(IBLae;)V",
       "originalName": "a",
       "to": "writeHighscoreQuery",
@@ -3374,6 +3458,13 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 12 null writes to 6 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 a4c1034797d3d744985362ef1d10602d4c39e7941c8d1ccf5c1c458f0a56445c.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bj.a(IZIII)I",
+      "originalName": "a",
+      "to": "computeTowerStereoPan",
+      "evidence": "Source-purpose review: Computes stereo pan from the wrapped horizontal distance and rejects sounds outside the audible region.",
       "confidence": "reviewed"
     },
     {
@@ -3804,6 +3895,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cl.b(B)V",
+      "originalName": "b",
+      "to": "serviceAudioOutputs",
+      "evidence": "Source-purpose review: Services both audio outputs and periodically discards inactive playback handles.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cl.c(B)V",
       "originalName": "c",
       "to": "clearStaticReferences",
@@ -3997,6 +4095,13 @@
       "originalName": "f",
       "to": "getProgressPercent",
       "evidence": "Source-purpose review: Reports original disk pending0/complete100 or network int progress using buffer position and length minus signed-byte padding. Preserve arithmetic order/overflow/division,nullable buffer behavior,guard-specific sentinels/mutations/recursion and parameter widths. Rename the complete disk/root/network family together. Owning body/abstract declaration and bound incoming contexts reviewed;preserve modifiers,descriptors,unselected leaves and all literal values.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.g(I)V",
+      "originalName": "g",
+      "to": "updateAmbientSoundSources",
+      "evidence": "Source-purpose review: Finds the active ambient sound sources and computes each channel’s audible level from player distance.",
       "confidence": "reviewed"
     },
     {
@@ -5533,6 +5638,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fd.a(B)V",
+      "originalName": "a",
+      "to": "startTimedSoundLoop",
+      "evidence": "Source-purpose review: Builds the loop sample and registers it with infinite looping while the game timer is active.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fd.a(BLda;J)V",
       "originalName": "a",
       "to": "put",
@@ -5820,6 +5932,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fl.a(Lpa;B)Z",
+      "originalName": "a",
+      "to": "readBooleanBit",
+      "evidence": "Source-purpose review: Reads a single bit from the packed stream and reports whether it is set.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fl.a(ZB)V",
       "originalName": "a",
       "to": "sendConnectionState",
@@ -6076,6 +6195,13 @@
       "originalName": "a",
       "to": "drawAlpha",
       "evidence": "Source-purpose review: Clips the indexed sprite at the requested position and draws it using the supplied opacity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ge.a(IIII)V",
+      "originalName": "a",
+      "to": "drawTinted",
+      "evidence": "Source-purpose review: Draws an indexed sprite with the requested tint intensity and raster clipping.",
       "confidence": "reviewed"
     },
     {
@@ -6527,6 +6653,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hk.a(I)V",
+      "originalName": "a",
+      "to": "updateAmbientSoundLoops",
+      "evidence": "Source-purpose review: Stops inaudible loop channels, starts audible streams and ramps their volume periodically.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hk.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -6891,10 +7024,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ie.a(BC)Z",
+      "originalName": "a",
+      "to": "isValidTypedCharacter",
+      "evidence": "Source-purpose review: Checks whether the input character is in the supported typed character ranges.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ih.a(ICBLee;)Z",
       "originalName": "a",
       "to": "handleKey",
       "evidence": "Source-purpose review: Handles a key code or typed character in the receiving widget using the caller’s root widget for focus handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ih.a(IIIIILka;II)V",
+      "originalName": "a",
+      "to": "expandSpriteOutline",
+      "evidence": "Source-purpose review: Builds an expanded outline around the masked sprite inside the clip rectangle.",
       "confidence": "reviewed"
     },
     {
@@ -7196,6 +7343,20 @@
       "originalName": "n",
       "to": "discardDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jh.a(B)Z",
+      "originalName": "a",
+      "to": "isSavedProgressReady",
+      "evidence": "Source-purpose review: Checks whether the progress and achievement requests must still complete before gameplay.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jh.a(BLuf;)Z",
+      "originalName": "a",
+      "to": "readBooleanByte",
+      "evidence": "Source-purpose review: Reads the packet byte containing a boolean value.",
       "confidence": "reviewed"
     },
     {
@@ -7822,10 +7983,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kb.a(III)V",
+      "originalName": "a",
+      "to": "setMidiChannelVolumeScale",
+      "evidence": "Source-purpose review: Sets the gain of a MIDI channel or applies the same gain to every channel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kb.a(IIII)V",
       "originalName": "a",
       "to": "noteOff",
       "evidence": "Source-purpose review: Releases a channel note when the MIDI note-off status is received.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(IILuj;ZLjava/awt/Component;Lkb;)V",
+      "originalName": "a",
+      "to": "initializeMidiAudioOutput",
+      "evidence": "Source-purpose review: Initializes the applet sound outputs with the supplied MIDI stream.",
       "confidence": "reviewed"
     },
     {
@@ -7906,6 +8081,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kb.b(BI)V",
+      "originalName": "b",
+      "to": "setMidiTimeScale",
+      "evidence": "Source-purpose review: Sets the time multiplier used when advancing MIDI events per sample.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kb.b(IBI)V",
       "originalName": "b",
       "to": "setPitchWheel",
@@ -7959,6 +8141,13 @@
       "originalName": "c",
       "to": "firstSubstream",
       "evidence": "PcmStreamMixer returns the first child. Resolved override family.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.c(I)V",
+      "originalName": "c",
+      "to": "clearMidiSharedResources",
+      "evidence": "Source-purpose review: Releases the shared MIDI stream resource at shutdown.",
       "confidence": "reviewed"
     },
     {
@@ -8543,6 +8732,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:la.a(BIC)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "repeatCharacter",
+      "evidence": "Source-purpose review: Creates a string containing the requested number of copies of one character.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:la.a(II)[B",
       "originalName": "a",
       "to": "read",
@@ -8708,6 +8904,13 @@
       "originalName": "a",
       "to": "exitFullscreenAndDisposeFrame",
       "evidence": "Source-purpose review: Waits for the platform fullscreen exit request before hiding and disposing the same frame.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lg.a(ZBLej;)V",
+      "originalName": "a",
+      "to": "switchMusicTrackAtDefaultVolume",
+      "evidence": "Source-purpose review: Switches tracks using the shared music transition path and default track volume.",
       "confidence": "reviewed"
     },
     {
@@ -9040,6 +9243,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:m.a(Llj;IBI)[Lge;",
+      "originalName": "a",
+      "to": "loadIndexedSpriteFramesById",
+      "evidence": "Source-purpose review: Decodes the requested archive group before building the indexed frames.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:m.a(Z)I",
       "originalName": "a",
       "to": "size",
@@ -9226,6 +9436,13 @@
       "originalName": "a",
       "to": "writeAchievementSubmission",
       "evidence": "Source-purpose review: Writes an achievement identifier and its submission fields with the packet checksum.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mg.a(ZII)V",
+      "originalName": "a",
+      "to": "playCharacterSoundCue",
+      "evidence": "Source-purpose review: Selects the character’s cue and plays it using its configured rate.",
       "confidence": "reviewed"
     },
     {
@@ -9789,6 +10006,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nd.a(III)V",
+      "originalName": "a",
+      "to": "drawPulsingProjectileGlow",
+      "evidence": "Source-purpose review: Draws the pulsing radial light and scattered particles for the projectile.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nd.a(IIZ[B)I",
       "originalName": "a",
       "to": "read",
@@ -9835,6 +10059,13 @@
       "originalName": "a",
       "to": "write",
       "evidence": "Source-purpose review: BoundedRandomAccessFile source-purpose review: owned file/buffer fields,all constructor/instance operation bodies and incoming caller/construction contexts verified. Preserve full primitive domains,all guards,IO/copy/store/arithmetic/exception order and literals. Contracts catalog-buffered-file-access-1-method-contracts-34-not-applied.json.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nd.b(B)V",
+      "originalName": "b",
+      "to": "showBlankLoginForm",
+      "evidence": "Source-purpose review: Opens the login form with empty account text.",
       "confidence": "reviewed"
     },
     {
@@ -10010,6 +10241,13 @@
       "originalName": "a",
       "to": "substituteIndexedPlaceholders",
       "evidence": "Source-purpose review: Expands numbered placeholders using the corresponding entries of the replacement array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nj.a(B)[Lk;",
+      "originalName": "a",
+      "to": "getShortValueTypes",
+      "evidence": "Source-purpose review: Returns the field type declarations used by the packet and phrase decoders.",
       "confidence": "reviewed"
     },
     {
@@ -10419,6 +10657,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:of.b(I)Ldk;",
+      "originalName": "b",
+      "to": "getDefaultWidgetTheme",
+      "evidence": "Source-purpose review: Lazily initializes and returns the themed tooltip and widget style object.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:of.c(I)[B",
       "originalName": "c",
       "to": "getBytes",
@@ -10465,6 +10710,13 @@
       "originalName": "a",
       "to": "createEmailAvailabilityResult",
       "evidence": "Source-purpose review: Allocates an email availability result with the address supplied by the form.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oh.a(BI)Lk;",
+      "originalName": "a",
+      "to": "findShortValueTypeById",
+      "evidence": "Source-purpose review: Finds the configured short-value field type associated with the supplied identifier.",
       "confidence": "reviewed"
     },
     {
@@ -11413,10 +11665,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qa.a(IIILqe;IIIIII)V",
+      "originalName": "a",
+      "to": "playRateLimitedPositionalSound",
+      "evidence": "Source-purpose review: Plays a positional sound when the entity’s cooldown is ready and resets that timer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qa.a(II[Ljava/lang/CharSequence;I)Ljava/lang/String;",
       "originalName": "a",
       "to": "joinTextRange",
       "evidence": "Source-purpose review: Joins the requested range of text entries, rendering a missing entry as null text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qa.a(ILej;)V",
+      "originalName": "a",
+      "to": "switchToMusicTrack",
+      "evidence": "Source-purpose review: Requests the default music transition for the given track.",
       "confidence": "reviewed"
     },
     {
@@ -12575,6 +12841,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qh.d(Z)V",
+      "originalName": "d",
+      "to": "stopAmbientSoundLoops",
+      "evidence": "Source-purpose review: Removes both ambient loop streams and clears their handles and update timers.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qh.f(B)V",
       "originalName": "f",
       "to": "clearDeclaredStaticReferences",
@@ -12855,6 +13128,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:re.a(IIII)Z",
+      "originalName": "a",
+      "to": "matchesArenaLaneCode",
+      "evidence": "Source-purpose review: Checks whether the packed lane has the requested column and row, allowing a negative row wildcard.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:re.a(I[B)Ljava/lang/String;",
       "originalName": "a",
       "to": "decodeCp1252Bytes",
@@ -12971,6 +13251,13 @@
       "originalName": "a",
       "to": "getCredentialKind",
       "evidence": "Source-purpose review: Returns the alternate kind for the numeric credential format.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ri.f(I)V",
+      "originalName": "f",
+      "to": "finishTimedSoundLoop",
+      "evidence": "Source-purpose review: Stops the timed loop and plays its ending sound.",
       "confidence": "reviewed"
     },
     {
@@ -13324,6 +13611,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sd.a(I)V",
+      "originalName": "a",
+      "to": "stopPositionalSoundLoop",
+      "evidence": "Source-purpose review: Stops the selected positional loop and resets its tracking values.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sd.b(I)V",
+      "originalName": "b",
+      "to": "stopTimedSoundLoop",
+      "evidence": "Source-purpose review: Stops the shared timed loop and releases its playback handle.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sf.a(IB)Llh;",
       "originalName": "a",
       "to": "getPhraseDefinition",
@@ -13552,6 +13853,20 @@
       "originalName": "a",
       "to": "clear",
       "evidence": "Unlinks every node after the sentinel and clears the cursor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sl.a(III)V",
+      "originalName": "a",
+      "to": "setTooltipAnchorPosition",
+      "evidence": "Source-purpose review: Stores the position used to place the current validation tooltip.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sl.a(IIII)Z",
+      "originalName": "a",
+      "to": "isArenaLaneAboveRow",
+      "evidence": "Source-purpose review: Checks the lane column and compares the packed row with the supplied lower bound.",
       "confidence": "reviewed"
     },
     {
@@ -13863,6 +14178,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:tk.a(I)V",
+      "originalName": "a",
+      "to": "loadGameInterfaceFonts",
+      "evidence": "Source-purpose review: Loads the game fonts from their sprite and metrics assets and builds the outlined font.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:tk.a(IIZI)V",
       "originalName": "a",
       "to": "drawWidget",
@@ -13881,6 +14203,13 @@
       "originalName": "a",
       "to": "updatePointer",
       "evidence": "Source-purpose review: Hit-tests the current pointer position and updates the hover state, notifying the registered listener when it changes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tk.a(Ljava/lang/String;Llj;Ljava/lang/String;I)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatArchiveLoadingProgress",
+      "evidence": "Source-purpose review: Shows the pending label while the archive index loads and then formats the archive percent.",
       "confidence": "reviewed"
     },
     {
@@ -13923,6 +14252,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears the static object references declared by this class.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:u.a(II)V",
+      "originalName": "a",
+      "to": "playGameSoundEffect",
+      "evidence": "Source-purpose review: Selects the indexed game sound and its playback setting.",
       "confidence": "reviewed"
     },
     {
@@ -13979,6 +14315,13 @@
       "originalName": "a",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uc.a(IIIIIIIIZI)V",
+      "originalName": "a",
+      "to": "startPositionalSoundLoop",
+      "evidence": "Source-purpose review: Starts an audible positional loop with distance attenuation and stereo pan.",
       "confidence": "reviewed"
     },
     {
@@ -14430,6 +14773,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ui.a(Lpa;I[SI)[S",
+      "originalName": "a",
+      "to": "readPackedShortArray",
+      "evidence": "Source-purpose review: Reads the element count and reuses or allocates the array for packed short values.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ui.a(Z)V",
       "originalName": "a",
       "to": "recordInputChange",
@@ -14455,6 +14805,13 @@
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 8 null writes to 7 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 4f0353b55f5e24bb8c3b6e3699f289d814d44afe1fc0607bc44b532b57e9107e.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ui.c(I)V",
+      "originalName": "c",
+      "to": "configureInlineKeySprites",
+      "evidence": "Source-purpose review: Builds the inline glyph table for keyboard instructions and installs it in the font.",
       "confidence": "reviewed"
     },
     {
@@ -14868,6 +15225,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ve.a(III)V",
+      "originalName": "a",
+      "to": "increaseVolumeStep",
+      "evidence": "Source-purpose review: Moves the sound-effect or music control up one step, clamping at the supplied maximum.",
       "confidence": "reviewed"
     },
     {
@@ -15489,7 +15853,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torchallenge-rules.mjs": "c696ff6221c68e3b0e602236621fbd79c0e8903c027337dfc07ecd80a8291783",
-      "torchallenge-names.json": "56eb08c4df5eb1fe81c76ccbd8e7d63f99c4e04865df4e2747c44763f27bfd73",
+      "torchallenge-names.json": "25bfb0c8a8939145d2f1d9dae97020263276833f3bb94df902dc3e8f39734945",
       "reproduce-torchallenge.mjs": "b3388fa5e2619e82e11f0eae304b9ea97a779afb046e7272b5997c73407bf7be",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

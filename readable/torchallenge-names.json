@@ -954,6 +954,46 @@
       "wc",
       "RankingAndTowerRenderState",
       "Keeps the cloud placements, shared sound settings and the ranking sort support."
+    ],
+    [
+      "hk",
+      "AmbientSoundController",
+      "Manages looping positional sound channels and ramps their volumes as the game state changes."
+    ],
+    [
+      "ve",
+      "AudioVolumeControls",
+      "Applies steps to the game’s music and sound-effect volume controls."
+    ],
+    [
+      "sd",
+      "LoopingSoundAndInputSupport",
+      "Stops the shared looping sound streams and provides keyboard listener cleanup."
+    ],
+    [
+      "cl",
+      "ButtonSpriteRenderer",
+      "Selects a button tint from its current state and draws the button sprite strip and caption."
+    ],
+    [
+      "kd",
+      "SavedRasterState",
+      "Stores the raster target, dimensions and clip bounds while drawing into temporary targets."
+    ],
+    [
+      "ie",
+      "RasterStateAndInterfaceResources",
+      "Restores saved raster targets and holds shared UI resources used during rendering."
+    ],
+    [
+      "ol",
+      "ClientTimingAndPlayback",
+      "Provides frame timing and creates sound playback through the shared audio services."
+    ],
+    [
+      "mg",
+      "AchievementAndSoundSupport",
+      "Writes achievement submissions and plays sounds from the character cue table."
     ]
   ],
   "methods": [
@@ -13262,6 +13302,314 @@
       "(Lh;Lh;BIII)V",
       "configureDialogFrameBorders",
       "Source-purpose review: Installs the shared frame borders and their layout insets."
+    ],
+    [
+      "hk",
+      "a",
+      "(I)V",
+      "updateAmbientSoundLoops",
+      "Source-purpose review: Stops inaudible loop channels, starts audible streams and ramps their volume periodically."
+    ],
+    [
+      "db",
+      "g",
+      "(I)V",
+      "updateAmbientSoundSources",
+      "Source-purpose review: Finds the active ambient sound sources and computes each channel’s audible level from player distance."
+    ],
+    [
+      "qh",
+      "d",
+      "(Z)V",
+      "stopAmbientSoundLoops",
+      "Source-purpose review: Removes both ambient loop streams and clears their handles and update timers."
+    ],
+    [
+      "sd",
+      "a",
+      "(I)V",
+      "stopPositionalSoundLoop",
+      "Source-purpose review: Stops the selected positional loop and resets its tracking values."
+    ],
+    [
+      "sd",
+      "b",
+      "(I)V",
+      "stopTimedSoundLoop",
+      "Source-purpose review: Stops the shared timed loop and releases its playback handle."
+    ],
+    [
+      "fd",
+      "a",
+      "(B)V",
+      "startTimedSoundLoop",
+      "Source-purpose review: Builds the loop sample and registers it with infinite looping while the game timer is active."
+    ],
+    [
+      "ri",
+      "f",
+      "(I)V",
+      "finishTimedSoundLoop",
+      "Source-purpose review: Stops the timed loop and plays its ending sound."
+    ],
+    [
+      "uc",
+      "a",
+      "(IIIIIIIIZI)V",
+      "startPositionalSoundLoop",
+      "Source-purpose review: Starts an audible positional loop with distance attenuation and stereo pan."
+    ],
+    [
+      "bj",
+      "a",
+      "(IZIII)I",
+      "computeTowerStereoPan",
+      "Source-purpose review: Computes stereo pan from the wrapped horizontal distance and rejects sounds outside the audible region."
+    ],
+    [
+      "bf",
+      "a",
+      "(IIB)V",
+      "decreaseVolumeStep",
+      "Source-purpose review: Moves the sound-effect or music control down one step and applies the new volume."
+    ],
+    [
+      "ve",
+      "a",
+      "(III)V",
+      "increaseVolumeStep",
+      "Source-purpose review: Moves the sound-effect or music control up one step, clamping at the supplied maximum."
+    ],
+    [
+      "cl",
+      "b",
+      "(B)V",
+      "serviceAudioOutputs",
+      "Source-purpose review: Services both audio outputs and periodically discards inactive playback handles."
+    ],
+    [
+      "kb",
+      "a",
+      "(III)V",
+      "setMidiChannelVolumeScale",
+      "Source-purpose review: Sets the gain of a MIDI channel or applies the same gain to every channel."
+    ],
+    [
+      "kb",
+      "b",
+      "(BI)V",
+      "setMidiTimeScale",
+      "Source-purpose review: Sets the time multiplier used when advancing MIDI events per sample."
+    ],
+    [
+      "kb",
+      "a",
+      "(IILuj;ZLjava/awt/Component;Lkb;)V",
+      "initializeMidiAudioOutput",
+      "Source-purpose review: Initializes the applet sound outputs with the supplied MIDI stream."
+    ],
+    [
+      "kb",
+      "c",
+      "(I)V",
+      "clearMidiSharedResources",
+      "Source-purpose review: Releases the shared MIDI stream resource at shutdown."
+    ],
+    [
+      "mg",
+      "a",
+      "(ZII)V",
+      "playCharacterSoundCue",
+      "Source-purpose review: Selects the character’s cue and plays it using its configured rate."
+    ],
+    [
+      "u",
+      "a",
+      "(II)V",
+      "playGameSoundEffect",
+      "Source-purpose review: Selects the indexed game sound and its playback setting."
+    ],
+    [
+      "lg",
+      "a",
+      "(ZBLej;)V",
+      "switchMusicTrackAtDefaultVolume",
+      "Source-purpose review: Switches tracks using the shared music transition path and default track volume."
+    ],
+    [
+      "qa",
+      "a",
+      "(ILej;)V",
+      "switchToMusicTrack",
+      "Source-purpose review: Requests the default music transition for the given track."
+    ],
+    [
+      "qa",
+      "a",
+      "(IIILqe;IIIIII)V",
+      "playRateLimitedPositionalSound",
+      "Source-purpose review: Plays a positional sound when the entity’s cooldown is ready and resets that timer."
+    ],
+    [
+      "ad",
+      "a",
+      "(ILka;)V",
+      "pushSpriteRasterTarget",
+      "Source-purpose review: Saves the current raster state and binds the supplied sprite as the draw target."
+    ],
+    [
+      "ad",
+      "a",
+      "(Llj;Llj;Ljava/lang/String;Ljava/lang/String;Z)Lnf;",
+      "loadBitmapFontByArchiveName",
+      "Source-purpose review: Finds the named glyph files and loads the bitmap font using the companion metrics archive."
+    ],
+    [
+      "ad",
+      "a",
+      "(Luj;I)V",
+      "exitFullscreen",
+      "Source-purpose review: Exits fullscreen and disposes the frame associated with the canvas."
+    ],
+    [
+      "ie",
+      "a",
+      "(BC)Z",
+      "isValidTypedCharacter",
+      "Source-purpose review: Checks whether the input character is in the supported typed character ranges."
+    ],
+    [
+      "ge",
+      "a",
+      "(IIII)V",
+      "drawTinted",
+      "Source-purpose review: Draws an indexed sprite with the requested tint intensity and raster clipping."
+    ],
+    [
+      "oh",
+      "a",
+      "(BI)Lk;",
+      "findShortValueTypeById",
+      "Source-purpose review: Finds the configured short-value field type associated with the supplied identifier."
+    ],
+    [
+      "nj",
+      "a",
+      "(B)[Lk;",
+      "getShortValueTypes",
+      "Source-purpose review: Returns the field type declarations used by the packet and phrase decoders."
+    ],
+    [
+      "fl",
+      "a",
+      "(Lpa;B)Z",
+      "readBooleanBit",
+      "Source-purpose review: Reads a single bit from the packed stream and reports whether it is set."
+    ],
+    [
+      "jh",
+      "a",
+      "(BLuf;)Z",
+      "readBooleanByte",
+      "Source-purpose review: Reads the packet byte containing a boolean value."
+    ],
+    [
+      "ih",
+      "a",
+      "(IIIIILka;II)V",
+      "expandSpriteOutline",
+      "Source-purpose review: Builds an expanded outline around the masked sprite inside the clip rectangle."
+    ],
+    [
+      "m",
+      "a",
+      "(Llj;IBI)[Lge;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Decodes the requested archive group before building the indexed frames."
+    ],
+    [
+      "tk",
+      "a",
+      "(I)V",
+      "loadGameInterfaceFonts",
+      "Source-purpose review: Loads the game fonts from their sprite and metrics assets and builds the outlined font."
+    ],
+    [
+      "tk",
+      "a",
+      "(Ljava/lang/String;Llj;Ljava/lang/String;I)Ljava/lang/String;",
+      "formatArchiveLoadingProgress",
+      "Source-purpose review: Shows the pending label while the archive index loads and then formats the archive percent."
+    ],
+    [
+      "of",
+      "b",
+      "(I)Ldk;",
+      "getDefaultWidgetTheme",
+      "Source-purpose review: Lazily initializes and returns the themed tooltip and widget style object."
+    ],
+    [
+      "nd",
+      "a",
+      "(III)V",
+      "drawPulsingProjectileGlow",
+      "Source-purpose review: Draws the pulsing radial light and scattered particles for the projectile."
+    ],
+    [
+      "nd",
+      "b",
+      "(B)V",
+      "showBlankLoginForm",
+      "Source-purpose review: Opens the login form with empty account text."
+    ],
+    [
+      "sl",
+      "a",
+      "(III)V",
+      "setTooltipAnchorPosition",
+      "Source-purpose review: Stores the position used to place the current validation tooltip."
+    ],
+    [
+      "re",
+      "a",
+      "(IIII)Z",
+      "matchesArenaLaneCode",
+      "Source-purpose review: Checks whether the packed lane has the requested column and row, allowing a negative row wildcard."
+    ],
+    [
+      "sl",
+      "a",
+      "(IIII)Z",
+      "isArenaLaneAboveRow",
+      "Source-purpose review: Checks the lane column and compares the packed row with the supplied lower bound."
+    ],
+    [
+      "ui",
+      "a",
+      "(Lpa;I[SI)[S",
+      "readPackedShortArray",
+      "Source-purpose review: Reads the element count and reuses or allocates the array for packed short values."
+    ],
+    [
+      "ui",
+      "c",
+      "(I)V",
+      "configureInlineKeySprites",
+      "Source-purpose review: Builds the inline glyph table for keyboard instructions and installs it in the font."
+    ],
+    [
+      "la",
+      "a",
+      "(BIC)Ljava/lang/String;",
+      "repeatCharacter",
+      "Source-purpose review: Creates a string containing the requested number of copies of one character."
+    ],
+    [
+      "jh",
+      "a",
+      "(B)Z",
+      "isSavedProgressReady",
+      "Source-purpose review: Checks whether the progress and achievement requests must still complete before gameplay."
     ]
   ],
   "fields": [
