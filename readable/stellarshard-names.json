@@ -794,6 +794,31 @@
       "dc",
       "RewardAndProjectileSupport",
       "Consumes collected reward components and provides a way to choose a slot for spawned projectiles."
+    ],
+    [
+      "dd",
+      "HuffmanTextDecoder",
+      "Decodes an input bitstream using the stored Huffman tree and returns how many source bytes were consumed."
+    ],
+    [
+      "ma",
+      "SavedRasterState",
+      "Captures the raster buffer, dimensions and clipping bounds for restoring a prior render target."
+    ],
+    [
+      "qa",
+      "ClippedTriangleRenderer",
+      "Projects a triangle, culls its back face and renders the visible portion with near-plane clipping."
+    ],
+    [
+      "qc",
+      "NineSliceFrame",
+      "Stores the frame sprites and passes them to the nine-slice drawing routine."
+    ],
+    [
+      "qd",
+      "MenuSelectionState",
+      "Retains the selected row, keyboard code and pointer activation state for menus and tabs."
     ]
   ],
   "methods": [
@@ -10008,6 +10033,342 @@
       "(I)V",
       "openGameArchivesAndLoadText",
       "Source-purpose review: Loads localized text and opens the game resource archives used by the startup loop."
+    ],
+    [
+      "qd",
+      "a",
+      "(III)V",
+      "updateMenuSelection",
+      "Source-purpose review: Handles press, repeat timing and updates the current selection from the pointer hits."
+    ],
+    [
+      "qd",
+      "a",
+      "(Lpf;Ljava/lang/String;Ljava/lang/String;B)Lpb;",
+      "loadNamedRgbSprite",
+      "Source-purpose review: Resolves the named archive group and file and loads its sprite."
+    ],
+    [
+      "qd",
+      "a",
+      "(IIZZ)V",
+      "resetSelectionMode",
+      "Source-purpose review: Clears tracked pointer input and selects the primary or alternate initial item."
+    ],
+    [
+      "qd",
+      "a",
+      "(I)V",
+      "updateSelectionFromUpDownKeys",
+      "Source-purpose review: Consumes up and down input and wraps the focused index over the item count."
+    ],
+    [
+      "qd",
+      "c",
+      "(I)Z",
+      "isSelectionActivated",
+      "Source-purpose review: Reports a pointer activation or a confirmation key."
+    ],
+    [
+      "qd",
+      "a",
+      "(IIIIIIIII)[Lpb;",
+      "buildNineSlicePanelSprites",
+      "Source-purpose review: Allocates the nine panel pieces and fills their base colors and borders."
+    ],
+    [
+      "qd",
+      "a",
+      "(II)V",
+      "updateSelectionFromLeftRightKeys",
+      "Source-purpose review: Consumes the horizontal navigation keys and updates the selected index."
+    ],
+    [
+      "ug",
+      "b",
+      "(ILgg;)Lgg;",
+      "startForwardAt",
+      "Source-purpose review: Starts forward iteration at the given node or at the deque head."
+    ],
+    [
+      "ug",
+      "a",
+      "(I)Lgg;",
+      "previous",
+      "Source-purpose review: Returns the current node and moves to the previous link."
+    ],
+    [
+      "ug",
+      "a",
+      "(Z)Lgg;",
+      "next",
+      "Source-purpose review: Returns the current node and moves to the next link."
+    ],
+    [
+      "ug",
+      "a",
+      "(ILgg;)Lgg;",
+      "startBackwardAt",
+      "Source-purpose review: Starts backward iteration at the given node or at the deque tail."
+    ],
+    [
+      "ug",
+      "b",
+      "(I)I",
+      "getAccountReplyHeaderLength",
+      "Source-purpose review: Returns the byte count passed to the first read of the account reply."
+    ],
+    [
+      "ug",
+      "a",
+      "(B)Lgg;",
+      "last",
+      "Source-purpose review: Starts iteration from the deque tail."
+    ],
+    [
+      "ug",
+      "b",
+      "(B)Lgg;",
+      "first",
+      "Source-purpose review: Starts iteration from the deque head."
+    ],
+    [
+      "dd",
+      "a",
+      "(IBLpf;Lpf;I)Lbm;",
+      "loadBitmapFontById",
+      "Source-purpose review: Decodes the archived glyph sheet and pairs it with the selected font metrics."
+    ],
+    [
+      "dd",
+      "b",
+      "(I)V",
+      "clearHuffmanSupportReferences",
+      "Source-purpose review: Releases the class’s retained static resources."
+    ],
+    [
+      "dd",
+      "a",
+      "(IIIIIIII)V",
+      "drawHalfBlendedFlatTriangle",
+      "Source-purpose review: Orders vertices by row before calling the half-blended flat triangle rasterizer."
+    ],
+    [
+      "dd",
+      "a",
+      "(I)V",
+      "releaseKeyHandler",
+      "Source-purpose review: Clears the shared keyboard handler reference while holding its monitor."
+    ],
+    [
+      "dd",
+      "a",
+      "([BII[BIZ)I",
+      "decodeHuffmanBytes",
+      "Source-purpose review: Walks the Huffman tree bit by bit and writes the decoded bytes."
+    ],
+    [
+      "qa",
+      "a",
+      "(III[I[I[IIIIIII)V",
+      "projectAndDrawTriangle",
+      "Source-purpose review: Projects the face’s three vertices and marks near-plane crossings for clipping."
+    ],
+    [
+      "qa",
+      "a",
+      "()V",
+      "drawProjectedTriangle",
+      "Source-purpose review: Draws the current projected face with flat, shaded or textured rasterization."
+    ],
+    [
+      "qa",
+      "a",
+      "([I[I[IIII[I[IIII)V",
+      "computeTriangleTextureBasis",
+      "Source-purpose review: Derives the texture mapping coordinates for the three face vertices."
+    ],
+    [
+      "qa",
+      "b",
+      "()V",
+      "drawNearPlaneClippedTriangle",
+      "Source-purpose review: Clips the face against the camera near plane and draws the resulting face fragments."
+    ],
+    [
+      "qa",
+      "a",
+      "(ZZI)V",
+      "cullBackFaceAndDraw",
+      "Source-purpose review: Rejects backward-facing triangles before dispatching to the current triangle renderer."
+    ],
+    [
+      "qc",
+      "a",
+      "(IZI)V",
+      "configureSessionMenu",
+      "Source-purpose review: Builds the current menu labels and option bounds and resets selection."
+    ],
+    [
+      "qc",
+      "a",
+      "(ZIIII)V",
+      "drawFrame",
+      "Source-purpose review: Draws the retained frame sprites around the supplied geometry."
+    ],
+    [
+      "qc",
+      "a",
+      "(I)I",
+      "getStartupLogoLeadInMillis",
+      "Source-purpose review: Returns the duration used to offset the initial logo animation tick."
+    ],
+    [
+      "qc",
+      "a",
+      "(IC)Z",
+      "isAsciiLetter",
+      "Source-purpose review: Tests either of the ASCII alphabetic ranges."
+    ],
+    [
+      "qc",
+      "a",
+      "(II[IIIIIIIIIIBIIII)V",
+      "rasterizeHalfBlendedRgbTriangle",
+      "Source-purpose review: Interpolates RGB over the triangle and blends its spans into the destination."
+    ],
+    [
+      "ma",
+      "a",
+      "(Z)[Lpb;",
+      "buildDecodedRgbSpriteFrames",
+      "Source-purpose review: Expands the decoded sprite indices through the shared palette to form RGB frames."
+    ],
+    [
+      "ma",
+      "a",
+      "(IIIBIII)Z",
+      "containsPointInRectangle",
+      "Source-purpose review: Checks the pointer against inclusive lower and exclusive upper rectangle bounds."
+    ],
+    [
+      "ma",
+      "a",
+      "(BI)I",
+      "approximateIntegerSquareRoot",
+      "Source-purpose review: Uses the scaled lookup table to approximate an integer square root."
+    ],
+    [
+      "ma",
+      "a",
+      "(IIII[IIII)V",
+      "captureRasterState",
+      "Source-purpose review: Saves the pixel buffer, dimensions and current clip limits."
+    ],
+    [
+      "ma",
+      "a",
+      "(Ljava/lang/Throwable;Ljava/lang/String;)Lwg;",
+      "wrapClientException",
+      "Source-purpose review: Wraps a throwable in a client exception or appends context to an existing wrapper."
+    ],
+    [
+      "bg",
+      "b",
+      "(B)Lah;",
+      "removeFirst",
+      "Source-purpose review: Unlinks and returns the head of the secondary-link deque."
+    ],
+    [
+      "bg",
+      "a",
+      "(BIIIII)V",
+      "appendRankingWorkspaceRow",
+      "Source-purpose review: Stores a ranking row’s numeric results and updates its workspace bounds and count."
+    ],
+    [
+      "bg",
+      "a",
+      "(IIIILej;ILjava/lang/String;II)V",
+      "initializeArchiveServices",
+      "Source-purpose review: Initializes the archive socket settings and shared platform request dispatcher."
+    ],
+    [
+      "bg",
+      "a",
+      "(ZLah;)V",
+      "addLast",
+      "Source-purpose review: Unlinks the node from any existing secondary list and appends it at the tail."
+    ],
+    [
+      "ee",
+      "a",
+      "(I)V",
+      "resetArchiveConnectionErrors",
+      "Source-purpose review: Resets the archive connection’s error status and retry counter."
+    ],
+    [
+      "ee",
+      "a",
+      "(Ljava/lang/String;B)Lfd;",
+      "findPrimaryContactByName",
+      "Source-purpose review: Searches the primary contact index for the normalized name."
+    ],
+    [
+      "ee",
+      "b",
+      "(I)Z",
+      "shouldContinueClientStartup",
+      "Source-purpose review: Checks the loading stage and account state that determine whether startup must continue."
+    ],
+    [
+      "ee",
+      "a",
+      "(IIBI)Laf;",
+      "queueProgressQuery",
+      "Source-purpose review: Allocates the requested value array and sends the pending progress query."
+    ],
+    [
+      "ee",
+      "a",
+      "(IB)Lli;",
+      "findQuickChatParameterType",
+      "Source-purpose review: Finds the quick chat parameter type with the supplied identifier."
+    ],
+    [
+      "vj",
+      "a",
+      "(IIBIIIII)Lkl;",
+      "queueProgressSubmission",
+      "Source-purpose review: Retains the pending progress result and sends its submission packet."
+    ],
+    [
+      "vj",
+      "b",
+      "(I)Z",
+      "shouldIncludeLoginIdentifier",
+      "Source-purpose review: Returns whether account-name validation is still pending."
+    ],
+    [
+      "vj",
+      "a",
+      "(B)V",
+      "clearIntHashTableSupportReferences",
+      "Source-purpose review: Drops the associated retained static text."
+    ],
+    [
+      "vj",
+      "a",
+      "(I)Z",
+      "isMainUiReady",
+      "Source-purpose review: Checks the account and resource stages required to show the main UI."
+    ],
+    [
+      "vj",
+      "b",
+      "(B)V",
+      "compactFaceDepthBuckets",
+      "Source-purpose review: Copies the per-depth face lists into one contiguous sequence."
     ]
   ],
   "fields": [
