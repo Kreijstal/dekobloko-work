@@ -1519,6 +1519,86 @@
       "wh",
       "DestructibleTileSupport",
       "Clears damaged terrain or scenery and refreshes the affected tile and adjacent edges."
+    ],
+    [
+      "cg",
+      "GameMenuInputDispatcher",
+      "Consumes keyboard events for the game menu and forwards navigation and activation to the current screen."
+    ],
+    [
+      "hn",
+      "CorrectedClientClock",
+      "Tracks wall-clock corrections so the client time does not move backward when the system clock changes."
+    ],
+    [
+      "ib",
+      "LoginPanelAndScoreState",
+      "Keeps the active login panel, queued score submissions and shared state used by the mission results screen."
+    ],
+    [
+      "ik",
+      "RegistrationAndIntegerParsing",
+      "Holds the registration panel and supplies the radix-aware integer parser used by its fields."
+    ],
+    [
+      "l",
+      "Base37AccountNames",
+      "Encodes account names into the client base-37 representation."
+    ],
+    [
+      "lc",
+      "PowerLinkedEntitySupport",
+      "Updates an entity and neighboring entities on the same power group when the source is deactivated."
+    ],
+    [
+      "lh",
+      "AchievementPagesAndMeshScratch",
+      "Holds the achievement page index table and the temporary mesh value array."
+    ],
+    [
+      "mf",
+      "AccountNameAndAchievementSupport",
+      "Normalizes names used by the account flow and applies mission achievement conditions."
+    ],
+    [
+      "mj",
+      "Scenery85Sprite",
+      "Holds the Scenery_85 sprite loaded for the world scenery table."
+    ],
+    [
+      "nl",
+      "MissionSelectAndCp1252Support",
+      "Holds mission-select UI state and maps input characters to CP1252 bytes."
+    ],
+    [
+      "oa",
+      "HighscoreSubmissionAndContactSupport",
+      "Queues highscore submissions and finds matching contacts in the primary hash table."
+    ],
+    [
+      "oh",
+      "ArchiveChecksumErrorResources",
+      "Holds the checksum mismatch message used when archive download validation fails."
+    ],
+    [
+      "om",
+      "AccountNameNormalizationSupport",
+      "Provides character normalization used by account name validation and retains the unavailable-name message."
+    ],
+    [
+      "tc",
+      "GamePacketOpcodeAndMissionText",
+      "Holds the current input opcode between packet reads and several mission strings."
+    ],
+    [
+      "vf",
+      "CheckboxWidget",
+      "Extends the interactive widget with checkbox state and its associated renderer."
+    ],
+    [
+      "wk",
+      "BinarySubmissionAndPickupResources",
+      "Holds the pending binary submission queue and the pickup sprite table used in the world and menu."
     ]
   ],
   "methods": [
@@ -16228,6 +16308,321 @@
       "(ILgb;Lgb;Lgb;)V",
       "loadCommonInterfaceAssets",
       "Source-purpose review: Loads shared widget artwork and fonts from the supplied resource archives."
+    ],
+    [
+      "cg",
+      "a",
+      "(I)V",
+      "dispatchGameMenuInput",
+      "Source-purpose review: Sends keyboard events and navigation to the current game menu screen."
+    ],
+    [
+      "hn",
+      "a",
+      "(Z)V",
+      "clearClockAndMenuStatics",
+      "Source-purpose review: Clears retained menu text and sprites held alongside the corrected clock."
+    ],
+    [
+      "ib",
+      "a",
+      "(B)Z",
+      "hasActiveResultCountdown",
+      "Source-purpose review: Checks whether the result countdown is active for the current account session."
+    ],
+    [
+      "ib",
+      "a",
+      "(IIII)V",
+      "submitMissionResult",
+      "Source-purpose review: Builds the mission score key, queues the result and updates accumulated counters."
+    ],
+    [
+      "ib",
+      "a",
+      "(I)V",
+      "clearLoginAndScoreStatics",
+      "Source-purpose review: Clears the shared login panel, score queue and text resources."
+    ],
+    [
+      "lc",
+      "a",
+      "(I)V",
+      "clearEntitySupportSprites",
+      "Source-purpose review: Releases the retained sprites and scratch data."
+    ],
+    [
+      "mf",
+      "a",
+      "(ZI)V",
+      "awardMissionAchievement",
+      "Source-purpose review: Evaluates the active campaign and mission conditions and awards the matching achievement."
+    ],
+    [
+      "mf",
+      "a",
+      "(I)I",
+      "getMouseSnapshotCount",
+      "Source-purpose review: Returns the count advanced when the main client copies the mouse input state."
+    ],
+    [
+      "mf",
+      "b",
+      "(I)V",
+      "clearSharedAchievementText",
+      "Source-purpose review: Clears the retained achievement instruction text."
+    ],
+    [
+      "mf",
+      "a",
+      "(ZLjava/lang/CharSequence;)Ljava/lang/String;",
+      "normalizeAccountName",
+      "Source-purpose review: Trims allowed separators, checks name length and normalizes the accepted characters."
+    ],
+    [
+      "vf",
+      "l",
+      "(I)Z",
+      "getRegistrationUpdatesOptIn",
+      "Source-purpose review: Returns the registration opt-in flag maintained by the account form."
+    ],
+    [
+      "vf",
+      "j",
+      "(I)V",
+      "processFullscreenDialogInput",
+      "Source-purpose review: Handles lost focus and processes pointer and keyboard events for the fullscreen notice."
+    ],
+    [
+      "vf",
+      "k",
+      "(I)V",
+      "submitDeferredIntegerRecordUpdates",
+      "Source-purpose review: Sends the pending updates that were queued for later submission."
+    ],
+    [
+      "wk",
+      "b",
+      "(I)V",
+      "spawnThreeShotSpread",
+      "Source-purpose review: Spawns three shots at staggered angles from the player position."
+    ],
+    [
+      "ag",
+      "d",
+      "(B)Lbd;",
+      "buildFirstDecodedColorSprite",
+      "Source-purpose review: Builds the first color sprite from the shared decoded alpha and palette data."
+    ],
+    [
+      "ag",
+      "d",
+      "(I)V",
+      "clearSharedUiReferences",
+      "Source-purpose review: Clears shared references held by the base UI widget."
+    ],
+    [
+      "ce",
+      "a",
+      "(Lln;Z)V",
+      "appendUniqueChatMessage",
+      "Source-purpose review: Filters chat messages with duplicate sender and message identifiers before appending them."
+    ],
+    [
+      "ci",
+      "a",
+      "(I)V",
+      "openLoginWorkflow",
+      "Source-purpose review: Runs the login workflow setup and signals the account screen action."
+    ],
+    [
+      "ci",
+      "a",
+      "(ILjava/lang/CharSequence;)I",
+      "hashCp1252Text",
+      "Source-purpose review: Hashes the CP1252 byte for each character using a multiplier of 31."
+    ],
+    [
+      "ci",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;Lgb;)Lbd;",
+      "loadNamedSprite",
+      "Source-purpose review: Resolves the group and file in the archive and loads the first sprite through the shared loader."
+    ],
+    [
+      "ci",
+      "a",
+      "(II)V",
+      "applyPlayerPressureEffect",
+      "Source-purpose review: Reduces the shared pressure counter and schedules a random effect sample with a cooldown."
+    ],
+    [
+      "ci",
+      "a",
+      "(IILhm;)V",
+      "writeAchievementScoreLookup",
+      "Source-purpose review: Serializes the queued achievement-related lookup and appends its checksum."
+    ],
+    [
+      "ci",
+      "b",
+      "(I)V",
+      "clearMouseInputStatics",
+      "Source-purpose review: Clears shared references held by the mouse handler."
+    ],
+    [
+      "cj",
+      "a",
+      "(Lgb;IILgb;I)Lnc;",
+      "loadColorBitmapFontById",
+      "Source-purpose review: Decodes the associated glyph sheet and loads font metrics by archive ids."
+    ],
+    [
+      "cj",
+      "a",
+      "(Ljava/lang/String;IC)[Ljava/lang/String;",
+      "splitOnCharacter",
+      "Source-purpose review: Splits the text on the specified delimiter and retains each segment."
+    ],
+    [
+      "cj",
+      "a",
+      "(II)Luj;",
+      "queueByteArrayRead",
+      "Source-purpose review: Adds a new byte-array read request to the queue and writes its request packet."
+    ],
+    [
+      "cj",
+      "a",
+      "(IZ)V",
+      "completeEmailAvailabilityRequest",
+      "Source-purpose review: Completes the active email availability request with the supplied result."
+    ],
+    [
+      "ed",
+      "a",
+      "(Lln;Z)V",
+      "appendBoundedChatHistory",
+      "Source-purpose review: Tracks the per-kind history count and removes an older message when the limit is exceeded."
+    ],
+    [
+      "ed",
+      "b",
+      "(I)V",
+      "showLoginFormWithRememberedName",
+      "Source-purpose review: Closes the current dialog, resolves the remembered name and displays a login form with it filled in."
+    ],
+    [
+      "ed",
+      "a",
+      "(IB)V",
+      "setSoundEffectsVolume",
+      "Source-purpose review: Applies the new shared sound effect volume to the tracked streams."
+    ],
+    [
+      "bn",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getLoginNameWithFallback",
+      "Source-purpose review: Uses the current login text, then the remembered identifier and then the default text."
+    ],
+    [
+      "ka",
+      "a",
+      "(IIIII)Z",
+      "isPointerInsideRectangle",
+      "Source-purpose review: Checks the sampled pointer against the rectangle bounds."
+    ],
+    [
+      "km",
+      "a",
+      "(III[Lbd;II)V",
+      "drawTintedHorizontalThreeSlice",
+      "Source-purpose review: Paints both ends of a horizontal frame and tiles the tinted center within the shared clip."
+    ],
+    [
+      "km",
+      "a",
+      "(Lde;II)V",
+      "writeIntegerLookupRequest",
+      "Source-purpose review: Writes the integer lookup opcode and request selector."
+    ],
+    [
+      "km",
+      "a",
+      "(Ljava/lang/String;ZFB)V",
+      "showLoadingProgressDialog",
+      "Source-purpose review: Creates the progress dialog if necessary and updates its current loading text and percentage."
+    ],
+    [
+      "li",
+      "a",
+      "([BI)Lnc;",
+      "buildColorBitmapFontFromDecodedGlyphs",
+      "Source-purpose review: Builds the font from metrics and decoded glyph sprites, and clears the staging arrays."
+    ],
+    [
+      "qc",
+      "c",
+      "(B)V",
+      "clearSharedKeyboardHandler",
+      "Source-purpose review: Clears the shared keyboard handler while holding its lock."
+    ],
+    [
+      "qc",
+      "a",
+      "(IIIZI)V",
+      "drawRotatedAroundCenterFixedPoint",
+      "Source-purpose review: Converts the center coordinates and delegates to the nearest-neighbor rotation renderer."
+    ],
+    [
+      "qc",
+      "a",
+      "(DDZDI)V",
+      "drawRotatedAroundCenterSubpixel",
+      "Source-purpose review: Draws the rotated sprite with rounded fractional center coordinates."
+    ],
+    [
+      "qc",
+      "a",
+      "(ZIIII)V",
+      "drawRotatedAroundCenter",
+      "Source-purpose review: Scales the angle and size arguments for the centered fixed-point rotation helper."
+    ],
+    [
+      "qi",
+      "a",
+      "(IBILgb;)[Lpg;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Loads a sheet by group and file id and returns its indexed sprite frames."
+    ],
+    [
+      "qi",
+      "b",
+      "(IB)V",
+      "setMusicVolume",
+      "Source-purpose review: Sets the shared music volume and updates both active music streams."
+    ],
+    [
+      "ld",
+      "a",
+      "(IBLvm;Ljava/lang/String;Lpm;)V",
+      "computeJustifiedCaretPositions",
+      "Source-purpose review: Computes character offsets using glyph advances and the justified line metrics."
+    ],
+    [
+      "pa",
+      "h",
+      "(I)[Lbd;",
+      "buildDecodedRgbSpriteFrames",
+      "Source-purpose review: Builds a color sprite for each frame in the decoded sheet."
+    ],
+    [
+      "vc",
+      "a",
+      "(B)V",
+      "queueLoginWorkflowAction",
+      "Source-purpose review: Sets the account action used by the login workflow."
     ]
   ],
   "fields": [
