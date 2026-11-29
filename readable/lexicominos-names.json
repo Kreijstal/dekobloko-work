@@ -1309,6 +1309,61 @@
       "qc",
       "MenuLayoutTables",
       "Holds the menu option, position and projected board layout tables."
+    ],
+    [
+      "rf",
+      "ClientTimingSupport",
+      "Provides the monotonic client clock used for timing and input-related utilities."
+    ],
+    [
+      "sf",
+      "MenuRepeatInterval",
+      "Holds the tick interval between repeated menu navigation actions."
+    ],
+    [
+      "sk",
+      "TypedCommandBuffer",
+      "Holds the text entered to match the game’s keyboard commands."
+    ],
+    [
+      "t",
+      "StartupLogoSprite",
+      "Holds the shared sprite rendered and faded during the startup logo sequence."
+    ],
+    [
+      "tc",
+      "MenuInitialRepeatDelay",
+      "Holds the delay between the first menu navigation event and its first repeat."
+    ],
+    [
+      "te",
+      "CheckboxWidget",
+      "Implements the toggle widget used for the account update preference."
+    ],
+    [
+      "tf",
+      "EmailValidationError",
+      "Represents the identity tokens returned for email validation failures."
+    ],
+    [
+      "ua",
+      "Cp1252Encoder",
+      "Converts Unicode characters to their byte representation for client text."
+    ],
+    [
+      "vg",
+      "BrowserNavigationSupport",
+      "Updates the browser navigation links around the applet."
+    ],
+    [
+      "vl",
+      "ClientSocketTiming",
+      "Exposes the elapsed time since the last inbound socket activity."
+    ],
+    [
+      "wc",
+      "EncryptedBufferWriter",
+      "Forwards the written source buffer to the hybrid encryption packet writer."
     ]
   ],
   "methods": [
@@ -10948,8 +11003,8 @@
       "fk",
       "a",
       "(I)Lgb;",
-      "createPasswordLoginValue",
-      "Source-purpose review: Wraps the current password and its inclusion flag for the login request."
+      "createAccountEmailRequestValue",
+      "Source-purpose review: Wraps the current email input and the flag that controls its inclusion in the account request."
     ],
     [
       "pf",
@@ -13230,8 +13285,8 @@
       "el",
       "b",
       "(I)Ljava/lang/String;",
-      "getAccountEmail",
-      "Source-purpose review: Returns the email supplied in the active account creation flow or the retained login email."
+      "getAccountPassword",
+      "Source-purpose review: Returns the account creation password or the retained password passed to the game login handshake."
     ],
     [
       "f",
@@ -13440,8 +13495,8 @@
       "ja",
       "a",
       "(I)Z",
-      "shouldSendAccountPassword",
-      "Source-purpose review: Returns the account-state flag that controls password inclusion in the request."
+      "shouldSendAccountEmail",
+      "Source-purpose review: Returns the flag that controls email inclusion in the account request."
     ],
     [
       "jc",
@@ -13813,6 +13868,216 @@
       "(III)I",
       "findOverlayOptionAt",
       "Source-purpose review: Checks the pointer position against the laid-out overlay choice bounds."
+    ],
+    [
+      "rf",
+      "a",
+      "(II)I",
+      "signum",
+      "Source-purpose review: Returns the sign of the supplied integer."
+    ],
+    [
+      "rf",
+      "a",
+      "(I)I",
+      "getReconnectInputThreshold",
+      "Source-purpose review: Reads the configured threshold compared with the keyboard snapshot count before reconnect."
+    ],
+    [
+      "ri",
+      "a",
+      "(ZZLkb;BI)V",
+      "sendLoginHandshakePacket",
+      "Source-purpose review: Writes the credential payload and client login data and flushes the resulting handshake packet."
+    ],
+    [
+      "si",
+      "e",
+      "(B)V",
+      "resetAccountServiceRetryState",
+      "Source-purpose review: Clears the account service retry and result counters."
+    ],
+    [
+      "si",
+      "a",
+      "(BLjava/lang/CharSequence;)I",
+      "parseDecimalInteger",
+      "Source-purpose review: Parses the input as a signed decimal integer."
+    ],
+    [
+      "t",
+      "b",
+      "(I)Lik;",
+      "getDefaultTextRenderer",
+      "Source-purpose review: Lazily constructs the default text renderer and returns the shared instance."
+    ],
+    [
+      "te",
+      "a",
+      "(Ljava/lang/String;JLjava/applet/Applet;Ljava/lang/String;I)V",
+      "writeBrowserCookie",
+      "Source-purpose review: Builds the browser cookie from the supplied name, value and expiry and writes it through the applet."
+    ],
+    [
+      "tf",
+      "a",
+      "(B)Z",
+      "isAccountEmailUpdatesEnabled",
+      "Source-purpose review: Returns the selected preference for account email updates."
+    ],
+    [
+      "ti",
+      "a",
+      "(B)[Ljb;",
+      "buildDecodedIndexedSprites",
+      "Source-purpose review: Creates each indexed sprite with its decoded pixels and palette and releases the shared sheet buffers."
+    ],
+    [
+      "tj",
+      "c",
+      "(I)V",
+      "reopenLoginWithAccountEmail",
+      "Source-purpose review: Reopens the login form prefilled with the email from account creation."
+    ],
+    [
+      "ua",
+      "a",
+      "(Ljava/lang/String;I)Lla;",
+      "getOrRefreshEmailValidation",
+      "Source-purpose review: Returns the email validation state, replacing it when a completed check belongs to an older email value."
+    ],
+    [
+      "uf",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;Z)V",
+      "startLoginWithAccountDetails",
+      "Source-purpose review: Stores the login identifier and password and opens the login flow."
+    ],
+    [
+      "ug",
+      "a",
+      "(B)V",
+      "clearMeshFaceBucketCounts",
+      "Source-purpose review: Clears the counts and traversal state used by mesh face bucketing."
+    ],
+    [
+      "uk",
+      "a",
+      "(IIILab;IBIILjava/lang/String;)V",
+      "initializeArchiveServices",
+      "Source-purpose review: Initializes the archive connection state and starts its update service."
+    ],
+    [
+      "uk",
+      "a",
+      "(ILsh;II)Ljb;",
+      "loadFirstIndexedSpriteById",
+      "Source-purpose review: Loads the indexed sprite sheet and returns its first decoded sprite."
+    ],
+    [
+      "uk",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;ILsh;)[Ldb;",
+      "loadBitmapSpriteFramesByName",
+      "Source-purpose review: Looks up named group and file IDs and loads their bitmap sprite frames."
+    ],
+    [
+      "uk",
+      "g",
+      "(Z)V",
+      "sendReadyReflectionCheckReplies",
+      "Source-purpose review: Wraps each ready client check reply in an outgoing packet with its length."
+    ],
+    [
+      "va",
+      "a",
+      "(CZ)I",
+      "getKeyCharacterCode",
+      "Source-purpose review: Converts the key character to its logged integer code or returns the no-character marker."
+    ],
+    [
+      "vc",
+      "a",
+      "(IIIII)V",
+      "setOverlayLayoutMetrics",
+      "Source-purpose review: Stores padding and font metrics used to place overlay choices."
+    ],
+    [
+      "ve",
+      "a",
+      "(Ljava/lang/String;BZZLjava/lang/String;I)I",
+      "pollGameLoginHandshake",
+      "Source-purpose review: Advances connection, credentials and game login responses and reports the current handshake result."
+    ],
+    [
+      "ve",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getAccountEmailInput",
+      "Source-purpose review: Selects the email from account creation, the account email validation input or the retained login identifier."
+    ],
+    [
+      "vg",
+      "a",
+      "(ZLjava/applet/Applet;)V",
+      "updateBrowserNavigationLinks",
+      "Source-purpose review: Updates the surrounding website links using the applet’s navigation context."
+    ],
+    [
+      "vg",
+      "a",
+      "(I)V",
+      "showAccountProgressDialog",
+      "Source-purpose review: Closes active dialogs and opens the shared progress dialog."
+    ],
+    [
+      "vl",
+      "b",
+      "(I)J",
+      "getMillisSinceInboundActivity",
+      "Source-purpose review: Subtracts the last receive timestamp from the corrected current time."
+    ],
+    [
+      "wb",
+      "b",
+      "(B)V",
+      "finishAccountConnectionAttempt",
+      "Source-purpose review: Clears the account connection attempt and updates the dialog for the resulting state."
+    ],
+    [
+      "wb",
+      "a",
+      "(IIIII)[Ldb;",
+      "buildSolidNineSliceFrame",
+      "Source-purpose review: Uses two solid border colors and an optional solid center for the frame sprites."
+    ],
+    [
+      "wc",
+      "a",
+      "(Ljava/math/BigInteger;Lwf;Ljava/math/BigInteger;BLwf;)V",
+      "writeEncryptedBuffer",
+      "Source-purpose review: Encrypts the written bytes of the source buffer into the destination packet buffer."
+    ],
+    [
+      "we",
+      "a",
+      "(BZ)V",
+      "drawAccountDialogLayers",
+      "Source-purpose review: Draws the layers managed by the account dialog controller."
+    ],
+    [
+      "wf",
+      "a",
+      "(Lsh;Ljava/lang/String;ZLjava/lang/String;)[Ljb;",
+      "loadIndexedSpriteFramesByName",
+      "Source-purpose review: Resolves the named archive group and file and returns their indexed frames."
+    ],
+    [
+      "wg",
+      "b",
+      "(I)I",
+      "getAccountBooleanReplySize",
+      "Source-purpose review: Returns the one-byte size used to read the account boolean result."
     ]
   ],
   "fields": [
