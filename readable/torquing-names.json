@@ -1314,6 +1314,41 @@
       "jo",
       "RankingRequestWriter",
       "Writes the ranking request’s ID and limit into the outgoing packet buffer."
+    ],
+    [
+      "a",
+      "ClippedEllipseRasterizer",
+      "Rasterizes ellipse spans into the shape target with clipping against the shared bounds."
+    ],
+    [
+      "r",
+      "RasterStateSupport",
+      "Restores the saved raster state and supplies the in-bounds circle primitive used by shape drawing."
+    ],
+    [
+      "oh",
+      "ShapeLineRasterizer",
+      "Draws connected shape outlines with a Bresenham-style scan and helpers for axis-aligned lines."
+    ],
+    [
+      "qd",
+      "ShapeRasterState",
+      "Holds the destination row array bound by vector-shape rendering and shared by the line and area primitives."
+    ],
+    [
+      "qh",
+      "CubicCurveRasterizer",
+      "Dispatches cubic shape drawing to the clipped or in-bounds path based on its control points."
+    ],
+    [
+      "io",
+      "PasswordFieldRenderer",
+      "Provides masked display text to the text field painter while retaining the actual input in the widget."
+    ],
+    [
+      "rh",
+      "NineSliceSpriteSupport",
+      "Draws themed frames using their four corners, edges, and tiled center."
     ]
   ],
   "methods": [
@@ -14833,6 +14868,237 @@
       "(Ljava/net/URL;Ljava/applet/Applet;B)Ljava/net/URL;",
       "applyAppletSessionSettingsToUrl",
       "Source-purpose review: Adds the session and settings values when they differ from those supplied by the applet."
+    ],
+    [
+      "a",
+      "a",
+      "(IIIBII)V",
+      "fillClippedEllipse",
+      "Source-purpose review: Computes symmetric ellipse spans, clamps them against the shape clip bounds and writes each visible row."
+    ],
+    [
+      "r",
+      "a",
+      "(IIIII)V",
+      "fillUnclippedCircle",
+      "Source-purpose review: Fills symmetric spans around the center using the integer midpoint circle algorithm."
+    ],
+    [
+      "qo",
+      "a",
+      "(IIIBI)V",
+      "fillShapeCircle",
+      "Source-purpose review: Chooses the clipped or fast in-bounds circle routine according to its bounding rectangle."
+    ],
+    [
+      "wh",
+      "a",
+      "(IIIIII)V",
+      "fillUnclippedEllipse",
+      "Source-purpose review: Fills symmetric ellipse spans into the shape raster after the caller has checked the bounds."
+    ],
+    [
+      "ii",
+      "a",
+      "(IIIIIIII)V",
+      "fillBorderedShapeRectangle",
+      "Source-purpose review: Chooses between direct and clipped drawing of a rectangle with a separate border color."
+    ],
+    [
+      "ji",
+      "a",
+      "(IIIIIIII)V",
+      "fillClippedBorderedRectangle",
+      "Source-purpose review: Clamps outer and inner bounds, then draws the border and interior as successive spans."
+    ],
+    [
+      "qm",
+      "a",
+      "(IBIIIIII)V",
+      "fillUnclippedBorderedRectangle",
+      "Source-purpose review: Fills complete border rows and writes both side borders and the interior on remaining rows."
+    ],
+    [
+      "di",
+      "a",
+      "(IBI[II)V",
+      "fillShapeSpan",
+      "Source-purpose review: Fills a half-open horizontal span of the supplied row using an eight-pixel unrolled loop and a tail loop."
+    ],
+    [
+      "di",
+      "c",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared array and label during cleanup."
+    ],
+    [
+      "oh",
+      "a",
+      "(IIIBII)V",
+      "drawUnclippedShapeLine",
+      "Source-purpose review: Draws the integer segment into the shape raster with a separate axis-aligned fast path."
+    ],
+    [
+      "wa",
+      "a",
+      "(IIZII)V",
+      "drawShapeVerticalLine",
+      "Source-purpose review: Writes the color at a fixed column across the supplied row range."
+    ],
+    [
+      "rh",
+      "a",
+      "(BIIII)V",
+      "drawShapeHorizontalLine",
+      "Source-purpose review: Orders the endpoints and colors the span in one row."
+    ],
+    [
+      "df",
+      "a",
+      "(IIIIIIIIII)V",
+      "drawUnclippedCubicCurve",
+      "Source-purpose review: Evaluates the fixed-point cubic polynomial at successive parameter values and connects each pair of samples."
+    ],
+    [
+      "rh",
+      "a",
+      "(IIBII[Lt;)V",
+      "drawNineSliceSprites",
+      "Source-purpose review: Draws corners, edges, and a repeated center using the nine supplied sprites and restores the clip."
+    ],
+    [
+      "wa",
+      "a",
+      "(BIIIIIIII)[Lt;",
+      "buildBorderedNineSliceSprites",
+      "Source-purpose review: Constructs the nine pieces and paints the border and inset colors into the relevant edges and corners."
+    ],
+    [
+      "wf",
+      "a",
+      "(IIIIB)[Lt;",
+      "buildSolidNineSliceSprites",
+      "Source-purpose review: Uses solid-color sprites for the corners, edges, and center of the frame."
+    ],
+    [
+      "hj",
+      "a",
+      "(BII)Lt;",
+      "createSolidSquareSprite",
+      "Source-purpose review: Allocates a square sprite and fills every pixel with the supplied color."
+    ],
+    [
+      "hb",
+      "a",
+      "(IZLt;IIIII)V",
+      "expandSpriteOutline",
+      "Source-purpose review: Copies the sprite, expands the marked region around its edges and restores the saved raster state."
+    ],
+    [
+      "hm",
+      "a",
+      "(BIILt;)V",
+      "drawClippedDarkeningMask",
+      "Source-purpose review: Clips the sprite mask to the raster dimensions and darkens the destination where the mask is applied."
+    ],
+    [
+      "eq",
+      "a",
+      "(Lt;IIIIIIII)V",
+      "drawClippedAdditiveOutline",
+      "Source-purpose review: Draws offset additive passes with separate rectangular clips and restores the clip after each pass."
+    ],
+    [
+      "af",
+      "a",
+      "(Z)V",
+      "buildStartupLogoGlowSprite",
+      "Source-purpose review: Renders the logo into a scratch sprite, builds a blurred glow, and writes the logo image to its retained sprite."
+    ],
+    [
+      "nb",
+      "g",
+      "(B)V",
+      "initializeLogoRasterization",
+      "Source-purpose review: Initializes the triangle clip data and generates the intensity lookup table for the logo renderer."
+    ],
+    [
+      "so",
+      "b",
+      "(I)V",
+      "drawStartupLogoMeshes",
+      "Source-purpose review: Updates the animated logo transforms and projects and draws each logo mesh."
+    ],
+    [
+      "vb",
+      "a",
+      "(Lof;BZ[I[IZZ)V",
+      "projectMeshAndBucketFaces",
+      "Source-purpose review: Transforms and projects vertices through the supplied matrices, then dispatches the face bucketing pass."
+    ],
+    [
+      "vf",
+      "a",
+      "(Lof;IIZB)V",
+      "bucketVisibleFacesByDepth",
+      "Source-purpose review: Examines visible faces, groups them by depth, and prepares lists for the logo mesh renderer."
+    ],
+    [
+      "io",
+      "b",
+      "(B)V",
+      "clearMeshPriorityCounts",
+      "Source-purpose review: Resets the counts that the mesh pass uses to group faces by their priority values."
+    ],
+    [
+      "rg",
+      "a",
+      "(IILof;IBIII)V",
+      "drawLitMeshFaces",
+      "Source-purpose review: Traverses the prepared mesh faces and chooses a solid or interpolated triangle routine using their projected vertices and shading attributes."
+    ],
+    [
+      "te",
+      "a",
+      "(IIIIIIII)V",
+      "drawHalfAlphaFlatTriangle",
+      "Source-purpose review: Routes the three solid-color vertices to the clipped half-alpha rasterizer in height order."
+    ],
+    [
+      "tk",
+      "a",
+      "(IIIIII[IIB)V",
+      "rasterizeHalfAlphaFlatTriangle",
+      "Source-purpose review: Steps triangle edges over the visible rows and calls the half-blend span routine for each scan line."
+    ],
+    [
+      "th",
+      "a",
+      "(IIIIIIIIIIIIIIII)V",
+      "drawHalfAlphaGouraudTriangle",
+      "Source-purpose review: Routes the three vertices and their individual color components to the shaded half-alpha rasterizer."
+    ],
+    [
+      "ii",
+      "a",
+      "(Ljava/awt/Canvas;ZB)V",
+      "drawStartupScreen",
+      "Source-purpose review: Chooses the startup progress or logo display and presents the raster to the canvas."
+    ],
+    [
+      "io",
+      "a",
+      "([Lsm;I[B)Lvn;",
+      "buildTrimmedAlphaBitmapFont",
+      "Source-purpose review: Constructs glyph coverage data from indexed sprites and adjusts the font metrics for the trimmed glyph edges."
+    ],
+    [
+      "io",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the retained scratch array during teardown."
     ]
   ],
   "fields": [
