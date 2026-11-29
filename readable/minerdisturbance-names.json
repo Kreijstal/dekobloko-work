@@ -1034,6 +1034,51 @@
       "th",
       "MineHintHistory",
       "Tracks acknowledged hint IDs for each mine and serializes those flags as a bit table."
+    ],
+    [
+      "ab",
+      "CanvasSupport",
+      "Creates the AWT raster buffer and attaches input listeners to a canvas."
+    ],
+    [
+      "ac",
+      "NineSliceFrame",
+      "Stores the frame slices and draws them around a supplied rectangle."
+    ],
+    [
+      "ck",
+      "SpriteFrameLoader",
+      "Loads decoded sprite frames and can build an array with a solid center slice."
+    ],
+    [
+      "kk",
+      "DecodedSpriteFrames",
+      "Builds RGB and ARGB sprites from decoded palettes, pixel indices, and alpha planes."
+    ],
+    [
+      "md",
+      "NamedSpriteLoader",
+      "Resolves archive group and file names and loads the associated RGB or ARGB frames."
+    ],
+    [
+      "td",
+      "NamedRgbSpriteLoader",
+      "Loads palette-expanded RGB sprite frames by group and file name."
+    ],
+    [
+      "pb",
+      "SoftwareMesh",
+      "Stores the vertex coordinates and face data for software mesh rendering and computes coordinate bounds on demand."
+    ],
+    [
+      "pk",
+      "DisplaySupport",
+      "Selects fullscreen display modes, creates frames, and draws software-rendered interface pieces."
+    ],
+    [
+      "ki",
+      "AchievementQuery",
+      "Holds the returned achievement bit table and marks the pending query complete when a response arrives."
     ]
   ],
   "methods": [
@@ -12327,6 +12372,363 @@
       "(IILea;)V",
       "drawMinerLightingAndForeground",
       "Source-purpose review: Composites the miner lighting and foreground at the scrolled miner position, including oil and chilled-water effects."
+    ],
+    [
+      "cn",
+      "a",
+      "(IIILbj;)Z",
+      "decodeSpriteSheetFromArchive",
+      "Source-purpose review: Fetches the sprite sheet by group and file ID and decodes its bytes when available."
+    ],
+    [
+      "ec",
+      "a",
+      "(B)V",
+      "clearSpriteDecodeBuffers",
+      "Source-purpose review: Releases the temporary decoded palette, frame offsets, frame dimensions, and pixel indices."
+    ],
+    [
+      "md",
+      "a",
+      "(Ljava/lang/String;Lbj;ILjava/lang/String;)[Lea;",
+      "loadNamedRgbOrArgbSpriteFrames",
+      "Source-purpose review: Resolves the archive names and calls the loader that preserves a frame alpha plane when present."
+    ],
+    [
+      "ck",
+      "a",
+      "(IIILbj;)[Lea;",
+      "loadRgbOrArgbSpriteFramesById",
+      "Source-purpose review: Decodes the requested sprite sheet and expands its RGB and ARGB frames."
+    ],
+    [
+      "kk",
+      "a",
+      "(I)[Lea;",
+      "buildDecodedRgbOrArgbSpriteFrames",
+      "Source-purpose review: Converts indexed pixels to RGB and includes the per-pixel alpha byte for frames with an alpha plane."
+    ],
+    [
+      "td",
+      "a",
+      "(Ljava/lang/String;Lbj;Ljava/lang/String;B)[Lea;",
+      "loadNamedRgbSpriteFrames",
+      "Source-purpose review: Resolves the archive group and file names and loads frames using the RGB sprite builder."
+    ],
+    [
+      "ki",
+      "a",
+      "(ILbj;IB)[Lea;",
+      "loadRgbSpriteFramesById",
+      "Source-purpose review: Loads a sprite sheet by ID and expands its palette indices into RGB sprite frames."
+    ],
+    [
+      "pb",
+      "a",
+      "(Ljava/lang/String;Lbj;Ljava/lang/String;B)Lln;",
+      "loadNamedIndexedSprite",
+      "Source-purpose review: Resolves archive names and loads the first frame with its palette indices intact."
+    ],
+    [
+      "ac",
+      "a",
+      "(ILbj;II)Lln;",
+      "loadFirstIndexedSpriteById",
+      "Source-purpose review: Decodes the requested sheet and builds its first indexed frame."
+    ],
+    [
+      "mk",
+      "a",
+      "(I)Lln;",
+      "buildFirstDecodedIndexedSprite",
+      "Source-purpose review: Builds the indexed sprite at frame zero and clears the decode buffers."
+    ],
+    [
+      "aa",
+      "a",
+      "(I)[Lln;",
+      "buildDecodedIndexedSpriteFrames",
+      "Source-purpose review: Builds all decoded frames using their indexed pixels and shared palette."
+    ],
+    [
+      "ek",
+      "a",
+      "(ILbj;II)[Lln;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Decodes a sprite sheet by archive IDs and builds the indexed frames."
+    ],
+    [
+      "oc",
+      "a",
+      "(Lbj;BLjava/lang/String;Ljava/lang/String;Lbj;)Lih;",
+      "loadNamedCoverageBitmapFont",
+      "Source-purpose review: Finds the requested glyph sprite group and loads the matching coverage font by ID."
+    ],
+    [
+      "pk",
+      "a",
+      "(ILbj;BILbj;)Lih;",
+      "loadCoverageBitmapFontById",
+      "Source-purpose review: Decodes the glyph sprite data and uses the font metrics from the corresponding archive entry."
+    ],
+    [
+      "tl",
+      "a",
+      "(Ljava/lang/String;Lbj;ILjava/lang/String;Lbj;)Lp;",
+      "loadNamedPalettedBitmapFont",
+      "Source-purpose review: Resolves the glyph archive names and loads the matching paletted bitmap font."
+    ],
+    [
+      "pj",
+      "a",
+      "(IILbj;ILbj;)Lp;",
+      "loadPalettedBitmapFontById",
+      "Source-purpose review: Decodes indexed glyph sprites and combines them with matching metrics to build the font."
+    ],
+    [
+      "rd",
+      "a",
+      "(Ljava/lang/String;ILbj;Lbj;Ljava/lang/String;)Lvm;",
+      "loadNamedBinaryBitmapFont",
+      "Source-purpose review: Resolves the sprite group and file names and loads the matching binary bitmap font."
+    ],
+    [
+      "dl",
+      "a",
+      "(Lbj;IIBLbj;)Lvm;",
+      "loadBinaryBitmapFontById",
+      "Source-purpose review: Decodes the glyph sprites and reads the font metrics to build the binary bitmap font."
+    ],
+    [
+      "g",
+      "a",
+      "(IIIIB[Lea;)V",
+      "drawNineSliceFrame",
+      "Source-purpose review: Draws the frame corners and clips the repeated edges and center to the destination rectangle."
+    ],
+    [
+      "ac",
+      "a",
+      "(IIIII)V",
+      "drawFrame",
+      "Source-purpose review: Draws the stored nine-slice frame at the requested location and dimensions."
+    ],
+    [
+      "aa",
+      "a",
+      "(ILac;IILac;I)V",
+      "configureNoticeFrameStyle",
+      "Source-purpose review: Stores the notice frame sprites and layout insets."
+    ],
+    [
+      "ck",
+      "a",
+      "(BI)[Lea;",
+      "createSolidCenterNineSlice",
+      "Source-purpose review: Creates a nine-slice array with a solid-colored center and empty borders."
+    ],
+    [
+      "hb",
+      "a",
+      "(III)Lea;",
+      "createSolidSquareSprite",
+      "Source-purpose review: Allocates a square sprite and fills its pixel array with a single color."
+    ],
+    [
+      "lc",
+      "a",
+      "(IIIIB)[Lea;",
+      "createSolidColorNineSlice",
+      "Source-purpose review: Builds nine-slice edges from the supplied colors and adds a center fill when specified."
+    ],
+    [
+      "gn",
+      "a",
+      "(IIIZ)[Lea;",
+      "createSinglePixelBorderNineSlice",
+      "Source-purpose review: Uses one-pixel edge sprites to build the configured border and center fill."
+    ],
+    [
+      "pk",
+      "a",
+      "(I[Lea;IZII)V",
+      "drawTintedHorizontalThreeSlice",
+      "Source-purpose review: Draws tinted end pieces and repeats the tinted middle sprites within a clipped strip."
+    ],
+    [
+      "ng",
+      "a",
+      "(IIIII)V",
+      "drawGradientBorder",
+      "Source-purpose review: Draws top and bottom edges and shades both vertical edges from dark to light."
+    ],
+    [
+      "qf",
+      "a",
+      "(IILln;III)V",
+      "drawIndexedSpriteWithHorizontalOpacityGradient",
+      "Source-purpose review: Draws indexed sprite pixels using an opacity that varies from left to right."
+    ],
+    [
+      "ab",
+      "a",
+      "(BILjava/awt/Component;I)Lci;",
+      "createComponentRasterBuffer",
+      "Source-purpose review: Creates the raster buffer for an AWT component and falls back to an image producer if necessary."
+    ],
+    [
+      "ab",
+      "a",
+      "(BLjava/awt/Canvas;)V",
+      "attachCanvasInputListeners",
+      "Source-purpose review: Attaches keyboard, mouse, and available wheel input listeners to the canvas."
+    ],
+    [
+      "ci",
+      "a",
+      "(Ljava/awt/Canvas;I)V",
+      "detachCanvasInputListeners",
+      "Source-purpose review: Detaches keyboard, mouse, and available wheel input listeners from the canvas."
+    ],
+    [
+      "m",
+      "c",
+      "(I)V",
+      "recreateGameCanvas",
+      "Source-purpose review: Replaces the previous game canvas in its host container, sizes it, and requests focus."
+    ],
+    [
+      "pk",
+      "a",
+      "(BIIILvf;I)Ljava/awt/Frame;",
+      "tryEnterFullscreenMode",
+      "Source-purpose review: Chooses a matching display mode and obtains the fullscreen AWT frame, disposing a failed frame."
+    ],
+    [
+      "pe",
+      "a",
+      "(BIIIILvf;)Ll;",
+      "createFullscreenFocusCanvas",
+      "Source-purpose review: Adds and focuses a new canvas in the selected fullscreen frame."
+    ],
+    [
+      "l",
+      "a",
+      "(ZLvf;)V",
+      "disposeFullscreenFrame",
+      "Source-purpose review: Exits fullscreen and disposes the frame owned by this canvas."
+    ],
+    [
+      "ng",
+      "a",
+      "(B)V",
+      "leaveFullscreenAndRestoreCanvasFocus",
+      "Source-purpose review: Detaches the fullscreen input listeners, closes that frame, restores windowed size, and focuses the game canvas."
+    ],
+    [
+      "pj",
+      "a",
+      "(ZB)V",
+      "requestFullscreenAndShowStatus",
+      "Source-purpose review: Attempts to enter fullscreen and passes the result to the fullscreen notice when it is enabled."
+    ],
+    [
+      "pe",
+      "a",
+      "(Lvf;IIBZLjava/awt/Component;Ldi;I)V",
+      "initializeGameAudioOutputs",
+      "Source-purpose review: Creates the game audio outputs and connects the music and sound effect streams."
+    ],
+    [
+      "tl",
+      "b",
+      "(B)V",
+      "disposeGameAudioOutputs",
+      "Source-purpose review: Disposes each game audio output when it exists."
+    ],
+    [
+      "ab",
+      "a",
+      "(I)V",
+      "clearFaceDepthBucketCounts",
+      "Source-purpose review: Clears the per-depth counts before faces are inserted into the bucket arrays."
+    ],
+    [
+      "pb",
+      "b",
+      "(I)V",
+      "invalidateBounds",
+      "Source-purpose review: Clears the cached mesh bounds flag after a vertex transformation."
+    ],
+    [
+      "pb",
+      "a",
+      "(Z)V",
+      "computeBoundsIfNeeded",
+      "Source-purpose review: Computes the per-axis minima and maxima when the mesh bounds are invalid."
+    ],
+    [
+      "pb",
+      "a",
+      "(IIII)V",
+      "translateVerticesFromIndex",
+      "Source-purpose review: Adds offsets to all three coordinates of each vertex from the supplied start index."
+    ],
+    [
+      "pb",
+      "a",
+      "(IIIIB)V",
+      "scaleVertices",
+      "Source-purpose review: Scales vertex coordinates independently by axis and invalidates the mesh bounds."
+    ],
+    [
+      "tm",
+      "a",
+      "(Lpb;I[I[IZZZ)V",
+      "projectMeshAndBucketFaces",
+      "Source-purpose review: Transforms and projects mesh vertices and sends the computed depth range for face bucketing."
+    ],
+    [
+      "ri",
+      "a",
+      "(ZIILpb;I)V",
+      "bucketVisibleMeshFacesByDepth",
+      "Source-purpose review: Clears the depth buckets and inserts visible mesh faces into depth-based buckets."
+    ],
+    [
+      "re",
+      "a",
+      "(I[B[III)V",
+      "groupBucketedFacesByPriority",
+      "Source-purpose review: Walks the depth buckets and places queued faces in groups by draw priority."
+    ],
+    [
+      "sl",
+      "a",
+      "(IIIILpb;III)V",
+      "drawLitMeshFaces",
+      "Source-purpose review: Draws already projected mesh faces in depth and priority order using computed lighting."
+    ],
+    [
+      "gk",
+      "b",
+      "(II)Lki;",
+      "requestAchievementFlags",
+      "Source-purpose review: Enqueues a holder for the achievement flags and sends the request."
+    ],
+    [
+      "ki",
+      "a",
+      "(I)V",
+      "handleAchievementResponse",
+      "Source-purpose review: Reads achievement flag replies or completes the pending achievement submission according to the response code."
+    ],
+    [
+      "dl",
+      "b",
+      "(B)Ljava/lang/String;",
+      "formatUnlockedAchievementBits",
+      "Source-purpose review: Formats the unlocked achievement bit table for the debug display."
     ]
   ],
   "fields": [
