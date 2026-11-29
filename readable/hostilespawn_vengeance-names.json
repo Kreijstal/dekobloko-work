@@ -1429,6 +1429,26 @@
       "aa",
       "BitWidthAndAppletSessionSupport",
       "Computes integer bit widths and resets the applet session before reloading."
+    ],
+    [
+      "j",
+      "MousePositionAndCp1252Input",
+      "Holds the sampled mouse X coordinate and checks and encodes CP1252 input characters."
+    ],
+    [
+      "hh",
+      "OverlayMenuAndArchiveSetup",
+      "Builds the overlay menu for the requested notice and sets up the archive network and client settings."
+    ],
+    [
+      "ki",
+      "StartupProgressAndStatusResources",
+      "Draws the startup progress bar on an AWT canvas and retains the shared startup font and status resources."
+    ],
+    [
+      "bi",
+      "InvalidFieldStatusAndEffectRendering",
+      "Owns the invalid-field marker and draws world effects using their projected positions, angles and fading sprites."
     ]
   ],
   "methods": [
@@ -15270,6 +15290,251 @@
       "(I)V",
       "drawFullscreenDialog",
       "Source-purpose review: Draws the fullscreen dialog frame and fills in its current contents."
+    ],
+    [
+      "jh",
+      "b",
+      "(II)V",
+      "resendPendingServerRequests",
+      "Source-purpose review: Walks the pending queue and resends each request using the supplied game opcode."
+    ],
+    [
+      "jh",
+      "a",
+      "(IILhm;)V",
+      "enqueueAchievementScoreLookup",
+      "Source-purpose review: Queues the supplied pending lookup and sends its request."
+    ],
+    [
+      "jh",
+      "a",
+      "(ILgb;)Z",
+      "tryLoadAllArchiveGroups",
+      "Source-purpose review: Checks whether the archive has loaded all its groups."
+    ],
+    [
+      "jh",
+      "g",
+      "(B)V",
+      "clearFullscreenStatusStatics",
+      "Source-purpose review: Clears retained sprites and the end-game label."
+    ],
+    [
+      "jh",
+      "a",
+      "(I[B)V",
+      "decodeIndexedSpriteSheet",
+      "Source-purpose review: Reads sprite metadata and palette information and decodes pixels into the shared staging arrays."
+    ],
+    [
+      "jh",
+      "a",
+      "(IBI[Ljb;I)V",
+      "playSoundSampleVariant",
+      "Source-purpose review: Selects a variant within the supplied sample range and plays it at the requested volume when sound effects are enabled."
+    ],
+    [
+      "jh",
+      "a",
+      "([Lbd;II)[Lbd;",
+      "trimSpriteArray",
+      "Source-purpose review: Returns the input sprites if they already have the required length, or copies the requested prefix."
+    ],
+    [
+      "jh",
+      "a",
+      "(BI)Ljava/lang/String;",
+      "formatMinutesAndSeconds",
+      "Source-purpose review: Formats a signed duration with minutes and zero-padded seconds."
+    ],
+    [
+      "jf",
+      "a",
+      "(II)V",
+      "unpackClampedTwoBitSettings",
+      "Source-purpose review: Extracts the three two-bit settings and clamps each one to its maximum supported value."
+    ],
+    [
+      "jf",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "printClientError",
+      "Source-purpose review: Replaces encoded newlines in a client error before printing it."
+    ],
+    [
+      "se",
+      "b",
+      "(I)V",
+      "recreateGameCanvas",
+      "Source-purpose review: Replaces the AWT canvas, attaches the focus listener and requests focus on the new canvas."
+    ],
+    [
+      "se",
+      "b",
+      "(Z)V",
+      "snapshotMouseInput",
+      "Source-purpose review: Under the mouse lock, copies current button and coordinate state and consumes the queued press."
+    ],
+    [
+      "se",
+      "c",
+      "(B)V",
+      "clearAppletStatics",
+      "Source-purpose review: Clears retained applet loading text and canvas references."
+    ],
+    [
+      "me",
+      "a",
+      "(ZI)Z",
+      "pollGameSocketConnection",
+      "Source-purpose review: Starts the socket request, waits for it to finish, then attaches the game socket and writes the handshake header."
+    ],
+    [
+      "me",
+      "b",
+      "(II)V",
+      "setGameCursor",
+      "Source-purpose review: Switches the game canvas cursor to the supplied sprite-based cursor or restores the default cursor."
+    ],
+    [
+      "cn",
+      "a",
+      "(ILvm;ILvm;)V",
+      "configureOverlayFontsAndLayout",
+      "Source-purpose review: Sets both shared fonts and updates the overlay geometry from their metrics."
+    ],
+    [
+      "cn",
+      "a",
+      "(ZB)V",
+      "enterFullscreenForNotice",
+      "Source-purpose review: Tries to open the fullscreen view and presents the notice for the selected mode or fallback."
+    ],
+    [
+      "g",
+      "a",
+      "(BI)V",
+      "setAccountUiAction",
+      "Source-purpose review: Stores the action to be consumed by the account screen input poller."
+    ],
+    [
+      "g",
+      "a",
+      "(IIBLfd;II)Ljava/awt/Frame;",
+      "tryEnterFullscreenFrame",
+      "Source-purpose review: Chooses a matching display mode, requests a fullscreen frame and exits it if setup fails."
+    ],
+    [
+      "hi",
+      "a",
+      "(ZB)V",
+      "drawAccountOverlay",
+      "Source-purpose review: Forwards the active account overlay draw using the selected background mode."
+    ],
+    [
+      "jn",
+      "l",
+      "(I)V",
+      "stopMusicTrack",
+      "Source-purpose review: Requests playback with no track to stop the current music."
+    ],
+    [
+      "jn",
+      "k",
+      "(I)V",
+      "clearAlphaWidgetStatics",
+      "Source-purpose review: Clears the retained text, font, lists and effect arrays."
+    ],
+    [
+      "jn",
+      "a",
+      "([IIIII)V",
+      "blendHalfRgbSpan",
+      "Source-purpose review: Adds the supplied color to half of each destination pixel for the requested span."
+    ],
+    [
+      "jn",
+      "e",
+      "(B)Z",
+      "pollKeyboardEvent",
+      "Source-purpose review: Reads the next queued key code and character under the keyboard lock."
+    ],
+    [
+      "kb",
+      "a",
+      "(IIILvh;)V",
+      "configureFullscreenDialogFrame",
+      "Source-purpose review: Stores the frame sprites and horizontal and vertical margins for the fullscreen dialog."
+    ],
+    [
+      "kb",
+      "a",
+      "(IIIILjava/lang/String;Lvm;I)V",
+      "drawFixedAdvanceText",
+      "Source-purpose review: Draws characters left to right using the fixed advance in the supplied font."
+    ],
+    [
+      "kb",
+      "b",
+      "(B)V",
+      "finishDialogAnimations",
+      "Source-purpose review: Finishes pending dialog animations and resets the tooltip state."
+    ],
+    [
+      "kb",
+      "a",
+      "(Lpg;[IB)Lpg;",
+      "copyIndexedSpriteWithPalette",
+      "Source-purpose review: Creates another sprite with the same geometry and indices but the supplied palette."
+    ],
+    [
+      "pe",
+      "p",
+      "(I)[Lfa;",
+      "listRememberedLoginMethods",
+      "Source-purpose review: Returns the supported values for the remembered login method cookie."
+    ],
+    [
+      "te",
+      "a",
+      "(Z)V",
+      "drawAgreementBackground",
+      "Source-purpose review: Draws the shared background sprite before the registration agreement and menu text."
+    ],
+    [
+      "wb",
+      "a",
+      "(IZLjava/lang/String;)I",
+      "measureMenuTextWidth",
+      "Source-purpose review: Measures the supplied text with the selected menu font."
+    ],
+    [
+      "wc",
+      "a",
+      "(III)V",
+      "setOverlayAnchor",
+      "Source-purpose review: Stores the shared horizontal and vertical overlay anchor."
+    ],
+    [
+      "hh",
+      "a",
+      "(IIZ)V",
+      "showOverlayMenu",
+      "Source-purpose review: Builds the overlay choices and title for the requested screen and updates its layout."
+    ],
+    [
+      "hh",
+      "a",
+      "(IILfd;ILjava/lang/String;IIII)V",
+      "initializeArchiveServices",
+      "Source-purpose review: Forwards applet configuration to initialize the network archive services."
+    ],
+    [
+      "uk",
+      "a",
+      "(I)Z",
+      "hasStartupIntroFinished",
+      "Source-purpose review: Checks the startup logo timer against the frame when the intro finishes."
     ]
   ],
   "fields": [
