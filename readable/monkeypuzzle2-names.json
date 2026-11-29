@@ -729,6 +729,111 @@
       "ub",
       "RasterBufferAndIntroSupport",
       "Creates a component raster buffer with a fallback and exposes the intro animation completion test."
+    ],
+    [
+      "b",
+      "CacheValueEntry",
+      "A weighted cache node that exposes its value and reports the reference kind."
+    ],
+    [
+      "bk",
+      "PendingIntegerArrayRead",
+      "A queued query whose reply is accumulated into the integer array."
+    ],
+    [
+      "cd",
+      "RememberedLoginMethod",
+      "Wraps the login method token saved with the applet session."
+    ],
+    [
+      "d",
+      "HighscoreSubmission",
+      "Carries the queued selectors, score fields and optional extra values for a highscore submission."
+    ],
+    [
+      "de",
+      "HighscoreTableRequest",
+      "A queued highscore query holding separate player-name, identifier, and score tables."
+    ],
+    [
+      "f",
+      "AccountIdCredentials",
+      "Holds a numeric account identifier and the accompanying login text and writes them to the login packet."
+    ],
+    [
+      "fk",
+      "LoginCredentialKind",
+      "A tagged credential kind whose integer is written before the credential payload."
+    ],
+    [
+      "gd",
+      "IntegerRecordResponseSupport",
+      "Handles integer read replies and queue acknowledgements, and stores the separate client seed field."
+    ],
+    [
+      "hb",
+      "GamePacketBuffer",
+      "Extends the byte buffer with ciphered opcodes and bit-level access."
+    ],
+    [
+      "hl",
+      "ChatMessage",
+      "Stores decoded chat message text and metadata and supplies the chat history retention priority."
+    ],
+    [
+      "i",
+      "ReflectionCheckRequest",
+      "Holds the fields and method lookup results and argument bytes for a queued reflection check."
+    ],
+    [
+      "ib",
+      "GameConnectionPhase",
+      "An identity-based phase marker that can test whether the connection is ready for game packets or its login reply."
+    ],
+    [
+      "kc",
+      "LoginCredentials",
+      "Defines how a credential kind and its payload are supplied to the login request builder."
+    ],
+    [
+      "la",
+      "StrongCacheValueEntry",
+      "Keeps a direct reference to its cached value and reports that the entry is a strong reference."
+    ],
+    [
+      "m",
+      "PlayerStatsRequest",
+      "A queued player statistics request selected by the reply identifier."
+    ],
+    [
+      "nh",
+      "DelayedIncomingPacket",
+      "Stores the opcode, payload and due time for deferred processing of an incoming packet."
+    ],
+    [
+      "od",
+      "AlternateAccountIdCredentials",
+      "Uses the account-ID payload format with a different login credential kind."
+    ],
+    [
+      "pi",
+      "QuickChatPhraseDefinition",
+      "Stores the text fragments and parameter configuration decoded for a quick chat phrase."
+    ],
+    [
+      "rc",
+      "TextAccountCredentials",
+      "Supplies the two textual fields of the login credential payload."
+    ],
+    [
+      "vl",
+      "PendingGameProgressWrite",
+      "Stores the selectors and four integer values sent in the progress write packet."
+    ],
+    [
+      "wf",
+      "PendingIntegerRecordWrite",
+      "Carries the integer record operation matched by its selector and signed-smart key."
     ]
   ],
   "methods": [
@@ -9306,6 +9411,559 @@
       "(BILad;I)[Lle;",
       "loadRgbSpriteFramesById",
       "Source-purpose review: Decodes the sheet by archive IDs and builds the RGB sprite frames."
+    ],
+    [
+      "al",
+      "a",
+      "(BI)V",
+      "flushGamePackets",
+      "Source-purpose review: Sends queued game packets and writes a keepalive opcode when the connected socket has been idle."
+    ],
+    [
+      "b",
+      "e",
+      "(I)V",
+      "clearCacheSupportReferences",
+      "Source-purpose review: Releases the static frame, scratch array and music reference of the cache node owner."
+    ],
+    [
+      "b",
+      "a",
+      "([IZ[IZLsj;BZ)V",
+      "projectMeshAndQueueFaces",
+      "Source-purpose review: Projects mesh vertices using the supplied matrix and queues visible faces by depth."
+    ],
+    [
+      "b",
+      "a",
+      "(II)V",
+      "pollAccountDialogInput",
+      "Source-purpose review: Runs the account dialog input poll for its side effects."
+    ],
+    [
+      "b",
+      "a",
+      "(B)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Declares the cached value accessor called by the weighted cache."
+    ],
+    [
+      "b",
+      "b",
+      "(B)Z",
+      "isSoftReference",
+      "Source-purpose review: Declares the reference-kind check used by the cache to promote soft entries to strong entries."
+    ],
+    [
+      "b",
+      "a",
+      "(ZIZIB)Lad;",
+      "openStartupResourceArchive",
+      "Source-purpose review: Passes the archive ID and cache options to the resource archive factory."
+    ],
+    [
+      "b",
+      "a",
+      "(IILad;I)[Lai;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Decodes the sprite sheet by archive IDs and builds its indexed frames."
+    ],
+    [
+      "bd",
+      "a",
+      "(B)V",
+      "clearLoginDialogReferences",
+      "Source-purpose review: Releases the static login dialog and message references."
+    ],
+    [
+      "bd",
+      "a",
+      "(I)Z",
+      "hasLoginOrGameSocket",
+      "Source-purpose review: Requires a live socket and a phase ready for a login reply or normal game traffic."
+    ],
+    [
+      "bk",
+      "a",
+      "(Z)La;",
+      "getSharedDialogLabelStyle",
+      "Source-purpose review: Lazily constructs and returns the shared text style used by the dialog label."
+    ],
+    [
+      "cd",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "matchesLoginMethod",
+      "Source-purpose review: Compares the cookie value with the stored method token."
+    ],
+    [
+      "cd",
+      "b",
+      "(I)V",
+      "pollClientDialogInput",
+      "Source-purpose review: Processes pointer and keyboard events for the client dialog and handles the device-window path."
+    ],
+    [
+      "cd",
+      "a",
+      "(I)V",
+      "resetAccountFlowState",
+      "Source-purpose review: Clears account-flow flags, resets the queued dialog action and restores the default options."
+    ],
+    [
+      "cd",
+      "a",
+      "(Lhl;B)V",
+      "appendUniqueChatMessage",
+      "Source-purpose review: Skips a duplicate chat message before adding the message to history."
+    ],
+    [
+      "d",
+      "a",
+      "(II)V",
+      "resendPendingProgressWrites",
+      "Source-purpose review: Replays both forms of pending progress writes in their queues."
+    ],
+    [
+      "db",
+      "a",
+      "(I)V",
+      "snapshotPointerInput",
+      "Source-purpose review: Copies the live pointer event fields under the input lock and consumes the event flag."
+    ],
+    [
+      "db",
+      "a",
+      "(Z)V",
+      "handleConnectionResultDialog",
+      "Source-purpose review: Updates the login dialog state and selects the connection result message."
+    ],
+    [
+      "db",
+      "a",
+      "(II)V",
+      "resendPendingHighscoreRequests",
+      "Source-purpose review: Replays both pending highscore submissions and table queries."
+    ],
+    [
+      "e",
+      "a",
+      "(ZIIB)Z",
+      "rankingEntryPrecedes",
+      "Source-purpose review: Compares two ranking rows under the selected ordering and breaks ties using their score values."
+    ],
+    [
+      "ei",
+      "b",
+      "(I)V",
+      "flushReflectionCheckReplies",
+      "Source-purpose review: Writes ready reflection check replies to the outgoing packet buffer and backpatches the packet lengths."
+    ],
+    [
+      "f",
+      "a",
+      "(IB)V",
+      "drawBackgroundTileReveal",
+      "Source-purpose review: Reveals background sprite tiles whose thresholds have been reached."
+    ],
+    [
+      "f",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "matchesLocalDisplayName",
+      "Source-purpose review: Normalizes the supplied name and compares it to the cached local name."
+    ],
+    [
+      "f",
+      "a",
+      "(Z)Lfk;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the account-ID credential kind."
+    ],
+    [
+      "f",
+      "b",
+      "(B)V",
+      "clearAccountIdSupportReferences",
+      "Source-purpose review: Releases static login and widget support references."
+    ],
+    [
+      "f",
+      "a",
+      "(II)V",
+      "writeProgressMarker",
+      "Source-purpose review: Writes the short progress operation with its fixed subtype selectors."
+    ],
+    [
+      "f",
+      "a",
+      "(ILgk;)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the numeric account ID and the accompanying credential string."
+    ],
+    [
+      "gd",
+      "b",
+      "(I)V",
+      "storeReceivedClientSeed",
+      "Source-purpose review: Writes 24 bytes from the incoming buffer to the local seed file and advances the cursor."
+    ],
+    [
+      "gd",
+      "a",
+      "(B)V",
+      "handleIntegerRecordResponse",
+      "Source-purpose review: Reads integer arrays or matches and removes the acknowledged pending record write."
+    ],
+    [
+      "gh",
+      "a",
+      "(Z)Z",
+      "loadArchiveMasterIndex",
+      "Source-purpose review: Advances loading of the resource archive master index."
+    ],
+    [
+      "hb",
+      "b",
+      "(ZI)V",
+      "writeCipheredByte",
+      "Source-purpose review: Adds the next cipher value to the supplied byte and advances the byte cursor."
+    ],
+    [
+      "hb",
+      "a",
+      "([II)V",
+      "initializeCipher",
+      "Source-purpose review: Initializes the packet cipher with the supplied seed array."
+    ],
+    [
+      "hb",
+      "p",
+      "(I)V",
+      "beginBitAccess",
+      "Source-purpose review: Sets the bit cursor to the current byte cursor converted to bits."
+    ],
+    [
+      "hb",
+      "a",
+      "(IIIIII)V",
+      "appendRankingRow",
+      "Source-purpose review: Appends the row fields and computes the derived ratio used by the ranking comparator."
+    ],
+    [
+      "hb",
+      "r",
+      "(I)I",
+      "readCipheredByte",
+      "Source-purpose review: Removes the next cipher value from the input byte and returns its unsigned value."
+    ],
+    [
+      "hb",
+      "a",
+      "(Z)I",
+      "countMarkedTutorialHints",
+      "Source-purpose review: Counts the set flags for the five tutorial hints."
+    ],
+    [
+      "hb",
+      "d",
+      "(B)V",
+      "clearPacketSupportReferences",
+      "Source-purpose review: Releases the static arrays declared by the packet buffer."
+    ],
+    [
+      "hb",
+      "a",
+      "(BII[B)V",
+      "readCipheredBytes",
+      "Source-purpose review: Reads and deciphers the requested range into the supplied destination array."
+    ],
+    [
+      "hb",
+      "q",
+      "(I)V",
+      "endBitAccess",
+      "Source-purpose review: Rounds the bit cursor up to the next byte boundary and stores the byte cursor."
+    ],
+    [
+      "hb",
+      "b",
+      "(BI)V",
+      "sortAndLimitRankingRows",
+      "Source-purpose review: Sorts two ranking order ranges and retains at most the requested number of rows."
+    ],
+    [
+      "hb",
+      "a",
+      "(ILaj;Laj;)I",
+      "pollAccountDetailsValidation",
+      "Source-purpose review: Polls the account validation request for the two supplied form values."
+    ],
+    [
+      "hb",
+      "f",
+      "(II)I",
+      "readBits",
+      "Source-purpose review: Extracts the requested number of bits across byte boundaries."
+    ],
+    [
+      "hb",
+      "b",
+      "(IZ)V",
+      "drawDimmedAccountDialogBackdrop",
+      "Source-purpose review: Draws the account dialog with the dimmed raster backdrop enabled."
+    ],
+    [
+      "hl",
+      "a",
+      "(I)I",
+      "getChatMessageRetentionPriority",
+      "Source-purpose review: Classifies an item into the retention priorities used when the chat history fills."
+    ],
+    [
+      "ia",
+      "a",
+      "(ILjava/lang/String;)Lh;",
+      "createAvailabilityQuery",
+      "Source-purpose review: Creates the result holder for the selected account name query."
+    ],
+    [
+      "ib",
+      "b",
+      "(I)Z",
+      "canReadLoginReplyOrGamePackets",
+      "Source-purpose review: Tests the set of phase markers for which the socket can serve a login reply or game packets."
+    ],
+    [
+      "kc",
+      "a",
+      "(ILgk;)V",
+      "writeCredentials",
+      "Source-purpose review: Declares how each credential variant writes its payload to the packet buffer."
+    ],
+    [
+      "kc",
+      "a",
+      "(B)V",
+      "applyQueuedKeyboardChanges",
+      "Source-purpose review: Updates the per-frame keyboard state from the queued key changes and advances the idle count."
+    ],
+    [
+      "kc",
+      "a",
+      "(Z)Lfk;",
+      "getCredentialKind",
+      "Source-purpose review: Declares the credential kind used as the login operation selector."
+    ],
+    [
+      "la",
+      "b",
+      "(B)Z",
+      "isSoftReference",
+      "Source-purpose review: Returns false because this entry stores a strong reference."
+    ],
+    [
+      "la",
+      "a",
+      "(B)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Returns the strongly referenced cached value."
+    ],
+    [
+      "lc",
+      "a",
+      "(Lad;ZLad;ILad;)V",
+      "initializeAccountInterface",
+      "Source-purpose review: Initializes the name query state and loads the shared account interface resources."
+    ],
+    [
+      "ll",
+      "a",
+      "(B)V",
+      "clearAppletAndTextSupportReferences",
+      "Source-purpose review: Releases the embedding applet and the static array."
+    ],
+    [
+      "ll",
+      "a",
+      "(BZZ)V",
+      "showLoginDialogWithOptions",
+      "Source-purpose review: Opens the login dialog with its two caller-supplied options."
+    ],
+    [
+      "m",
+      "a",
+      "(B)V",
+      "handlePlayerStatsResponse",
+      "Source-purpose review: Matches the response to its queued request and reads the score rows."
+    ],
+    [
+      "nf",
+      "a",
+      "(ILhb;)V",
+      "writeReflectionCheckReply",
+      "Source-purpose review: Writes the completed check results and checksum into the reply buffer."
+    ],
+    [
+      "nf",
+      "a",
+      "(ZLhb;I[S)[S",
+      "readPackedShortArray",
+      "Source-purpose review: Reads a bit-packed array of short values and reuses the supplied array when it fits."
+    ],
+    [
+      "od",
+      "b",
+      "(I)Lle;",
+      "buildFirstDecodedRgbSprite",
+      "Source-purpose review: Expands the first indexed frame into an RGB sprite."
+    ],
+    [
+      "od",
+      "a",
+      "(Z)Lfk;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the alternate credential kind used with the numeric account-ID payload."
+    ],
+    [
+      "pi",
+      "a",
+      "(Lgk;Z)V",
+      "decode",
+      "Source-purpose review: Reads the tagged phrase fields up to the zero terminator."
+    ],
+    [
+      "pi",
+      "a",
+      "(Lgk;II)V",
+      "decodePhraseField",
+      "Source-purpose review: Decodes the tagged phrase data, including its response IDs and parameter configuration."
+    ],
+    [
+      "pi",
+      "e",
+      "(I)V",
+      "markResponseIdsAsGlobal",
+      "Source-purpose review: Sets the namespace bit in each response ID."
+    ],
+    [
+      "pi",
+      "b",
+      "(B)Ljava/lang/String;",
+      "getPhrasePreviewText",
+      "Source-purpose review: Joins the text fragments with visible placeholders between them."
+    ],
+    [
+      "pj",
+      "a",
+      "(ILd;Z)V",
+      "writeHighscoreSubmission",
+      "Source-purpose review: Writes the highscore submission fields and backpatches the packet length."
+    ],
+    [
+      "qh",
+      "a",
+      "(IZ)V",
+      "queueAccountDialogAction",
+      "Source-purpose review: Stores the action code consumed by the account dialog poll."
+    ],
+    [
+      "qh",
+      "a",
+      "(ILaj;IZLaj;ILjava/lang/String;)I",
+      "pollAccountDetailsOrRegistration",
+      "Source-purpose review: Advances either details validation or registration according to the supplied request fields."
+    ],
+    [
+      "qh",
+      "a",
+      "(Lhl;I)V",
+      "appendBoundedChatHistory",
+      "Source-purpose review: Adds a chat message and enforces per-priority retention limits."
+    ],
+    [
+      "qi",
+      "a",
+      "(ZI)V",
+      "resendPendingIntegerRecordOperations",
+      "Source-purpose review: Replays pending writes and reads for integer records."
+    ],
+    [
+      "rc",
+      "a",
+      "(Z)Lfk;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the credential kind for the two textual fields."
+    ],
+    [
+      "rc",
+      "a",
+      "(ILgk;)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the textual login identifier and accompanying credential string."
+    ],
+    [
+      "si",
+      "a",
+      "(ZI)Lhl;",
+      "readChatMessage",
+      "Source-purpose review: Decodes incoming chat metadata and message content into a chat entry."
+    ],
+    [
+      "si",
+      "f",
+      "(I)[Lcd;",
+      "getRememberedLoginMethods",
+      "Source-purpose review: Returns the supported remembered login tokens."
+    ],
+    [
+      "sk",
+      "a",
+      "(Ljava/lang/String;JZZLjava/lang/String;)Lkc;",
+      "createLoginCredentials",
+      "Source-purpose review: Selects the two-text or numeric-ID credential variant from the supplied inputs."
+    ],
+    [
+      "sl",
+      "a",
+      "(IB)V",
+      "resendPendingPlayerStatsRequests",
+      "Source-purpose review: Replays every queued player statistics request."
+    ],
+    [
+      "ti",
+      "a",
+      "(ILde;ILd;)I",
+      "findSubmittedHighscoreRow",
+      "Source-purpose review: Finds the score table row that has the submission’s player identity and score fields."
+    ],
+    [
+      "w",
+      "a",
+      "(IILde;)V",
+      "writeHighscoreTableRequest",
+      "Source-purpose review: Writes the query identifier and the requested row and value counts."
+    ],
+    [
+      "w",
+      "a",
+      "(BIIIZII)V",
+      "sortRankingRowRange",
+      "Source-purpose review: Partially orders the ranking index range using the ranking comparator and its sort options."
+    ],
+    [
+      "wf",
+      "a",
+      "(I)J",
+      "getGameSocketIdleMillis",
+      "Source-purpose review: Returns elapsed time since the last received activity on the game socket."
+    ],
+    [
+      "wj",
+      "a",
+      "(ILwf;I)V",
+      "writeIntegerRecordUpdate",
+      "Source-purpose review: Writes a checksummed integer record update using the pending selector and key."
     ]
   ],
   "fields": [
