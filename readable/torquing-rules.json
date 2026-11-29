@@ -458,6 +458,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ce",
+      "originalName": "ce",
+      "to": "AccountConnectionPhase",
+      "evidence": "Identity-based markers distinguished by the login socket state machine and packet readiness checks.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:cg",
       "originalName": "cg",
       "to": "SynthesizedSoundEffect",
@@ -595,6 +602,13 @@
       "originalName": "ei",
       "to": "IntrusiveDeque",
       "evidence": "Sentinel-based deque of IntrusiveNode used by caches, the mixer and widgets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ej",
+      "originalName": "ej",
+      "to": "SphericalShadowCaster",
+      "evidence": "Projects a sphere defined by its center and radius into the terrain shadow mask.",
       "confidence": "reviewed"
     },
     {
@@ -836,6 +850,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:he",
+      "originalName": "he",
+      "to": "LoginMethod",
+      "evidence": "Retains the exact login-method string, including the username and email variants used by the login forms.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hh",
       "originalName": "hh",
       "to": "FullscreenNoticeType",
@@ -847,6 +868,13 @@
       "originalName": "hk",
       "to": "GameApplet",
       "evidence": "Abstract Applet implementing Runnable and focus/window listeners.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:hl",
+      "originalName": "hl",
+      "to": "LevelPhysicsIntegrator",
+      "evidence": "Samples terrain contacts and pose derivatives at integration stages to advance the rolling state.",
       "confidence": "reviewed"
     },
     {
@@ -1095,6 +1123,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:lm",
+      "originalName": "lm",
+      "to": "ShadowCasterShape",
+      "evidence": "Provides the shape comparison, point and triangle tests, and per-row projected coverage used by terrain shadow masks.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ln",
       "originalName": "ln",
       "to": "ModalDialogHost",
@@ -1281,6 +1316,13 @@
       "originalName": "pe",
       "to": "LoginPanel",
       "evidence": "Owns the login identifier and password fields and forwards submission from the form controls.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:pf",
+      "originalName": "pf",
+      "to": "PolygonShadowCaster",
+      "evidence": "Builds a shadow volume from the polygon plane and its edge planes and rasterizes their intersection.",
       "confidence": "reviewed"
     },
     {
@@ -2726,6 +2768,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bd.c(I)V",
+      "originalName": "c",
+      "to": "setContactIntegrationMode",
+      "evidence": "Source-purpose review: Updates the shared mode examined by the rolling pose integration loop.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:be.a()V",
       "originalName": "a",
       "to": "useRasterClip",
@@ -3181,6 +3230,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ce.a(I)Z",
+      "originalName": "a",
+      "to": "isLoginOrSessionPhase",
+      "evidence": "Source-purpose review: Matches the login response, account detail and connected session markers accepted by the socket guard.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cf.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -3325,6 +3381,13 @@
       "originalName": "b",
       "to": "requestRead",
       "evidence": "Source-purpose review: Creates and enqueues a disk-read request on the ordinary caller path. Preserve original per-game opcode/flag parameters,allocation/field-store/enqueue order,sign-extended key,guards,null returns,helper/recursive calls and diagnostic exceptions;do not discard parameters that callers often pass as constants. Owning body/abstract declaration and bound incoming contexts reviewed;preserve modifiers,descriptors,unselected leaves and all literal values.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cp.a(IIIII[[D[I)I",
+      "originalName": "a",
+      "to": "pivotConstraintTableau",
+      "evidence": "Source-purpose review: Scales the pivot row, eliminates its column from the other rows and returns the replaced basis index.",
       "confidence": "reviewed"
     },
     {
@@ -3500,6 +3563,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 4 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.a(I[D)V",
+      "originalName": "a",
+      "to": "clampAngularSpeed",
+      "evidence": "Source-purpose review: Limits the angular velocity magnitude by uniformly scaling the three angular components.",
       "confidence": "reviewed"
     },
     {
@@ -3832,6 +3902,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ee.a(Z[D[DDDI)V",
+      "originalName": "a",
+      "to": "assembleContactConstraintMatrices",
+      "evidence": "Source-purpose review: Normalizes per-contact force responses and builds the contact matrix and velocity terms used by the solver.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ee.b(I)[J",
+      "originalName": "b",
+      "to": "acquireShadowMaskRows",
+      "evidence": "Source-purpose review: Reuses and clears a pooled 64-row shadow mask when one is available, otherwise allocates one.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ef.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -3976,6 +4060,55 @@
       "originalName": "f",
       "to": "nextBackward",
       "evidence": "Read cursor before guard;int!=-24059 calls addFirst(byte-22,null) before endpoint test;sentinel clears cursor,nonempty advance previous. Complete collection constructor and all instance operations reviewed with exact node-link/cursor context. Preserve original argument widths/domains,overflow,guards,partial reads/writes,aliasing,call/allocation/exception order,modifiers and meaningful existing names. Identifier-only change;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a()Z",
+      "originalName": "a",
+      "to": "requiresTriangleShadowTest",
+      "evidence": "Source-purpose review: Allows the renderer to use vertex coverage to accept sphere-shadow candidates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a(II)J",
+      "originalName": "a",
+      "to": "rasterizeShadowRow",
+      "evidence": "Source-purpose review: Walks the projected row and sets the corresponding bit when the sample passes the sphere distance and forward tests.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a(III)I",
+      "originalName": "a",
+      "to": "classifyPointShadow",
+      "evidence": "Source-purpose review: Tests whether the point is inside the sphere projection in the light direction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a(IIIIIIIII)V",
+      "originalName": "a",
+      "to": "computeProjectedTriangleDistanceTerms",
+      "evidence": "Source-purpose review: Computes squared-distance coefficients from the three projected triangle vertices relative to the sphere.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a(IIIIIIIIIIII)Z",
+      "originalName": "a",
+      "to": "castsShadowOnTriangle",
+      "evidence": "Source-purpose review: Intersects the light ray with the triangle and checks projected distances to its edges when the intersection lies outside.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a(Llm;)Z",
+      "originalName": "a",
+      "to": "matchesShape",
+      "evidence": "Source-purpose review: Compares sphere centers and radii for a geometry-based shadow match.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a([I[I[II)V",
+      "originalName": "a",
+      "to": "prepareTriangleProjection",
+      "evidence": "Source-purpose review: Derives the forward-distance and projected sphere-distance coefficients from the triangle corners.",
       "confidence": "reviewed"
     },
     {
@@ -5211,6 +5344,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gm.a(Z[DID[DDZ[D[DZ)V",
+      "originalName": "a",
+      "to": "computeRollingPoseDerivative",
+      "evidence": "Source-purpose review: Computes quaternion and velocity derivatives, solves contact impulses, and applies angular response and optional brake damping.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gm.b(I)Ljava/lang/String;",
       "originalName": "b",
       "to": "getTooltipText",
@@ -5491,6 +5631,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:he.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the retained resource archive and preserves the guard call to the name check.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:he.a(IIIII)V",
       "originalName": "a",
       "to": "drawClippedDottedRectangle",
@@ -5505,10 +5652,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:he.a(Lhc;D[DID)Z",
+      "originalName": "a",
+      "to": "resolveInitialTerrainPenetration",
+      "evidence": "Source-purpose review: Collects level contacts, solves for separating displacements and applies positive displacements along the contact normals.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:he.a(Ljava/applet/Applet;Z)V",
       "originalName": "a",
       "to": "rememberLoginMethod",
       "evidence": "Source-purpose review: Writes the login method’s stored token to the remembered-method cookie.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:he.b(ILjava/lang/String;)Z",
+      "originalName": "b",
+      "to": "matchesLoginMethod",
+      "evidence": "Source-purpose review: Compares the supplied value against the stored login method string.",
       "confidence": "reviewed"
     },
     {
@@ -5530,6 +5691,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hj.a([D[DI[DDD[DZ[DI)I",
+      "originalName": "a",
+      "to": "computeContactForceResponse",
+      "evidence": "Source-purpose review: Classifies the contact and computes the linear and angular force response using the normal, tangential velocity and friction.",
       "confidence": "reviewed"
     },
     {
@@ -5628,6 +5796,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(D[DZIZZDDLhc;[D[D)[D",
+      "originalName": "a",
+      "to": "integrateRollingPose",
+      "evidence": "Source-purpose review: Advances the rolling pose by evaluating contact forces and derivatives over the time step, then clamps the resulting angular velocity.",
       "confidence": "reviewed"
     },
     {
@@ -6286,6 +6461,13 @@
       "originalName": "h",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 3 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.a(B[J)V",
+      "originalName": "a",
+      "to": "releaseShadowMaskRows",
+      "evidence": "Source-purpose review: Returns the mask rows through the bounded reusable node and array pool.",
       "confidence": "reviewed"
     },
     {
@@ -7080,6 +7262,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kp.a(DID[DLhc;)V",
+      "originalName": "a",
+      "to": "refreshLevelCollisionContacts",
+      "evidence": "Source-purpose review: Clears the previous contact scratch state and collects new contacts from the supplied pose and level.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:l.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -7514,10 +7703,59 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ll.a([[D[DB)[D",
+      "originalName": "a",
+      "to": "solveLinearComplementarity",
+      "evidence": "Source-purpose review: Pivots a complementarity tableau until the artificial variable leaves or the solver reaches a terminal failure.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ll.b(B)V",
       "originalName": "b",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 1 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lm.a()Z",
+      "originalName": "a",
+      "to": "requiresTriangleShadowTest",
+      "evidence": "Source-purpose review: Identifies shapes that require the full triangle test even when a vertex is already covered.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lm.a(II)J",
+      "originalName": "a",
+      "to": "rasterizeShadowRow",
+      "evidence": "Source-purpose review: Returns the packed shadow bits for the requested triangle sampling row.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lm.a(III)I",
+      "originalName": "a",
+      "to": "classifyPointShadow",
+      "evidence": "Source-purpose review: Returns the shape shadow coverage classification at a world-space point.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lm.a(IIIIIIIIIIII)Z",
+      "originalName": "a",
+      "to": "castsShadowOnTriangle",
+      "evidence": "Source-purpose review: Tests a world-space triangle and its normal for shadow casting by this shape.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lm.a(Llm;)Z",
+      "originalName": "a",
+      "to": "matchesShape",
+      "evidence": "Source-purpose review: Tests whether the shape represents the same shadow entry as the other shape.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lm.a([I[I[II)V",
+      "originalName": "a",
+      "to": "prepareTriangleProjection",
+      "evidence": "Source-purpose review: Prepares the triangle coordinates and sampling scale for shadow row rasterization.",
       "confidence": "reviewed"
     },
     {
@@ -9040,10 +9278,73 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pf.a()Z",
+      "originalName": "a",
+      "to": "requiresTriangleShadowTest",
+      "evidence": "Source-purpose review: Requires the full triangle test so the polygon surface can be excluded from its own shadow.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(B)Z",
+      "originalName": "a",
+      "to": "hasLoginOrSessionSocket",
+      "evidence": "Source-purpose review: Checks for a live account socket and a phase compatible with login or session packets.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pf.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(II)J",
+      "originalName": "a",
+      "to": "rasterizeShadowRow",
+      "evidence": "Source-purpose review: Steps the fixed-point samples along a triangle row and sets a bit when all planes accept the sample.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(III)I",
+      "originalName": "a",
+      "to": "classifyPointShadow",
+      "evidence": "Source-purpose review: Classifies a point as covered if all of the shadow volume planes accept it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(IIII)I",
+      "originalName": "a",
+      "to": "computePlaneMask",
+      "evidence": "Source-purpose review: Computes the bit mask of planes with positive signed distance to the point.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(IIIIIIIIIIII)Z",
+      "originalName": "a",
+      "to": "castsShadowOnTriangle",
+      "evidence": "Source-purpose review: Rejects nearly coplanar faces and tests the triangle vertices against the volume planes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(Llm;)Z",
+      "originalName": "a",
+      "to": "matchesShape",
+      "evidence": "Source-purpose review: Uses object identity to match the polygon shadow entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a([I[I[II)V",
+      "originalName": "a",
+      "to": "prepareTriangleProjection",
+      "evidence": "Source-purpose review: Stores the third triangle vertex, both edge deltas and the sample scale for row rasterization.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.b(IIII)I",
+      "originalName": "b",
+      "to": "computeScaledPlaneMask",
+      "evidence": "Source-purpose review: Tests a scaled point against the cached shadow-volume planes and accumulates their sign bits.",
       "confidence": "reviewed"
     },
     {
@@ -9653,6 +9954,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qm.a(ZIII[II)I",
+      "originalName": "a",
+      "to": "classifyPointAgainstPlane",
+      "evidence": "Source-purpose review: Returns the sign of the plane-normal dot product evaluated relative to a plane point.",
       "confidence": "reviewed"
     },
     {
@@ -12435,6 +12743,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wf.c(B)V",
+      "originalName": "c",
+      "to": "clearContactConstraintScratch",
+      "evidence": "Source-purpose review: Zeros the retained contact constraint and velocity arrays and resets the contact count.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wg.a(I)Lsk;",
       "originalName": "a",
       "to": "getFieldValidator",
@@ -12675,7 +12990,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "051a14153261e6e372bc328797e5c763a3ca74922c04b7c67dd0d55cc78081be",
+      "torquing-names.json": "93b9f0c821625f463850a853ff32c4c7cfced4ad77d23ec74725474a9f1a46f8",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

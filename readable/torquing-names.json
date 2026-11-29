@@ -719,6 +719,36 @@
       "nf",
       "SceneTriangleRenderer",
       "Projects camera-space triangles, clips against the near plane and dispatches the flat, shaded or textured raster operation."
+    ],
+    [
+      "lm",
+      "ShadowCasterShape",
+      "Provides the shape comparison, point and triangle tests, and per-row projected coverage used by terrain shadow masks."
+    ],
+    [
+      "ej",
+      "SphericalShadowCaster",
+      "Projects a sphere defined by its center and radius into the terrain shadow mask."
+    ],
+    [
+      "pf",
+      "PolygonShadowCaster",
+      "Builds a shadow volume from the polygon plane and its edge planes and rasterizes their intersection."
+    ],
+    [
+      "hl",
+      "LevelPhysicsIntegrator",
+      "Samples terrain contacts and pose derivatives at integration stages to advance the rolling state."
+    ],
+    [
+      "he",
+      "LoginMethod",
+      "Retains the exact login-method string, including the username and email variants used by the login forms."
+    ],
+    [
+      "ce",
+      "AccountConnectionPhase",
+      "Identity-based markers distinguished by the login socket state machine and packet readiness checks."
     ]
   ],
   "methods": [
@@ -11039,6 +11069,279 @@
       "()V",
       "drawFacesInDepthOrder",
       "Source-purpose review: Sorts each slot and uses a heap to merge and draw the faces from farthest depth to nearest."
+    ],
+    [
+      "ej",
+      "a",
+      "(III)I",
+      "classifyPointShadow",
+      "Source-purpose review: Tests whether the point is inside the sphere projection in the light direction."
+    ],
+    [
+      "lm",
+      "a",
+      "(III)I",
+      "classifyPointShadow",
+      "Source-purpose review: Returns the shape shadow coverage classification at a world-space point."
+    ],
+    [
+      "pf",
+      "a",
+      "(III)I",
+      "classifyPointShadow",
+      "Source-purpose review: Classifies a point as covered if all of the shadow volume planes accept it."
+    ],
+    [
+      "ej",
+      "a",
+      "(IIIIIIIIIIII)Z",
+      "castsShadowOnTriangle",
+      "Source-purpose review: Intersects the light ray with the triangle and checks projected distances to its edges when the intersection lies outside."
+    ],
+    [
+      "lm",
+      "a",
+      "(IIIIIIIIIIII)Z",
+      "castsShadowOnTriangle",
+      "Source-purpose review: Tests a world-space triangle and its normal for shadow casting by this shape."
+    ],
+    [
+      "pf",
+      "a",
+      "(IIIIIIIIIIII)Z",
+      "castsShadowOnTriangle",
+      "Source-purpose review: Rejects nearly coplanar faces and tests the triangle vertices against the volume planes."
+    ],
+    [
+      "ej",
+      "a",
+      "(Llm;)Z",
+      "matchesShape",
+      "Source-purpose review: Compares sphere centers and radii for a geometry-based shadow match."
+    ],
+    [
+      "lm",
+      "a",
+      "(Llm;)Z",
+      "matchesShape",
+      "Source-purpose review: Tests whether the shape represents the same shadow entry as the other shape."
+    ],
+    [
+      "pf",
+      "a",
+      "(Llm;)Z",
+      "matchesShape",
+      "Source-purpose review: Uses object identity to match the polygon shadow entry."
+    ],
+    [
+      "ej",
+      "a",
+      "()Z",
+      "requiresTriangleShadowTest",
+      "Source-purpose review: Allows the renderer to use vertex coverage to accept sphere-shadow candidates."
+    ],
+    [
+      "lm",
+      "a",
+      "()Z",
+      "requiresTriangleShadowTest",
+      "Source-purpose review: Identifies shapes that require the full triangle test even when a vertex is already covered."
+    ],
+    [
+      "pf",
+      "a",
+      "()Z",
+      "requiresTriangleShadowTest",
+      "Source-purpose review: Requires the full triangle test so the polygon surface can be excluded from its own shadow."
+    ],
+    [
+      "ej",
+      "a",
+      "(II)J",
+      "rasterizeShadowRow",
+      "Source-purpose review: Walks the projected row and sets the corresponding bit when the sample passes the sphere distance and forward tests."
+    ],
+    [
+      "lm",
+      "a",
+      "(II)J",
+      "rasterizeShadowRow",
+      "Source-purpose review: Returns the packed shadow bits for the requested triangle sampling row."
+    ],
+    [
+      "pf",
+      "a",
+      "(II)J",
+      "rasterizeShadowRow",
+      "Source-purpose review: Steps the fixed-point samples along a triangle row and sets a bit when all planes accept the sample."
+    ],
+    [
+      "ej",
+      "a",
+      "([I[I[II)V",
+      "prepareTriangleProjection",
+      "Source-purpose review: Derives the forward-distance and projected sphere-distance coefficients from the triangle corners."
+    ],
+    [
+      "lm",
+      "a",
+      "([I[I[II)V",
+      "prepareTriangleProjection",
+      "Source-purpose review: Prepares the triangle coordinates and sampling scale for shadow row rasterization."
+    ],
+    [
+      "pf",
+      "a",
+      "([I[I[II)V",
+      "prepareTriangleProjection",
+      "Source-purpose review: Stores the third triangle vertex, both edge deltas and the sample scale for row rasterization."
+    ],
+    [
+      "ej",
+      "a",
+      "(IIIIIIIII)V",
+      "computeProjectedTriangleDistanceTerms",
+      "Source-purpose review: Computes squared-distance coefficients from the three projected triangle vertices relative to the sphere."
+    ],
+    [
+      "pf",
+      "b",
+      "(IIII)I",
+      "computeScaledPlaneMask",
+      "Source-purpose review: Tests a scaled point against the cached shadow-volume planes and accumulates their sign bits."
+    ],
+    [
+      "pf",
+      "a",
+      "(IIII)I",
+      "computePlaneMask",
+      "Source-purpose review: Computes the bit mask of planes with positive signed distance to the point."
+    ],
+    [
+      "qm",
+      "a",
+      "(ZIII[II)I",
+      "classifyPointAgainstPlane",
+      "Source-purpose review: Returns the sign of the plane-normal dot product evaluated relative to a plane point."
+    ],
+    [
+      "pf",
+      "a",
+      "(B)Z",
+      "hasLoginOrSessionSocket",
+      "Source-purpose review: Checks for a live account socket and a phase compatible with login or session packets."
+    ],
+    [
+      "ce",
+      "a",
+      "(I)Z",
+      "isLoginOrSessionPhase",
+      "Source-purpose review: Matches the login response, account detail and connected session markers accepted by the socket guard."
+    ],
+    [
+      "he",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the retained resource archive and preserves the guard call to the name check."
+    ],
+    [
+      "he",
+      "b",
+      "(ILjava/lang/String;)Z",
+      "matchesLoginMethod",
+      "Source-purpose review: Compares the supplied value against the stored login method string."
+    ],
+    [
+      "he",
+      "a",
+      "(Lhc;D[DID)Z",
+      "resolveInitialTerrainPenetration",
+      "Source-purpose review: Collects level contacts, solves for separating displacements and applies positive displacements along the contact normals."
+    ],
+    [
+      "hl",
+      "a",
+      "(D[DZIZZDDLhc;[D[D)[D",
+      "integrateRollingPose",
+      "Source-purpose review: Advances the rolling pose by evaluating contact forces and derivatives over the time step, then clamps the resulting angular velocity."
+    ],
+    [
+      "gm",
+      "a",
+      "(Z[DID[DDZ[D[DZ)V",
+      "computeRollingPoseDerivative",
+      "Source-purpose review: Computes quaternion and velocity derivatives, solves contact impulses, and applies angular response and optional brake damping."
+    ],
+    [
+      "ee",
+      "a",
+      "(Z[D[DDDI)V",
+      "assembleContactConstraintMatrices",
+      "Source-purpose review: Normalizes per-contact force responses and builds the contact matrix and velocity terms used by the solver."
+    ],
+    [
+      "ll",
+      "a",
+      "([[D[DB)[D",
+      "solveLinearComplementarity",
+      "Source-purpose review: Pivots a complementarity tableau until the artificial variable leaves or the solver reaches a terminal failure."
+    ],
+    [
+      "cp",
+      "a",
+      "(IIIII[[D[I)I",
+      "pivotConstraintTableau",
+      "Source-purpose review: Scales the pivot row, eliminates its column from the other rows and returns the replaced basis index."
+    ],
+    [
+      "df",
+      "a",
+      "(I[D)V",
+      "clampAngularSpeed",
+      "Source-purpose review: Limits the angular velocity magnitude by uniformly scaling the three angular components."
+    ],
+    [
+      "kp",
+      "a",
+      "(DID[DLhc;)V",
+      "refreshLevelCollisionContacts",
+      "Source-purpose review: Clears the previous contact scratch state and collects new contacts from the supplied pose and level."
+    ],
+    [
+      "wf",
+      "c",
+      "(B)V",
+      "clearContactConstraintScratch",
+      "Source-purpose review: Zeros the retained contact constraint and velocity arrays and resets the contact count."
+    ],
+    [
+      "bd",
+      "c",
+      "(I)V",
+      "setContactIntegrationMode",
+      "Source-purpose review: Updates the shared mode examined by the rolling pose integration loop."
+    ],
+    [
+      "ee",
+      "b",
+      "(I)[J",
+      "acquireShadowMaskRows",
+      "Source-purpose review: Reuses and clears a pooled 64-row shadow mask when one is available, otherwise allocates one."
+    ],
+    [
+      "je",
+      "a",
+      "(B[J)V",
+      "releaseShadowMaskRows",
+      "Source-purpose review: Returns the mask rows through the bounded reusable node and array pool."
+    ],
+    [
+      "hj",
+      "a",
+      "([D[DI[DDD[DZ[DI)I",
+      "computeContactForceResponse",
+      "Source-purpose review: Classifies the contact and computes the linear and angular force response using the normal, tangential velocity and friction."
     ]
   ],
   "fields": [
