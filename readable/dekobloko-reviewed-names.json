@@ -146,7 +146,8 @@
     ["ob","EmailLoginCredentials","Holds an email-form account identifier and a password and writes both as text."],
     ["wk","UsernameLoginCredentials","Holds a packed account username and the supplied password."],
     ["qa","AlternateUsernameLoginCredentials","Uses the packed username credential fields with the alternate protocol kind."],
-    ["gh","LoginCredentialKind","Stores the protocol ID written for each type of login credentials."]
+    ["gh","LoginCredentialKind","Stores the protocol ID written for each type of login credentials."],
+    ["qg","RasterViewport","Tracks the clipped viewport dimensions, projection center, and offset of the first pixel on each row."]
   ],
   "methods": [
     ["ag","a","(I)I","pollWheelRotation","Abstract/concrete wheel polling contract reviewed: return accumulated rotation and clear it; preserve invalid-guard assignments and original synchronization."],
@@ -1507,7 +1508,23 @@
     ["hm","a","(ZLjava/lang/String;Ljava/lang/String;I)Lfm;","createLoginPayloadForIdentifier","Source-purpose review: Distinguishes email identifiers from usernames, then creates the serializable credential variant."],
     ["jm","a","(ZLfm;IBZ)V","buildLoginRequest","Source-purpose review: Assembles the credential payload and client information in the request buffer and finalizes its length."],
     ["sb","a","(JLjava/lang/String;ZLjava/lang/String;I)Lfm;","createLoginCredentialPayload","Source-purpose review: Picks the protocol payload implementation for an email or one of the packed username variants."],
-    ["dh","a","(Ljava/lang/Throwable;Ljava/lang/String;)Ljb;","wrapClientException","Source-purpose review: Adds context to a previously wrapped client error or wraps the supplied throwable with new context."]
+    ["dh","a","(Ljava/lang/Throwable;Ljava/lang/String;)Ljb;","wrapClientException","Source-purpose review: Adds context to a previously wrapped client error or wraps the supplied throwable with new context."],
+    ["qg","c","()V","updateViewportCenter","Source-purpose review: Sets the horizontal and vertical projection center from the current viewport dimensions."],
+    ["qg","b","()V","syncRasterClip","Source-purpose review: Refreshes the projection viewport from the current software raster clip."],
+    ["qg","a","(IIII)V","setViewportBounds","Source-purpose review: Stores the clip dimensions and derives row offsets using the global raster stride."],
+    ["ia","e","()V","allocateChannelState","Source-purpose review: Allocates tracker playback arrays sized by the loaded module’s channel count."],
+    ["ia","d","(I)V","fadeOutChannel","Source-purpose review: Starts the current sample’s fade-out and clears the channel’s active stream reference."],
+    ["ia","a","(Lui;III)V","scheduleModuleTransition","Source-purpose review: Retains the requested module and the parameters for the upcoming transition."],
+    ["ia","d","()V","resetPlaybackState","Source-purpose review: Restores the module’s timing defaults and resets per-channel sequencer state."],
+    ["ia","a","(I)V","setMasterVolume","Source-purpose review: Stores the global multiplier used when ramping every channel’s sample gain."],
+    ["ia","a","(III)V","rampChannelVolumeAndPan","Source-purpose review: Clamps channel volume and pan and ramps the active sample to those values."],
+    ["ia","c","()Z","advancePlaybackTick","Source-purpose review: Advances module row and channel effects, updates the sample streams and reports the sequencer state."],
+    ["ia","a","(IIIIII)V","startChannelSample","Source-purpose review: Retires the old stream, creates the replacement sample stream and applies its gain and pan."],
+    ["ia","b","(II)V","setChannelPlaybackRate","Source-purpose review: Updates the sample playback step using the current mixer sample rate."],
+    ["ia","c","(I)V","setTempoScale","Source-purpose review: Stores the multiplier in the denominator of the tracker tick duration calculation."],
+    ["ce","a","(IIIIILjava/lang/String;Lfd;II)V","initializeArchiveNetwork","Source-purpose review: Stores the archive service settings and constructs its request and source managers."],
+    ["gg","a","([Lpi;I[B)Llm;","createBitmapFontFromGlyphSprites","Source-purpose review: Extracts glyph dimensions and coverage from the 256 indexed sprites and pairs them with the supplied metrics."],
+    ["hc","a","(I[ILpi;)Lpi;","copyIndexedSpriteWithPalette","Source-purpose review: Creates a sprite with the original dimensions and pixels and the replacement palette."]
   ],
   "fields": [
     ["fn","field_h","Ljava/nio/ByteBuffer;","buffer","Sole instance ByteBuffer allocated directly and read/written by bytes operations; preserve nullable/guard states."]
