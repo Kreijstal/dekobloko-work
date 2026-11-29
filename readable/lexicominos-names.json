@@ -839,6 +839,71 @@
       "gd",
       "FloatingScoreLabel",
       "Stores the awarded points as text, draws the label at its position and removes it when it rises out of view."
+    ],
+    [
+      "a",
+      "EmailLoginCredentials",
+      "Holds the email identifier and password and emits the login payload for the email credential kind."
+    ],
+    [
+      "kb",
+      "LoginCredentials",
+      "Defines the credential kind and the method that writes a credential payload to the login buffer."
+    ],
+    [
+      "bj",
+      "LoginCredentialKind",
+      "Carries the numeric credential kind written into the login handshake."
+    ],
+    [
+      "fk",
+      "Base37LoginCredentials",
+      "Stores the long-form account name with its password and writes the ordinary account-name login payload."
+    ],
+    [
+      "pf",
+      "AlternateBase37LoginCredentials",
+      "Reuses the long-form credential payload and provides the alternate credential kind for the handshake."
+    ],
+    [
+      "ef",
+      "LoginCredentialsFactory",
+      "Creates the email, ordinary account-name, or alternate account-name credential implementation."
+    ],
+    [
+      "dg",
+      "ClientStateMarker",
+      "Acts as an identity token for the client connection and account flow states."
+    ],
+    [
+      "me",
+      "QuickChatPhrase",
+      "Stores a quick-chat template, its linked phrase IDs and the configurations for dynamic parameters."
+    ],
+    [
+      "ll",
+      "QuickChatPhraseLoader",
+      "Loads and caches quick-chat phrases from the ordinary and extended resource archives."
+    ],
+    [
+      "ni",
+      "AccountTextSupport",
+      "Provides account form text decoding, default identifier selection and text comparison for form validation."
+    ],
+    [
+      "vi",
+      "PendingAchievementQuery",
+      "Stores the completion marker and returned achievement data for a pending query."
+    ],
+    [
+      "vb",
+      "PendingAchievementSubmission",
+      "Retains the achievement request values in the queue and supplies them to the packet writer."
+    ],
+    [
+      "aj",
+      "QuickChatParameterType",
+      "Stores the quick-chat parameter kind and its number of configuration values."
     ]
   ],
   "methods": [
@@ -10382,6 +10447,279 @@
       "(I)V",
       "clearIteratorSupportString",
       "Source-purpose review: Releases the static string retained by the iterator class."
+    ],
+    [
+      "a",
+      "b",
+      "(Z)V",
+      "clearEmailLoginSupportStrings",
+      "Source-purpose review: Releases the account menu strings retained by the email credential class."
+    ],
+    [
+      "a",
+      "b",
+      "(II)Z",
+      "pollIncomingBytes",
+      "Source-purpose review: Accumulates available bytes into the incoming buffer until the requested size is reached."
+    ],
+    [
+      "a",
+      "a",
+      "(I)Ljava/lang/String;",
+      "getLoggedInDisplayName",
+      "Source-purpose review: Returns the display name stored from the login response or an empty string when unset."
+    ],
+    [
+      "a",
+      "a",
+      "(B)Lbj;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the kind identifier for an email credential."
+    ],
+    [
+      "a",
+      "c",
+      "(Z)I",
+      "getAccountAgeYears",
+      "Source-purpose review: Returns the age supplied to the account creation flow."
+    ],
+    [
+      "a",
+      "a",
+      "(BLng;)V",
+      "sortIntegerNodeValues",
+      "Source-purpose review: Copies the node values into an array, sorts them, and writes the resulting values back to the nodes in traversal order."
+    ],
+    [
+      "a",
+      "a",
+      "(Lwf;I)V",
+      "writeCredentials",
+      "Source-purpose review: Serializes the email identifier and password into the login payload."
+    ],
+    [
+      "kb",
+      "a",
+      "(Z)V",
+      "clearCredentialSupportReference",
+      "Source-purpose review: Releases the retained static account interface object."
+    ],
+    [
+      "kb",
+      "a",
+      "(B)Lbj;",
+      "getCredentialKind",
+      "Source-purpose review: Defines the discriminator written to the login handshake for each credential implementation."
+    ],
+    [
+      "kb",
+      "a",
+      "(Lwf;I)V",
+      "writeCredentials",
+      "Source-purpose review: Defines the credential payload writer used by the login exchange."
+    ],
+    [
+      "fk",
+      "a",
+      "(Lwf;I)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the long-form account name and password into the login payload."
+    ],
+    [
+      "fk",
+      "a",
+      "(B)Lbj;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the ordinary account-name discriminator."
+    ],
+    [
+      "fk",
+      "a",
+      "(ZLsh;BLsh;Lsh;)V",
+      "initializeAccountInterface",
+      "Source-purpose review: Initializes the account input state and loads shared assets before resetting the account dialog markers."
+    ],
+    [
+      "fk",
+      "a",
+      "(I)Lgb;",
+      "createPasswordLoginValue",
+      "Source-purpose review: Wraps the current password and its inclusion flag for the login request."
+    ],
+    [
+      "pf",
+      "a",
+      "(B)Lbj;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the alternate kind identifier while retaining the inherited credential payload."
+    ],
+    [
+      "ef",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the retained account strings and sprite resources."
+    ],
+    [
+      "ef",
+      "a",
+      "([Ljava/lang/CharSequence;I)Ljava/lang/String;",
+      "joinText",
+      "Source-purpose review: Concatenates the full array by delegating to the text range joiner."
+    ],
+    [
+      "ef",
+      "a",
+      "(JILjava/lang/String;ZLjava/lang/String;)Lkb;",
+      "createLoginCredentials",
+      "Source-purpose review: Selects the credential implementation from the supplied email, encoded name and alternate-kind flag."
+    ],
+    [
+      "ef",
+      "a",
+      "(Ljava/lang/CharSequence;B)Ljava/lang/String;",
+      "normalizeResourceName",
+      "Source-purpose review: Converts the label to a resource key with lowercase letters, digits, plus markers and collapsed underscores."
+    ],
+    [
+      "dg",
+      "a",
+      "(Z)Ljava/lang/String;",
+      "getCurrentAccountIdentifier",
+      "Source-purpose review: Returns the account identifier for the active account form or the login default."
+    ],
+    [
+      "dg",
+      "a",
+      "(ZZ)Z",
+      "pollDirectSocketRequest",
+      "Source-purpose review: Starts the pending socket request, checks its completion status and advances the connection marker when it finishes."
+    ],
+    [
+      "dg",
+      "a",
+      "(I)V",
+      "prepareStartupLogoGlow",
+      "Source-purpose review: Builds the startup logo glow by repeatedly adding and blurring the silhouette."
+    ],
+    [
+      "dg",
+      "b",
+      "(I)Z",
+      "isLiveConnectionPhase",
+      "Source-purpose review: Recognizes the three connection phase markers used by the socket liveness check."
+    ],
+    [
+      "ll",
+      "a",
+      "(II)Lme;",
+      "getPhrase",
+      "Source-purpose review: Looks up the phrase in the cache, loading it from the matching archive when absent."
+    ],
+    [
+      "me",
+      "a",
+      "(ILwf;I)V",
+      "decodePhraseField",
+      "Source-purpose review: Dispatches a phrase field opcode to decode text fragments, linked phrase IDs or typed parameter values."
+    ],
+    [
+      "me",
+      "e",
+      "(Z)V",
+      "handleAchievementResponse",
+      "Source-purpose review: Routes achievement query results and submission acknowledgments to their respective queues."
+    ],
+    [
+      "me",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getPreviewText",
+      "Source-purpose review: Joins the template fragments with ellipses at the dynamic parameter positions."
+    ],
+    [
+      "me",
+      "a",
+      "(Lwf;I)V",
+      "decodeQuickChatPhrase",
+      "Source-purpose review: Reads phrase field opcodes and decodes their data until the terminator."
+    ],
+    [
+      "me",
+      "c",
+      "(B)V",
+      "setCurrentAppletStartupMarker",
+      "Source-purpose review: Forwards the active applet to the startup marker setter."
+    ],
+    [
+      "me",
+      "d",
+      "(B)V",
+      "markExtendedPhraseLinks",
+      "Source-purpose review: Sets the extended archive bit on each linked phrase ID."
+    ],
+    [
+      "ni",
+      "a",
+      "(B[B)Ljava/lang/String;",
+      "decodeCp1252Bytes",
+      "Source-purpose review: Decodes the whole resource byte array as CP1252 text."
+    ],
+    [
+      "ni",
+      "a",
+      "(Z)Ljava/lang/String;",
+      "getDefaultLoginIdentifier",
+      "Source-purpose review: Uses the login form identifier when set, then the display name and finally the configured default."
+    ],
+    [
+      "ni",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)Z",
+      "containsNameOrReverseWithoutUnderscores",
+      "Source-purpose review: Removes underscores and checks for the name or its reverse in the supplied text."
+    ],
+    [
+      "ni",
+      "a",
+      "(II)V",
+      "setAccountDialogResult",
+      "Source-purpose review: Stores the result value for the account dialog input poll to consume."
+    ],
+    [
+      "vb",
+      "a",
+      "(IIIIIB[IIII)V",
+      "drawHalfBlendedRgbSpan",
+      "Source-purpose review: Interpolates RGB components along a span and averages each result with the backing pixel."
+    ],
+    [
+      "vb",
+      "a",
+      "(BC)Z",
+      "isAllowedNameCharacter",
+      "Source-purpose review: Allows letters, digits and explicitly listed extra characters while rejecting control characters."
+    ],
+    [
+      "aj",
+      "a",
+      "(B)V",
+      "resetMenuAndDialogState",
+      "Source-purpose review: Clears active dialog and menu references and resets the associated flag."
+    ],
+    [
+      "aj",
+      "a",
+      "(IIIILle;IIIILle;II[Ldb;[Ldb;IZI[Ldb;III)V",
+      "configureInterfaceThemeFromSprites",
+      "Source-purpose review: Wraps the frame sprite arrays and forwards them with fonts and layout values to the theme setter."
+    ],
+    [
+      "aj",
+      "a",
+      "(BLke;Lke;)Lke;",
+      "joinAndAmplifyPcmSamples",
+      "Source-purpose review: Concatenates the two sample buffers, doubles the values, and sets the loop endpoint at the end of the first buffer."
     ]
   ],
   "fields": [
