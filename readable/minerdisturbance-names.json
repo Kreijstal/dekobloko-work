@@ -1009,6 +1009,31 @@
       "hh",
       "IntrusiveDequeCursor",
       "Walks the intrusive deque by either link direction without using the deque’s shared traversal pointer."
+    ],
+    [
+      "hk",
+      "WeightedLruCache",
+      "Looks up values by key, refreshes their recency, and evicts older entries to free capacity measured by entry weight."
+    ],
+    [
+      "om",
+      "SecondaryNodeHashTable",
+      "Stores nodes on their secondary links in key-indexed buckets and iterates matches for the current key."
+    ],
+    [
+      "jf",
+      "EmailAvailabilityQuery",
+      "Tracks the requested email address, completion flag, and availability result for account creation."
+    ],
+    [
+      "tm",
+      "MineHintPopup",
+      "Shows a mine tutorial hint with text, animated position, and an optional marker at the triggering tile."
+    ],
+    [
+      "th",
+      "MineHintHistory",
+      "Tracks acknowledged hint IDs for each mine and serializes those flags as a bit table."
     ]
   ],
   "methods": [
@@ -11966,6 +11991,342 @@
       "(Ljava/lang/CharSequence;Z)I",
       "parseDecimalInt",
       "Source-purpose review: Parses the supplied character sequence as a base-ten integer."
+    ],
+    [
+      "om",
+      "a",
+      "(JZLal;)V",
+      "put",
+      "Source-purpose review: Unlinks the node from any previous secondary list, appends it to the matching bucket, and sets its key."
+    ],
+    [
+      "om",
+      "a",
+      "(IJ)Lal;",
+      "findFirstByKey",
+      "Source-purpose review: Starts lookup in the bucket for the requested key and advances the cursor past the first match."
+    ],
+    [
+      "om",
+      "c",
+      "(I)Lal;",
+      "findNextByKey",
+      "Source-purpose review: Continues the active bucket scan and returns the next node with the saved key."
+    ],
+    [
+      "om",
+      "a",
+      "(B)V",
+      "drawActiveMineHints",
+      "Source-purpose review: Draws the first popup in each hint queue when present."
+    ],
+    [
+      "al",
+      "a",
+      "(ILjava/lang/String;)Ljf;",
+      "createEmailAvailabilityQuery",
+      "Source-purpose review: Creates a pending availability result for the given email address."
+    ],
+    [
+      "jf",
+      "a",
+      "(I)Z",
+      "isComplete",
+      "Source-purpose review: Reports whether the availability query has received a result."
+    ],
+    [
+      "jf",
+      "a",
+      "(Z)Ljava/lang/String;",
+      "getRequestedEmail",
+      "Source-purpose review: Returns the email address stored when the query was created."
+    ],
+    [
+      "jf",
+      "a",
+      "(ZZ)V",
+      "setAvailabilityResult",
+      "Source-purpose review: Marks the query complete and stores the availability flag."
+    ],
+    [
+      "jf",
+      "b",
+      "(I)Z",
+      "isEmailAvailable",
+      "Source-purpose review: Returns the stored availability result once the query has completed."
+    ],
+    [
+      "jc",
+      "a",
+      "(BZ)V",
+      "completePendingEmailAvailabilityQuery",
+      "Source-purpose review: Passes the received availability result to the current email query."
+    ],
+    [
+      "tm",
+      "a",
+      "(I)Z",
+      "hasFinishedEntering",
+      "Source-purpose review: Reports whether popup entrance animation progress has reached one."
+    ],
+    [
+      "tm",
+      "a",
+      "(Z)V",
+      "captureCameraOffsets",
+      "Source-purpose review: Records both current camera offsets for positioning the popup while the mine scrolls."
+    ],
+    [
+      "tm",
+      "e",
+      "(I)Z",
+      "shouldRemovePopup",
+      "Source-purpose review: Tests the remaining display time and whether the popup has finished entering outside the view bounds."
+    ],
+    [
+      "tm",
+      "a",
+      "(ZB)V",
+      "advancePopupAnimation",
+      "Source-purpose review: Advances the popup along its quadratic path and updates its pulse and remaining display time."
+    ],
+    [
+      "tm",
+      "b",
+      "(B)V",
+      "drawPopup",
+      "Source-purpose review: Renders the hint frame, tutorial copy, and any marker associated with the triggering position."
+    ],
+    [
+      "tm",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared byte array reference."
+    ],
+    [
+      "pi",
+      "a",
+      "(ZI)V",
+      "updateMineHintPopups",
+      "Source-purpose review: Advances the active popup, removes expired optional hints, and queues a reminder after enough idle time."
+    ],
+    [
+      "hk",
+      "a",
+      "(I)Z",
+      "acknowledgeActiveMineHint",
+      "Source-purpose review: Removes the active popup once its entrance finishes, records it in hint history, and returns whether a required hint remains."
+    ],
+    [
+      "ak",
+      "a",
+      "(I)Z",
+      "hasPendingRequiredMineHint",
+      "Source-purpose review: Checks whether the queue of required hint popups has any entries."
+    ],
+    [
+      "mg",
+      "a",
+      "(B)V",
+      "clearMineHintPopups",
+      "Source-purpose review: Drains the hint popup queues and clears their shown flags."
+    ],
+    [
+      "th",
+      "a",
+      "(III)V",
+      "markHintSeen",
+      "Source-purpose review: Marks the hint seen for the specified mine or for both mines when the hint is shared."
+    ],
+    [
+      "th",
+      "a",
+      "(IIB)Z",
+      "hasSeenHint",
+      "Source-purpose review: Reads the flag for the requested hint and mine."
+    ],
+    [
+      "th",
+      "a",
+      "(BI)I",
+      "roundUpToMultipleOfEight",
+      "Source-purpose review: Rounds the supplied value up to the next multiple of eight when needed."
+    ],
+    [
+      "th",
+      "a",
+      "(ILld;)V",
+      "readHintFlags",
+      "Source-purpose review: Reads one bit per hint and mine into the history table."
+    ],
+    [
+      "th",
+      "b",
+      "(ILld;)V",
+      "writeHintFlags",
+      "Source-purpose review: Writes the seen flags for both mines in hint order."
+    ],
+    [
+      "th",
+      "a",
+      "(B)V",
+      "resetHintFlags",
+      "Source-purpose review: Allocates an empty seen-flag table for both mines."
+    ],
+    [
+      "th",
+      "a",
+      "(ILth;)V",
+      "mergeSeenHintFlags",
+      "Source-purpose review: Copies any seen flags from the supplied history into this history."
+    ],
+    [
+      "th",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared string and flag table."
+    ],
+    [
+      "d",
+      "a",
+      "(IIB)Z",
+      "hasSeenMineHint",
+      "Source-purpose review: Looks up the seen flag in the current hint history when available and otherwise uses the local history."
+    ],
+    [
+      "vc",
+      "a",
+      "(III)V",
+      "recordMineHintAcknowledgement",
+      "Source-purpose review: Records the hint for the current mine and persists a newly acknowledged account hint."
+    ],
+    [
+      "fn",
+      "a",
+      "([BZ)V",
+      "decodeMineHintHistory",
+      "Source-purpose review: Loads the version-two history from bytes and falls back to an empty history when the data is missing or uses a different version."
+    ],
+    [
+      "en",
+      "a",
+      "(B)[B",
+      "encodeMineHintHistory",
+      "Source-purpose review: Prefaces the current history bits with the version byte and returns the encoded bytes."
+    ],
+    [
+      "ck",
+      "a",
+      "(I)V",
+      "saveMineHintHistory",
+      "Source-purpose review: Encodes and submits the account hint history when that history is available."
+    ],
+    [
+      "fn",
+      "a",
+      "(III)V",
+      "unlockMineAchievement",
+      "Source-purpose review: Records a newly unlocked achievement, queues its popup, and reports the result immediately or queues it for submission."
+    ],
+    [
+      "ne",
+      "a",
+      "(BI)Z",
+      "isMineAchievementUnlocked",
+      "Source-purpose review: Looks up the achievement ID in the unlocked-achievement bit table."
+    ],
+    [
+      "nm",
+      "a",
+      "(I[II)Z",
+      "isBitSet",
+      "Source-purpose review: Tests the requested bit in an array of packed 32-bit words."
+    ],
+    [
+      "hk",
+      "b",
+      "(I)[I",
+      "createAchievementBitTable",
+      "Source-purpose review: Allocates the packed achievement flag table shared by both unlock bit sets."
+    ],
+    [
+      "cc",
+      "a",
+      "(B)V",
+      "drawAchievementPopup",
+      "Source-purpose review: Draws the current achievement icon and text and animates its display."
+    ],
+    [
+      "fn",
+      "b",
+      "(II)V",
+      "startTrackedMineHiss",
+      "Source-purpose review: Plays the mine hiss sample and stores its stream against the entity slot."
+    ],
+    [
+      "cc",
+      "a",
+      "(II)V",
+      "startTrackedMineBeep",
+      "Source-purpose review: Plays the mine beep sample and stores its stream against the entity slot."
+    ],
+    [
+      "ge",
+      "a",
+      "(IBZ)V",
+      "stopTrackedMineSound",
+      "Source-purpose review: Selects the hiss or beep stream table and stops the stream for the matching entity slot."
+    ],
+    [
+      "mg",
+      "a",
+      "(ILrc;)Lsa;",
+      "registerSoundEffectStream",
+      "Source-purpose review: Adds the sample stream to the sound effect mixer and records its tracking node."
+    ],
+    [
+      "gf",
+      "a",
+      "(IZ)V",
+      "updateMythMovement",
+      "Source-purpose review: Updates the Myth entity selected by the editor and gameplay entity type nine."
+    ],
+    [
+      "gf",
+      "c",
+      "(Z)V",
+      "updateWalrusMovement",
+      "Source-purpose review: Updates the Walrus entity selected by the editor and gameplay entity type nineteen."
+    ],
+    [
+      "gf",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared entity string table."
+    ],
+    [
+      "je",
+      "c",
+      "(I)V",
+      "spawnCreaturesForDepthBand",
+      "Source-purpose review: Chooses Myth or Walrus from the depth profile and spawns other entities in the same depth band."
+    ],
+    [
+      "je",
+      "f",
+      "(II)V",
+      "spreadFreeziumChill",
+      "Source-purpose review: Propagates the chilling flag from affected tiles to nearby water and clears it on tiles that no longer qualify."
+    ],
+    [
+      "je",
+      "a",
+      "(IILea;)V",
+      "drawMinerLightingAndForeground",
+      "Source-purpose review: Composites the miner lighting and foreground at the scrolled miner position, including oil and chilled-water effects."
     ]
   ],
   "fields": [

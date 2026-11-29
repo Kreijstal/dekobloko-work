@@ -822,6 +822,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:hk",
+      "originalName": "hk",
+      "to": "WeightedLruCache",
+      "evidence": "Looks up values by key, refreshes their recency, and evicts older entries to free capacity measured by entry weight.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hl",
       "originalName": "hl",
       "to": "PlaceBouldersEditorTool",
@@ -917,6 +924,13 @@
       "originalName": "je",
       "to": "MineTile",
       "evidence": "Stores the flags and contents of one mine tile and allocates the shared mine grid.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:jf",
+      "originalName": "jf",
+      "to": "EmailAvailabilityQuery",
+      "evidence": "Tracks the requested email address, completion flag, and availability result for account creation.",
       "confidence": "reviewed"
     },
     {
@@ -1312,6 +1326,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:om",
+      "originalName": "om",
+      "to": "SecondaryNodeHashTable",
+      "evidence": "Stores nodes on their secondary links in key-indexed buckets and iterates matches for the current key.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:on",
       "originalName": "on",
       "to": "StatefulWidgetRenderer",
@@ -1634,6 +1655,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:th",
+      "originalName": "th",
+      "to": "MineHintHistory",
+      "evidence": "Tracks acknowledged hint IDs for each mine and serializes those flags as a bit table.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:tk",
       "originalName": "tk",
       "to": "PlaceEffluviumOreEditorTool",
@@ -1645,6 +1673,13 @@
       "originalName": "tl",
       "to": "AlternateEncodedNameLoginCredentials",
       "evidence": "Uses the alternate credential kind while retaining the encoded account name payload.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tm",
+      "originalName": "tm",
+      "to": "MineHintPopup",
+      "evidence": "Shows a mine tutorial hint with text, animated position, and an optional marker at the triggering tile.",
       "confidence": "reviewed"
     },
     {
@@ -2530,6 +2565,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ak.a(I)Z",
+      "originalName": "a",
+      "to": "hasPendingRequiredMineHint",
+      "evidence": "Source-purpose review: Checks whether the queue of required hint popups has any entries.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ak.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -2548,6 +2590,13 @@
       "originalName": "a",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(ILjava/lang/String;)Ljf;",
+      "originalName": "a",
+      "to": "createEmailAvailabilityQuery",
+      "evidence": "Source-purpose review: Creates a pending availability result for the given email address.",
       "confidence": "reviewed"
     },
     {
@@ -3265,10 +3314,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cc.a(B)V",
+      "originalName": "a",
+      "to": "drawAchievementPopup",
+      "evidence": "Source-purpose review: Draws the current achievement icon and text and animates its display.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cc.a(BIII)V",
       "originalName": "a",
       "to": "drawWidget",
       "evidence": "Source-purpose review: Draws a single layer of the widget, using the caller’s origin and the widget’s renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cc.a(II)V",
+      "originalName": "a",
+      "to": "startTrackedMineBeep",
+      "evidence": "Source-purpose review: Plays the mine beep sample and stores its stream against the entity slot.",
       "confidence": "reviewed"
     },
     {
@@ -3552,6 +3615,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ck.a(I)V",
+      "originalName": "a",
+      "to": "saveMineHintHistory",
+      "evidence": "Source-purpose review: Encodes and submits the account hint history when that history is available.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cl.a(B)Ljava/lang/String;",
       "originalName": "a",
       "to": "getAccountIdentifier",
@@ -3647,6 +3717,13 @@
       "originalName": "a",
       "to": "bitLength",
       "evidence": "Determine the integer bit width using unsigned shifts by16,8,4,2,1 and accumulated width. Preserve game-specific threshold/guard parameter positions,unused arithmetic,global side effects,early returns and exception wrappers for every input. Pre-rename body SHA256 5780c0e1d2df3e5dc72c8b5f89a88990e6d6c13494de50ecd4631c462ea273bf. Complete method bodies and their variants reviewed with exact original descriptors,own-field accesses and bound audio caller contexts. Identifier-only naming;preserve argument widths,guards,signed overflow,FP evaluation,shared aliases,all partial writes,call/allocation/exception order,modifiers and override/native bindings. Existing meaningful names remain unchanged;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:d.a(IIB)Z",
+      "originalName": "a",
+      "to": "hasSeenMineHint",
+      "evidence": "Source-purpose review: Looks up the seen flag in the current hint history when available and otherwise uses the local history.",
       "confidence": "reviewed"
     },
     {
@@ -4945,6 +5022,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:en.a(B)[B",
+      "originalName": "a",
+      "to": "encodeMineHintHistory",
+      "evidence": "Source-purpose review: Prefaces the current history bits with the version byte and returns the encoded bytes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:f.a(B)V",
       "originalName": "a",
       "to": "onNameSuggestionsRefreshRequested",
@@ -5393,10 +5477,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fn.a(III)V",
+      "originalName": "a",
+      "to": "unlockMineAchievement",
+      "evidence": "Source-purpose review: Records a newly unlocked achievement, queues its popup, and reports the result immediately or queues it for submission.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fn.a(Z)Z",
       "originalName": "a",
       "to": "isMinerInOilTile",
       "evidence": "Source-purpose review: Checks whether the miner’s current tile contains oil.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fn.a([BZ)V",
+      "originalName": "a",
+      "to": "decodeMineHintHistory",
+      "evidence": "Source-purpose review: Loads the version-two history from bytes and falls back to an empty history when the data is missing or uses a different version.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fn.b(II)V",
+      "originalName": "b",
+      "to": "startTrackedMineHiss",
+      "evidence": "Source-purpose review: Plays the mine hiss sample and stores its stream against the entity slot.",
       "confidence": "reviewed"
     },
     {
@@ -5512,6 +5617,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ge.a(IBZ)V",
+      "originalName": "a",
+      "to": "stopTrackedMineSound",
+      "evidence": "Source-purpose review: Selects the hiss or beep stream table and stops the stream for the matching entity slot.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ge.a([BI)Lih;",
       "originalName": "a",
       "to": "buildDecodedCoverageBitmapFont",
@@ -5523,6 +5635,20 @@
       "originalName": "a",
       "to": "isGemstone",
       "evidence": "Source-purpose review: Identifies the collectible kinds whose sprites come from the gemstone sheet.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gf.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the shared entity string table.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gf.a(IZ)V",
+      "originalName": "a",
+      "to": "updateMythMovement",
+      "evidence": "Source-purpose review: Updates the Myth entity selected by the editor and gameplay entity type nine.",
       "confidence": "reviewed"
     },
     {
@@ -5558,6 +5684,13 @@
       "originalName": "c",
       "to": "drawEntityThroughVisibleSubtiles",
       "evidence": "Source-purpose review: Clips the selected creature sprite to the visible portions of its tile neighborhood.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gf.c(Z)V",
+      "originalName": "c",
+      "to": "updateWalrusMovement",
+      "evidence": "Source-purpose review: Updates the Walrus entity selected by the editor and gameplay entity type nineteen.",
       "confidence": "reviewed"
     },
     {
@@ -5918,6 +6051,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hk.a(I)Z",
+      "originalName": "a",
+      "to": "acknowledgeActiveMineHint",
+      "evidence": "Source-purpose review: Removes the active popup once its entrance finishes, records it in hint history, and returns whether a required hint remains.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hk.a(IJ)V",
       "originalName": "a",
       "to": "removeCachedValueByKey",
@@ -5950,6 +6090,13 @@
       "originalName": "a",
       "to": "putWeightedCacheValue",
       "evidence": "Source-purpose review: Stores a value and evicts older entries until there is enough capacity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hk.b(I)[I",
+      "originalName": "b",
+      "to": "createAchievementBitTable",
+      "evidence": "Source-purpose review: Allocates the packed achievement flag table shared by both unlock bit sets.",
       "confidence": "reviewed"
     },
     {
@@ -6478,6 +6625,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jc.a(BZ)V",
+      "originalName": "a",
+      "to": "completePendingEmailAvailabilityQuery",
+      "evidence": "Source-purpose review: Passes the received availability result to the current email query.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jc.a(CLfe;BI)Z",
       "originalName": "a",
       "to": "handleKey",
@@ -6639,6 +6793,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:je.a(IILea;)V",
+      "originalName": "a",
+      "to": "drawMinerLightingAndForeground",
+      "evidence": "Source-purpose review: Composites the miner lighting and foreground at the scrolled miner position, including oil and chilled-water effects.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:je.a(IILje;)V",
       "originalName": "a",
       "to": "spreadTileIllumination",
@@ -6716,6 +6877,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:je.c(I)V",
+      "originalName": "c",
+      "to": "spawnCreaturesForDepthBand",
+      "evidence": "Source-purpose review: Chooses Myth or Walrus from the depth profile and spawns other entities in the same depth band.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:je.c(II)V",
       "originalName": "c",
       "to": "drawTileLighting",
@@ -6776,6 +6944,13 @@
       "originalName": "f",
       "to": "resetMineGenerationState",
       "evidence": "Source-purpose review: Resets the generation limits and initializes the per-run random threshold.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.f(II)V",
+      "originalName": "f",
+      "to": "spreadFreeziumChill",
+      "evidence": "Source-purpose review: Propagates the chilling flag from affected tiles to nearby water and clears it on tiles that no longer qualify.",
       "confidence": "reviewed"
     },
     {
@@ -6849,6 +7024,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jf.a(I)Z",
+      "originalName": "a",
+      "to": "isComplete",
+      "evidence": "Source-purpose review: Reports whether the availability query has received a result.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jf.a(Lbj;Lbj;BLbj;)V",
       "originalName": "a",
       "to": "loadSharedInterfaceAssets",
@@ -6856,10 +7038,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jf.a(Z)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getRequestedEmail",
+      "evidence": "Source-purpose review: Returns the email address stored when the query was created.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jf.a(ZZ)V",
+      "originalName": "a",
+      "to": "setAvailabilityResult",
+      "evidence": "Source-purpose review: Marks the query complete and stores the availability flag.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jf.b(B)I",
       "originalName": "b",
       "to": "findFreeMineEntitySlot",
       "evidence": "Source-purpose review: Scans the mine entity pool for an unused slot.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jf.b(I)Z",
+      "originalName": "b",
+      "to": "isEmailAvailable",
+      "evidence": "Source-purpose review: Returns the stored availability result once the query has completed.",
       "confidence": "reviewed"
     },
     {
@@ -8151,6 +8354,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mg.a(B)V",
+      "originalName": "a",
+      "to": "clearMineHintPopups",
+      "evidence": "Source-purpose review: Drains the hint popup queues and clears their shown flags.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mg.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -8162,6 +8372,13 @@
       "originalName": "a",
       "to": "findNearestCharacterIndex",
       "evidence": "Source-purpose review: Compares the supplied X coordinate with each adjacent pair’s midpoint to find the nearest character boundary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mg.a(ILrc;)Lsa;",
+      "originalName": "a",
+      "to": "registerSoundEffectStream",
+      "evidence": "Source-purpose review: Adds the sample stream to the sound effect mixer and records its tracking node.",
       "confidence": "reviewed"
     },
     {
@@ -8522,6 +8739,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ne.a(BI)Z",
+      "originalName": "a",
+      "to": "isMineAchievementUnlocked",
+      "evidence": "Source-purpose review: Looks up the achievement ID in the unlocked-achievement bit table.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ne.a(II)V",
       "originalName": "a",
       "to": "playMineSound",
@@ -8799,6 +9023,13 @@
       "originalName": "a",
       "to": "requestRead",
       "evidence": "Source-purpose review: Creates and enqueues a disk-read request on the ordinary caller path. Preserve original per-game opcode/flag parameters,allocation/field-store/enqueue order,sign-extended key,guards,null returns,helper/recursive calls and diagnostic exceptions;do not discard parameters that callers often pass as constants. Owning body/abstract declaration and bound incoming contexts reviewed;preserve modifiers,descriptors,unselected leaves and all literal values.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nm.a(I[II)Z",
+      "originalName": "a",
+      "to": "isBitSet",
+      "evidence": "Source-purpose review: Tests the requested bit in an array of packed 32-bit words.",
       "confidence": "reviewed"
     },
     {
@@ -9509,10 +9740,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:om.a(B)V",
+      "originalName": "a",
+      "to": "drawActiveMineHints",
+      "evidence": "Source-purpose review: Draws the first popup in each hint queue when present.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:om.a(IJ)Lal;",
+      "originalName": "a",
+      "to": "findFirstByKey",
+      "evidence": "Source-purpose review: Starts lookup in the bucket for the requested key and advances the cursor past the first match.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:om.a(JZLal;)V",
+      "originalName": "a",
+      "to": "put",
+      "evidence": "Source-purpose review: Unlinks the node from any previous secondary list, appends it to the matching bucket, and sets its key.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:om.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 89e730988f69110ba06b62ca3eb81f5cb2811b4e83a2d9c8396403cbdb61276a.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:om.c(I)Lal;",
+      "originalName": "c",
+      "to": "findNextByKey",
+      "evidence": "Source-purpose review: Continues the active bucket scan and returns the next node with the saved key.",
       "confidence": "reviewed"
     },
     {
@@ -9758,6 +10017,13 @@
       "originalName": "a",
       "to": "decodeCp1252String",
       "evidence": "Source-purpose review: Decodes a supplied byte span using the CP1252 extension table and compacts the output by skipping zero bytes on the normal path. Byte at most 13 clears field_e before allocation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.a(ZI)V",
+      "originalName": "a",
+      "to": "updateMineHintPopups",
+      "evidence": "Source-purpose review: Advances the active popup, removes expired optional hints, and queues a reminder after enough idle time.",
       "confidence": "reviewed"
     },
     {
@@ -11630,6 +11896,62 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:th.a(B)V",
+      "originalName": "a",
+      "to": "resetHintFlags",
+      "evidence": "Source-purpose review: Allocates an empty seen-flag table for both mines.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:th.a(BI)I",
+      "originalName": "a",
+      "to": "roundUpToMultipleOfEight",
+      "evidence": "Source-purpose review: Rounds the supplied value up to the next multiple of eight when needed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:th.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the shared string and flag table.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:th.a(IIB)Z",
+      "originalName": "a",
+      "to": "hasSeenHint",
+      "evidence": "Source-purpose review: Reads the flag for the requested hint and mine.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:th.a(III)V",
+      "originalName": "a",
+      "to": "markHintSeen",
+      "evidence": "Source-purpose review: Marks the hint seen for the specified mine or for both mines when the hint is shared.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:th.a(ILld;)V",
+      "originalName": "a",
+      "to": "readHintFlags",
+      "evidence": "Source-purpose review: Reads one bit per hint and mine into the history table.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:th.a(ILth;)V",
+      "originalName": "a",
+      "to": "mergeSeenHintFlags",
+      "evidence": "Source-purpose review: Copies any seen flags from the supplied history into this history.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:th.b(ILld;)V",
+      "originalName": "b",
+      "to": "writeHintFlags",
+      "evidence": "Source-purpose review: Writes the seen flags for both mines in hint order.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ti.a(IIII)V",
       "originalName": "a",
       "to": "activateFromInput",
@@ -11690,6 +12012,48 @@
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tm.a(B)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the shared byte array reference.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tm.a(I)Z",
+      "originalName": "a",
+      "to": "hasFinishedEntering",
+      "evidence": "Source-purpose review: Reports whether popup entrance animation progress has reached one.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tm.a(Z)V",
+      "originalName": "a",
+      "to": "captureCameraOffsets",
+      "evidence": "Source-purpose review: Records both current camera offsets for positioning the popup while the mine scrolls.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tm.a(ZB)V",
+      "originalName": "a",
+      "to": "advancePopupAnimation",
+      "evidence": "Source-purpose review: Advances the popup along its quadratic path and updates its pulse and remaining display time.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tm.b(B)V",
+      "originalName": "b",
+      "to": "drawPopup",
+      "evidence": "Source-purpose review: Renders the hint frame, tutorial copy, and any marker associated with the triggering position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tm.e(I)Z",
+      "originalName": "e",
+      "to": "shouldRemovePopup",
+      "evidence": "Source-purpose review: Tests the remaining display time and whether the popup has finished entering outside the view bounds.",
       "confidence": "reviewed"
     },
     {
@@ -12285,6 +12649,13 @@
       "originalName": "a",
       "to": "releaseSampleIds",
       "evidence": "Source-purpose review: Releases the encoded sample IDs once the decoded instrument samples are ready.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vc.a(III)V",
+      "originalName": "a",
+      "to": "recordMineHintAcknowledgement",
+      "evidence": "Source-purpose review: Records the hint for the current mine and persists a newly acknowledged account hint.",
       "confidence": "reviewed"
     },
     {
@@ -13116,7 +13487,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-minerdisturbance-rules.mjs": "16fcf2e48a0b24b7a3b5adfaa84bb4d835098253436d0d71784385c2e1228b80",
-      "minerdisturbance-names.json": "99c86667a2da902677827df102018d7fba7b705ea89d57ca61dcc4c9701761b1",
+      "minerdisturbance-names.json": "ee761f5e5a4abd79783e69ec985a39650cad3b381e5c3716679bbba6ed84bb29",
       "reproduce-minerdisturbance.mjs": "9c29b772086ae02805a24c9b493bfd651e742e7206976e902e269a1ae4c1e5d3",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
