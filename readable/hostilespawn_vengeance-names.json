@@ -1089,6 +1089,31 @@
       "qm",
       "SceneryObject",
       "Represents a world entity created from a map location and scenery object type for the scenery list."
+    ],
+    [
+      "re",
+      "GameMenuController",
+      "Owns the current menu screen, menu selection input, scrollable rows, and mission and highscore panels."
+    ],
+    [
+      "gm",
+      "WidgetStyleLayer",
+      "Stores optional frame, overlay, text appearance and offsets that can be copied or layered onto a widget style."
+    ],
+    [
+      "ha",
+      "StatefulWidgetRenderer",
+      "Combines up to six style layers according to the widget interaction state before drawing the result."
+    ],
+    [
+      "le",
+      "MenuWidget",
+      "Holds menu widget bounds, styles and children, with recursive layout, input and drawing."
+    ],
+    [
+      "na",
+      "WidgetTheme",
+      "Supplies the default widget colors, fonts, drawing styles and tooltip rendering."
     ]
   ],
   "methods": [
@@ -12200,6 +12225,286 @@
       "(Z)V",
       "initializeSharedWidgetResources",
       "Source-purpose review: Obtains the default widget theme, creates the shared UI container and prepares its contents."
+    ],
+    [
+      "gm",
+      "a",
+      "(ILjava/lang/String;[Ljava/lang/String;I)V",
+      "showAccountCreationResult",
+      "Source-purpose review: Selects the account creation result dialog according to its response code and supplied text."
+    ],
+    [
+      "gm",
+      "a",
+      "(Ljava/lang/CharSequence;CB)I",
+      "countCharacterOccurrences",
+      "Source-purpose review: Counts exact matches of the supplied character in the sequence."
+    ],
+    [
+      "gm",
+      "b",
+      "(I)V",
+      "resetStyle",
+      "Source-purpose review: Restores style defaults and clears frame and overlay sprites."
+    ],
+    [
+      "gm",
+      "a",
+      "(Z[Lbd;)Lgm;",
+      "setFrameSprites",
+      "Source-purpose review: Stores the frame sprite array and returns the style layer."
+    ],
+    [
+      "gm",
+      "a",
+      "(IZ)Lgm;",
+      "setTextColor",
+      "Source-purpose review: Stores the text color used by the font renderer."
+    ],
+    [
+      "gm",
+      "a",
+      "(Lha;IILag;I)V",
+      "drawLayer",
+      "Source-purpose review: Draws the frame, optional aligned overlay, and styled text for the widget."
+    ],
+    [
+      "gm",
+      "a",
+      "(Lag;Lgm;BLha;II)V",
+      "applyToLayer",
+      "Source-purpose review: Applies the defined properties to another style layer and can draw the previous layer before resetting it."
+    ],
+    [
+      "gm",
+      "a",
+      "(Lgm;B)V",
+      "copyTo",
+      "Source-purpose review: Copies the style values and sprite references to another layer."
+    ],
+    [
+      "gm",
+      "a",
+      "(II)Lgm;",
+      "setTextShadowColor",
+      "Source-purpose review: Stores the shadow color passed after the text color in the font call."
+    ],
+    [
+      "gm",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared sprite, list and text references."
+    ],
+    [
+      "gm",
+      "a",
+      "(Ljava/lang/CharSequence;IZ)Ljava/lang/String;",
+      "getDisplayNameValidationError",
+      "Source-purpose review: Returns the first applicable length or character validation error for the requested name."
+    ],
+    [
+      "gm",
+      "a",
+      "(BI)Lgm;",
+      "setVerticalOffset",
+      "Source-purpose review: Sets the style offset added to the widget y coordinate."
+    ],
+    [
+      "gm",
+      "b",
+      "(II)Lgm;",
+      "setHorizontalOffset",
+      "Source-purpose review: Sets the style offset added to the widget x coordinate."
+    ],
+    [
+      "gm",
+      "a",
+      "(BZ)Lgm;",
+      "setDrawUnderlyingLayer",
+      "Source-purpose review: Sets whether applying the layer first draws the existing style."
+    ],
+    [
+      "ha",
+      "a",
+      "(IZ)Lgm;",
+      "createStateStyle",
+      "Source-purpose review: Creates and installs a fresh style layer for the requested state."
+    ],
+    [
+      "ha",
+      "a",
+      "(ZLbd;)V",
+      "setOverlaySpriteForAllStates",
+      "Source-purpose review: Sets the same single overlay sprite on every configured state layer."
+    ],
+    [
+      "ha",
+      "a",
+      "(BLjava/lang/String;)V",
+      "setAccountIdentifierAndOpenLogin",
+      "Source-purpose review: Passes the identifier to the account form and opens the login dialog."
+    ],
+    [
+      "ha",
+      "a",
+      "(ZILha;)V",
+      "copyStylesTo",
+      "Source-purpose review: Copies base renderer properties and either copies or shares the per-state layers."
+    ],
+    [
+      "ha",
+      "a",
+      "(IILp;I)V",
+      "drawFadingBeamEffect",
+      "Source-purpose review: Draws the tapered effect between the stored beam origin and its endpoint with opacity reduced by the effect age."
+    ],
+    [
+      "ha",
+      "b",
+      "(I)V",
+      "initializeLogoGammaTable",
+      "Source-purpose review: Updates the projection clip and builds the gamma lookup used by logo rendering."
+    ],
+    [
+      "ha",
+      "a",
+      "(I[Lbd;B)V",
+      "setFrameSpritesForState",
+      "Source-purpose review: Creates the state layer when needed and updates its frame sprites."
+    ],
+    [
+      "ha",
+      "a",
+      "(Z[Lbd;)V",
+      "setFrameSpritesForAllStates",
+      "Source-purpose review: Sets the same frame sprite array on all configured state layers."
+    ],
+    [
+      "le",
+      "a",
+      "(IZ)V",
+      "drawRootWidget",
+      "Source-purpose review: Starts the widget draw pass with the raster bounds and root offsets."
+    ],
+    [
+      "le",
+      "c",
+      "(B)V",
+      "closeGameConnection",
+      "Source-purpose review: Closes the active game transport and clears the global reference."
+    ],
+    [
+      "le",
+      "a",
+      "(IIIII)V",
+      "setBoundsImmediately",
+      "Source-purpose review: Stores the new bounds and clears the pending position and size deltas."
+    ],
+    [
+      "le",
+      "a",
+      "(IIIZBI)V",
+      "updateWidgetTree",
+      "Source-purpose review: Advances widget bounds, computes pointer state within the clip and updates child widgets."
+    ],
+    [
+      "le",
+      "a",
+      "(ZIZBZIZIZZI)V",
+      "drawWidgetTree",
+      "Source-purpose review: Draws the widget within its clip, traverses children and restores the prior raster clip."
+    ],
+    [
+      "le",
+      "a",
+      "(ZLle;)V",
+      "addChild",
+      "Source-purpose review: Creates the child deque on demand and appends the supplied widget."
+    ],
+    [
+      "le",
+      "a",
+      "(Lle;I)V",
+      "inheritDefinedStyleProperties",
+      "Source-purpose review: Copies properties defined by the supplied widget style."
+    ],
+    [
+      "le",
+      "a",
+      "(ZZ)V",
+      "updateRootWidget",
+      "Source-purpose review: Sets the root input flags and starts the update pass with the raster bounds."
+    ],
+    [
+      "na",
+      "a",
+      "(IIILjava/lang/String;)V",
+      "drawWrappedTooltip",
+      "Source-purpose review: Fits and wraps the tooltip text and draws it inside a themed box."
+    ],
+    [
+      "na",
+      "a",
+      "(Lvm;B)V",
+      "initializeDefaultStyles",
+      "Source-purpose review: Builds the theme layouts and widget renderers using the supplied font."
+    ],
+    [
+      "na",
+      "a",
+      "(IILjava/lang/String;B)V",
+      "drawSingleLineTooltip",
+      "Source-purpose review: Measures and clips a single-line tooltip, then draws its frame and text."
+    ],
+    [
+      "na",
+      "a",
+      "(IIIIIII)V",
+      "fillRectangleWithAlpha",
+      "Source-purpose review: Forwards the rectangle geometry, color and opacity to the rasterizer."
+    ],
+    [
+      "na",
+      "a",
+      "(IIIIII)V",
+      "drawLine",
+      "Source-purpose review: Forwards the line endpoints and color to the rasterizer."
+    ],
+    [
+      "na",
+      "a",
+      "(ILjava/lang/String;II)V",
+      "drawTooltip",
+      "Source-purpose review: Selects the wrapped or single-line tooltip renderer from the theme setting."
+    ],
+    [
+      "re",
+      "f",
+      "(I)V",
+      "refreshCampaignMenuAndScores",
+      "Source-purpose review: Loads available expansion missions, updates the menu options, and refreshes score requests."
+    ],
+    [
+      "re",
+      "f",
+      "(B)V",
+      "activateMenuSelection",
+      "Source-purpose review: Confirms the current selection or dispatches the active menu action."
+    ],
+    [
+      "re",
+      "d",
+      "(I)V",
+      "refreshMissionHighscoreResult",
+      "Source-purpose review: Requests the current campaign leaderboard and processes the ready result."
+    ],
+    [
+      "re",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+      "replaceLiteralText",
+      "Source-purpose review: Replaces every occurrence of a literal substring and resumes scanning after the inserted text."
     ]
   ],
   "fields": [

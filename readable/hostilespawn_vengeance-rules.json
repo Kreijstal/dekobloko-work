@@ -962,10 +962,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:gm",
+      "originalName": "gm",
+      "to": "WidgetStyleLayer",
+      "evidence": "Stores optional frame, overlay, text appearance and offsets that can be copied or layered onto a widget style.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:gn",
       "originalName": "gn",
       "to": "ViewportSizingController",
       "evidence": "Owns the requested and active viewport dimensions and applies adaptive resizing through the viewport callback.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ha",
+      "originalName": "ha",
+      "to": "StatefulWidgetRenderer",
+      "evidence": "Combines up to six style layers according to the widget interaction state before drawing the result.",
       "confidence": "reviewed"
     },
     {
@@ -1235,6 +1249,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:le",
+      "originalName": "le",
+      "to": "MenuWidget",
+      "evidence": "Holds menu widget bounds, styles and children, with recursive layout, input and drawing.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:lf",
       "originalName": "lf",
       "to": "AmbientSoundLoop",
@@ -1365,6 +1386,13 @@
       "originalName": "n",
       "to": "AccountNameAvailabilityValidator",
       "evidence": "Complete instance contract reviewed: constructor plus text/status/reset methods and two private cache fields. Syntax checks precede asynchronous account-name query; completed error-free result cached by exact input, with explicit Name is available/That name is not available diagnostics and valid/invalid/checking result branches. Corresponding already-readable AoG validator is corroborating context, not automatic name transfer. Preserve inherited method names/overrides, every game-specific guard/reset/exception/static helper and default. No native owned/type-use declarations; same-spelling non-class literals, when present, explicitly reviewed and pinned unchanged.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:na",
+      "originalName": "na",
+      "to": "WidgetTheme",
+      "evidence": "Supplies the default widget colors, fonts, drawing styles and tooltip rendering.",
       "confidence": "reviewed"
     },
     {
@@ -1652,6 +1680,13 @@
       "originalName": "rd",
       "to": "SoundCache",
       "evidence": "Caches decoded PCM and resumes decoding in-progress Vorbis samples from a separate music archive.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:re",
+      "originalName": "re",
+      "to": "GameMenuController",
+      "evidence": "Owns the current menu screen, menu selection input, scrollable rows, and mission and highscore panels.",
       "confidence": "reviewed"
     },
     {
@@ -6702,6 +6737,104 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gm.a(BI)Lgm;",
+      "originalName": "a",
+      "to": "setVerticalOffset",
+      "evidence": "Source-purpose review: Sets the style offset added to the widget y coordinate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(BZ)Lgm;",
+      "originalName": "a",
+      "to": "setDrawUnderlyingLayer",
+      "evidence": "Source-purpose review: Sets whether applying the layer first draws the existing style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the shared sprite, list and text references.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(II)Lgm;",
+      "originalName": "a",
+      "to": "setTextShadowColor",
+      "evidence": "Source-purpose review: Stores the shadow color passed after the text color in the font call.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(ILjava/lang/String;[Ljava/lang/String;I)V",
+      "originalName": "a",
+      "to": "showAccountCreationResult",
+      "evidence": "Source-purpose review: Selects the account creation result dialog according to its response code and supplied text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(IZ)Lgm;",
+      "originalName": "a",
+      "to": "setTextColor",
+      "evidence": "Source-purpose review: Stores the text color used by the font renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(Lag;Lgm;BLha;II)V",
+      "originalName": "a",
+      "to": "applyToLayer",
+      "evidence": "Source-purpose review: Applies the defined properties to another style layer and can draw the previous layer before resetting it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(Lgm;B)V",
+      "originalName": "a",
+      "to": "copyTo",
+      "evidence": "Source-purpose review: Copies the style values and sprite references to another layer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(Lha;IILag;I)V",
+      "originalName": "a",
+      "to": "drawLayer",
+      "evidence": "Source-purpose review: Draws the frame, optional aligned overlay, and styled text for the widget.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(Ljava/lang/CharSequence;CB)I",
+      "originalName": "a",
+      "to": "countCharacterOccurrences",
+      "evidence": "Source-purpose review: Counts exact matches of the supplied character in the sequence.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(Ljava/lang/CharSequence;IZ)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getDisplayNameValidationError",
+      "evidence": "Source-purpose review: Returns the first applicable length or character validation error for the requested name.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.a(Z[Lbd;)Lgm;",
+      "originalName": "a",
+      "to": "setFrameSprites",
+      "evidence": "Source-purpose review: Stores the frame sprite array and returns the style layer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.b(I)V",
+      "originalName": "b",
+      "to": "resetStyle",
+      "evidence": "Source-purpose review: Restores style defaults and clears frame and overlay sprites.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gm.b(II)Lgm;",
+      "originalName": "b",
+      "to": "setHorizontalOffset",
+      "evidence": "Source-purpose review: Sets the style offset added to the widget x coordinate.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gn.a(B)V",
       "originalName": "a",
       "to": "applyAdaptiveSize",
@@ -6793,6 +6926,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ha.a(BLjava/lang/String;)V",
+      "originalName": "a",
+      "to": "setAccountIdentifierAndOpenLogin",
+      "evidence": "Source-purpose review: Passes the identifier to the account form and opens the login dialog.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ha.a(CIBLjava/lang/StringBuilder;)Ljava/lang/StringBuilder;",
       "originalName": "a",
       "to": "resizeBuilderWithPadding",
@@ -6804,6 +6944,55 @@
       "originalName": "a",
       "to": "paintWidget",
       "evidence": "Source-purpose review: Paints the supplied widget at its origin. The base widget chooses when to call the painter and supplies the render flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(IILp;I)V",
+      "originalName": "a",
+      "to": "drawFadingBeamEffect",
+      "evidence": "Source-purpose review: Draws the tapered effect between the stored beam origin and its endpoint with opacity reduced by the effect age.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(IZ)Lgm;",
+      "originalName": "a",
+      "to": "createStateStyle",
+      "evidence": "Source-purpose review: Creates and installs a fresh style layer for the requested state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(I[Lbd;B)V",
+      "originalName": "a",
+      "to": "setFrameSpritesForState",
+      "evidence": "Source-purpose review: Creates the state layer when needed and updates its frame sprites.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(ZILha;)V",
+      "originalName": "a",
+      "to": "copyStylesTo",
+      "evidence": "Source-purpose review: Copies base renderer properties and either copies or shares the per-state layers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(ZLbd;)V",
+      "originalName": "a",
+      "to": "setOverlaySpriteForAllStates",
+      "evidence": "Source-purpose review: Sets the same single overlay sprite on every configured state layer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(Z[Lbd;)V",
+      "originalName": "a",
+      "to": "setFrameSpritesForAllStates",
+      "evidence": "Source-purpose review: Sets the same frame sprite array on all configured state layers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.b(I)V",
+      "originalName": "b",
+      "to": "initializeLogoGammaTable",
+      "evidence": "Source-purpose review: Updates the projection clip and builds the gamma lookup used by logo rendering.",
       "confidence": "reviewed"
     },
     {
@@ -8046,6 +8235,62 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:le.a(IIIII)V",
+      "originalName": "a",
+      "to": "setBoundsImmediately",
+      "evidence": "Source-purpose review: Stores the new bounds and clears the pending position and size deltas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:le.a(IIIZBI)V",
+      "originalName": "a",
+      "to": "updateWidgetTree",
+      "evidence": "Source-purpose review: Advances widget bounds, computes pointer state within the clip and updates child widgets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:le.a(IZ)V",
+      "originalName": "a",
+      "to": "drawRootWidget",
+      "evidence": "Source-purpose review: Starts the widget draw pass with the raster bounds and root offsets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:le.a(Lle;I)V",
+      "originalName": "a",
+      "to": "inheritDefinedStyleProperties",
+      "evidence": "Source-purpose review: Copies properties defined by the supplied widget style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:le.a(ZIZBZIZIZZI)V",
+      "originalName": "a",
+      "to": "drawWidgetTree",
+      "evidence": "Source-purpose review: Draws the widget within its clip, traverses children and restores the prior raster clip.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:le.a(ZLle;)V",
+      "originalName": "a",
+      "to": "addChild",
+      "evidence": "Source-purpose review: Creates the child deque on demand and appends the supplied widget.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:le.a(ZZ)V",
+      "originalName": "a",
+      "to": "updateRootWidget",
+      "evidence": "Source-purpose review: Sets the root input flags and starts the update pass with the raster bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:le.c(B)V",
+      "originalName": "c",
+      "to": "closeGameConnection",
+      "evidence": "Source-purpose review: Closes the active game transport and clears the global reference.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:le.e(I)V",
       "originalName": "e",
       "to": "resetStaticState",
@@ -8736,6 +8981,48 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 3 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 81c3e1411ccdf0c89895a52a4794538fe3e93cc35f3baff0e899ec44c0021a22.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:na.a(IIIIII)V",
+      "originalName": "a",
+      "to": "drawLine",
+      "evidence": "Source-purpose review: Forwards the line endpoints and color to the rasterizer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:na.a(IIIIIII)V",
+      "originalName": "a",
+      "to": "fillRectangleWithAlpha",
+      "evidence": "Source-purpose review: Forwards the rectangle geometry, color and opacity to the rasterizer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:na.a(IIILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "drawWrappedTooltip",
+      "evidence": "Source-purpose review: Fits and wraps the tooltip text and draws it inside a themed box.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:na.a(IILjava/lang/String;B)V",
+      "originalName": "a",
+      "to": "drawSingleLineTooltip",
+      "evidence": "Source-purpose review: Measures and clips a single-line tooltip, then draws its frame and text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:na.a(ILjava/lang/String;II)V",
+      "originalName": "a",
+      "to": "drawTooltip",
+      "evidence": "Source-purpose review: Selects the wrapped or single-line tooltip renderer from the theme setting.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:na.a(Lvm;B)V",
+      "originalName": "a",
+      "to": "initializeDefaultStyles",
+      "evidence": "Source-purpose review: Builds the theme layouts and widget renderers using the supplied font.",
       "confidence": "reviewed"
     },
     {
@@ -10402,6 +10689,34 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 8 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "replaceLiteralText",
+      "evidence": "Source-purpose review: Replaces every occurrence of a literal substring and resumes scanning after the inserted text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.d(I)V",
+      "originalName": "d",
+      "to": "refreshMissionHighscoreResult",
+      "evidence": "Source-purpose review: Requests the current campaign leaderboard and processes the ready result.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.f(B)V",
+      "originalName": "f",
+      "to": "activateMenuSelection",
+      "evidence": "Source-purpose review: Confirms the current selection or dispatches the active menu action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.f(I)V",
+      "originalName": "f",
+      "to": "refreshCampaignMenuAndScores",
+      "evidence": "Source-purpose review: Loads available expansion missions, updates the menu options, and refreshes score requests.",
       "confidence": "reviewed"
     },
     {
@@ -13368,7 +13683,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-hostilespawn_vengeance-rules.mjs": "bd4983d008d73d23ae1bead320db5b9066cb068364feecec10df25c10ddbff04",
-      "hostilespawn_vengeance-names.json": "35d153f385a24120c230ba63c2ec18cd634c57b3411644552d851c9fd119fbe8",
+      "hostilespawn_vengeance-names.json": "b6ae8adf5fcf66c29b491c89eb3064e8e1f53bbc1687f7877f7908a3d46b34ea",
       "reproduce-hostilespawn_vengeance.mjs": "40c77f27ca968e11d14121fe671373284e37e0393b0fc20f781e4df14ef88438",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
