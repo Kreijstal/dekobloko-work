@@ -674,6 +674,41 @@
       "be",
       "StrongCacheEntry",
       "Holds the cached object directly in a field and identifies itself as a strong entry."
+    ],
+    [
+      "nb",
+      "LoginCredentials",
+      "Defines how login credentials are encoded and which login method is sent."
+    ],
+    [
+      "hb",
+      "NumericNameCredentials",
+      "Writes the numeric account name and the credential string for the standard login method."
+    ],
+    [
+      "mi",
+      "TextNameCredentials",
+      "Writes a text account name followed by the encoded credential string."
+    ],
+    [
+      "ml",
+      "AlternateNumericNameCredentials",
+      "Selects an alternate login method while inheriting the numeric name credential encoding."
+    ],
+    [
+      "ll",
+      "BrowserCookieSupport",
+      "Builds browser cookie string attributes and sends the assignment to the applet’s browser bridge."
+    ],
+    [
+      "wj",
+      "GameLoginFlow",
+      "Tracks the login response and client state while the game login is in progress."
+    ],
+    [
+      "ja",
+      "ClientScreenState",
+      "Holds the current screen ID and prepares the text and button layout for client notices."
     ]
   ],
   "methods": [
@@ -10658,6 +10693,342 @@
       "(B)Ljava/lang/Object;",
       "getCachedValue",
       "Source-purpose review: Declares value retrieval for each cache entry implementation."
+    ],
+    [
+      "nb",
+      "a",
+      "(BLdh;)V",
+      "writeCredentials",
+      "Source-purpose review: Declares how each login method serializes its credentials to the packet buffer."
+    ],
+    [
+      "hb",
+      "a",
+      "(BLdh;)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the numeric account name and encoded credential string."
+    ],
+    [
+      "mi",
+      "a",
+      "(BLdh;)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the text account name and encoded credential string."
+    ],
+    [
+      "nb",
+      "c",
+      "(I)Lcm;",
+      "getLoginMethod",
+      "Source-purpose review: Declares the method identifier used when constructing a game login request."
+    ],
+    [
+      "hb",
+      "c",
+      "(I)Lcm;",
+      "getLoginMethod",
+      "Source-purpose review: Returns the standard numeric account login method."
+    ],
+    [
+      "mi",
+      "c",
+      "(I)Lcm;",
+      "getLoginMethod",
+      "Source-purpose review: Returns the login method for text account credentials."
+    ],
+    [
+      "ml",
+      "c",
+      "(I)Lcm;",
+      "getLoginMethod",
+      "Source-purpose review: Returns the alternate login method for the inherited numeric credentials."
+    ],
+    [
+      "nb",
+      "a",
+      "(III)Lci;",
+      "createSolidSquareSprite",
+      "Source-purpose review: Creates a square sprite and fills its pixel array with the supplied color."
+    ],
+    [
+      "nb",
+      "a",
+      "(I)V",
+      "openOfflineLoginPanelAtStage",
+      "Source-purpose review: Opens the client login panel in the offline interface and sets the requested stage."
+    ],
+    [
+      "nb",
+      "b",
+      "(I)V",
+      "clearLoginCredentialStatics",
+      "Source-purpose review: Releases the arrays and client references stored on the credential base class."
+    ],
+    [
+      "hb",
+      "a",
+      "(Lgf;IZ)I",
+      "pollAccountMenuActions",
+      "Source-purpose review: Updates the account menu through the client and returns its requested action."
+    ],
+    [
+      "hb",
+      "a",
+      "(Lpk;IILjava/lang/String;Lem;)V",
+      "computeJustifiedCaretPositions",
+      "Source-purpose review: Computes character boundary positions from glyph widths and the current justification adjustments."
+    ],
+    [
+      "ml",
+      "e",
+      "(I)Ljava/lang/String;",
+      "getVisibleTooltipText",
+      "Source-purpose review: Returns the tooltip during its visible interval when no other UI suppresses it."
+    ],
+    [
+      "Terraphoenix",
+      "n",
+      "(I)V",
+      "openHighscoreLogin",
+      "Source-purpose review: Selects the highscore sign-in screen and initializes its menu selection."
+    ],
+    [
+      "e",
+      "a",
+      "(B)V",
+      "showFullscreenFocusNotice",
+      "Source-purpose review: Uses the browser capability check before opening the fullscreen focus notice."
+    ],
+    [
+      "wj",
+      "a",
+      "(IZ)V",
+      "tryEnterFullscreen",
+      "Source-purpose review: Requests an AWT or browser fullscreen surface and reports the result through a client notice."
+    ],
+    [
+      "wj",
+      "a",
+      "(ZILjava/lang/String;Ljava/lang/String;IZ)I",
+      "pollGameLogin",
+      "Source-purpose review: Advances the game login protocol and returns the current login result."
+    ],
+    [
+      "wj",
+      "a",
+      "(I)I",
+      "getDialogBottom",
+      "Source-purpose review: Returns the bottom edge used to test whether the pointer is inside the client dialog."
+    ],
+    [
+      "ja",
+      "a",
+      "(Z)Z",
+      "isSavedLoginAvailable",
+      "Source-purpose review: Returns whether the login form can submit without newly entered credentials."
+    ],
+    [
+      "ja",
+      "a",
+      "(CB)Z",
+      "isAllowedDisplayNameCharacter",
+      "Source-purpose review: Rejects control characters and accepts letters, digits, and the configured name punctuation."
+    ],
+    [
+      "ja",
+      "c",
+      "(B)V",
+      "pushRasterState",
+      "Source-purpose review: Saves the active raster target and clip bounds on the stack, reusing an available snapshot."
+    ],
+    [
+      "ja",
+      "a",
+      "(IZI)V",
+      "configureClientNotice",
+      "Source-purpose review: Selects the notice content, calculates the button bounds, and initializes the selection state."
+    ],
+    [
+      "ll",
+      "a",
+      "(I[B)Ljava/lang/String;",
+      "decodeCp1252Bytes",
+      "Source-purpose review: Decodes the entire byte array through the CP1252 text decoder."
+    ],
+    [
+      "ll",
+      "a",
+      "(BZ)V",
+      "initializeHighscoreMenuSelection",
+      "Source-purpose review: Resets the highscore login and menu interaction state and creates a two-entry selection controller."
+    ],
+    [
+      "ll",
+      "b",
+      "(I)V",
+      "clearMenuLayoutReferences",
+      "Source-purpose review: Clears the static arrays used by the client menu layouts."
+    ],
+    [
+      "ll",
+      "a",
+      "(Ljava/lang/String;JBLjava/applet/Applet;Ljava/lang/String;)V",
+      "writeBrowserCookie",
+      "Source-purpose review: Formats the named cookie and expiry attributes and sends the assignment to the browser."
+    ],
+    [
+      "rk",
+      "a",
+      "(Ljava/applet/Applet;Z)V",
+      "clearSessionAndReloadPage",
+      "Source-purpose review: Clears the applet session cookie before asking the browser to reload the host page."
+    ],
+    [
+      "gi",
+      "a",
+      "(ILjava/lang/String;ZIILjava/lang/String;Ljava/lang/String;)I",
+      "pollAccountCreation",
+      "Source-purpose review: Wraps the entered text values and delegates to the account creation request handler."
+    ],
+    [
+      "vl",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getAccountFormName",
+      "Source-purpose review: Selects the account name from the supplied account data or the editable form state."
+    ],
+    [
+      "ig",
+      "a",
+      "(II)V",
+      "notifyBrowserOfWindowResize",
+      "Source-purpose review: Passes the resize mode to the browser through the applet bridge."
+    ],
+    [
+      "ig",
+      "a",
+      "(Lfa;ILjava/lang/String;Ljava/lang/String;)[Lci;",
+      "loadNamedRgbSpriteFrames",
+      "Source-purpose review: Finds the archive group and file by name and loads the RGB sprite frames from that file."
+    ],
+    [
+      "sd",
+      "a",
+      "(BI)V",
+      "handleHorizontalSelectionKey",
+      "Source-purpose review: Moves the current menu selection on left or right key input and wraps the selection index."
+    ],
+    [
+      "sd",
+      "c",
+      "(B)Z",
+      "isClickOrConfirmRequested",
+      "Source-purpose review: Reports whether the current pointer click or keyboard input activated the selection."
+    ],
+    [
+      "sd",
+      "a",
+      "(Z[Lci;)V",
+      "setMembershipSlideshowSprites",
+      "Source-purpose review: Installs the membership slideshow screenshots and checks that the expected frames are present."
+    ],
+    [
+      "sd",
+      "a",
+      "(IZII)V",
+      "initializeMenuSelection",
+      "Source-purpose review: Resets the activation state and selects the initial item from pointer or keyboard state."
+    ],
+    [
+      "sd",
+      "a",
+      "(B)V",
+      "clearFacePriorityCounts",
+      "Source-purpose review: Zeros the counts used when grouping the mesh faces by priority."
+    ],
+    [
+      "sd",
+      "b",
+      "(B)V",
+      "handleVerticalSelectionKey",
+      "Source-purpose review: Moves the selected menu item on up and down key input."
+    ],
+    [
+      "sd",
+      "a",
+      "(III)V",
+      "updatePointerSelection",
+      "Source-purpose review: Updates the selection and click flag from the current and last-clicked pointer items."
+    ],
+    [
+      "ch",
+      "a",
+      "(B)I",
+      "getDialogTop",
+      "Source-purpose review: Returns the top edge used to test whether the pointer is inside the client dialog."
+    ],
+    [
+      "ch",
+      "b",
+      "(I)V",
+      "clearResearchScreenStatics",
+      "Source-purpose review: Releases the shared text and archive reference held on the research screen class."
+    ],
+    [
+      "ch",
+      "a",
+      "(III[II)V",
+      "fillHalfBlendSpan",
+      "Source-purpose review: Blends each pixel in the span with the supplied half-intensity RGB color."
+    ],
+    [
+      "ch",
+      "c",
+      "(I)[Lrh;",
+      "getQuickChatParameterTypes",
+      "Source-purpose review: Returns the parameter type definitions scanned by the quick-chat type resolver."
+    ],
+    [
+      "ch",
+      "a",
+      "(BII)V",
+      "drawStartupLogoAnimation",
+      "Source-purpose review: Renders the animated startup logo and crossfades through its timed phases."
+    ],
+    [
+      "oh",
+      "a",
+      "(I)V",
+      "refillEquipmentAmmunition",
+      "Source-purpose review: Fills the magazine to its capacity or sets the unlimited-ammunition sentinel."
+    ],
+    [
+      "oh",
+      "a",
+      "(Z)I",
+      "getMagazineCapacity",
+      "Source-purpose review: Returns the magazine capacity defined for this equipment type."
+    ],
+    [
+      "oh",
+      "a",
+      "(Lrk;Lrk;I)Loh;",
+      "consumeAmmunitionReplacements",
+      "Source-purpose review: Consumes replacements from recovered stock first and the existing stores second, returning null when no replacement is available."
+    ],
+    [
+      "oh",
+      "a",
+      "(IIIIIIIII)[Lci;",
+      "buildBeveledNineSliceFrame",
+      "Source-purpose review: Builds the corner, edge, and center sprite pieces for the beveled frame."
+    ],
+    [
+      "oh",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)Z",
+      "containsNameOrReverseWithoutUnderscores",
+      "Source-purpose review: Checks the candidate text for the normalized name in either direction."
     ]
   ],
   "fields": [
