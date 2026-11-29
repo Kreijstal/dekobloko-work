@@ -388,6 +388,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:al",
+      "originalName": "al",
+      "to": "WeightedLruCache",
+      "evidence": "Stores values by key with a capacity measured in entry weights, and evicts deque entries until each insertion fits.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:am",
       "originalName": "am",
       "to": "TextureOperation",
@@ -612,6 +619,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:d",
+      "originalName": "d",
+      "to": "CacheEntry",
+      "evidence": "Defines the value and reference-mode accessors for an entry that retains its weight.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:da",
       "originalName": "da",
       "to": "AccountIdentifierState",
@@ -784,6 +798,13 @@
       "originalName": "el",
       "to": "WidgetRenderer",
       "evidence": "Interface whose single method paints a UiWidget at a position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:en",
+      "originalName": "en",
+      "to": "StrongCacheEntry",
+      "evidence": "Retains its value in an ordinary Object field and reports the strong-reference mode to the cache.",
       "confidence": "reviewed"
     },
     {
@@ -1256,6 +1277,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:jo",
+      "originalName": "jo",
+      "to": "RankingRequestWriter",
+      "evidence": "Writes the ranking request’s ID and limit into the outgoing packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:jp",
       "originalName": "jp",
       "to": "Js5Transport",
@@ -1683,6 +1711,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:og",
+      "originalName": "og",
+      "to": "RankingRequest",
+      "evidence": "Holds the request ID and the row limit used by the leaderboard request and response logic.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:oi",
       "originalName": "oi",
       "to": "IndexedSpriteFactory",
@@ -1904,6 +1939,13 @@
       "originalName": "rd",
       "to": "RandomLineTextureOperation",
       "evidence": "Uses a seeded random generator to pick strokes, then rasterizes the lines into a full monochrome cache.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:re",
+      "originalName": "re",
+      "to": "IntrusiveDequeCursor",
+      "evidence": "Keeps independent cursor state for forward or backward traversal of a shared intrusive deque.",
       "confidence": "reviewed"
     },
     {
@@ -3328,6 +3370,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:al.a(DB)I",
+      "originalName": "a",
+      "to": "roundToInt",
+      "evidence": "Source-purpose review: Rounds by adding one half and casting, as used for the caller’s nonnegative color components.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(IJ)Ljava/lang/Object;",
+      "originalName": "a",
+      "to": "get",
+      "evidence": "Source-purpose review: Looks up a value, removes empty entries, and updates recency or promotes a surviving soft entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(IJLjava/lang/Object;Z)V",
+      "originalName": "a",
+      "to": "putWeightedEntry",
+      "evidence": "Source-purpose review: Removes any replacement entry, evicts enough existing weight, and inserts the new entry into the table and deque.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(JI)V",
+      "originalName": "a",
+      "to": "removeByKey",
+      "evidence": "Source-purpose review: Looks up the entry by key and passes it to the entry-removal routine.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(JLjava/lang/Object;B)V",
+      "originalName": "a",
+      "to": "put",
+      "evidence": "Source-purpose review: Inserts the supplied value at the caller’s key with a default entry weight of one.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:al.a(Ld;I)V",
+      "originalName": "a",
+      "to": "removeEntry",
+      "evidence": "Source-purpose review: Unlinks both sets of node links and adds the entry’s weight back to the free capacity.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:am.a(B)V",
       "originalName": "a",
       "to": "postDecode",
@@ -4539,6 +4623,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:d.b(I)Ljava/lang/Object;",
+      "originalName": "b",
+      "to": "getValue",
+      "evidence": "Source-purpose review: Returns the cached object or null if it is no longer retained. The caller removes the entry when the accessor returns null.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:d.c(B)Z",
+      "originalName": "c",
+      "to": "isSoftReference",
+      "evidence": "Source-purpose review: Reports whether a cache hit should replace this entry with a strong reference. The cache promotes the value when this method returns true.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:da.a(B)Z",
       "originalName": "a",
       "to": "shouldSubmitForValidation",
@@ -5470,10 +5568,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:en.b(I)Ljava/lang/Object;",
+      "originalName": "b",
+      "to": "getValue",
+      "evidence": "Source-purpose review: Returns the object held by the strong cache entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:en.c(B)Z",
+      "originalName": "c",
+      "to": "isSoftReference",
+      "evidence": "Source-purpose review: Returns false for an entry backed by an ordinary object reference.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:en.c(I)V",
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:en.e(B)V",
+      "originalName": "e",
+      "to": "readRankingResponse",
+      "evidence": "Source-purpose review: Matches the response to its request, decodes player names and packed metrics, and unlinks the request.",
       "confidence": "reviewed"
     },
     {
@@ -5656,6 +5775,13 @@
       "originalName": "a",
       "to": "resolveLauncherCacheFile",
       "evidence": "Source-purpose review: Resolves the supplied cache namespace and filename through the existing launcher redirect hook.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fa.a(II)V",
+      "originalName": "a",
+      "to": "resendRankingRequests",
+      "evidence": "Source-purpose review: Traverses the outstanding ranking request deque and writes each request again.",
       "confidence": "reviewed"
     },
     {
@@ -8368,6 +8494,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jo.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the retained audio-loading status label during teardown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jo.a(ZILog;)V",
+      "originalName": "a",
+      "to": "sendRankingRequest",
+      "evidence": "Source-purpose review: Writes the request opcode, the ranking ID, and the requested row limit.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jp.a(B)Z",
       "originalName": "a",
       "to": "isPrefetchQueueFull",
@@ -8575,6 +8715,13 @@
       "originalName": "a",
       "to": "bitLength",
       "evidence": "Determine the integer bit width using unsigned shifts by16,8,4,2,1 and accumulated width. Preserve game-specific threshold/guard parameter positions,unused arithmetic,global side effects,early returns and exception wrappers for every input. Pre-rename body SHA256 19cc6648258c7e4ea60b7388f9ebd2843b902fb664aadc2314020cc27496bd3b. Complete method bodies and their variants reviewed with exact original descriptors,own-field accesses and bound audio caller contexts. Identifier-only naming;preserve argument widths,guards,signed overflow,FP evaluation,shared aliases,all partial writes,call/allocation/exception order,modifiers and override/native bindings. Existing meaningful names remain unchanged;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ke.a(ILfj;)V",
+      "originalName": "a",
+      "to": "readPackedRankingMetrics",
+      "evidence": "Source-purpose review: Unpacks the four ranking values from their shared byte boundaries into the current metrics.",
       "confidence": "reviewed"
     },
     {
@@ -11189,10 +11336,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:og.a(B)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the shared string and hash table references during teardown.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:og.a(Ljava/awt/Component;I)V",
       "originalName": "a",
       "to": "detachKeyboardListeners",
       "evidence": "Source-purpose review: Removes the game keyboard listener and its focus listener from the supplied component.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.a(Ljava/net/URL;Ljava/applet/Applet;B)Ljava/net/URL;",
+      "originalName": "a",
+      "to": "applyAppletSessionSettingsToUrl",
+      "evidence": "Source-purpose review: Adds the session and settings values when they differ from those supplied by the applet.",
       "confidence": "reviewed"
     },
     {
@@ -12694,6 +12855,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:re.a(B)Lq;",
+      "originalName": "a",
+      "to": "beginBackward",
+      "evidence": "Source-purpose review: Starts at the back of the deque and prepares the next step in reverse order.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.a(I)Lq;",
+      "originalName": "a",
+      "to": "beginForward",
+      "evidence": "Source-purpose review: Starts at the front of the deque and prepares the next step in forward order.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:re.a(II)I",
       "originalName": "a",
       "to": "countSetBits",
@@ -12708,10 +12883,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:re.a(ILq;)Lq;",
+      "originalName": "a",
+      "to": "beginBackwardAt",
+      "evidence": "Source-purpose review: Starts reverse traversal at the specified node or uses the back of the deque when given null.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.a(Lq;I)Lq;",
+      "originalName": "a",
+      "to": "beginForwardAt",
+      "evidence": "Source-purpose review: Starts forward traversal from the specified node or from the deque front if the node is null.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.a(Z)Lq;",
+      "originalName": "a",
+      "to": "nextForward",
+      "evidence": "Source-purpose review: Returns the cursor node and moves along the forward link unless the sentinel has been reached.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:re.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.b(Z)Lq;",
+      "originalName": "b",
+      "to": "nextBackward",
+      "evidence": "Source-purpose review: Returns the cursor node and advances it along the reverse link until reaching the sentinel.",
       "confidence": "reviewed"
     },
     {
@@ -16504,7 +16707,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "a741d8895ddd7c300ebe3a0161c5ff20bfc2548ad727bb02cc3f15d34265fd82",
+      "torquing-names.json": "4fa4fd0101aea04f99f3463bb712caf1d0a5507e92f493eb6947f8948293cdb8",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

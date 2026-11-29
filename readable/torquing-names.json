@@ -1284,6 +1284,36 @@
       "pm",
       "ReflectionCheckRequest",
       "Stores the pending check ID and per-operation field and method requests and results."
+    ],
+    [
+      "al",
+      "WeightedLruCache",
+      "Stores values by key with a capacity measured in entry weights, and evicts deque entries until each insertion fits."
+    ],
+    [
+      "d",
+      "CacheEntry",
+      "Defines the value and reference-mode accessors for an entry that retains its weight."
+    ],
+    [
+      "en",
+      "StrongCacheEntry",
+      "Retains its value in an ordinary Object field and reports the strong-reference mode to the cache."
+    ],
+    [
+      "re",
+      "IntrusiveDequeCursor",
+      "Keeps independent cursor state for forward or backward traversal of a shared intrusive deque."
+    ],
+    [
+      "og",
+      "RankingRequest",
+      "Holds the request ID and the row limit used by the leaderboard request and response logic."
+    ],
+    [
+      "jo",
+      "RankingRequestWriter",
+      "Writes the ranking request’s ID and limit into the outgoing packet buffer."
     ]
   ],
   "methods": [
@@ -14642,6 +14672,167 @@
       "(I)V",
       "clearStaticReferences",
       "Source-purpose review: Releases the outgoing packet buffer and the shared message string."
+    ],
+    [
+      "d",
+      "b",
+      "(I)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Returns the cached object or null if it is no longer retained. The caller removes the entry when the accessor returns null."
+    ],
+    [
+      "en",
+      "b",
+      "(I)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Returns the object held by the strong cache entry."
+    ],
+    [
+      "d",
+      "c",
+      "(B)Z",
+      "isSoftReference",
+      "Source-purpose review: Reports whether a cache hit should replace this entry with a strong reference. The cache promotes the value when this method returns true."
+    ],
+    [
+      "en",
+      "c",
+      "(B)Z",
+      "isSoftReference",
+      "Source-purpose review: Returns false for an entry backed by an ordinary object reference."
+    ],
+    [
+      "al",
+      "a",
+      "(DB)I",
+      "roundToInt",
+      "Source-purpose review: Rounds by adding one half and casting, as used for the caller’s nonnegative color components."
+    ],
+    [
+      "al",
+      "a",
+      "(Ld;I)V",
+      "removeEntry",
+      "Source-purpose review: Unlinks both sets of node links and adds the entry’s weight back to the free capacity."
+    ],
+    [
+      "al",
+      "a",
+      "(JLjava/lang/Object;B)V",
+      "put",
+      "Source-purpose review: Inserts the supplied value at the caller’s key with a default entry weight of one."
+    ],
+    [
+      "al",
+      "a",
+      "(IJLjava/lang/Object;Z)V",
+      "putWeightedEntry",
+      "Source-purpose review: Removes any replacement entry, evicts enough existing weight, and inserts the new entry into the table and deque."
+    ],
+    [
+      "al",
+      "a",
+      "(JI)V",
+      "removeByKey",
+      "Source-purpose review: Looks up the entry by key and passes it to the entry-removal routine."
+    ],
+    [
+      "al",
+      "a",
+      "(IJ)Ljava/lang/Object;",
+      "get",
+      "Source-purpose review: Looks up a value, removes empty entries, and updates recency or promotes a surviving soft entry."
+    ],
+    [
+      "re",
+      "a",
+      "(B)Lq;",
+      "beginBackward",
+      "Source-purpose review: Starts at the back of the deque and prepares the next step in reverse order."
+    ],
+    [
+      "re",
+      "a",
+      "(ILq;)Lq;",
+      "beginBackwardAt",
+      "Source-purpose review: Starts reverse traversal at the specified node or uses the back of the deque when given null."
+    ],
+    [
+      "re",
+      "b",
+      "(Z)Lq;",
+      "nextBackward",
+      "Source-purpose review: Returns the cursor node and advances it along the reverse link until reaching the sentinel."
+    ],
+    [
+      "re",
+      "a",
+      "(I)Lq;",
+      "beginForward",
+      "Source-purpose review: Starts at the front of the deque and prepares the next step in forward order."
+    ],
+    [
+      "re",
+      "a",
+      "(Lq;I)Lq;",
+      "beginForwardAt",
+      "Source-purpose review: Starts forward traversal from the specified node or from the deque front if the node is null."
+    ],
+    [
+      "re",
+      "a",
+      "(Z)Lq;",
+      "nextForward",
+      "Source-purpose review: Returns the cursor node and moves along the forward link unless the sentinel has been reached."
+    ],
+    [
+      "jo",
+      "a",
+      "(ZILog;)V",
+      "sendRankingRequest",
+      "Source-purpose review: Writes the request opcode, the ranking ID, and the requested row limit."
+    ],
+    [
+      "jo",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the retained audio-loading status label during teardown."
+    ],
+    [
+      "fa",
+      "a",
+      "(II)V",
+      "resendRankingRequests",
+      "Source-purpose review: Traverses the outstanding ranking request deque and writes each request again."
+    ],
+    [
+      "en",
+      "e",
+      "(B)V",
+      "readRankingResponse",
+      "Source-purpose review: Matches the response to its request, decodes player names and packed metrics, and unlinks the request."
+    ],
+    [
+      "ke",
+      "a",
+      "(ILfj;)V",
+      "readPackedRankingMetrics",
+      "Source-purpose review: Unpacks the four ranking values from their shared byte boundaries into the current metrics."
+    ],
+    [
+      "og",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared string and hash table references during teardown."
+    ],
+    [
+      "og",
+      "a",
+      "(Ljava/net/URL;Ljava/applet/Applet;B)Ljava/net/URL;",
+      "applyAppletSessionSettingsToUrl",
+      "Source-purpose review: Adds the session and settings values when they differ from those supplied by the applet."
     ]
   ],
   "fields": [
