@@ -1074,6 +1074,21 @@
       "oj",
       "WorldEntity",
       "Extends the positioned world object for the player, enemies and active scenery, including entity sprites and collision."
+    ],
+    [
+      "id",
+      "MissionMap",
+      "Loads the mission tile grid, lighting and collision data, script coordinates and positional sound entries."
+    ],
+    [
+      "og",
+      "SubtilePosition",
+      "Stores a fractional position within the map tile and updates it through collision-aware moves."
+    ],
+    [
+      "qm",
+      "SceneryObject",
+      "Represents a world entity created from a map location and scenery object type for the scenery list."
     ]
   ],
   "methods": [
@@ -12003,6 +12018,188 @@
       "(B)Z",
       "suppressSpecialEntityUpdates",
       "Source-purpose review: Pauses those entity updates during the scripted stage until the encounter is activated."
+    ],
+    [
+      "id",
+      "a",
+      "([BI)V",
+      "readMissionMap",
+      "Source-purpose review: Decodes legacy fixed-size map data or delegates to the versioned decoder for newer maps."
+    ],
+    [
+      "id",
+      "b",
+      "(III)I",
+      "findBlockingTileWithRadius",
+      "Source-purpose review: Finds a blocking tile at the requested position or within the enabled neighbor search radius, excluding the special collision code."
+    ],
+    [
+      "id",
+      "a",
+      "(II)V",
+      "updateLocalLightingAndCollision",
+      "Source-purpose review: Fades and propagates tile lighting near the player and recomputes collision using the neighboring tile flags."
+    ],
+    [
+      "id",
+      "a",
+      "(B[B)V",
+      "readVersionedMap",
+      "Source-purpose review: Uses the file version to decode tile data, mission coordinates and optional ambient sound sources."
+    ],
+    [
+      "id",
+      "a",
+      "(III)V",
+      "allocateTileGrid",
+      "Source-purpose review: Initializes the map dimensions and allocates and initializes the per-tile arrays."
+    ],
+    [
+      "id",
+      "c",
+      "(III)I",
+      "getCollisionWithAdjacentTiles",
+      "Source-purpose review: Reads the current tile collision value with optional checks of the three adjacent tiles sharing a corner."
+    ],
+    [
+      "og",
+      "a",
+      "(IBD)V",
+      "offsetAlongHeading",
+      "Source-purpose review: Converts the heading to radians and adds the sine and cosine displacements to the fractional coordinates."
+    ],
+    [
+      "og",
+      "a",
+      "(IDLoc;ZLid;)[Z",
+      "moveWithAdjacentTileCollision",
+      "Source-purpose review: Moves with the adjacent-tile collision lookup and enables neighboring tile checks."
+    ],
+    [
+      "og",
+      "a",
+      "(DLoc;ILid;B)[Z",
+      "moveWithDestinationTileCollision",
+      "Source-purpose review: Moves with the collision lookup for the destination tile positions and omits the neighbor scan."
+    ],
+    [
+      "og",
+      "a",
+      "(Log;I)V",
+      "copyFrom",
+      "Source-purpose review: Copies the supplied fractional coordinates into this position."
+    ],
+    [
+      "og",
+      "a",
+      "(II)V",
+      "resendAchievementAndScoreQueries",
+      "Source-purpose review: Reissues the pending achievement requests and score lookups from their queues."
+    ],
+    [
+      "og",
+      "a",
+      "(Loc;DIILid;)[Z",
+      "moveWithBlockingTileSearch",
+      "Source-purpose review: Moves using the broader collision query that checks nearby blocking tiles."
+    ],
+    [
+      "og",
+      "a",
+      "(DDI)V",
+      "setCoordinates",
+      "Source-purpose review: Sets the vertical and horizontal fractional coordinates from the supplied values."
+    ],
+    [
+      "og",
+      "a",
+      "(IZDILid;ILoc;)[Z",
+      "moveWithCollision",
+      "Source-purpose review: Converts a move into axis displacements, clips them against nearby tiles and returns which axes were blocked."
+    ],
+    [
+      "og",
+      "b",
+      "(DDI)V",
+      "offsetAlongHeading",
+      "Source-purpose review: Moves the position along the heading using a fractional movement amount."
+    ],
+    [
+      "oj",
+      "g",
+      "(I)Lbd;",
+      "getCurrentSprite",
+      "Source-purpose review: Selects a sprite from the type, direction and animation frame, with static sprites for some entities."
+    ],
+    [
+      "oj",
+      "f",
+      "(I)I",
+      "getScreenY",
+      "Source-purpose review: Converts the entity grid position and fractional coordinates to a vertical screen coordinate."
+    ],
+    [
+      "oj",
+      "f",
+      "(B)I",
+      "getScreenX",
+      "Source-purpose review: Converts the entity grid position and fractional coordinates to a horizontal screen coordinate with the sprite offset."
+    ],
+    [
+      "oj",
+      "a",
+      "(ZIIIILoc;)V",
+      "initializeEntity",
+      "Source-purpose review: Initializes the entity from the mission location and type, including sprite, movement and object state."
+    ],
+    [
+      "oj",
+      "b",
+      "(IILid;)[Z",
+      "moveWithEntityCollision",
+      "Source-purpose review: Moves with the collision settings for the entity and normalizes its grid-relative position afterward."
+    ],
+    [
+      "oj",
+      "c",
+      "(B)V",
+      "switchToDeathSprite",
+      "Source-purpose review: Selects the death or splat state for the current type and resets its animation."
+    ],
+    [
+      "oj",
+      "a",
+      "(Lid;II)[Z",
+      "moveWithBlockingTileSearch",
+      "Source-purpose review: Moves using the broader collision query, with the movement direction reversed when the entity mode requires it."
+    ],
+    [
+      "oj",
+      "e",
+      "(I)[[Lbd;",
+      "getDirectionalSpriteFrames",
+      "Source-purpose review: Selects the full directional animation array for the current entity type."
+    ],
+    [
+      "p",
+      "a",
+      "(IILid;)[Z",
+      "moveWithObjectCollision",
+      "Source-purpose review: Chooses the collision test based on the object type and flags, then normalizes the new position."
+    ],
+    [
+      "qm",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;Lgb;)Lpg;",
+      "loadNamedIndexedSprite",
+      "Source-purpose review: Resolves sprite archive group and file names and decodes the indexed sprite."
+    ],
+    [
+      "qm",
+      "a",
+      "(Z)V",
+      "initializeSharedWidgetResources",
+      "Source-purpose review: Obtains the default widget theme, creates the shared UI container and prepares its contents."
     ]
   ],
   "fields": [

@@ -1039,6 +1039,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:id",
+      "originalName": "id",
+      "to": "MissionMap",
+      "evidence": "Loads the mission tile grid, lighting and collision data, script coordinates and positional sound entries.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ig",
       "originalName": "ig",
       "to": "EditableTextField",
@@ -1459,6 +1466,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:og",
+      "originalName": "og",
+      "to": "SubtilePosition",
+      "evidence": "Stores a fractional position within the map tile and updates it through collision-aware moves.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:oi",
       "originalName": "oi",
       "to": "ReverbCombFilter",
@@ -1617,6 +1631,13 @@
       "originalName": "ql",
       "to": "MissionScript",
       "evidence": "Defines the campaign mission lifecycle and its hooks for mission prompts, pickups, doors and map updates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:qm",
+      "originalName": "qm",
+      "to": "SceneryObject",
+      "evidence": "Represents a world entity created from a map location and scenery object type for the scenery list.",
       "confidence": "reviewed"
     },
     {
@@ -7059,6 +7080,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:id.a(B[B)V",
+      "originalName": "a",
+      "to": "readVersionedMap",
+      "evidence": "Source-purpose review: Uses the file version to decode tile data, mission coordinates and optional ambient sound sources.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.a(II)V",
+      "originalName": "a",
+      "to": "updateLocalLightingAndCollision",
+      "evidence": "Source-purpose review: Fades and propagates tile lighting near the player and recomputes collision using the neighboring tile flags.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.a(III)V",
+      "originalName": "a",
+      "to": "allocateTileGrid",
+      "evidence": "Source-purpose review: Initializes the map dimensions and allocates and initializes the per-tile arrays.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.a([BI)V",
+      "originalName": "a",
+      "to": "readMissionMap",
+      "evidence": "Source-purpose review: Decodes legacy fixed-size map data or delegates to the versioned decoder for newer maps.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.b(III)I",
+      "originalName": "b",
+      "to": "findBlockingTileWithRadius",
+      "evidence": "Source-purpose review: Finds a blocking tile at the requested position or within the enabled neighbor search radius, excluding the special collision code.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.c(III)I",
+      "originalName": "c",
+      "to": "getCollisionWithAdjacentTiles",
+      "evidence": "Source-purpose review: Reads the current tile collision value with optional checks of the three adjacent tiles sharing a corner.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ie.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -9145,6 +9208,69 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:og.a(DDI)V",
+      "originalName": "a",
+      "to": "setCoordinates",
+      "evidence": "Source-purpose review: Sets the vertical and horizontal fractional coordinates from the supplied values.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.a(DLoc;ILid;B)[Z",
+      "originalName": "a",
+      "to": "moveWithDestinationTileCollision",
+      "evidence": "Source-purpose review: Moves with the collision lookup for the destination tile positions and omits the neighbor scan.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.a(IBD)V",
+      "originalName": "a",
+      "to": "offsetAlongHeading",
+      "evidence": "Source-purpose review: Converts the heading to radians and adds the sine and cosine displacements to the fractional coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.a(IDLoc;ZLid;)[Z",
+      "originalName": "a",
+      "to": "moveWithAdjacentTileCollision",
+      "evidence": "Source-purpose review: Moves with the adjacent-tile collision lookup and enables neighboring tile checks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.a(II)V",
+      "originalName": "a",
+      "to": "resendAchievementAndScoreQueries",
+      "evidence": "Source-purpose review: Reissues the pending achievement requests and score lookups from their queues.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.a(IZDILid;ILoc;)[Z",
+      "originalName": "a",
+      "to": "moveWithCollision",
+      "evidence": "Source-purpose review: Converts a move into axis displacements, clips them against nearby tiles and returns which axes were blocked.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.a(Loc;DIILid;)[Z",
+      "originalName": "a",
+      "to": "moveWithBlockingTileSearch",
+      "evidence": "Source-purpose review: Moves using the broader collision query that checks nearby blocking tiles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.a(Log;I)V",
+      "originalName": "a",
+      "to": "copyFrom",
+      "evidence": "Source-purpose review: Copies the supplied fractional coordinates into this position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.b(DDI)V",
+      "originalName": "b",
+      "to": "offsetAlongHeading",
+      "evidence": "Source-purpose review: Moves the position along the heading using a fractional movement amount.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:oh.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -9166,10 +9292,66 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:oj.a(Lid;II)[Z",
+      "originalName": "a",
+      "to": "moveWithBlockingTileSearch",
+      "evidence": "Source-purpose review: Moves using the broader collision query, with the movement direction reversed when the entity mode requires it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.a(ZIIIILoc;)V",
+      "originalName": "a",
+      "to": "initializeEntity",
+      "evidence": "Source-purpose review: Initializes the entity from the mission location and type, including sprite, movement and object state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.b(IILid;)[Z",
+      "originalName": "b",
+      "to": "moveWithEntityCollision",
+      "evidence": "Source-purpose review: Moves with the collision settings for the entity and normalizes its grid-relative position afterward.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.c(B)V",
+      "originalName": "c",
+      "to": "switchToDeathSprite",
+      "evidence": "Source-purpose review: Selects the death or splat state for the current type and resets its animation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.e(I)[[Lbd;",
+      "originalName": "e",
+      "to": "getDirectionalSpriteFrames",
+      "evidence": "Source-purpose review: Selects the full directional animation array for the current entity type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.f(B)I",
+      "originalName": "f",
+      "to": "getScreenX",
+      "evidence": "Source-purpose review: Converts the entity grid position and fractional coordinates to a horizontal screen coordinate with the sprite offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.f(I)I",
+      "originalName": "f",
+      "to": "getScreenY",
+      "evidence": "Source-purpose review: Converts the entity grid position and fractional coordinates to a vertical screen coordinate.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:oj.g(B)V",
       "originalName": "g",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.g(I)Lbd;",
+      "originalName": "g",
+      "to": "getCurrentSprite",
+      "evidence": "Source-purpose review: Selects a sprite from the type, direction and animation frame, with static sprites for some entities.",
       "confidence": "reviewed"
     },
     {
@@ -9254,6 +9436,13 @@
       "originalName": "a",
       "to": "turnTowardHeading",
       "evidence": "Source-purpose review: Steps the current heading toward the target using the shortest circular difference and supplied turn rate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:p.a(IILid;)[Z",
+      "originalName": "a",
+      "to": "moveWithObjectCollision",
+      "evidence": "Source-purpose review: Chooses the collision test based on the object type and flags, then normalizes the new position.",
       "confidence": "reviewed"
     },
     {
@@ -10052,6 +10241,20 @@
       "originalName": "f",
       "to": "resetGameTiming",
       "evidence": "Source-purpose review: Resets the game clock and clears the frame and update timestamp histories.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qm.a(Ljava/lang/String;ILjava/lang/String;Lgb;)Lpg;",
+      "originalName": "a",
+      "to": "loadNamedIndexedSprite",
+      "evidence": "Source-purpose review: Resolves sprite archive group and file names and decodes the indexed sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qm.a(Z)V",
+      "originalName": "a",
+      "to": "initializeSharedWidgetResources",
+      "evidence": "Source-purpose review: Obtains the default widget theme, creates the shared UI container and prepares its contents.",
       "confidence": "reviewed"
     },
     {
@@ -13165,7 +13368,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-hostilespawn_vengeance-rules.mjs": "bd4983d008d73d23ae1bead320db5b9066cb068364feecec10df25c10ddbff04",
-      "hostilespawn_vengeance-names.json": "2b4aeb7e6f462ef26845f81b16d26c51abdc1848401769da03ed952caa27e5d6",
+      "hostilespawn_vengeance-names.json": "35d153f385a24120c230ba63c2ec18cd634c57b3411644552d851c9fd119fbe8",
       "reproduce-hostilespawn_vengeance.mjs": "40c77f27ca968e11d14121fe671373284e37e0393b0fc20f781e4df14ef88438",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
