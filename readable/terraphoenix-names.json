@@ -974,6 +974,36 @@
       "kk",
       "MembershipMenuHelpers",
       "Tests the membership controls and configures the menu timing used by the membership UI."
+    ],
+    [
+      "ca",
+      "CampaignMusicTracks",
+      "Holds the four soundtrack selections and the mission and score jingles."
+    ],
+    [
+      "ge",
+      "CampaignScoreState",
+      "Tracks the campaign result subtotal used by the highscore and debriefing screens."
+    ],
+    [
+      "ug",
+      "DebriefDiscardText",
+      "Holds the text variants selected for the debriefing discard confirmation."
+    ],
+    [
+      "o",
+      "AccountConnectionPhase",
+      "An identity token for an account connection phase with a check for the established phases."
+    ],
+    [
+      "sa",
+      "HuffmanDecoder",
+      "Uses its decoding tree to expand compressed content into a byte buffer."
+    ],
+    [
+      "ab",
+      "GameAssetState",
+      "Holds the main game asset archive and the shared browser and client state used during loading."
     ]
   ],
   "methods": [
@@ -11544,8 +11574,8 @@
       "hl",
       "a",
       "(Lfa;IBI)Lci;",
-      "loadFirstIndexedSpriteById",
-      "Source-purpose review: Loads the sprite resource and returns the first decoded indexed sprite."
+      "loadFirstRgbSpriteById",
+      "Source-purpose review: Loads the indexed resource and expands the palette before returning a regular RGB sprite."
     ],
     [
       "hl",
@@ -11922,8 +11952,8 @@
       "be",
       "a",
       "(Ljava/lang/CharSequence;I)Z",
-      "canParseDecimalInt",
-      "Source-purpose review: Delegates validation of decimal integer text to the shared numeric parser."
+      "isValidDisplayName",
+      "Source-purpose review: Delegates to the name structure and allowed-character validator. Its callers pass account names, and the delegate applies the name length and separator checks."
     ],
     [
       "gf",
@@ -13870,6 +13900,314 @@
       "(Lfa;ILfa;II)Lud;",
       "loadGameBitmapFontById",
       "Source-purpose review: Loads the glyph atlas and the font metrics associated with the archive IDs."
+    ],
+    [
+      "a",
+      "a",
+      "(ZIII)I",
+      "pollClientAccountUi",
+      "Source-purpose review: Delegates to the account UI update and returns its requested action."
+    ],
+    [
+      "ae",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/String;)V",
+      "submitLoginFields",
+      "Source-purpose review: Passes the submitted account and password text to the login workflow."
+    ],
+    [
+      "af",
+      "a",
+      "(ZZ)V",
+      "applyAccountTextValidationResult",
+      "Source-purpose review: Updates the current account text validation object with the asynchronous result."
+    ],
+    [
+      "df",
+      "b",
+      "(II)V",
+      "sortAndLimitRankingRows",
+      "Source-purpose review: Orders the returned ranking rows and limits the visible row count."
+    ],
+    [
+      "dg",
+      "a",
+      "(Z)Ljava/applet/Applet;",
+      "getHostApplet",
+      "Source-purpose review: Returns the configured loader applet or the fallback game applet."
+    ],
+    [
+      "dg",
+      "a",
+      "(ZZBZ)Ljava/lang/String;",
+      "getDiscardConfirmationText",
+      "Source-purpose review: Selects the discard confirmation suffix for the combination of result flags."
+    ],
+    [
+      "dg",
+      "a",
+      "(I)V",
+      "flushReadyReflectionReplies",
+      "Source-purpose review: Writes completed reflection reply entries to the outgoing connection buffer."
+    ],
+    [
+      "dh",
+      "g",
+      "(B)V",
+      "resetAccountWorkflow",
+      "Source-purpose review: Clears the login flags and restores the initial account interface state."
+    ],
+    [
+      "dh",
+      "g",
+      "(I)V",
+      "advanceFinalStartupFrame",
+      "Source-purpose review: Advances the startup timer past the final frame when its adjusted frame reaches the endpoint."
+    ],
+    [
+      "eb",
+      "a",
+      "(IB)V",
+      "writeAchievementProgressRequest",
+      "Source-purpose review: Writes the outbound command for retrieving the player’s achievement progress."
+    ],
+    [
+      "eb",
+      "a",
+      "(Lja;II)V",
+      "writeRankingRequest",
+      "Source-purpose review: Writes the ranking request selector and range value."
+    ],
+    [
+      "ei",
+      "a",
+      "(ILjava/lang/String;)Lec;",
+      "getOrRefreshAccountTextValidation",
+      "Source-purpose review: Returns the current validation object and creates a new one if the completed request used other text."
+    ],
+    [
+      "f",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "isPasswordLengthInvalid",
+      "Source-purpose review: Checks that the password length is within the client’s minimum and maximum bounds."
+    ],
+    [
+      "fb",
+      "b",
+      "(II)I",
+      "signedBitLength",
+      "Source-purpose review: Counts the significant bits used when sizing a packed signed value."
+    ],
+    [
+      "fb",
+      "a",
+      "(ILdh;)V",
+      "decodePackedRankingMetrics",
+      "Source-purpose review: Decodes the packed fields for a ranking result from the incoming buffer."
+    ],
+    [
+      "fg",
+      "a",
+      "(Lgd;ILgd;)I",
+      "pollAccountDetailsValidation",
+      "Source-purpose review: Polls the account service for validation of the supplied identifier fields."
+    ],
+    [
+      "fm",
+      "a",
+      "(Z)[Lkf;",
+      "getLoginMethodPreferences",
+      "Source-purpose review: Returns the login method preference markers recognized by the preference reader."
+    ],
+    [
+      "fm",
+      "a",
+      "(I)Lgd;",
+      "createAccountFormIdentifier",
+      "Source-purpose review: Wraps the account text with the current validation mode flag."
+    ],
+    [
+      "gh",
+      "g",
+      "(I)I",
+      "countVisibleClientPanes",
+      "Source-purpose review: Counts the available entries used when wrapping the current pane selection."
+    ],
+    [
+      "gl",
+      "b",
+      "(Ljava/lang/String;I)Lec;",
+      "createAccountTextValidation",
+      "Source-purpose review: Creates a pending validation object for the supplied account text."
+    ],
+    [
+      "ha",
+      "a",
+      "(Leg;IB)V",
+      "queuePendingAchievementUpdate",
+      "Source-purpose review: Adds an existing achievement update to the pending queue and writes the request."
+    ],
+    [
+      "ha",
+      "a",
+      "(ILuf;Luf;)V",
+      "insertNodeBefore",
+      "Source-purpose review: Unlinks the incoming node if necessary and inserts it before the specified node."
+    ],
+    [
+      "hf",
+      "a",
+      "(IB)Lok;",
+      "queueAchievementProgressRequest",
+      "Source-purpose review: Allocates the pending achievement progress query and writes its request."
+    ],
+    [
+      "hf",
+      "a",
+      "(Ljava/lang/CharSequence;B)Ljava/lang/String;",
+      "getDisplayNameValidationError",
+      "Source-purpose review: Returns the localized validation error for the supplied display name."
+    ],
+    [
+      "hm",
+      "a",
+      "(BLjava/lang/CharSequence;)Ljava/lang/String;",
+      "normalizeDisplayName",
+      "Source-purpose review: Trims name separators and canonicalizes the supported display name characters."
+    ],
+    [
+      "ib",
+      "p",
+      "(I)Z",
+      "isClientNoticeVisible",
+      "Source-purpose review: Returns whether a shared client notice is active."
+    ],
+    [
+      "ie",
+      "a",
+      "(BILjava/lang/CharSequence;)I",
+      "parseIntInRadix",
+      "Source-purpose review: Parses the input using the supplied numeric base."
+    ],
+    [
+      "im",
+      "a",
+      "(Ljava/lang/CharSequence;BZ)Ljava/lang/String;",
+      "getDisplayNameCharacterError",
+      "Source-purpose review: Checks the basic name format and reports the first invalid character class."
+    ],
+    [
+      "jb",
+      "a",
+      "(B)V",
+      "acknowledgeServiceLookup",
+      "Source-purpose review: Consumes the acknowledgement and unlinks the oldest pending lookup."
+    ],
+    [
+      "jl",
+      "i",
+      "(B)V",
+      "showLoginFormWithPendingName",
+      "Source-purpose review: Shows the login form using the currently staged account name."
+    ],
+    [
+      "jl",
+      "a",
+      "(Ljava/lang/CharSequence;IZ)Ljava/lang/String;",
+      "getDisplayNameFormatError",
+      "Source-purpose review: Checks the name length, normalization and separator placement for a format error."
+    ],
+    [
+      "ke",
+      "b",
+      "(Z)V",
+      "initializeArmorDefinitions",
+      "Source-purpose review: Creates the four armor definitions used by the squad interface."
+    ],
+    [
+      "ki",
+      "i",
+      "(I)V",
+      "drawMembershipBenefitsPanel",
+      "Source-purpose review: Loads the benefit panel artwork and renders the membership offer and controls."
+    ],
+    [
+      "lb",
+      "a",
+      "(Ljava/lang/CharSequence;I)I",
+      "hashCp1252Text",
+      "Source-purpose review: Computes the rolling hash of the CP1252 encoded text."
+    ],
+    [
+      "m",
+      "a",
+      "(I)I",
+      "pollAccountUiActions",
+      "Source-purpose review: Runs the account interface’s event loop and consumes its pending action."
+    ],
+    [
+      "m",
+      "a",
+      "(Ljava/applet/Applet;ZLjava/lang/String;I)V",
+      "openExternalUrl",
+      "Source-purpose review: Opens the requested URL through the native or applet browser integration."
+    ],
+    [
+      "ma",
+      "a",
+      "(Luc;B)Z",
+      "readBooleanBit",
+      "Source-purpose review: Reads one bit from the packet’s bit-access stream and returns its boolean value."
+    ],
+    [
+      "ma",
+      "a",
+      "(Ljava/lang/String;I)Loa;",
+      "validateEmailDomain",
+      "Source-purpose review: Validates the domain’s length and checks the labels in the address suffix."
+    ],
+    [
+      "qf",
+      "a",
+      "(B)Z",
+      "canAttemptAutomaticReconnect",
+      "Source-purpose review: Checks the startup stage, interface mode and connection state before reconnecting."
+    ],
+    [
+      "qf",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "replaceLiteralText",
+      "Source-purpose review: Replaces occurrences of the literal substring without a regular expression."
+    ],
+    [
+      "re",
+      "a",
+      "(IBIIZII)V",
+      "sortRankingRowIndexes",
+      "Source-purpose review: Sorts the ranking row index array using the ranking comparison and current bounds."
+    ],
+    [
+      "rf",
+      "d",
+      "(B)V",
+      "releasePointerInputLock",
+      "Source-purpose review: Clears the shared input lock while synchronized on its current object."
+    ],
+    [
+      "sa",
+      "a",
+      "(IIII[B[B)I",
+      "decodeHuffmanBytes",
+      "Source-purpose review: Traverses the Huffman decoding table and writes each decoded byte to the output."
+    ],
+    [
+      "te",
+      "a",
+      "(Ljava/lang/CharSequence;Z)Z",
+      "canParseDecimalInt",
+      "Source-purpose review: Checks whether the supplied text can be read as a decimal integer within the supported range."
     ]
   ],
   "fields": [
