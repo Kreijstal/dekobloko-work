@@ -1014,6 +1014,116 @@
       "wg",
       "BrowserCookieAndGameResources",
       "Writes browser cookies with the requested expiration and holds a shared game object."
+    ],
+    [
+      "a",
+      "PowerupDescriptionsAndTypes",
+      "Stores the extra-life powerup description and enumerates the active powerup types."
+    ],
+    [
+      "ai",
+      "NodeHashTableWithCursor",
+      "Tracks keyed nodes in hash buckets and maintains a cursor for repeated matches."
+    ],
+    [
+      "bi",
+      "KeyboardAndBackdropState",
+      "Drains buffered key changes and stores the 640-by-480 backdrop sprite."
+    ],
+    [
+      "bj",
+      "AccountTextComparisonAndLayout",
+      "Compares account text after removing underscores and stores coordinates used by the menu layout."
+    ],
+    [
+      "cg",
+      "StartupAssetLoadingSequence",
+      "Processes the archive loading stages and formats their progress messages."
+    ],
+    [
+      "dd",
+      "ClientClockAndFramePresentation",
+      "Maintains the corrected client clock and presents the raster on the active canvas."
+    ],
+    [
+      "eg",
+      "RotarySelectorRenderer",
+      "Draws the circular selector, its active position and the accompanying text."
+    ],
+    [
+      "fg",
+      "IndexedSpriteLoadingAndMenuGraphics",
+      "Looks up named archive files and builds indexed sprites used by the game menu."
+    ],
+    [
+      "gb",
+      "SpriteButtonRenderer",
+      "Selects the button color for the current state and paints its sprite strip and centered text."
+    ],
+    [
+      "gf",
+      "PulseLaserAndInputState",
+      "Keeps the pulse-laser description, its sprite resources and the frame input snapshot."
+    ],
+    [
+      "jf",
+      "MediumDifficultyPromptAndScratchBuffer",
+      "Stores the prompt to continue on Medium and its shared integer work buffer."
+    ],
+    [
+      "kg",
+      "LoginDialogAndElapsedTime",
+      "Opens the login dialog, reports elapsed startup time and supplies short month names."
+    ],
+    [
+      "mj",
+      "LoginMethodCookie",
+      "Stores the selected login method and writes it to the login method cookie."
+    ],
+    [
+      "oc",
+      "OpaqueSpriteOverlap",
+      "Checks whether two sprites overlap at a pair of nontransparent pixels."
+    ],
+    [
+      "p",
+      "WeaponInstructionsAndLoginMethod",
+      "Stores the firing and powerup tips and the email login method option."
+    ],
+    [
+      "pk",
+      "PasswordErrorAndFrameResources",
+      "Stores the invalid-password message and the main border sprite used for feedback."
+    ],
+    [
+      "r",
+      "BossMusicAndConnectionState",
+      "Stores the final boss music and the connection phase read by the session packet poller."
+    ],
+    [
+      "ri",
+      "ArchiveFactoryAndPlayerNameState",
+      "Creates a game resource archive and records the normalized name supplied by the server."
+    ],
+    [
+      "sd",
+      "ClientExceptionSupport",
+      "Wraps client exceptions with context and maintains the shared client support references."
+    ],
+    [
+      "ta",
+      "QuickChatDefinitionCache",
+      "Loads quick-chat phrase definitions from the appropriate archive and caches them by ID."
+    ],
+    [
+      "tf",
+      "CheckMarkBoxRenderer",
+      "Paints the checkbox border, optional check mark and focus outline."
+    ],
+    [
+      "vf",
+      "LevelFourAndEmailValidation",
+      "Stores the level-four briefing and checks email domain text."
     ]
   ],
   "methods": [
@@ -9633,6 +9743,118 @@
       "(BLjava/lang/String;Ljava/applet/Applet;Ljava/lang/String;J)V",
       "writeBrowserCookie",
       "Source-purpose review: Builds the cookie assignment with the supplied expiration and executes it through the applet browser bridge."
+    ],
+    [
+      "a",
+      "b",
+      "(I)[Lo;",
+      "listPowerupTypes",
+      "Source-purpose review: Returns the ordered list of powerup instances used by the game."
+    ],
+    [
+      "a",
+      "a",
+      "(I)V",
+      "clearPowerupSupportReferences",
+      "Source-purpose review: Clears the shared powerup description and support references."
+    ],
+    [
+      "ai",
+      "b",
+      "(I)Luh;",
+      "nextNodeWithMatchingKey",
+      "Source-purpose review: Continues the bucket scan for the active lookup key."
+    ],
+    [
+      "ai",
+      "a",
+      "(B)Z",
+      "isLoadingViewReady",
+      "Source-purpose review: Reports whether the client loading and view counters are ready for the loading view."
+    ],
+    [
+      "bi",
+      "a",
+      "(I)V",
+      "applyQueuedKeyboardChanges",
+      "Source-purpose review: Applies queued press and release events under the keyboard monitor."
+    ],
+    [
+      "bi",
+      "b",
+      "(I)V",
+      "clearBackdropSupportReferences",
+      "Source-purpose review: Releases the shared layout coordinates and backdrop sprite."
+    ],
+    [
+      "cg",
+      "a",
+      "(B)Z",
+      "advanceArchiveLoadingSequence",
+      "Source-purpose review: Checks each required archive and reports when all loading stages are complete."
+    ],
+    [
+      "cg",
+      "a",
+      "(BLah;I)V",
+      "updateArchiveLoadingProgress",
+      "Source-purpose review: Stores the fractional progress and formats a label for the current loading step."
+    ],
+    [
+      "fg",
+      "a",
+      "(Lue;Ljava/lang/String;Ljava/lang/String;Z)[Lid;",
+      "loadIndexedSpriteFramesByName",
+      "Source-purpose review: Resolves the archive group and file names and loads the sprite frames."
+    ],
+    [
+      "gf",
+      "a",
+      "(Z)V",
+      "snapshotPointerInput",
+      "Source-purpose review: Copies the current pointer state into the shared frame input fields."
+    ],
+    [
+      "jf",
+      "a",
+      "(Z)V",
+      "clearDifficultyPromptSupport",
+      "Source-purpose review: Releases the shared Medium difficulty prompt and scratch array."
+    ],
+    [
+      "kg",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;B)V",
+      "replaceLoginDialog",
+      "Source-purpose review: Clears the old account dialog and installs a login dialog using the supplied credentials."
+    ],
+    [
+      "kg",
+      "b",
+      "(B)J",
+      "getElapsedStartupMillis",
+      "Source-purpose review: Returns elapsed time from the saved startup timestamp."
+    ],
+    [
+      "oc",
+      "a",
+      "(Lhl;IILhl;II)Z",
+      "hasNontransparentPixelOverlap",
+      "Source-purpose review: Scans the intersecting rectangle for a position where both sprites have a nontransparent pixel."
+    ],
+    [
+      "ri",
+      "b",
+      "(I)V",
+      "readServerDisplayName",
+      "Source-purpose review: Reads the current name supplied by the server and stores its normalized form."
+    ],
+    [
+      "ta",
+      "a",
+      "(II)Lff;",
+      "loadQuickChatPhrase",
+      "Source-purpose review: Looks up a cached phrase definition or decodes and caches it from the corresponding archive."
     ]
   ],
   "fields": [
