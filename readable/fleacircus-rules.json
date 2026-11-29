@@ -178,6 +178,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:aj",
+      "originalName": "aj",
+      "to": "QuickChatPhraseDefinition",
+      "evidence": "Decodes the text fragments, linked phrase IDs and parameter definitions for a quick-chat phrase.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:am",
       "originalName": "am",
       "to": "SoundFilter",
@@ -437,6 +444,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ej",
+      "originalName": "ej",
+      "to": "QuickChatPhraseRepository",
+      "evidence": "Loads phrase definitions from either archive and retains them in a keyed cache.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:el",
       "originalName": "el",
       "to": "VolumeSlider",
@@ -682,10 +696,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ih",
+      "originalName": "ih",
+      "to": "BitPacketBuffer",
+      "evidence": "Extends the byte packet buffer with bit-granular reads and ISAAC-coded byte I/O.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ij",
       "originalName": "ij",
       "to": "NameSuggestionsPanel",
       "evidence": "Holds the normalized suggested names and their buttons. It forwards a selected suggestion or a request for more suggestions to the form that owns the panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ik",
+      "originalName": "ik",
+      "to": "LevelSelectionList",
+      "evidence": "Draws level labels and the scroll controls and handles navigation and availability checks.",
       "confidence": "reviewed"
     },
     {
@@ -777,6 +805,13 @@
       "originalName": "ka",
       "to": "BufferedImageRasterBuffer",
       "evidence": "AWT raster buffer backed by inherited int pixel storage through DataBufferInt/DirectColorModel/WritableRaster/BufferedImage,and drawn through Graphics.drawImage using retained Component observer. Complete class,public empty no-argument constructor,and both initialization/drawing bodies reviewed;exactly one own nonstatic Component field and four inherited dimension/pixel/image fields verified with bound platform APIs. Preserve finality/visibility,all method/field leaves except constructor class-name display,full primitive domains,guard paths,int overflow and pixel-array size,Lexicominos supplied premultiplication boolean,aliases,partial writes and allocation/call/exception order. Exactly one bound Class.forName string must follow this class rename;other literals unchanged. Deko already has provisional RenderingSupport013 alias,so its existing literal edit is refined rather than counted twice.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:kb",
+      "originalName": "kb",
+      "to": "RecentAwardUnlock",
+      "evidence": "Holds the award ID in the queue used to track recent unlocks.",
       "confidence": "reviewed"
     },
     {
@@ -1179,6 +1214,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:re",
+      "originalName": "re",
+      "to": "MeshMaterial",
+      "evidence": "Stores the packed RGB color applied to shaded faces by the logo renderer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:rf",
       "originalName": "rf",
       "to": "ArchiveIndex",
@@ -1274,6 +1316,13 @@
       "originalName": "ta",
       "to": "SpriteGeometry",
       "evidence": "Abstract sprite geometry superclass with exactly six per-instance int fields: fullWidth/fullHeight, offsetX/offsetY and width/height. Reviewed RGB blank/supplied-pixel constructors assign all six inherited fields. Empty no-argument constructor and complete original class source reviewed. Existing unrelated static utilities and any rotation wrappers/abstract methods retain their original behavior and names. All1208class reference spans inventoried:1197qualified-member uses and11RGB subclass inheritance sites;33representative contexts reviewed. Class and constructor leaf naming only;preserve hierarchy,all unselected ordinary method/field leaves,all literals,native ABI and initialization/evaluation/exception order.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tc",
+      "originalName": "tc",
+      "to": "ArchiveLoadStep",
+      "evidence": "Holds an archive, a group selector and the messages used for a step of the loading progress display.",
       "confidence": "reviewed"
     },
     {
@@ -1928,6 +1977,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:aj.a(ILjava/awt/Canvas;)V",
+      "originalName": "a",
+      "to": "attachCanvasInputListeners",
+      "evidence": "Source-purpose review: Attaches the keyboard, mouse and optional additional input listener to the game canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:aj.a(Ljava/lang/String;I)Lve;",
+      "originalName": "a",
+      "to": "getOrRefreshAccountNameValidation",
+      "evidence": "Source-purpose review: Replaces the cached validation when a completed check is for a different account name.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:aj.a(Lni;I)V",
+      "originalName": "a",
+      "to": "decodePhraseDefinition",
+      "evidence": "Source-purpose review: Reads phrase field opcodes until the zero terminator.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:aj.a(Lni;II)V",
+      "originalName": "a",
+      "to": "decodePhraseField",
+      "evidence": "Source-purpose review: Handles the phrase definition opcodes for text fragments, related phrases and typed arguments.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:aj.a([Ljava/lang/CharSequence;IBI)Ljava/lang/String;",
       "originalName": "a",
       "to": "joinTextRange",
@@ -1935,10 +2012,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:aj.c(B)Ljava/lang/String;",
+      "originalName": "c",
+      "to": "getPhrasePreviewText",
+      "evidence": "Source-purpose review: Joins the text fragments with ellipses marking argument positions.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:aj.f(I)V",
       "originalName": "f",
       "to": "releaseDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 4 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:aj.g(I)V",
+      "originalName": "g",
+      "to": "snapshotPointerInput",
+      "evidence": "Source-purpose review: Copies mouse coordinates, buttons and click state into the fields consumed by the game tick.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:aj.h(I)V",
+      "originalName": "h",
+      "to": "markExtendedPhraseLinks",
+      "evidence": "Source-purpose review: Sets the extended-archive bit on each linked phrase ID.",
       "confidence": "reviewed"
     },
     {
@@ -2590,6 +2688,13 @@
       "originalName": "a",
       "to": "handleKey",
       "evidence": "Source-purpose review: Handles a key code or typed character in the receiving widget using the caller’s root widget for focus handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.a(IILsi;ZZ)V",
+      "originalName": "a",
+      "to": "bucketVisibleMeshFacesByDepth",
+      "evidence": "Source-purpose review: Filters projected faces and builds the shared depth buckets used for mesh drawing.",
       "confidence": "reviewed"
     },
     {
@@ -4350,6 +4455,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ej.a(B)V",
+      "originalName": "a",
+      "to": "startSelectedLevel",
+      "evidence": "Source-purpose review: Checks access, selects the level music and initializes the board and flea spawn state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a(I)V",
+      "originalName": "a",
+      "to": "showAccountNoticeInLoginDialog",
+      "evidence": "Source-purpose review: Replaces the visible login dialog content with the account notice pane.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a(II)Laj;",
+      "originalName": "a",
+      "to": "getPhraseDefinition",
+      "evidence": "Source-purpose review: Returns the cached phrase or loads its record from the standard or extended archive.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ej.a(IIIBII)V",
+      "originalName": "a",
+      "to": "drawHighlightedTileArea",
+      "evidence": "Source-purpose review: Converts the tile rectangle to pixels and draws a translucent red fill and outline.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ej.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -4644,10 +4777,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fb.a(BLih;)Z",
+      "originalName": "a",
+      "to": "readBitFlag",
+      "evidence": "Source-purpose review: Reads a single bit and returns whether it is set.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fb.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 5 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fb.a(Lrh;BLjava/lang/String;Ljava/lang/String;)[Lbi;",
+      "originalName": "a",
+      "to": "loadIndexedSpriteFramesByName",
+      "evidence": "Source-purpose review: Resolves the named archive group and file and decodes its indexed sprite frames.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fb.b(I)I",
+      "originalName": "b",
+      "to": "pollAccountInterfaceInput",
+      "evidence": "Source-purpose review: Dispatches pointer and key events to the account dialog stack and reports its resulting state.",
       "confidence": "reviewed"
     },
     {
@@ -4963,6 +5117,13 @@
       "originalName": "a",
       "to": "handleFleaTileContact",
       "evidence": "Source-purpose review: Applies the contacted tile behavior including clearing terrain, teleporting the flea and registering an escape.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.a(Lih;I)[Lre;",
+      "originalName": "a",
+      "to": "readPackedMeshMaterials",
+      "evidence": "Source-purpose review: Reads the logo material table, including shared references to earlier materials and the RGB value used by the renderer.",
       "confidence": "reviewed"
     },
     {
@@ -6555,10 +6716,59 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ih.a(III[B)V",
+      "originalName": "a",
+      "to": "readCipheredBytes",
+      "evidence": "Source-purpose review: Decodes consecutive bytes into the caller’s destination array at the given offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ih.a([IB)V",
+      "originalName": "a",
+      "to": "initializeIsaacCipher",
+      "evidence": "Source-purpose review: Initializes the buffer’s ISAAC instance from the provided seed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ih.b(IB)I",
+      "originalName": "b",
+      "to": "readBits",
+      "evidence": "Source-purpose review: Reads the requested bits across byte boundaries and advances the bit cursor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ih.e(II)V",
+      "originalName": "e",
+      "to": "writeCipheredByte",
+      "evidence": "Source-purpose review: Adds the next ISAAC value before writing the byte.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ih.f(B)I",
+      "originalName": "f",
+      "to": "readCipheredUnsignedByte",
+      "evidence": "Source-purpose review: Subtracts the next ISAAC value from the byte and returns its unsigned low eight bits.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ih.j(I)V",
       "originalName": "j",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ih.k(I)V",
+      "originalName": "k",
+      "to": "beginBitAccess",
+      "evidence": "Source-purpose review: Derives the bit cursor from the current byte cursor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ih.m(I)V",
+      "originalName": "m",
+      "to": "endBitAccess",
+      "evidence": "Source-purpose review: Rounds the active bit cursor up to the next byte boundary.",
       "confidence": "reviewed"
     },
     {
@@ -6618,10 +6828,59 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ik.a(IB)V",
+      "originalName": "a",
+      "to": "resendPendingControlRequests",
+      "evidence": "Source-purpose review: Iterates the pending request queue and writes each request using the supplied packet opcode.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ik.a(II)Z",
+      "originalName": "a",
+      "to": "isLevelEnabled",
+      "evidence": "Source-purpose review: Checks the row index and returns whether the level can be selected.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ik.a(JJ)J",
       "originalName": "a",
       "to": "bitwiseXor",
       "evidence": "Source-purpose review: Returns the exclusive OR of the two primitive operands.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ik.a(Lsf;B)Lpd;",
+      "originalName": "a",
+      "to": "playSoundEffect",
+      "evidence": "Source-purpose review: Creates and queues the supplied sound for playback at its normal rate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ik.b(Z)V",
+      "originalName": "b",
+      "to": "releaseLevelListText",
+      "evidence": "Source-purpose review: Releases the level access message referred to by the list controller.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ik.c(I)V",
+      "originalName": "c",
+      "to": "drawLevelList",
+      "evidence": "Source-purpose review: Draws the clipped list and its selection and scroll controls.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ik.d(I)V",
+      "originalName": "d",
+      "to": "clearMeshPriorityBucketCounts",
+      "evidence": "Source-purpose review: Zeros the counts for the priority buckets used when rendering mesh faces.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ik.e(I)V",
+      "originalName": "e",
+      "to": "updateLevelListInput",
+      "evidence": "Source-purpose review: Applies keyboard and pointer navigation to the current row and animates the scroll position.",
       "confidence": "reviewed"
     },
     {
@@ -7168,6 +7427,27 @@
       "originalName": "a",
       "to": "drawImage",
       "evidence": "Source-purpose review: Publish producer pixels where applicable and draw the retained AWT image through Graphics.drawImage using the original coordinates/observer. Entire26override families/78members,52concrete bodies and26abstract signatures reviewed with all46incoming contexts. Preserve all three member names consistently,visibility/finality,all original parameter permutations/primitive domains,guards,partial assignments,monitors,allocation/call/exception order and diagnostics. Lexicominos supplied premultiplication boolean and all per-game exceptional branches retained.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(ILke;Lrh;I)V",
+      "originalName": "a",
+      "to": "initializeStartupLogoAssets",
+      "evidence": "Source-purpose review: Preloads logo audio and meshes and initializes the startup animation timing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(IZ)V",
+      "originalName": "a",
+      "to": "drawDialogLayers",
+      "evidence": "Source-purpose review: Draws the layers managed by the global dialog stack.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(Ljava/awt/Component;III)Luc;",
+      "originalName": "a",
+      "to": "createComponentRasterBuffer",
+      "evidence": "Source-purpose review: Creates a raster buffer for the component with the image-producer fallback.",
       "confidence": "reviewed"
     },
     {
@@ -7822,6 +8102,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mj.a(I)V",
+      "originalName": "a",
+      "to": "renderStartupLogoModel",
+      "evidence": "Source-purpose review: Sets the camera and light used to project and draw the animated startup logo meshes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mj.a([ILsi;Z[IZZI)V",
+      "originalName": "a",
+      "to": "projectMeshAndQueueFaces",
+      "evidence": "Source-purpose review: Projects the mesh vertices and queues visible faces for ordered rendering.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mk.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -8172,10 +8466,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ni.a(ICB)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "repeatCharacter",
+      "evidence": "Source-purpose review: Builds a string of the given length filled with the requested character.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ni.a(II)V",
       "originalName": "a",
       "to": "writeByte",
       "evidence": "Canonical operation reviewed: Write low8bits. Preserve all original guards, helper calls, cursor ordering, exception wrappers and partial effects. ",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ni.a(IILrh;Lrh;I)Ldj;",
+      "originalName": "a",
+      "to": "loadBitmapFontFromArchives",
+      "evidence": "Source-purpose review: Loads sprite data and creates a bitmap font using the corresponding metrics file.",
       "confidence": "reviewed"
     },
     {
@@ -8344,6 +8652,13 @@
       "originalName": "d",
       "to": "padZerosTo",
       "evidence": "Canonical operation reviewed: Write zeros until cursor reaches caller absolute target. Preserve all original guards, helper calls, cursor ordering, exception wrappers and partial effects. ",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ni.d(Z)Ljava/lang/String;",
+      "originalName": "d",
+      "to": "getBestAvailableLoginIdentifier",
+      "evidence": "Source-purpose review: Returns the open form’s identifier when available, falling back to the last retained login name.",
       "confidence": "reviewed"
     },
     {
@@ -8732,6 +9047,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pb.b(B)V",
+      "originalName": "b",
+      "to": "compactFaceDepthBuckets",
+      "evidence": "Source-purpose review: Moves the used parts of fixed-size depth buckets into one contiguous face index sequence.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pc.a(B)V",
       "originalName": "a",
       "to": "initializeState",
@@ -8743,6 +9065,13 @@
       "originalName": "a",
       "to": "nextInt",
       "evidence": "Source-purpose review: Exact source/body and bound caller review: Consume the next ISAAC result, retaining the exact refill predicate and count-decrement/read ordering. Keep this actual refill predicate, its position relative to all sentinel/byte/boolean/arithmetic guards, exact generation call(s), count assignment and post-decrement-before-array-read order. Preserve constant-return branches, static clears, instance writes, repeated calls, null/index/division failures and partial effects across the full supplied primitive domain. Do not standardize predicates to count==0 or remove dummy branches.  Retain all supplied primitive domains, modifiers, literal values, diagnostic text, global reads, dummy branches, helper arguments, table aliases, partial effects and exception order. Rename this identifier only.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pc.a(Z)Z",
+      "originalName": "a",
+      "to": "hasProgressToSave",
+      "evidence": "Source-purpose review: Reports whether there is a score, an award, or a completed level to retain.",
       "confidence": "reviewed"
     },
     {
@@ -9320,6 +9649,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qj.a(II[B[II)V",
+      "originalName": "a",
+      "to": "groupBucketedFacesByPriority",
+      "evidence": "Source-purpose review: Walks the depth buckets and groups faces into the priority queues consumed by the renderer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qj.i(I)V",
       "originalName": "i",
       "to": "resetStaticState",
@@ -9471,6 +9807,20 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.a(BILrh;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatArchiveGroupProgressById",
+      "evidence": "Source-purpose review: Uses the waiting message until the archive index is ready and then adds the group loading percentage.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:re.a(I)V",
+      "originalName": "a",
+      "to": "showConnectionLostNotice",
+      "evidence": "Source-purpose review: Closes active dialogs and displays the connection-lost message while the client reconnects.",
       "confidence": "reviewed"
     },
     {
@@ -10146,6 +10496,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sk.b(B)V",
+      "originalName": "b",
+      "to": "clearMeshDepthBucketCounts",
+      "evidence": "Source-purpose review: Zeros the count array used by the mesh depth buckets.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sk.c(B)Z",
       "originalName": "c",
       "to": "pollDownloadCompletion",
@@ -10360,6 +10717,27 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 3 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 afd9422c6e10962cbb23eb624851e59d9e8d87621e9b6750e03421bbb73c64f0.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.a(BLjava/lang/CharSequence;Z)Z",
+      "originalName": "a",
+      "to": "hasValidDisplayNameCharacters",
+      "evidence": "Source-purpose review: Checks the display-name length rule and rejects any disallowed character.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.a(IIIIIIILsi;)V",
+      "originalName": "a",
+      "to": "drawLitMeshFaces",
+      "evidence": "Source-purpose review: Uses face order, per-vertex lighting and the chosen material color to draw mesh triangles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.a(Lrh;Ljava/lang/String;Lrh;BLjava/lang/String;)Ldj;",
+      "originalName": "a",
+      "to": "loadBitmapFontByName",
+      "evidence": "Source-purpose review: Resolves the named sprite font and passes its archive IDs to the font loader.",
       "confidence": "reviewed"
     },
     {
@@ -11018,6 +11396,13 @@
       "originalName": "a",
       "to": "removeLast",
       "evidence": "Evaluate3/((28-byte)/36) before sentinel.field_a previous read;nonempty unlink(-1). Complete deque constructor and all instance operations reviewed with exact node-link/cursor context. Preserve original argument widths/domains,overflow,guards,partial reads/writes,aliasing,call/allocation/exception order,modifiers and meaningful existing names. Identifier-only change;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vc.a(BLrh;)V",
+      "originalName": "a",
+      "to": "loadStartupLogoMeshesAndMaterials",
+      "evidence": "Source-purpose review: Loads the startup logo model, reads its materials and meshes, and centers each scaled mesh.",
       "confidence": "reviewed"
     },
     {
@@ -11758,7 +12143,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-fleacircus-rules.mjs": "3571dfc1819af06339a362abfbbea0548fcee4d30cc87325631cf51df11ca831",
-      "fleacircus-names.json": "1c6de0853e57eb7cbe34e3b23998fc4a9c12323738ce9a13d6080624e64cfa80",
+      "fleacircus-names.json": "661944cc54277c732e23cd40b6d813cdd7615facb62d4ed51e6cf2f928345745",
       "reproduce-fleacircus.mjs": "f9b33bab5d0ce8492e00e3654e2ea6dd17c6e6fa2ad9d811f295323e567ca043",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
