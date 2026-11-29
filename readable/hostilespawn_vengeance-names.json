@@ -1484,6 +1484,41 @@
       "vg",
       "AccountTextAndPasswordRules",
       "Formats account and menu text templates and validates the supported password lengths."
+    ],
+    [
+      "ia",
+      "MissionCheckpointState",
+      "Snapshots mission identity, inventory-related arrays and selected play state for restoration on retry."
+    ],
+    [
+      "bl",
+      "LoginCredentialKind",
+      "Provides distinct credential markers retained by the text and encoded-name credential implementations."
+    ],
+    [
+      "ne",
+      "PendingIntegerRecordUpdate",
+      "Retains a category, key and integer values for a record update awaiting acknowledgement."
+    ],
+    [
+      "fm",
+      "ProjectileUpdateSupport",
+      "Advances two projectile types, normalizes their tile coordinates and removes them after their lifetime."
+    ],
+    [
+      "ni",
+      "EntityTypeAndRenderSupport",
+      "Classifies entity types and provides fixed-point sine, a grayscale table and shared text rendering helpers."
+    ],
+    [
+      "mg",
+      "SpriteSheetAndEffectSupport",
+      "Builds RGB sprite arrays and draws a fading concentric-circle effect."
+    ],
+    [
+      "wh",
+      "DestructibleTileSupport",
+      "Clears damaged terrain or scenery and refreshes the affected tile and adjacent edges."
     ]
   ],
   "methods": [
@@ -15927,6 +15962,272 @@
       "(ZZZZ)Ljava/lang/String;",
       "getSaveResultsRequirementMessage",
       "Source-purpose review: Selects the login requirement message for the combination of achievements, score and progress."
+    ],
+    [
+      "ia",
+      "b",
+      "(I)Z",
+      "isAccountNameLookupPending",
+      "Source-purpose review: Recognizes the phase in which the account name should be included in the lookup."
+    ],
+    [
+      "ia",
+      "a",
+      "(III)Z",
+      "matchesMission",
+      "Source-purpose review: Checks the saved level-set and mission identifiers."
+    ],
+    [
+      "ia",
+      "d",
+      "(I)V",
+      "restoreCheckpoint",
+      "Source-purpose review: Restores the saved mission arrays and resets elapsed mission state."
+    ],
+    [
+      "ia",
+      "c",
+      "(I)V",
+      "saveCheckpoint",
+      "Source-purpose review: Captures the active level set and mission and copies the associated state arrays."
+    ],
+    [
+      "ia",
+      "a",
+      "(I)V",
+      "invalidateCheckpoint",
+      "Source-purpose review: Clears the saved mission selector to invalidate the checkpoint."
+    ],
+    [
+      "bl",
+      "a",
+      "(ILne;I)V",
+      "writeIntegerRecordUpdate",
+      "Source-purpose review: Writes the update selectors and integer values and appends a checksum."
+    ],
+    [
+      "bl",
+      "a",
+      "(IZBI)Z",
+      "rankingRowPrecedes",
+      "Source-purpose review: Compares leaderboard rows by the selected primary and secondary metrics, with stable ordering on ties."
+    ],
+    [
+      "cm",
+      "a",
+      "(III)V",
+      "queueIntegerRecordUpdate",
+      "Source-purpose review: Creates the record update and sends or defers it according to the current session."
+    ],
+    [
+      "om",
+      "a",
+      "(Lne;II)V",
+      "enqueueAndSendIntegerRecordUpdate",
+      "Source-purpose review: Adds the record update to the pending queue and writes its request."
+    ],
+    [
+      "fm",
+      "a",
+      "(Lp;ZI[I)V",
+      "advanceShortLivedProjectile",
+      "Source-purpose review: Moves the projectile through unblocked tiles and removes it once the tick limit is reached."
+    ],
+    [
+      "fm",
+      "a",
+      "(B)V",
+      "clearProjectileSupportStatics",
+      "Source-purpose review: Clears the sprite references and shared scratch array."
+    ],
+    [
+      "ni",
+      "a",
+      "(IB)Z",
+      "isSolidEntityType",
+      "Source-purpose review: Identifies the entity types that are marked solid for blocking-tile movement."
+    ],
+    [
+      "mg",
+      "a",
+      "(Lgb;IIZ)[Lbd;",
+      "loadRgbSpriteFramesById",
+      "Source-purpose review: Decodes the requested archive file and builds the resulting RGB frames."
+    ],
+    [
+      "mg",
+      "a",
+      "(Lp;III)V",
+      "drawExpandingCircleEffect",
+      "Source-purpose review: Draws three concentric circles that grow and fade with the effect age."
+    ],
+    [
+      "wh",
+      "a",
+      "(ZI)V",
+      "applyTileDestruction",
+      "Source-purpose review: Clears destroyed tile overlays, updates adjacent edges and removes blocking entities when present."
+    ],
+    [
+      "vh",
+      "a",
+      "(Loj;ILoj;)V",
+      "updateSpawnQueenMovement",
+      "Source-purpose review: Advances the spawn queen animation and movement, turning toward the target and damaging terrain while attacking."
+    ],
+    [
+      "ck",
+      "a",
+      "(II)Z",
+      "hasDestructibleTileOverlay",
+      "Source-purpose review: Checks the tile overlay index and rejects absent overlays and existing edge tiles."
+    ],
+    [
+      "lc",
+      "a",
+      "(Loj;I)V",
+      "deactivatePowerLinkedEntity",
+      "Source-purpose review: Transitions the entity to its inactive sprite and updates entities on the same power group."
+    ],
+    [
+      "am",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "updateTooltipState",
+      "Source-purpose review: Tracks tooltip text changes, shown duration and the mouse position used to anchor it."
+    ],
+    [
+      "am",
+      "a",
+      "(IIILp;)V",
+      "drawShrinkingWorldEffect",
+      "Source-purpose review: Draws the effect sprite at a size that decreases with age and removes effects outside the viewport."
+    ],
+    [
+      "bi",
+      "a",
+      "(Lp;III)V",
+      "drawRotatedRollAnimation",
+      "Source-purpose review: Selects a roll animation frame from the effect age and draws it at the object heading."
+    ],
+    [
+      "el",
+      "a",
+      "(III)Lbd;",
+      "createSolidSquareSprite",
+      "Source-purpose review: Allocates a square sprite and fills all pixels with the supplied color."
+    ],
+    [
+      "el",
+      "a",
+      "(DDIDD)D",
+      "getHeadingBetweenPoints",
+      "Source-purpose review: Calculates a heading in the game angle units from the differences between the two points."
+    ],
+    [
+      "el",
+      "a",
+      "(ILp;II)V",
+      "drawPlasmaProjectile",
+      "Source-purpose review: Draws the rotated plasma projectile sprite after its activation timer starts."
+    ],
+    [
+      "ei",
+      "a",
+      "(IIIII)[Lbd;",
+      "createSolidNineSliceFrame",
+      "Source-purpose review: Creates solid square sprites for the frame border and interior."
+    ],
+    [
+      "fb",
+      "a",
+      "(IIIII)V",
+      "drawAlternatingScanlines",
+      "Source-purpose review: Draws a translucent line on every second row of the rectangle."
+    ],
+    [
+      "fb",
+      "a",
+      "(DBDDDDDDD)Z",
+      "segmentsIntersectStrictly",
+      "Source-purpose review: Uses orientation tests on both segments and requires opposite sides at each test."
+    ],
+    [
+      "he",
+      "c",
+      "(IB)I",
+      "halveMaskedRgbChannels",
+      "Source-purpose review: Extracts the masked component values and packs halved channels into one color."
+    ],
+    [
+      "hg",
+      "a",
+      "(BLp;)V",
+      "applyNearbyPlayerKnockback",
+      "Source-purpose review: Adds a knockback vector to the player when the supplied world object is within range."
+    ],
+    [
+      "jj",
+      "a",
+      "(ILoj;)V",
+      "replaceEntityWithExplosion",
+      "Source-purpose review: Spawns an explosion effect, applies nearby knockback and retires the original entity."
+    ],
+    [
+      "nh",
+      "a",
+      "(ILp;Lp;)D",
+      "getWorldObjectHeading",
+      "Source-purpose review: Calculates the heading between the two object positions using both their tiles and fractional offsets."
+    ],
+    [
+      "nh",
+      "a",
+      "(ZB)V",
+      "toggleFullscreenNotice",
+      "Source-purpose review: Closes the secondary canvas if present or opens the fullscreen notice otherwise."
+    ],
+    [
+      "oa",
+      "a",
+      "([IIIIIZIII)Ljd;",
+      "queueAndSendScoreSubmission",
+      "Source-purpose review: Creates a score submission, queues it and writes its packet."
+    ],
+    [
+      "oa",
+      "a",
+      "(BLjava/lang/String;)Lvb;",
+      "findPrimaryContactByName",
+      "Source-purpose review: Normalizes the name and scans the primary contact hash chain for a matching entry."
+    ],
+    [
+      "rj",
+      "a",
+      "(Lp;I)V",
+      "advanceEightTickEffect",
+      "Source-purpose review: Advances the effect timer and retires the object at eight ticks."
+    ],
+    [
+      "tm",
+      "a",
+      "(BIILp;)V",
+      "drawFadingEffectDot",
+      "Source-purpose review: Draws a fading cyan point once the effect starts and a white point before that."
+    ],
+    [
+      "wg",
+      "c",
+      "(II)V",
+      "updateLogoMeshTransform",
+      "Source-purpose review: Updates the intro logo piece transform according to the timer and the piece orientation."
+    ],
+    [
+      "ab",
+      "a",
+      "(ILgb;Lgb;Lgb;)V",
+      "loadCommonInterfaceAssets",
+      "Source-purpose review: Loads shared widget artwork and fonts from the supplied resource archives."
     ]
   ],
   "fields": [
