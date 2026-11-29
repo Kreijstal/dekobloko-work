@@ -1209,6 +1209,51 @@
       "wp",
       "StripePatternTextureOperation",
       "Generates stripes of configured width and repeats them along the chosen axis or diagonal."
+    ],
+    [
+      "tc",
+      "IndexedSpriteData",
+      "Stores decoded palette indices, optional alpha, original offsets, and sprite dimensions for texture sampling."
+    ],
+    [
+      "bg",
+      "RasterState",
+      "Captures the active pixel buffer and its dimensions and clip settings in a node reused by the raster stack."
+    ],
+    [
+      "bf",
+      "RasterStateStack",
+      "Holds the linked stack of saved raster states. The save routine pushes to it and the restore routine pops from it."
+    ],
+    [
+      "fn",
+      "NineSliceSprite",
+      "Wraps a nine-slice sprite array for drawing themed frames into resizable rectangles."
+    ],
+    [
+      "tj",
+      "AchievementUnlockEvent",
+      "Retains an unlocked achievement index for the gameplay notification deque and its icon and title renderer."
+    ],
+    [
+      "nd",
+      "SpriteSheetLoader",
+      "Fetches a sprite sheet by group and file and hands its encoded bytes to the sprite decoder."
+    ],
+    [
+      "tf",
+      "SpriteSheetDecoder",
+      "Reads palette and frame data into the shared sprite decode buffers."
+    ],
+    [
+      "oi",
+      "IndexedSpriteFactory",
+      "Constructs a palette-indexed sprite from the first decoded frame and clears the temporary decode buffers."
+    ],
+    [
+      "gk",
+      "RgbSpriteFrameLoader",
+      "Loads the sprite sheet from its archive IDs and builds the RGB or ARGB frame array used by named UI resources."
     ]
   ],
   "methods": [
@@ -14049,6 +14094,321 @@
       "(B)V",
       "postDecode",
       "Source-purpose review: Finalizes the decoded operation or leaves the defaults in place. The texture operation decoder invokes this once after all tagged parameters. Generates stripes of configured width and repeats them along the chosen axis or diagonal."
+    ],
+    [
+      "b",
+      "d",
+      "(III)I",
+      "hashSampleCoordinates",
+      "Source-purpose review: Combines the two sample coordinates and applies the polynomial hash used for monochrome noise."
+    ],
+    [
+      "ch",
+      "d",
+      "(III)V",
+      "remapOctantCoordinates",
+      "Source-purpose review: Uses the angle around the sampling origin to choose swapped and reflected coordinates."
+    ],
+    [
+      "hm",
+      "a",
+      "(IZ)V",
+      "loadGradientPreset",
+      "Source-purpose review: Selects fixed gradient stops for the serialized preset index."
+    ],
+    [
+      "hm",
+      "d",
+      "(I)V",
+      "buildGradientLookup",
+      "Source-purpose review: Interpolates the bounding gradient stops and packs each sampled RGB color into the lookup table."
+    ],
+    [
+      "kc",
+      "g",
+      "(B)V",
+      "extrapolateCurveEndpoints",
+      "Source-purpose review: Reflects the first and last control point intervals to supply boundary points for cubic interpolation."
+    ],
+    [
+      "kc",
+      "a",
+      "(Z)V",
+      "buildToneCurveLookup",
+      "Source-purpose review: Samples the control points into a lookup table according to the selected interpolation mode."
+    ],
+    [
+      "mo",
+      "a",
+      "(IIII)V",
+      "convertRgbToHsl",
+      "Source-purpose review: Derives lightness from the extreme channel values and computes saturation and hue for the color."
+    ],
+    [
+      "mo",
+      "b",
+      "(IIII)V",
+      "convertHslToRgb",
+      "Source-purpose review: Selects the appropriate RGB component ordering from the hue sector and applies saturation and lightness."
+    ],
+    [
+      "nl",
+      "b",
+      "(I)V",
+      "updateLightDirection",
+      "Source-purpose review: Computes and normalizes a light direction from the two configured angles."
+    ],
+    [
+      "po",
+      "b",
+      "(II)V",
+      "setConstantColor",
+      "Source-purpose review: Extracts the three fixed-point components from the packed RGB value."
+    ],
+    [
+      "qn",
+      "b",
+      "(Z)V",
+      "buildBrickPattern",
+      "Source-purpose review: Initializes the staggered row and column divisions and assigns seeded intensity values."
+    ],
+    [
+      "rg",
+      "a",
+      "(Ljava/util/Random;III[[III)V",
+      "drawRandomizedBlock",
+      "Source-purpose review: Draws the generated rectangle with its randomized intensity and optional edge shading."
+    ],
+    [
+      "rj",
+      "a",
+      "(IIIIIII)I",
+      "interpolateGradientNoise",
+      "Source-purpose review: Looks up the hashed corner gradients and interpolates them using the two sample fractions."
+    ],
+    [
+      "rj",
+      "a",
+      "(Z)V",
+      "initializeOctaves",
+      "Source-purpose review: Sets the octave frequency multipliers and computes weights when no explicit amplitude table is supplied."
+    ],
+    [
+      "rj",
+      "a",
+      "(Z[II)V",
+      "generateNoiseRow",
+      "Source-purpose review: Evaluates the gradient noise for each enabled octave, accumulating into the output row."
+    ],
+    [
+      "ro",
+      "c",
+      "(I)Z",
+      "ensureSourceSpriteLoaded",
+      "Source-purpose review: Loads the configured sprite once, expands to the original dimensions, and retains its decoded pixels."
+    ],
+    [
+      "tc",
+      "a",
+      "()I",
+      "getCanvasHeight",
+      "Source-purpose review: Returns the trimmed height plus the two vertical margins."
+    ],
+    [
+      "tc",
+      "d",
+      "()I",
+      "getCanvasWidth",
+      "Source-purpose review: Returns the trimmed width plus the two horizontal margins."
+    ],
+    [
+      "tc",
+      "b",
+      "()V",
+      "expandToCanvas",
+      "Source-purpose review: Moves palette indices and optional alpha into a full-size buffer and resets the sprite margins."
+    ],
+    [
+      "tc",
+      "c",
+      "()[I",
+      "toArgbPixels",
+      "Source-purpose review: Expands palette values into ARGB using explicit alpha when available and the transparent color otherwise."
+    ],
+    [
+      "tc",
+      "a",
+      "([B)[Ltc;",
+      "decodeSheet",
+      "Source-purpose review: Reads sprite dimensions and offsets, the shared palette, and each frame’s index and optional alpha arrays."
+    ],
+    [
+      "tc",
+      "a",
+      "(Lla;II)Ltc;",
+      "loadFirstSprite",
+      "Source-purpose review: Fetches a sheet by group and file IDs and returns its first frame."
+    ],
+    [
+      "tc",
+      "a",
+      "(Lla;I)Ltc;",
+      "loadFirstSprite",
+      "Source-purpose review: Fetches a sheet from a flat archive group and returns its first frame."
+    ],
+    [
+      "s",
+      "a",
+      "([[II)V",
+      "rasterizeShapes",
+      "Source-purpose review: Binds the image array and dispatches each decoded shape according to whether fill and outline colors are present."
+    ],
+    [
+      "nn",
+      "a",
+      "([[IB)V",
+      "bindShapeRasterTarget",
+      "Source-purpose review: Sets the destination row array for drawing procedural vector shapes."
+    ],
+    [
+      "om",
+      "a",
+      "(IIIII)V",
+      "setShapeClipBounds",
+      "Source-purpose review: Sets the limits used by the vector shape rasterizers."
+    ],
+    [
+      "c",
+      "a",
+      "(ILfj;)Lll;",
+      "readScaledRectangle",
+      "Source-purpose review: Reads the four fixed-point rectangle bounds, fill and outline colors, and outline width."
+    ],
+    [
+      "wa",
+      "a",
+      "(ZLfj;)Lcp;",
+      "readScaledCubicCurve",
+      "Source-purpose review: Reads the four coordinate pairs and style data for the cubic curve command."
+    ],
+    [
+      "wp",
+      "g",
+      "(B)V",
+      "buildStripeIntervals",
+      "Source-purpose review: Computes the stripe starts and ends using fixed-point spacing and the configured width fraction."
+    ],
+    [
+      "vk",
+      "a",
+      "(IIB)Z",
+      "isInsideDifferenceBand",
+      "Source-purpose review: Computes the band half-width from the sine of the coordinate sum and tests the coordinate difference."
+    ],
+    [
+      "vk",
+      "d",
+      "(III)Z",
+      "isInsideSumBand",
+      "Source-purpose review: Computes the band half-width from the sine of the coordinate difference and tests the coordinate sum."
+    ],
+    [
+      "bg",
+      "a",
+      "([IIIIIIII)V",
+      "captureRasterState",
+      "Source-purpose review: Copies the pixel array and saved clipping and dimension values into a reusable raster state record."
+    ],
+    [
+      "r",
+      "a",
+      "(I)V",
+      "popRasterState",
+      "Source-purpose review: Restores the previously saved raster target and clip values and returns the snapshot to its pool."
+    ],
+    [
+      "fn",
+      "a",
+      "(IIIBI)V",
+      "draw",
+      "Source-purpose review: Draws the retained nine-slice array into the requested rectangle."
+    ],
+    [
+      "nd",
+      "a",
+      "(ILla;II)Z",
+      "loadSpriteSheet",
+      "Source-purpose review: Loads the requested sprite file and places its decoded frame data into the shared buffers."
+    ],
+    [
+      "tf",
+      "a",
+      "(I[B)V",
+      "decodeSpriteSheet",
+      "Source-purpose review: Reads the shared palette and frame pixel and alpha arrays from the encoded sprite sheet."
+    ],
+    [
+      "go",
+      "b",
+      "(I)V",
+      "clearDecodedSpriteData",
+      "Source-purpose review: Releases temporary frame metadata, palette, and image buffers after building sprite objects."
+    ],
+    [
+      "bf",
+      "a",
+      "(IILla;B)Lsm;",
+      "loadIndexedSpriteById",
+      "Source-purpose review: Loads the sprite sheet from its IDs and builds the first indexed sprite."
+    ],
+    [
+      "oi",
+      "a",
+      "(B)Lsm;",
+      "buildFirstDecodedIndexedSprite",
+      "Source-purpose review: Builds one indexed sprite from the first frame’s palette, dimensions, and indices."
+    ],
+    [
+      "nl",
+      "c",
+      "(I)Lt;",
+      "buildFirstDecodedRgbSprite",
+      "Source-purpose review: Expands the first frame’s indexed pixels through the palette and constructs an RGB sprite."
+    ],
+    [
+      "rf",
+      "a",
+      "(B)[Lsm;",
+      "buildDecodedIndexedSprites",
+      "Source-purpose review: Builds all decoded frames as palette-indexed sprites and then clears the decode data."
+    ],
+    [
+      "tb",
+      "a",
+      "(Z)[Lt;",
+      "buildDecodedRgbOrArgbSprites",
+      "Source-purpose review: Creates either RGB or ARGB sprites for the decoded frames according to the presence of an alpha layer."
+    ],
+    [
+      "fq",
+      "a",
+      "(Lla;III)[Lsm;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Loads a sheet from a group and file ID and returns its indexed frame array."
+    ],
+    [
+      "gk",
+      "a",
+      "(IILla;I)[Lt;",
+      "loadRgbOrArgbSpriteFramesById",
+      "Source-purpose review: Loads a sheet from a group and file ID and builds frames with the appropriate alpha representation."
+    ],
+    [
+      "jb",
+      "a",
+      "(ILla;Ljava/lang/String;Ljava/lang/String;)[Lt;",
+      "loadRgbOrArgbSpriteFramesByName",
+      "Source-purpose review: Resolves group and file names and loads their RGB or ARGB frames."
     ]
   ],
   "fields": [

@@ -458,6 +458,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:bf",
+      "originalName": "bf",
+      "to": "RasterStateStack",
+      "evidence": "Holds the linked stack of saved raster states. The save routine pushes to it and the restore routine pops from it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:bg",
+      "originalName": "bg",
+      "to": "RasterState",
+      "evidence": "Captures the active pixel buffer and its dimensions and clip settings in a node reused by the raster stack.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:bi",
       "originalName": "bi",
       "to": "LevelRun",
@@ -871,6 +885,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:fn",
+      "originalName": "fn",
+      "to": "NineSliceSprite",
+      "evidence": "Wraps a nine-slice sprite array for drawing themed frames into resizable rectangles.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:fo",
       "originalName": "fo",
       "to": "DialogMessagePane",
@@ -945,6 +966,13 @@
       "originalName": "gj",
       "to": "ProxySocketConnector",
       "evidence": "SocketConnector that consults a ProxySelector and negotiates through the proxy.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:gk",
+      "originalName": "gk",
+      "to": "RgbSpriteFrameLoader",
+      "evidence": "Loads the sprite sheet from its archive IDs and builds the RGB or ARGB frame array used by named UI resources.",
       "confidence": "reviewed"
     },
     {
@@ -1536,6 +1564,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:nd",
+      "originalName": "nd",
+      "to": "SpriteSheetLoader",
+      "evidence": "Fetches a sprite sheet by group and file and hands its encoded bytes to the sprite decoder.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:nf",
       "originalName": "nf",
       "to": "SceneTriangleRenderer",
@@ -1631,6 +1666,13 @@
       "originalName": "of",
       "to": "VertexMesh",
       "evidence": "Short x, y and z vertex arrays with a lazily recomputed bounding box, translation and scaling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:oi",
+      "originalName": "oi",
+      "to": "IndexedSpriteFactory",
+      "evidence": "Constructs a palette-indexed sprite from the first decoded frame and clears the temporary decode buffers.",
       "confidence": "reviewed"
     },
     {
@@ -2012,6 +2054,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:tc",
+      "originalName": "tc",
+      "to": "IndexedSpriteData",
+      "evidence": "Stores decoded palette indices, optional alpha, original offsets, and sprite dimensions for texture sampling.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:td",
       "originalName": "td",
       "to": "SoundEnvelope",
@@ -2023,6 +2072,13 @@
       "originalName": "te",
       "to": "BoxBlurTextureOperation",
       "evidence": "Averages a neighborhood by applying horizontal and vertical running sums to source rows.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tf",
+      "originalName": "tf",
+      "to": "SpriteSheetDecoder",
+      "evidence": "Reads palette and frame data into the shared sprite decode buffers.",
       "confidence": "reviewed"
     },
     {
@@ -2044,6 +2100,13 @@
       "originalName": "ti",
       "to": "TriangleShadowMask",
       "evidence": "Aggregates projected occluders into a 64-by-64 mask for a terrain triangle and supplies texture variants for its coverage.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tj",
+      "originalName": "tj",
+      "to": "AchievementUnlockEvent",
+      "evidence": "Retains an unlocked achievement index for the gameplay notification deque and its icon and title renderer.",
       "confidence": "reviewed"
     },
     {
@@ -3482,6 +3545,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:b.d(III)I",
+      "originalName": "d",
+      "to": "hashSampleCoordinates",
+      "evidence": "Source-purpose review: Combines the two sample coordinates and applies the polynomial hash used for monochrome noise.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ba.a(B)V",
       "originalName": "a",
       "to": "onNameSuggestionsRefreshRequested",
@@ -3710,6 +3780,20 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(IILla;B)Lsm;",
+      "originalName": "a",
+      "to": "loadIndexedSpriteById",
+      "evidence": "Source-purpose review: Loads the sprite sheet from its IDs and builds the first indexed sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bg.a([IIIIIIII)V",
+      "originalName": "a",
+      "to": "captureRasterState",
+      "evidence": "Source-purpose review: Copies the pixel array and saved clipping and dimension values into a reusable raster state record.",
       "confidence": "reviewed"
     },
     {
@@ -4049,6 +4133,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:c.a(ILfj;)Lll;",
+      "originalName": "a",
+      "to": "readScaledRectangle",
+      "evidence": "Source-purpose review: Reads the four fixed-point rectangle bounds, fill and outline colors, and outline width.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cb.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -4165,6 +4256,13 @@
       "originalName": "a",
       "to": "copyBytes",
       "evidence": "Complete byte[] allocation/copy wrapper and called primitive range copy reviewed. Preserve caller offsets, guards, returns, arithmetic and side effects before/after partial or full copying. Wrapper byte guard-5 precedes input checks. Extraction byte[] case precedes byte guard37 for other types. Clone byte guard115 returns null before dereferencing input.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ch.d(III)V",
+      "originalName": "d",
+      "to": "remapOctantCoordinates",
+      "evidence": "Source-purpose review: Uses the angle around the sampling origin to choose swapped and reflected coordinates.",
       "confidence": "reviewed"
     },
     {
@@ -6079,6 +6177,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fn.a(IIIBI)V",
+      "originalName": "a",
+      "to": "draw",
+      "evidence": "Source-purpose review: Draws the retained nine-slice array into the requested rectangle.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fn.a(ILfj;)Lam;",
       "originalName": "a",
       "to": "decodeTextureOperation",
@@ -6139,6 +6244,13 @@
       "originalName": "a",
       "to": "openHttpUrlOnWindows",
       "evidence": "Source-purpose review: Opens an HTTP or HTTPS URL through the Windows launcher after checking its character set.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fq.a(Lla;III)[Lsm;",
+      "originalName": "a",
+      "to": "loadIndexedSpriteFramesById",
+      "evidence": "Source-purpose review: Loads a sheet from a group and file ID and returns its indexed frame array.",
       "confidence": "reviewed"
     },
     {
@@ -6363,6 +6475,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gk.a(IILla;I)[Lt;",
+      "originalName": "a",
+      "to": "loadRgbOrArgbSpriteFramesById",
+      "evidence": "Source-purpose review: Loads a sheet from a group and file ID and builds frames with the appropriate alpha representation.",
       "confidence": "reviewed"
     },
     {
@@ -6643,6 +6762,13 @@
       "originalName": "a",
       "to": "readRememberedLoginMethod",
       "evidence": "Source-purpose review: Reads the remembered login-method cookie and resolves it to a supported method.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.b(I)V",
+      "originalName": "b",
+      "to": "clearDecodedSpriteData",
+      "evidence": "Source-purpose review: Releases temporary frame metadata, palette, and image buffers after building sprite objects.",
       "confidence": "reviewed"
     },
     {
@@ -7073,6 +7199,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hm.a(IZ)V",
+      "originalName": "a",
+      "to": "loadGradientPreset",
+      "evidence": "Source-purpose review: Selects fixed gradient stops for the serialized preset index.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hm.a(Lfj;II)V",
       "originalName": "a",
       "to": "decodeParameter",
@@ -7084,6 +7217,13 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hm.d(I)V",
+      "originalName": "d",
+      "to": "buildGradientLookup",
+      "evidence": "Source-purpose review: Interpolates the bounding gradient stops and packs each sampled RGB color into the lookup table.",
       "confidence": "reviewed"
     },
     {
@@ -7780,6 +7920,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jb.a(ILla;Ljava/lang/String;Ljava/lang/String;)[Lt;",
+      "originalName": "a",
+      "to": "loadRgbOrArgbSpriteFramesByName",
+      "evidence": "Source-purpose review: Resolves group and file names and loads their RGB or ARGB frames.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jc.a(ILgm;Z)V",
       "originalName": "a",
       "to": "onWidgetHoverChanged",
@@ -8235,10 +8382,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kc.a(Z)V",
+      "originalName": "a",
+      "to": "buildToneCurveLookup",
+      "evidence": "Source-purpose review: Samples the control points into a lookup table according to the selected interpolation mode.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kc.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kc.g(B)V",
+      "originalName": "g",
+      "to": "extrapolateCurveEndpoints",
+      "evidence": "Source-purpose review: Reflects the first and last control point intervals to supply boundary points for cubic interpolation.",
       "confidence": "reviewed"
     },
     {
@@ -9915,10 +10076,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mo.a(IIII)V",
+      "originalName": "a",
+      "to": "convertRgbToHsl",
+      "evidence": "Source-purpose review: Derives lightness from the extreme channel values and computes saturation and hue for the color.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mo.a(Lfj;II)V",
       "originalName": "a",
       "to": "decodeParameter",
       "evidence": "Source-purpose review: Receives the packet buffer and tagged parameter index from the texture operation decoder. Converts RGB into hue, saturation and lightness, applies the three adjustments, and converts back to RGB.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mo.b(IIII)V",
+      "originalName": "b",
+      "to": "convertHslToRgb",
+      "evidence": "Source-purpose review: Selects the appropriate RGB component ordering from the hue sector and applies saturation and lightness.",
       "confidence": "reviewed"
     },
     {
@@ -10003,6 +10178,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nd.a(ILla;II)Z",
+      "originalName": "a",
+      "to": "loadSpriteSheet",
+      "evidence": "Source-purpose review: Loads the requested sprite file and places its decoded frame data into the shared buffers.",
       "confidence": "reviewed"
     },
     {
@@ -10489,6 +10671,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nl.b(I)V",
+      "originalName": "b",
+      "to": "updateLightDirection",
+      "evidence": "Source-purpose review: Computes and normalizes a light direction from the two configured angles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nl.c(I)Lt;",
+      "originalName": "c",
+      "to": "buildFirstDecodedRgbSprite",
+      "evidence": "Source-purpose review: Expands the first frame’s indexed pixels through the palette and constructs an RGB sprite.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nm.a(BLlg;III)V",
       "originalName": "a",
       "to": "onWidgetActivated",
@@ -10521,6 +10717,13 @@
       "originalName": "a",
       "to": "computeCrc32",
       "evidence": "Complete helper/table initialization reviewed:256entries, eight reflected shifts/XORs with polynomial-306674912; seed-1, table[(crc XOR byte)&255] XOR crc>>>8, complemented result. Preserve caller range, original scalar writes/callbacks/sentinels/recursive failures, mutable table, arithmetic and exception wrappers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nn.a([[IB)V",
+      "originalName": "a",
+      "to": "bindShapeRasterTarget",
+      "evidence": "Source-purpose review: Sets the destination row array for drawing procedural vector shapes.",
       "confidence": "reviewed"
     },
     {
@@ -10825,6 +11028,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:oi.a(B)Lsm;",
+      "originalName": "a",
+      "to": "buildFirstDecodedIndexedSprite",
+      "evidence": "Source-purpose review: Builds one indexed sprite from the first frame’s palette, dimensions, and indices.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:oj.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -10878,6 +11088,13 @@
       "originalName": "a",
       "to": "getRow",
       "evidence": "Source-purpose review: Returns a color row cache slot and records whether it needs evaluating, evicting the oldest slot when full.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:om.a(IIIII)V",
+      "originalName": "a",
+      "to": "setShapeClipBounds",
+      "evidence": "Source-purpose review: Sets the limits used by the vector shape rasterizers.",
       "confidence": "reviewed"
     },
     {
@@ -11770,6 +11987,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:po.b(II)V",
+      "originalName": "b",
+      "to": "setConstantColor",
+      "evidence": "Source-purpose review: Extracts the three fixed-point components from the packed RGB value.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:po.g(B)V",
       "originalName": "g",
       "to": "clearDeclaredStaticReferences",
@@ -12057,6 +12281,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qn.b(Z)V",
+      "originalName": "b",
+      "to": "buildBrickPattern",
+      "evidence": "Source-purpose review: Initializes the staggered row and column divisions and assigns seeded intensity values.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qo.a(BI)[I",
       "originalName": "a",
       "to": "getMonochromeRow",
@@ -12089,6 +12320,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(I)V",
+      "originalName": "a",
+      "to": "popRasterState",
+      "evidence": "Source-purpose review: Restores the previously saved raster target and clip values and returns the snapshot to its pool.",
       "confidence": "reviewed"
     },
     {
@@ -12253,6 +12491,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rf.a(B)[Lsm;",
+      "originalName": "a",
+      "to": "buildDecodedIndexedSprites",
+      "evidence": "Source-purpose review: Builds all decoded frames as palette-indexed sprites and then clears the decode data.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rf.a(IIIZLgm;)V",
       "originalName": "a",
       "to": "paintWidget",
@@ -12285,6 +12530,13 @@
       "originalName": "a",
       "to": "decodeParameter",
       "evidence": "Source-purpose review: Receives the packet buffer and tagged parameter index from the texture operation decoder. Generates variable-sized filled or shaded rectangles to populate the monochrome image.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rg.a(Ljava/util/Random;III[[III)V",
+      "originalName": "a",
+      "to": "drawRandomizedBlock",
+      "evidence": "Source-purpose review: Draws the generated rectangle with its randomized intensity and optional edge shading.",
       "confidence": "reviewed"
     },
     {
@@ -12351,10 +12603,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rj.a(IIIIIII)I",
+      "originalName": "a",
+      "to": "interpolateGradientNoise",
+      "evidence": "Source-purpose review: Looks up the hashed corner gradients and interpolates them using the two sample fractions.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rj.a(Lfj;II)V",
       "originalName": "a",
       "to": "decodeParameter",
       "evidence": "Source-purpose review: Receives the packet buffer and tagged parameter index from the texture operation decoder. Interpolates hashed corner gradients and combines configurable octaves into monochrome noise.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.a(Z)V",
+      "originalName": "a",
+      "to": "initializeOctaves",
+      "evidence": "Source-purpose review: Sets the octave frequency multipliers and computes weights when no explicit amplitude table is supplied.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.a(Z[II)V",
+      "originalName": "a",
+      "to": "generateNoiseRow",
+      "evidence": "Source-purpose review: Evaluates the gradient noise for each enabled octave, accumulating into the output row.",
       "confidence": "reviewed"
     },
     {
@@ -12512,6 +12785,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ro.c(I)Z",
+      "originalName": "c",
+      "to": "ensureSourceSpriteLoaded",
+      "evidence": "Source-purpose review: Loads the configured sprite once, expands to the original dimensions, and retains its decoded pixels.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ro.d(B)V",
       "originalName": "d",
       "to": "clearRowCaches",
@@ -12558,6 +12838,13 @@
       "originalName": "a",
       "to": "decodeParameter",
       "evidence": "Source-purpose review: Receives the packet buffer and tagged parameter index from the texture operation decoder. Decodes a sequence of shape commands, renders them into a full image cache, and returns monochrome or split RGB rows.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:s.a([[II)V",
+      "originalName": "a",
+      "to": "rasterizeShapes",
+      "evidence": "Source-purpose review: Binds the image array and dispatches each decoded shape according to whether fill and outline colors are present.",
       "confidence": "reviewed"
     },
     {
@@ -13408,6 +13695,62 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:tb.a(Z)[Lt;",
+      "originalName": "a",
+      "to": "buildDecodedRgbOrArgbSprites",
+      "evidence": "Source-purpose review: Creates either RGB or ARGB sprites for the decoded frames according to the presence of an alpha layer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.a()I",
+      "originalName": "a",
+      "to": "getCanvasHeight",
+      "evidence": "Source-purpose review: Returns the trimmed height plus the two vertical margins.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.a(Lla;I)Ltc;",
+      "originalName": "a",
+      "to": "loadFirstSprite",
+      "evidence": "Source-purpose review: Fetches a sheet from a flat archive group and returns its first frame.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.a(Lla;II)Ltc;",
+      "originalName": "a",
+      "to": "loadFirstSprite",
+      "evidence": "Source-purpose review: Fetches a sheet by group and file IDs and returns its first frame.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.a([B)[Ltc;",
+      "originalName": "a",
+      "to": "decodeSheet",
+      "evidence": "Source-purpose review: Reads sprite dimensions and offsets, the shared palette, and each frame’s index and optional alpha arrays.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.b()V",
+      "originalName": "b",
+      "to": "expandToCanvas",
+      "evidence": "Source-purpose review: Moves palette indices and optional alpha into a full-size buffer and resets the sprite margins.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.c()[I",
+      "originalName": "c",
+      "to": "toArgbPixels",
+      "evidence": "Source-purpose review: Expands palette values into ARGB using explicit alpha when available and the transparent color otherwise.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tc.d()I",
+      "originalName": "d",
+      "to": "getCanvasWidth",
+      "evidence": "Source-purpose review: Returns the trimmed width plus the two horizontal margins.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:td.a()V",
       "originalName": "a",
       "to": "reset",
@@ -13454,6 +13797,13 @@
       "originalName": "a",
       "to": "decodeParameter",
       "evidence": "Source-purpose review: Receives the packet buffer and tagged parameter index from the texture operation decoder. Averages a neighborhood by applying horizontal and vertical running sums to source rows.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tf.a(I[B)V",
+      "originalName": "a",
+      "to": "decodeSpriteSheet",
+      "evidence": "Source-purpose review: Reads the shared palette and frame pixel and alpha arrays from the encoded sprite sheet.",
       "confidence": "reviewed"
     },
     {
@@ -15186,10 +15536,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vk.a(IIB)Z",
+      "originalName": "a",
+      "to": "isInsideDifferenceBand",
+      "evidence": "Source-purpose review: Computes the band half-width from the sine of the coordinate sum and tests the coordinate difference.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vk.a(Lfj;II)V",
       "originalName": "a",
       "to": "decodeParameter",
       "evidence": "Source-purpose review: Receives the packet buffer and tagged parameter index from the texture operation decoder. Joins two offset diagonal wave bands into a binary mask.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vk.d(III)Z",
+      "originalName": "d",
+      "to": "isInsideSumBand",
+      "evidence": "Source-purpose review: Computes the band half-width from the sine of the coordinate difference and tests the coordinate sum.",
       "confidence": "reviewed"
     },
     {
@@ -15323,6 +15687,13 @@
       "originalName": "a",
       "to": "isAsciiLetterOrDigit",
       "evidence": "Source-purpose review: Checks whether the character is an ASCII letter or decimal digit.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wa.a(ZLfj;)Lcp;",
+      "originalName": "a",
+      "to": "readScaledCubicCurve",
+      "evidence": "Source-purpose review: Reads the four coordinate pairs and style data for the cubic curve command.",
       "confidence": "reviewed"
     },
     {
@@ -15718,6 +16089,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wp.g(B)V",
+      "originalName": "g",
+      "to": "buildStripeIntervals",
+      "evidence": "Source-purpose review: Computes the stripe starts and ends using fixed-point spacing and the configured width fraction.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "P:fj.b(II)V#0",
       "originalName": "param0",
       "to": "obfuscationGuard",
@@ -15881,7 +16259,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "a73d85f7f6eb9919565273d955aaa8054a5dbe41c5ae799e0cf8c9cfa8117b71",
+      "torquing-names.json": "c354f98ec8113223a0b56b6d494cebc4a0dfae44066e273e4c521a4bb074bffe",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
