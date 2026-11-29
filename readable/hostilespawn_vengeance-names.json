@@ -914,6 +914,106 @@
       "fb",
       "HostileRevenantMissionScript",
       "Implements the Vengeance campaign mission selected at index 9 in the original mission title table."
+    ],
+    [
+      "ad",
+      "StartupCanvasAndEntityShadows",
+      "Presents the startup screen on the active canvas and provides the entity shadow pass used for that lighting mode."
+    ],
+    [
+      "c",
+      "KerrusDebriefAndSceneryResources",
+      "Holds the Kerrus campaign label, debrief time strings and scenery animation used by the game renderer."
+    ],
+    [
+      "cm",
+      "ScoreLookupAndRoutefindingState",
+      "Queues score lookups and holds the routefinding cost grid used by the mission simulation."
+    ],
+    [
+      "em",
+      "TickCounterAndSoundEffects",
+      "Holds the game tick counter and the 28-slot table of base sound effects."
+    ],
+    [
+      "ga",
+      "PackedByteArrayReader",
+      "Reads a bit-packed byte array by adding each stored offset to the common base value."
+    ],
+    [
+      "gf",
+      "GamePacketDiagnostics",
+      "Formats the recent game packet metadata and prints received bytes in hexadecimal for diagnostics."
+    ],
+    [
+      "hk",
+      "SavedRasterState",
+      "Stores the active raster pixel array, dimensions and clip bounds for restoring the previous drawing target."
+    ],
+    [
+      "ic",
+      "PendingHighscoreLookup",
+      "Stores leaderboard request selectors, completion status, player names, score values and times."
+    ],
+    [
+      "jd",
+      "PendingScoreSubmission",
+      "Stores queued score submission arguments and assigns a sequence ID for matching the result."
+    ],
+    [
+      "kl",
+      "ConnectionAndRoutefindingState",
+      "Checks the current game connection phase and holds the routefinding work array."
+    ],
+    [
+      "ll",
+      "AccountValidationError",
+      "Provides opaque identity values returned by the account field validators to distinguish validation errors."
+    ],
+    [
+      "ln",
+      "AccountSessionSnapshot",
+      "Captures the account identifier, visible name and related session data and prioritizes retained snapshots."
+    ],
+    [
+      "mn",
+      "AudioChannelLevels",
+      "Stores the levels for sixteen audio channels, used by the mixer and channel presets."
+    ],
+    [
+      "pi",
+      "HighscoreRequestAndHudAssets",
+      "Finds or allocates leaderboard requests and holds shared sprites used by the game UI."
+    ],
+    [
+      "ri",
+      "PendingIntegerArrayRequest",
+      "Holds the result array and ready flag for the queued request handled by the game packet decoder."
+    ],
+    [
+      "tk",
+      "StartupAudioAndSamplePlayback",
+      "Loads startup logo audio and submits sound samples for playback."
+    ],
+    [
+      "ub",
+      "AccountConnectionPhase",
+      "Uses singleton identities to represent account connection phases and tests membership in the established phases."
+    ],
+    [
+      "ud",
+      "AccountCreationProgress",
+      "Polls account creation progress and holds the text shown while the request is pending."
+    ],
+    [
+      "v",
+      "MissionTextPrompt",
+      "Stores positioned mission text and its layout, and renders it relative to the gameplay camera."
+    ],
+    [
+      "wi",
+      "HighscorePlayerNameEntry",
+      "Holds the encoded display names and a temporary deduplication flag used while reading leaderboard rows."
     ]
   ],
   "methods": [
@@ -11360,6 +11460,244 @@
       "(Loc;I)Z",
       "placeAmmoPickupIfAbsent",
       "Source-purpose review: Queues a pickup with the ammo item discriminator at an unoccupied tile when the checked weapon reserves are empty."
+    ],
+    [
+      "ad",
+      "a",
+      "(Ljava/awt/Canvas;Z)V",
+      "drawStartupProgressToCanvas",
+      "Source-purpose review: Renders the startup progress state and presents it on the selected canvas."
+    ],
+    [
+      "ad",
+      "a",
+      "(B)V",
+      "drawEntityShadows",
+      "Source-purpose review: Applies radial shading around visible entity sprites while the corresponding lighting mode is enabled."
+    ],
+    [
+      "ga",
+      "a",
+      "(ILen;[BI)[B",
+      "readBaseOffsetByteArray",
+      "Source-purpose review: Reads the common base and bit width, then decodes one offset per array element."
+    ],
+    [
+      "gf",
+      "a",
+      "(B)Ljava/lang/String;",
+      "formatGamePacketDiagnostics",
+      "Source-purpose review: Returns recent packet metadata followed by the buffered bytes encoded in hexadecimal."
+    ],
+    [
+      "hk",
+      "a",
+      "(I[IIIIIII)V",
+      "captureRasterState",
+      "Source-purpose review: Saves the raster pixel buffer, width and height, and the current clip bounds."
+    ],
+    [
+      "jd",
+      "a",
+      "(IIB)[I",
+      "buildFixedPointRotationMatrix",
+      "Source-purpose review: Builds a fixed-point rotation transform from two angles using sine and cosine lookup."
+    ],
+    [
+      "jd",
+      "a",
+      "(II)V",
+      "resendQueuedServerRequests",
+      "Source-purpose review: Walks two pending request lists and reissues their outgoing requests."
+    ],
+    [
+      "kl",
+      "b",
+      "(I)Z",
+      "isGameConnectionEstablished",
+      "Source-purpose review: Reports whether the client has a transport and the established game connection phase."
+    ],
+    [
+      "ln",
+      "a",
+      "(Lca;BIZZ)V",
+      "writeGameLoginPacket",
+      "Source-purpose review: Builds the initial packet for the selected game login mode using the supplied credentials."
+    ],
+    [
+      "ln",
+      "a",
+      "(Z)I",
+      "getRetentionPriority",
+      "Source-purpose review: Assigns a retention priority from the account snapshot flags, server identity and available stored details."
+    ],
+    [
+      "mn",
+      "a",
+      "(B)V",
+      "showGuestPlayConfirmation",
+      "Source-purpose review: Opens the guest-play confirmation in the dialog controller."
+    ],
+    [
+      "mn",
+      "c",
+      "(B)V",
+      "initializeStandaloneLoginFlow",
+      "Source-purpose review: Enables the standalone account screen and resets its stage when the mode supports it."
+    ],
+    [
+      "ni",
+      "a",
+      "(II)I",
+      "sampleFixedPointSine",
+      "Source-purpose review: Looks up the sine at the supplied fixed-point angle using the symmetry of the quarter-wave table."
+    ],
+    [
+      "ni",
+      "a",
+      "(IIIIII)V",
+      "drawShadedPromptFrame",
+      "Source-purpose review: Fills the prompt background with translucent black and draws its border."
+    ],
+    [
+      "ni",
+      "a",
+      "(I)Lcn;",
+      "getDefaultTextWidgetRenderer",
+      "Source-purpose review: Constructs the shared text widget renderer on first use and returns it."
+    ],
+    [
+      "pi",
+      "a",
+      "(IIIII)Lic;",
+      "getOrRequestHighscores",
+      "Source-purpose review: Finds a matching leaderboard request or queues and sends a new one."
+    ],
+    [
+      "ri",
+      "a",
+      "(BZLjava/lang/String;Ljava/lang/String;)V",
+      "setAccountNoticeAndShow",
+      "Source-purpose review: Stores the two account notice strings and opens the notice dialog."
+    ],
+    [
+      "ri",
+      "a",
+      "(IILp;I)V",
+      "drawTimedPaletteRings",
+      "Source-purpose review: Draws the palette rings for the graphical effect at its current frame."
+    ],
+    [
+      "sa",
+      "a",
+      "(I)V",
+      "requestInitialMissionScores",
+      "Source-purpose review: Starts the first two score lookups and obtains the initial leaderboard result slot."
+    ],
+    [
+      "sa",
+      "a",
+      "(BI)I",
+      "getTileLightLevel",
+      "Source-purpose review: Returns the adjusted tile brightness after map, visibility and overlay rules, with a bounded range."
+    ],
+    [
+      "tk",
+      "a",
+      "(ZLgb;)V",
+      "preloadStartupLogoAudio",
+      "Source-purpose review: Loads the startup Vorbis headers and primes the logo sound sample."
+    ],
+    [
+      "tk",
+      "a",
+      "(I[Ljb;IZ)V",
+      "playSoundEffect",
+      "Source-purpose review: Selects a sound effect from the sample array and forwards it with the shared effect volume."
+    ],
+    [
+      "ub",
+      "a",
+      "(IIIIB)V",
+      "setOverlayRowGeometry",
+      "Source-purpose review: Stores four geometry values supplied by the overlay layout."
+    ],
+    [
+      "ub",
+      "a",
+      "(Z)Z",
+      "isEstablishedAccountPhase",
+      "Source-purpose review: Tests whether the current phase is one of the three established account phase identities."
+    ],
+    [
+      "ud",
+      "a",
+      "(I)I",
+      "pollAccountCreationProgress",
+      "Source-purpose review: Updates the pending account creation view and returns its current result code."
+    ],
+    [
+      "v",
+      "d",
+      "(I)Z",
+      "matchesCurrentPromptIndex",
+      "Source-purpose review: Checks whether the prompt is associated with the currently selected prompt index."
+    ],
+    [
+      "v",
+      "a",
+      "(ILjava/awt/Canvas;)V",
+      "attachCanvasInputListeners",
+      "Source-purpose review: Connects the components that process input for the game canvas."
+    ],
+    [
+      "v",
+      "a",
+      "(I)Z",
+      "drawIfCurrentPrompt",
+      "Source-purpose review: Draws the prompt only if the prompt index is current and returns whether the index matched."
+    ],
+    [
+      "v",
+      "c",
+      "(I)V",
+      "measureTextHeight",
+      "Source-purpose review: Measures the height of the wrapped text using the configured font and width."
+    ],
+    [
+      "v",
+      "e",
+      "(I)V",
+      "drawActivePromptOrMarkOffscreen",
+      "Source-purpose review: Draws an active prompt and advances its state when the prompt is outside the camera view."
+    ],
+    [
+      "v",
+      "a",
+      "(B)Z",
+      "drawIfVisible",
+      "Source-purpose review: Transforms the prompt into screen coordinates, draws the visible text frame and returns visibility."
+    ],
+    [
+      "ve",
+      "a",
+      "(BI)V",
+      "prepareLeaderboardRankingRows",
+      "Source-purpose review: Sorts both leaderboard groups, initializes row indices and limits the first group to the page size."
+    ],
+    [
+      "wi",
+      "a",
+      "(Lp;IBI)V",
+      "drawEffectSprite",
+      "Source-purpose review: Draws the effect sprite with the rotation or scale value carried by the effect record."
+    ],
+    [
+      "wl",
+      "c",
+      "(I)Lna;",
+      "getDefaultWidgetTheme",
+      "Source-purpose review: Constructs and caches the default theme with its font and color choices."
     ]
   ],
   "fields": [
