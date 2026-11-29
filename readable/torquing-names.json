@@ -1349,6 +1349,56 @@
       "rh",
       "NineSliceSpriteSupport",
       "Draws themed frames using their four corners, edges, and tiled center."
+    ],
+    [
+      "ig",
+      "AccountTextFieldRenderer",
+      "Paints the account text field with its focused gradient border and the standard text-field appearance."
+    ],
+    [
+      "rf",
+      "ThemedButtonRenderer",
+      "Picks the themed button tint from focus and enabled state, draws its frame sprites and centers the label."
+    ],
+    [
+      "ok",
+      "CheckboxWidget",
+      "Holds a checked value and toggles it on activation. Its view draws a mark when the flag is set."
+    ],
+    [
+      "oj",
+      "CheckboxRenderer",
+      "Paints the checkbox outline, its crossed mark when selected, and any label beside it."
+    ],
+    [
+      "ld",
+      "DialWidgetRenderer",
+      "Draws the rotary control background, circular dial, indicator and label."
+    ],
+    [
+      "rn",
+      "SliderScaleRenderer",
+      "Draws a horizontal scale, its division ticks and the slider text."
+    ],
+    [
+      "hf",
+      "AccountNameNormalizer",
+      "Trims separators, applies the account-name length limit, and normalizes allowed characters for comparison."
+    ],
+    [
+      "ff",
+      "LocalizedTextFormatter",
+      "Substitutes indexed placeholders in localized labels and supplies repeated-character labels such as the password mask."
+    ],
+    [
+      "ik",
+      "ScrollingCircleCluster",
+      "Stores related circle centers and radii, renders them into a sprite, and advances the cluster across the intro screen."
+    ],
+    [
+      "ua",
+      "FullscreenOverlayInput",
+      "Handles pointer and key input for the overlay and applies the fullscreen confirmation timeout."
     ]
   ],
   "methods": [
@@ -15099,6 +15149,230 @@
       "(B)V",
       "clearStaticReferences",
       "Source-purpose review: Clears the retained scratch array during teardown."
+    ],
+    [
+      "ff",
+      "a",
+      "(ICZ)Ljava/lang/String;",
+      "repeatCharacter",
+      "Source-purpose review: Creates a string containing the requested number of copies of the supplied character."
+    ],
+    [
+      "hf",
+      "a",
+      "(Ljava/lang/CharSequence;I)Ljava/lang/String;",
+      "normalizeAccountName",
+      "Source-purpose review: Trims account-name separators, checks the length and normalizes permitted characters."
+    ],
+    [
+      "hf",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the retained shared text and helper array."
+    ],
+    [
+      "ik",
+      "a",
+      "(CB)Z",
+      "isAllowedDisplayNameCharacter",
+      "Source-purpose review: Rejects control characters and accepts alphanumeric characters and the two allowed punctuation sets."
+    ],
+    [
+      "ik",
+      "a",
+      "(IZ)V",
+      "rasterizeCircleCluster",
+      "Source-purpose review: Calculates sprite bounds around the circles, draws them into the new sprite, and restores the raster."
+    ],
+    [
+      "ik",
+      "a",
+      "(I)V",
+      "advanceScrollPosition",
+      "Source-purpose review: Moves the circle cluster and unlinks it once the sprite has passed the edge of the screen."
+    ],
+    [
+      "oe",
+      "a",
+      "(ZIZ)V",
+      "addScrollingCircleCluster",
+      "Source-purpose review: Creates a circle-cluster sprite record for the intro effect and seeds its horizontal position when requested."
+    ],
+    [
+      "tk",
+      "a",
+      "(IIIIZ)V",
+      "drawInsetGradientBorder",
+      "Source-purpose review: Draws horizontal edges and shades the two vertical sides of the focus border."
+    ],
+    [
+      "rf",
+      "a",
+      "([Ljava/lang/String;Luc;IILjava/lang/String;)I",
+      "wrapTextToBalancedLines",
+      "Source-purpose review: Measures candidate breaks and fits the text into lines of comparable width."
+    ],
+    [
+      "rf",
+      "a",
+      "(II)V",
+      "applyPackedChatFilters",
+      "Source-purpose review: Unpacks the three two-bit channel settings and clamps each to the available modes."
+    ],
+    [
+      "ld",
+      "a",
+      "(IIIIB)V",
+      "pushClippedRasterState",
+      "Source-purpose review: Saves the current raster state and intersects its clip with the supplied rectangle."
+    ],
+    [
+      "ld",
+      "b",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the shared account and menu text state held on the renderer."
+    ],
+    [
+      "rn",
+      "a",
+      "(IBI)I",
+      "multiplyFixed16",
+      "Source-purpose review: Multiplies two signed 16.16 values using high and low word products."
+    ],
+    [
+      "rn",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the retained label at teardown."
+    ],
+    [
+      "l",
+      "a",
+      "(IIIIIII)Z",
+      "containsPointInRectangle",
+      "Source-purpose review: Tests both coordinates against half-open rectangle extents."
+    ],
+    [
+      "qd",
+      "a",
+      "(III)I",
+      "findOverlayOptionAt",
+      "Source-purpose review: Walks the rendered option rectangles using the same measured widths and returns the clicked action index."
+    ],
+    [
+      "ua",
+      "a",
+      "(Z)I",
+      "pollFullscreenOverlayAction",
+      "Source-purpose review: Resolves the overlay action from keys and pointer state or cancels when the fullscreen confirmation times out."
+    ],
+    [
+      "ua",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the class-owned static references at client shutdown."
+    ],
+    [
+      "ji",
+      "a",
+      "(ZLuc;ILjava/lang/String;II)V",
+      "drawWrappedPointerTooltip",
+      "Source-purpose review: Wraps the tooltip text, positions it inside the raster, then paints its background and paragraph."
+    ],
+    [
+      "df",
+      "a",
+      "(FILjava/lang/String;)V",
+      "setStartupProgress",
+      "Source-purpose review: Stores the status text and the progress amount rendered by the startup screen."
+    ],
+    [
+      "ji",
+      "a",
+      "(BLjava/awt/Canvas;)V",
+      "drawStartupProgressFrame",
+      "Source-purpose review: Updates the startup progress artwork, draws the current label and copies the frame to the canvas."
+    ],
+    [
+      "pl",
+      "b",
+      "(I)Z",
+      "hasStartupLogoFinished",
+      "Source-purpose review: Reports whether the logo playback counter has passed its final frame."
+    ],
+    [
+      "bg",
+      "a",
+      "(IILfn;IIIIILuc;Luc;IBLfn;Lfn;IIIIIII)V",
+      "configureInterfaceTheme",
+      "Source-purpose review: Installs the fonts, sprites and spacing for the interface using the section configuration methods."
+    ],
+    [
+      "pl",
+      "a",
+      "(III[Lt;I[Lt;IILuc;[Lt;ILuc;IIIIIIIII)V",
+      "configureInterfaceThemeFromSprites",
+      "Source-purpose review: Wraps the three frame sprite sets and forwards them and the theme dimensions to the interface configurator."
+    ],
+    [
+      "eg",
+      "a",
+      "(IILfn;ILfn;Z)V",
+      "configureInterfaceFrameSpacing",
+      "Source-purpose review: Stores the frame images and spacing values used for the interface option layout."
+    ],
+    [
+      "wh",
+      "a",
+      "(II[BIII[IBIII[I)V",
+      "drawPaletteMaskFade",
+      "Source-purpose review: Looks up each nontransparent mask pixel and scales the palette color by the row’s fade amount."
+    ],
+    [
+      "ok",
+      "a",
+      "([Lsm;I[B)Lvn;",
+      "buildIndexedGlyphFont",
+      "Source-purpose review: Builds a bitmap font from the indexed glyph sprites and their separate metrics buffer."
+    ],
+    [
+      "rh",
+      "a",
+      "(B[Luf;Lt;Ljava/lang/String;)[Luf;",
+      "appendTooltipEntry",
+      "Source-purpose review: Appends artwork and text to the final tooltip panel or starts a new panel when it does not fit."
+    ],
+    [
+      "og",
+      "a",
+      "(I)V",
+      "showEmptyLoginForm",
+      "Source-purpose review: Opens the login form with an empty identifier."
+    ],
+    [
+      "vb",
+      "a",
+      "(ZLjava/lang/String;ZI)V",
+      "showLoginForm",
+      "Source-purpose review: Clears the dialog host and installs the shared login dialog."
+    ],
+    [
+      "oh",
+      "a",
+      "(B)V",
+      "refreshDialogAndProgressState",
+      "Source-purpose review: Settles the dialog stack, refreshes the progress dialog, and clears the associated transient state."
+    ],
+    [
+      "pm",
+      "a",
+      "(B)V",
+      "refreshAccountDialogInput",
+      "Source-purpose review: Calls the shared dialog refresh step at the account input update sites."
     ]
   ],
   "fields": [
