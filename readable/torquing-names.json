@@ -809,6 +809,61 @@
       "ni",
       "ChecksummedPayloadRequest",
       "Intrusive queued packet record holding bytes and the checksum retained when serializing them."
+    ],
+    [
+      "bc",
+      "LoginCredentials",
+      "Base for credentials that write a login payload and identify its wire credential kind."
+    ],
+    [
+      "e",
+      "UsernameLoginCredentials",
+      "Stores an encoded username and password and writes them to the login buffer."
+    ],
+    [
+      "wj",
+      "AlternateUsernameLoginCredentials",
+      "Writes the inherited username credentials with the alternate wire credential kind."
+    ],
+    [
+      "rk",
+      "EmailLoginCredentials",
+      "Retains and serializes the email address and password for email login."
+    ],
+    [
+      "gq",
+      "LoginCredentialKind",
+      "Holds the credential kind id written by the account login handshake."
+    ],
+    [
+      "up",
+      "EmailAvailabilityRequest",
+      "Retains the requested email, completion state and availability result used by the email field validator."
+    ],
+    [
+      "da",
+      "AccountIdentifierState",
+      "Stores an identifier string and whether the validation request should submit it, clearing the flag for empty identifiers."
+    ],
+    [
+      "ci",
+      "AccountValidationSupport",
+      "Creates the email availability record and updates both name suggestion panels."
+    ],
+    [
+      "je",
+      "UnderlinedTextRenderer",
+      "Renders underlined widget labels and uses the retained font and alignment when drawing their hover details."
+    ],
+    [
+      "gh",
+      "QuickChatPhraseCache",
+      "Loads and caches local and global Quick Chat phrases from the two archives."
+    ],
+    [
+      "p",
+      "QuickChatPhrase",
+      "Decodes phrase text fragments, response ids and parameter definitions and can mark linked phrase ids as global."
     ]
   ],
   "methods": [
@@ -11836,6 +11891,286 @@
       "(Z)Luh;",
       "getStartupPcmMixer",
       "Source-purpose review: Returns the shared mixer used to play the startup logo audio."
+    ],
+    [
+      "bc",
+      "a",
+      "(Lfj;B)V",
+      "writeToLoginBuffer",
+      "Source-purpose review: Defines how a credential variant encodes itself into the login buffer."
+    ],
+    [
+      "e",
+      "a",
+      "(Lfj;B)V",
+      "writeToLoginBuffer",
+      "Source-purpose review: Writes the encoded username and the password in the username credential format."
+    ],
+    [
+      "rk",
+      "a",
+      "(Lfj;B)V",
+      "writeToLoginBuffer",
+      "Source-purpose review: Writes the email address and the password using the email credential format."
+    ],
+    [
+      "bc",
+      "a",
+      "(Z)Lgq;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the credential kind advertised in the login handshake."
+    ],
+    [
+      "e",
+      "a",
+      "(Z)Lgq;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the standard encoded username credential kind."
+    ],
+    [
+      "rk",
+      "a",
+      "(Z)Lgq;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the email credential kind."
+    ],
+    [
+      "wj",
+      "a",
+      "(Z)Lgq;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the alternate encoded username credential kind."
+    ],
+    [
+      "bc",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the retained quaternion reference and preserves the guard path."
+    ],
+    [
+      "bc",
+      "a",
+      "(Ljava/applet/Applet;B)V",
+      "clearSessionCookieAndReload",
+      "Source-purpose review: Clears the applet session cookie and reloads the applet page."
+    ],
+    [
+      "ab",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;IZ)Lbc;",
+      "createCredentialsFromLoginInput",
+      "Source-purpose review: Uses the email form for identifiers containing an at sign and encodes the others as usernames."
+    ],
+    [
+      "tp",
+      "a",
+      "(BZLjava/lang/String;Ljava/lang/String;J)Lbc;",
+      "createLoginCredentials",
+      "Source-purpose review: Constructs the email, username or alternate username credential according to the input and kind flag."
+    ],
+    [
+      "up",
+      "a",
+      "(IZ)V",
+      "complete",
+      "Source-purpose review: Marks the request complete and retains the supplied availability result."
+    ],
+    [
+      "up",
+      "a",
+      "(I)Z",
+      "isAvailable",
+      "Source-purpose review: Returns the availability result stored by completion."
+    ],
+    [
+      "up",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getEmailAddress",
+      "Source-purpose review: Returns the email retained by this availability request."
+    ],
+    [
+      "up",
+      "c",
+      "(I)Z",
+      "isComplete",
+      "Source-purpose review: Reports whether the availability response has completed the request."
+    ],
+    [
+      "ci",
+      "a",
+      "(I[Ljava/lang/String;)V",
+      "updateNameSuggestionPanels",
+      "Source-purpose review: Sends the latest name suggestions to each open registration or display-name panel."
+    ],
+    [
+      "ci",
+      "a",
+      "(ILjava/lang/String;)Lup;",
+      "createEmailAvailabilityRequest",
+      "Source-purpose review: Creates the request for an email address with the completion flag initially clear."
+    ],
+    [
+      "ci",
+      "a",
+      "(I)V",
+      "closeClientCacheResources",
+      "Source-purpose review: Closes the cache connection, shuts down the disk worker, and closes the retained cache files."
+    ],
+    [
+      "ci",
+      "a",
+      "(II)I",
+      "signedBitLength",
+      "Source-purpose review: Counts the bits in a nonzero positive value or its negative signed representation using the supplied initial negative count."
+    ],
+    [
+      "da",
+      "a",
+      "(BLjava/lang/String;)[B",
+      "loadAccountResourceGroupBytes",
+      "Source-purpose review: Loads the unnamed file from the requested account resource group."
+    ],
+    [
+      "da",
+      "b",
+      "(B)Ljava/lang/String;",
+      "getIdentifierText",
+      "Source-purpose review: Returns the stored identifier text."
+    ],
+    [
+      "da",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the retained UI string and descriptors."
+    ],
+    [
+      "da",
+      "a",
+      "(B)Z",
+      "shouldSubmitForValidation",
+      "Source-purpose review: Returns the flag used by the account exchange to decide whether to include the stored identifier in a validation request."
+    ],
+    [
+      "vf",
+      "a",
+      "(Ljava/lang/String;I)Lup;",
+      "getOrRequestEmailAvailability",
+      "Source-purpose review: Reuses an in-flight request and starts another after completion if the requested email differs."
+    ],
+    [
+      "na",
+      "a",
+      "(Lda;Ljava/lang/String;ILda;IZI)I",
+      "pollAccountCreationOrValidation",
+      "Source-purpose review: Sends the account creation or identifier validation request and advances the response states, including name suggestions."
+    ],
+    [
+      "od",
+      "a",
+      "(ZILjava/lang/String;Ljava/lang/String;IILjava/lang/String;)I",
+      "pollNewAccountRegistration",
+      "Source-purpose review: Wraps the supplied identifier strings and invokes the shared account registration exchange."
+    ],
+    [
+      "wp",
+      "b",
+      "(I)Lda;",
+      "getRegistrationEmailIdentifier",
+      "Source-purpose review: Builds the current email identifier with the flag indicating a pending email availability check."
+    ],
+    [
+      "hb",
+      "a",
+      "(Z)Lda;",
+      "getRegistrationLoginIdentifier",
+      "Source-purpose review: Builds the current login identifier and retains the flag that selects it for validation."
+    ],
+    [
+      "je",
+      "a",
+      "(Lla;Ljava/lang/String;Ljava/lang/String;B)Lkh;",
+      "loadModelByName",
+      "Source-purpose review: Loads named mesh geometry from the requested archive and wraps it in a model when available."
+    ],
+    [
+      "je",
+      "a",
+      "(B)Z",
+      "isGuestSession",
+      "Source-purpose review: Returns the flag set by the account flow when the player proceeds without logging in."
+    ],
+    [
+      "gh",
+      "b",
+      "(I)V",
+      "initializeDialogHost",
+      "Source-purpose review: Creates the shared dialog host and its controls during client UI initialization."
+    ],
+    [
+      "gh",
+      "a",
+      "(II)Lp;",
+      "getPhrase",
+      "Source-purpose review: Looks up a cached phrase or decodes it from the local or global archive selected by its high bit."
+    ],
+    [
+      "gh",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the retained idle timeout message and cache worker reference."
+    ],
+    [
+      "p",
+      "a",
+      "(IILfj;)V",
+      "decodePhraseField",
+      "Source-purpose review: Decodes text, responses and typed parameter settings from a tagged phrase field."
+    ],
+    [
+      "p",
+      "a",
+      "(Lfj;B)V",
+      "decodePhrase",
+      "Source-purpose review: Reads phrase tags until the terminator and delegates each field to the tag decoder."
+    ],
+    [
+      "p",
+      "a",
+      "(I)[Lt;",
+      "unpackDecodedSprites",
+      "Source-purpose review: Expands decoded indexed sprite pixels and palettes into full RGB sprites and releases decoder scratch data."
+    ],
+    [
+      "p",
+      "d",
+      "(B)V",
+      "markResponseIdsAsGlobal",
+      "Source-purpose review: Sets the global archive bit on each linked response id."
+    ],
+    [
+      "p",
+      "c",
+      "(B)Ljava/lang/String;",
+      "getPreviewText",
+      "Source-purpose review: Joins the decoded phrase text fragments using placeholders for its dynamic parameters."
+    ],
+    [
+      "ni",
+      "a",
+      "(II)Lk;",
+      "findQuickChatParameterType",
+      "Source-purpose review: Looks up the Quick Chat parameter descriptor by its wire id."
+    ],
+    [
+      "pa",
+      "a",
+      "(IZ)Lhi;",
+      "readChatMessage",
+      "Source-purpose review: Reads sender information and either a compressed chat message or a Quick Chat phrase and its parameters."
     ]
   ],
   "fields": [
