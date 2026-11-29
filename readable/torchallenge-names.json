@@ -1064,6 +1064,91 @@
       "gb",
       "ArchiveAndInterfaceSupport",
       "Keeps the archive connection and provides bitmap font construction directly from archive glyphs."
+    ],
+    [
+      "kg",
+      "WidgetStyleProperties",
+      "Stores optional widget style properties and applies their defined values during construction."
+    ],
+    [
+      "rc",
+      "ContactAndAchievementSupport",
+      "Maintains the contact lookup and evaluates the flags that award Tor Challenge achievements."
+    ],
+    [
+      "lc",
+      "DelayedGamePacket",
+      "Carries the opcode, payload and deadline of a game packet queued for later dispatch."
+    ],
+    [
+      "me",
+      "LinkTextRenderer",
+      "Renders a link label with an underline whose color follows the focus or hover state."
+    ],
+    [
+      "ph",
+      "MarkedSliderRenderer",
+      "Draws a horizontal slider track, its markers, and the current label."
+    ],
+    [
+      "ck",
+      "PacketDiagnostics",
+      "Formats packet information and a hexadecimal payload dump for client error reports."
+    ],
+    [
+      "fh",
+      "TowerAndBossState",
+      "Keeps the shaded tower sprites and the active boss variant."
+    ],
+    [
+      "kf",
+      "EnemyIndexAndChatSupport",
+      "Maintains the per-tile enemy index and adds received messages to chat history."
+    ],
+    [
+      "ni",
+      "ArchiveLoadRequirement",
+      "Carries an archive or archive group alongside its loading status labels."
+    ],
+    [
+      "vl",
+      "OfflineSessionAndSaveSupport",
+      "Starts login or reconnection from the game and merges saved progress bytes."
+    ],
+    [
+      "ea",
+      "TowerEntityAndLevelState",
+      "Stores the indexed tower entities and active level used by entity drawing and help posts."
+    ],
+    [
+      "ec",
+      "TourAndOverlayState",
+      "Holds the tutorial icon sprites and shared overlay font."
+    ],
+    [
+      "mb",
+      "HealthIconAndSpriteBuffers",
+      "Holds the health icons and the reusable raster sprites used during rendering."
+    ],
+    [
+      "oh",
+      "WhirlpoolAndBrowserSupport",
+      "Keeps the Whirlpool lookup tables alongside the browser cookie helper."
+    ],
+    [
+      "wj",
+      "LevelProgressAndHelpState",
+      "Decodes level progress responses and provides fallback text for missing in-game help."
+    ],
+    [
+      "wh",
+      "TowerSoundAndEffectState",
+      "Plays a tower sound by index and stores the dust-cloud sprites used by entity rendering."
+    ],
+    [
+      "gh",
+      "ReflectionCheckRequest",
+      "Carries a batch of reflection checks and their per-entry arguments and results."
     ]
   ],
   "methods": [
@@ -14051,6 +14136,349 @@
       "(I)V",
       "clearStaticReferences",
       "Source-purpose review: Releases shared client sprites, lookup tables and interface state."
+    ],
+    [
+      "kg",
+      "a",
+      "(BIIIIII)Z",
+      "containsPointInRectangle",
+      "Source-purpose review: Tests a point against half-open bounds on both axes."
+    ],
+    [
+      "kg",
+      "a",
+      "(BLkg;)V",
+      "applyDefinedStyleProperties",
+      "Source-purpose review: Copies values set in the supplied style while preserving fields left at their sentinel values."
+    ],
+    [
+      "rc",
+      "b",
+      "(Z)V",
+      "clearContactAndAchievementReferences",
+      "Source-purpose review: Releases shared sprites, messages and widget references during shutdown."
+    ],
+    [
+      "rc",
+      "c",
+      "(B)V",
+      "evaluateRunAchievements",
+      "Source-purpose review: Checks the accumulated run and progress flags and awards the matching achievements."
+    ],
+    [
+      "lc",
+      "a",
+      "(I)Z",
+      "scheduleReconnectAndCheckState",
+      "Source-purpose review: Marks reconnect handling as active, advances the retry deadline and reports whether the client is already reconnecting."
+    ],
+    [
+      "lc",
+      "a",
+      "(II)I",
+      "getStoryLayerOpacity",
+      "Source-purpose review: Computes a layer opacity using the storyboard fade-in and fade-out intervals."
+    ],
+    [
+      "lc",
+      "a",
+      "(ILuf;I[BILjava/math/BigInteger;Ljava/math/BigInteger;)V",
+      "writeHybridEncryptedPayload",
+      "Source-purpose review: Writes the existing encrypted login payload envelope."
+    ],
+    [
+      "ck",
+      "a",
+      "(I)Ljava/lang/String;",
+      "formatIncomingPacketDiagnostics",
+      "Source-purpose review: Formats the packet history and payload bytes for a diagnostic message."
+    ],
+    [
+      "fh",
+      "a",
+      "(III)V",
+      "startMenuTransition",
+      "Source-purpose review: Sets the first transition state and stores the next menu selection for online and offline play."
+    ],
+    [
+      "kf",
+      "a",
+      "(ILbf;)V",
+      "handleIncomingChatMessage",
+      "Source-purpose review: Skips missing text and duplicate message IDs before appending the received message."
+    ],
+    [
+      "bf",
+      "a",
+      "(B)I",
+      "getChatVisibilityClass",
+      "Source-purpose review: Classifies a message by channel, sender and the current contact filter."
+    ],
+    [
+      "ib",
+      "a",
+      "(ZLbf;)V",
+      "appendBoundedChatHistory",
+      "Source-purpose review: Adds the received message and enforces the history limit within each visibility class."
+    ],
+    [
+      "oa",
+      "a",
+      "(ZZ)Lbf;",
+      "decodeIncomingChatMessage",
+      "Source-purpose review: Reads a received message header and decodes its text or quick-chat phrase."
+    ],
+    [
+      "ta",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "hasContactWithName",
+      "Source-purpose review: Checks whether the contact lookup contains the supplied name."
+    ],
+    [
+      "ri",
+      "a",
+      "(ILjava/lang/String;)Lqk;",
+      "findContactByNormalizedName",
+      "Source-purpose review: Normalizes the name, looks up its hash bucket and compares candidate names."
+    ],
+    [
+      "vl",
+      "a",
+      "(B)V",
+      "returnFromOfflinePlayToLogin",
+      "Source-purpose review: Ends the offline transition and returns the client to its login state."
+    ],
+    [
+      "vl",
+      "b",
+      "(B)V",
+      "beginReconnectLogin",
+      "Source-purpose review: Resets the account flow, closes open dialogs and opens reconnect progress."
+    ],
+    [
+      "kc",
+      "f",
+      "(I)V",
+      "enterReconnectState",
+      "Source-purpose review: Starts the reconnect login path when the current connection state requires it."
+    ],
+    [
+      "fg",
+      "i",
+      "(I)V",
+      "resetAccountFlow",
+      "Source-purpose review: Clears the login flags and pending action and restores the initial account-flow states."
+    ],
+    [
+      "bj",
+      "a",
+      "(I)V",
+      "submitRegistrationLogin",
+      "Source-purpose review: Starts login using the account information entered during registration."
+    ],
+    [
+      "fk",
+      "a",
+      "(ZI)V",
+      "setPendingAccountDialogAction",
+      "Source-purpose review: Stores the action code for the account dialog loop to consume."
+    ],
+    [
+      "ak",
+      "a",
+      "(Z)V",
+      "processGameDialogInput",
+      "Source-purpose review: Processes pointer and keyboard events for the game dialog stack and handles leaving fullscreen."
+    ],
+    [
+      "ak",
+      "b",
+      "(I)Ljava/awt/Container;",
+      "getEmbeddedGameContainer",
+      "Source-purpose review: Returns the configured host container or the active applet."
+    ],
+    [
+      "ak",
+      "a",
+      "(IIII[Lka;)V",
+      "drawHorizontalThreeSlice",
+      "Source-purpose review: Draws the left and right end sprites and tiles the middle sprite between them."
+    ],
+    [
+      "we",
+      "b",
+      "(Z)Z",
+      "hasOpenGameDialog",
+      "Source-purpose review: Checks whether the game dialog host has an active dialog."
+    ],
+    [
+      "pl",
+      "a",
+      "(BLjava/applet/Applet;)V",
+      "clearSessionAndReloadApplet",
+      "Source-purpose review: Clears the session cookie before reloading the applet page."
+    ],
+    [
+      "wk",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)V",
+      "replaceLoginPanel",
+      "Source-purpose review: Closes the active dialog and replaces its contents with a new login panel."
+    ],
+    [
+      "ic",
+      "a",
+      "(Lqa;Lqa;B)I",
+      "pollAccountDetailsValidation",
+      "Source-purpose review: Polls account details validation using the supplied form values."
+    ],
+    [
+      "fc",
+      "e",
+      "(I)J",
+      "getIncomingPacketIdleMillis",
+      "Source-purpose review: Returns how long the client has gone without receiving socket bytes."
+    ],
+    [
+      "fc",
+      "a",
+      "(ZIIIZ)Llj;",
+      "openArchiveWithCacheOptions",
+      "Source-purpose review: Opens the archive with the supplied cache configuration and the shared default flag."
+    ],
+    [
+      "td",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/Throwable;B)V",
+      "reportClientError",
+      "Source-purpose review: Formats a client error and sends it through the existing error reporting path."
+    ],
+    [
+      "td",
+      "a",
+      "(I)Z",
+      "hasActiveGameConnection",
+      "Source-purpose review: Checks for a socket whose connection state accepts game traffic."
+    ],
+    [
+      "bf",
+      "a",
+      "(I)V",
+      "clearChatAndSoundReferences",
+      "Source-purpose review: Releases the shared chat and sound resources."
+    ],
+    [
+      "e",
+      "a",
+      "(BI)V",
+      "buildCharacterPreviewGlowSprites",
+      "Source-purpose review: Builds a padded sprite for each character preview and blurs its mask for the glow."
+    ],
+    [
+      "ih",
+      "a",
+      "(I)V",
+      "resetLevelSimulationState",
+      "Source-purpose review: Resets the level flags, counters and sound loops before a fresh run."
+    ],
+    [
+      "hi",
+      "b",
+      "(IIIII)V",
+      "drawTowerPassageMarkers",
+      "Source-purpose review: Draws passage marker geometry for tower tiles when the collected seals allow it."
+    ],
+    [
+      "hi",
+      "a",
+      "(IIIIII)Lqe;",
+      "drawVisibleEntitiesInTile",
+      "Source-purpose review: Draws entities in the requested category for a tile and returns the last rendered entity."
+    ],
+    [
+      "eh",
+      "a",
+      "(II[IILqe;)Z",
+      "overlapsIndexedEntity",
+      "Source-purpose review: Checks whether the indexed entity overlaps the supplied entity after skipping empty and self entries."
+    ],
+    [
+      "ue",
+      "a",
+      "(IIIIB)I",
+      "getWeightedSquaredDistanceToPlayer",
+      "Source-purpose review: Measures squared distance using wraparound columns and scaled rows within the supported range."
+    ],
+    [
+      "ue",
+      "a",
+      "(IZ)V",
+      "updateLogoMeshTransform",
+      "Source-purpose review: Updates the logo transform from the current startup sequence tick."
+    ],
+    [
+      "uf",
+      "c",
+      "(I)V",
+      "initializeFixedPointCosineTable",
+      "Source-purpose review: Builds the 2048-entry fixed-point cosine table used for the startup mesh."
+    ],
+    [
+      "ta",
+      "b",
+      "(II)I",
+      "getSignedBitWidth",
+      "Source-purpose review: Determines the signed bit count for a packed integer by reducing it in chunks."
+    ],
+    [
+      "rk",
+      "a",
+      "(B[I)I",
+      "countSealBits",
+      "Source-purpose review: Counts the five seal bits in each of the six level masks."
+    ],
+    [
+      "jl",
+      "a",
+      "(B)V",
+      "decodeSavedGameProgress",
+      "Source-purpose review: Decodes the saved character progress, seal masks and achievement flags."
+    ],
+    [
+      "jl",
+      "a",
+      "(ILjava/lang/CharSequence;)Ljava/lang/String;",
+      "formatCanonicalDisplayName",
+      "Source-purpose review: Formats the canonical display name through a base-37 encode and decode."
+    ],
+    [
+      "vf",
+      "b",
+      "(B)V",
+      "clampProgressToUnlockedLevels",
+      "Source-purpose review: Clears saved progress and seal flags for levels beyond each character’s unlocked limit."
+    ],
+    [
+      "vb",
+      "a",
+      "(IBI)Ljava/lang/String;",
+      "getHelpPostText",
+      "Source-purpose review: Returns the help text for the level and post or formats the fallback message."
+    ],
+    [
+      "wi",
+      "a",
+      "(I)Z",
+      "hasCurrentAppletStartupMarker",
+      "Source-purpose review: Checks the startup marker on the current applet."
+    ],
+    [
+      "ib",
+      "a",
+      "(IZZLt;Z)V",
+      "writeGameLoginHandshake",
+      "Source-purpose review: Serializes the game login handshake through the shared login buffer."
     ]
   ],
   "fields": [
