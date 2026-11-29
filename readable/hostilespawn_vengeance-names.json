@@ -1014,6 +1014,66 @@
       "wi",
       "HighscorePlayerNameEntry",
       "Holds the encoded display names and a temporary deduplication flag used while reading leaderboard rows."
+    ],
+    [
+      "ca",
+      "LoginCredentials",
+      "Declares the login packet write and credential discriminator shared by the account identifier representations."
+    ],
+    [
+      "la",
+      "TextIdentifierCredentials",
+      "Stores an identifier string and password and writes both strings to the login buffer."
+    ],
+    [
+      "uh",
+      "EncodedNameCredentials",
+      "Stores a long-form account name and password and serializes them for login."
+    ],
+    [
+      "vk",
+      "TypeZeroEncodedNameCredentials",
+      "Uses the inherited encoded-name and password representation with the credential discriminator initialized to zero."
+    ],
+    [
+      "ch",
+      "AudioPresetFader",
+      "Changes the active audio channel level preset and interpolates the current preset position over time."
+    ],
+    [
+      "he",
+      "MissionMusicFader",
+      "Supplies the five channel level presets and resets the additional mission music channel controls."
+    ],
+    [
+      "hb",
+      "StrongReferenceCacheEntry",
+      "Retains the cached object directly and identifies it as a strong entry in the weighted cache."
+    ],
+    [
+      "lj",
+      "WeightedCacheEntry",
+      "Defines the value lookup and reference strength contract for a weighted entry in the eviction queue."
+    ],
+    [
+      "lf",
+      "AmbientSoundLoop",
+      "Tracks the ambient loop state, fades the loop and updates the mixer stream volume."
+    ],
+    [
+      "qg",
+      "PositionalAmbientSoundLoop",
+      "Reads the loop location and fade distances and adjusts volume based on distance from the listener."
+    ],
+    [
+      "p",
+      "WorldObject",
+      "Stores grid position, fraction within the tile, type, heading and age for objects in the gameplay simulation."
+    ],
+    [
+      "oj",
+      "WorldEntity",
+      "Extends the positioned world object for the player, enemies and active scenery, including entity sprites and collision."
     ]
   ],
   "methods": [
@@ -11698,6 +11758,251 @@
       "(I)Lna;",
       "getDefaultWidgetTheme",
       "Source-purpose review: Constructs and caches the default theme with its font and color choices."
+    ],
+    [
+      "ca",
+      "a",
+      "(Lvi;I)V",
+      "writeCredentials",
+      "Source-purpose review: Declares the credential serialization hook used by the login packet builder."
+    ],
+    [
+      "la",
+      "a",
+      "(Lvi;I)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the text identifier and password into the login payload."
+    ],
+    [
+      "uh",
+      "a",
+      "(Lvi;I)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the encoded identifier followed by the password."
+    ],
+    [
+      "ca",
+      "a",
+      "(Z)Lbl;",
+      "getCredentialKind",
+      "Source-purpose review: Declares the credential kind selected by the login state machine."
+    ],
+    [
+      "la",
+      "a",
+      "(Z)Lbl;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the discriminator for the string identifier form."
+    ],
+    [
+      "uh",
+      "a",
+      "(Z)Lbl;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the standard encoded-name discriminator."
+    ],
+    [
+      "vk",
+      "a",
+      "(Z)Lbl;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the alternate encoded-name discriminator."
+    ],
+    [
+      "ca",
+      "a",
+      "(I)V",
+      "clearSharedSprite",
+      "Source-purpose review: Releases the one static sprite stored by the credential base class."
+    ],
+    [
+      "ch",
+      "b",
+      "(I)V",
+      "updateFade",
+      "Source-purpose review: Advances the fade by elapsed time and stops the fade at the target."
+    ],
+    [
+      "he",
+      "b",
+      "(I)V",
+      "updateFade",
+      "Source-purpose review: Delegates the mission music fader update to the shared time-based fade."
+    ],
+    [
+      "ch",
+      "a",
+      "(I)V",
+      "resetFade",
+      "Source-purpose review: Resets the current preset position, target and fade rate."
+    ],
+    [
+      "he",
+      "a",
+      "(I)V",
+      "resetFade",
+      "Source-purpose review: Resets the shared and mission-specific fader controls."
+    ],
+    [
+      "ch",
+      "a",
+      "(II)V",
+      "fadeToDefaultPreset",
+      "Source-purpose review: Transitions to preset zero using the supplied fade duration."
+    ],
+    [
+      "ch",
+      "a",
+      "(IB)Lmn;",
+      "getChannelLevelPreset",
+      "Source-purpose review: Returns the channel level preset at the requested index."
+    ],
+    [
+      "ch",
+      "b",
+      "(IB)Z",
+      "fadeToPreset",
+      "Source-purpose review: Starts a new transition to the requested preset with a duration chosen by the fade direction."
+    ],
+    [
+      "he",
+      "c",
+      "(I)[Lpg;",
+      "createDecodedIndexedSprites",
+      "Source-purpose review: Constructs all indexed sprites from the decoded sprite arrays and clears the decode state."
+    ],
+    [
+      "hb",
+      "c",
+      "(B)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Returns the cached object held by this entry."
+    ],
+    [
+      "lj",
+      "c",
+      "(B)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Declares the retrieval contract for an entry value."
+    ],
+    [
+      "hb",
+      "e",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Reports that this entry retains its value directly."
+    ],
+    [
+      "lj",
+      "e",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Declares the reference-strength check used to determine whether the cache should promote the entry."
+    ],
+    [
+      "hb",
+      "a",
+      "(I[IZ)Z",
+      "isPackedBitSet",
+      "Source-purpose review: Checks a bit at the requested index in the packed integer array."
+    ],
+    [
+      "lf",
+      "a",
+      "(IILoj;)V",
+      "updateTargetVolume",
+      "Source-purpose review: Moves the ambient loop volume toward its active or inactive level for the current zone."
+    ],
+    [
+      "qg",
+      "a",
+      "(IILoj;)V",
+      "updateTargetVolume",
+      "Source-purpose review: Sets the positional volume based on the squared listener distance and the configured fade boundaries."
+    ],
+    [
+      "lf",
+      "a",
+      "(I)V",
+      "stopLoop",
+      "Source-purpose review: Removes the active ambient stream from the mixer and clears the reference."
+    ],
+    [
+      "lf",
+      "b",
+      "(I)V",
+      "updateLoopPlayback",
+      "Source-purpose review: Starts or removes the mixer stream as needed, then applies the scaled target volume."
+    ],
+    [
+      "qg",
+      "a",
+      "(IB)V",
+      "setFullVolumeRadius",
+      "Source-purpose review: Stores the square of the distance within which the loop plays at full volume."
+    ],
+    [
+      "qg",
+      "a",
+      "(II)V",
+      "setMinimumVolumeRadius",
+      "Source-purpose review: Stores the square of the distance at which the loop reaches its minimum level."
+    ],
+    [
+      "qg",
+      "a",
+      "(ILvi;)V",
+      "readPositionalLoopConfig",
+      "Source-purpose review: Reads the sound identifier, volume range, grid origin and fade distances."
+    ],
+    [
+      "p",
+      "a",
+      "(IDI)V",
+      "turnTowardHeading",
+      "Source-purpose review: Steps the current heading toward the target using the shortest circular difference and supplied turn rate."
+    ],
+    [
+      "oj",
+      "a",
+      "(IDI)V",
+      "turnTowardHeading",
+      "Source-purpose review: Updates the entity heading through the world object turn operation."
+    ],
+    [
+      "p",
+      "a",
+      "(I)V",
+      "normalizeGridCoordinates",
+      "Source-purpose review: Carries movement outside the fractional tile range into the integer grid coordinates."
+    ],
+    [
+      "p",
+      "a",
+      "(DDI)Z",
+      "isWithinPickupReach",
+      "Source-purpose review: Tests whether a world position falls within the square interaction range of the object."
+    ],
+    [
+      "p",
+      "b",
+      "(B)V",
+      "normalizeSubtilePosition",
+      "Source-purpose review: Keeps the fractional position within the tile by adjusting the corresponding grid coordinates."
+    ],
+    [
+      "ql",
+      "a",
+      "(B)Z",
+      "suppressSpecialEntityUpdates",
+      "Source-purpose review: Allows mission scripts to pause movement and interaction for the special entity group during scripted states."
+    ],
+    [
+      "fb",
+      "a",
+      "(B)Z",
+      "suppressSpecialEntityUpdates",
+      "Source-purpose review: Pauses those entity updates during the scripted stage until the encounter is activated."
     ]
   ],
   "fields": [
