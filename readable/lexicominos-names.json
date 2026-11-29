@@ -1149,6 +1149,76 @@
       "fl",
       "CoverageFontBuilder",
       "Constructs a bitmap font from metrics and the decoded glyph palette and pixels."
+    ],
+    [
+      "v",
+      "TintedButtonPainter",
+      "Selects the button tint from widget state and draws a framed background with centered text."
+    ],
+    [
+      "fe",
+      "GradientCheckboxPainter",
+      "Paints a gradient checkbox with a checkmark and a focus outline."
+    ],
+    [
+      "fb",
+      "CheckboxLabelPainter",
+      "Draws the checkbox, its mark and the aligned text label with the configured colors."
+    ],
+    [
+      "id",
+      "GradientPanelPainter",
+      "Paints the gradient behind a highlighted widget and delegates drawing the label content."
+    ],
+    [
+      "hi",
+      "GameOverlayRenderer",
+      "Draws the game overlay text, menu choices, and remaining time for the timed confirmation."
+    ],
+    [
+      "ig",
+      "IntroAnimationDecoder",
+      "Decodes indexed intro animation frames, including their shared palette and incremental pixels."
+    ],
+    [
+      "bl",
+      "DisplayModeController",
+      "Selects the requested display mode and manages the fullscreen canvas and attached input listeners."
+    ],
+    [
+      "lb",
+      "OverlayMenuInput",
+      "Processes overlay keyboard confirmation and pointer selection to return the selected action."
+    ],
+    [
+      "lj",
+      "ClientRasterPresenter",
+      "Copies the active raster to the applet canvas using its graphics context."
+    ],
+    [
+      "oe",
+      "HalfBlendTriangleRasterizer",
+      "Clips triangle edges and draws flat-color scanlines with half-opacity blending."
+    ],
+    [
+      "qg",
+      "MeshDepthBuckets",
+      "Holds the depth bucket counts consumed by mesh face ordering."
+    ],
+    [
+      "wh",
+      "NineSliceFrame",
+      "Wraps the sprites used to draw a resizable nine-slice frame."
+    ],
+    [
+      "qk",
+      "ArchiveContainerDecoder",
+      "Reads the packed archive container header and selects raw copying or the matching decompressor."
+    ],
+    [
+      "ad",
+      "LogoRotationTransform",
+      "Builds the logo rotation transform using two angles and the fixed-point trigonometric tables."
     ]
   ],
   "methods": [
@@ -12554,6 +12624,300 @@
       "(I)I",
       "getConfiguredTickRate",
       "Source-purpose review: Converts the configured nanosecond tick duration into ticks per second."
+    ],
+    [
+      "v",
+      "c",
+      "(I)Ltb;",
+      "createFrameClock",
+      "Source-purpose review: Creates the clock used to pace the client frame loop."
+    ],
+    [
+      "v",
+      "a",
+      "(Ljava/lang/String;IB)Llg;",
+      "createProxySocketConnector",
+      "Source-purpose review: Creates a socket connector and stores its destination host and port."
+    ],
+    [
+      "fe",
+      "a",
+      "([Ldb;IIIII)V",
+      "drawTintedHorizontalThreeSlice",
+      "Source-purpose review: Draws tinted end sprites and tiles the tinted center within the clipped frame strip."
+    ],
+    [
+      "fb",
+      "b",
+      "(I)Lhk;",
+      "getAudioMixer",
+      "Source-purpose review: Returns the shared audio mixer used during startup."
+    ],
+    [
+      "fb",
+      "a",
+      "(BII)V",
+      "ensureRankingRowCapacity",
+      "Source-purpose review: Grows the parallel ranking arrays when more result rows need to fit."
+    ],
+    [
+      "id",
+      "a",
+      "(IZB)V",
+      "showGameOverlay",
+      "Source-purpose review: Sets up the requested overlay message and choices and calculates their frame and selection state."
+    ],
+    [
+      "hi",
+      "a",
+      "(Lth;BI[S)[S",
+      "readPackedShortArray",
+      "Source-purpose review: Reads a length and base value and unpacks each short as an offset with the specified bit width."
+    ],
+    [
+      "hi",
+      "b",
+      "(I)V",
+      "drawGameOverlayChoices",
+      "Source-purpose review: Paints the overlay text using selected-choice colors and formats the countdown in the timed overlay."
+    ],
+    [
+      "hi",
+      "a",
+      "(IC)Z",
+      "isAsciiLetter",
+      "Source-purpose review: Checks the ASCII uppercase or lowercase letter ranges."
+    ],
+    [
+      "ig",
+      "a",
+      "([BI)[Ljb;",
+      "decodeIntroAnimationFrames",
+      "Source-purpose review: Reads the palette and creates the indexed frames from full or delta-encoded pixel data."
+    ],
+    [
+      "bl",
+      "a",
+      "(BLhc;Lhc;)Z",
+      "contactSortsAfter",
+      "Source-purpose review: Compares two contacts by connection group, presence and insertion order."
+    ],
+    [
+      "bl",
+      "a",
+      "(ZI)V",
+      "applyDisplayMode",
+      "Source-purpose review: Enters the requested display mode when available and updates the client canvas and overlay state."
+    ],
+    [
+      "lb",
+      "b",
+      "(I)I",
+      "pollOverlayMenuSelection",
+      "Source-purpose review: Processes the next overlay input and returns the resulting choice code."
+    ],
+    [
+      "lj",
+      "a",
+      "(Ljava/applet/Applet;B)V",
+      "clearSessionCookieAndReload",
+      "Source-purpose review: Clears the applet session cookie and reloads the applet page."
+    ],
+    [
+      "lj",
+      "a",
+      "(I[B)Lvj;",
+      "buildDecodedSpriteFont",
+      "Source-purpose review: Constructs the sprite font from metrics, palette and decoded glyph frames."
+    ],
+    [
+      "oe",
+      "a",
+      "(I)V",
+      "clearChatTextReference",
+      "Source-purpose review: Releases the retained incoming message text."
+    ],
+    [
+      "oe",
+      "a",
+      "(BI[IIIIIII)V",
+      "rasterizeHalfBlendedFlatTriangle",
+      "Source-purpose review: Clips and rasterizes triangle scanlines using the supplied uniform color at half opacity."
+    ],
+    [
+      "oe",
+      "a",
+      "(Ljava/lang/String;Z)V",
+      "printClientError",
+      "Source-purpose review: Prints an error after expanding the encoded line break markers."
+    ],
+    [
+      "qg",
+      "a",
+      "(IIIIIIII)V",
+      "drawHalfBlendedFlatTriangle",
+      "Source-purpose review: Orders triangle vertices and dispatches the flat-color half-opacity rasterizer."
+    ],
+    [
+      "qg",
+      "a",
+      "(BLsh;Ljava/lang/String;ILjava/lang/String;)Ljava/lang/String;",
+      "formatArchiveGroupProgressById",
+      "Source-purpose review: Formats the group loading percentage or uses the fallback while waiting for the archive index."
+    ],
+    [
+      "wh",
+      "a",
+      "(IB)V",
+      "applyPackedSocialOptions",
+      "Source-purpose review: Decodes three packed option values and clamps them to their supported ranges."
+    ],
+    [
+      "wh",
+      "a",
+      "(IIIII)V",
+      "drawFrame",
+      "Source-purpose review: Draws the nine-slice sprite frame within the requested dimensions."
+    ],
+    [
+      "qk",
+      "a",
+      "(Z)V",
+      "clearContainerSupportText",
+      "Source-purpose review: Releases the two retained support strings."
+    ],
+    [
+      "qk",
+      "a",
+      "(IZII)I",
+      "pollAccountMenuAction",
+      "Source-purpose review: Delegates to the account input poll and returns its action code."
+    ],
+    [
+      "ad",
+      "a",
+      "(ZII)[I",
+      "buildFixedPointRotationMatrix",
+      "Source-purpose review: Combines sine and cosine for the two supplied angles into the logo transform matrix."
+    ],
+    [
+      "nb",
+      "a",
+      "(II)I",
+      "sampleFixedPointCosine",
+      "Source-purpose review: Samples cosine from the quarter-wave table using the angle quadrant and symmetry."
+    ],
+    [
+      "nb",
+      "d",
+      "(Z)V",
+      "clearWidgetThemeReferences",
+      "Source-purpose review: Releases the retained widget theme and its related static reference."
+    ],
+    [
+      "nb",
+      "a",
+      "(IIBLsh;)Z",
+      "decodeArchivedSpriteSheet",
+      "Source-purpose review: Fetches the sprite sheet archive file and decodes it if available."
+    ],
+    [
+      "tb",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Ljava/lang/String;",
+      "replaceTextOccurrences",
+      "Source-purpose review: Replaces occurrences of the requested substring in the supplied text."
+    ],
+    [
+      "tb",
+      "a",
+      "(I)V",
+      "clearScoreFontReference",
+      "Source-purpose review: Releases the static score font reference."
+    ],
+    [
+      "tb",
+      "a",
+      "(Lth;I)Lpk;",
+      "decodeStartupLogoMesh",
+      "Source-purpose review: Reads the packed mesh header, vertices and face data into a triangle mesh."
+    ],
+    [
+      "kc",
+      "a",
+      "(II)V",
+      "flushGameSocketWrites",
+      "Source-purpose review: Queues buffered packet bytes for delivery and sends a keepalive if the connection is idle."
+    ],
+    [
+      "kc",
+      "a",
+      "(II[IIIIII[II)V",
+      "drawBrightnessLimitedSpritePixels",
+      "Source-purpose review: Copies nontransparent sprite pixels while limiting their color by the destination brightness."
+    ],
+    [
+      "ph",
+      "a",
+      "(BLjava/lang/String;)Z",
+      "hasInvalidPasswordLength",
+      "Source-purpose review: Checks the account password against the configured minimum and maximum lengths."
+    ],
+    [
+      "ph",
+      "a",
+      "(I)V",
+      "clearMouseSupportText",
+      "Source-purpose review: Releases the retained static pointer input text reference."
+    ],
+    [
+      "ph",
+      "a",
+      "(IBILwh;)V",
+      "configureChoicePopupFrame",
+      "Source-purpose review: Stores the frame sprites and border dimensions for the choice popup."
+    ],
+    [
+      "kf",
+      "d",
+      "(Z)Z",
+      "isPendingReflectionCheckReady",
+      "Source-purpose review: Checks whether the first request exists and all of its pending lookups have finished."
+    ],
+    [
+      "kf",
+      "f",
+      "(I)V",
+      "initializeAccountDialogs",
+      "Source-purpose review: Creates the account dialog controller, sets its default theme and opens the login panel."
+    ],
+    [
+      "kf",
+      "g",
+      "(I)I",
+      "getLogoAnimationDuration",
+      "Source-purpose review: Returns the startup logo animation duration used to position its initial frame."
+    ],
+    [
+      "kf",
+      "h",
+      "(I)V",
+      "handleDisplayNameUpdate",
+      "Source-purpose review: Reads the canonical display name from the packet and refreshes its normalized comparison form."
+    ],
+    [
+      "ae",
+      "a",
+      "(ZIIII)V",
+      "drawVerticalGrayGradientPanel",
+      "Source-purpose review: Draws the panel edges and fills the vertical interior with a grayscale gradient."
+    ],
+    [
+      "ae",
+      "i",
+      "(I)Z",
+      "isReconnectFlowActive",
+      "Source-purpose review: Updates the reconnect timer and checks whether its startup stage is active."
     ]
   ],
   "fields": [
