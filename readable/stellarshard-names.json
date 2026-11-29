@@ -974,6 +974,101 @@
       "wh",
       "MeshFaceMaterial",
       "Stores the RGB base color used when shading faces of the startup logo mesh."
+    ],
+    [
+      "fj",
+      "ArchiveLoadingProgress",
+      "Calculates aggregate loading progress across prioritized archive steps and produces the status label."
+    ],
+    [
+      "h",
+      "LoginCredentialsFactory",
+      "Builds credentials from an email address or a base-37 account name."
+    ],
+    [
+      "ih",
+      "ClientClock",
+      "Provides the synchronized client clock that compensates for wall clock adjustments."
+    ],
+    [
+      "kc",
+      "MembershipScreenshotPreview",
+      "Renders the current membership screenshot or its loading text inside the preview frame."
+    ],
+    [
+      "ke",
+      "SessionDisplaySettings",
+      "Applies locale-specific startup labels and refreshes the active session menu."
+    ],
+    [
+      "kf",
+      "IconCheckboxRenderer",
+      "Draws a beveled checkbox with the sprite mark when selected and a focus outline."
+    ],
+    [
+      "ll",
+      "TextLinkRenderer",
+      "Draws underlined link text and a focus rectangle aligned with the text."
+    ],
+    [
+      "nj",
+      "ChatMessage",
+      "Stores received chat text, sender, message type and optional metadata."
+    ],
+    [
+      "od",
+      "QuickChatPhrase",
+      "Stores a phrase template, response IDs and typed parameter definitions read from the archive."
+    ],
+    [
+      "ok",
+      "AccountFlowDefaults",
+      "Provides the default account form marker used on initialization and reset."
+    ],
+    [
+      "pe",
+      "LoginInterfaceSupport",
+      "Creates the login UI and provides its shared font and option-dependent display text."
+    ],
+    [
+      "q",
+      "MembershipPreviewState",
+      "Installs the shared membership slideshow and keeps the saved preview raster."
+    ],
+    [
+      "rh",
+      "MeshDepthBuckets",
+      "Assigns visible startup mesh faces to depth buckets for ordered drawing."
+    ],
+    [
+      "sb",
+      "DualLinkHashTable",
+      "Stores nodes in hash buckets using the secondary links and iterates matching keys."
+    ],
+    [
+      "sg",
+      "GameConnectionSetup",
+      "Initializes the input and output packet buffers and shared game connection settings."
+    ],
+    [
+      "td",
+      "AccountDialogInput",
+      "Advances account dialogs, dispatches queued events and reports the resulting account action."
+    ],
+    [
+      "tk",
+      "MembershipOfferUi",
+      "Draws the membership tabs with a highlight effect and retains shared offer UI state."
+    ],
+    [
+      "vc",
+      "ArchiveLoadStep",
+      "Stores the archive, optional group identifiers and loading labels for a step in the startup sequence."
+    ],
+    [
+      "wk",
+      "QuickChatPhraseLoader",
+      "Retrieves phrases from one of two archives and retains the decoded phrases in a cache."
     ]
   ],
   "methods": [
@@ -11252,6 +11347,426 @@
       "(I)V",
       "queueSingleValueProgressQuery",
       "Source-purpose review: Queues and retains a request for one progress value."
+    ],
+    [
+      "fj",
+      "a",
+      "(ILvc;B)V",
+      "updateArchiveProgress",
+      "Source-purpose review: Updates total progress and reports the loading label or percentage for the current step."
+    ],
+    [
+      "fj",
+      "a",
+      "(Z)Z",
+      "pollArchiveLoadSteps",
+      "Source-purpose review: Checks each archive step in sequence, updates progress and returns whether all are ready."
+    ],
+    [
+      "h",
+      "a",
+      "(Lka;I)Z",
+      "readBooleanByte",
+      "Source-purpose review: Reads an unsigned byte and reports whether it equals one."
+    ],
+    [
+      "h",
+      "a",
+      "(Ljava/lang/String;BZLjava/lang/String;)Lsk;",
+      "createLoginCredentialsFromText",
+      "Source-purpose review: Selects email or base-37 credentials from the supplied login identifier."
+    ],
+    [
+      "h",
+      "a",
+      "(II)V",
+      "resendQueuedSavedDataRequests",
+      "Source-purpose review: Replays the pending byte-array and saved-data queries after connecting."
+    ],
+    [
+      "id",
+      "b",
+      "(I)Z",
+      "startReconnectWindow",
+      "Source-purpose review: Enables archive polling, sets the reconnect deadline and reports whether reconnect mode is active."
+    ],
+    [
+      "ih",
+      "b",
+      "(II)I",
+      "lookupFixedPointSine",
+      "Source-purpose review: Looks up a scaled sine value after wrapping the angle into the 2048-entry table."
+    ],
+    [
+      "ih",
+      "b",
+      "(B)V",
+      "exitFullscreenAndRestoreCanvas",
+      "Source-purpose review: Detaches input from the fullscreen canvas, leaves fullscreen and restores windowed sizing and focus."
+    ],
+    [
+      "ih",
+      "b",
+      "(I)Z",
+      "isGameSessionConnected",
+      "Source-purpose review: Checks that a game socket exists and the login handshake has completed."
+    ],
+    [
+      "kc",
+      "a",
+      "(I)V",
+      "drawMembershipScreenshotPreview",
+      "Source-purpose review: Renders the currently selected slideshow screenshot, with loading text until it is available."
+    ],
+    [
+      "ke",
+      "a",
+      "(I)V",
+      "refreshActiveSessionMenu",
+      "Source-purpose review: Refreshes the session menu when its active flag is set."
+    ],
+    [
+      "ke",
+      "a",
+      "(IIIIIIIIIIIIIIII)V",
+      "drawHalfBlendedGouraudTriangle",
+      "Source-purpose review: Sorts the triangle vertices by scanline and dispatches half-blended RGB interpolation."
+    ],
+    [
+      "ke",
+      "a",
+      "(II)V",
+      "selectLocalizedStartupLabels",
+      "Source-purpose review: Copies the localized startup labels from each language table."
+    ],
+    [
+      "kf",
+      "a",
+      "(I)I",
+      "getTicksSinceKeyboardInput",
+      "Source-purpose review: Returns the keyboard inactivity counter checked by the network client."
+    ],
+    [
+      "kf",
+      "a",
+      "(IIIIIILn;I)V",
+      "drawLitStartupMeshFaces",
+      "Source-purpose review: Draws depth-sorted startup mesh faces with material colors and per-vertex lighting."
+    ],
+    [
+      "kf",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getPendingExternalUrl",
+      "Source-purpose review: Returns the URL retained by the dialog action for opening in the browser."
+    ],
+    [
+      "ll",
+      "c",
+      "(I)V",
+      "returnToEmptyLoginForm",
+      "Source-purpose review: Replaces the active dialog with a login form starting with an empty identifier."
+    ],
+    [
+      "ll",
+      "b",
+      "(I)V",
+      "clearLinkRendererSupportReferences",
+      "Source-purpose review: Releases the class’s static audio mixer reference."
+    ],
+    [
+      "ll",
+      "a",
+      "(I)V",
+      "resetTitleAnimation",
+      "Source-purpose review: Resets the title phase and its starting animation offset."
+    ],
+    [
+      "nj",
+      "a",
+      "(ILbd;[Ljava/lang/String;BLjava/lang/String;)I",
+      "wrapBalancedText",
+      "Source-purpose review: Breaks display text into lines that fit the font width and balances their target widths."
+    ],
+    [
+      "nj",
+      "a",
+      "(B)I",
+      "getChatRetentionPriority",
+      "Source-purpose review: Prioritizes marked messages and messages from the local account or known contacts when trimming chat."
+    ],
+    [
+      "nj",
+      "a",
+      "(I)V",
+      "clearChatSupportReferences",
+      "Source-purpose review: Releases the shared buffers and lookup data retained on the chat message class."
+    ],
+    [
+      "od",
+      "f",
+      "(I)V",
+      "markResponsesAsGlobal",
+      "Source-purpose review: Sets the global archive flag on each response identifier in the phrase."
+    ],
+    [
+      "od",
+      "a",
+      "(Lka;I)V",
+      "decodeQuickChatPhrase",
+      "Source-purpose review: Reads tagged phrase fields until the terminator byte."
+    ],
+    [
+      "od",
+      "e",
+      "(I)Ljava/lang/String;",
+      "formatPhrasePreview",
+      "Source-purpose review: Joins the fixed text segments with ellipses marking parameter slots."
+    ],
+    [
+      "od",
+      "a",
+      "(Lka;II)V",
+      "decodePhraseField",
+      "Source-purpose review: Decodes the tagged template text, response IDs or parameter definitions."
+    ],
+    [
+      "ok",
+      "a",
+      "(BLnj;)V",
+      "appendUniqueChatMessage",
+      "Source-purpose review: Appends received chat when text exists and the same message identifier has not been retained."
+    ],
+    [
+      "ok",
+      "a",
+      "(Ljava/lang/String;I)Lwb;",
+      "validateEmailLocalPart",
+      "Source-purpose review: Validates length, quoting and character placement in the text before the email separator."
+    ],
+    [
+      "ok",
+      "a",
+      "(B)I",
+      "getSessionMenuWidth",
+      "Source-purpose review: Returns the horizontal span between the session menu bounds."
+    ],
+    [
+      "pe",
+      "b",
+      "(I)V",
+      "initializeLoginInterface",
+      "Source-purpose review: Creates the root dialog manager and shows the login panel with initial options."
+    ],
+    [
+      "pe",
+      "c",
+      "(I)V",
+      "handleRankingAcknowledgement",
+      "Source-purpose review: Consumes the ranking reply fields and unlinks the matching pending request."
+    ],
+    [
+      "q",
+      "a",
+      "(B)V",
+      "clearMembershipPreviewReferences",
+      "Source-purpose review: Releases the cached preview raster and outstanding lookup reference."
+    ],
+    [
+      "q",
+      "a",
+      "(II[I[II)V",
+      "sortKeyValueRangeDescending",
+      "Source-purpose review: Sorts the requested range of keys in descending order while moving their paired values in step."
+    ],
+    [
+      "q",
+      "a",
+      "(I[Lpb;)V",
+      "setMembershipSlideshowSprites",
+      "Source-purpose review: Stores the screenshots used by the membership slideshow and checks the minimum count."
+    ],
+    [
+      "qh",
+      "c",
+      "(I)Z",
+      "pollKeyboardEvent",
+      "Source-purpose review: Consumes the next key code and typed character from the keyboard event ring."
+    ],
+    [
+      "rh",
+      "a",
+      "(I)V",
+      "clearDepthBucketSupportReferences",
+      "Source-purpose review: Releases the static sprites and mesh references retained by the depth sorting class."
+    ],
+    [
+      "rh",
+      "a",
+      "(ZLn;BII)V",
+      "bucketVisibleMeshFacesByDepth",
+      "Source-purpose review: Determines which projected faces can be drawn and inserts their indices in depth order buckets."
+    ],
+    [
+      "rh",
+      "a",
+      "(IB)V",
+      "setPendingAccountDialogAction",
+      "Source-purpose review: Stores the next action code to return from the account dialog input loop."
+    ],
+    [
+      "rl",
+      "a",
+      "(ILka;Ljava/math/BigInteger;Ljava/math/BigInteger;[BII)V",
+      "writeHybridEncryptedPayload",
+      "Source-purpose review: Writes the payload using the existing symmetric block and public-key wrapped session values."
+    ],
+    [
+      "rl",
+      "a",
+      "(Ljava/awt/Canvas;IZ)V",
+      "drawStartupFrame",
+      "Source-purpose review: Draws the current loading screen, dialog layer or startup animation to the canvas."
+    ],
+    [
+      "rl",
+      "a",
+      "(Ljava/applet/Applet;B)V",
+      "updateBrowserNavigationLinks",
+      "Source-purpose review: Updates the surrounding browser page links using URLs derived from the applet code base."
+    ],
+    [
+      "rl",
+      "a",
+      "(Ljava/lang/CharSequence;B)I",
+      "hashCp1252Text",
+      "Source-purpose review: Accumulates the text hash using CP1252 character values."
+    ],
+    [
+      "sb",
+      "a",
+      "(I)V",
+      "returnToRememberedLoginForm",
+      "Source-purpose review: Reopens the login dialog populated with the retained account identifier."
+    ],
+    [
+      "sb",
+      "a",
+      "(Z)Lah;",
+      "nextMatchingKey",
+      "Source-purpose review: Continues the previous key lookup through the active bucket and returns the next matching node."
+    ],
+    [
+      "sb",
+      "a",
+      "(JI)Lah;",
+      "get",
+      "Source-purpose review: Starts a bucket search for the key and returns its first match."
+    ],
+    [
+      "sb",
+      "a",
+      "(Lah;JI)V",
+      "put",
+      "Source-purpose review: Unlinks the secondary node and inserts it into the bucket indexed by its new key."
+    ],
+    [
+      "sg",
+      "a",
+      "(II)V",
+      "processStartupAccountDialogInput",
+      "Source-purpose review: Processes account dialog input while the startup path has no active session."
+    ],
+    [
+      "sg",
+      "a",
+      "(B)Z",
+      "isAccountCreationActive",
+      "Source-purpose review: Returns the flag associated with the active account creation flow."
+    ],
+    [
+      "sg",
+      "a",
+      "(IILjava/lang/String;ILej;IIZJIIIIZ)V",
+      "initializeGameConnectionState",
+      "Source-purpose review: Allocates packet buffers and applies the client’s connection settings and platform dispatcher."
+    ],
+    [
+      "td",
+      "a",
+      "(B)I",
+      "pollAccountDialogInputResult",
+      "Source-purpose review: Processes pointer and keyboard events and reports the requested account dialog action."
+    ],
+    [
+      "tk",
+      "a",
+      "(I)V",
+      "returnFromAccountCreationToLogin",
+      "Source-purpose review: Restores login content using the current account identifier from the account creation flow."
+    ],
+    [
+      "tk",
+      "a",
+      "(ZIII)V",
+      "drawMembershipTabWithHighlight",
+      "Source-purpose review: Draws the tab sprite and optionally its moving highlight."
+    ],
+    [
+      "tk",
+      "b",
+      "(I)J",
+      "getLoginElapsedMillis",
+      "Source-purpose review: Returns elapsed time since the login attempt began for timeout handling."
+    ],
+    [
+      "vc",
+      "a",
+      "(Lpf;III)Lpb;",
+      "loadFirstRgbSpriteById",
+      "Source-purpose review: Decodes the archived sprite strip and expands the first frame into RGB pixels."
+    ],
+    [
+      "vc",
+      "a",
+      "(BZZ)V",
+      "drawDialogBackdropAndLayers",
+      "Source-purpose review: Clears or dims the raster behind the active dialog layers before drawing them."
+    ],
+    [
+      "vc",
+      "a",
+      "(B)I",
+      "pollArchiveConnectionHandshake",
+      "Source-purpose review: Advances the archive connection request and handshake and attaches the accepted socket."
+    ],
+    [
+      "vg",
+      "c",
+      "(B)Lpb;",
+      "buildFirstDecodedRgbSprite",
+      "Source-purpose review: Uses the palette to expand the first decoded sprite’s indices to RGB pixels and clears the decoder state."
+    ],
+    [
+      "wk",
+      "a",
+      "(I)Z",
+      "checkGameReconnectWindow",
+      "Source-purpose review: Runs the reconnect window initialization and returns its reconnect-mode result."
+    ],
+    [
+      "wk",
+      "b",
+      "(I)Z",
+      "isFirstReflectionCheckReady",
+      "Source-purpose review: Reports when the first queued reflection check has finished resolving its members."
+    ],
+    [
+      "wk",
+      "a",
+      "(II)Lod;",
+      "getQuickChatPhrase",
+      "Source-purpose review: Decodes and caches a phrase from the local or global archive according to its identifier."
     ]
   ],
   "fields": [
