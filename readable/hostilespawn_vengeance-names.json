@@ -1314,6 +1314,41 @@
       "bm",
       "FieldValidationStatus",
       "Provides distinct identity markers for field validation outcomes, including the pending marker and the invalid marker."
+    ],
+    [
+      "ja",
+      "StartupResourceLoadTracker",
+      "Tracks the current archive task and reports weighted startup progress and the current loading message."
+    ],
+    [
+      "bb",
+      "MissionMusicAndPacketState",
+      "Holds the planet and threat MIDI tracks, the packet scratch buffer, and a helper for incoming packet strings."
+    ],
+    [
+      "cl",
+      "PendingServerRequest",
+      "Intrusive request record consulted in the pending game packet queue before an acknowledgement removes it."
+    ],
+    [
+      "ie",
+      "ViewportSizingState",
+      "Holds the optional viewport sizing controller checked during resizing and account UI drawing."
+    ],
+    [
+      "sj",
+      "AccountHandshakeAndMissionMusic",
+      "Advances the account socket handshake and initializes the mission music and fades."
+    ],
+    [
+      "q",
+      "ActiveMissionAndAudioState",
+      "Holds the active mission script and shared interface resources, and services audio as the mission runs."
+    ],
+    [
+      "r",
+      "MissionTrackAndProjectileSupport",
+      "Dispatches track changes and initializes projectile positions, headings, and type from the firing entity and weapon slot."
     ]
   ],
   "methods": [
@@ -14448,6 +14483,272 @@
       "(I)V",
       "clearSharedReferences",
       "Source-purpose review: Drops the retained theme, mission, text, sprites and file references."
+    ],
+    [
+      "ja",
+      "a",
+      "(I)V",
+      "clearStartupLoadTrackerStatics",
+      "Source-purpose review: Drops the startup asset payloads and retained hitbox data."
+    ],
+    [
+      "ja",
+      "a",
+      "(BLji;Z)V",
+      "clearTrackReferencesAndPlay",
+      "Source-purpose review: Clears matching track references from the crossfader before requesting track playback."
+    ],
+    [
+      "ja",
+      "a",
+      "(B)Z",
+      "pollStartupResourcesLoaded",
+      "Source-purpose review: Checks each asset task in order and updates its progress until all tasks are ready."
+    ],
+    [
+      "ja",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;I)Z",
+      "meetsPasswordContentRules",
+      "Source-purpose review: Checks for unsupported characters, repeated characters, weak patterns and inclusion of the account name."
+    ],
+    [
+      "ja",
+      "a",
+      "(IILgj;)V",
+      "updateStartupTaskProgress",
+      "Source-purpose review: Updates the loading message and computes overall progress from the current task index and percentage."
+    ],
+    [
+      "ja",
+      "a",
+      "(Loj;BLoc;)V",
+      "advanceTimedEnemySpawn",
+      "Source-purpose review: Advances the spawn timer and adds an enemy at the supplied point when the interval elapses."
+    ],
+    [
+      "kd",
+      "a",
+      "(II)V",
+      "selectObjectiveWaypoint",
+      "Source-purpose review: Selects the matching world position for the requested objective marker and clears the position when absent."
+    ],
+    [
+      "kd",
+      "a",
+      "(B)Z",
+      "canAdaptViewportSize",
+      "Source-purpose review: Checks whether the installed viewport sizing controller supports adaptive sizing."
+    ],
+    [
+      "kd",
+      "a",
+      "(Lji;I)Z",
+      "hasTrackReference",
+      "Source-purpose review: Reports whether the supplied track is one of the two current crossfade track references."
+    ],
+    [
+      "r",
+      "a",
+      "(IILji;IZ)V",
+      "switchMissionTrack",
+      "Source-purpose review: Forwards a mission music track change and supplied fade and volume values to the crossfader."
+    ],
+    [
+      "r",
+      "a",
+      "(IILp;ILoj;)V",
+      "initializePlayerProjectile",
+      "Source-purpose review: Starts the projectile at an offset from the firing entity and selects its type and heading from the weapon and modifiers."
+    ],
+    [
+      "r",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;I)V",
+      "showAccountNotice",
+      "Source-purpose review: Shows an account notice with the supplied text."
+    ],
+    [
+      "kh",
+      "a",
+      "(Lji;IBZ)V",
+      "playTrackAtVolume",
+      "Source-purpose review: Updates music volume and applies a track switch when the requested track changes."
+    ],
+    [
+      "db",
+      "a",
+      "(ZILji;)V",
+      "playTrackAtVolume",
+      "Source-purpose review: Delegates the track, playback mode and volume to the music controller."
+    ],
+    [
+      "ij",
+      "a",
+      "(BLji;)V",
+      "playTrackAtFullVolume",
+      "Source-purpose review: Requests track playback at the full volume of 256."
+    ],
+    [
+      "kh",
+      "b",
+      "(IIII)V",
+      "setChannelVolumeTarget",
+      "Source-purpose review: Records a channel volume target and computes its signed ramp step from the remaining difference."
+    ],
+    [
+      "kh",
+      "a",
+      "(Lmn;II)V",
+      "rampChannelVolumesOverMillis",
+      "Source-purpose review: Converts the duration in milliseconds to sample frames before setting up the channel ramps."
+    ],
+    [
+      "kh",
+      "h",
+      "(I)V",
+      "resetChannelVolumeScales",
+      "Source-purpose review: Restores the default fixed-point scales on all sixteen channels."
+    ],
+    [
+      "kh",
+      "a",
+      "(IILmn;)V",
+      "setChannelVolumeRamp",
+      "Source-purpose review: Retains the supplied volume preset and sets the target and ramp step for each channel."
+    ],
+    [
+      "w",
+      "c",
+      "(II)V",
+      "setMidiTimeScale",
+      "Source-purpose review: Stores the time scale used to convert elapsed sample frames to MIDI event time."
+    ],
+    [
+      "w",
+      "a",
+      "(Z)V",
+      "clearMidiStatics",
+      "Source-purpose review: Clears the static state retained by the MIDI stream class."
+    ],
+    [
+      "w",
+      "b",
+      "(ZI)V",
+      "openAccountLoginForm",
+      "Source-purpose review: Opens the login UI with the supplied first mode flag."
+    ],
+    [
+      "lf",
+      "a",
+      "(B)V",
+      "drawEntityShadows",
+      "Source-purpose review: Builds and blurs silhouettes of visible entities and composites them onto the world raster."
+    ],
+    [
+      "lf",
+      "a",
+      "(BZ)V",
+      "drawModalDialogLayers",
+      "Source-purpose review: Draws the layers of the active modal dialog host."
+    ],
+    [
+      "sj",
+      "a",
+      "(Z)I",
+      "pollAccountSocketHandshake",
+      "Source-purpose review: Requests the socket, sends the client handshake, waits for the response and attaches the connected socket."
+    ],
+    [
+      "sj",
+      "b",
+      "(Z)V",
+      "startMissionSoundtrack",
+      "Source-purpose review: Selects the campaign and planet music tracks and initializes the crossfade and channel volume state."
+    ],
+    [
+      "sj",
+      "a",
+      "([ILoj;III)V",
+      "updateThreeTileDoor",
+      "Source-purpose review: Keeps the three door tiles blocked while intact and updates the tile sprites and removes the door entity after opening."
+    ],
+    [
+      "q",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getActiveAccountIdentifier",
+      "Source-purpose review: Uses the submitted registration identifier during registration and the login identifier otherwise."
+    ],
+    [
+      "nf",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "containsNonAsciiAlphanumeric",
+      "Source-purpose review: Reports whether any character falls outside the ASCII letters and digits."
+    ],
+    [
+      "nf",
+      "a",
+      "(Z)[I",
+      "newEightIntArray",
+      "Source-purpose review: Allocates a zero-initialized array with eight entries on the valid guard path."
+    ],
+    [
+      "nf",
+      "a",
+      "(Lp;B)V",
+      "advanceTimedWorldObject",
+      "Source-purpose review: Moves the object a step along its heading and removes it when its lifetime expires."
+    ],
+    [
+      "nm",
+      "a",
+      "(I[B)Ljava/lang/String;",
+      "decodeCp1252Bytes",
+      "Source-purpose review: Decodes the whole supplied byte array using the client CP1252 decoder."
+    ],
+    [
+      "lg",
+      "c",
+      "(Z)V",
+      "resetAccountConnectionRetries",
+      "Source-purpose review: Resets the account connection attempt counter and last result code."
+    ],
+    [
+      "ch",
+      "a",
+      "(B)V",
+      "resetTooltipState",
+      "Source-purpose review: Clears the tooltip text and positional anchors and resets the timing state."
+    ],
+    [
+      "hi",
+      "b",
+      "(Z)V",
+      "drawSpawnSpatterEffects",
+      "Source-purpose review: Projects visible spawn-spatter objects to screen coordinates and draws each effect."
+    ],
+    [
+      "fg",
+      "a",
+      "(IIILp;)V",
+      "drawFadingSpawnSpatter",
+      "Source-purpose review: Turns the spatter sprite to the object heading and reduces its opacity as the animation advances."
+    ],
+    [
+      "tg",
+      "b",
+      "(I)V",
+      "readPendingRequestAcknowledgement",
+      "Source-purpose review: Consumes a four-integer acknowledgement and removes the oldest request, reporting an error if the queue is empty."
+    ],
+    [
+      "n",
+      "b",
+      "(ZB)V",
+      "fadeForMissionMenuTransition",
+      "Source-purpose review: Changes the transition fade and switches music for the selected menu transition."
     ]
   ],
   "fields": [

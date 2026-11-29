@@ -493,6 +493,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:bb",
+      "originalName": "bb",
+      "to": "MissionMusicAndPacketState",
+      "evidence": "Holds the planet and threat MIDI tracks, the packet scratch buffer, and a helper for incoming packet strings.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:bc",
       "originalName": "bc",
       "to": "MidiNoteMask",
@@ -637,6 +644,13 @@
       "originalName": "ck",
       "to": "Bzip2State",
       "evidence": "Source-purpose review:32owned instance fields hold Bzip2 byte/bit counters,buffers,selectors and6x258decode tables;all constructor operations,typed synchronized byte-array decoder entry,bit reader and singleton construction reviewed. Preserve exact per-game14array allocation order/dimensions and two explicit zero stores;multidimensional array allocation/partial effects unchanged. Decoder entry captures lock target then rereads global state field,sets source/target/offset/count/bit fields in original order,calls decoder,and nulls input/output only on normal return. Do not add finally cleanup,lock changes,caching,bounds/count clamps,or alter unused supplied int. Bit reader preserves signed int arithmetic/shift masking,byte&255,buffer-index/count overflow,read/update/exception order and all literals. No method/field leaf aliases changed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:cl",
+      "originalName": "cl",
+      "to": "PendingServerRequest",
+      "evidence": "Intrusive request record consulted in the pending game packet queue before an acknowledgement removes it.",
       "confidence": "reviewed"
     },
     {
@@ -1158,6 +1172,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ie",
+      "originalName": "ie",
+      "to": "ViewportSizingState",
+      "evidence": "Holds the optional viewport sizing controller checked during resizing and account UI drawing.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ig",
       "originalName": "ig",
       "to": "EditableTextField",
@@ -1190,6 +1211,13 @@
       "originalName": "in",
       "to": "FrameTimer",
       "evidence": "FrameTimer source-purpose review: abstract timer contract or concrete System.nanoTime timestamps/sample buffer;all instance operations,typed factories and selected method callers reviewed;preserve existing behavior and full primitive parameter domains.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ja",
+      "originalName": "ja",
+      "to": "StartupResourceLoadTracker",
+      "evidence": "Tracks the current archive task and reports weighted startup progress and the current loading message.",
       "confidence": "reviewed"
     },
     {
@@ -1767,6 +1795,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:q",
+      "originalName": "q",
+      "to": "ActiveMissionAndAudioState",
+      "evidence": "Holds the active mission script and shared interface resources, and services audio as the mission runs.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:qa",
       "originalName": "qa",
       "to": "TileLightingAndSpriteDecoding",
@@ -1855,6 +1890,13 @@
       "originalName": "qm",
       "to": "SceneryObject",
       "evidence": "Represents a world entity created from a map location and scenery object type for the scenery list.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:r",
+      "originalName": "r",
+      "to": "MissionTrackAndProjectileSupport",
+      "evidence": "Dispatches track changes and initializes projectile positions, headings, and type from the firing entity and weapon slot.",
       "confidence": "reviewed"
     },
     {
@@ -1988,6 +2030,13 @@
       "originalName": "si",
       "to": "SoftwareRasterizer",
       "evidence": "Static software framebuffer rasterizer: all12 fields coherently mapped to pixels,stride,height,four clip boundaries,two row masks and three RGB blur sums; all owned operations covered by reviewed complete reference/alternative method bodies and bound field/call correspondences. Preserve class initialization,visibility,integer domains,clipping,shared state and every allocation/exception/partial-write order.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:sj",
+      "originalName": "sj",
+      "to": "AccountHandshakeAndMissionMusic",
+      "evidence": "Advances the account socket handshake and initializes the mission music and fades.",
       "confidence": "reviewed"
     },
     {
@@ -4434,6 +4483,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ch.a(B)V",
+      "originalName": "a",
+      "to": "resetTooltipState",
+      "evidence": "Source-purpose review: Clears the tooltip text and positional anchors and resets the timing state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ch.a(I)V",
       "originalName": "a",
       "to": "resetFade",
@@ -4914,6 +4970,13 @@
       "originalName": "a",
       "to": "getValidationStatus",
       "evidence": "Source-purpose review: Returns the validation status for the supplied text using the concrete registration field rules.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.a(ZILji;)V",
+      "originalName": "a",
+      "to": "playTrackAtVolume",
+      "evidence": "Source-purpose review: Delegates the track, playback mode and volume to the music controller.",
       "confidence": "reviewed"
     },
     {
@@ -6373,6 +6436,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fg.a(IIILp;)V",
+      "originalName": "a",
+      "to": "drawFadingSpawnSpatter",
+      "evidence": "Source-purpose review: Turns the spatter sprite to the object heading and reduces its opacity as the animation advances.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fg.a(Lic;IZLjd;)I",
       "originalName": "a",
       "to": "findSubmittedHighscoreRow",
@@ -7822,6 +7892,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hi.b(Z)V",
+      "originalName": "b",
+      "to": "drawSpawnSpatterEffects",
+      "evidence": "Source-purpose review: Projects visible spawn-spatter objects to screen coordinates and draws each effect.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hi.d(I)Lbm;",
       "originalName": "d",
       "to": "evaluateValidationStatus",
@@ -8312,6 +8389,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ij.a(BLji;)V",
+      "originalName": "a",
+      "to": "playTrackAtFullVolume",
+      "evidence": "Source-purpose review: Requests track playback at the full volume of 256.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ij.a(IIIIZ)V",
       "originalName": "a",
       "to": "drawBeveledPanelOutline",
@@ -8494,10 +8578,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ja.a(B)Z",
+      "originalName": "a",
+      "to": "pollStartupResourcesLoaded",
+      "evidence": "Source-purpose review: Checks each asset task in order and updates its progress until all tasks are ready.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ja.a(BLji;Z)V",
+      "originalName": "a",
+      "to": "clearTrackReferencesAndPlay",
+      "evidence": "Source-purpose review: Clears matching track references from the crossfader before requesting track playback.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ja.a(I)V",
+      "originalName": "a",
+      "to": "clearStartupLoadTrackerStatics",
+      "evidence": "Source-purpose review: Drops the startup asset payloads and retained hitbox data.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ja.a(II)I",
       "originalName": "a",
       "to": "alignLengthToEightBytes",
       "evidence": "Source-purpose review: Adds enough padding to round the supplied payload length up to an eight-byte boundary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ja.a(IILgj;)V",
+      "originalName": "a",
+      "to": "updateStartupTaskProgress",
+      "evidence": "Source-purpose review: Updates the loading message and computes overall progress from the current task index and percentage.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ja.a(Ljava/lang/String;Ljava/lang/String;I)Z",
+      "originalName": "a",
+      "to": "meetsPasswordContentRules",
+      "evidence": "Source-purpose review: Checks for unsupported characters, repeated characters, weak patterns and inclusion of the account name.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ja.a(Loj;BLoc;)V",
+      "originalName": "a",
+      "to": "advanceTimedEnemySpawn",
+      "evidence": "Source-purpose review: Advances the spawn timer and adds an enemy at the supplied point when the interval elapses.",
       "confidence": "reviewed"
     },
     {
@@ -8802,6 +8928,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kd.a(B)Z",
+      "originalName": "a",
+      "to": "canAdaptViewportSize",
+      "evidence": "Source-purpose review: Checks whether the installed viewport sizing controller supports adaptive sizing.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kd.a(BII)I",
       "originalName": "a",
       "to": "reverseLowBits",
@@ -8813,6 +8946,13 @@
       "originalName": "a",
       "to": "switchTrack",
       "evidence": "Source-purpose review: Starts the requested MIDI track in one synthesizer and sets the direction and rate of the crossfade.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(II)V",
+      "originalName": "a",
+      "to": "selectObjectiveWaypoint",
+      "evidence": "Source-purpose review: Selects the matching world position for the requested objective marker and clears the position when absent.",
       "confidence": "reviewed"
     },
     {
@@ -8834,6 +8974,13 @@
       "originalName": "a",
       "to": "setVolume",
       "evidence": "Source-purpose review: Stores the master gain used to scale both synthesizers when their output is mixed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(Lji;I)Z",
+      "originalName": "a",
+      "to": "hasTrackReference",
+      "evidence": "Source-purpose review: Reports whether the supplied track is one of the two current crossfade track references.",
       "confidence": "reviewed"
     },
     {
@@ -8956,6 +9103,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kh.a(IILmn;)V",
+      "originalName": "a",
+      "to": "setChannelVolumeRamp",
+      "evidence": "Source-purpose review: Retains the supplied volume preset and sets the target and ramp step for each channel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kh.a(Lji;IBZ)V",
+      "originalName": "a",
+      "to": "playTrackAtVolume",
+      "evidence": "Source-purpose review: Updates music volume and applies a track switch when the requested track changes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kh.a(Lmn;II)V",
+      "originalName": "a",
+      "to": "rampChannelVolumesOverMillis",
+      "evidence": "Source-purpose review: Converts the duration in milliseconds to sample frames before setting up the channel ramps.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kh.a(ZBZLji;)V",
       "originalName": "a",
       "to": "startTrack",
@@ -8963,10 +9131,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kh.b(IIII)V",
+      "originalName": "b",
+      "to": "setChannelVolumeTarget",
+      "evidence": "Source-purpose review: Records a channel volume target and computes its signed ramp step from the remaining difference.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kh.b([III)V",
       "originalName": "b",
       "to": "mixInto",
       "evidence": "Accumulate PCM output into the supplied int buffer through the complete original stream implementation. Retain raw sample loop/interpolation/ramp arithmetic,scheduled listener deadlines,child traversal,MIDI event timing and voice crossfades,envelope/effect state,all buffer offsets/counts,guards,partial writes and exception order. Complete original-body SHA256 851dcaddde62b2cf7711c359728f9d76c544eea590cb0fca0b3be7475df75e62. Naming only. Complete original owning/supporting bodies,compiler-bound fields/calls,root constructor/wrapper and selected override families source-reviewed. Preserve all JVM argument widths and domains,operators/constants/diagnostic literals,int overflow,FP/cast order,shared aliases,partial mutations,allocation/call/exception ordering,visibility/modifiers and native/override bindings. No fields,parameters,locals,method bodies or intentional native/class-name-literal edits. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kh.h(I)V",
+      "originalName": "h",
+      "to": "resetChannelVolumeScales",
+      "evidence": "Source-purpose review: Restores the default fixed-point scales on all sixteen channels.",
       "confidence": "reviewed"
     },
     {
@@ -9173,10 +9355,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lf.a(B)V",
+      "originalName": "a",
+      "to": "drawEntityShadows",
+      "evidence": "Source-purpose review: Builds and blurs silhouettes of visible entities and composites them onto the world raster.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lf.a(BLjava/lang/CharSequence;)[B",
       "originalName": "a",
       "to": "encodeCp1252Bytes",
       "evidence": "Source-purpose review: Encodes a character sequence into a newly allocated CP1252 byte array used by text and stream writers. Read length,allocate and complete every encoding write BEFORE byte!=113 returns null. Do not move the guard ahead of length/allocation/charAt.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lf.a(BZ)V",
+      "originalName": "a",
+      "to": "drawModalDialogLayers",
+      "evidence": "Source-purpose review: Draws the layers of the active modal dialog host.",
       "confidence": "reviewed"
     },
     {
@@ -9240,6 +9436,13 @@
       "originalName": "b",
       "to": "resetTiming",
       "evidence": "Source-purpose review: Frame timer source-purpose review: all selected-owner concrete bodies/abstract declarations,complete override families and incoming caller/construction contexts covered. Preserve full primitive domains,all original guards,global flags,recursive calls,arithmetic/sample/store/allocation/exception order and literals. Contracts catalog-frame-timers-1-method-contracts-12-not-applied.json.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lg.c(Z)V",
+      "originalName": "c",
+      "to": "resetAccountConnectionRetries",
+      "evidence": "Source-purpose review: Resets the account connection attempt counter and last result code.",
       "confidence": "reviewed"
     },
     {
@@ -9887,6 +10090,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:n.b(ZB)V",
+      "originalName": "b",
+      "to": "fadeForMissionMenuTransition",
+      "evidence": "Source-purpose review: Changes the transition fade and switches music for the selected menu transition.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:n.d(B)V",
       "originalName": "d",
       "to": "clearStaticReferences",
@@ -10055,6 +10265,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nf.a(Ljava/lang/String;I)Z",
+      "originalName": "a",
+      "to": "containsNonAsciiAlphanumeric",
+      "evidence": "Source-purpose review: Reports whether any character falls outside the ASCII letters and digits.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nf.a(Lp;B)V",
+      "originalName": "a",
+      "to": "advanceTimedWorldObject",
+      "evidence": "Source-purpose review: Moves the object a step along its heading and removes it when its lifetime expires.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nf.a(Z)[I",
+      "originalName": "a",
+      "to": "newEightIntArray",
+      "evidence": "Source-purpose review: Allocates a zero-initialized array with eight entries on the valid guard path.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nf.a([I[BLrd;I)Z",
       "originalName": "a",
       "to": "prepareSamples",
@@ -10192,6 +10423,13 @@
       "originalName": "a",
       "to": "scaleRate",
       "evidence": "With a retained coefficient table,scale the original full-width rate/count through long multiplication and division followed by int cast;otherwise retain the supplied value. Keep original guard-specific returns,extra helper calls and arithmetic/exception order. Complete original-body SHA256 743046122498b4053d94c6c2119a81455a8e3f1d61eab24e0371107306dd4533. Naming only. Complete selected sample classes,all50selected constructor bodies,20resampling bodies and115field declarations source-reviewed against immutable compiler-bound definitions. Preserve every original field/body,literal,guard,JVM width/domain,int/long overflow,FP/cast,alias,partial write,allocation/call/exception order,modifier and native/override binding. Existing meaningful aliases stay unchanged;native and class-name-literal intentional edit allowlists empty;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nm.a(I[B)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "decodeCp1252Bytes",
+      "evidence": "Source-purpose review: Decodes the whole supplied byte array using the client CP1252 decoder.",
       "confidence": "reviewed"
     },
     {
@@ -11364,6 +11602,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:q.c(I)Ljava/lang/String;",
+      "originalName": "c",
+      "to": "getActiveAccountIdentifier",
+      "evidence": "Source-purpose review: Uses the submitted registration identifier during registration and the login identifier otherwise.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qa.a(I)[Lbd;",
       "originalName": "a",
       "to": "buildDecodedColorSprites",
@@ -11893,6 +12138,27 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 8 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 e6de7f832b3d0ee19d91c9b2295191d4492f076da4eaffa5949a9c4a3c920350.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(IILji;IZ)V",
+      "originalName": "a",
+      "to": "switchMissionTrack",
+      "evidence": "Source-purpose review: Forwards a mission music track change and supplied fade and volume values to the crossfader.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(IILp;ILoj;)V",
+      "originalName": "a",
+      "to": "initializePlayerProjectile",
+      "evidence": "Source-purpose review: Starts the projectile at an offset from the firing entity and selects its type and heading from the weapon and modifiers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(Ljava/lang/String;Ljava/lang/String;I)V",
+      "originalName": "a",
+      "to": "showAccountNotice",
+      "evidence": "Source-purpose review: Shows an account notice with the supplied text.",
       "confidence": "reviewed"
     },
     {
@@ -13170,6 +13436,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sj.a(Z)I",
+      "originalName": "a",
+      "to": "pollAccountSocketHandshake",
+      "evidence": "Source-purpose review: Requests the socket, sends the client handshake, waits for the response and attaches the connected socket.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sj.a([ILoj;III)V",
+      "originalName": "a",
+      "to": "updateThreeTileDoor",
+      "evidence": "Source-purpose review: Keeps the three door tiles blocked while intact and updates the tile sprites and removes the door entity after opening.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sj.b(Z)V",
+      "originalName": "b",
+      "to": "startMissionSoundtrack",
+      "evidence": "Source-purpose review: Selects the campaign and planet music tracks and initializes the crossfade and channel volume state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sk.a(B)Lbg;",
       "originalName": "a",
       "to": "getInputHandler",
@@ -13468,6 +13755,13 @@
       "originalName": "a",
       "to": "drawTiledHorizontalFrame",
       "evidence": "Source-purpose review: Draws the two frame end caps and tiles the middle sprite between them within the clip.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tg.b(I)V",
+      "originalName": "b",
+      "to": "readPendingRequestAcknowledgement",
+      "evidence": "Source-purpose review: Consumes a four-integer acknowledgement and removes the oldest request, reporting an error if the queue is empty.",
       "confidence": "reviewed"
     },
     {
@@ -15102,6 +15396,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:w.a(Z)V",
+      "originalName": "a",
+      "to": "clearMidiStatics",
+      "evidence": "Source-purpose review: Clears the static state retained by the MIDI stream class.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:w.a(ZBLji;)V",
       "originalName": "a",
       "to": "playTrack",
@@ -15172,6 +15473,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:w.b(ZI)V",
+      "originalName": "b",
+      "to": "openAccountLoginForm",
+      "evidence": "Source-purpose review: Opens the login UI with the supplied first mode flag.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:w.b([III)V",
       "originalName": "b",
       "to": "mixInto",
@@ -15197,6 +15505,13 @@
       "originalName": "c",
       "to": "resetChannel",
       "evidence": "Source-purpose review: Restores default channel controller values for reset-all-controllers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:w.c(II)V",
+      "originalName": "c",
+      "to": "setMidiTimeScale",
+      "evidence": "Source-purpose review: Stores the time scale used to convert elapsed sample frames to MIDI event time.",
       "confidence": "reviewed"
     },
     {
@@ -15706,7 +16021,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-hostilespawn_vengeance-rules.mjs": "bd4983d008d73d23ae1bead320db5b9066cb068364feecec10df25c10ddbff04",
-      "hostilespawn_vengeance-names.json": "875901e844082db48021685e373b5e9bb73a7987f542bb74073e7cea6bf0093b",
+      "hostilespawn_vengeance-names.json": "493b757aeb4aea9dd20a926d3ce0225b432a05aafd0a9a2ad07f92f123650dc1",
       "reproduce-hostilespawn_vengeance.mjs": "40c77f27ca968e11d14121fe671373284e37e0393b0fc20f781e4df14ef88438",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
