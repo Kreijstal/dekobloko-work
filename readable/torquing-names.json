@@ -884,6 +884,66 @@
       "jk",
       "MenuTransitionSupport",
       "Draws the staged title-to-menu transition and presents the shared waiting dialog."
+    ],
+    [
+      "ag",
+      "HighscoreRetrySupport",
+      "Resends both outstanding submission and table query queues after the lobby connection resumes."
+    ],
+    [
+      "bm",
+      "HighscoreTableRequest",
+      "Retains the requested row and value counts, the decoded table, and the completion flag for the menu."
+    ],
+    [
+      "wc",
+      "HighscoreSubmission",
+      "Stores the score values and a locally sequenced submission ID for the outbound score packet."
+    ],
+    [
+      "nh",
+      "AchievementStateRequest",
+      "Models a pending achievement state query with a completion flag, an achievement bit mask, and returned statistic values."
+    ],
+    [
+      "hi",
+      "ChatMessage",
+      "Snapshots a decoded message, including its author, display text, channel, and visibility state."
+    ],
+    [
+      "qj",
+      "HighscorePlayerNameEntry",
+      "Stores the primary and optional secondary names from the response name table and marks a player when the distinct-player ranking consumes the entry."
+    ],
+    [
+      "kb",
+      "DottedFocusRenderer",
+      "A widget renderer that draws an inset dotted outline when the widget reports focus."
+    ],
+    [
+      "vo",
+      "MenuScreenState",
+      "Holds the shared indexed menu screen array accessed by the menu initializer and menu selection logic."
+    ],
+    [
+      "wi",
+      "LevelWorldIndex",
+      "Holds the world index by flat level index, populated by both local and network level metadata loading."
+    ],
+    [
+      "rp",
+      "ArchiveLoadStage",
+      "Describes the archive and optional group to wait for, together with the waiting and progress labels."
+    ],
+    [
+      "vf",
+      "ArchiveLoadProgress",
+      "Advances through required archive stages and retains the progress value and status to display during startup."
+    ],
+    [
+      "dc",
+      "DialogHostState",
+      "Holds the shared widget container to which account dialogs are attached and delivers account result messages to the active dialog."
     ]
   ],
   "methods": [
@@ -12485,6 +12545,230 @@
       "(IB)V",
       "drawHighscoreTable",
       "Source-purpose review: Draws the guest login prompt or the selected highscore list and highlights the current score when present."
+    ],
+    [
+      "ag",
+      "a",
+      "(JI)J",
+      "reverseLongBits",
+      "Source-purpose review: Swaps progressively smaller groups of bits to reverse all 64 positions."
+    ],
+    [
+      "ag",
+      "a",
+      "(BI)V",
+      "resendHighscoreRequests",
+      "Source-purpose review: Traverses the pending submission and table query deques and dispatches each outstanding request."
+    ],
+    [
+      "bm",
+      "a",
+      "(IBI)V",
+      "setPointerCoordinates",
+      "Source-purpose review: Copies the supplied pointer coordinates into the shared input state, including the local-coordinate adjustment supplied by the scrollbar caller."
+    ],
+    [
+      "bp",
+      "a",
+      "(Lwc;II)V",
+      "sendHighscoreSubmission",
+      "Source-purpose review: Writes the submission ID, ranking selectors, score values, and framed length into the outbound buffer."
+    ],
+    [
+      "bp",
+      "a",
+      "(B)V",
+      "pushRasterState",
+      "Source-purpose review: Copies the current raster target, clipping, and dimensions into a pooled record and pushes it onto the saved state deque."
+    ],
+    [
+      "mc",
+      "a",
+      "(BILbm;)V",
+      "sendHighscoreTableRequest",
+      "Source-purpose review: Writes the command, request ID, and the requested row and value counts into the outbound buffer."
+    ],
+    [
+      "mc",
+      "b",
+      "(I)Z",
+      "hasAppletStartupMarker",
+      "Source-purpose review: Checks the current applet for the startup cookie or applet parameter through the existing marker predicate."
+    ],
+    [
+      "mc",
+      "c",
+      "(I)V",
+      "compactMeshFaceBuckets",
+      "Source-purpose review: Moves each bucket after the preceding face indices using its recorded length and the fixed stride of the source storage."
+    ],
+    [
+      "wc",
+      "a",
+      "(ILhi;)V",
+      "appendChatMessage",
+      "Source-purpose review: Drops excess messages of the same channel and filter category, then appends the incoming message."
+    ],
+    [
+      "wc",
+      "a",
+      "(BLjava/lang/CharSequence;)I",
+      "hashCp1252Text",
+      "Source-purpose review: Accumulates a multiplier-31 hash over the character sequence in its single-byte text encoding."
+    ],
+    [
+      "wc",
+      "a",
+      "(ZI)Z",
+      "isAchievementUnlocked",
+      "Source-purpose review: Tests the earned bit and consults the mapped unlock condition when one is assigned."
+    ],
+    [
+      "wc",
+      "a",
+      "(Lqp;BI)V",
+      "queueAchievementProgressUpdate",
+      "Source-purpose review: Links a pending achievement update into the outstanding deque and dispatches its packet."
+    ],
+    [
+      "hi",
+      "a",
+      "(B)I",
+      "getFilterCategory",
+      "Source-purpose review: Returns the chat visibility category used to limit history, based on the sender and message flags."
+    ],
+    [
+      "nh",
+      "a",
+      "(Lvh;ILfj;B)V",
+      "decodeReflectionCheckRequest",
+      "Source-purpose review: Decodes the request operation table and enqueues the parsed reflection check record."
+    ],
+    [
+      "nh",
+      "a",
+      "(Z)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases retained static UI strings and sprite references during teardown."
+    ],
+    [
+      "ip",
+      "a",
+      "(II)Lnh;",
+      "queueAchievementStateRequest",
+      "Source-purpose review: Creates the pending record, links it into the queue, and dispatches the achievement state query."
+    ],
+    [
+      "ip",
+      "a",
+      "(I)Ljava/applet/Applet;",
+      "getCurrentApplet",
+      "Source-purpose review: Returns the configured applet override when present and otherwise the applet used by the game."
+    ],
+    [
+      "ip",
+      "a",
+      "(Lla;ILjava/lang/String;Ljava/lang/String;)[Lsm;",
+      "loadIndexedSpritesByName",
+      "Source-purpose review: Looks up the group and file by their names before loading the indexed sprite array."
+    ],
+    [
+      "ip",
+      "a",
+      "(BLjava/lang/CharSequence;)Z",
+      "isDecimalInteger",
+      "Source-purpose review: Checks whether the supplied text represents an integer in radix ten through the existing radix-aware predicate."
+    ],
+    [
+      "kb",
+      "a",
+      "(B)[I",
+      "allocateAchievementStatistics",
+      "Source-purpose review: Allocates the eight-element statistics array used by both branches of the achievement response decoder."
+    ],
+    [
+      "vo",
+      "a",
+      "(IILsm;I)Lsm;",
+      "copyIndexedSpriteWithOffset",
+      "Source-purpose review: Makes a sprite wrapper that shares the palette and pixel data and offsets the sprite bounds."
+    ],
+    [
+      "vo",
+      "a",
+      "(I)I",
+      "getMenuContentWidth",
+      "Source-purpose review: Returns the difference between the right and left content bounds for the menu backdrop."
+    ],
+    [
+      "wi",
+      "a",
+      "(IBLla;I)Lt;",
+      "loadSpriteById",
+      "Source-purpose review: Decodes the sprite by archive group and file identifiers before returning the RGB sprite."
+    ],
+    [
+      "wi",
+      "a",
+      "(I)V",
+      "clearMeshFaceBucketCounts",
+      "Source-purpose review: Zeros the face counts in the indexed bucket array using an unrolled loop."
+    ],
+    [
+      "vf",
+      "b",
+      "(I)Z",
+      "pollArchiveLoadStages",
+      "Source-purpose review: Advances ready stages and reports a progress update for the first archive or group still loading."
+    ],
+    [
+      "vf",
+      "a",
+      "(Lrp;II)V",
+      "updateStageProgress",
+      "Source-purpose review: Scales the active stage percentage into overall progress and chooses its waiting or percentage label."
+    ],
+    [
+      "vf",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases shared startup and UI data as part of client teardown."
+    ],
+    [
+      "le",
+      "a",
+      "(BILqk;)V",
+      "queueLevelCompletionUpdate",
+      "Source-purpose review: Queues the update record and passes it to the level completion packet writer."
+    ],
+    [
+      "ii",
+      "a",
+      "(IILqk;)V",
+      "sendLevelCompletionUpdate",
+      "Source-purpose review: Serializes the pending level completion record and writes the checksum and payload size."
+    ],
+    [
+      "ii",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the class-owned static strings and cached resources."
+    ],
+    [
+      "dc",
+      "a",
+      "(ILjava/lang/String;I)V",
+      "showAccountDialogResult",
+      "Source-purpose review: Updates request state and forwards the status code and message to the current account dialog."
+    ],
+    [
+      "dc",
+      "a",
+      "(Ljava/lang/String;Lla;Lla;ZLjava/lang/String;)Lli;",
+      "loadFontByName",
+      "Source-purpose review: Resolves the archive group and file names before loading the font from the glyph and font-metrics archives."
     ]
   ],
   "fields": [

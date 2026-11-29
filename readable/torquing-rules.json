@@ -367,6 +367,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ag",
+      "originalName": "ag",
+      "to": "HighscoreRetrySupport",
+      "evidence": "Resends both outstanding submission and table query queues after the lobby connection resumes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:aj",
       "originalName": "aj",
       "to": "DraggableWidgetContainer",
@@ -441,6 +448,13 @@
       "originalName": "bj",
       "to": "ValidationStatusWidget",
       "evidence": "Renders a validator message or fallback text together with a status sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:bm",
+      "originalName": "bm",
+      "to": "HighscoreTableRequest",
+      "evidence": "Retains the requested row and value counts, the decoded table, and the completion flag for the menu.",
       "confidence": "reviewed"
     },
     {
@@ -546,6 +560,13 @@
       "originalName": "db",
       "to": "MenuSelectionInput",
       "evidence": "Tracks menu selection and input mode, captures a shared stored key, and processes vertical and horizontal navigation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:dc",
+      "originalName": "dc",
+      "to": "DialogHostState",
+      "evidence": "Holds the shared widget container to which account dialogs are attached and delivers account result messages to the active dialog.",
       "confidence": "reviewed"
     },
     {
@@ -934,6 +955,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:hi",
+      "originalName": "hi",
+      "to": "ChatMessage",
+      "evidence": "Snapshots a decoded message, including its author, display text, channel, and visibility state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hk",
       "originalName": "hk",
       "to": "GameApplet",
@@ -1099,6 +1127,13 @@
       "originalName": "jp",
       "to": "Js5Transport",
       "evidence": "Abstract archive transport with pending and in-flight request queues and two PacketBuffers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:kb",
+      "originalName": "kb",
+      "to": "DottedFocusRenderer",
+      "evidence": "A widget renderer that draws an inset dotted outline when the widget reports focus.",
       "confidence": "reviewed"
     },
     {
@@ -1361,6 +1396,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:nh",
+      "originalName": "nh",
+      "to": "AchievementStateRequest",
+      "evidence": "Models a pending achievement state query with a completion flag, an achievement bit mask, and returned statistic values.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ni",
       "originalName": "ni",
       "to": "ChecksummedPayloadRequest",
@@ -1522,6 +1564,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:qj",
+      "originalName": "qj",
+      "to": "HighscorePlayerNameEntry",
+      "evidence": "Stores the primary and optional secondary names from the response name table and marks a player when the distinct-player ranking consumes the entry.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:qk",
       "originalName": "qk",
       "to": "LevelCompletionUpdate",
@@ -1568,6 +1617,13 @@
       "originalName": "rm",
       "to": "MeshGeometry",
       "evidence": "Stores vertex coordinates and triangular faces in parallel arrays with separate counts.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:rp",
+      "originalName": "rp",
+      "to": "ArchiveLoadStage",
+      "evidence": "Describes the archive and optional group to wait for, together with the waiting and progress labels.",
       "confidence": "reviewed"
     },
     {
@@ -1851,6 +1907,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:vf",
+      "originalName": "vf",
+      "to": "ArchiveLoadProgress",
+      "evidence": "Advances through required archive stages and retains the progress value and status to display during startup.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:vg",
       "originalName": "vg",
       "to": "PlayerBall",
@@ -1886,10 +1949,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:vo",
+      "originalName": "vo",
+      "to": "MenuScreenState",
+      "evidence": "Holds the shared indexed menu screen array accessed by the menu initializer and menu selection logic.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:vp",
       "originalName": "vp",
       "to": "NameSuggestionsPanel",
       "evidence": "Holds the normalized suggested names and their buttons. It forwards a selected suggestion or a request for more suggestions to the form that owns the panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wc",
+      "originalName": "wc",
+      "to": "HighscoreSubmission",
+      "evidence": "Stores the score values and a locally sequenced submission ID for the outbound score packet.",
       "confidence": "reviewed"
     },
     {
@@ -1911,6 +1988,13 @@
       "originalName": "wg",
       "to": "FieldValidatorProvider",
       "evidence": "Exposes the validator attached to a form input to the status display and submission checks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wi",
+      "originalName": "wi",
+      "to": "LevelWorldIndex",
+      "evidence": "Holds the world index by flat level index, populated by both local and network level metadata loading.",
       "confidence": "reviewed"
     },
     {
@@ -2649,10 +2733,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ag.a(BI)V",
+      "originalName": "a",
+      "to": "resendHighscoreRequests",
+      "evidence": "Source-purpose review: Traverses the pending submission and table query deques and dispatches each outstanding request.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ag.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ag.a(JI)J",
+      "originalName": "a",
+      "to": "reverseLongBits",
+      "evidence": "Source-purpose review: Swaps progressively smaller groups of bits to reverse all 64 positions.",
       "confidence": "reviewed"
     },
     {
@@ -3391,6 +3489,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bm.a(IBI)V",
+      "originalName": "a",
+      "to": "setPointerCoordinates",
+      "evidence": "Source-purpose review: Copies the supplied pointer coordinates into the shared input state, including the local-coordinate adjustment supplied by the scrollbar caller.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bn.a(I)V",
       "originalName": "a",
       "to": "resetStaticState",
@@ -3451,6 +3556,20 @@
       "originalName": "a",
       "to": "pollArchiveSources",
       "evidence": "Source-purpose review: Polls active providers for pending work and advances their background operations.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bp.a(B)V",
+      "originalName": "a",
+      "to": "pushRasterState",
+      "evidence": "Source-purpose review: Copies the current raster target, clipping, and dimensions into a pooled record and pushes it onto the saved state deque.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bp.a(Lwc;II)V",
+      "originalName": "a",
+      "to": "sendHighscoreSubmission",
+      "evidence": "Source-purpose review: Writes the submission ID, ranking selectors, score values, and framed length into the outbound buffer.",
       "confidence": "reviewed"
     },
     {
@@ -3906,6 +4025,20 @@
       "originalName": "f",
       "to": "isClickOrConfirmRequested",
       "evidence": "Source-purpose review: Tests for a newly captured button press, Enter, or Space.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dc.a(ILjava/lang/String;I)V",
+      "originalName": "a",
+      "to": "showAccountDialogResult",
+      "evidence": "Source-purpose review: Updates request state and forwards the status code and message to the current account dialog.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dc.a(Ljava/lang/String;Lla;Lla;ZLjava/lang/String;)Lli;",
+      "originalName": "a",
+      "to": "loadFontByName",
+      "evidence": "Source-purpose review: Resolves the archive group and file names before loading the font from the glyph and font-metrics archives.",
       "confidence": "reviewed"
     },
     {
@@ -6142,6 +6275,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hi.a(B)I",
+      "originalName": "a",
+      "to": "getFilterCategory",
+      "evidence": "Source-purpose review: Returns the chat visibility category used to limit history, based on the sender and message flags.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hi.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -6702,6 +6842,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ii.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the class-owned static strings and cached resources.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ii.a(IILqk;)V",
+      "originalName": "a",
+      "to": "sendLevelCompletionUpdate",
+      "evidence": "Source-purpose review: Serializes the pending level completion record and writes the checksum and payload size.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ii.a(Ljava/lang/Throwable;I)Ljava/lang/String;",
       "originalName": "a",
       "to": "formatCompactExceptionTrace",
@@ -6825,6 +6979,34 @@
       "originalName": "c",
       "to": "resolveDisplayText",
       "evidence": "Source-purpose review: Resolves the content string that the layout and drawing routines display for the widget.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ip.a(BLjava/lang/CharSequence;)Z",
+      "originalName": "a",
+      "to": "isDecimalInteger",
+      "evidence": "Source-purpose review: Checks whether the supplied text represents an integer in radix ten through the existing radix-aware predicate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ip.a(I)Ljava/applet/Applet;",
+      "originalName": "a",
+      "to": "getCurrentApplet",
+      "evidence": "Source-purpose review: Returns the configured applet override when present and otherwise the applet used by the game.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ip.a(II)Lnh;",
+      "originalName": "a",
+      "to": "queueAchievementStateRequest",
+      "evidence": "Source-purpose review: Creates the pending record, links it into the queue, and dispatches the achievement state query.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ip.a(Lla;ILjava/lang/String;Ljava/lang/String;)[Lsm;",
+      "originalName": "a",
+      "to": "loadIndexedSpritesByName",
+      "evidence": "Source-purpose review: Looks up the group and file by their names before loading the indexed sprite array.",
       "confidence": "reviewed"
     },
     {
@@ -7322,6 +7504,13 @@
       "originalName": "a",
       "to": "encodeCp1252Character",
       "evidence": "Source-purpose review: Encodes a UTF-16 code unit as a signed CP1252 byte for text hashes and byte-indexed glyph lookup. Torquing reads the game flag and maps the character before choosing mapped result for false or literal -87 for true.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(B)[I",
+      "originalName": "a",
+      "to": "allocateAchievementStatistics",
+      "evidence": "Source-purpose review: Allocates the eight-element statistics array used by both branches of the achievement response decoder.",
       "confidence": "reviewed"
     },
     {
@@ -8074,6 +8263,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:le.a(BILqk;)V",
+      "originalName": "a",
+      "to": "queueLevelCompletionUpdate",
+      "evidence": "Source-purpose review: Queues the update record and passes it to the level completion packet writer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:le.a(ILla;)V",
       "originalName": "a",
       "to": "loadIntroLogoMeshes",
@@ -8571,6 +8767,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mc.a(BILbm;)V",
+      "originalName": "a",
+      "to": "sendHighscoreTableRequest",
+      "evidence": "Source-purpose review: Writes the command, request ID, and the requested row and value counts into the outbound buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mc.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -8582,6 +8785,20 @@
       "originalName": "a",
       "to": "isAppletStartupMarkerSet",
       "evidence": "Source-purpose review: Checks the browser cookie and applet parameter for the existing startup marker.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mc.b(I)Z",
+      "originalName": "b",
+      "to": "hasAppletStartupMarker",
+      "evidence": "Source-purpose review: Checks the current applet for the startup cookie or applet parameter through the existing marker predicate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mc.c(I)V",
+      "originalName": "c",
+      "to": "compactMeshFaceBuckets",
+      "evidence": "Source-purpose review: Moves each bucket after the preceding face indices using its recorded length and the fixed stride of the source storage.",
       "confidence": "reviewed"
     },
     {
@@ -9030,6 +9247,20 @@
       "originalName": "a",
       "to": "onWidgetActivated",
       "evidence": "Source-purpose review: Handles activation of the supplied interactive widget in the context of the receiving panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nh.a(Lvh;ILfj;B)V",
+      "originalName": "a",
+      "to": "decodeReflectionCheckRequest",
+      "evidence": "Source-purpose review: Decodes the request operation table and enqueues the parsed reflection check record.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nh.a(Z)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases retained static UI strings and sprite references during teardown.",
       "confidence": "reviewed"
     },
     {
@@ -13415,10 +13646,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vf.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases shared startup and UI data as part of client teardown.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vf.a(Ljava/lang/String;I)Lup;",
       "originalName": "a",
       "to": "getOrRequestEmailAvailability",
       "evidence": "Source-purpose review: Reuses an in-flight request and starts another after completion if the requested email differs.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vf.a(Lrp;II)V",
+      "originalName": "a",
+      "to": "updateStageProgress",
+      "evidence": "Source-purpose review: Scales the active stage percentage into overall progress and chooses its waiting or percentage label.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vf.b(I)Z",
+      "originalName": "b",
+      "to": "pollArchiveLoadStages",
+      "evidence": "Source-purpose review: Advances ready stages and reports a progress update for the first archive or group still loading.",
       "confidence": "reviewed"
     },
     {
@@ -13730,6 +13982,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vo.a(I)I",
+      "originalName": "a",
+      "to": "getMenuContentWidth",
+      "evidence": "Source-purpose review: Returns the difference between the right and left content bounds for the menu backdrop.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vo.a(IILsm;I)Lsm;",
+      "originalName": "a",
+      "to": "copyIndexedSpriteWithOffset",
+      "evidence": "Source-purpose review: Makes a sprite wrapper that shares the palette and pixel data and offsets the sprite bounds.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vp.a(BLlg;III)V",
       "originalName": "a",
       "to": "onWidgetActivated",
@@ -13779,10 +14045,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wc.a(BLjava/lang/CharSequence;)I",
+      "originalName": "a",
+      "to": "hashCp1252Text",
+      "evidence": "Source-purpose review: Accumulates a multiplier-31 hash over the character sequence in its single-byte text encoding.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wc.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.a(ILhi;)V",
+      "originalName": "a",
+      "to": "appendChatMessage",
+      "evidence": "Source-purpose review: Drops excess messages of the same channel and filter category, then appends the incoming message.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.a(Lqp;BI)V",
+      "originalName": "a",
+      "to": "queueAchievementProgressUpdate",
+      "evidence": "Source-purpose review: Links a pending achievement update into the outstanding deque and dispatches its packet.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.a(ZI)Z",
+      "originalName": "a",
+      "to": "isAchievementUnlocked",
+      "evidence": "Source-purpose review: Tests the earned bit and consults the mapped unlock condition when one is assigned.",
       "confidence": "reviewed"
     },
     {
@@ -13860,6 +14154,20 @@
       "originalName": "a",
       "to": "getFieldValidator",
       "evidence": "Source-purpose review: Returns the attached form field validator for status checks or validation feedback.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wi.a(I)V",
+      "originalName": "a",
+      "to": "clearMeshFaceBucketCounts",
+      "evidence": "Source-purpose review: Zeros the face counts in the indexed bucket array using an unrolled loop.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wi.a(IBLla;I)Lt;",
+      "originalName": "a",
+      "to": "loadSpriteById",
+      "evidence": "Source-purpose review: Decodes the sprite by archive group and file identifiers before returning the RGB sprite.",
       "confidence": "reviewed"
     },
     {
@@ -14187,7 +14495,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "82add10d97bdcff40c4eec533d4f7d19d521688b37a654bbaa296bb76acc879d",
+      "torquing-names.json": "a7084a5db94c409e992f7fa416ef673f237a98dcc8de1b8c5c609e447582f0d1",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
