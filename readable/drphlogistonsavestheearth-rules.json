@@ -535,10 +535,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:db",
+      "originalName": "db",
+      "to": "LoginPacketMethod",
+      "evidence": "Carries the numeric method selector written as part of the login packet.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:dc",
       "originalName": "dc",
       "to": "DebouncedFieldValidator",
       "evidence": "Records input changes and defers status and feedback evaluation for 350 milliseconds before calling the field-specific validator.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:dd",
+      "originalName": "dd",
+      "to": "EmailLoginCredentials",
+      "evidence": "Writes an email address and password into the credential payload.",
       "confidence": "reviewed"
     },
     {
@@ -777,6 +791,13 @@
       "originalName": "gm",
       "to": "ValidationStatusIcon",
       "evidence": "Renders a validation status sprite beside a form field and exposes its message as a hover tooltip.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:h",
+      "originalName": "h",
+      "to": "ProgressLoadRequest",
+      "evidence": "Keeps the progress selector and the response data belonging to the queued request.",
       "confidence": "reviewed"
     },
     {
@@ -1039,6 +1060,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ld",
+      "originalName": "ld",
+      "to": "GameMenuPage",
+      "evidence": "Draws its indexed game menu page, lays out selectable entries and handles keyboard and pointer actions.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:lh",
       "originalName": "lh",
       "to": "BitPacketBuffer",
@@ -1057,6 +1085,20 @@
       "originalName": "lj",
       "to": "SoundEnvelope",
       "evidence": "Decodes timed amplitude segments and interpolates the current value as synthesis advances.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:lk",
+      "originalName": "lk",
+      "to": "UsernameLoginCredentials",
+      "evidence": "Writes the encoded username and password into the credential payload.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ll",
+      "originalName": "ll",
+      "to": "AlternateUsernameLoginCredentials",
+      "evidence": "Uses the username credential payload with an alternate login method marker.",
       "confidence": "reviewed"
     },
     {
@@ -1522,6 +1564,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:u",
+      "originalName": "u",
+      "to": "LoginCredentials",
+      "evidence": "Defines how the chosen login credentials are serialized and how the client selects the login method.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ua",
       "originalName": "ua",
       "to": "DelegatingCanvas",
@@ -1561,6 +1610,13 @@
       "originalName": "va",
       "to": "TextWidgetRenderer",
       "evidence": "Defines text layout, widget sizing, input hit testing, and caret and selection painting for text widgets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:vc",
+      "originalName": "vc",
+      "to": "EmailAvailabilityQuery",
+      "evidence": "Holds the queried address and the completion and availability flags for the result.",
       "confidence": "reviewed"
     },
     {
@@ -3993,10 +4049,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dd.a(Lod;I)V",
+      "originalName": "a",
+      "to": "writeCredentials",
+      "evidence": "Source-purpose review: Writes the textual identifier and password into the credential buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dd.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 5 null writes to 5 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 df8759c8d571daf6814f394a116443ba9bba97ec44b8b86c3ee4dfd4751b7276.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dd.b(B)Ldb;",
+      "originalName": "b",
+      "to": "getLoginMethod",
+      "evidence": "Source-purpose review: Returns the method marker for email credentials.",
       "confidence": "reviewed"
     },
     {
@@ -5201,6 +5271,13 @@
       "originalName": "h",
       "to": "releaseDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:h.a(Z)V",
+      "originalName": "a",
+      "to": "drawOverlayMenuFrameAndRows",
+      "evidence": "Source-purpose review: Measures the overlay and draws its frame followed by the option rows.",
       "confidence": "reviewed"
     },
     {
@@ -7038,10 +7115,220 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ld.a(B)V",
+      "originalName": "a",
+      "to": "reverseMenuTransition",
+      "evidence": "Source-purpose review: Reflects the menu animation tick or resets it after the transition completes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(BI)I",
+      "originalName": "a",
+      "to": "getMenuOptionTop",
+      "evidence": "Source-purpose review: Computes the vertical start of the indexed option within the current menu.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(I)V",
+      "originalName": "a",
+      "to": "drawLevelSelectPage",
+      "evidence": "Source-purpose review: Draws the scroll-in level selection page and its unlocked and locked tiles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(IB)I",
+      "originalName": "a",
+      "to": "getMenuOptionRight",
+      "evidence": "Source-purpose review: Computes the right edge of the option, including the measured label width.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(II)V",
+      "originalName": "a",
+      "to": "startSelectedAct",
+      "evidence": "Source-purpose review: Starts the selected level session or redirects to the membership page when locked.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(IIZ)V",
+      "originalName": "a",
+      "to": "activateMenuOption",
+      "evidence": "Source-purpose review: Dispatches the action for the selected menu entry and plays its sample.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(IZ)Z",
+      "originalName": "a",
+      "to": "isMenuOptionAvailable",
+      "evidence": "Source-purpose review: Returns the permissive availability check used by the menu option renderer and hit test.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(IZI)I",
+      "originalName": "a",
+      "to": "findMenuOptionAtPointer",
+      "evidence": "Source-purpose review: Returns the row containing the supplied pointer coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(Lhe;III)V",
+      "originalName": "a",
+      "to": "drawMenuHeaderAndPanel",
+      "evidence": "Source-purpose review: Draws the header and the shared backing panel at the current transition position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(ZI)V",
+      "originalName": "a",
+      "to": "resetMenuPointerSelection",
+      "evidence": "Source-purpose review: Recomputes the hovered menu row and resets the pointer selection to it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(ZZI)V",
+      "originalName": "a",
+      "to": "drawMenuOption",
+      "evidence": "Source-purpose review: Positions and draws the selected option with its configured style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.a(Z[Lhe;)V",
+      "originalName": "a",
+      "to": "drawSingleActIntroSlide",
+      "evidence": "Source-purpose review: Animates a single intro panel and draws its caption with the matching opacity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.b(IB)I",
+      "originalName": "b",
+      "to": "getMenuOptionHeight",
+      "evidence": "Source-purpose review: Returns the height used when hit-testing the menu option.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.b(II)Z",
+      "originalName": "b",
+      "to": "previewSoundVolumeChange",
+      "evidence": "Source-purpose review: Plays the volume preview sample when the setting has changed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.b(IZ)I",
+      "originalName": "b",
+      "to": "getMenuOptionLeft",
+      "evidence": "Source-purpose review: Computes the horizontal start of the selected menu option.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.b(Z)V",
+      "originalName": "b",
+      "to": "drawLoginRequirementPage",
+      "evidence": "Source-purpose review: Draws the login prompt and the explanation of which results require an account.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.b(ZB)V",
+      "originalName": "b",
+      "to": "drawAchievementsPage",
+      "evidence": "Source-purpose review: Draws the achievements page and selects the title for either the current run or the full list.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.c(B)V",
+      "originalName": "c",
+      "to": "drawCurrentActIntro",
+      "evidence": "Source-purpose review: Selects the single slide or full intro sequence for the current act.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.c(I)V",
+      "originalName": "c",
+      "to": "drawInstructionsPage",
+      "evidence": "Source-purpose review: Draws the moving instructions page, its control icons and the explanatory text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.c(II)V",
+      "originalName": "c",
+      "to": "drawMenuBackgroundGlows",
+      "evidence": "Source-purpose review: Draws the moving raster glows behind the menu at its transition position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.c(Z)V",
+      "originalName": "c",
+      "to": "drawThirdActIntroSequence",
+      "evidence": "Source-purpose review: Draws the frames and captions for the act using the third sequence asset set.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.d(B)V",
+      "originalName": "d",
+      "to": "drawLevelHighscoresPage",
+      "evidence": "Source-purpose review: Draws the level preview and the associated highscore table.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.d(I)V",
+      "originalName": "d",
+      "to": "drawFirstActIntroSequence",
+      "evidence": "Source-purpose review: Draws the first act intro slides and the screen fade tied to the last panel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ld.e(B)V",
       "originalName": "e",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 56d240b872a6e30d139487902c6eef77e7103a274af2ab4554a949b1cfe173b5.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.e(I)V",
+      "originalName": "e",
+      "to": "advanceActIntroSequence",
+      "evidence": "Source-purpose review: Advances the story tick and routes to the completion check for the current act.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.f(B)V",
+      "originalName": "f",
+      "to": "drawAlternateActIntroSequence",
+      "evidence": "Source-purpose review: Draws the act intro slides and captions with their configured transition opacity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.f(I)V",
+      "originalName": "f",
+      "to": "drawMenuPage",
+      "evidence": "Source-purpose review: Dispatches the draw for the active menu page and renders its options.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.i(I)V",
+      "originalName": "i",
+      "to": "handleMenuNavigationKeys",
+      "evidence": "Source-purpose review: Handles menu navigation and maps the directional keys to row selection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.j(I)V",
+      "originalName": "j",
+      "to": "playMenuSelectionSound",
+      "evidence": "Source-purpose review: Plays the menu selection sample.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.k(I)V",
+      "originalName": "k",
+      "to": "drawActTransitionBackground",
+      "evidence": "Source-purpose review: Chooses the background for the current act transition and draws its panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ld.l(I)V",
+      "originalName": "l",
+      "to": "updateMenuPage",
+      "evidence": "Source-purpose review: Updates the menu transition, special page handlers and ongoing input.",
       "confidence": "reviewed"
     },
     {
@@ -7322,6 +7609,69 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 6 null writes to 5 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 b0ba9447caf79fde40727eb8f21a40df423a6274a35b3bae8bcb3cd66e7e4210.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.a(Lod;I)V",
+      "originalName": "a",
+      "to": "writeCredentials",
+      "evidence": "Source-purpose review: Writes the encoded username and password into the credential buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.a(ZZIII)Lvj;",
+      "originalName": "a",
+      "to": "createStartupArchive",
+      "evidence": "Source-purpose review: Builds the archive provider with its startup loading and cache settings.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.a([BI)V",
+      "originalName": "a",
+      "to": "decodeIndexedSpriteSheet",
+      "evidence": "Source-purpose review: Decodes the sprite dimensions, palette and frame data into the shared sprite buffers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.b(B)Ldb;",
+      "originalName": "b",
+      "to": "getLoginMethod",
+      "evidence": "Source-purpose review: Returns the standard username login method marker.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.b(I)V",
+      "originalName": "b",
+      "to": "restartLoginWithSavedCredentials",
+      "evidence": "Source-purpose review: Restarts the account dialog using the previously saved identifier and password.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.c(B)[I",
+      "originalName": "c",
+      "to": "allocateProgressSectionArray",
+      "evidence": "Source-purpose review: Allocates the fixed eight-slot buffer used for the progress sections.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ll.a(ILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "printDecodedErrorMessage",
+      "evidence": "Source-purpose review: Decodes URL-escaped line breaks before printing the client error.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ll.b(B)Ldb;",
+      "originalName": "b",
+      "to": "getLoginMethod",
+      "evidence": "Source-purpose review: Returns the method marker for the alternate username credentials.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ll.d(B)V",
+      "originalName": "d",
+      "to": "clearAlternateLoginStatics",
+      "evidence": "Source-purpose review: Drops the retained login method and temporary byte arrays.",
       "confidence": "reviewed"
     },
     {
@@ -10643,10 +10993,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:u.a(IB)I",
+      "originalName": "a",
+      "to": "sampleFixedPointSine",
+      "evidence": "Source-purpose review: Samples the angle table and mirrors the lookup by quadrant.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:u.a(Ljava/lang/String;ZLjava/lang/String;)Z",
+      "originalName": "a",
+      "to": "passesPasswordRestrictions",
+      "evidence": "Source-purpose review: Checks the candidate against length, repeated-character and account text rules.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:u.a(Ljava/lang/String;ZZ)I",
+      "originalName": "a",
+      "to": "measureMenuTextWidth",
+      "evidence": "Source-purpose review: Measures the string using the chosen menu font.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:u.a(Lod;B)V",
+      "originalName": "a",
+      "to": "writeClientRandomSeed",
+      "evidence": "Source-purpose review: Writes the cached 24-byte client seed to the outgoing buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:u.a(Lod;I)V",
+      "originalName": "a",
+      "to": "writeCredentials",
+      "evidence": "Source-purpose review: Defines how the implementation writes its credentials into the login buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:u.a(Lvj;II)Lig;",
       "originalName": "a",
       "to": "loadMusicPatch",
       "evidence": "Source-purpose review: Loads a patch from the instrument archive and constructs it from the returned binary record.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:u.b(B)Ldb;",
+      "originalName": "b",
+      "to": "getLoginMethod",
+      "evidence": "Source-purpose review: Defines which login method selector accompanies these credentials.",
       "confidence": "reviewed"
     },
     {
@@ -10727,10 +11119,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ug.a(IB)V",
+      "originalName": "a",
+      "to": "setMidiMasterVolume",
+      "evidence": "Source-purpose review: Stores the master volume multiplier used when computing per-note volume.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ug.a(IBI)V",
       "originalName": "a",
       "to": "setChannelGain",
       "evidence": "Source-purpose review: Sets the extra voice gain for one MIDI channel, or for every channel when the index is negative.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.a(IC)Z",
+      "originalName": "a",
+      "to": "isAsciiLetter",
+      "evidence": "Source-purpose review: Checks for a character in either ASCII letter range.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.a(II)V",
+      "originalName": "a",
+      "to": "resetChannelControllers",
+      "evidence": "Source-purpose review: Restores the MIDI controller defaults for the given channel or for every channel.",
       "confidence": "reviewed"
     },
     {
@@ -10748,6 +11161,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ug.a(II[Lnh;I)V",
+      "originalName": "a",
+      "to": "setMenuFrameStyle",
+      "evidence": "Source-purpose review: Installs the shared menu frame sprites and their layout dimensions.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ug.a(ILcc;)Z",
       "originalName": "a",
       "to": "isVoiceInactive",
@@ -10759,6 +11179,13 @@
       "originalName": "a",
       "to": "prepareTrackSamples",
       "evidence": "Source-purpose review: Builds the track patch-usage table and walks its instruments to cache samples within the supplied budget.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.a(IZ)V",
+      "originalName": "a",
+      "to": "releaseAllNotes",
+      "evidence": "Source-purpose review: Releases all mapped notes on the requested channel or across every channel.",
       "confidence": "reviewed"
     },
     {
@@ -10787,6 +11214,13 @@
       "originalName": "a",
       "to": "applySampleOffset",
       "evidence": "Source-purpose review: Converts a channel’s sample offset to a fixed-point position and reflects it when a looping sample crosses its endpoint.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.a(Ljava/lang/String;I)Lvc;",
+      "originalName": "a",
+      "to": "createEmailAvailabilityQuery",
+      "evidence": "Source-purpose review: Creates a fresh email address validation request.",
       "confidence": "reviewed"
     },
     {
@@ -10832,6 +11266,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ug.b(IB)V",
+      "originalName": "b",
+      "to": "stopAllVoices",
+      "evidence": "Source-purpose review: Fades, detaches and unlinks every active voice on the selected channel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.b(II)V",
+      "originalName": "b",
+      "to": "resetChannelRetriggerPhases",
+      "evidence": "Source-purpose review: Zeros the retrigger phase on active notes for the selected MIDI channel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ug.b(III)V",
       "originalName": "b",
       "to": "setRetriggerRate",
@@ -10864,6 +11312,20 @@
       "originalName": "c",
       "to": "nextChildStream",
       "evidence": "Continue enumeration of immediate child PCM streams using the original cursor/voice traversal or paired-stream state. Preserve next-link read order,sentinel/null tests,skipped voice states,all global/guard paths and exceptional behavior. Complete original-body SHA256 8e3206f68e80879d581c5df2e63d30570ceaacfa4de14fa89bafaf5b71237483. Naming only. Complete original owning/supporting bodies,compiler-bound fields/calls,root constructor/wrapper and selected override families source-reviewed. Preserve all JVM argument widths and domains,operators/constants/diagnostic literals,int overflow,FP/cast order,shared aliases,partial mutations,allocation/call/exception ordering,visibility/modifiers and native/override bindings. No fields,parameters,locals,method bodies or intentional native/class-name-literal edits. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.c(B)[Lsa;",
+      "originalName": "c",
+      "to": "listQuickChatParameterTypes",
+      "evidence": "Source-purpose review: Returns the supported parameter descriptors used to decode dynamic phrases.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.c(II)V",
+      "originalName": "c",
+      "to": "releaseUnheldPortamentoNotes",
+      "evidence": "Source-purpose review: Releases notes on the selected portamento channel when they are no longer mapped to a key.",
       "confidence": "reviewed"
     },
     {
@@ -10913,6 +11375,13 @@
       "originalName": "e",
       "to": "setPitchWheel",
       "evidence": "Source-purpose review: Stores the pitch wheel value assembled from the two MIDI data bytes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.f(I)I",
+      "originalName": "f",
+      "to": "getAccountCreationAge",
+      "evidence": "Source-purpose review: Returns the age received from the account creation form.",
       "confidence": "reviewed"
     },
     {
@@ -11168,10 +11637,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vc.a(B)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getEmailAddress",
+      "evidence": "Source-purpose review: Returns the address submitted for the lookup.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vc.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 7 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 a62640af2c86e19b5e7ef9757efe21de3a09671f910b7055e81a5146a67e2f06.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vc.a(Z)Z",
+      "originalName": "a",
+      "to": "isAvailabilityCheckComplete",
+      "evidence": "Source-purpose review: Returns the completion flag for the active query.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vc.a(ZI)V",
+      "originalName": "a",
+      "to": "completeAvailabilityCheck",
+      "evidence": "Source-purpose review: Records that the query completed and saves its result.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vc.b(I)Z",
+      "originalName": "b",
+      "to": "isEmailAvailable",
+      "evidence": "Source-purpose review: Returns the saved availability result for the queried address.",
       "confidence": "reviewed"
     },
     {
@@ -12241,7 +12738,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-drphlogistonsavestheearth-rules.mjs": "cdff48475b3699f7d2746754f9b5638184e39f503c7e52e9a27ce61ac7f4e854",
-      "drphlogistonsavestheearth-names.json": "47ccc755cdc596a683d8c9e7404a1295eead954508613da3ecdbc8b65f651201",
+      "drphlogistonsavestheearth-names.json": "e377a455ff3b008a63abb9c970629950cd9168308424e00505a2434a63c59ef2",
       "reproduce-drphlogistonsavestheearth.mjs": "4eb61234c8f693a5901143e23655851f6692c61799a49e6912b51d62f66d5dfb",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
