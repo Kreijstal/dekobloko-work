@@ -1254,6 +1254,36 @@
       "gk",
       "RgbSpriteFrameLoader",
       "Loads the sprite sheet from its archive IDs and builds the RGB or ARGB frame array used by named UI resources."
+    ],
+    [
+      "cb",
+      "ArchiveFileKeyRequest",
+      "Stores the identifiers of a pending archive key request and receives the four-int key used to open the level file."
+    ],
+    [
+      "pd",
+      "ArchiveConnectionProgress",
+      "Keeps the phase of the archive update handshake and supplies the archive key request packet writer."
+    ],
+    [
+      "pg",
+      "ArchiveConnectionSupport",
+      "Supplies the archive handshake failure handler and a wrapper that polls required archive groups."
+    ],
+    [
+      "nn",
+      "ArchiveClientState",
+      "Holds the shared archive transport installed alongside the archive source manager and consulted by the handshake loop."
+    ],
+    [
+      "wa",
+      "OutgoingPacketState",
+      "Holds the buffer used by the session packet writers and outgoing socket flush."
+    ],
+    [
+      "pm",
+      "ReflectionCheckRequest",
+      "Stores the pending check ID and per-operation field and method requests and results."
     ]
   ],
   "methods": [
@@ -14409,6 +14439,209 @@
       "(ILla;Ljava/lang/String;Ljava/lang/String;)[Lt;",
       "loadRgbOrArgbSpriteFramesByName",
       "Source-purpose review: Resolves group and file names and loads their RGB or ARGB frames."
+    ],
+    [
+      "fa",
+      "a",
+      "(IIII)Lcb;",
+      "queueArchiveFileKeyRequest",
+      "Source-purpose review: Stores the identifiers, adds the request to the outstanding deque and writes its packet."
+    ],
+    [
+      "pd",
+      "a",
+      "(Lcb;ZI)V",
+      "sendArchiveFileKeyRequest",
+      "Source-purpose review: Writes the requested file selector and group value into the outbound packet buffer."
+    ],
+    [
+      "pd",
+      "a",
+      "(Z)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the loading label and byte array pool references at shutdown."
+    ],
+    [
+      "uf",
+      "b",
+      "(I)V",
+      "readArchiveFileKeyResponse",
+      "Source-purpose review: Reads the four response integers into the oldest pending request and unlinks it."
+    ],
+    [
+      "kf",
+      "b",
+      "(II)V",
+      "resendArchiveFileKeyRequests",
+      "Source-purpose review: Traverses outstanding archive key requests and writes them again after reconnecting."
+    ],
+    [
+      "df",
+      "a",
+      "(B[I)V",
+      "setCipherSeed",
+      "Source-purpose review: Initializes the packet cipher using the caller-provided seed array."
+    ],
+    [
+      "df",
+      "f",
+      "(II)V",
+      "writeCipheredOpcode",
+      "Source-purpose review: Writes one opcode byte with the next cipher value applied."
+    ],
+    [
+      "df",
+      "a",
+      "(Z)I",
+      "readCipheredOpcode",
+      "Source-purpose review: Reads and descrambles one opcode byte, returning it as an unsigned value."
+    ],
+    [
+      "df",
+      "b",
+      "(II[BI)V",
+      "readCipheredBytes",
+      "Source-purpose review: Copies the requested number of decoded bytes into the target slice."
+    ],
+    [
+      "df",
+      "j",
+      "(B)V",
+      "beginBitAccess",
+      "Source-purpose review: Converts the current byte cursor to the bit cursor used by bit reads."
+    ],
+    [
+      "df",
+      "e",
+      "(II)I",
+      "readBits",
+      "Source-purpose review: Reads a bit field across any intersected bytes and advances the bit cursor."
+    ],
+    [
+      "df",
+      "a",
+      "(Ldf;I)Z",
+      "readBooleanBit",
+      "Source-purpose review: Reads one bit from the supplied buffer and converts it to a boolean."
+    ],
+    [
+      "df",
+      "j",
+      "(I)V",
+      "endBitAccess",
+      "Source-purpose review: Resumes byte-mode reading at the first byte following the consumed bits."
+    ],
+    [
+      "op",
+      "a",
+      "(BLfj;Ljava/math/BigInteger;Ljava/math/BigInteger;I[BI)V",
+      "writeHybridEncryptedPayload",
+      "Source-purpose review: Wraps the existing encrypted request body and its RSA-encrypted envelope into the destination packet."
+    ],
+    [
+      "jd",
+      "a",
+      "(BI)V",
+      "flushOutgoingClientPackets",
+      "Source-purpose review: Sends buffered packets to the connected socket and emits a keepalive when the buffer has been idle."
+    ],
+    [
+      "jd",
+      "g",
+      "(B)Z",
+      "isReflectionCheckReady",
+      "Source-purpose review: Checks whether the oldest queued reflection check has completed all its asynchronous lookups."
+    ],
+    [
+      "q",
+      "a",
+      "(IIILfj;I)V",
+      "writeUpdateHandshakeHeader",
+      "Source-purpose review: Writes the common header fields that precede the service-specific connection request."
+    ],
+    [
+      "hm",
+      "c",
+      "(I)I",
+      "pollArchiveConnection",
+      "Source-purpose review: Advances the archive transport’s socket request, handshake, timeout, and handoff to the archive client."
+    ],
+    [
+      "pg",
+      "a",
+      "(IB)I",
+      "recordArchiveConnectionFailure",
+      "Source-purpose review: Resets the failed handshake, rotates the configured ports, records the error state, and increments the failure count."
+    ],
+    [
+      "pg",
+      "a",
+      "(ZLla;)Z",
+      "isArchiveFullyAvailable",
+      "Source-purpose review: Checks whether all archive groups can be loaded when the caller requests the check."
+    ],
+    [
+      "pg",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the class-owned shared text reference as part of teardown."
+    ],
+    [
+      "mo",
+      "a",
+      "(IZ)Z",
+      "pollLobbySocketConnection",
+      "Source-purpose review: Polls the pending lobby connection and installs the socket wrapper and packet cursors after a successful opening."
+    ],
+    [
+      "il",
+      "a",
+      "(Ljava/lang/String;Lla;Ljava/lang/String;B)Ljava/lang/String;",
+      "formatArchiveLoadingProgress",
+      "Source-purpose review: Uses the waiting message before loading begins and formats the archive percentage once progress is available."
+    ],
+    [
+      "ro",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getStartupLoadingStatus",
+      "Source-purpose review: Returns the waiting or percentage label for the active archive and UI loading stage."
+    ],
+    [
+      "nn",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/Throwable;I)V",
+      "reportClientError",
+      "Source-purpose review: Logs the formatted error and sends it through the existing applet client-error endpoint when available."
+    ],
+    [
+      "nn",
+      "b",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears references to the archive client and other retained resources on shutdown."
+    ],
+    [
+      "eb",
+      "a",
+      "(I)V",
+      "returnToLoginScreen",
+      "Source-purpose review: Opens the login screen and resets the game display mode."
+    ],
+    [
+      "cb",
+      "a",
+      "(ZI)V",
+      "showLoginScreen",
+      "Source-purpose review: Opens the login form through the shared dialog builder with no error message."
+    ],
+    [
+      "wa",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the outgoing packet buffer and the shared message string."
     ]
   ],
   "fields": [

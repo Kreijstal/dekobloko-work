@@ -521,6 +521,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:cb",
+      "originalName": "cb",
+      "to": "ArchiveFileKeyRequest",
+      "evidence": "Stores the identifiers of a pending archive key request and receives the four-int key used to open the level file.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ce",
       "originalName": "ce",
       "to": "AccountConnectionPhase",
@@ -1627,6 +1634,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:nn",
+      "originalName": "nn",
+      "to": "ArchiveClientState",
+      "evidence": "Holds the shared archive transport installed alongside the archive source manager and consulted by the handshake loop.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:no",
       "originalName": "no",
       "to": "BufferedSocket",
@@ -1711,6 +1725,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:pd",
+      "originalName": "pd",
+      "to": "ArchiveConnectionProgress",
+      "evidence": "Keeps the phase of the archive update handshake and supplies the archive key request packet writer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:pe",
       "originalName": "pe",
       "to": "LoginPanel",
@@ -1722,6 +1743,13 @@
       "originalName": "pf",
       "to": "PolygonShadowCaster",
       "evidence": "Builds a shadow volume from the polygon plane and its edge planes and rasterizes their intersection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:pg",
+      "originalName": "pg",
+      "to": "ArchiveConnectionSupport",
+      "evidence": "Supplies the archive handshake failure handler and a wrapper that polls required archive groups.",
       "confidence": "reviewed"
     },
     {
@@ -1757,6 +1785,13 @@
       "originalName": "pl",
       "to": "ColorToGrayscaleTextureOperation",
       "evidence": "Averages the three source channels into one monochrome output row.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:pm",
+      "originalName": "pm",
+      "to": "ReflectionCheckRequest",
+      "evidence": "Stores the pending check ID and per-operation field and method requests and results.",
       "confidence": "reviewed"
     },
     {
@@ -2352,6 +2387,13 @@
       "originalName": "vp",
       "to": "NameSuggestionsPanel",
       "evidence": "Holds the normalized suggested names and their buttons. It forwards a selected suggestion or a request for more suggestions to the form that owns the panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wa",
+      "originalName": "wa",
+      "to": "OutgoingPacketState",
+      "evidence": "Holds the buffer used by the session packet writers and outgoing socket flush.",
       "confidence": "reviewed"
     },
     {
@@ -4147,6 +4189,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cb.a(ZI)V",
+      "originalName": "a",
+      "to": "showLoginScreen",
+      "evidence": "Source-purpose review: Opens the login form through the shared dialog builder with no error message.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cc.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -4679,10 +4728,66 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:df.a(B[I)V",
+      "originalName": "a",
+      "to": "setCipherSeed",
+      "evidence": "Source-purpose review: Initializes the packet cipher using the caller-provided seed array.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:df.a(I[D)V",
       "originalName": "a",
       "to": "clampAngularSpeed",
       "evidence": "Source-purpose review: Limits the angular velocity magnitude by uniformly scaling the three angular components.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.a(Ldf;I)Z",
+      "originalName": "a",
+      "to": "readBooleanBit",
+      "evidence": "Source-purpose review: Reads one bit from the supplied buffer and converts it to a boolean.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.a(Z)I",
+      "originalName": "a",
+      "to": "readCipheredOpcode",
+      "evidence": "Source-purpose review: Reads and descrambles one opcode byte, returning it as an unsigned value.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.b(II[BI)V",
+      "originalName": "b",
+      "to": "readCipheredBytes",
+      "evidence": "Source-purpose review: Copies the requested number of decoded bytes into the target slice.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.e(II)I",
+      "originalName": "e",
+      "to": "readBits",
+      "evidence": "Source-purpose review: Reads a bit field across any intersected bytes and advances the bit cursor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.f(II)V",
+      "originalName": "f",
+      "to": "writeCipheredOpcode",
+      "evidence": "Source-purpose review: Writes one opcode byte with the next cipher value applied.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.j(B)V",
+      "originalName": "j",
+      "to": "beginBitAccess",
+      "evidence": "Source-purpose review: Converts the current byte cursor to the bit cursor used by bit reads.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.j(I)V",
+      "originalName": "j",
+      "to": "endBitAccess",
+      "evidence": "Source-purpose review: Resumes byte-mode reading at the first byte following the consumed bits.",
       "confidence": "reviewed"
     },
     {
@@ -4963,6 +5068,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a(I)V",
+      "originalName": "a",
+      "to": "returnToLoginScreen",
+      "evidence": "Source-purpose review: Opens the login screen and resets the game display mode.",
       "confidence": "reviewed"
     },
     {
@@ -5544,6 +5656,13 @@
       "originalName": "a",
       "to": "resolveLauncherCacheFile",
       "evidence": "Source-purpose review: Resolves the supplied cache namespace and filename through the existing launcher redirect hook.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fa.a(IIII)Lcb;",
+      "originalName": "a",
+      "to": "queueArchiveFileKeyRequest",
+      "evidence": "Source-purpose review: Stores the identifiers, adds the request to the outstanding deque and writes its packet.",
       "confidence": "reviewed"
     },
     {
@@ -7220,6 +7339,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hm.c(I)I",
+      "originalName": "c",
+      "to": "pollArchiveConnection",
+      "evidence": "Source-purpose review: Advances the archive transport’s socket request, handshake, timeout, and handoff to the archive client.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hm.d(I)V",
       "originalName": "d",
       "to": "buildGradientLookup",
@@ -7724,6 +7850,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:il.a(Ljava/lang/String;Lla;Ljava/lang/String;B)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatArchiveLoadingProgress",
+      "evidence": "Source-purpose review: Uses the waiting message before loading begins and formats the archive percentage once progress is available.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:il.e(I)V",
       "originalName": "e",
       "to": "invalidateCheckedName",
@@ -7934,10 +8067,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jd.a(BI)V",
+      "originalName": "a",
+      "to": "flushOutgoingClientPackets",
+      "evidence": "Source-purpose review: Sends buffered packets to the connected socket and emits a keepalive when the buffer has been idle.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jd.a(IIIBLgm;I)V",
       "originalName": "a",
       "to": "pointerReleased",
       "evidence": "Source-purpose review: Handles the release of a previously pressed pointer button and forwards release information to a widget listener when present.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.g(B)Z",
+      "originalName": "g",
+      "to": "isReflectionCheckReady",
+      "evidence": "Source-purpose review: Checks whether the oldest queued reflection check has completed all its asynchronous lookups.",
       "confidence": "reviewed"
     },
     {
@@ -8470,6 +8617,13 @@
       "originalName": "a",
       "to": "replaceCharacter",
       "evidence": "Source-purpose review: Replaces every occurrence of the supplied character with the replacement text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kf.b(II)V",
+      "originalName": "b",
+      "to": "resendArchiveFileKeyRequests",
+      "evidence": "Source-purpose review: Traverses outstanding archive key requests and writes them again after reconnecting.",
       "confidence": "reviewed"
     },
     {
@@ -10083,6 +10237,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mo.a(IZ)Z",
+      "originalName": "a",
+      "to": "pollLobbySocketConnection",
+      "evidence": "Source-purpose review: Polls the pending lobby connection and installs the socket wrapper and packet cursors after a successful opening.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mo.a(Lfj;II)V",
       "originalName": "a",
       "to": "decodeParameter",
@@ -10720,10 +10881,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nn.a(Ljava/lang/String;Ljava/lang/Throwable;I)V",
+      "originalName": "a",
+      "to": "reportClientError",
+      "evidence": "Source-purpose review: Logs the formatted error and sends it through the existing applet client-error endpoint when available.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nn.a([[IB)V",
       "originalName": "a",
       "to": "bindShapeRasterTarget",
       "evidence": "Source-purpose review: Sets the destination row array for drawing procedural vector shapes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nn.b(I)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears references to the archive client and other retained resources on shutdown.",
       "confidence": "reviewed"
     },
     {
@@ -11126,6 +11301,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:op.a(BLfj;Ljava/math/BigInteger;Ljava/math/BigInteger;I[BI)V",
+      "originalName": "a",
+      "to": "writeHybridEncryptedPayload",
+      "evidence": "Source-purpose review: Wraps the existing encrypted request body and its RSA-encrypted envelope into the destination packet.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:op.a(I)Z",
       "originalName": "a",
       "to": "isTextureSize64",
@@ -11406,6 +11588,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pd.a(Lcb;ZI)V",
+      "originalName": "a",
+      "to": "sendArchiveFileKeyRequest",
+      "evidence": "Source-purpose review: Writes the requested file selector and group value into the outbound packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pd.a(Z)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the loading label and byte array pool references at shutdown.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pe.a(B)V",
       "originalName": "a",
       "to": "submitLogin",
@@ -11546,6 +11742,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pg.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the class-owned shared text reference as part of teardown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pg.a(IB)I",
+      "originalName": "a",
+      "to": "recordArchiveConnectionFailure",
+      "evidence": "Source-purpose review: Resets the failed handshake, rotates the configured ports, records the error state, and increments the failure count.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pg.a(ILjava/lang/String;I)Ldn;",
       "originalName": "a",
       "to": "createAccountErrorResult",
@@ -11557,6 +11767,13 @@
       "originalName": "a",
       "to": "rewriteAppletUrlContext",
       "evidence": "Source-purpose review: Rewrites the language and application context segments of an applet URL before resolving the rewritten path.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pg.a(ZLla;)Z",
+      "originalName": "a",
+      "to": "isArchiveFullyAvailable",
+      "evidence": "Source-purpose review: Checks whether all archive groups can be loaded when the caller requests the check.",
       "confidence": "reviewed"
     },
     {
@@ -12012,6 +12229,13 @@
       "originalName": "a",
       "to": "exitFullscreen",
       "evidence": "Complete wrapper and called Frame-release body reviewed. Frame helper(-119,Frame,manager) precedes int!=159 focusGained(null). Preserve every original argument domain,width,allocation/alias,guard,field write,callback,loop,exception context and evaluation order. Identifier-only rename.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:q.a(IIILfj;I)V",
+      "originalName": "a",
+      "to": "writeUpdateHandshakeHeader",
+      "evidence": "Source-purpose review: Writes the common header fields that precede the service-specific connection request.",
       "confidence": "reviewed"
     },
     {
@@ -12782,6 +13006,13 @@
       "originalName": "a",
       "to": "decodeParameter",
       "evidence": "Source-purpose review: Receives the packet buffer and tagged parameter index from the texture operation decoder. Resamples an archive sprite to the requested texture dimensions and unpacks its color channels.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.b(I)Ljava/lang/String;",
+      "originalName": "b",
+      "to": "getStartupLoadingStatus",
+      "evidence": "Source-purpose review: Returns the waiting or percentage label for the active archive and UI loading stage.",
       "confidence": "reviewed"
     },
     {
@@ -14738,6 +14969,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:uf.b(I)V",
+      "originalName": "b",
+      "to": "readArchiveFileKeyResponse",
+      "evidence": "Source-purpose review: Reads the four response integers into the oldest pending request and unlinks it.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:uf.b(III)V",
       "originalName": "b",
       "to": "drawPanel",
@@ -15690,6 +15928,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wa.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the outgoing packet buffer and the shared message string.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wa.a(ZLfj;)Lcp;",
       "originalName": "a",
       "to": "readScaledCubicCurve",
@@ -16259,7 +16504,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "c354f98ec8113223a0b56b6d494cebc4a0dfae44066e273e4c521a4bb074bffe",
+      "torquing-names.json": "a741d8895ddd7c300ebe3a0161c5ff20bfc2548ad727bb02cc3f15d34265fd82",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
