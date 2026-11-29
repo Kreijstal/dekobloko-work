@@ -914,6 +914,46 @@
       "sk",
       "MarkerScaleStyle",
       "Draws each marker at its proportional position and labels the scale."
+    ],
+    [
+      "oe",
+      "QuickChatPhraseRepository",
+      "Loads quick-chat phrases from local and global archives and caches the decoded results."
+    ],
+    [
+      "dc",
+      "ChatMessage",
+      "Carries the sender, message text and metadata used to filter and display chat."
+    ],
+    [
+      "kf",
+      "LoginMethodPreference",
+      "Wraps a login method string that can be matched against the saved preference."
+    ],
+    [
+      "gd",
+      "AccountIdentifier",
+      "Holds account text and the flag controlling how the account service interprets it."
+    ],
+    [
+      "ji",
+      "ServiceLookupRequest",
+      "Represents the queued request whose selector and key are written to the account service."
+    ],
+    [
+      "jh",
+      "CampaignDataRequest",
+      "Stores whether the requested campaign save data arrived and the returned bytes."
+    ],
+    [
+      "lf",
+      "KeyboardState",
+      "Holds the input key mapping and the most recent key code read by the client."
+    ],
+    [
+      "qb",
+      "CampaignSaveQueue",
+      "Holds the pending campaign save requests and supplies the queue to the response handler."
     ]
   ],
   "methods": [
@@ -13145,6 +13185,328 @@
       "(Z)V",
       "initializePunctuationKeyMappings",
       "Source-purpose review: Installs the client key codes for punctuation keys."
+    ],
+    [
+      "ab",
+      "b",
+      "(I)I",
+      "getAccountRequestParameter",
+      "Source-purpose review: Returns the stored numeric parameter for the current account request."
+    ],
+    [
+      "ab",
+      "c",
+      "(I)Ljava/lang/String;",
+      "readGamePacketString",
+      "Source-purpose review: Reads the next string from the current incoming packet buffer."
+    ],
+    [
+      "ab",
+      "a",
+      "(B)V",
+      "clearMouseListenerReference",
+      "Source-purpose review: Clears the shared mouse listener reference while holding its lock."
+    ],
+    [
+      "ag",
+      "a",
+      "(I)V",
+      "openSavedAccountLogin",
+      "Source-purpose review: Switches the account flow to saved credentials and replaces the active dialogs with the account login."
+    ],
+    [
+      "ea",
+      "a",
+      "(I)Z",
+      "canUseAdaptiveSize",
+      "Source-purpose review: Checks whether the browser integration is present and allows adaptive sizing."
+    ],
+    [
+      "ea",
+      "a",
+      "(Ljava/math/BigInteger;Ldh;ILjava/math/BigInteger;Ldh;)V",
+      "writeEncryptedCredentialPayload",
+      "Source-purpose review: Passes the populated credentials buffer to the encryption writer."
+    ],
+    [
+      "ea",
+      "a",
+      "(B)V",
+      "resetFrameTimingHistory",
+      "Source-purpose review: Resets the frame clock and clears the timing sample arrays."
+    ],
+    [
+      "gd",
+      "a",
+      "(I)Ljava/lang/String;",
+      "getIdentifierText",
+      "Source-purpose review: Returns the supplied account identifier string."
+    ],
+    [
+      "gd",
+      "c",
+      "(I)Z",
+      "useAlternateIdentifierMode",
+      "Source-purpose review: Returns the identifier mode flag used to choose its encoding in the request."
+    ],
+    [
+      "gf",
+      "g",
+      "(B)V",
+      "handleOpenBrowserPagePacket",
+      "Source-purpose review: Reads the browser target flag and page text and forwards them to the applet browser bridge."
+    ],
+    [
+      "ia",
+      "e",
+      "(B)V",
+      "settleClientDialogs",
+      "Source-purpose review: Finishes open dialog transitions and resets the input state."
+    ],
+    [
+      "ia",
+      "a",
+      "(ILdh;BLjava/math/BigInteger;Ljava/math/BigInteger;I[B)V",
+      "writeEncryptedCredentialBlock",
+      "Source-purpose review: Writes the encrypted credential block for the existing account protocol."
+    ],
+    [
+      "ia",
+      "a",
+      "(ILcc;I)V",
+      "writeCampaignSaveRequest",
+      "Source-purpose review: Writes the campaign save payload and packet framing to the game connection buffer."
+    ],
+    [
+      "ia",
+      "f",
+      "(B)V",
+      "clearClientPacketStatics",
+      "Source-purpose review: Clears the static packet support references."
+    ],
+    [
+      "jh",
+      "d",
+      "(B)V",
+      "clearCampaignRequestStatics",
+      "Source-purpose review: Clears the shared text and sprite references held on the campaign request class."
+    ],
+    [
+      "jh",
+      "c",
+      "(B)V",
+      "resumeAccountCreation",
+      "Source-purpose review: Reopens the account creation progress flow using the staged credentials."
+    ],
+    [
+      "jh",
+      "b",
+      "(II)V",
+      "resendPendingProgressRequests",
+      "Source-purpose review: Reissues each request in the two pending progress lookup queues."
+    ],
+    [
+      "jh",
+      "a",
+      "(BLjava/lang/String;)Loa;",
+      "validateEmailLocalPart",
+      "Source-purpose review: Validates the email address local part and returns a result for invalid length or character usage."
+    ],
+    [
+      "ji",
+      "a",
+      "(IIIILjava/lang/String;BI)I",
+      "drawWrappedGameText",
+      "Source-purpose review: Draws a wrapped paragraph in the game font and returns the number of lines."
+    ],
+    [
+      "ji",
+      "a",
+      "(BLq;Lq;)Z",
+      "sortsAfterContact",
+      "Source-purpose review: Compares two contacts for insertion based on their list priority and presence."
+    ],
+    [
+      "ji",
+      "a",
+      "(IZIZILjava/lang/String;JLhe;IIIIII)V",
+      "initializeGameConnectionState",
+      "Source-purpose review: Allocates the packet buffers and initializes connection settings from the applet configuration."
+    ],
+    [
+      "ji",
+      "a",
+      "(ILjava/lang/String;ZLjava/lang/String;)Lnb;",
+      "createLoginCredentialsFromText",
+      "Source-purpose review: Chooses the textual or numeric account identifier before constructing the credentials."
+    ],
+    [
+      "kf",
+      "a",
+      "(BLjava/lang/String;)Z",
+      "matchesLoginMethod",
+      "Source-purpose review: Checks whether the supplied preference string matches this login method."
+    ],
+    [
+      "kf",
+      "a",
+      "(Z)Z",
+      "isAccountNameValidationPending",
+      "Source-purpose review: Reports whether the current account identifier text is waiting for its validation result."
+    ],
+    [
+      "kj",
+      "a",
+      "(B)V",
+      "handleConnectionResultDialog",
+      "Source-purpose review: Updates the account screen and prepares the appropriate post-login message."
+    ],
+    [
+      "kk",
+      "a",
+      "(III)I",
+      "findMembershipButtonAt",
+      "Source-purpose review: Hit-tests the membership panel button sprites at the supplied screen coordinates."
+    ],
+    [
+      "kk",
+      "a",
+      "(II)V",
+      "configureMenuAnimationProgress",
+      "Source-purpose review: Sets the menu animation’s fixed-point rate and timing values."
+    ],
+    [
+      "me",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "matchesLocalDisplayName",
+      "Source-purpose review: Checks whether the formatted name belongs to the current player."
+    ],
+    [
+      "mm",
+      "a",
+      "(CI)Ljava/lang/String;",
+      "characterToString",
+      "Source-purpose review: Returns a one-character string used when formatting recruit initials."
+    ],
+    [
+      "nc",
+      "a",
+      "(ILjava/lang/String;C)[Ljava/lang/String;",
+      "splitOnCharacter",
+      "Source-purpose review: Splits the input string around the supplied delimiter."
+    ],
+    [
+      "nc",
+      "b",
+      "(I)V",
+      "resetOfflineLoginStage",
+      "Source-purpose review: Reopens the offline sign-in flow and resets its stage."
+    ],
+    [
+      "nc",
+      "a",
+      "(Lji;II)V",
+      "writeServiceLookupRequest",
+      "Source-purpose review: Writes the lookup selector and key from the queued request."
+    ],
+    [
+      "oe",
+      "a",
+      "(ZI)Lmb;",
+      "getQuickChatPhrase",
+      "Source-purpose review: Returns the cached phrase or decodes it from the appropriate local or global archive."
+    ],
+    [
+      "oe",
+      "a",
+      "(I)V",
+      "showRegistrationForm",
+      "Source-purpose review: Creates the registration form and replaces the current dialog contents."
+    ],
+    [
+      "ok",
+      "a",
+      "(ZI)Ljh;",
+      "queueCampaignDataRequest",
+      "Source-purpose review: Creates the pending campaign request and asks the server for the saved data."
+    ],
+    [
+      "qh",
+      "a",
+      "(Z)Lgd;",
+      "createActiveAccountIdentifier",
+      "Source-purpose review: Wraps the active account name and its current identifier mode."
+    ],
+    [
+      "ra",
+      "c",
+      "(B)Z",
+      "isGameSessionConnected",
+      "Source-purpose review: Checks for the shared socket and an established game session state."
+    ],
+    [
+      "rb",
+      "a",
+      "(IZBI)Z",
+      "rankingRowPrecedes",
+      "Source-purpose review: Compares the specified rows using their recorded score and ranking values."
+    ],
+    [
+      "sa",
+      "a",
+      "(ZILjava/lang/CharSequence;)Z",
+      "isValidDisplayName",
+      "Source-purpose review: Combines the name structure check with validation of every character."
+    ],
+    [
+      "sa",
+      "a",
+      "(II)V",
+      "resendPendingRankingRequests",
+      "Source-purpose review: Reissues every request still queued for a ranking response."
+    ],
+    [
+      "uk",
+      "a",
+      "(Z)V",
+      "handleCampaignSaveResponse",
+      "Source-purpose review: Matches acknowledgements to pending writes and handles the server’s saved campaign bytes."
+    ],
+    [
+      "va",
+      "b",
+      "(I)Z",
+      "isAppletStartupMarkerSet",
+      "Source-purpose review: Reads the startup marker from the current host applet."
+    ],
+    [
+      "vk",
+      "a",
+      "(I)V",
+      "updateAccountDialogInput",
+      "Source-purpose review: Updates the account dialog tree and forwards pending pointer and keyboard input."
+    ],
+    [
+      "o",
+      "a",
+      "(IB)I",
+      "recordArchiveConnectionFailure",
+      "Source-purpose review: Resets the pending archive connect attempt, rotates the endpoint and records the error."
+    ],
+    [
+      "o",
+      "a",
+      "(Z)Z",
+      "isEstablishedAccountConnectionPhase",
+      "Source-purpose review: Recognizes the account connection states accepted by the session’s readiness check."
+    ],
+    [
+      "fl",
+      "a",
+      "(Ljava/lang/String;Z[Ljava/lang/String;I)V",
+      "handleAccountNameResponse",
+      "Source-purpose review: Updates the current account form with the result of the name request and any suggestions."
     ]
   ],
   "fields": [
