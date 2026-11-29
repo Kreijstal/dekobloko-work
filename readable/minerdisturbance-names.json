@@ -1444,6 +1444,106 @@
       "in",
       "ClientTextSupport",
       "Holds the local display name and provides shared text and character conversions."
+    ],
+    [
+      "ae",
+      "ClientConnectionState",
+      "Provides identity values for connection stages and checks if the current stage has a ready socket."
+    ],
+    [
+      "ah",
+      "DialogFadeOutState",
+      "Holds the fade-out stage used when swapping the dialog content."
+    ],
+    [
+      "o",
+      "DialogResizeStage",
+      "Holds the stage used while the dialog resizes for its next content."
+    ],
+    [
+      "gh",
+      "DialogTransitionStage",
+      "Provides identity markers for the fade and resize stages of dialog transitions."
+    ],
+    [
+      "bi",
+      "ClientMetricsRequest",
+      "Holds request parameters for the client metrics reply queue."
+    ],
+    [
+      "dk",
+      "ClientSocketRequestState",
+      "Holds the pending socket task and handles the fixed-size client metrics reply."
+    ],
+    [
+      "jb",
+      "IntegerArrayQuery",
+      "Holds the request selector and destination array for a reply containing packed integer bytes."
+    ],
+    [
+      "il",
+      "ProgressRecordSubmission",
+      "Holds the ID and run values of a pending progress record submission."
+    ],
+    [
+      "ig",
+      "MineProgressSupport",
+      "Checks new achievement flags and writes the progress submission record."
+    ],
+    [
+      "c",
+      "MineResultsProcessor",
+      "Processes ready run results and their achievement flags for the current session."
+    ],
+    [
+      "fn",
+      "DelimitedTextRecord",
+      "Stores the fields for one row parsed from delimited text."
+    ],
+    [
+      "ti",
+      "CheckboxWidget",
+      "Holds a toggleable checkbox value and initializes its widget renderer."
+    ],
+    [
+      "mk",
+      "LabeledCheckboxRenderer",
+      "Draws the checkbox background, check mark, and label using its configured font and colors."
+    ],
+    [
+      "nc",
+      "UnderlinedLinkRenderer",
+      "Draws underlined link text with a focus decoration and configurable alignment."
+    ],
+    [
+      "fi",
+      "MineIntroAndHintSupport",
+      "Loads the startup intro assets and provides the table of mandatory mine hints."
+    ],
+    [
+      "fa",
+      "SessionTransitionSupport",
+      "Prepares dialogs and client state when the session changes."
+    ],
+    [
+      "ra",
+      "AccountNameRules",
+      "Provides the account-name character and separator rules and the corresponding validation text."
+    ],
+    [
+      "dl",
+      "ClientNoticeAndMouseSupport",
+      "Processes notice choices and installs the mouse and focus listeners on a component."
+    ],
+    [
+      "qa",
+      "ClientPlatformState",
+      "Holds the platform task dispatcher used by the game and connection setup."
+    ],
+    [
+      "oa",
+      "DefaultTextStyle",
+      "Lazily supplies the default style for text widgets."
     ]
   ],
   "methods": [
@@ -15054,6 +15154,244 @@
       "(ILjava/lang/String;)[B",
       "loadNamedTextResourceBytes",
       "Source-purpose review: Loads a named text entry from the text resource archive."
+    ],
+    [
+      "ae",
+      "a",
+      "(I)Z",
+      "hasReadyGameSocket",
+      "Source-purpose review: Checks whether this state is one of the three states with an active game socket."
+    ],
+    [
+      "dk",
+      "a",
+      "(I)V",
+      "handleClientMetricsReply",
+      "Source-purpose review: Reads the fixed metrics values and removes the pending request from the queue."
+    ],
+    [
+      "kh",
+      "a",
+      "(II)V",
+      "resendClientMetricsRequests",
+      "Source-purpose review: Resends the pending client metrics requests in queue order."
+    ],
+    [
+      "tk",
+      "a",
+      "(Lbi;IB)V",
+      "writeClientMetricsRequest",
+      "Source-purpose review: Writes the pending metrics request using the supplied opcode and selector."
+    ],
+    [
+      "em",
+      "d",
+      "(B)V",
+      "handleProgressRecordReply",
+      "Source-purpose review: Copies a packed integer array reply or removes an acknowledged submission."
+    ],
+    [
+      "gh",
+      "a",
+      "(II)V",
+      "resendProgressRecordRequests",
+      "Source-purpose review: Resends pending progress record submissions and queries."
+    ],
+    [
+      "ig",
+      "a",
+      "(IILil;)V",
+      "writeProgressRecordSubmission",
+      "Source-purpose review: Writes the pending submission fields and finishes the packet length and checksum."
+    ],
+    [
+      "ti",
+      "a",
+      "(Ljb;ZI)V",
+      "writeIntegerArrayQuery",
+      "Source-purpose review: Writes the query selector when the query is enabled."
+    ],
+    [
+      "ig",
+      "b",
+      "(I)V",
+      "clearProgressSupportReferences",
+      "Source-purpose review: Releases the progress-related text and archive references."
+    ],
+    [
+      "il",
+      "e",
+      "(I)Z",
+      "isOutsideMineRun",
+      "Source-purpose review: Reports whether the active game phase differs from the running mine phase."
+    ],
+    [
+      "c",
+      "a",
+      "(B)V",
+      "processMineResultsAndAchievements",
+      "Source-purpose review: Processes the pending run and achievement results, including deferred submissions and flag queries."
+    ],
+    [
+      "fi",
+      "a",
+      "(BLbj;Lhg;I)V",
+      "loadStartupIntroAssets",
+      "Source-purpose review: Loads the intro music and artwork, initializes the logo renderer, and resets the intro frame counter."
+    ],
+    [
+      "fa",
+      "c",
+      "(I)V",
+      "prepareDialogsForSessionTransition",
+      "Source-purpose review: Settles active dialog animations and prepares the client for the session transition."
+    ],
+    [
+      "fa",
+      "a",
+      "(Ljava/lang/String;B)Z",
+      "hasSecondaryContactNamed",
+      "Source-purpose review: Checks the secondary contact list for the supplied name."
+    ],
+    [
+      "ii",
+      "a",
+      "(Lji;Z)Lsa;",
+      "playSoundEffect",
+      "Source-purpose review: Creates a PCM stream for the sample and adds it to the sound effect mixer."
+    ],
+    [
+      "ii",
+      "b",
+      "(B)Ljava/lang/String;",
+      "getAccountPasswordForCurrentFlow",
+      "Source-purpose review: Returns the current credential text for the active account form or login flow."
+    ],
+    [
+      "oa",
+      "a",
+      "(I)Leg;",
+      "getDefaultTextWidgetRenderer",
+      "Source-purpose review: Creates and caches the default text widget renderer if needed."
+    ],
+    [
+      "wm",
+      "a",
+      "(Z)V",
+      "clearShownMineHintFlags",
+      "Source-purpose review: Clears the runtime flag for each hint."
+    ],
+    [
+      "ra",
+      "a",
+      "(IB)V",
+      "suppressRelatedMineHints",
+      "Source-purpose review: Sets the shown flags for hints superseded by the supplied hint."
+    ],
+    [
+      "cl",
+      "q",
+      "(I)V",
+      "requestFullscreenFromMenu",
+      "Source-purpose review: Requests fullscreen using the current mouse idle timing."
+    ],
+    [
+      "mk",
+      "b",
+      "(I)I",
+      "getKeyboardTickCount",
+      "Source-purpose review: Returns the keyboard update tick counter used by the menu input checks."
+    ],
+    [
+      "u",
+      "b",
+      "(I)I",
+      "getTicksSinceMouseInput",
+      "Source-purpose review: Returns the mouse input age used for deciding which pointer state to capture."
+    ],
+    [
+      "qh",
+      "a",
+      "(III)V",
+      "setSavedPointerCoordinates",
+      "Source-purpose review: Stores the adjusted pointer coordinates for the current view."
+    ],
+    [
+      "tk",
+      "b",
+      "(I)Z",
+      "hasOpenDialog",
+      "Source-purpose review: Checks whether the dialog host has a top-level dialog."
+    ],
+    [
+      "g",
+      "a",
+      "(ZIZ)V",
+      "drawDialogBackdrop",
+      "Source-purpose review: Either darkens the current view for the dialog or clears the raster and draws the dialog layers."
+    ],
+    [
+      "g",
+      "a",
+      "(I)Z",
+      "hasNoSeenHintsInCurrentGroup",
+      "Source-purpose review: Checks whether none of the flagged hints for the selected mine have been seen."
+    ],
+    [
+      "od",
+      "e",
+      "(Z)Z",
+      "shouldShowAccountDialog",
+      "Source-purpose review: Checks the guest and dialog flags before the client shows the account dialog."
+    ],
+    [
+      "t",
+      "a",
+      "(ZLjava/lang/String;I)V",
+      "showLoginProgressDialog",
+      "Source-purpose review: Creates the login progress dialog and adds it to the dialog host."
+    ],
+    [
+      "gd",
+      "b",
+      "(B)Z",
+      "isGameSocketLoggedIn",
+      "Source-purpose review: Checks the current connection state for the logged-in stage."
+    ],
+    [
+      "gd",
+      "a",
+      "(ZILob;)I",
+      "pollAccountMenuActions",
+      "Source-purpose review: Delegates the account menu action poll to the network game client."
+    ],
+    [
+      "cm",
+      "a",
+      "(Z)Z",
+      "hasAppletStartupMarker",
+      "Source-purpose review: Checks the startup marker on the active applet."
+    ],
+    [
+      "id",
+      "a",
+      "(BLjava/lang/String;I)Ljh;",
+      "createProxySocketConnector",
+      "Source-purpose review: Creates the platform socket connector for the supplied host and port."
+    ],
+    [
+      "ri",
+      "a",
+      "(IZII)Z",
+      "isRankingRowBefore",
+      "Source-purpose review: Compares the ranking sort values for two rows."
+    ],
+    [
+      "bl",
+      "a",
+      "(Z)V",
+      "closeArchiveAndCacheServices",
+      "Source-purpose review: Closes archive connections, the cache worker, and the open cache files."
     ]
   ],
   "fields": [
