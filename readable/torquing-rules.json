@@ -388,6 +388,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:am",
+      "originalName": "am",
+      "to": "TextureOperation",
+      "evidence": "Base class for a graph operation with child inputs and a monochrome or color row cache.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:an",
       "originalName": "an",
       "to": "DirectDrawFullscreenManager",
@@ -490,6 +497,13 @@
       "originalName": "ce",
       "to": "AccountConnectionPhase",
       "evidence": "Identity-based markers distinguished by the login socket state machine and packet readiness checks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:cf",
+      "originalName": "cf",
+      "to": "LruNodeCache",
+      "evidence": "Combines a lookup table with an eviction deque and moves each accessed node to the newest end.",
       "confidence": "reviewed"
     },
     {
@@ -843,6 +857,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:gb",
+      "originalName": "gb",
+      "to": "DualNodeDeque",
+      "evidence": "Links and traverses nodes by their secondary links, allowing them to remain in a separate main list or hash table.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:gd",
       "originalName": "gd",
       "to": "AccountRequestState",
@@ -1127,6 +1148,13 @@
       "originalName": "jp",
       "to": "Js5Transport",
       "evidence": "Abstract archive transport with pending and in-flight request queues and two PacketBuffers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ka",
+      "originalName": "ka",
+      "to": "ColorCacheRow",
+      "evidence": "Records the logical color row and the backing slot in the color cache LRU list.",
       "confidence": "reviewed"
     },
     {
@@ -1466,6 +1494,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:om",
+      "originalName": "om",
+      "to": "ColorRowCache",
+      "evidence": "Caches rows of three color channels, using full storage, single-row storage, or least-recently-used replacement according to capacity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:op",
+      "originalName": "op",
+      "to": "CachedTextureProvider",
+      "evidence": "Implements the renderer texture provider with a bounded cache of decoded, renderable textures.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:p",
       "originalName": "p",
       "to": "QuickChatPhrase",
@@ -1669,6 +1711,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:si",
+      "originalName": "si",
+      "to": "ProceduralTextureSource",
+      "evidence": "Provides texture metadata, dependency readiness, and generated pixels to procedural texture operations.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:sj",
       "originalName": "sj",
       "to": "WidgetDragListener",
@@ -1788,6 +1837,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:tp",
+      "originalName": "tp",
+      "to": "MonochromeRowCache",
+      "evidence": "Caches rows of single-channel intensities and exposes whether the requested slot needs to be computed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ub",
       "originalName": "ub",
       "to": "ValidationStatusIcon",
@@ -1830,6 +1886,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ui",
+      "originalName": "ui",
+      "to": "MonochromeCacheRow",
+      "evidence": "Records the logical monochrome row and its allocated backing slot for the monochrome cache.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:uj",
       "originalName": "uj",
       "to": "TextLayout",
@@ -1848,6 +1911,13 @@
       "originalName": "um",
       "to": "MatchingFieldValidator",
       "evidence": "Compares the value with the paired input field and supplies feedback when the values do not match.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:un",
+      "originalName": "un",
+      "to": "TextureMetadata",
+      "evidence": "Holds the texture table attributes consumed by the rasterizer, including size, alpha mode, and representative color.",
       "confidence": "reviewed"
     },
     {
@@ -1942,6 +2012,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:vm",
+      "originalName": "vm",
+      "to": "CachedProceduralTexture",
+      "evidence": "Pairs a graph with cached evaluated pixels and the brightness used to generate them.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:vn",
       "originalName": "vn",
       "to": "BinaryBitmapFont",
@@ -1967,6 +2044,13 @@
       "originalName": "wc",
       "to": "HighscoreSubmission",
       "evidence": "Stores the score values and a locally sequenced submission ID for the outbound score packet.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wd",
+      "originalName": "wd",
+      "to": "ProceduralTextureGraph",
+      "evidence": "Decodes texture operations, connects their input indices, and selects the output operation for evaluation.",
       "confidence": "reviewed"
     },
     {
@@ -2002,6 +2086,13 @@
       "originalName": "wj",
       "to": "AlternateUsernameLoginCredentials",
       "evidence": "Writes the inherited username credentials with the alternate wire credential kind.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wk",
+      "originalName": "wk",
+      "to": "ProceduralTextureArchive",
+      "evidence": "Loads metadata for texture IDs and caches decoded operation graphs used to generate their pixels.",
       "confidence": "reviewed"
     },
     {
@@ -2852,10 +2943,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:am.a(III)V",
+      "originalName": "a",
+      "to": "initializeRowCaches",
+      "evidence": "Source-purpose review: Allocates the color or monochrome row cache with the configured capacity for the output dimensions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.b(III)[I",
+      "originalName": "b",
+      "to": "getMonochromeInputRow",
+      "evidence": "Source-purpose review: Returns a monochrome child row or selects the first channel of a color child row.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:am.c(B)V",
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.c(III)[[I",
+      "originalName": "c",
+      "to": "getColorInputRow",
+      "evidence": "Source-purpose review: Gets a color child row or aliases the monochrome child row into all three channels.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.d(B)V",
+      "originalName": "d",
+      "to": "clearRowCaches",
+      "evidence": "Source-purpose review: Releases the operation row cache according to its output mode.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.e(B)I",
+      "originalName": "e",
+      "to": "getSpriteDependencyId",
+      "evidence": "Source-purpose review: Default for an operation with no required sprite archive entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.f(B)I",
+      "originalName": "f",
+      "to": "getTextureDependencyId",
+      "evidence": "Source-purpose review: Default for an operation with no required dependent texture.",
       "confidence": "reviewed"
     },
     {
@@ -3619,6 +3752,27 @@
       "originalName": "a",
       "to": "isLoginOrSessionPhase",
       "evidence": "Source-purpose review: Matches the login response, account detail and connected session markers accepted by the socket guard.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cf.a(I)V",
+      "originalName": "a",
+      "to": "resetFrameTimingHistory",
+      "evidence": "Source-purpose review: Resets the timing controller and zeroes the draw and update timing histories.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cf.a(JI)Lta;",
+      "originalName": "a",
+      "to": "get",
+      "evidence": "Source-purpose review: Finds the node by key and moves it to the newest end of the queue.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cf.a(JLta;I)V",
+      "originalName": "a",
+      "to": "put",
+      "evidence": "Source-purpose review: Adds the node to the hash table and the recency deque, evicting an older node when at capacity.",
       "confidence": "reviewed"
     },
     {
@@ -5505,6 +5659,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fn.a(ILfj;)Lam;",
+      "originalName": "a",
+      "to": "decodeTextureOperation",
+      "evidence": "Source-purpose review: Creates a texture operation by its type code, reads its cache capacity and tagged parameters, then runs its post-decode hook.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fo.a(BLlg;III)V",
       "originalName": "a",
       "to": "onWidgetActivated",
@@ -5607,6 +5768,41 @@
       "originalName": "a",
       "to": "parseIntInRadix",
       "evidence": "Source-purpose review: Reads a signed integer in the requested radix and throws a format error for invalid digits, missing digits or overflow.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gb.a(B)Lta;",
+      "originalName": "a",
+      "to": "beginForward",
+      "evidence": "Source-purpose review: Returns the first node and establishes the forward iteration cursor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gb.a(BLta;)V",
+      "originalName": "a",
+      "to": "addLast",
+      "evidence": "Source-purpose review: Unlinks the node if needed and inserts it before the sentinel on the secondary list.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gb.a(I)Lta;",
+      "originalName": "a",
+      "to": "pollFirst",
+      "evidence": "Source-purpose review: Returns and unlinks the first node or returns null when the deque is empty.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gb.b(I)I",
+      "originalName": "b",
+      "to": "size",
+      "evidence": "Source-purpose review: Counts entries between the sentinel and its next full traversal.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gb.c(I)Lta;",
+      "originalName": "c",
+      "to": "nextForward",
+      "evidence": "Source-purpose review: Returns the next node in forward iteration and advances the cursor, stopping at the sentinel.",
       "confidence": "reviewed"
     },
     {
@@ -9880,6 +10076,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:od.a(III)V",
+      "originalName": "a",
+      "to": "initializeRowCaches",
+      "evidence": "Source-purpose review: Initializes the row cache and prepares pixels for sampling from the referenced texture.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:od.a(ZILjava/lang/String;Ljava/lang/String;IILjava/lang/String;)I",
       "originalName": "a",
       "to": "pollNewAccountRegistration",
@@ -9891,6 +10094,20 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:od.d(B)V",
+      "originalName": "d",
+      "to": "clearRowCaches",
+      "evidence": "Source-purpose review: Clears the row cache and discards the sampled dependent texture pixels.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:od.f(B)I",
+      "originalName": "f",
+      "to": "getTextureDependencyId",
+      "evidence": "Source-purpose review: Returns the texture ID consumed by the texture sampling operation.",
       "confidence": "reviewed"
     },
     {
@@ -9999,10 +10216,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:om.a(II)[[I",
+      "originalName": "a",
+      "to": "getRow",
+      "evidence": "Source-purpose review: Returns a color row cache slot and records whether it needs evaluating, evicting the oldest slot when full.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:om.a(Z)[[[I",
+      "originalName": "a",
+      "to": "getFullImage",
+      "evidence": "Source-purpose review: Requires full-height allocation, marks all rows present, and returns the color row backing array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:om.b(I)V",
+      "originalName": "b",
+      "to": "clear",
+      "evidence": "Source-purpose review: Releases the color channels, backing arrays, and lookup records.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:on.a(JJ)J",
       "originalName": "a",
       "to": "bitwiseAnd",
       "evidence": "Source-purpose review: Returns the bitwise conjunction of the two primitive operands.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:op.a(BI)Lwd;",
+      "originalName": "a",
+      "to": "getTextureGraph",
+      "evidence": "Source-purpose review: Uses the graph already held by a cached decoded texture.",
       "confidence": "reviewed"
     },
     {
@@ -10031,6 +10276,13 @@
       "originalName": "b",
       "to": "getAverageTextureColor",
       "evidence": "Source-purpose review: Returns the representative HSL colour used when the rasterizer cannot fetch texture pixels.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:op.b(IB)Lvm;",
+      "originalName": "b",
+      "to": "getOrLoadTexture",
+      "evidence": "Source-purpose review: Looks up the cached texture and constructs a wrapper from its archive record on a miss.",
       "confidence": "reviewed"
     },
     {
@@ -10283,6 +10535,13 @@
       "originalName": "a",
       "to": "submitLogin",
       "evidence": "Source-purpose review: Checks the two login fields and forwards their values from the form to the login request.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pe.a(BD)V",
+      "originalName": "a",
+      "to": "updateTextureGammaTable",
+      "evidence": "Source-purpose review: Rebuilds the eight-bit gamma lookup table when the exponent changes.",
       "confidence": "reviewed"
     },
     {
@@ -11196,6 +11455,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:re.a(III)V",
+      "originalName": "a",
+      "to": "setTextureSamplingDimensions",
+      "evidence": "Source-purpose review: Updates the normalized coordinate arrays and wrap masks used when evaluating texture rows.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:re.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -11403,6 +11669,20 @@
       "originalName": "a",
       "to": "areStartupUiAssetsReady",
       "evidence": "Source-purpose review: Checks whether both common UI archive groups and the button artwork are ready before startup advances.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.d(B)V",
+      "originalName": "d",
+      "to": "clearRowCaches",
+      "evidence": "Source-purpose review: Clears the row cache along with the source sprite pixels.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.e(B)I",
+      "originalName": "e",
+      "to": "getSpriteDependencyId",
+      "evidence": "Source-purpose review: Returns the configured archive sprite ID used by the color sampling operation.",
       "confidence": "reviewed"
     },
     {
@@ -11760,6 +12040,27 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:si.a(BIZFII)[I",
+      "originalName": "a",
+      "to": "renderTexturePixels",
+      "evidence": "Source-purpose review: The texture operation interface supplies pixels for a requested dependency texture and resolution.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:si.a(IB)Lun;",
+      "originalName": "a",
+      "to": "getTextureMetadata",
+      "evidence": "Source-purpose review: Returns the texture table entry used to choose render options and dimensions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:si.a(II)Z",
+      "originalName": "a",
+      "to": "areTextureDependenciesReady",
+      "evidence": "Source-purpose review: Queries readiness for a referenced texture graph.",
       "confidence": "reviewed"
     },
     {
@@ -12540,6 +12841,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:tj.a(II)Lam;",
+      "originalName": "a",
+      "to": "createTextureOperation",
+      "evidence": "Source-purpose review: Maps the serialized operation type to the corresponding class constructor.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:tk.a(B)I",
       "originalName": "a",
       "to": "findNextWordBoundary",
@@ -12792,6 +13100,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:tp.a(I)[[I",
+      "originalName": "a",
+      "to": "getFullImage",
+      "evidence": "Source-purpose review: Requires a full-height cache and marks every returned monochrome row present.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tp.a(II)[I",
+      "originalName": "a",
+      "to": "getRow",
+      "evidence": "Source-purpose review: Returns a monochrome row from its slot and records a miss or performs eviction when needed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:tp.a(Ljava/applet/Applet;I)V",
       "originalName": "a",
       "to": "openServerListPage",
@@ -12803,6 +13125,13 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 5 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tp.c(I)V",
+      "originalName": "c",
+      "to": "clear",
+      "evidence": "Source-purpose review: Releases monochrome row buffers, slot records, and the replacement deque.",
       "confidence": "reviewed"
     },
     {
@@ -13940,6 +14269,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vm.a(Lsi;Lla;FZ)[I",
+      "originalName": "a",
+      "to": "getOrRenderPixels",
+      "evidence": "Source-purpose review: Reuses texture pixels when the requested brightness matches or generates and caches them using the graph.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vn.a(IIIIIIIZ)V",
       "originalName": "a",
       "to": "drawGlyphAlpha",
@@ -14087,6 +14423,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wd.a(ILla;Lsi;)Z",
+      "originalName": "a",
+      "to": "areDependenciesReady",
+      "evidence": "Source-purpose review: Checks the required sprite archive files and delegates checks on referenced texture graphs to the provider.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wd.a(ZLla;IDZILsi;I)[I",
+      "originalName": "a",
+      "to": "renderPixels",
+      "evidence": "Source-purpose review: Evaluates operation output per row and packs gamma-corrected channels into pixel values before clearing the caches.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wd.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -14196,6 +14546,41 @@
       "originalName": "c",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 5 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wk.a(B)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Drops the retained static deque reference during client teardown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wk.a(BI)Lwd;",
+      "originalName": "a",
+      "to": "getTextureGraph",
+      "evidence": "Source-purpose review: Returns a cached graph or decodes and caches it from archive bytes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wk.a(BIZFII)[I",
+      "originalName": "a",
+      "to": "renderTexturePixels",
+      "evidence": "Source-purpose review: Looks up the graph and forwards dimensions, brightness, and rendering options.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wk.a(IB)Lun;",
+      "originalName": "a",
+      "to": "getTextureMetadata",
+      "evidence": "Source-purpose review: Indexes the decoded metadata table by the texture ID.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wk.a(II)Z",
+      "originalName": "a",
+      "to": "areTextureDependenciesReady",
+      "evidence": "Source-purpose review: Loads the graph if present and asks it whether its own dependencies are ready.",
       "confidence": "reviewed"
     },
     {
@@ -14495,7 +14880,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "a7084a5db94c409e992f7fa416ef673f237a98dcc8de1b8c5c609e447582f0d1",
+      "torquing-names.json": "825b700a2bafba3038accd8758c07b0181b260d81a84ddeec3954184e9a14504",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

@@ -944,6 +944,71 @@
       "dc",
       "DialogHostState",
       "Holds the shared widget container to which account dialogs are attached and delivers account result messages to the active dialog."
+    ],
+    [
+      "si",
+      "ProceduralTextureSource",
+      "Provides texture metadata, dependency readiness, and generated pixels to procedural texture operations."
+    ],
+    [
+      "wk",
+      "ProceduralTextureArchive",
+      "Loads metadata for texture IDs and caches decoded operation graphs used to generate their pixels."
+    ],
+    [
+      "op",
+      "CachedTextureProvider",
+      "Implements the renderer texture provider with a bounded cache of decoded, renderable textures."
+    ],
+    [
+      "un",
+      "TextureMetadata",
+      "Holds the texture table attributes consumed by the rasterizer, including size, alpha mode, and representative color."
+    ],
+    [
+      "vm",
+      "CachedProceduralTexture",
+      "Pairs a graph with cached evaluated pixels and the brightness used to generate them."
+    ],
+    [
+      "wd",
+      "ProceduralTextureGraph",
+      "Decodes texture operations, connects their input indices, and selects the output operation for evaluation."
+    ],
+    [
+      "am",
+      "TextureOperation",
+      "Base class for a graph operation with child inputs and a monochrome or color row cache."
+    ],
+    [
+      "om",
+      "ColorRowCache",
+      "Caches rows of three color channels, using full storage, single-row storage, or least-recently-used replacement according to capacity."
+    ],
+    [
+      "tp",
+      "MonochromeRowCache",
+      "Caches rows of single-channel intensities and exposes whether the requested slot needs to be computed."
+    ],
+    [
+      "ka",
+      "ColorCacheRow",
+      "Records the logical color row and the backing slot in the color cache LRU list."
+    ],
+    [
+      "ui",
+      "MonochromeCacheRow",
+      "Records the logical monochrome row and its allocated backing slot for the monochrome cache."
+    ],
+    [
+      "cf",
+      "LruNodeCache",
+      "Combines a lookup table with an eviction deque and moves each accessed node to the newest end."
+    ],
+    [
+      "gb",
+      "DualNodeDeque",
+      "Links and traverses nodes by their secondary links, allowing them to remain in a separate main list or hash table."
     ]
   ],
   "methods": [
@@ -12769,6 +12834,300 @@
       "(Ljava/lang/String;Lla;Lla;ZLjava/lang/String;)Lli;",
       "loadFontByName",
       "Source-purpose review: Resolves the archive group and file names before loading the font from the glyph and font-metrics archives."
+    ],
+    [
+      "si",
+      "a",
+      "(BIZFII)[I",
+      "renderTexturePixels",
+      "Source-purpose review: The texture operation interface supplies pixels for a requested dependency texture and resolution."
+    ],
+    [
+      "wk",
+      "a",
+      "(BIZFII)[I",
+      "renderTexturePixels",
+      "Source-purpose review: Looks up the graph and forwards dimensions, brightness, and rendering options."
+    ],
+    [
+      "si",
+      "a",
+      "(IB)Lun;",
+      "getTextureMetadata",
+      "Source-purpose review: Returns the texture table entry used to choose render options and dimensions."
+    ],
+    [
+      "wk",
+      "a",
+      "(IB)Lun;",
+      "getTextureMetadata",
+      "Source-purpose review: Indexes the decoded metadata table by the texture ID."
+    ],
+    [
+      "si",
+      "a",
+      "(II)Z",
+      "areTextureDependenciesReady",
+      "Source-purpose review: Queries readiness for a referenced texture graph."
+    ],
+    [
+      "wk",
+      "a",
+      "(II)Z",
+      "areTextureDependenciesReady",
+      "Source-purpose review: Loads the graph if present and asks it whether its own dependencies are ready."
+    ],
+    [
+      "wk",
+      "a",
+      "(BI)Lwd;",
+      "getTextureGraph",
+      "Source-purpose review: Returns a cached graph or decodes and caches it from archive bytes."
+    ],
+    [
+      "op",
+      "a",
+      "(BI)Lwd;",
+      "getTextureGraph",
+      "Source-purpose review: Uses the graph already held by a cached decoded texture."
+    ],
+    [
+      "op",
+      "b",
+      "(IB)Lvm;",
+      "getOrLoadTexture",
+      "Source-purpose review: Looks up the cached texture and constructs a wrapper from its archive record on a miss."
+    ],
+    [
+      "wk",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Drops the retained static deque reference during client teardown."
+    ],
+    [
+      "vm",
+      "a",
+      "(Lsi;Lla;FZ)[I",
+      "getOrRenderPixels",
+      "Source-purpose review: Reuses texture pixels when the requested brightness matches or generates and caches them using the graph."
+    ],
+    [
+      "wd",
+      "a",
+      "(ZLla;IDZILsi;I)[I",
+      "renderPixels",
+      "Source-purpose review: Evaluates operation output per row and packs gamma-corrected channels into pixel values before clearing the caches."
+    ],
+    [
+      "wd",
+      "a",
+      "(ILla;Lsi;)Z",
+      "areDependenciesReady",
+      "Source-purpose review: Checks the required sprite archive files and delegates checks on referenced texture graphs to the provider."
+    ],
+    [
+      "am",
+      "b",
+      "(III)[I",
+      "getMonochromeInputRow",
+      "Source-purpose review: Returns a monochrome child row or selects the first channel of a color child row."
+    ],
+    [
+      "am",
+      "c",
+      "(III)[[I",
+      "getColorInputRow",
+      "Source-purpose review: Gets a color child row or aliases the monochrome child row into all three channels."
+    ],
+    [
+      "am",
+      "d",
+      "(B)V",
+      "clearRowCaches",
+      "Source-purpose review: Releases the operation row cache according to its output mode."
+    ],
+    [
+      "od",
+      "d",
+      "(B)V",
+      "clearRowCaches",
+      "Source-purpose review: Clears the row cache and discards the sampled dependent texture pixels."
+    ],
+    [
+      "ro",
+      "d",
+      "(B)V",
+      "clearRowCaches",
+      "Source-purpose review: Clears the row cache along with the source sprite pixels."
+    ],
+    [
+      "am",
+      "a",
+      "(III)V",
+      "initializeRowCaches",
+      "Source-purpose review: Allocates the color or monochrome row cache with the configured capacity for the output dimensions."
+    ],
+    [
+      "od",
+      "a",
+      "(III)V",
+      "initializeRowCaches",
+      "Source-purpose review: Initializes the row cache and prepares pixels for sampling from the referenced texture."
+    ],
+    [
+      "am",
+      "e",
+      "(B)I",
+      "getSpriteDependencyId",
+      "Source-purpose review: Default for an operation with no required sprite archive entry."
+    ],
+    [
+      "ro",
+      "e",
+      "(B)I",
+      "getSpriteDependencyId",
+      "Source-purpose review: Returns the configured archive sprite ID used by the color sampling operation."
+    ],
+    [
+      "am",
+      "f",
+      "(B)I",
+      "getTextureDependencyId",
+      "Source-purpose review: Default for an operation with no required dependent texture."
+    ],
+    [
+      "od",
+      "f",
+      "(B)I",
+      "getTextureDependencyId",
+      "Source-purpose review: Returns the texture ID consumed by the texture sampling operation."
+    ],
+    [
+      "om",
+      "a",
+      "(II)[[I",
+      "getRow",
+      "Source-purpose review: Returns a color row cache slot and records whether it needs evaluating, evicting the oldest slot when full."
+    ],
+    [
+      "om",
+      "a",
+      "(Z)[[[I",
+      "getFullImage",
+      "Source-purpose review: Requires full-height allocation, marks all rows present, and returns the color row backing array."
+    ],
+    [
+      "om",
+      "b",
+      "(I)V",
+      "clear",
+      "Source-purpose review: Releases the color channels, backing arrays, and lookup records."
+    ],
+    [
+      "tp",
+      "a",
+      "(II)[I",
+      "getRow",
+      "Source-purpose review: Returns a monochrome row from its slot and records a miss or performs eviction when needed."
+    ],
+    [
+      "tp",
+      "a",
+      "(I)[[I",
+      "getFullImage",
+      "Source-purpose review: Requires a full-height cache and marks every returned monochrome row present."
+    ],
+    [
+      "tp",
+      "c",
+      "(I)V",
+      "clear",
+      "Source-purpose review: Releases monochrome row buffers, slot records, and the replacement deque."
+    ],
+    [
+      "fn",
+      "a",
+      "(ILfj;)Lam;",
+      "decodeTextureOperation",
+      "Source-purpose review: Creates a texture operation by its type code, reads its cache capacity and tagged parameters, then runs its post-decode hook."
+    ],
+    [
+      "tj",
+      "a",
+      "(II)Lam;",
+      "createTextureOperation",
+      "Source-purpose review: Maps the serialized operation type to the corresponding class constructor."
+    ],
+    [
+      "pe",
+      "a",
+      "(BD)V",
+      "updateTextureGammaTable",
+      "Source-purpose review: Rebuilds the eight-bit gamma lookup table when the exponent changes."
+    ],
+    [
+      "re",
+      "a",
+      "(III)V",
+      "setTextureSamplingDimensions",
+      "Source-purpose review: Updates the normalized coordinate arrays and wrap masks used when evaluating texture rows."
+    ],
+    [
+      "cf",
+      "a",
+      "(JLta;I)V",
+      "put",
+      "Source-purpose review: Adds the node to the hash table and the recency deque, evicting an older node when at capacity."
+    ],
+    [
+      "cf",
+      "a",
+      "(JI)Lta;",
+      "get",
+      "Source-purpose review: Finds the node by key and moves it to the newest end of the queue."
+    ],
+    [
+      "cf",
+      "a",
+      "(I)V",
+      "resetFrameTimingHistory",
+      "Source-purpose review: Resets the timing controller and zeroes the draw and update timing histories."
+    ],
+    [
+      "gb",
+      "a",
+      "(BLta;)V",
+      "addLast",
+      "Source-purpose review: Unlinks the node if needed and inserts it before the sentinel on the secondary list."
+    ],
+    [
+      "gb",
+      "c",
+      "(I)Lta;",
+      "nextForward",
+      "Source-purpose review: Returns the next node in forward iteration and advances the cursor, stopping at the sentinel."
+    ],
+    [
+      "gb",
+      "a",
+      "(B)Lta;",
+      "beginForward",
+      "Source-purpose review: Returns the first node and establishes the forward iteration cursor."
+    ],
+    [
+      "gb",
+      "a",
+      "(I)Lta;",
+      "pollFirst",
+      "Source-purpose review: Returns and unlinks the first node or returns null when the deque is empty."
+    ],
+    [
+      "gb",
+      "b",
+      "(I)I",
+      "size",
+      "Source-purpose review: Counts entries between the sentinel and its next full traversal."
     ]
   ],
   "fields": [
