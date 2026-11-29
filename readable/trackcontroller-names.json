@@ -994,6 +994,126 @@
       "tf",
       "EmailAndRasterSupport",
       "Validates the local part of an email address and creates the client component raster buffer."
+    ],
+    [
+      "ab",
+      "NamedRgbSpriteLoader",
+      "Resolves the named archive group and file before decoding the RGB sprite."
+    ],
+    [
+      "dk",
+      "QuickChatParameterLookup",
+      "Searches the registered quick chat parameter types by their IDs."
+    ],
+    [
+      "ed",
+      "CheckboxButton",
+      "Keeps a checked state and toggles it before dispatching the button activation."
+    ],
+    [
+      "fe",
+      "RotarySelectionButton",
+      "Converts a pointer position inside its circular control into a wrapped selection index."
+    ],
+    [
+      "ia",
+      "ClientRasterAndDialogState",
+      "Retains the active client raster buffer and processes account-dialog input."
+    ],
+    [
+      "ij",
+      "CrossMarkCheckboxRenderer",
+      "Draws the checkbox body and paints a cross over the square when its checked flag is set."
+    ],
+    [
+      "jb",
+      "ClientAudioAndAccountSetup",
+      "Configures the game audio outputs and initializes the shared account dialog."
+    ],
+    [
+      "kb",
+      "GamePacketAndLoginState",
+      "Holds the enabled packet-group table and the active login dialog."
+    ],
+    [
+      "kf",
+      "MouseXAndInputSupport",
+      "Retains the horizontal mouse coordinate and provides keyboard-code configuration."
+    ],
+    [
+      "kg",
+      "GameKeyboardAndMusicState",
+      "Holds the current key-event state and switches the MIDI playback track."
+    ],
+    [
+      "ld",
+      "HalfBlendRgbTriangleRasterizer",
+      "Rasterizes triangles with interpolated vertex RGB values and half blending."
+    ],
+    [
+      "ma",
+      "CheckmarkCheckboxRenderer",
+      "Draws the checkbox highlight and overlays the checkmark sprite when selected."
+    ],
+    [
+      "md",
+      "LoginAndAchievementPackets",
+      "Builds the outbound login and achievement-submission messages."
+    ],
+    [
+      "mj",
+      "RotatedTrackSpriteFrames",
+      "Generates the rotating sprite’s frames by drawing the source tile at successive angles."
+    ],
+    [
+      "o",
+      "GameMenuText",
+      "Initializes the shared labels used for the menu action table."
+    ],
+    [
+      "p",
+      "ProgressDialogRefresh",
+      "Refreshes the active dialog host and shared progress notice after game progress updates."
+    ],
+    [
+      "pa",
+      "ProgressRequestQueue",
+      "Keeps pending progress submissions and rewrites them and the progress queries on reconnection."
+    ],
+    [
+      "pb",
+      "KeyCodeAndFontSupport",
+      "Retains the platform key translation table and loads bitmap fonts by archive IDs."
+    ],
+    [
+      "pl",
+      "LeaderboardAndDisplayNameSupport",
+      "Handles ranking responses and provides display name checks and dialog setup."
+    ],
+    [
+      "q",
+      "ChatMessageRecord",
+      "Stores a processed chat message and the sender, identity and display category data used by chat history."
+    ],
+    [
+      "qd",
+      "CanvasAndMusicOutput",
+      "Presents the software raster and propagates music volume to the available output paths."
+    ],
+    [
+      "qf",
+      "AppletAndFaceSortState",
+      "Retains the applet instance and the growable face-ordering work array."
+    ],
+    [
+      "r",
+      "CanvasInputAndProgressSupport",
+      "Detaches canvas listeners and displays the shared progress notice on account state changes."
+    ],
+    [
+      "rf",
+      "DisplayModeAndClientState",
+      "Provides display-mode enumeration and clears transient UI interaction state."
     ]
   ],
   "methods": [
@@ -11685,6 +11805,286 @@
       "(ZI)V",
       "setMusicVolume",
       "Source-purpose review: Updates the shared music volume and propagates it to both playback paths."
+    ],
+    [
+      "ma",
+      "a",
+      "(IBI[Lng;[BI)Lde;",
+      "buildOutlinedBitmapFont",
+      "Source-purpose review: Expands the glyph masks with a colored outline and constructs a paletted font."
+    ],
+    [
+      "ab",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;Lkk;)Lqj;",
+      "loadNamedRgbSprite",
+      "Source-purpose review: Resolves the resource names and loads the first RGB sprite in the matching sheet."
+    ],
+    [
+      "ab",
+      "a",
+      "(Z)Lkh;",
+      "buildAccountNameLookupIdentifier",
+      "Source-purpose review: Builds the account identifier with the current name and include-text flag."
+    ],
+    [
+      "ed",
+      "a",
+      "([Ljava/lang/String;ILjava/lang/String;B)V",
+      "handleAccountValidationResult",
+      "Source-purpose review: Updates validation state and publishes suggestions or a result based on the returned status."
+    ],
+    [
+      "ed",
+      "a",
+      "(B)V",
+      "refreshSessionMenu",
+      "Source-purpose review: Refreshes the session menu while its active flag is set."
+    ],
+    [
+      "ed",
+      "j",
+      "(I)V",
+      "clearGameStringArchiveReference",
+      "Source-purpose review: Drops the retained game string archive at shutdown."
+    ],
+    [
+      "ij",
+      "a",
+      "(BIIIIZI)V",
+      "sortFaceIndicesByDepth",
+      "Source-purpose review: Partitions the face index array by depth and uses a short-range comparison sort."
+    ],
+    [
+      "ij",
+      "a",
+      "(B)V",
+      "raiseVolumeToNextStep",
+      "Source-purpose review: Increases the configured volume to the next control step, capped at 256."
+    ],
+    [
+      "jb",
+      "a",
+      "(Ljava/lang/String;ZZI)V",
+      "openAccountForm",
+      "Source-purpose review: Resets the login state, builds the account form and opens its dialog."
+    ],
+    [
+      "jb",
+      "a",
+      "(BZLnb;ILjava/awt/Component;ILuf;I)V",
+      "initializeGameAudioOutputs",
+      "Source-purpose review: Creates the MIDI and sound-effects outputs and assigns their root streams."
+    ],
+    [
+      "jb",
+      "a",
+      "(Z)V",
+      "resetArchiveConnectionErrors",
+      "Source-purpose review: Clears the archive connection failure count and last error code."
+    ],
+    [
+      "jh",
+      "a",
+      "(Loh;Ljava/lang/String;IZ)I",
+      "measureWrappedTextWidth",
+      "Source-purpose review: Measures a text line constrained by the given width and accounts for word breaks."
+    ],
+    [
+      "jk",
+      "a",
+      "(III)V",
+      "setOverlayCenter",
+      "Source-purpose review: Sets the horizontal and vertical reference coordinates used by the overlay."
+    ],
+    [
+      "ka",
+      "a",
+      "(Ljava/lang/CharSequence;ZI)Z",
+      "isValidAccountName",
+      "Source-purpose review: Checks length and normalizes a candidate name before checking its boundaries."
+    ],
+    [
+      "kb",
+      "a",
+      "(ZII)V",
+      "replaceLinkedSoundEffect",
+      "Source-purpose review: Removes the linked effect in the selected slot and starts the replacement effect."
+    ],
+    [
+      "kb",
+      "a",
+      "(I)V",
+      "clearPacketAndLoginReferences",
+      "Source-purpose review: Drops the packet flags and retained login dialog and dispatcher references."
+    ],
+    [
+      "kg",
+      "a",
+      "(ZBILwb;)V",
+      "changeMusicTrack",
+      "Source-purpose review: Changes the MIDI score through the configured crossfader or the primary player."
+    ],
+    [
+      "ld",
+      "a",
+      "(IIIIIIIIIIIIIZI[II)V",
+      "rasterizeHalfBlendedRgbTriangle",
+      "Source-purpose review: Fills a triangle with interpolated colors through the half-blend span writer."
+    ],
+    [
+      "ld",
+      "a",
+      "(ZZ)V",
+      "applyAccountValidationResponse",
+      "Source-purpose review: Forwards the validation result to the shared account form state."
+    ],
+    [
+      "ld",
+      "a",
+      "(IB)V",
+      "selectLocalizedClientMessages",
+      "Source-purpose review: Selects three client prompt strings by the current locale index."
+    ],
+    [
+      "mj",
+      "a",
+      "(I)V",
+      "buildRotatedTrackSpriteFrames",
+      "Source-purpose review: Allocates the rotated tile frame sprites and renders the source tile into each."
+    ],
+    [
+      "md",
+      "a",
+      "(Z)V",
+      "clearLoginPacketReferences",
+      "Source-purpose review: Drops the retained login settings and prompt references."
+    ],
+    [
+      "o",
+      "a",
+      "(B)V",
+      "initializeMenuLabels",
+      "Source-purpose review: Populates the menu action labels from the current localized strings."
+    ],
+    [
+      "p",
+      "a",
+      "(B)V",
+      "refreshProgressDialogAndResetHover",
+      "Source-purpose review: Refreshes dialog layout and progress notices and clears transient hover state."
+    ],
+    [
+      "pa",
+      "a",
+      "(IB)V",
+      "resendPendingProgressRequests",
+      "Source-purpose review: Walks both pending progress queues and rewrites their packets."
+    ],
+    [
+      "pa",
+      "b",
+      "(B)Z",
+      "isAppletStartupMarkerSet",
+      "Source-purpose review: Reads the applet startup marker used when opening account creation."
+    ],
+    [
+      "pb",
+      "a",
+      "(IILkk;Lkk;B)Lck;",
+      "loadBitmapFontById",
+      "Source-purpose review: Decodes the glyph sheet and constructs the bitmap font from the companion metrics file."
+    ],
+    [
+      "pb",
+      "a",
+      "(B)Z",
+      "hasOpenGameDialog",
+      "Source-purpose review: Checks whether the game dialog host has an open dialog."
+    ],
+    [
+      "pl",
+      "a",
+      "(ILjava/lang/CharSequence;)Z",
+      "isValidDisplayNameCandidate",
+      "Source-purpose review: Checks that the candidate exists and meets the display name validation rules."
+    ],
+    [
+      "q",
+      "a",
+      "(B)I",
+      "getChatHistoryCategory",
+      "Source-purpose review: Classifies the message by priority, local sender identity and contact status."
+    ],
+    [
+      "rf",
+      "a",
+      "(I)V",
+      "clearDisplayModeReferences",
+      "Source-purpose review: Drops the retained display-mode resources and static text."
+    ],
+    [
+      "rf",
+      "a",
+      "(II)V",
+      "resendPendingLeaderboardRequests",
+      "Source-purpose review: Rewrites the queued request packets, with an optional additional ranking queue."
+    ],
+    [
+      "rf",
+      "b",
+      "(I)Z",
+      "isAdaptiveResizeAvailable",
+      "Source-purpose review: Checks whether the adaptive canvas resize handler is present and enabled."
+    ],
+    [
+      "rf",
+      "a",
+      "(Z)V",
+      "resetTooltipState",
+      "Source-purpose review: Clears active tooltip text and hover timing and key values."
+    ],
+    [
+      "vb",
+      "a",
+      "(I)V",
+      "resetReflectionCheckQueue",
+      "Source-purpose review: Clears queued reflection work by allocating a fresh deque."
+    ],
+    [
+      "vj",
+      "a",
+      "(ZZZI)Ljava/lang/String;",
+      "getSaveResultsRequirementLine",
+      "Source-purpose review: Selects the result-save requirements message for the active flags."
+    ],
+    [
+      "we",
+      "a",
+      "(ILjava/applet/Applet;)V",
+      "clearAppletSessionCookie",
+      "Source-purpose review: Writes an empty applet session cookie."
+    ],
+    [
+      "wf",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lvd;ZI)Z",
+      "beginAccountCreation",
+      "Source-purpose review: Opens the account creation dialog and stages the registration fields."
+    ],
+    [
+      "wf",
+      "a",
+      "(I)Z",
+      "isAdaptiveCanvasResizeAllowed",
+      "Source-purpose review: Checks the canvas handler and the game mode that permits adaptive sizing."
+    ],
+    [
+      "wf",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkk;I)Ljava/lang/String;",
+      "formatArchiveGroupLoadingProgress",
+      "Source-purpose review: Formats the group progress after checking whether the archive index is available."
     ]
   ],
   "fields": [
