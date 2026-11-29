@@ -192,6 +192,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ba",
+      "originalName": "ba",
+      "to": "GameServiceMode",
+      "evidence": "Represents a mode whose singleton identity determines whether game-service requests are allowed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:bc",
       "originalName": "bc",
       "to": "BufferedSocket",
@@ -588,6 +595,13 @@
       "originalName": "gi",
       "to": "StatefulWidgetTheme",
       "evidence": "Keeps the per-state sprite styles and combines them into a working style for widget drawing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:gk",
+      "originalName": "gk",
+      "to": "RankingResponseHandler",
+      "evidence": "Consumes ranking responses and decodes player names and packed score rows for the ranking workspace.",
       "confidence": "reviewed"
     },
     {
@@ -1239,6 +1253,13 @@
       "originalName": "qe",
       "to": "CrossfadingMidiPcmStream",
       "evidence": "PCM music stream crossfading retained MIDI synthesizers using1048576 fixed-point position and256-scaled gain,with optional third overlay. Complete original APIs preserve ready-predicate direction reversal,endpoint stop/clear branches,old-position gain evaluation,stereo indexing,scratch allocation and clearing,sample blending and game-specific skip control flow. Child enumeration returns null and synchronized scheduler cost returns2. The original private constructor throws Error;keep it private and throwing with no new initialization or runtime behavior. Original private constructor SHA256 09bea09dd7f0de6ded9c50e4e943db73992209d466292da4fb34759bcda6e09d. Naming only;preserve all fields,JVM widths/domains,literals,guards,operators,int overflow,FP/casts,aliases,partial writes,allocation/call/exception order,modifiers and native/override bindings. No intentional literal/native edits or whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:qg",
+      "originalName": "qg",
+      "to": "ChatHistoryUpdates",
+      "evidence": "Filters incoming chat entries against retained message identities before appending them to history.",
       "confidence": "reviewed"
     },
     {
@@ -2775,6 +2796,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ba.a(B)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Drops the statically retained price, prompt and formatting references.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ba.a(I)Z",
+      "originalName": "a",
+      "to": "allowsGameServiceRequests",
+      "evidence": "Source-purpose review: Tests the mode against the singletons that permit game-service operations.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ba.a(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;II)I",
+      "originalName": "a",
+      "to": "pollAccountCreation",
+      "evidence": "Source-purpose review: Wraps the submitted identifiers and polls the account creation request.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ba.a(Ljava/lang/String;Z)Z",
+      "originalName": "a",
+      "to": "hasUniformCharacters",
+      "evidence": "Source-purpose review: Checks whether the whole string repeats its first character.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bc.a(BLjava/lang/CharSequence;)[B",
       "originalName": "a",
       "to": "encodeCp1252Bytes",
@@ -3895,6 +3944,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ch.a(IZZZZ)V",
+      "originalName": "a",
+      "to": "configureGamePacketTypes",
+      "evidence": "Source-purpose review: Initializes the shared packet flags and enables optional groups selected by the game.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ch.a(ZI)V",
+      "originalName": "a",
+      "to": "enableCommonPacketTypes",
+      "evidence": "Source-purpose review: Enables the default packet groups and sets the optional packet group flag.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ch.a(ZIIIIBII)V",
       "originalName": "a",
       "to": "initializeFramework",
@@ -3930,6 +3993,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ch.f(B)V",
+      "originalName": "f",
+      "to": "enableLeaderboardResponses",
+      "evidence": "Source-purpose review: Enables the packet group that dispatches leaderboard responses.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ch.g(B)V",
+      "originalName": "g",
+      "to": "enableProgressResponses",
+      "evidence": "Source-purpose review: Enables the packet group that dispatches progress responses.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ch.h(B)V",
+      "originalName": "h",
+      "to": "enableSavedDataResponses",
+      "evidence": "Source-purpose review: Enables the packet group that dispatches saved data responses.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ch.i(I)V",
       "originalName": "i",
       "to": "readSessionCookieUpdate",
@@ -3944,6 +4028,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ch.k(I)V",
+      "originalName": "k",
+      "to": "handleOpenUrlPacket",
+      "evidence": "Source-purpose review: Reads the packet option and decoded URL bytes and forwards them to the browser handler.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ch.l(I)V",
       "originalName": "l",
       "to": "updateLoginFlow",
@@ -3951,10 +4042,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ch.m(I)V",
+      "originalName": "m",
+      "to": "restoreRasterState",
+      "evidence": "Source-purpose review: Pops the saved raster buffer and clip, restores both and recycles the record.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ch.n(I)V",
+      "originalName": "n",
+      "to": "clearGameShellReferences",
+      "evidence": "Source-purpose review: Drops the shared shell references used during shutdown.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ch.o(I)V",
       "originalName": "o",
       "to": "initializePacketLengths",
       "evidence": "Source-purpose review: Registers the fixed and variable lengths of common incoming packets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ch.p(I)V",
+      "originalName": "p",
+      "to": "enableValueAcknowledgements",
+      "evidence": "Source-purpose review: Enables the client packet group for queued value acknowledgements.",
       "confidence": "reviewed"
     },
     {
@@ -5106,6 +5218,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fc.a(IIIBI)V",
+      "originalName": "a",
+      "to": "drawWidgetHighlight",
+      "evidence": "Source-purpose review: Draws the top and bottom highlight edges and shades the pixels within the widget area.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a(Z)V",
+      "originalName": "a",
+      "to": "disposeAudioOutputs",
+      "evidence": "Source-purpose review: Disposes both shared audio output channels when present.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a(ZZZI)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getDiscardResultsSuffix",
+      "evidence": "Source-purpose review: Selects the discard confirmation suffix based on pending result flags.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fc.b(B)V",
       "originalName": "b",
       "to": "resetStaticState",
@@ -5124,6 +5257,13 @@
       "originalName": "b",
       "to": "openHttpUrlOnWindows",
       "evidence": "Source-purpose review: Opens an HTTP or HTTPS URL through the Windows launcher after checking its character set.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.c(I)Z",
+      "originalName": "c",
+      "to": "isGameSessionConnected",
+      "evidence": "Source-purpose review: Tests whether the game session is active and ready for service use.",
       "confidence": "reviewed"
     },
     {
@@ -5596,6 +5736,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gk.a(B)V",
+      "originalName": "a",
+      "to": "handleRankingResponsePacket",
+      "evidence": "Source-purpose review: Finds the queued ranking request and incorporates the received score rows.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gk.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the static font and other retained references.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gk.a(Ljava/lang/String;Ljava/applet/Applet;I)V",
+      "originalName": "a",
+      "to": "openAppletRelativePage",
+      "evidence": "Source-purpose review: Resolves a path against the applet codebase and opens it with session URL overrides.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gk.a([Ljava/lang/String;B)V",
+      "originalName": "a",
+      "to": "publishAccountNameSuggestions",
+      "evidence": "Source-purpose review: Passes the available name suggestions to the open account forms.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gl.a(IIII)V",
       "originalName": "a",
       "to": "drawWidget",
@@ -5638,10 +5806,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ha.a(Ljava/lang/String;I)Loi;",
+      "originalName": "a",
+      "to": "validateEmailAddress",
+      "evidence": "Source-purpose review: Splits the candidate at the at-sign and validates its local part and domain.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(Ljava/math/BigInteger;Ljava/math/BigInteger;I[BIBLbe;)V",
+      "originalName": "a",
+      "to": "writeEncryptedCredentialBlock",
+      "evidence": "Source-purpose review: Builds the encrypted credential payload using the supplied public key parameters.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(Loh;IILoh;)V",
+      "originalName": "a",
+      "to": "configureOverlayFonts",
+      "evidence": "Source-purpose review: Stores the overlay fonts and updates its layout from their line metrics.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ha.d(I)V",
       "originalName": "d",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 5 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.e(I)V",
+      "originalName": "e",
+      "to": "clearSampleReferences",
+      "evidence": "Source-purpose review: Releases the sample, stream and envelope references held by the MIDI voice.",
       "confidence": "reviewed"
     },
     {
@@ -5796,6 +5992,27 @@
       "originalName": "a",
       "to": "blitGlyphClippedRows",
       "evidence": "Source-purpose review: Clips the glyph writes to each row’s permitted offset and width.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hh.a(B)V",
+      "originalName": "a",
+      "to": "showAccountRegistrationForm",
+      "evidence": "Source-purpose review: Closes the login dialog and replaces the account dialog contents with the registration form.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hh.b(B)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the shared static message text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hh.b(I)V",
+      "originalName": "b",
+      "to": "handleContactListPacket",
+      "evidence": "Source-purpose review: Decodes account contacts and updates the name-indexed contact records.",
       "confidence": "reviewed"
     },
     {
@@ -8704,6 +8921,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nj.a(B)V",
+      "originalName": "a",
+      "to": "clearMeshFaceBucketCounts",
+      "evidence": "Source-purpose review: Zeros the mesh face counters used for depth buckets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nj.a(BLjava/lang/String;)Lve;",
+      "originalName": "a",
+      "to": "findIgnoredPlayerByName",
+      "evidence": "Source-purpose review: Finds the normalized display name in the secondary contact index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nj.a(I)V",
+      "originalName": "a",
+      "to": "restartLoginForRegistration",
+      "evidence": "Source-purpose review: Resets the login state and shows the account login dialog in the registration flow.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nj.a(Lq;B)V",
+      "originalName": "a",
+      "to": "appendBoundedChatHistory",
+      "evidence": "Source-purpose review: Counts chat entries by category and appends the incoming record under the history limits.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nj.b(B)V",
+      "originalName": "b",
+      "to": "clearLoadingBarResources",
+      "evidence": "Source-purpose review: Drops the image and font allocated by the loading bar renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nj.b(I)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the class’s static level value label at shutdown.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nk.a(II)V",
       "originalName": "a",
       "to": "writeAchievementQueryPacket",
@@ -9488,6 +9747,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pf.a(B)V",
+      "originalName": "a",
+      "to": "invalidateBounds",
+      "evidence": "Source-purpose review: Clears the flag that marks the mesh bounds cache as valid.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pf.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -9495,10 +9761,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pf.a(IBII)V",
+      "originalName": "a",
+      "to": "translateVertices",
+      "evidence": "Source-purpose review: Adds the coordinate offsets to each vertex before invalidating cached bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.a(IIBII)V",
+      "originalName": "a",
+      "to": "scaleVertices",
+      "evidence": "Source-purpose review: Scales the three mesh axes using integer numerators and a common divisor.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pf.a(IJ)V",
       "originalName": "a",
       "to": "sleepIgnoringInterrupts",
       "evidence": "Call Thread.sleep with the original full long delay slot and catch InterruptedException as originally recovered. Retain pre/post sleep guards and side effects,early returns,recursive calls,arithmetic failures,outer unchecked rethrows and checked-Throwable wrapping. Complete original-body SHA256 ac1be3846b354098ba028d6088f30fa5dfc1fd8af156d7b395388e3497eaa3f4. Naming only;preserve full original JVM parameter widths/domains,all operators/constants/diagnostic strings,integer overflow,FP/cast order,shared aliases,partial writes,allocation/call/exception order,and declared modifiers. No class,field,parameter,local,native or class-name-literal changes. Existing meaningful aliases remain unchanged except the one explicitly reviewed Wizard Run correction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pf.b(I)V",
+      "originalName": "b",
+      "to": "ensureMeshBounds",
+      "evidence": "Source-purpose review: Initializes cached bounds and extent from the vertex coordinates if needed.",
       "confidence": "reviewed"
     },
     {
@@ -9754,6 +10041,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(II)V",
+      "originalName": "a",
+      "to": "setMasterVolume",
+      "evidence": "Source-purpose review: Sets the gain split between the two players during a crossfade.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIII)[Lqj;",
+      "originalName": "a",
+      "to": "buildColoredWidgetSprites",
+      "evidence": "Source-purpose review: Builds tinted RGB widget sprites from the supplied palette colors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IILnb;I)V",
+      "originalName": "a",
+      "to": "configurePlaybackGainAndTiming",
+      "evidence": "Source-purpose review: Configures a MIDI player’s channel gain and timing before mixing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(ZIZILwb;I)V",
+      "originalName": "a",
+      "to": "switchTrack",
+      "evidence": "Source-purpose review: Switches the active score, preparing or stopping the player and managing the crossfade.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a([III)V",
       "originalName": "a",
       "to": "mix",
@@ -9796,6 +10111,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qg.a(I)V",
+      "originalName": "a",
+      "to": "lowerVolumeToPreviousStep",
+      "evidence": "Source-purpose review: Moves the sound volume down to the preceding control step.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qg.a(Lq;Z)V",
+      "originalName": "a",
+      "to": "appendUniqueChatMessage",
+      "evidence": "Source-purpose review: Accepts a populated chat record and skips messages with a duplicate identity.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qg.a(Z)J",
       "originalName": "a",
       "to": "correctedCurrentTimeMillis",
@@ -9807,6 +10136,20 @@
       "originalName": "a",
       "to": "createAccountSuggestionsResult",
       "evidence": "Complete source declaration/body, five-field DTO instance contract, boolean constructor and all account-result panel instance methods reviewed, with exact account-created success label. Success wrong int!=-21017 calls static cleanup(-68) before allocation and flag copy. Error allocates false, writes status, evaluates109/((byte+54)/61), then message; retain ArithmeticException/wrapping and order. Suggestion allocates/aliases array before int<61 null return. Poller idle throw precedes byte<=82 null guard and ready consumption. UI int!=7 return happens after handled flag, result/form/fallback processing, message-panel allocation and button setup, but before normal child installation; secondary-success early installation bypasses that guard. Preserve all paths/operators/calls/aliases. Identifier edits only; retain caller array/object identity, defaults, original guard domains, all operators/branches and failure behavior.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qg.b(I)Ljava/lang/String;",
+      "originalName": "b",
+      "to": "getHoveredTooltipText",
+      "evidence": "Source-purpose review: Returns the active tooltip only while its hover timing is inside the display interval.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qg.b(Z)V",
+      "originalName": "b",
+      "to": "clearFullscreenAndQuitText",
+      "evidence": "Source-purpose review: Drops the statically retained prompt text at shutdown.",
       "confidence": "reviewed"
     },
     {
@@ -10293,6 +10636,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ra.a(IIIIB[II[IIIII)V",
+      "originalName": "a",
+      "to": "blitTiledRaster",
+      "evidence": "Source-purpose review: Copies the source raster into the destination while wrapping along both tile axes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ra.a(IIIIIII)V",
+      "originalName": "a",
+      "to": "chooseTrackExitDirection",
+      "evidence": "Source-purpose review: Masks the tile connections and selects a direction for the chosen exit.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ra.a(I[B)Lhg;",
       "originalName": "a",
       "to": "createBitmapFontFromDecodedGlyphs",
@@ -10300,10 +10657,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ra.a(Z)V",
+      "originalName": "a",
+      "to": "drawAnimatedLevelView",
+      "evidence": "Source-purpose review: Draws the level grid and renders the particles animating along the track.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ra.a(ZI)V",
       "originalName": "a",
       "to": "tick",
       "evidence": "Base implementation only increments the frame counter; ActiveLevel and the level view override it. Resolved override family.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ra.b(IIII)I",
+      "originalName": "b",
+      "to": "selectTrackExitMask",
+      "evidence": "Source-purpose review: Chooses a set connection bit, using the retained cell preference to break two-way ties.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ra.c(B)V",
+      "originalName": "c",
+      "to": "randomizeTrackJunctionChoices",
+      "evidence": "Source-purpose review: Fills the per-cell junction choice table with random bit masks.",
       "confidence": "reviewed"
     },
     {
@@ -11168,6 +11546,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sf.a(CI)Z",
+      "originalName": "a",
+      "to": "isAccountNameSeparator",
+      "evidence": "Source-purpose review: Recognizes spaces, nonbreaking spaces, underscores and hyphens.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sf.a(IIII)V",
       "originalName": "a",
       "to": "drawWidget",
@@ -11175,10 +11560,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sf.a(Ljava/lang/CharSequence;CI)I",
+      "originalName": "a",
+      "to": "countCharacterOccurrences",
+      "evidence": "Source-purpose review: Counts the instances of the supplied character in the sequence.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sf.a(Lla;Z)Lpf;",
+      "originalName": "a",
+      "to": "decodePackedLogoMesh",
+      "evidence": "Source-purpose review: Decodes the logo mesh’s packed vertex coordinates and face arrays.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sf.a(Lrh;IIII)V",
       "originalName": "a",
       "to": "onWidgetActivated",
       "evidence": "Source-purpose review: Handles activation of the supplied interactive widget in the context of the receiving panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sf.b(Z)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Drops the static widget and frame references at shutdown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sf.j(I)Z",
+      "originalName": "j",
+      "to": "getPendingRegistrationOptIn",
+      "evidence": "Source-purpose review: Reads the registration opt-in value for the account request.",
       "confidence": "reviewed"
     },
     {
@@ -11287,6 +11700,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sl.a(B)V",
+      "originalName": "a",
+      "to": "clearLevelGridReferences",
+      "evidence": "Source-purpose review: Drops the level grid’s static hotspot reference.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sl.a(IBI)V",
+      "originalName": "a",
+      "to": "drawTrackGoalPanel",
+      "evidence": "Source-purpose review: Draws the clipped target track layout inside its sidebar frame.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sl.a(II)Lth;",
+      "originalName": "a",
+      "to": "queueAchievementQuery",
+      "evidence": "Source-purpose review: Creates a pending achievement query record and sends the associated packet.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sl.a(IIII)V",
+      "originalName": "a",
+      "to": "drawAnimatedTrackSprite",
+      "evidence": "Source-purpose review: Draws the current frame from the track sprite sequence using the selected orientation.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sl.a(Lea;I)V",
       "originalName": "a",
       "to": "loadLevel",
@@ -11319,6 +11760,13 @@
       "originalName": "a",
       "to": "setGrids",
       "evidence": "Copies the tile, target and floor arrays into new arrays and centres the target block.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sl.b(B)V",
+      "originalName": "b",
+      "to": "checkResetGuard",
+      "evidence": "Source-purpose review: The reset call checks the guard value and changes the static sentinel only when the guard differs.",
       "confidence": "reviewed"
     },
     {
@@ -11557,6 +12005,27 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(III)[I",
+      "originalName": "a",
+      "to": "buildFixedPointRotationMatrix",
+      "evidence": "Source-purpose review: Builds the matrix coefficients for two angles from fixed-point sine and cosine.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(Ljava/lang/String;CB)[Ljava/lang/String;",
+      "originalName": "a",
+      "to": "splitStringOnCharacter",
+      "evidence": "Source-purpose review: Counts separator positions and copies the resulting substrings into an array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(ZLjava/awt/Canvas;)V",
+      "originalName": "a",
+      "to": "attachCanvasInputListeners",
+      "evidence": "Source-purpose review: Attaches the keyboard, mouse and optional wheel input handlers.",
       "confidence": "reviewed"
     },
     {
@@ -12029,10 +12498,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ui.a(IC)Z",
+      "originalName": "a",
+      "to": "isAllowedNameCharacter",
+      "evidence": "Source-purpose review: Tests the character against alphanumeric and configured name character sets.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ui.a(ILjava/lang/String;)Lud;",
       "originalName": "a",
       "to": "getValidationStatus",
       "evidence": "Source-purpose review: Returns the validation status for the supplied text using the concrete registration field rules.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ui.a(IZ)Z",
+      "originalName": "a",
+      "to": "isResourceSelectionEnabled",
+      "evidence": "Source-purpose review: Checks the resource flag bit and always enables the default selection.",
       "confidence": "reviewed"
     },
     {
@@ -12043,10 +12526,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ui.a(Ljava/lang/String;Ljava/lang/String;B)Z",
+      "originalName": "a",
+      "to": "containsNameOrReverseWithoutUnderscores",
+      "evidence": "Source-purpose review: Strips underscores from the name and searches for it forwards and backwards.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ui.b(Ljava/lang/String;I)Z",
       "originalName": "b",
       "to": "containsEmailComponent",
       "evidence": "Source-purpose review: Checks whether the password contains the email address local part or domain, ignoring case.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ui.g(I)V",
+      "originalName": "g",
+      "to": "releaseKeyHandler",
+      "evidence": "Source-purpose review: Clears the shared key input handler under its monitor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ui.h(I)V",
+      "originalName": "h",
+      "to": "clearPasswordValidatorReferences",
+      "evidence": "Source-purpose review: Clears the retained password widget resources at shutdown.",
       "confidence": "reviewed"
     },
     {
@@ -12815,7 +13319,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-trackcontroller-rules.mjs": "edecc20b3dd537cbdadc180da58728d07ddf4bc1fa73dcc98ff0087cc65ddc08",
-      "trackcontroller-names.json": "ad072189c48e3151addb3faeab2c3b27e17c1772cf1fc5d3cee4cd655814e9b3",
+      "trackcontroller-names.json": "d37e9659032781114aa774a1bbc9525130d620c85ad22ddd84cd365899c6227d",
       "reproduce-trackcontroller.mjs": "a19aeb34065d45283fe3ccc739656e3d43ea775242fdbecb34698f86b84538b9",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

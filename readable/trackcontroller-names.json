@@ -844,6 +844,21 @@
       "mf",
       "GameScreenMenuLayout",
       "Stores option IDs, back destinations, orientation and geometry indexed by game screen."
+    ],
+    [
+      "ba",
+      "GameServiceMode",
+      "Represents a mode whose singleton identity determines whether game-service requests are allowed."
+    ],
+    [
+      "gk",
+      "RankingResponseHandler",
+      "Consumes ranking responses and decodes player names and packed score rows for the ranking workspace."
+    ],
+    [
+      "qg",
+      "ChatHistoryUpdates",
+      "Filters incoming chat entries against retained message identities before appending them to history."
     ]
   ],
   "methods": [
@@ -10821,6 +10836,489 @@
       "(II)Lqi;",
       "setHorizontalOffset",
       "Source-purpose review: Sets the sprite and text horizontal offset used by widget rendering."
+    ],
+    [
+      "ch",
+      "p",
+      "(I)V",
+      "enableValueAcknowledgements",
+      "Source-purpose review: Enables the client packet group for queued value acknowledgements."
+    ],
+    [
+      "ch",
+      "a",
+      "(ZI)V",
+      "enableCommonPacketTypes",
+      "Source-purpose review: Enables the default packet groups and sets the optional packet group flag."
+    ],
+    [
+      "ch",
+      "f",
+      "(B)V",
+      "enableLeaderboardResponses",
+      "Source-purpose review: Enables the packet group that dispatches leaderboard responses."
+    ],
+    [
+      "ch",
+      "k",
+      "(I)V",
+      "handleOpenUrlPacket",
+      "Source-purpose review: Reads the packet option and decoded URL bytes and forwards them to the browser handler."
+    ],
+    [
+      "ch",
+      "a",
+      "(IZZZZ)V",
+      "configureGamePacketTypes",
+      "Source-purpose review: Initializes the shared packet flags and enables optional groups selected by the game."
+    ],
+    [
+      "ch",
+      "m",
+      "(I)V",
+      "restoreRasterState",
+      "Source-purpose review: Pops the saved raster buffer and clip, restores both and recycles the record."
+    ],
+    [
+      "ch",
+      "g",
+      "(B)V",
+      "enableProgressResponses",
+      "Source-purpose review: Enables the packet group that dispatches progress responses."
+    ],
+    [
+      "ch",
+      "n",
+      "(I)V",
+      "clearGameShellReferences",
+      "Source-purpose review: Drops the shared shell references used during shutdown."
+    ],
+    [
+      "ch",
+      "h",
+      "(B)V",
+      "enableSavedDataResponses",
+      "Source-purpose review: Enables the packet group that dispatches saved data responses."
+    ],
+    [
+      "ra",
+      "a",
+      "(Z)V",
+      "drawAnimatedLevelView",
+      "Source-purpose review: Draws the level grid and renders the particles animating along the track."
+    ],
+    [
+      "ra",
+      "a",
+      "(IIIIB[II[IIIII)V",
+      "blitTiledRaster",
+      "Source-purpose review: Copies the source raster into the destination while wrapping along both tile axes."
+    ],
+    [
+      "ra",
+      "a",
+      "(IIIIIII)V",
+      "chooseTrackExitDirection",
+      "Source-purpose review: Masks the tile connections and selects a direction for the chosen exit."
+    ],
+    [
+      "ra",
+      "c",
+      "(B)V",
+      "randomizeTrackJunctionChoices",
+      "Source-purpose review: Fills the per-cell junction choice table with random bit masks."
+    ],
+    [
+      "ra",
+      "b",
+      "(IIII)I",
+      "selectTrackExitMask",
+      "Source-purpose review: Chooses a set connection bit, using the retained cell preference to break two-way ties."
+    ],
+    [
+      "sl",
+      "a",
+      "(B)V",
+      "clearLevelGridReferences",
+      "Source-purpose review: Drops the level grid’s static hotspot reference."
+    ],
+    [
+      "sl",
+      "a",
+      "(IIII)V",
+      "drawAnimatedTrackSprite",
+      "Source-purpose review: Draws the current frame from the track sprite sequence using the selected orientation."
+    ],
+    [
+      "sl",
+      "a",
+      "(II)Lth;",
+      "queueAchievementQuery",
+      "Source-purpose review: Creates a pending achievement query record and sends the associated packet."
+    ],
+    [
+      "sl",
+      "b",
+      "(B)V",
+      "checkResetGuard",
+      "Source-purpose review: The reset call checks the guard value and changes the static sentinel only when the guard differs."
+    ],
+    [
+      "sl",
+      "a",
+      "(IBI)V",
+      "drawTrackGoalPanel",
+      "Source-purpose review: Draws the clipped target track layout inside its sidebar frame."
+    ],
+    [
+      "ba",
+      "a",
+      "(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;II)I",
+      "pollAccountCreation",
+      "Source-purpose review: Wraps the submitted identifiers and polls the account creation request."
+    ],
+    [
+      "ba",
+      "a",
+      "(Ljava/lang/String;Z)Z",
+      "hasUniformCharacters",
+      "Source-purpose review: Checks whether the whole string repeats its first character."
+    ],
+    [
+      "ba",
+      "a",
+      "(I)Z",
+      "allowsGameServiceRequests",
+      "Source-purpose review: Tests the mode against the singletons that permit game-service operations."
+    ],
+    [
+      "ba",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Drops the statically retained price, prompt and formatting references."
+    ],
+    [
+      "gk",
+      "a",
+      "(Ljava/lang/String;Ljava/applet/Applet;I)V",
+      "openAppletRelativePage",
+      "Source-purpose review: Resolves a path against the applet codebase and opens it with session URL overrides."
+    ],
+    [
+      "gk",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the static font and other retained references."
+    ],
+    [
+      "gk",
+      "a",
+      "(B)V",
+      "handleRankingResponsePacket",
+      "Source-purpose review: Finds the queued ranking request and incorporates the received score rows."
+    ],
+    [
+      "gk",
+      "a",
+      "([Ljava/lang/String;B)V",
+      "publishAccountNameSuggestions",
+      "Source-purpose review: Passes the available name suggestions to the open account forms."
+    ],
+    [
+      "fc",
+      "c",
+      "(I)Z",
+      "isGameSessionConnected",
+      "Source-purpose review: Tests whether the game session is active and ready for service use."
+    ],
+    [
+      "fc",
+      "a",
+      "(ZZZI)Ljava/lang/String;",
+      "getDiscardResultsSuffix",
+      "Source-purpose review: Selects the discard confirmation suffix based on pending result flags."
+    ],
+    [
+      "fc",
+      "a",
+      "(IIIBI)V",
+      "drawWidgetHighlight",
+      "Source-purpose review: Draws the top and bottom highlight edges and shades the pixels within the widget area."
+    ],
+    [
+      "fc",
+      "a",
+      "(Z)V",
+      "disposeAudioOutputs",
+      "Source-purpose review: Disposes both shared audio output channels when present."
+    ],
+    [
+      "ha",
+      "e",
+      "(I)V",
+      "clearSampleReferences",
+      "Source-purpose review: Releases the sample, stream and envelope references held by the MIDI voice."
+    ],
+    [
+      "ha",
+      "a",
+      "(Ljava/math/BigInteger;Ljava/math/BigInteger;I[BIBLbe;)V",
+      "writeEncryptedCredentialBlock",
+      "Source-purpose review: Builds the encrypted credential payload using the supplied public key parameters."
+    ],
+    [
+      "ha",
+      "a",
+      "(Ljava/lang/String;I)Loi;",
+      "validateEmailAddress",
+      "Source-purpose review: Splits the candidate at the at-sign and validates its local part and domain."
+    ],
+    [
+      "ha",
+      "a",
+      "(Loh;IILoh;)V",
+      "configureOverlayFonts",
+      "Source-purpose review: Stores the overlay fonts and updates its layout from their line metrics."
+    ],
+    [
+      "qe",
+      "a",
+      "(IILnb;I)V",
+      "configurePlaybackGainAndTiming",
+      "Source-purpose review: Configures a MIDI player’s channel gain and timing before mixing."
+    ],
+    [
+      "qe",
+      "a",
+      "(II)V",
+      "setMasterVolume",
+      "Source-purpose review: Sets the gain split between the two players during a crossfade."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIII)[Lqj;",
+      "buildColoredWidgetSprites",
+      "Source-purpose review: Builds tinted RGB widget sprites from the supplied palette colors."
+    ],
+    [
+      "qe",
+      "a",
+      "(ZIZILwb;I)V",
+      "switchTrack",
+      "Source-purpose review: Switches the active score, preparing or stopping the player and managing the crossfade."
+    ],
+    [
+      "hh",
+      "b",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the shared static message text."
+    ],
+    [
+      "hh",
+      "b",
+      "(I)V",
+      "handleContactListPacket",
+      "Source-purpose review: Decodes account contacts and updates the name-indexed contact records."
+    ],
+    [
+      "hh",
+      "a",
+      "(B)V",
+      "showAccountRegistrationForm",
+      "Source-purpose review: Closes the login dialog and replaces the account dialog contents with the registration form."
+    ],
+    [
+      "nj",
+      "a",
+      "(I)V",
+      "restartLoginForRegistration",
+      "Source-purpose review: Resets the login state and shows the account login dialog in the registration flow."
+    ],
+    [
+      "nj",
+      "b",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the class’s static level value label at shutdown."
+    ],
+    [
+      "nj",
+      "b",
+      "(B)V",
+      "clearLoadingBarResources",
+      "Source-purpose review: Drops the image and font allocated by the loading bar renderer."
+    ],
+    [
+      "nj",
+      "a",
+      "(BLjava/lang/String;)Lve;",
+      "findIgnoredPlayerByName",
+      "Source-purpose review: Finds the normalized display name in the secondary contact index."
+    ],
+    [
+      "nj",
+      "a",
+      "(B)V",
+      "clearMeshFaceBucketCounts",
+      "Source-purpose review: Zeros the mesh face counters used for depth buckets."
+    ],
+    [
+      "nj",
+      "a",
+      "(Lq;B)V",
+      "appendBoundedChatHistory",
+      "Source-purpose review: Counts chat entries by category and appends the incoming record under the history limits."
+    ],
+    [
+      "sf",
+      "a",
+      "(Lla;Z)Lpf;",
+      "decodePackedLogoMesh",
+      "Source-purpose review: Decodes the logo mesh’s packed vertex coordinates and face arrays."
+    ],
+    [
+      "sf",
+      "a",
+      "(CI)Z",
+      "isAccountNameSeparator",
+      "Source-purpose review: Recognizes spaces, nonbreaking spaces, underscores and hyphens."
+    ],
+    [
+      "sf",
+      "a",
+      "(Ljava/lang/CharSequence;CI)I",
+      "countCharacterOccurrences",
+      "Source-purpose review: Counts the instances of the supplied character in the sequence."
+    ],
+    [
+      "sf",
+      "j",
+      "(I)Z",
+      "getPendingRegistrationOptIn",
+      "Source-purpose review: Reads the registration opt-in value for the account request."
+    ],
+    [
+      "sf",
+      "b",
+      "(Z)V",
+      "clearStaticReferences",
+      "Source-purpose review: Drops the static widget and frame references at shutdown."
+    ],
+    [
+      "pf",
+      "a",
+      "(IIBII)V",
+      "scaleVertices",
+      "Source-purpose review: Scales the three mesh axes using integer numerators and a common divisor."
+    ],
+    [
+      "pf",
+      "a",
+      "(B)V",
+      "invalidateBounds",
+      "Source-purpose review: Clears the flag that marks the mesh bounds cache as valid."
+    ],
+    [
+      "pf",
+      "a",
+      "(IBII)V",
+      "translateVertices",
+      "Source-purpose review: Adds the coordinate offsets to each vertex before invalidating cached bounds."
+    ],
+    [
+      "pf",
+      "b",
+      "(I)V",
+      "ensureMeshBounds",
+      "Source-purpose review: Initializes cached bounds and extent from the vertex coordinates if needed."
+    ],
+    [
+      "qg",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getHoveredTooltipText",
+      "Source-purpose review: Returns the active tooltip only while its hover timing is inside the display interval."
+    ],
+    [
+      "qg",
+      "b",
+      "(Z)V",
+      "clearFullscreenAndQuitText",
+      "Source-purpose review: Drops the statically retained prompt text at shutdown."
+    ],
+    [
+      "qg",
+      "a",
+      "(I)V",
+      "lowerVolumeToPreviousStep",
+      "Source-purpose review: Moves the sound volume down to the preceding control step."
+    ],
+    [
+      "qg",
+      "a",
+      "(Lq;Z)V",
+      "appendUniqueChatMessage",
+      "Source-purpose review: Accepts a populated chat record and skips messages with a duplicate identity."
+    ],
+    [
+      "te",
+      "a",
+      "(ZLjava/awt/Canvas;)V",
+      "attachCanvasInputListeners",
+      "Source-purpose review: Attaches the keyboard, mouse and optional wheel input handlers."
+    ],
+    [
+      "te",
+      "a",
+      "(III)[I",
+      "buildFixedPointRotationMatrix",
+      "Source-purpose review: Builds the matrix coefficients for two angles from fixed-point sine and cosine."
+    ],
+    [
+      "te",
+      "a",
+      "(Ljava/lang/String;CB)[Ljava/lang/String;",
+      "splitStringOnCharacter",
+      "Source-purpose review: Counts separator positions and copies the resulting substrings into an array."
+    ],
+    [
+      "ui",
+      "g",
+      "(I)V",
+      "releaseKeyHandler",
+      "Source-purpose review: Clears the shared key input handler under its monitor."
+    ],
+    [
+      "ui",
+      "h",
+      "(I)V",
+      "clearPasswordValidatorReferences",
+      "Source-purpose review: Clears the retained password widget resources at shutdown."
+    ],
+    [
+      "ui",
+      "a",
+      "(IC)Z",
+      "isAllowedNameCharacter",
+      "Source-purpose review: Tests the character against alphanumeric and configured name character sets."
+    ],
+    [
+      "ui",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;B)Z",
+      "containsNameOrReverseWithoutUnderscores",
+      "Source-purpose review: Strips underscores from the name and searches for it forwards and backwards."
+    ],
+    [
+      "ui",
+      "a",
+      "(IZ)Z",
+      "isResourceSelectionEnabled",
+      "Source-purpose review: Checks the resource flag bit and always enables the default selection."
     ]
   ],
   "fields": [
