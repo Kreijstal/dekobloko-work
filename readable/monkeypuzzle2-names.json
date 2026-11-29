@@ -834,6 +834,66 @@
       "wf",
       "PendingIntegerRecordWrite",
       "Carries the integer record operation matched by its selector and signed-smart key."
+    ],
+    [
+      "ac",
+      "ClientRasterAndVectorSupport",
+      "Holds the client raster target and computes differences between 2D vectors."
+    ],
+    [
+      "fl",
+      "VineAndMusicSupport",
+      "Resets the vine particles for a new level and raises the game music volume."
+    ],
+    [
+      "gb",
+      "VineDistanceConstraint",
+      "Connects two movable vine particles or a particle and a fixed anchor and adjusts their positions to enforce the rest distance."
+    ],
+    [
+      "he",
+      "AchievementNotificationEntry",
+      "A queued entry created with the index of an achievement just earned."
+    ],
+    [
+      "hj",
+      "MonkeyPuzzleGame",
+      "Owns the current level, score, waterline, gameplay tick and scene drawing."
+    ],
+    [
+      "il",
+      "PuzzlePieceConnection",
+      "Connects two puzzle pieces and adjusts their positions according to the distance between them."
+    ],
+    [
+      "ki",
+      "PuzzlePiece",
+      "Represents a monkey, nut or other piece in the level with position, visual state and up to six neighbors."
+    ],
+    [
+      "kk",
+      "GameMenuPage",
+      "Draws the selected game menu page and processes its keyboard and pointer selection."
+    ],
+    [
+      "rb",
+      "SocialContactEntry",
+      "Holds the name and state properties for a contact in the social list."
+    ],
+    [
+      "re",
+      "DistortionFalloffTables",
+      "Precomputes the radial falloff values read by the scene distortion scanlines."
+    ],
+    [
+      "sj",
+      "ModelMesh",
+      "Holds mesh geometry, supports vertex transforms and caches the mesh bounds."
+    ],
+    [
+      "wg",
+      "VineParticle",
+      "Stores a vine particle’s current and previous position and accumulated acceleration for Verlet integration."
     ]
   ],
   "methods": [
@@ -9964,6 +10024,517 @@
       "(ILwf;I)V",
       "writeIntegerRecordUpdate",
       "Source-purpose review: Writes a checksummed integer record update using the pending selector and key."
+    ],
+    [
+      "ab",
+      "a",
+      "(II[Lle;IIB)V",
+      "drawTintedHorizontalThreeSlice",
+      "Source-purpose review: Draws the two tinted end caps and repeats the tinted center sprite across the clipped span."
+    ],
+    [
+      "ac",
+      "a",
+      "([FI[F)[F",
+      "subtractVectors",
+      "Source-purpose review: Returns the component differences between two 2D vectors."
+    ],
+    [
+      "al",
+      "a",
+      "(IB)V",
+      "drawLevelBackground",
+      "Source-purpose review: Draws the background for the selected scene, including frame-dependent overlay opacity."
+    ],
+    [
+      "ca",
+      "a",
+      "(IIIIII[III)V",
+      "rasterizeHalfBlendedTriangle",
+      "Source-purpose review: Clips and fills a flat-color triangle using a half-blend span."
+    ],
+    [
+      "cf",
+      "c",
+      "(B)[Lle;",
+      "buildDecodedRgbOrArgbSpriteFrames",
+      "Source-purpose review: Builds the decoded frame sequence with an alpha plane when the frame supplies one."
+    ],
+    [
+      "ck",
+      "a",
+      "(II)[Lle;",
+      "createSolidCenterNineSlice",
+      "Source-purpose review: Builds a nine-slice with a solid center and empty edge slots."
+    ],
+    [
+      "df",
+      "f",
+      "(I)V",
+      "drawMovingSceneSprites",
+      "Source-purpose review: Draws the moving scene sprites and flips them horizontally according to their motion."
+    ],
+    [
+      "df",
+      "h",
+      "(I)V",
+      "clearMeshPriorityBucketCounts",
+      "Source-purpose review: Zeros the shared priority bucket count array."
+    ],
+    [
+      "df",
+      "a",
+      "(Ljava/lang/String;Lad;BLjava/lang/String;)Lai;",
+      "loadFirstIndexedSpriteByName",
+      "Source-purpose review: Resolves the archive group and file names and loads the first indexed sprite."
+    ],
+    [
+      "e",
+      "a",
+      "(IBI)V",
+      "unlockAchievement",
+      "Source-purpose review: Marks a newly earned achievement and queues its notification and save operation as applicable."
+    ],
+    [
+      "eb",
+      "b",
+      "(IIIII)V",
+      "drawBeveledWidgetBorder",
+      "Source-purpose review: Draws the border’s light and dark horizontal and vertical edges."
+    ],
+    [
+      "ed",
+      "a",
+      "(Lad;I)V",
+      "loadStartupLogoSound",
+      "Source-purpose review: Loads the shared Vorbis headers and decodes the logo sound asset."
+    ],
+    [
+      "fl",
+      "b",
+      "(I)V",
+      "resetVineParticles",
+      "Source-purpose review: Restores the vine’s starting positions and accumulated gravity."
+    ],
+    [
+      "fl",
+      "a",
+      "(I)V",
+      "increaseMusicVolume",
+      "Source-purpose review: Raises volume by one step or caps it at the maximum."
+    ],
+    [
+      "gb",
+      "a",
+      "(I)V",
+      "clearDecodedSpriteBuffers",
+      "Source-purpose review: Releases the temporary palette, size, offset and index buffers used to decode a sprite sheet."
+    ],
+    [
+      "gb",
+      "a",
+      "(Z)Z",
+      "pollVariableLengthPacket",
+      "Source-purpose review: Reads the pending inbound length field when needed and then waits for that many bytes."
+    ],
+    [
+      "gb",
+      "c",
+      "(B)V",
+      "satisfyDistanceConstraint",
+      "Source-purpose review: Moves the particle pair or the single anchored particle toward the rest length."
+    ],
+    [
+      "gb",
+      "b",
+      "(B)V",
+      "clearVineSupportReferences",
+      "Source-purpose review: Releases the static simulation and interface references declared by the class."
+    ],
+    [
+      "h",
+      "a",
+      "(IZ)V",
+      "queueTutorialHint",
+      "Source-purpose review: Starts a tutorial hint once when tutorials are enabled and no current hint is active."
+    ],
+    [
+      "he",
+      "e",
+      "(I)V",
+      "initializePuzzlePiecePools",
+      "Source-purpose review: Creates the reusable puzzle pieces and their connections and resets the level drawing buffer and counters."
+    ],
+    [
+      "he",
+      "a",
+      "(BIIII)[Lle;",
+      "createBeveledNineSlice",
+      "Source-purpose review: Constructs a nine-slice from shared solid tiles for the border and center."
+    ],
+    [
+      "hj",
+      "a",
+      "(III)I",
+      "getBouncingBannerY",
+      "Source-purpose review: Computes the banner’s entry and damped bounce offset from its age."
+    ],
+    [
+      "hj",
+      "f",
+      "(I)V",
+      "perturbGeckoHeading",
+      "Source-purpose review: Randomly perturbs the gecko’s 16-bit heading and wraps or reflects the result into range."
+    ],
+    [
+      "hj",
+      "d",
+      "(I)V",
+      "enterLossSequence",
+      "Source-purpose review: Starts the loss sequence and queues the score when the current mode permits it."
+    ],
+    [
+      "hj",
+      "e",
+      "(I)V",
+      "updateWaterDistortionPalette",
+      "Source-purpose review: Blends the distortion palette based on the distance between the waterline and the lowest piece."
+    ],
+    [
+      "hj",
+      "a",
+      "(I)V",
+      "updateScoreText",
+      "Source-purpose review: Clamps the score at zero and refreshes its displayed decimal digits."
+    ],
+    [
+      "hj",
+      "a",
+      "(IIIIII)V",
+      "drawClippedWaterHighlight",
+      "Source-purpose review: Clips an additive vertical water highlight to the supplied span."
+    ],
+    [
+      "hj",
+      "b",
+      "(B)V",
+      "playCurrentLevelMusic",
+      "Source-purpose review: Starts the music cue for the current level background."
+    ],
+    [
+      "hj",
+      "a",
+      "(B)V",
+      "advanceLauncherTransition",
+      "Source-purpose review: Advances the launcher’s transition index within its four animation steps."
+    ],
+    [
+      "hj",
+      "g",
+      "(I)V",
+      "beginUpcomingPieceTransition",
+      "Source-purpose review: Resets the five preview slots so the outgoing sprites shrink in sequence."
+    ],
+    [
+      "hj",
+      "c",
+      "(B)V",
+      "submitScoreIfEligible",
+      "Source-purpose review: Queues the positive player score once when the game’s eligibility flag permits it."
+    ],
+    [
+      "hj",
+      "i",
+      "(I)V",
+      "updateUpcomingPiecePreviews",
+      "Source-purpose review: Advances the shrink and growth counters for the queued piece previews."
+    ],
+    [
+      "hj",
+      "c",
+      "(I)V",
+      "clearClientSeedFileReference",
+      "Source-purpose review: Releases the shared reference to the client seed file."
+    ],
+    [
+      "hj",
+      "h",
+      "(I)V",
+      "updateBirdAnimation",
+      "Source-purpose review: Advances the bird frames and interpolates a flight from a random start to an off-screen endpoint."
+    ],
+    [
+      "hj",
+      "a",
+      "(Z)V",
+      "selectPostGameMenu",
+      "Source-purpose review: Chooses the next menu page from the current score, progress and session state."
+    ],
+    [
+      "hj",
+      "a",
+      "(IZ)Z",
+      "pollIncomingBytes",
+      "Source-purpose review: Reads available game socket bytes until the requested amount is buffered or the socket fails."
+    ],
+    [
+      "hj",
+      "d",
+      "(B)V",
+      "updateGeckoMovement",
+      "Source-purpose review: Changes the gecko’s direction and advances it within the left border area."
+    ],
+    [
+      "hj",
+      "e",
+      "(B)V",
+      "tickGameplay",
+      "Source-purpose review: Advances the game’s controls, current scene, level transitions and score."
+    ],
+    [
+      "hj",
+      "b",
+      "(I)V",
+      "drawGameplayScene",
+      "Source-purpose review: Draws the active background, pieces, water effects and status overlays."
+    ],
+    [
+      "il",
+      "e",
+      "(I)V",
+      "applyPieceConnectionConstraint",
+      "Source-purpose review: Applies positional corrections to the connected puzzle pieces."
+    ],
+    [
+      "il",
+      "a",
+      "(I)Lfg;",
+      "createGameFrameClock",
+      "Source-purpose review: Constructs the game frame timer."
+    ],
+    [
+      "il",
+      "a",
+      "(ILki;FLki;)V",
+      "setConnectedPieces",
+      "Source-purpose review: Sets the two piece references and computes the constraint’s squared distance term."
+    ],
+    [
+      "ki",
+      "f",
+      "(I)V",
+      "advancePieceAnimation",
+      "Source-purpose review: Updates the age and frame selection of the piece."
+    ],
+    [
+      "ki",
+      "a",
+      "(BLjava/lang/String;)Ljava/lang/String;",
+      "reverseString",
+      "Source-purpose review: Copies the input characters in reverse order."
+    ],
+    [
+      "ki",
+      "b",
+      "(B)V",
+      "advanceMovingPiece",
+      "Source-purpose review: Updates a moving piece’s position and velocity and handles a bounce at either side of the play area."
+    ],
+    [
+      "ki",
+      "a",
+      "(BLgk;)V",
+      "decodeAnchoredPiece",
+      "Source-purpose review: Reads a puzzle piece from the level data, resets it and marks it anchored."
+    ],
+    [
+      "ki",
+      "a",
+      "(B)V",
+      "drawPiece",
+      "Source-purpose review: Draws the selected piece sprite and its optional highlight."
+    ],
+    [
+      "ki",
+      "a",
+      "(III)V",
+      "setPieceTypeAndColor",
+      "Source-purpose review: Assigns the piece type and color before resetting its state."
+    ],
+    [
+      "ki",
+      "a",
+      "(Lgk;Z)V",
+      "readLevelPieceFields",
+      "Source-purpose review: Reads the piece position, color and type from the level record."
+    ],
+    [
+      "ki",
+      "a",
+      "(Z)V",
+      "resetPieceState",
+      "Source-purpose review: Resets the reusable piece’s animation, links and movement flags."
+    ],
+    [
+      "ki",
+      "a",
+      "(ZLki;)V",
+      "removeNeighbor",
+      "Source-purpose review: Removes the linked piece, compacts the neighbor list and updates the matching-color count."
+    ],
+    [
+      "ki",
+      "e",
+      "(I)V",
+      "selectPieceSprite",
+      "Source-purpose review: Selects the sprite from the sheet associated with the piece type and color."
+    ],
+    [
+      "nh",
+      "a",
+      "(IIIIIIIII)Z",
+      "computeLineIntersection",
+      "Source-purpose review: Computes the intersection of two lines or indicates parallel lines."
+    ],
+    [
+      "nh",
+      "a",
+      "(B)V",
+      "initializeVinePhysics",
+      "Source-purpose review: Allocates the vine particles and connects them with particle and anchor constraints."
+    ],
+    [
+      "nh",
+      "b",
+      "(B)V",
+      "tickVinePhysics",
+      "Source-purpose review: Integrates the vine particles under gravity, iterates the constraints and pins the root."
+    ],
+    [
+      "oa",
+      "a",
+      "(F[FI)V",
+      "scaleVectorInPlace",
+      "Source-purpose review: Multiplies both components of a 2D vector by the scale."
+    ],
+    [
+      "pe",
+      "a",
+      "(I)V",
+      "drawGameplayDebugCounters",
+      "Source-purpose review: Draws the game diagnostics including cleared groups and frame and tick rates."
+    ],
+    [
+      "rb",
+      "c",
+      "(B)I",
+      "getStartupLoadingPercent",
+      "Source-purpose review: Returns the percentage assigned to the current startup archive milestone."
+    ],
+    [
+      "rb",
+      "a",
+      "(IB)V",
+      "loadPuzzleLevel",
+      "Source-purpose review: Loads the named level bytes and repopulates the active pieces and level state."
+    ],
+    [
+      "rb",
+      "h",
+      "(I)V",
+      "exitFullscreen",
+      "Source-purpose review: Restores the game canvas after leaving fullscreen and returns focus to it."
+    ],
+    [
+      "rf",
+      "a",
+      "(IIIZLsj;)V",
+      "bucketVisibleMeshFacesByDepth",
+      "Source-purpose review: Groups visible faces into depth buckets for rasterization."
+    ],
+    [
+      "sj",
+      "a",
+      "(IIIIZ)V",
+      "scaleVertices",
+      "Source-purpose review: Scales the three vertex coordinate arrays by the supplied axis ratios."
+    ],
+    [
+      "sj",
+      "a",
+      "(B)V",
+      "invalidateBounds",
+      "Source-purpose review: Marks the mesh bounds stale after a vertex transform."
+    ],
+    [
+      "sj",
+      "a",
+      "(IBII)V",
+      "translateVertices",
+      "Source-purpose review: Adds the supplied offsets to the vertex coordinate arrays and invalidates the bounds."
+    ],
+    [
+      "sj",
+      "a",
+      "(Lad;Lad;Lad;Lad;I)V",
+      "loadGameplayArt",
+      "Source-purpose review: Loads backgrounds, fonts, bird and gecko frames and other gameplay sprites."
+    ],
+    [
+      "sj",
+      "a",
+      "(III)Lle;",
+      "createSolidSquareSprite",
+      "Source-purpose review: Creates a square sprite and fills its pixels with the supplied color."
+    ],
+    [
+      "sj",
+      "c",
+      "(I)V",
+      "computeBoundsIfNeeded",
+      "Source-purpose review: Scans the mesh vertices for the coordinate minima and maxima when the cache is stale."
+    ],
+    [
+      "tl",
+      "a",
+      "(IZ)V",
+      "setTutorialHintFlags",
+      "Source-purpose review: Updates every tutorial hint flag and resets the active hint when clearing them."
+    ],
+    [
+      "uh",
+      "a",
+      "([FFB)[F",
+      "scaleVector",
+      "Source-purpose review: Returns a new 2D vector with both components multiplied by the scale."
+    ],
+    [
+      "uj",
+      "b",
+      "(I)V",
+      "resetLevelObjects",
+      "Source-purpose review: Returns bodies and links to their pools and resets the per-level counters and raster mask."
+    ],
+    [
+      "wg",
+      "a",
+      "([FB)F",
+      "squaredVectorLength",
+      "Source-purpose review: Returns the sum of the squared vector components."
+    ],
+    [
+      "wg",
+      "e",
+      "(I)V",
+      "integratePosition",
+      "Source-purpose review: Advances the particle using the previous position and accumulated force, then saves the old position."
+    ],
+    [
+      "wj",
+      "a",
+      "([FI[F)V",
+      "addVectorInPlace",
+      "Source-purpose review: Adds the supplied vector component-wise to the destination."
     ]
   ],
   "fields": [
