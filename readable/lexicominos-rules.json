@@ -710,6 +710,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ij",
+      "originalName": "ij",
+      "to": "TileDropComponent",
+      "evidence": "Collects connected board cells and the weighted edges used to calculate how far each component can fall.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ik",
       "originalName": "ik",
       "to": "DefaultTextWidgetRenderer",
@@ -1277,6 +1284,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:sg",
+      "originalName": "sg",
+      "to": "GameMenuController",
+      "evidence": "Owns the menu selection, runs the selected action and draws the appropriate screen and option states.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:sh",
       "originalName": "sh",
       "to": "ResourceArchive",
@@ -1337,6 +1351,13 @@
       "originalName": "tk",
       "to": "AwtFullscreenDisplay",
       "evidence": "Selects an AWT graphics device, lists its modes and saves and restores the original mode around exclusive fullscreen.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tl",
+      "originalName": "tl",
+      "to": "PieceAxisMotion",
+      "evidence": "Tracks the grid position and fractional motion of a falling piece axis or rotation.",
       "confidence": "reviewed"
     },
     {
@@ -1421,6 +1442,13 @@
       "originalName": "ve",
       "to": "TextLayout",
       "evidence": "Stores the wrapped lines of a widget’s text and maps between text offsets and rendered positions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:vf",
+      "originalName": "vf",
+      "to": "WordTileAnimation",
+      "evidence": "Stores the matched letters and interpolates their displayed coordinates and rotation during animation.",
       "confidence": "reviewed"
     },
     {
@@ -5274,10 +5302,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ij.a(IBLsh;I)[Ldb;",
+      "originalName": "a",
+      "to": "loadRgbSpriteFramesById",
+      "evidence": "Source-purpose review: Decodes the archive group and file and builds their RGB sprite frames.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ij.a(IILwf;)Ljava/lang/String;",
       "originalName": "a",
       "to": "readHuffmanCompressedText",
       "evidence": "Source-purpose review: Reads the clipped length, decodes Huffman bytes and advances by the compressed bytes consumed before converting the decoded bytes to text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(ILij;)Lij;",
+      "originalName": "a",
+      "to": "mergeTileComponents",
+      "evidence": "Source-purpose review: Merges the cell and edge lists into the other component and keeps a link to that replacement.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(I[Lij;)V",
+      "originalName": "a",
+      "to": "siftUpByFallDistance",
+      "evidence": "Source-purpose review: Moves the heap entry toward the root while its fall distance is lower than its parent’s.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(Ldf;I)V",
+      "originalName": "a",
+      "to": "appendUniqueChatMessage",
+      "evidence": "Source-purpose review: Skips a matching chat message identifier and decodes and appends the message when it is new.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(Lij;IIII)V",
+      "originalName": "a",
+      "to": "addTileAndFallConstraint",
+      "evidence": "Source-purpose review: Adds the board cell to its component and links the neighboring component with its available fall distance.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.b(I[Lij;)V",
+      "originalName": "b",
+      "to": "removeFromPriorityHeap",
+      "evidence": "Source-purpose review: Removes this entry by moving the smaller child into its slot and continuing down the heap.",
       "confidence": "reviewed"
     },
     {
@@ -9089,6 +9159,62 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sg.a(B)V",
+      "originalName": "a",
+      "to": "updateMenuAndBoard",
+      "evidence": "Source-purpose review: Consumes key events and pointer selection, dispatches actions and advances the board when active.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(BI)I",
+      "originalName": "a",
+      "to": "getMenuOptionX",
+      "evidence": "Source-purpose review: Calculates the horizontal offset for an option from the menu and option indices.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(BII)V",
+      "originalName": "a",
+      "to": "drawTutorialControlHighlight",
+      "evidence": "Source-purpose review: Draws the layered outline around a highlighted tutorial control.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(BLjava/lang/String;)Lhc;",
+      "originalName": "a",
+      "to": "findSecondaryContactByName",
+      "evidence": "Source-purpose review: Looks up the normalized contact name in the secondary contact table.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(I)V",
+      "originalName": "a",
+      "to": "handleMenuKeyEvent",
+      "evidence": "Source-purpose review: Processes the menu-specific key event, including selection navigation and activation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(II)Z",
+      "originalName": "a",
+      "to": "isMenuOptionVisible",
+      "evidence": "Source-purpose review: Provides the visibility decision used for menu drawing and hit testing, which allows the requested option on the normal path.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(IIB)I",
+      "originalName": "a",
+      "to": "getSliderValueAt",
+      "evidence": "Source-purpose review: Decodes the projected menu position and clamps the slider value to its range.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(III)I",
+      "originalName": "a",
+      "to": "findMenuOptionAt",
+      "evidence": "Source-purpose review: Decodes the projected UI pixel and finds the option whose bounds contain the decoded coordinates.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sg.a(IIIIILab;)Lra;",
       "originalName": "a",
       "to": "createFullscreenCanvas",
@@ -9096,10 +9222,108 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sg.a(IIILdb;I)V",
+      "originalName": "a",
+      "to": "drawBrightnessLimitedSpriteWithAlpha",
+      "evidence": "Source-purpose review: Clips the sprite and blends its brightness-limited pixels over the raster with the supplied alpha.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(IZI)V",
+      "originalName": "a",
+      "to": "handleMenuOptionInput",
+      "evidence": "Source-purpose review: Dispatches the selected option’s input and uses the input state to activate buttons or adjust controls.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(Ldb;III)V",
+      "originalName": "a",
+      "to": "drawBrightnessLimitedSprite",
+      "evidence": "Source-purpose review: Clips the sprite and draws it while limiting pixel brightness to the underlying raster.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sg.a(Ljava/awt/Component;I)V",
       "originalName": "a",
       "to": "attachKeyboardListeners",
       "evidence": "Source-purpose review: Attaches the game keyboard listener and its focus listener to the supplied component.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(Z)Z",
+      "originalName": "a",
+      "to": "isGuestMode",
+      "evidence": "Source-purpose review: Returns the account flow’s guest flag used to permit submitting the menu action without credentials.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(ZI)V",
+      "originalName": "a",
+      "to": "drawAchievementDetails",
+      "evidence": "Source-purpose review: Draws the selected achievement title, earned state, icon and explanation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(ZII)V",
+      "originalName": "a",
+      "to": "drawMenuOption",
+      "evidence": "Source-purpose review: Draws the option’s sprite and its selected state, including the special selector and slider graphics.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(ZIII)I",
+      "originalName": "a",
+      "to": "findDifficultySelectorSegmentAt",
+      "evidence": "Source-purpose review: Finds the segment under the projected pointer after checking for the selector option.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(ZZ)V",
+      "originalName": "a",
+      "to": "initializeMenuSelection",
+      "evidence": "Source-purpose review: Chooses the starting option, resets selection at the current pointer position and clears the detail selection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.b(BI)I",
+      "originalName": "b",
+      "to": "getMenuOptionY",
+      "evidence": "Source-purpose review: Calculates the option’s vertical location from the screen layout and option index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.b(I)V",
+      "originalName": "b",
+      "to": "clearMenuSupportReferences",
+      "evidence": "Source-purpose review: Releases retained static resources used by the game menus.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.b(II)I",
+      "originalName": "b",
+      "to": "getMenuOptionHeight",
+      "evidence": "Source-purpose review: Reads the shared option sprite height used by hit testing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.b(ZI)V",
+      "originalName": "b",
+      "to": "drawAchievementGrid",
+      "evidence": "Source-purpose review: Draws earned and unavailable achievement icons and updates the hovered or selected achievement.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.c(I)V",
+      "originalName": "c",
+      "to": "drawMenuContent",
+      "evidence": "Source-purpose review: Draws the menu options and screen-specific content and updates displayed word animations.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.d(I)V",
+      "originalName": "d",
+      "to": "drawMenuBackdropAndBoard",
+      "evidence": "Source-purpose review: Draws the current menu backdrop and the game board or achievement grid when enabled for the screen.",
       "confidence": "reviewed"
     },
     {
@@ -9726,6 +9950,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:tl.a(B)I",
+      "originalName": "a",
+      "to": "getScaledMotionOffset",
+      "evidence": "Source-purpose review: Converts the fractional axis position to an offset in the display scale.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.a(BI)I",
+      "originalName": "a",
+      "to": "getAcceleratedMotionStep",
+      "evidence": "Source-purpose review: Speeds up movement after repeated input in the same direction and limits the step size.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.a(I)V",
+      "originalName": "a",
+      "to": "clearMotionSupportReference",
+      "evidence": "Source-purpose review: Releases the static deque retained on the motion class.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.a(ZLng;)V",
+      "originalName": "a",
+      "to": "reverseDequeOrder",
+      "evidence": "Source-purpose review: Reverses the direction of all links in the sentinel-based deque.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:u.a(IIIILkf;)V",
       "originalName": "a",
       "to": "onWidgetActivated",
@@ -10213,6 +10465,55 @@
       "originalName": "a",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 2 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vf.a(B)V",
+      "originalName": "a",
+      "to": "clearWordAnimationSupportReferences",
+      "evidence": "Source-purpose review: Releases the static resources retained by the word animation class.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vf.a(IBII)V",
+      "originalName": "a",
+      "to": "setAnimationTarget",
+      "evidence": "Source-purpose review: Stores the current animation state and configures the new destination and duration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vf.a(III)V",
+      "originalName": "a",
+      "to": "queueVerticalTileShift",
+      "evidence": "Source-purpose review: Sets a new animation target by moving the current vertical target by full tile heights.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vf.a(ILoj;I)V",
+      "originalName": "a",
+      "to": "drawAnimatedWord",
+      "evidence": "Source-purpose review: Draws the animated word letters at their interpolated positions and rotation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vf.a(IZ)V",
+      "originalName": "a",
+      "to": "updateAnimationPosition",
+      "evidence": "Source-purpose review: Interpolates position and rotation or snaps to the final coordinates when the countdown ends.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vf.a(Lkd;ILkd;)V",
+      "originalName": "a",
+      "to": "insertNodeBefore",
+      "evidence": "Source-purpose review: Unlinks the supplied node and inserts it directly before the target node.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vf.a(ZLsh;)V",
+      "originalName": "a",
+      "to": "loadStartupLogoFinalFrameSlices",
+      "evidence": "Source-purpose review: Loads the startup logo’s final image and separates its top and bottom into two sprites.",
       "confidence": "reviewed"
     },
     {
@@ -10890,7 +11191,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-lexicominos-rules.mjs": "407068f51801d5f59706f9b1a51b92d3ce7dda65d765eac9640c3e370f3b044d",
-      "lexicominos-names.json": "52f10827f47735f626abba3527f7590a67c093cdf9ea3e59759272075f219170",
+      "lexicominos-names.json": "cc01780c3ca71f3ae197220404344566556e40950c9b3b24b939eb332b4c1a56",
       "reproduce-lexicominos.mjs": "e1c24466083fff6a218772ecf30ba63a0a8990b92c02a2782bc76177b5238062",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

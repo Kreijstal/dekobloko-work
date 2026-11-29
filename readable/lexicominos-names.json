@@ -784,6 +784,26 @@
       "ta",
       "IntrusiveDequeCursor",
       "Traverses a deque in either direction with an independent cursor."
+    ],
+    [
+      "ij",
+      "TileDropComponent",
+      "Collects connected board cells and the weighted edges used to calculate how far each component can fall."
+    ],
+    [
+      "sg",
+      "GameMenuController",
+      "Owns the menu selection, runs the selected action and draws the appropriate screen and option states."
+    ],
+    [
+      "tl",
+      "PieceAxisMotion",
+      "Tracks the grid position and fractional motion of a falling piece axis or rotation."
+    ],
+    [
+      "vf",
+      "WordTileAnimation",
+      "Stores the matched letters and interpolates their displayed coordinates and rotation during animation."
     ]
   ],
   "methods": [
@@ -9858,6 +9878,279 @@
       "(Lkd;I)Lkd;",
       "beginBackwardAt",
       "Source-purpose review: Starts backward traversal at the given node or at the tail of the deque."
+    ],
+    [
+      "ij",
+      "a",
+      "(Ldf;I)V",
+      "appendUniqueChatMessage",
+      "Source-purpose review: Skips a matching chat message identifier and decodes and appends the message when it is new."
+    ],
+    [
+      "ij",
+      "b",
+      "(I[Lij;)V",
+      "removeFromPriorityHeap",
+      "Source-purpose review: Removes this entry by moving the smaller child into its slot and continuing down the heap."
+    ],
+    [
+      "ij",
+      "a",
+      "(ILij;)Lij;",
+      "mergeTileComponents",
+      "Source-purpose review: Merges the cell and edge lists into the other component and keeps a link to that replacement."
+    ],
+    [
+      "ij",
+      "a",
+      "(Lij;IIII)V",
+      "addTileAndFallConstraint",
+      "Source-purpose review: Adds the board cell to its component and links the neighboring component with its available fall distance."
+    ],
+    [
+      "ij",
+      "a",
+      "(IBLsh;I)[Ldb;",
+      "loadRgbSpriteFramesById",
+      "Source-purpose review: Decodes the archive group and file and builds their RGB sprite frames."
+    ],
+    [
+      "ij",
+      "a",
+      "(I[Lij;)V",
+      "siftUpByFallDistance",
+      "Source-purpose review: Moves the heap entry toward the root while its fall distance is lower than its parent’s."
+    ],
+    [
+      "sg",
+      "a",
+      "(I)V",
+      "handleMenuKeyEvent",
+      "Source-purpose review: Processes the menu-specific key event, including selection navigation and activation."
+    ],
+    [
+      "sg",
+      "a",
+      "(BII)V",
+      "drawTutorialControlHighlight",
+      "Source-purpose review: Draws the layered outline around a highlighted tutorial control."
+    ],
+    [
+      "sg",
+      "a",
+      "(ZI)V",
+      "drawAchievementDetails",
+      "Source-purpose review: Draws the selected achievement title, earned state, icon and explanation."
+    ],
+    [
+      "sg",
+      "a",
+      "(IZI)V",
+      "handleMenuOptionInput",
+      "Source-purpose review: Dispatches the selected option’s input and uses the input state to activate buttons or adjust controls."
+    ],
+    [
+      "sg",
+      "b",
+      "(I)V",
+      "clearMenuSupportReferences",
+      "Source-purpose review: Releases retained static resources used by the game menus."
+    ],
+    [
+      "sg",
+      "b",
+      "(BI)I",
+      "getMenuOptionY",
+      "Source-purpose review: Calculates the option’s vertical location from the screen layout and option index."
+    ],
+    [
+      "sg",
+      "b",
+      "(ZI)V",
+      "drawAchievementGrid",
+      "Source-purpose review: Draws earned and unavailable achievement icons and updates the hovered or selected achievement."
+    ],
+    [
+      "sg",
+      "a",
+      "(II)Z",
+      "isMenuOptionVisible",
+      "Source-purpose review: Provides the visibility decision used for menu drawing and hit testing, which allows the requested option on the normal path."
+    ],
+    [
+      "sg",
+      "b",
+      "(II)I",
+      "getMenuOptionHeight",
+      "Source-purpose review: Reads the shared option sprite height used by hit testing."
+    ],
+    [
+      "sg",
+      "a",
+      "(BLjava/lang/String;)Lhc;",
+      "findSecondaryContactByName",
+      "Source-purpose review: Looks up the normalized contact name in the secondary contact table."
+    ],
+    [
+      "sg",
+      "a",
+      "(IIB)I",
+      "getSliderValueAt",
+      "Source-purpose review: Decodes the projected menu position and clamps the slider value to its range."
+    ],
+    [
+      "sg",
+      "a",
+      "(ZZ)V",
+      "initializeMenuSelection",
+      "Source-purpose review: Chooses the starting option, resets selection at the current pointer position and clears the detail selection."
+    ],
+    [
+      "sg",
+      "a",
+      "(IIILdb;I)V",
+      "drawBrightnessLimitedSpriteWithAlpha",
+      "Source-purpose review: Clips the sprite and blends its brightness-limited pixels over the raster with the supplied alpha."
+    ],
+    [
+      "sg",
+      "a",
+      "(Ldb;III)V",
+      "drawBrightnessLimitedSprite",
+      "Source-purpose review: Clips the sprite and draws it while limiting pixel brightness to the underlying raster."
+    ],
+    [
+      "sg",
+      "a",
+      "(III)I",
+      "findMenuOptionAt",
+      "Source-purpose review: Decodes the projected UI pixel and finds the option whose bounds contain the decoded coordinates."
+    ],
+    [
+      "sg",
+      "c",
+      "(I)V",
+      "drawMenuContent",
+      "Source-purpose review: Draws the menu options and screen-specific content and updates displayed word animations."
+    ],
+    [
+      "sg",
+      "d",
+      "(I)V",
+      "drawMenuBackdropAndBoard",
+      "Source-purpose review: Draws the current menu backdrop and the game board or achievement grid when enabled for the screen."
+    ],
+    [
+      "sg",
+      "a",
+      "(ZII)V",
+      "drawMenuOption",
+      "Source-purpose review: Draws the option’s sprite and its selected state, including the special selector and slider graphics."
+    ],
+    [
+      "sg",
+      "a",
+      "(Z)Z",
+      "isGuestMode",
+      "Source-purpose review: Returns the account flow’s guest flag used to permit submitting the menu action without credentials."
+    ],
+    [
+      "sg",
+      "a",
+      "(ZIII)I",
+      "findDifficultySelectorSegmentAt",
+      "Source-purpose review: Finds the segment under the projected pointer after checking for the selector option."
+    ],
+    [
+      "sg",
+      "a",
+      "(BI)I",
+      "getMenuOptionX",
+      "Source-purpose review: Calculates the horizontal offset for an option from the menu and option indices."
+    ],
+    [
+      "sg",
+      "a",
+      "(B)V",
+      "updateMenuAndBoard",
+      "Source-purpose review: Consumes key events and pointer selection, dispatches actions and advances the board when active."
+    ],
+    [
+      "tl",
+      "a",
+      "(ZLng;)V",
+      "reverseDequeOrder",
+      "Source-purpose review: Reverses the direction of all links in the sentinel-based deque."
+    ],
+    [
+      "tl",
+      "a",
+      "(I)V",
+      "clearMotionSupportReference",
+      "Source-purpose review: Releases the static deque retained on the motion class."
+    ],
+    [
+      "tl",
+      "a",
+      "(BI)I",
+      "getAcceleratedMotionStep",
+      "Source-purpose review: Speeds up movement after repeated input in the same direction and limits the step size."
+    ],
+    [
+      "tl",
+      "a",
+      "(B)I",
+      "getScaledMotionOffset",
+      "Source-purpose review: Converts the fractional axis position to an offset in the display scale."
+    ],
+    [
+      "vf",
+      "a",
+      "(III)V",
+      "queueVerticalTileShift",
+      "Source-purpose review: Sets a new animation target by moving the current vertical target by full tile heights."
+    ],
+    [
+      "vf",
+      "a",
+      "(IBII)V",
+      "setAnimationTarget",
+      "Source-purpose review: Stores the current animation state and configures the new destination and duration."
+    ],
+    [
+      "vf",
+      "a",
+      "(IZ)V",
+      "updateAnimationPosition",
+      "Source-purpose review: Interpolates position and rotation or snaps to the final coordinates when the countdown ends."
+    ],
+    [
+      "vf",
+      "a",
+      "(B)V",
+      "clearWordAnimationSupportReferences",
+      "Source-purpose review: Releases the static resources retained by the word animation class."
+    ],
+    [
+      "vf",
+      "a",
+      "(ZLsh;)V",
+      "loadStartupLogoFinalFrameSlices",
+      "Source-purpose review: Loads the startup logo’s final image and separates its top and bottom into two sprites."
+    ],
+    [
+      "vf",
+      "a",
+      "(ILoj;I)V",
+      "drawAnimatedWord",
+      "Source-purpose review: Draws the animated word letters at their interpolated positions and rotation."
+    ],
+    [
+      "vf",
+      "a",
+      "(Lkd;ILkd;)V",
+      "insertNodeBefore",
+      "Source-purpose review: Unlinks the supplied node and inserts it directly before the target node."
     ]
   ],
   "fields": [
