@@ -824,6 +824,26 @@
       "wa",
       "DelayedInboundPacket",
       "Stores a packet opcode, payload and release timestamp for the incoming packet delay queue."
+    ],
+    [
+      "hb",
+      "WeightedObjectCache",
+      "Indexes entries by long key and evicts in recency order until the total weight fits."
+    ],
+    [
+      "jd",
+      "SliderWidgetRenderer",
+      "Paints a slider background, track, tick circles and optional label."
+    ],
+    [
+      "jf",
+      "PendingBytePairRequest",
+      "Holds the two byte values that the packet writer serializes for each queued request."
+    ],
+    [
+      "mf",
+      "GameScreenMenuLayout",
+      "Stores option IDs, back destinations, orientation and geometry indexed by game screen."
     ]
   ],
   "methods": [
@@ -10248,6 +10268,559 @@
       "(Ljf;II)V",
       "writeBytePairRequestPacket",
       "Source-purpose review: Writes the supplied opcode and both byte values from the pending record."
+    ],
+    [
+      "ri",
+      "a",
+      "(Lja;ILja;Lme;)V",
+      "advanceMovingBlock",
+      "Source-purpose review: Advances one moving block, writes its completed step to the grid and queues further movement as needed."
+    ],
+    [
+      "ri",
+      "a",
+      "(BI)I",
+      "getLayoutTrackValue",
+      "Source-purpose review: Returns track data stripped of transient flags and excludes player and moving cells from the layout."
+    ],
+    [
+      "ri",
+      "a",
+      "([[IIII)I",
+      "getLayoutTrackValueAt",
+      "Source-purpose review: Looks up a normalized track cell or returns zero beyond the layout bounds."
+    ],
+    [
+      "ri",
+      "b",
+      "(IBI)I",
+      "getIncomingMovementFlag",
+      "Source-purpose review: Maps a directional step to the flag written on the destination cell."
+    ],
+    [
+      "ri",
+      "a",
+      "(IZ)V",
+      "tickLevelCompletion",
+      "Source-purpose review: Animates the completion overlay, counts bonuses into the score and consumes menu input."
+    ],
+    [
+      "ri",
+      "f",
+      "(I)V",
+      "drawLevelCompletionAchievements",
+      "Source-purpose review: Animates the congratulations heading and cycles through the newly earned achievements."
+    ],
+    [
+      "ri",
+      "c",
+      "(II)V",
+      "exitActiveLevel",
+      "Source-purpose review: Stops the in-level audio sequence and chooses the next screen from the score and pending progress."
+    ],
+    [
+      "ri",
+      "b",
+      "(ZI)V",
+      "drawTutorialHints",
+      "Source-purpose review: Draws tutorial text and flashing board markers according to the player and block positions."
+    ],
+    [
+      "ri",
+      "a",
+      "(IIIII)Z",
+      "canMoveBlockIntoCell",
+      "Source-purpose review: Checks grid bounds, terrain and the occupancy or movement flag for the destination."
+    ],
+    [
+      "ri",
+      "c",
+      "(I)Z",
+      "isLevelComplete",
+      "Source-purpose review: Reports whether the level is in its completion phase."
+    ],
+    [
+      "ri",
+      "a",
+      "([[IB)I",
+      "findFirstTrackColumn",
+      "Source-purpose review: Scans columns from the left to find the first occupied track column."
+    ],
+    [
+      "ri",
+      "a",
+      "(Z)V",
+      "drawLevelScorePanel",
+      "Source-purpose review: Paints the score, bonuses and level information beside the board."
+    ],
+    [
+      "ri",
+      "i",
+      "(I)Lja;",
+      "collectConveyorDirections",
+      "Source-purpose review: Builds the queue of board cells whose floor codes encode conveyor directions."
+    ],
+    [
+      "ri",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)Z",
+      "passesPasswordRestrictions",
+      "Source-purpose review: Checks password restrictions including length and a name occurring forward or reversed."
+    ],
+    [
+      "ri",
+      "h",
+      "(I)V",
+      "drawActiveLevel",
+      "Source-purpose review: Renders the current board, moving blocks and its surrounding UI."
+    ],
+    [
+      "ri",
+      "b",
+      "(I)V",
+      "restartOrAdvanceLevel",
+      "Source-purpose review: Reloads the current level during play and goes to the next level after completion."
+    ],
+    [
+      "ri",
+      "a",
+      "(IIIIIB)V",
+      "startMovingBlock",
+      "Source-purpose review: Creates and queues a moving block and sets its origin and destination flags."
+    ],
+    [
+      "ri",
+      "a",
+      "([[II)I",
+      "findFirstTrackRow",
+      "Source-purpose review: Scans rows from the top to find the first occupied track row."
+    ],
+    [
+      "ri",
+      "b",
+      "([[IB)J",
+      "hashTrackLayout",
+      "Source-purpose review: Hashes differences between adjacent normalized track cells across both grid axes."
+    ],
+    [
+      "ri",
+      "a",
+      "(ZII)Z",
+      "canMovePlayer",
+      "Source-purpose review: Tests one cardinal player step and any necessary push into the cell beyond."
+    ],
+    [
+      "ri",
+      "a",
+      "(BLme;)V",
+      "markMovingBlockCells",
+      "Source-purpose review: Updates the movement bits for both the origin and destination of a moving block."
+    ],
+    [
+      "ri",
+      "g",
+      "(I)V",
+      "showScoreSubmissionDialog",
+      "Source-purpose review: Creates the submission dialog for a positive score when submission is available."
+    ],
+    [
+      "ri",
+      "b",
+      "(III)I",
+      "getOutgoingMovementFlag",
+      "Source-purpose review: Maps a directional step to the flag written on the origin cell."
+    ],
+    [
+      "ri",
+      "c",
+      "(B)V",
+      "updateBoardHoverTarget",
+      "Source-purpose review: Hit-tests the board and sidebar to choose the active tooltip target."
+    ],
+    [
+      "ri",
+      "e",
+      "(I)V",
+      "finishAccountRequest",
+      "Source-purpose review: Closes the account dialog and shows the resulting progress notice or connection failure."
+    ],
+    [
+      "mg",
+      "c",
+      "(I)V",
+      "tickGameScreen",
+      "Source-purpose review: Advances animation and runs the current screen menu input and selection."
+    ],
+    [
+      "mg",
+      "b",
+      "(B)I",
+      "getLevelListTargetScroll",
+      "Source-purpose review: Computes the level-list scroll target from the focused level and visible row count."
+    ],
+    [
+      "mg",
+      "a",
+      "(B)I",
+      "getDialogBottom",
+      "Source-purpose review: Exposes the lower bound of the dialog hit-test area."
+    ],
+    [
+      "mg",
+      "b",
+      "(III)I",
+      "findDialogOptionAt",
+      "Source-purpose review: Hit-tests each centered option using its measured label width and row spacing."
+    ],
+    [
+      "mg",
+      "a",
+      "(III)Lea;",
+      "findLevelListEntryAt",
+      "Source-purpose review: Maps coordinates in the scrolling level list to a level record."
+    ],
+    [
+      "mg",
+      "a",
+      "(IZZ)V",
+      "activateMenuItem",
+      "Source-purpose review: Forwards menu activation with the expected guard value."
+    ],
+    [
+      "mg",
+      "c",
+      "(B)V",
+      "drawInstructionsPage",
+      "Source-purpose review: Draws one of the instruction pages, including illustrated tile descriptions."
+    ],
+    [
+      "mg",
+      "d",
+      "(I)V",
+      "drawHighscores",
+      "Source-purpose review: Paints score-table rows and requests the current leaderboard."
+    ],
+    [
+      "mg",
+      "a",
+      "(ZIIII)V",
+      "drawMenuItem",
+      "Source-purpose review: Draws the selected menu item using its action, state and label."
+    ],
+    [
+      "mg",
+      "e",
+      "(B)I",
+      "getMenuLeft",
+      "Source-purpose review: Returns the menu origin with an offset for the alternate tab layout."
+    ],
+    [
+      "mg",
+      "a",
+      "(BI)Z",
+      "isMenuActionEnabled",
+      "Source-purpose review: Checks whether the level-start action is unlocked and leaves other actions enabled."
+    ],
+    [
+      "mg",
+      "a",
+      "(BII)I",
+      "findMenuItemAt",
+      "Source-purpose review: Hit-tests the menu item grid in both horizontal and vertical layouts."
+    ],
+    [
+      "mg",
+      "a",
+      "(IZ)V",
+      "enterGameScreen",
+      "Source-purpose review: Initializes default menu selection and level-list scrolling when entering the screen."
+    ],
+    [
+      "mg",
+      "d",
+      "(B)V",
+      "handleMenuKeyboardInput",
+      "Source-purpose review: Handles menu shortcuts and updates selection from the screen-specific keyboard controls."
+    ],
+    [
+      "mg",
+      "a",
+      "(ZI)V",
+      "drawAchievements",
+      "Source-purpose review: Draws achievement icons, focus outline and descriptive text for the selected achievement."
+    ],
+    [
+      "mg",
+      "b",
+      "(II)I",
+      "resolveMenuAction",
+      "Source-purpose review: Reads the item action and adjusts it for the relevant screen and active tab."
+    ],
+    [
+      "mg",
+      "a",
+      "(II)Z",
+      "hasEarnedAchievement",
+      "Source-purpose review: Tests the given bit in the earned achievement mask."
+    ],
+    [
+      "mg",
+      "b",
+      "(I)V",
+      "drawGameScreen",
+      "Source-purpose review: Draws the current menu or modal screen, including its header, controls and scrollable content."
+    ],
+    [
+      "mg",
+      "a",
+      "(ZZII)V",
+      "dispatchMenuAction",
+      "Source-purpose review: Resolves an item action and dispatches the corresponding navigation, setting or gameplay command."
+    ],
+    [
+      "nb",
+      "a",
+      "(IBI)V",
+      "setChannelGain",
+      "Source-purpose review: Sets the output gain for one MIDI channel or all channels."
+    ],
+    [
+      "nb",
+      "b",
+      "(Z)V",
+      "releasePatchSampleReferences",
+      "Source-purpose review: Drops each patch’s sample lookup data after resolving its samples."
+    ],
+    [
+      "nb",
+      "a",
+      "(II)V",
+      "setMidiTimeScale",
+      "Source-purpose review: Changes the multiplier used to convert MIDI timing into output sample time."
+    ],
+    [
+      "nb",
+      "a",
+      "(Lwb;IZZ)V",
+      "initializeMidiPlayback",
+      "Source-purpose review: Clears playback and parses the score, initializing the next track and its event time."
+    ],
+    [
+      "nb",
+      "b",
+      "(III)V",
+      "setChannelRetriggerRate",
+      "Source-purpose review: Stores a channel’s retrigger controller setting and computes its scaled playback rate."
+    ],
+    [
+      "nb",
+      "a",
+      "(Lwb;IZ)V",
+      "startMidiPlayback",
+      "Source-purpose review: Starts a score with playback cleared and the given loop flag."
+    ],
+    [
+      "nb",
+      "a",
+      "(ZII)V",
+      "setChannelInitialProgram",
+      "Source-purpose review: Delegates the initial program and bank for the selected channel to the program setter."
+    ],
+    [
+      "nb",
+      "a",
+      "(ZZLha;)V",
+      "applyNoteSampleOffset",
+      "Source-purpose review: Positions the voice sample and reflects the offset for a ping-pong loop when needed."
+    ],
+    [
+      "nb",
+      "a",
+      "(B)[Lqj;",
+      "buildDecodedRgbSpriteFrames",
+      "Source-purpose review: Expands shared indexed sprite data into fully colored RGB frames."
+    ],
+    [
+      "nb",
+      "a",
+      "(Ljava/lang/String;ZI)V",
+      "showAccountLoginDialog",
+      "Source-purpose review: Creates and displays the account login dialog with the selected login mode."
+    ],
+    [
+      "nb",
+      "a",
+      "(Lkk;BILjc;Lwb;)Z",
+      "prepareScoreInstruments",
+      "Source-purpose review: Loads and caches patches and their required samples from the score usage map."
+    ],
+    [
+      "ue",
+      "a",
+      "(I)Lfc;",
+      "last",
+      "Source-purpose review: Seeds reverse traversal at the deque tail."
+    ],
+    [
+      "ue",
+      "a",
+      "(ZLfc;)Lfc;",
+      "startBackwardAt",
+      "Source-purpose review: Starts a reverse traversal at the supplied node or at the deque tail."
+    ],
+    [
+      "ue",
+      "a",
+      "(BLfc;)Lfc;",
+      "startForwardAt",
+      "Source-purpose review: Starts a forward traversal at the supplied node or at the deque head."
+    ],
+    [
+      "ue",
+      "e",
+      "(I)Lfc;",
+      "next",
+      "Source-purpose review: Returns the current cursor node and advances toward the next link."
+    ],
+    [
+      "ue",
+      "a",
+      "(IIBI)V",
+      "drawTrackTile",
+      "Source-purpose review: Selects a track tile variant and draws it using the supplied coordinates and display mode."
+    ],
+    [
+      "ue",
+      "c",
+      "(I)Lfc;",
+      "previous",
+      "Source-purpose review: Returns the current cursor node and advances toward the previous link."
+    ],
+    [
+      "ue",
+      "a",
+      "(IC)Z",
+      "isAllowedAccountNameCharacter",
+      "Source-purpose review: Tests for an allowed name character while excluding ISO control characters."
+    ],
+    [
+      "ue",
+      "a",
+      "(Ljava/lang/String;Z)V",
+      "openAccountInformationPage",
+      "Source-purpose review: Stores the account information page path and sets its navigation state."
+    ],
+    [
+      "ue",
+      "d",
+      "(I)Lfc;",
+      "first",
+      "Source-purpose review: Seeds forward traversal at the deque head."
+    ],
+    [
+      "hb",
+      "a",
+      "(ILla;)[Lcg;",
+      "decodeLogoMaterialTable",
+      "Source-purpose review: Reads the packed logo material table and its per-material color data."
+    ],
+    [
+      "hb",
+      "a",
+      "(JB)Ljava/lang/Object;",
+      "get",
+      "Source-purpose review: Finds the cached value, refreshes its recency and promotes a live soft reference."
+    ],
+    [
+      "hb",
+      "a",
+      "(BLvh;)V",
+      "removeEntry",
+      "Source-purpose review: Unlinks a cache entry from both indices and restores its capacity."
+    ],
+    [
+      "hb",
+      "a",
+      "(JI)V",
+      "remove",
+      "Source-purpose review: Finds and removes the entry under the given key."
+    ],
+    [
+      "hb",
+      "a",
+      "(IIJLjava/lang/Object;)V",
+      "putWeighted",
+      "Source-purpose review: Inserts a weighted value and evicts old entries until it fits."
+    ],
+    [
+      "hb",
+      "a",
+      "(ILjava/lang/Object;J)V",
+      "put",
+      "Source-purpose review: Inserts a value with the default weight of one."
+    ],
+    [
+      "mf",
+      "c",
+      "(B)V",
+      "refreshProgressDialogs",
+      "Source-purpose review: Requests the shared progress dialog and status refresh used after loading or receiving updated progress."
+    ],
+    [
+      "mf",
+      "a",
+      "(IZILuf;Ljava/awt/Component;Lnb;)V",
+      "initializeMidiAudioOutput",
+      "Source-purpose review: Initializes audio output with the MIDI player and output component."
+    ],
+    [
+      "mf",
+      "a",
+      "(B)V",
+      "handleProgressResponsePacket",
+      "Source-purpose review: Handles a progress payload or acknowledges a matching queued submission."
+    ],
+    [
+      "mf",
+      "a",
+      "(III)I",
+      "floorDivide",
+      "Source-purpose review: Divides with downward rounding for a negative dividend and positive divisor."
+    ],
+    [
+      "mf",
+      "a",
+      "(IB)Lkk;",
+      "openGameResourceArchive",
+      "Source-purpose review: Opens a client resource archive with the game loader’s fixed cache settings."
+    ],
+    [
+      "qi",
+      "a",
+      "(BI)Lqi;",
+      "setVerticalOffset",
+      "Source-purpose review: Sets the sprite and text vertical offset used by widget rendering."
+    ],
+    [
+      "qi",
+      "b",
+      "(II)Lqi;",
+      "setTextShadow",
+      "Source-purpose review: Sets the text shadow value passed to paragraph rendering."
+    ],
+    [
+      "qi",
+      "a",
+      "(IZ)Lqi;",
+      "setTextColor",
+      "Source-purpose review: Sets the foreground color passed to paragraph rendering."
+    ],
+    [
+      "qi",
+      "a",
+      "(II)Lqi;",
+      "setHorizontalOffset",
+      "Source-purpose review: Sets the sprite and text horizontal offset used by widget rendering."
     ]
   ],
   "fields": [
