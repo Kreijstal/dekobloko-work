@@ -16703,6 +16703,230 @@
       "(IIIZI[Lt;)V",
       "drawTintedHorizontalThreeSlice",
       "Source-purpose review: Draws the tinted cap pieces and middle sprite, restoring the original clip after repeating the center."
+    ],
+    [
+      "ai",
+      "a",
+      "(IIIIIIII)V",
+      "fillUnclippedBorderedEllipse",
+      "Source-purpose review: Writes separate border and interior spans directly to the rows of an ellipse known to fit the clip."
+    ],
+    [
+      "wk",
+      "a",
+      "(IIIIIIII)V",
+      "fillClippedBorderedEllipse",
+      "Source-purpose review: Clamps the ellipse spans to the horizontal raster bounds before drawing border and fill colors."
+    ],
+    [
+      "lc",
+      "a",
+      "(IIIIIII)V",
+      "fillBorderedCircle",
+      "Source-purpose review: Chooses the direct or clipped bordered-circle rasterizer depending on whether the circle fits."
+    ],
+    [
+      "ue",
+      "a",
+      "(IIIIIII)V",
+      "fillClippedBorderedCircle",
+      "Source-purpose review: Clamps the spans of the outer and inner circles and paints their distinct fill and border colors."
+    ],
+    [
+      "ko",
+      "a",
+      "(IIIIIII)V",
+      "drawShapeRectangleOutline",
+      "Source-purpose review: Dispatches to thin or thick outlines and clips them when the rectangle extends beyond the raster."
+    ],
+    [
+      "wo",
+      "a",
+      "(IIIIZI)V",
+      "drawUnclippedThinRectangleOutline",
+      "Source-purpose review: Writes full-width top and bottom spans and one pixel per side on intermediate rows."
+    ],
+    [
+      "jg",
+      "a",
+      "(IIBIIII)V",
+      "drawClippedThickRectangleOutline",
+      "Source-purpose review: Clamps the outer and inset bounds and draws the top, bottom, and side borders as spans."
+    ],
+    [
+      "ln",
+      "a",
+      "(IIII)I",
+      "clampInt",
+      "Source-purpose review: Constrains the value to the inclusive lower and upper bounds."
+    ],
+    [
+      "kn",
+      "a",
+      "(IIIIIIIIII)V",
+      "drawClippedCubicCurve",
+      "Source-purpose review: Samples a cubic curve and submits the resulting straight segments to the clipped line routine."
+    ],
+    [
+      "um",
+      "a",
+      "(IIIIIZ)V",
+      "drawClippedShapeLine",
+      "Source-purpose review: Computes intersections with the raster bounds and sends the clipped endpoints to the line rasterizer."
+    ],
+    [
+      "ha",
+      "a",
+      "(IIIIII)V",
+      "fillClippedShapeRectangle",
+      "Source-purpose review: Clamps the rectangle bounds and fills the corresponding interval on each raster row."
+    ],
+    [
+      "kl",
+      "a",
+      "(IIIIII)V",
+      "fillShapeRectangle",
+      "Source-purpose review: Selects the direct span writer if the rectangle fits, or its clipped counterpart."
+    ],
+    [
+      "ta",
+      "a",
+      "(IIIIII)V",
+      "fillUnclippedShapeRectangle",
+      "Source-purpose review: Writes an identical horizontal span to every supplied row without clamping coordinates."
+    ],
+    [
+      "cm",
+      "a",
+      "(II)I",
+      "quinticNoiseFade",
+      "Source-purpose review: Computes the fixed-point quintic fade polynomial used for noise interpolation."
+    ],
+    [
+      "i",
+      "b",
+      "(II)[B",
+      "getNoisePermutation",
+      "Source-purpose review: Gets the cached noise permutation for a seed or stores a freshly shuffled table."
+    ],
+    [
+      "qg",
+      "b",
+      "(I)V",
+      "buildFeaturePointOffsets",
+      "Source-purpose review: Uses the configured seed and amplitude to generate the Voronoi cell feature offsets."
+    ],
+    [
+      "b",
+      "e",
+      "(III)I",
+      "positiveModulo",
+      "Source-purpose review: Adjusts the Java remainder calculation so negative inputs produce a nonnegative result for a positive modulus."
+    ],
+    [
+      "kc",
+      "b",
+      "(II)[I",
+      "getCurveControlPoint",
+      "Source-purpose review: Returns a stored control point or one of the extra endpoints beyond the sequence."
+    ],
+    [
+      "tn",
+      "a",
+      "(II)V",
+      "setLogoPieceTransform",
+      "Source-purpose review: Calculates the transform for one logo piece from its index and the current startup animation frame."
+    ],
+    [
+      "pg",
+      "a",
+      "(B)V",
+      "advanceStartupLogoFrame",
+      "Source-purpose review: Advances the counter used by the startup logo animation."
+    ],
+    [
+      "tb",
+      "a",
+      "(II)V",
+      "setBenefitsAnimationTiming",
+      "Source-purpose review: Scales the animation step, screenshot cycling interval, and pause threshold on the benefits view."
+    ],
+    [
+      "of",
+      "a",
+      "(IIIIB)V",
+      "scaleVertices",
+      "Source-purpose review: Multiplies the mesh vertex coordinates by axis-specific factors over a common denominator."
+    ],
+    [
+      "sd",
+      "a",
+      "(Lrm;II)V",
+      "ensureTextureTriangleCapacity",
+      "Source-purpose review: Grows and copies the arrays indexed by the active texture triangle count."
+    ],
+    [
+      "pm",
+      "a",
+      "(Lkh;II)V",
+      "ensureMeshFaceCapacity",
+      "Source-purpose review: Reserves room for additional faces by resizing the mesh’s parallel face buffers."
+    ],
+    [
+      "oj",
+      "a",
+      "(ISIZZIISILkh;)V",
+      "addSubdividedMeshTriangle",
+      "Source-purpose review: Splits long edges at their midpoints and recursively emits the resulting mesh faces."
+    ],
+    [
+      "pc",
+      "a",
+      "(IIIIILkh;SSI)V",
+      "addSubdividedMeshQuad",
+      "Source-purpose review: Splits pairs of long opposite edges into smaller quads or sends the two constituent triangles to the triangle subdivision routine."
+    ],
+    [
+      "rk",
+      "a",
+      "([B[IIBI)V",
+      "groupFaceIndicesByPriority",
+      "Source-purpose review: Visits the depth buckets in sequence and groups their face indices using each face’s priority and the next slot in its group."
+    ],
+    [
+      "rd",
+      "a",
+      "(Luc;IILjava/lang/String;Lkp;)V",
+      "computeCaretPositions",
+      "Source-purpose review: Measures prefix widths and stores the horizontal text position for each caret offset."
+    ],
+    [
+      "dk",
+      "a",
+      "([SIIS)V",
+      "fillShortSpan",
+      "Source-purpose review: Sets the requested contiguous portion of a short array to the supplied value."
+    ],
+    [
+      "u",
+      "a",
+      "(I[II)[I",
+      "copyIntPrefix",
+      "Source-purpose review: Creates a new integer array containing the first requested number of elements."
+    ],
+    [
+      "wo",
+      "a",
+      "(BI[I)V",
+      "reduceIntegerVector",
+      "Source-purpose review: Divides all three vector components by their greatest common divisor in place."
+    ],
+    [
+      "am",
+      "a",
+      "(I)V",
+      "advanceIntroTransition",
+      "Source-purpose review: Advances the timed intro movement and clears the animation resources at its final frame."
     ]
   ],
   "fields": [
