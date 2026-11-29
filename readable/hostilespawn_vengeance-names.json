@@ -1244,6 +1244,36 @@
       "vb",
       "ContactListEntry",
       "Stores an account name, alternate name and insertion index for the social lists."
+    ],
+    [
+      "ii",
+      "EmailAvailabilityRequest",
+      "Tracks the email address, whether the response has arrived and whether the server accepted the address."
+    ],
+    [
+      "nd",
+      "QuickChatParameterType",
+      "Represents a quick-chat parameter by its numeric id and the count used to size its operand array."
+    ],
+    [
+      "hj",
+      "QuickChatPhraseDefinition",
+      "Stores phrase text fragments and parameter data and is decoded and cached by the quick-chat archive."
+    ],
+    [
+      "eg",
+      "MissionBriefingScreen",
+      "Draws briefing backgrounds and advances the typed briefing and its exit fade."
+    ],
+    [
+      "i",
+      "ReflectionCheckPacketReader",
+      "Decodes the incoming reflection check into a queued request for the platform task dispatcher."
+    ],
+    [
+      "ng",
+      "ReflectionCheckRequest",
+      "Stores a request id, operation types, platform lookup tasks, invocation arguments and result codes until the client sends a reply."
     ]
   ],
   "methods": [
@@ -13790,6 +13820,349 @@
       "(IIIZ)I",
       "pollAccountScreen",
       "Source-purpose review: Updates the account UI and returns its current outcome through the account screen poller."
+    ],
+    [
+      "ii",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getEmailAddress",
+      "Source-purpose review: Returns the email address retained by this request."
+    ],
+    [
+      "ii",
+      "a",
+      "(I)Z",
+      "isEmailAvailable",
+      "Source-purpose review: Returns the availability result read by the confirmed-email validator once the request is complete."
+    ],
+    [
+      "ii",
+      "d",
+      "(B)Z",
+      "isComplete",
+      "Source-purpose review: Returns whether an availability response has been recorded."
+    ],
+    [
+      "ii",
+      "a",
+      "(IZ)V",
+      "complete",
+      "Source-purpose review: Sets the availability value and marks the request complete."
+    ],
+    [
+      "ii",
+      "b",
+      "(B)Z",
+      "usesPlanetMissionSoundtrack",
+      "Source-purpose review: Identifies the missions that use the planet soundtrack loop and its associated audio settings."
+    ],
+    [
+      "ii",
+      "c",
+      "(B)Ljava/lang/String;",
+      "getVisibleTooltipText",
+      "Source-purpose review: Returns tooltip text only during the display interval and when the active tooltip is not suppressed."
+    ],
+    [
+      "nd",
+      "a",
+      "(ILjava/lang/String;)Lii;",
+      "getOrStartEmailAvailabilityRequest",
+      "Source-purpose review: Starts another request when the last one is complete and has a different email address, then returns the current request."
+    ],
+    [
+      "nd",
+      "a",
+      "(ILoj;I)V",
+      "updateAmbientSoundLoops",
+      "Source-purpose review: Updates each ambient loop target volume from the observer, then adjusts its playback."
+    ],
+    [
+      "ta",
+      "a",
+      "(ZLjava/lang/String;)Lii;",
+      "createEmailAvailabilityRequest",
+      "Source-purpose review: Creates a pending availability request for the supplied email address."
+    ],
+    [
+      "ng",
+      "a",
+      "(Lmk;IZLjava/lang/String;Ljava/lang/String;ILjava/lang/String;)Z",
+      "beginAccountRegistration",
+      "Source-purpose review: Opens the registration result panel, checks whether the service can be reached and sets the account creation request state."
+    ],
+    [
+      "i",
+      "a",
+      "(ILvi;Lfd;I)V",
+      "readReflectionCheckRequest",
+      "Source-purpose review: Decodes the request and queues it for a response after the platform lookups finish."
+    ],
+    [
+      "ln",
+      "a",
+      "(Len;B)V",
+      "writeReflectionCheckResponse",
+      "Source-purpose review: Writes the completed reflection results or error codes, appends the checksum and removes the answered request."
+    ],
+    [
+      "eg",
+      "b",
+      "(B)Z",
+      "isExitFadeComplete",
+      "Source-purpose review: Reports whether the exit fade has reached zero so the game can drop the briefing screen."
+    ],
+    [
+      "eg",
+      "a",
+      "(I)V",
+      "drawBriefing",
+      "Source-purpose review: Draws the current mission background and briefing text or exit transition."
+    ],
+    [
+      "eg",
+      "a",
+      "(B)V",
+      "advanceBriefingAnimation",
+      "Source-purpose review: Advances background opacity, the exit timer and the typewriter text reveal."
+    ],
+    [
+      "eg",
+      "a",
+      "(ZLjava/lang/String;Ljava/lang/String;)Z",
+      "containsNameOrReversedName",
+      "Source-purpose review: Removes underscores from the name and checks whether the supplied text contains that name in either order."
+    ],
+    [
+      "eg",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "setBriefingText",
+      "Source-purpose review: Uppercases and wraps the briefing text, increasing the line array when needed."
+    ],
+    [
+      "eg",
+      "d",
+      "(I)V",
+      "startExitFade",
+      "Source-purpose review: Starts the exit timer at 50 if the briefing is still active."
+    ],
+    [
+      "eg",
+      "b",
+      "(I)V",
+      "drawBriefingText",
+      "Source-purpose review: Draws completed briefing lines, the partially revealed line and the prompt after the reveal."
+    ],
+    [
+      "hj",
+      "a",
+      "(IIIIIII)V",
+      "drawBlackVerticalAlphaGradient",
+      "Source-purpose review: Draws horizontal black lines with alpha interpolated over the requested height."
+    ],
+    [
+      "hj",
+      "a",
+      "(IILvi;)V",
+      "decodeTag",
+      "Source-purpose review: Decodes phrase text, response ids or typed parameter definitions depending on the supplied tag."
+    ],
+    [
+      "hj",
+      "b",
+      "(Ljava/lang/String;I)Lll;",
+      "getEmailFormatError",
+      "Source-purpose review: Splits the address on the at sign and returns the first local-part or domain validation error."
+    ],
+    [
+      "hj",
+      "a",
+      "([Ljava/lang/String;Ljava/lang/String;II)V",
+      "handleAccountCreationResponse",
+      "Source-purpose review: Publishes the registration result, with name suggestions for the appropriate responses and success or error details otherwise."
+    ],
+    [
+      "hj",
+      "a",
+      "(Lvi;I)V",
+      "decode",
+      "Source-purpose review: Reads tagged phrase data until the zero terminator."
+    ],
+    [
+      "hj",
+      "d",
+      "(B)Ljava/lang/String;",
+      "buildDisplayTemplate",
+      "Source-purpose review: Joins the text fragments with ellipses where dynamic values can be inserted."
+    ],
+    [
+      "hj",
+      "c",
+      "(B)V",
+      "markResponsesAsGlobal",
+      "Source-purpose review: Sets the global archive bit on response ids when the containing phrase came from the global archive."
+    ],
+    [
+      "jj",
+      "a",
+      "(B[Ljava/lang/String;)V",
+      "updateDisplayNameSuggestions",
+      "Source-purpose review: Propagates the replacement suggestions to the registration and display-name panels when present."
+    ],
+    [
+      "mk",
+      "a",
+      "(ZLjava/lang/String;ILjava/lang/String;)Lca;",
+      "createCredentialsFromIdentifier",
+      "Source-purpose review: Treats an identifier with an at sign as text and otherwise encodes the account name before selecting the credential type."
+    ],
+    [
+      "mk",
+      "l",
+      "(I)V",
+      "clearRegistrationPanelStatics",
+      "Source-purpose review: Drops the retained font, settings and other registration panel shared state."
+    ],
+    [
+      "mk",
+      "b",
+      "(Ljava/lang/String;B)[B",
+      "getRootArchiveFileByName",
+      "Source-purpose review: Looks up the named file in the empty-named group of the shared text archive."
+    ],
+    [
+      "ul",
+      "a",
+      "(ZLjava/lang/String;JLjava/lang/String;I)Lca;",
+      "createLoginCredentials",
+      "Source-purpose review: Selects the text identifier or one of the encoded-name implementations according to the provided identifier and mode."
+    ],
+    [
+      "ul",
+      "e",
+      "(B)V",
+      "requestLoginAfterRegistration",
+      "Source-purpose review: Starts account login using the registration email and password after the result dialog action."
+    ],
+    [
+      "d",
+      "c",
+      "(Z)V",
+      "setPacketTwoEnabled",
+      "Source-purpose review: Sets the handler enable flag at index two."
+    ],
+    [
+      "d",
+      "j",
+      "(I)V",
+      "readBrowserMessagePacket",
+      "Source-purpose review: Reads the control flag and message bytes from the incoming packet and calls the applet browser message handler."
+    ],
+    [
+      "d",
+      "a",
+      "(ZBZZZ)V",
+      "configureGamePacketHandlers",
+      "Source-purpose review: Enables the requested game packet handlers after configuring the default set."
+    ],
+    [
+      "d",
+      "a",
+      "(Ljava/lang/String;II)V",
+      "initializeGameApplet",
+      "Source-purpose review: Reads the applet startup parameters with the default width of 640."
+    ],
+    [
+      "d",
+      "a",
+      "(B[BLjava/io/File;I)V",
+      "readFilePrefix",
+      "Source-purpose review: Reads the requested byte count from a file into a caller-owned buffer and tolerates early EOF."
+    ],
+    [
+      "nb",
+      "j",
+      "(I)I",
+      "getAccountUiResourceLoadPercent",
+      "Source-purpose review: Estimates loading progress for the shared account UI, its fonts and the current game UI archive."
+    ],
+    [
+      "jg",
+      "a",
+      "(I)I",
+      "processAccountScreenInput",
+      "Source-purpose review: Dispatches pending mouse and keyboard input to the account UI and returns the selected action or current account flow outcome."
+    ],
+    [
+      "jg",
+      "a",
+      "(III)V",
+      "setTooltipAnchor",
+      "Source-purpose review: Records the requested coordinates used to anchor the next tooltip."
+    ],
+    [
+      "te",
+      "j",
+      "(I)V",
+      "clearAgreementPaneStatics",
+      "Source-purpose review: Clears retained agreement pane sprites, scratch data, archive and display-name panel."
+    ],
+    [
+      "lk",
+      "j",
+      "(I)V",
+      "clearLoginPanelStatics",
+      "Source-purpose review: Clears the shared login panel font, parameter type and dialog data."
+    ],
+    [
+      "lk",
+      "a",
+      "(IIILvm;IIIIII[Lbd;[Lbd;[Lbd;IIIIIIILvm;)V",
+      "configureSessionSelectionUi",
+      "Source-purpose review: Wraps supplied sprite arrays and forwards fonts, colors and geometry to the session selection setup."
+    ],
+    [
+      "se",
+      "a",
+      "(Lvm;ILvm;Lvh;IILvh;IIIIIIIIILvh;IIII)V",
+      "configureSessionSelectionUi",
+      "Source-purpose review: Sets session option geometry, frame sprites, fonts and common rendering state."
+    ],
+    [
+      "wj",
+      "b",
+      "(Ljava/lang/String;I)V",
+      "onCountryListResponse",
+      "Source-purpose review: Serves as the callback invoked for both successful and failed country-list downloads."
+    ],
+    [
+      "wj",
+      "e",
+      "(B)Lwm;",
+      "getSharedPcmMixer",
+      "Source-purpose review: Returns the shared mixer used when initializing the client audio path."
+    ],
+    [
+      "wj",
+      "j",
+      "(I)V",
+      "clearValidationIconStatics",
+      "Source-purpose review: Clears the type markers, icon data and messages shared by validation widgets."
+    ],
+    [
+      "wg",
+      "d",
+      "(II)V",
+      "writeIntegerArrayRequest",
+      "Source-purpose review: Writes the game opcode and the selector bytes for a queued integer-array request."
+    ],
+    [
+      "wg",
+      "a",
+      "(B[Ljava/lang/CharSequence;)Ljava/lang/String;",
+      "joinTextFragments",
+      "Source-purpose review: Joins every element of the supplied text fragment array."
     ]
   ],
   "fields": [
