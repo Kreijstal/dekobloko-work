@@ -1214,6 +1214,116 @@
       "sa",
       "HighscoreAndAccountCharacterSupport",
       "Queues highscore work and tests which characters can appear in an account name."
+    ],
+    [
+      "cd",
+      "MeshProjectionAndWidgetDefaults",
+      "Holds the transformed mesh-coordinate buffer and the default widget support object."
+    ],
+    [
+      "ce",
+      "PowerupAndPendingRequests",
+      "Holds a powerup description record and resends the queued game-data submissions and reads."
+    ],
+    [
+      "ea",
+      "EventQueueAndGameDataSupport",
+      "Posts a wake-up event to the AWT queue and reads or writes game-data request traffic."
+    ],
+    [
+      "ha",
+      "UtcCalendarAndPacketHelpers",
+      "Supplies the shared UTC calendar and helpers for text decoding and client packet writes."
+    ],
+    [
+      "hb",
+      "PendingAchievementSubmission",
+      "Stores the achievement submission fields and writes the queued submission to the client packet buffer."
+    ],
+    [
+      "ji",
+      "RasterAndIndexedSpriteHelpers",
+      "Draws focus outlines, loads indexed sprites and reorders software-rendered faces."
+    ],
+    [
+      "jl",
+      "MenuScreen",
+      "Implements the current menu’s drawing, layout, hit-testing and actions."
+    ],
+    [
+      "kb",
+      "CommonUiAndMeshRenderingSupport",
+      "Checks availability of common UI artwork and renders the projected mesh faces."
+    ],
+    [
+      "la",
+      "PowerupGuideAndOverlaySupport",
+      "Stores a powerup help message and holds state shared by the overlay and client requests."
+    ],
+    [
+      "m",
+      "StartupAndTriangleRenderingSupport",
+      "Tests whether the startup animation has finished and provides software triangle drawing dispatch."
+    ],
+    [
+      "md",
+      "AccountNameNormalization",
+      "Trims and checks the account name before returning the canonical string used by validation."
+    ],
+    [
+      "mf",
+      "CanvasAndAudioSetup",
+      "Creates an audio output backend and installs input handlers on the supplied canvas."
+    ],
+    [
+      "na",
+      "ScoreAndInputEventState",
+      "Holds score and input event state used while drawing and updating the game."
+    ],
+    [
+      "qb",
+      "AccountValidationResult",
+      "Records the account validation subject, response availability and accepted flag."
+    ],
+    [
+      "rd",
+      "BaseMenuWidgetStyle",
+      "Provides the base node for the inheritable widget style and holds score and resume resources."
+    ],
+    [
+      "rh",
+      "ReflectionReplyAndUiResources",
+      "Encodes the completed reflection check results and holds shared UI and error resources."
+    ],
+    [
+      "u",
+      "AccountMenuAndOfferState",
+      "Stores the membership price text and forwards account menu and status request actions."
+    ],
+    [
+      "ua",
+      "Windows1252AndPowerupState",
+      "Checks characters against the extended Windows-1252 table and holds a powerup type and client phase."
+    ],
+    [
+      "va",
+      "ReflectionCheckRequest",
+      "Stores queued reflection check operations, arguments and asynchronous results."
+    ],
+    [
+      "vc",
+      "PendingRankingTableRequest",
+      "Stores a pending ranking table request and its received row results."
+    ],
+    [
+      "we",
+      "AccountIdentifierAndBytePoolState",
+      "Selects the active account identifier and stores the byte-array pool and key labels."
+    ],
+    [
+      "wf",
+      "AchievementUnlockNotice",
+      "Stores the achievement ID for a queued notice and supplies shared canvas and session helpers."
     ]
   ],
   "methods": [
@@ -10064,6 +10174,132 @@
       "(BC)Z",
       "isAccountNameCharacter",
       "Source-purpose review: Filters control characters and permits supported letters, digits and account-name delimiters."
+    ],
+    [
+      "ce",
+      "a",
+      "(II)V",
+      "resendQueuedGameDataRequests",
+      "Source-purpose review: Resends outstanding submissions and ranking table requests."
+    ],
+    [
+      "ea",
+      "a",
+      "(BLvc;I)V",
+      "writeRankingTableRequest",
+      "Source-purpose review: Writes the ranking request opcode, subtype and request identifier."
+    ],
+    [
+      "hb",
+      "a",
+      "(IILhb;)V",
+      "writeAchievementSubmission",
+      "Source-purpose review: Writes the queued achievement submission fields to the outgoing packet buffer."
+    ],
+    [
+      "hb",
+      "a",
+      "(ILjava/lang/String;Lue;Ljava/lang/String;)[Lhl;",
+      "loadRgbSpriteFramesByName",
+      "Source-purpose review: Resolves the named archive group and file and loads its RGB sprite frames."
+    ],
+    [
+      "jl",
+      "a",
+      "(B)V",
+      "updateMenuKeyboardSelection",
+      "Source-purpose review: Updates the selected menu entry from the current keyboard event."
+    ],
+    [
+      "jl",
+      "a",
+      "(ZZI)V",
+      "drawMenuItem",
+      "Source-purpose review: Draws an indexed menu entry using its layout bounds and text."
+    ],
+    [
+      "jl",
+      "a",
+      "(IZZ)V",
+      "handleMenuItemInput",
+      "Source-purpose review: Dispatches pointer or keyboard activation for the selected menu entry."
+    ],
+    [
+      "jl",
+      "a",
+      "(III)I",
+      "findMenuItemAt",
+      "Source-purpose review: Finds the menu item whose bounds contain the supplied pointer coordinates."
+    ],
+    [
+      "jl",
+      "c",
+      "(I)V",
+      "drawHighscoreTable",
+      "Source-purpose review: Draws the highscore menu using the table request created on demand."
+    ],
+    [
+      "m",
+      "a",
+      "(I)Z",
+      "isStartupLogoAnimationFinished",
+      "Source-purpose review: Reports whether the startup logo animation passed its final tick."
+    ],
+    [
+      "mf",
+      "a",
+      "(ZLjava/awt/Canvas;)V",
+      "attachCanvasInputListeners",
+      "Source-purpose review: Installs the key, pointer and optional extra listeners on the supplied canvas."
+    ],
+    [
+      "qb",
+      "a",
+      "(ZZ)V",
+      "recordValidationResponse",
+      "Source-purpose review: Marks the validation response available and stores whether it was accepted."
+    ],
+    [
+      "qb",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getValidatedIdentifier",
+      "Source-purpose review: Returns the identifier associated with the validation record."
+    ],
+    [
+      "qb",
+      "b",
+      "(Z)Z",
+      "hasValidationResponse",
+      "Source-purpose review: Returns the flag that records whether validation has responded."
+    ],
+    [
+      "qb",
+      "b",
+      "(B)Z",
+      "isValidationAccepted",
+      "Source-purpose review: Returns the acceptance flag stored by the last validation reply."
+    ],
+    [
+      "rh",
+      "a",
+      "(IIIIIII)Z",
+      "containsPointInRectangle",
+      "Source-purpose review: Tests whether the point is inside the supplied rectangle bounds."
+    ],
+    [
+      "we",
+      "b",
+      "(B)V",
+      "clearAccountAndBytePoolReferences",
+      "Source-purpose review: Releases the shared identifier, byte pool and keyboard labels."
+    ],
+    [
+      "wf",
+      "a",
+      "(Ljava/awt/Canvas;Z)V",
+      "detachCanvasInputListeners",
+      "Source-purpose review: Removes the key, pointer and optional extra listeners from the canvas."
     ]
   ],
   "fields": [
