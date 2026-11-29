@@ -634,6 +634,26 @@
       "rg",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "qa",
+      "AccountInputValue",
+      "Wraps a text value and the associated boolean passed through the account form and submission flow."
+    ],
+    [
+      "ra",
+      "TowerSceneRenderer",
+      "Draws the tower wall sections with per-column projections and clipped sprite layers."
+    ],
+    [
+      "gj",
+      "WidgetStyleLayer",
+      "Stores a sprite, offsets and text overrides applied by the widget style renderer."
+    ],
+    [
+      "ga",
+      "StatefulWidgetStyle",
+      "Owns and applies the style layers for the widget states."
     ]
   ],
   "methods": [
@@ -8896,6 +8916,384 @@
       "(I)V",
       "initializePunctuationKeyMappings",
       "Source-purpose review: Maps AWT punctuation key codes to the game’s internal key codes."
+    ],
+    [
+      "TorChallenge",
+      "t",
+      "(I)V",
+      "loadGameArtworkAndFonts",
+      "Source-purpose review: Loads the fonts and HUD overlays and prepares the game sprites used by the tower and UI."
+    ],
+    [
+      "TorChallenge",
+      "a",
+      "(II)I",
+      "bitwiseXor",
+      "Source-purpose review: Applies the exclusive-or operation to its integer operands."
+    ],
+    [
+      "TorChallenge",
+      "q",
+      "(I)V",
+      "clearClientDialogAndQueueStatics",
+      "Source-purpose review: Releases the shared modal host and deque on client shutdown."
+    ],
+    [
+      "TorChallenge",
+      "a",
+      "(IIIZIIII)V",
+      "drawTowerWallJunction",
+      "Source-purpose review: Draws the appropriate wall strip and edge sprite based on which neighboring tower cell also has the wall flag."
+    ],
+    [
+      "TorChallenge",
+      "d",
+      "(IZ)V",
+      "loadRunnerAnimationFrames",
+      "Source-purpose review: Loads the runner or skeleton variant and expands the skeleton frames for the three animation slots."
+    ],
+    [
+      "TorChallenge",
+      "s",
+      "(I)V",
+      "openGameResourceArchives",
+      "Source-purpose review: Applies the pending startup resource initialization and opens archives by their fixed game indexes."
+    ],
+    [
+      "TorChallenge",
+      "a",
+      "(Ljava/lang/String;ZIILjava/lang/String;Ljava/lang/String;I)I",
+      "pollAccountCreationWithTextInputs",
+      "Source-purpose review: Wraps the two account inputs before passing them to the registration request state machine."
+    ],
+    [
+      "TorChallenge",
+      "a",
+      "(ZB)Z",
+      "advanceGameResourceLoading",
+      "Source-purpose review: Polls archive availability and advances the resource stages until sprites, sounds, fonts and screen objects are built."
+    ],
+    [
+      "TorChallenge",
+      "u",
+      "(I)V",
+      "advanceScreenTransition",
+      "Source-purpose review: Updates the screen transition timer and switches the active screen at the transition boundary."
+    ],
+    [
+      "TorChallenge",
+      "b",
+      "(Z)V",
+      "loadEnemyAnimationFrames",
+      "Source-purpose review: Loads the sprites for enemy types and repacks them into per-state animation sequences."
+    ],
+    [
+      "TorChallenge",
+      "r",
+      "(I)Z",
+      "isGuestMode",
+      "Source-purpose review: Reads the guest-session flag that changes whether the login panel requires entered credentials before submission."
+    ],
+    [
+      "pd",
+      "a",
+      "(IZ)V",
+      "updateMenuSelectionFromInput",
+      "Source-purpose review: Chooses the screen’s default or previous selection and updates it from the pointer hit test."
+    ],
+    [
+      "pd",
+      "a",
+      "(Lqa;ILjava/lang/String;ZIILqa;)I",
+      "pollAccountCreationRequest",
+      "Source-purpose review: Advances the registration connection, writes the account form when ready and returns the current response or terminal status."
+    ],
+    [
+      "pd",
+      "a",
+      "(IIBI)I",
+      "findTimedPreviewEntry",
+      "Source-purpose review: Picks a preview column or row using fixed time slots for entries enabled by the preview table."
+    ],
+    [
+      "pd",
+      "k",
+      "(I)V",
+      "clearGameScreenStatics",
+      "Source-purpose review: Releases the shared game screen strings and arrays at shutdown."
+    ],
+    [
+      "pd",
+      "c",
+      "(Z)V",
+      "initializeCharacterPreviews",
+      "Source-purpose review: Lazily creates the three preview entities and their sprite buffers with the appropriate character variant."
+    ],
+    [
+      "pd",
+      "e",
+      "(B)V",
+      "updateTimedCharacterPreview",
+      "Source-purpose review: Selects a preview on the 350-tick cycle and starts its frame index over."
+    ],
+    [
+      "pd",
+      "f",
+      "(B)Ljava/lang/String;",
+      "getLoginAccountPrefill",
+      "Source-purpose review: Uses the current login panel text, then the remembered account and fallback account text."
+    ],
+    [
+      "pd",
+      "j",
+      "(I)V",
+      "updateScheduledCharacterPreview",
+      "Source-purpose review: Selects a preview from the enabled timed entries and resets the preview animation frames."
+    ],
+    [
+      "pd",
+      "a",
+      "(B)I",
+      "getTotalPreviewCycleTicks",
+      "Source-purpose review: Sums 200 ticks for each enabled preview entry across all character columns."
+    ],
+    [
+      "pd",
+      "b",
+      "(II)I",
+      "getMenuOptionRightEdge",
+      "Source-purpose review: Returns the exclusive right edge used by menu hit-testing, with a separate layout for the guest screen."
+    ],
+    [
+      "pd",
+      "c",
+      "(II)I",
+      "getScreenLayoutValue",
+      "Source-purpose review: Fetches a layout setting by index from the current screen’s configuration row."
+    ],
+    [
+      "pd",
+      "c",
+      "(IB)Z",
+      "isMenuOptionEnabled",
+      "Source-purpose review: Disables previous and next controls on the first and last instruction pages."
+    ],
+    [
+      "pd",
+      "a",
+      "(IIBLnf;)Ljava/lang/String;",
+      "drawHighscoreListFrame",
+      "Source-purpose review: Sizes the list frame from the number of entries and the width of the rank label, then returns its heading text."
+    ],
+    [
+      "pd",
+      "a",
+      "(IIIIIZ[Lka;)V",
+      "drawMenuFrameWithOptionalHighlight",
+      "Source-purpose review: Draws a menu frame that uses the highlighted drawing path when a highlight position is provided."
+    ],
+    [
+      "pd",
+      "d",
+      "(Z)V",
+      "resetCharacterPreviewAnimations",
+      "Source-purpose review: Restarts the animation state, clock and frame index on each preview entity."
+    ],
+    [
+      "pd",
+      "b",
+      "(IB)I",
+      "getPreviewColumnStartTick",
+      "Source-purpose review: Sums the enabled entry durations in earlier preview columns."
+    ],
+    [
+      "pd",
+      "a",
+      "(IB)I",
+      "getMenuOptionTopEdge",
+      "Source-purpose review: Returns the option’s upper Y coordinate in the current screen layout."
+    ],
+    [
+      "pd",
+      "a",
+      "(III)I",
+      "findMenuOptionAtPointer",
+      "Source-purpose review: Tests enabled option bounds and the special screen’s three extra button rectangles."
+    ],
+    [
+      "pd",
+      "a",
+      "(II)I",
+      "getMenuOptionLeftEdge",
+      "Source-purpose review: Returns the inclusive left edge used by hit-testing and accounts for the guest-only screen layout."
+    ],
+    [
+      "pd",
+      "g",
+      "(B)V",
+      "resetRunProgress",
+      "Source-purpose review: Resets the run counters, score multiplier, score, unlock bytes and queued events."
+    ],
+    [
+      "qe",
+      "x",
+      "(I)V",
+      "resetEntityFrameFlags",
+      "Source-purpose review: Clears the per-frame interaction and movement flags after processing the entity."
+    ],
+    [
+      "qe",
+      "b",
+      "(III)I",
+      "getWrappedHorizontalMidpoint",
+      "Source-purpose review: Returns the midpoint of two horizontal positions across the 2048-unit tower wrap."
+    ],
+    [
+      "qe",
+      "a",
+      "(I)V",
+      "adjustVerticalVelocityTowardTarget",
+      "Source-purpose review: Adjusts velocity along the current vertical direction toward the target magnitude of forty."
+    ],
+    [
+      "qe",
+      "p",
+      "(I)V",
+      "spawnSpittleProjectile",
+      "Source-purpose review: Creates entity type seven ahead of its source, sets its direction and duration, and triggers the corresponding effect."
+    ],
+    [
+      "qe",
+      "o",
+      "(I)Lqe;",
+      "tickHomingProjectile",
+      "Source-purpose review: Turns the projectile toward the player, advances its position and drops it after contact, expiry or leaving its bounds."
+    ],
+    [
+      "qe",
+      "d",
+      "(Z)V",
+      "clearLevelEntityStatics",
+      "Source-purpose review: Releases the level entity’s shared arrays and text at shutdown."
+    ],
+    [
+      "qe",
+      "D",
+      "(I)Z",
+      "overlapsPlayerInExpandedBounds",
+      "Source-purpose review: Expands the horizontal and vertical contact bounds and adjusts for the tower seam before testing the player."
+    ],
+    [
+      "qe",
+      "r",
+      "(I)V",
+      "spawnHomingProjectile",
+      "Source-purpose review: Spawns entity type twenty-three at the current animation’s launch offset and initializes its lifetime."
+    ],
+    [
+      "qe",
+      "c",
+      "(BI)Lqe;",
+      "tickLevelEntity",
+      "Source-purpose review: Updates projectiles, bosses, the player and other entities through their type-specific simulation paths."
+    ],
+    [
+      "qe",
+      "a",
+      "(BLqe;)Z",
+      "setCameraRelativeEntityColumn",
+      "Source-purpose review: Records the tile column offset between the entity and the current camera position."
+    ],
+    [
+      "qe",
+      "e",
+      "(I)V",
+      "normalizeWrappedHorizontalTilePosition",
+      "Source-purpose review: Moves the horizontal fractional position into the current tile and wraps tile columns at either edge."
+    ],
+    [
+      "qe",
+      "c",
+      "(II)I",
+      "getDirectionForLane",
+      "Source-purpose review: Returns the horizontal direction for the lane and flips it when the direction flag is set."
+    ],
+    [
+      "qe",
+      "t",
+      "(I)Z",
+      "isAtOrAbovePlayerHeight",
+      "Source-purpose review: Checks whether the entity’s vertical position is at least the player’s."
+    ],
+    [
+      "qe",
+      "h",
+      "(Z)V",
+      "initializeBossVariantAttributes",
+      "Source-purpose review: Loads boss dimensions, health and movement parameters from the active variant tables."
+    ],
+    [
+      "qe",
+      "b",
+      "(BI)V",
+      "loadEntityMovementFlags",
+      "Source-purpose review: Reloads movement flags from the type and variant tables and supplies a default facing direction."
+    ],
+    [
+      "qe",
+      "a",
+      "(II)V",
+      "initializeEntityTypeAttributes",
+      "Source-purpose review: Loads the dimensions, health and movement attributes for the requested entity type and variant."
+    ],
+    [
+      "qe",
+      "e",
+      "(II)V",
+      "awardPickupScoreAndUpdateCounters",
+      "Source-purpose review: Credits the score value for the collected type and updates the remaining pickup counters."
+    ],
+    [
+      "qe",
+      "c",
+      "(Z)V",
+      "alignEntityToTileSurface",
+      "Source-purpose review: Sets the local vertical offset from the highest-priority surface flag in the entity’s tile."
+    ],
+    [
+      "qe",
+      "J",
+      "(I)Z",
+      "isOnSameSideOfBoundaryAsPlayer",
+      "Source-purpose review: Compares the signs of the player and entity center offsets from the variant’s horizontal boundary."
+    ],
+    [
+      "qe",
+      "I",
+      "(I)V",
+      "adjustHorizontalSpeedTowardLimit",
+      "Source-purpose review: Uses the facing direction and acceleration to adjust horizontal velocity toward the configured limit."
+    ],
+    [
+      "qe",
+      "A",
+      "(I)Z",
+      "overlapsPlayerAcrossTowerSeam",
+      "Source-purpose review: Checks player collision across the horizontal wrap and applies the narrower bounds for entity type twenty."
+    ],
+    [
+      "qe",
+      "p",
+      "(B)V",
+      "initializePlayerAttributes",
+      "Source-purpose review: Sets the player’s dimensions, health and variant-specific movement values."
+    ],
+    [
+      "qe",
+      "i",
+      "(Z)V",
+      "resetEntityToSpawnPosition",
+      "Source-purpose review: Restores the entity’s original tile coordinates, clears velocity and recomputes world coordinates."
     ]
   ],
   "fields": [
