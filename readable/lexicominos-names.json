@@ -729,6 +729,31 @@
       "mi",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "eb",
+      "PackedWordDictionary",
+      "Loads the packed word tables and uses them to detect board words and generate permitted letter combinations."
+    ],
+    [
+      "fc",
+      "WordBoard",
+      "Owns the letter grid, falling and preview pieces, board phases, word clearing and scoring."
+    ],
+    [
+      "ha",
+      "FallingLetterPiece",
+      "Stores the four letters and the active orientation and coordinates of a falling piece."
+    ],
+    [
+      "lh",
+      "StatefulSpriteWidgetStyle",
+      "Stores six widget state styles and draws the state layers with the supplied widget and clip."
+    ],
+    [
+      "oj",
+      "WordBoardDictionary",
+      "Connects the language dictionary to the board by choosing falling letters and finding words across rows and columns."
     ]
   ],
   "methods": [
@@ -9152,6 +9177,335 @@
       "(ILth;I[B)[B",
       "readPackedByteArray",
       "Source-purpose review: Reads the packed value width and base and reconstructs each byte from the encoded delta."
+    ],
+    [
+      "eb",
+      "a",
+      "(Lwf;B)V",
+      "decodePackedWordTables",
+      "Source-purpose review: Reads both transition tables and the letter selection arrays from the language data."
+    ],
+    [
+      "eb",
+      "c",
+      "(B)Ljava/lang/String;",
+      "getVisibleTooltip",
+      "Source-purpose review: Returns the active tooltip text only within its timed display window."
+    ],
+    [
+      "eb",
+      "a",
+      "(I[[BB)Z",
+      "isDictionaryTerminal",
+      "Source-purpose review: Identifies a terminal state by checking its leading marker byte."
+    ],
+    [
+      "eb",
+      "a",
+      "(B)Ldb;",
+      "buildFirstDecodedRgbSprite",
+      "Source-purpose review: Expands the first frame’s indexed pixels into RGB and releases the decode scratch space."
+    ],
+    [
+      "eb",
+      "a",
+      "([[BIIB)I",
+      "findDictionaryTransition",
+      "Source-purpose review: Walks the variable-length entries for a state and returns the transition selected by the encoded character."
+    ],
+    [
+      "eb",
+      "a",
+      "([CLjava/util/Random;ZI)V",
+      "generatePieceLetters",
+      "Source-purpose review: Fills the piece with random letters from the language distribution and repeats selection until it passes the dictionary filter."
+    ],
+    [
+      "eb",
+      "a",
+      "(ILoj;ILdb;CII)V",
+      "drawLetterTile",
+      "Source-purpose review: Passes the selected language’s font and tile style to the letter tile renderer."
+    ],
+    [
+      "eb",
+      "b",
+      "(B)V",
+      "clearDictionarySupportReferences",
+      "Source-purpose review: Releases the shared support text, resources and scratch array."
+    ],
+    [
+      "eb",
+      "a",
+      "([CI)Z",
+      "passesGeneratedLetterFilter",
+      "Source-purpose review: Checks sequences in both directions against the filter table and rejects listed terminal matches."
+    ],
+    [
+      "eb",
+      "a",
+      "([CBI)I",
+      "findWordLengthAtOffset",
+      "Source-purpose review: Traverses the word table from the supplied character index and reports a matching word length."
+    ],
+    [
+      "eb",
+      "d",
+      "(B)I",
+      "getStartupProgressLabelWidth",
+      "Source-purpose review: Returns the combined progress label width used to position the startup panel."
+    ],
+    [
+      "fc",
+      "a",
+      "(Z)V",
+      "applyScriptedBoardSetup",
+      "Source-purpose review: Loads the configured scripted tile layout and falling piece when a scripted board is selected."
+    ],
+    [
+      "fc",
+      "c",
+      "(I)V",
+      "scoreCompletedWords",
+      "Source-purpose review: Adds points from completed word lengths and records achievements for the qualifying lengths."
+    ],
+    [
+      "fc",
+      "b",
+      "(II)V",
+      "loadChallengeBoard",
+      "Source-purpose review: Installs a selected challenge grid and its prescribed falling and preview pieces."
+    ],
+    [
+      "fc",
+      "a",
+      "(II)I",
+      "nextBoundedBoardRandomInt",
+      "Source-purpose review: Draws a random value from the board’s generator within the requested bound."
+    ],
+    [
+      "fc",
+      "e",
+      "(I)V",
+      "advanceBoardTick",
+      "Source-purpose review: Advances the current board phase, moves or locks the falling piece and scores completed words."
+    ],
+    [
+      "fc",
+      "a",
+      "(B)Z",
+      "isBoardRoundFinished",
+      "Source-purpose review: Checks the finished state or a scored single-piece challenge that has returned to its initial phase."
+    ],
+    [
+      "fc",
+      "a",
+      "(BII)V",
+      "recordWordAchievement",
+      "Source-purpose review: Sets the word achievement bit once and queues its notification and submission when applicable."
+    ],
+    [
+      "fc",
+      "f",
+      "(I)V",
+      "queueClearedWordAnimations",
+      "Source-purpose review: Builds an animation for each cleared word by reading its letters from the board."
+    ],
+    [
+      "fc",
+      "d",
+      "(I)V",
+      "drawWordBoard",
+      "Source-purpose review: Renders the board, tile grid and falling piece or displays the language loading status."
+    ],
+    [
+      "fc",
+      "b",
+      "(I)V",
+      "advanceScoreDisplayAndBoardEffects",
+      "Source-purpose review: Applies queued display changes and eases the displayed score toward the actual total."
+    ],
+    [
+      "fc",
+      "a",
+      "([Ljava/lang/String;BILjava/lang/String;)V",
+      "setScriptedBoardAndPiece",
+      "Source-purpose review: Copies the uppercased row strings into the board and initializes the prescribed falling piece."
+    ],
+    [
+      "fc",
+      "b",
+      "(B)V",
+      "drawBoardStatusPanel",
+      "Source-purpose review: Draws the next piece, current score, difficulty and achievement indicators next to the board."
+    ],
+    [
+      "fc",
+      "a",
+      "([II)V",
+      "drawMatchedWordFrame",
+      "Source-purpose review: Draws the end caps and middle sections of a highlight around a matched word."
+    ],
+    [
+      "fc",
+      "a",
+      "(Lng;[[C[[II)V",
+      "applyTileDropOffsets",
+      "Source-purpose review: Records the computed falling offsets and moves letter tiles to their new grid locations."
+    ],
+    [
+      "fc",
+      "c",
+      "(B)V",
+      "updateAndCullWordAnimations",
+      "Source-purpose review: Updates retained word animations and unlinks those that have left the active region."
+    ],
+    [
+      "fc",
+      "a",
+      "(BI)V",
+      "setBoardPhase",
+      "Source-purpose review: Transitions the board to the requested phase and carries out the associated score or state updates."
+    ],
+    [
+      "ha",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;I)V",
+      "setLoginCredentialsAndContinue",
+      "Source-purpose review: Passes the entered credentials to the login flow."
+    ],
+    [
+      "ha",
+      "b",
+      "(I)Z",
+      "lockLettersIntoBoard",
+      "Source-purpose review: Copies the four letters into their board cells and reports when any part remains above the grid."
+    ],
+    [
+      "ha",
+      "a",
+      "(ZI)V",
+      "drawActiveOrPreviewPiece",
+      "Source-purpose review: Draws the piece’s four letters at the active board position or in the preview panel."
+    ],
+    [
+      "ha",
+      "a",
+      "(ZZZZZB)Z",
+      "updateFallingPiece",
+      "Source-purpose review: Processes movement and rotation controls and updates falling speed and position."
+    ],
+    [
+      "ha",
+      "a",
+      "(I)Z",
+      "isMainUiReady",
+      "Source-purpose review: Checks the two resource and client stages required to show the main UI."
+    ],
+    [
+      "ha",
+      "a",
+      "(Ljava/awt/Canvas;B)V",
+      "attachCanvasInputListeners",
+      "Source-purpose review: Attaches the keyboard, mouse and optional wheel handlers to the supplied canvas."
+    ],
+    [
+      "ha",
+      "a",
+      "(IIBI)Z",
+      "canPlacePieceAt",
+      "Source-purpose review: Checks whether the rotated piece fits the columns and does not intersect occupied board cells."
+    ],
+    [
+      "lh",
+      "a",
+      "(ZLlh;I)V",
+      "copyStateStylesTo",
+      "Source-purpose review: Copies inherited styling and each defined widget state into another style."
+    ],
+    [
+      "lh",
+      "a",
+      "([Ldb;B)V",
+      "setFrameSpritesForAllStates",
+      "Source-purpose review: Applies a sprite frame to each defined widget state."
+    ],
+    [
+      "lh",
+      "b",
+      "(I)Z",
+      "shouldContinueClientStartup",
+      "Source-purpose review: Checks the client readiness stages and account state to determine whether startup must continue."
+    ],
+    [
+      "lh",
+      "a",
+      "(ILdb;)V",
+      "setBackgroundSpriteForAllStates",
+      "Source-purpose review: Applies the supplied background sprite to each defined widget state."
+    ],
+    [
+      "lh",
+      "a",
+      "(ZI)Ln;",
+      "createStateStyle",
+      "Source-purpose review: Creates and stores a style for the specified widget state."
+    ],
+    [
+      "lh",
+      "a",
+      "([Ldb;ZI)V",
+      "setFrameSpritesForState",
+      "Source-purpose review: Ensures the specified state exists and attaches its frame sprites."
+    ],
+    [
+      "lh",
+      "a",
+      "(Lwf;I)V",
+      "readPackedRankingRow",
+      "Source-purpose review: Reads the four packed ranking fields into the workspace for the current row."
+    ],
+    [
+      "oj",
+      "a",
+      "(B)V",
+      "clearMeshDepthBuckets",
+      "Source-purpose review: Zeroes the scratch bucket counts used to order mesh faces by depth."
+    ],
+    [
+      "oj",
+      "a",
+      "(ZI)Lsh;",
+      "openStartupResourceArchive",
+      "Source-purpose review: Opens the selected resource archive with the startup options."
+    ],
+    [
+      "oj",
+      "a",
+      "(Lfc;I[C)V",
+      "chooseFallingPieceLetters",
+      "Source-purpose review: Fills the falling piece’s letter array using its board’s random generator and language dictionary."
+    ],
+    [
+      "oj",
+      "a",
+      "([IZ[C)V",
+      "findLineWordLengths",
+      "Source-purpose review: Finds words starting at each letter and optionally resolves overlaps by processing longer matches first."
+    ],
+    [
+      "oj",
+      "b",
+      "(B)V",
+      "clearWordBoardSupportReferences",
+      "Source-purpose review: Clears the static text and scratch arrays for the word-board dictionary."
+    ],
+    [
+      "oj",
+      "a",
+      "([[CI)Lng;",
+      "findCompletedBoardWords",
+      "Source-purpose review: Scans the rows and columns and returns the positions and lengths of the completed words."
     ]
   ],
   "fields": [

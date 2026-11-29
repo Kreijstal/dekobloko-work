@@ -451,6 +451,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:eb",
+      "originalName": "eb",
+      "to": "PackedWordDictionary",
+      "evidence": "Loads the packed word tables and uses them to detect board words and generate permitted letter combinations.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ec",
       "originalName": "ec",
       "to": "SecondaryNodeDequeIterator",
@@ -497,6 +504,13 @@
       "originalName": "el",
       "to": "IntHashTable",
       "evidence": "Maps integer name hashes to archive group or file positions with open addressing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:fc",
+      "originalName": "fc",
+      "to": "WordBoard",
+      "evidence": "Owns the letter grid, falling and preview pieces, board phases, word clearing and scoring.",
       "confidence": "reviewed"
     },
     {
@@ -574,6 +588,13 @@
       "originalName": "h",
       "to": "VorbisCodebook",
       "evidence": "Vorbis codebook decoder (same shared role as Escape Vector VorbisCodebook; matching member signatures here).",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ha",
+      "originalName": "ha",
+      "to": "FallingLetterPiece",
+      "evidence": "Stores the four letters and the active orientation and coordinates of a falling piece.",
       "confidence": "reviewed"
     },
     {
@@ -850,6 +871,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:lh",
+      "originalName": "lh",
+      "to": "StatefulSpriteWidgetStyle",
+      "evidence": "Stores six widget state styles and draws the state layers with the supplied widget and clip.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:li",
       "originalName": "li",
       "to": "ValidationStatusWidget",
@@ -1008,6 +1036,13 @@
       "originalName": "oi",
       "to": "ViewportResizeListener",
       "evidence": "Receives resize requests from the viewport sizing controller.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:oj",
+      "originalName": "oj",
+      "to": "WordBoardDictionary",
+      "evidence": "Connects the language dictionary to the board by choosing falling letters and finding words across rows and columns.",
       "confidence": "reviewed"
     },
     {
@@ -3412,6 +3447,83 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:eb.a(B)Ldb;",
+      "originalName": "a",
+      "to": "buildFirstDecodedRgbSprite",
+      "evidence": "Source-purpose review: Expands the first frame’s indexed pixels into RGB and releases the decode scratch space.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a(ILoj;ILdb;CII)V",
+      "originalName": "a",
+      "to": "drawLetterTile",
+      "evidence": "Source-purpose review: Passes the selected language’s font and tile style to the letter tile renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a(I[[BB)Z",
+      "originalName": "a",
+      "to": "isDictionaryTerminal",
+      "evidence": "Source-purpose review: Identifies a terminal state by checking its leading marker byte.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a(Lwf;B)V",
+      "originalName": "a",
+      "to": "decodePackedWordTables",
+      "evidence": "Source-purpose review: Reads both transition tables and the letter selection arrays from the language data.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a([CBI)I",
+      "originalName": "a",
+      "to": "findWordLengthAtOffset",
+      "evidence": "Source-purpose review: Traverses the word table from the supplied character index and reports a matching word length.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a([CI)Z",
+      "originalName": "a",
+      "to": "passesGeneratedLetterFilter",
+      "evidence": "Source-purpose review: Checks sequences in both directions against the filter table and rejects listed terminal matches.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a([CLjava/util/Random;ZI)V",
+      "originalName": "a",
+      "to": "generatePieceLetters",
+      "evidence": "Source-purpose review: Fills the piece with random letters from the language distribution and repeats selection until it passes the dictionary filter.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.a([[BIIB)I",
+      "originalName": "a",
+      "to": "findDictionaryTransition",
+      "evidence": "Source-purpose review: Walks the variable-length entries for a state and returns the transition selected by the encoded character.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.b(B)V",
+      "originalName": "b",
+      "to": "clearDictionarySupportReferences",
+      "evidence": "Source-purpose review: Releases the shared support text, resources and scratch array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.c(B)Ljava/lang/String;",
+      "originalName": "c",
+      "to": "getVisibleTooltip",
+      "evidence": "Source-purpose review: Returns the active tooltip text only within its timed display window.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eb.d(B)I",
+      "originalName": "d",
+      "to": "getStartupProgressLabelWidth",
+      "evidence": "Source-purpose review: Returns the combined progress label width used to position the startup panel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ec.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -3699,10 +3811,122 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fc.a(B)Z",
+      "originalName": "a",
+      "to": "isBoardRoundFinished",
+      "evidence": "Source-purpose review: Checks the finished state or a scored single-piece challenge that has returned to its initial phase.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a(BI)V",
+      "originalName": "a",
+      "to": "setBoardPhase",
+      "evidence": "Source-purpose review: Transitions the board to the requested phase and carries out the associated score or state updates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a(BII)V",
+      "originalName": "a",
+      "to": "recordWordAchievement",
+      "evidence": "Source-purpose review: Sets the word achievement bit once and queues its notification and submission when applicable.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fc.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a(II)I",
+      "originalName": "a",
+      "to": "nextBoundedBoardRandomInt",
+      "evidence": "Source-purpose review: Draws a random value from the board’s generator within the requested bound.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a(Lng;[[C[[II)V",
+      "originalName": "a",
+      "to": "applyTileDropOffsets",
+      "evidence": "Source-purpose review: Records the computed falling offsets and moves letter tiles to their new grid locations.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a(Z)V",
+      "originalName": "a",
+      "to": "applyScriptedBoardSetup",
+      "evidence": "Source-purpose review: Loads the configured scripted tile layout and falling piece when a scripted board is selected.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a([II)V",
+      "originalName": "a",
+      "to": "drawMatchedWordFrame",
+      "evidence": "Source-purpose review: Draws the end caps and middle sections of a highlight around a matched word.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a([Ljava/lang/String;BILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "setScriptedBoardAndPiece",
+      "evidence": "Source-purpose review: Copies the uppercased row strings into the board and initializes the prescribed falling piece.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.b(B)V",
+      "originalName": "b",
+      "to": "drawBoardStatusPanel",
+      "evidence": "Source-purpose review: Draws the next piece, current score, difficulty and achievement indicators next to the board.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.b(I)V",
+      "originalName": "b",
+      "to": "advanceScoreDisplayAndBoardEffects",
+      "evidence": "Source-purpose review: Applies queued display changes and eases the displayed score toward the actual total.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.b(II)V",
+      "originalName": "b",
+      "to": "loadChallengeBoard",
+      "evidence": "Source-purpose review: Installs a selected challenge grid and its prescribed falling and preview pieces.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.c(B)V",
+      "originalName": "c",
+      "to": "updateAndCullWordAnimations",
+      "evidence": "Source-purpose review: Updates retained word animations and unlinks those that have left the active region.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.c(I)V",
+      "originalName": "c",
+      "to": "scoreCompletedWords",
+      "evidence": "Source-purpose review: Adds points from completed word lengths and records achievements for the qualifying lengths.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.d(I)V",
+      "originalName": "d",
+      "to": "drawWordBoard",
+      "evidence": "Source-purpose review: Renders the board, tile grid and falling piece or displays the language loading status.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.e(I)V",
+      "originalName": "e",
+      "to": "advanceBoardTick",
+      "evidence": "Source-purpose review: Advances the current board phase, moves or locks the falling piece and scores completed words.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.f(I)V",
+      "originalName": "f",
+      "to": "queueClearedWordAnimations",
+      "evidence": "Source-purpose review: Builds an animation for each cleared word by reading its letters from the board.",
       "confidence": "reviewed"
     },
     {
@@ -4221,6 +4445,55 @@
       "originalName": "c",
       "to": "buildHuffmanTree",
       "evidence": "Build canonical codewords from per-entry lengths with32-bit shifts/carry updates,then construct the expandable decode tree with complemented leaf indices. Preserve exact growth,aliasing,overflow and allocation/write order. Complete owning audio context and exact dependency/consumer bindings reviewed. Pre-rename body SHA256 905f0fc9c871e95283708fcf4c448534b01b1899982af4f24f8fa896909660b1. Identifier-only naming change. Preserve all original argument widths,guards,integer overflow,FP evaluation/casts,partial writes,shared aliases,allocation/call/exception order,modifiers and override bindings. Existing meaningful names and native signatures stay unchanged. No whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(I)Z",
+      "originalName": "a",
+      "to": "isMainUiReady",
+      "evidence": "Source-purpose review: Checks the two resource and client stages required to show the main UI.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(IIBI)Z",
+      "originalName": "a",
+      "to": "canPlacePieceAt",
+      "evidence": "Source-purpose review: Checks whether the rotated piece fits the columns and does not intersect occupied board cells.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(Ljava/awt/Canvas;B)V",
+      "originalName": "a",
+      "to": "attachCanvasInputListeners",
+      "evidence": "Source-purpose review: Attaches the keyboard, mouse and optional wheel handlers to the supplied canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(Ljava/lang/String;Ljava/lang/String;I)V",
+      "originalName": "a",
+      "to": "setLoginCredentialsAndContinue",
+      "evidence": "Source-purpose review: Passes the entered credentials to the login flow.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(ZI)V",
+      "originalName": "a",
+      "to": "drawActiveOrPreviewPiece",
+      "evidence": "Source-purpose review: Draws the piece’s four letters at the active board position or in the preview panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.a(ZZZZZB)Z",
+      "originalName": "a",
+      "to": "updateFallingPiece",
+      "evidence": "Source-purpose review: Processes movement and rotation controls and updates falling speed and position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ha.b(I)Z",
+      "originalName": "b",
+      "to": "lockLettersIntoBoard",
+      "evidence": "Source-purpose review: Copies the four letters into their board cells and reports when any part remains above the grid.",
       "confidence": "reviewed"
     },
     {
@@ -6016,6 +6289,55 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lh.a(ILdb;)V",
+      "originalName": "a",
+      "to": "setBackgroundSpriteForAllStates",
+      "evidence": "Source-purpose review: Applies the supplied background sprite to each defined widget state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.a(Lwf;I)V",
+      "originalName": "a",
+      "to": "readPackedRankingRow",
+      "evidence": "Source-purpose review: Reads the four packed ranking fields into the workspace for the current row.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.a(ZI)Ln;",
+      "originalName": "a",
+      "to": "createStateStyle",
+      "evidence": "Source-purpose review: Creates and stores a style for the specified widget state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.a(ZLlh;I)V",
+      "originalName": "a",
+      "to": "copyStateStylesTo",
+      "evidence": "Source-purpose review: Copies inherited styling and each defined widget state into another style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.a([Ldb;B)V",
+      "originalName": "a",
+      "to": "setFrameSpritesForAllStates",
+      "evidence": "Source-purpose review: Applies a sprite frame to each defined widget state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.a([Ldb;ZI)V",
+      "originalName": "a",
+      "to": "setFrameSpritesForState",
+      "evidence": "Source-purpose review: Ensures the specified state exists and attaches its frame sprites.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.b(I)Z",
+      "originalName": "b",
+      "to": "shouldContinueClientStartup",
+      "evidence": "Source-purpose review: Checks the client readiness stages and account state to determine whether startup must continue.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:li.a(BIII)V",
       "originalName": "a",
       "to": "drawWidget",
@@ -7126,6 +7448,48 @@
       "originalName": "a",
       "to": "resizeViewport",
       "evidence": "Source-purpose review: Declares the callback that receives viewport resize requests from the sizing controller.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.a(B)V",
+      "originalName": "a",
+      "to": "clearMeshDepthBuckets",
+      "evidence": "Source-purpose review: Zeroes the scratch bucket counts used to order mesh faces by depth.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.a(Lfc;I[C)V",
+      "originalName": "a",
+      "to": "chooseFallingPieceLetters",
+      "evidence": "Source-purpose review: Fills the falling piece’s letter array using its board’s random generator and language dictionary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.a(ZI)Lsh;",
+      "originalName": "a",
+      "to": "openStartupResourceArchive",
+      "evidence": "Source-purpose review: Opens the selected resource archive with the startup options.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.a([IZ[C)V",
+      "originalName": "a",
+      "to": "findLineWordLengths",
+      "evidence": "Source-purpose review: Finds words starting at each letter and optionally resolves overlaps by processing longer matches first.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.a([[CI)Lng;",
+      "originalName": "a",
+      "to": "findCompletedBoardWords",
+      "evidence": "Source-purpose review: Scans the rows and columns and returns the positions and lengths of the completed words.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oj.b(B)V",
+      "originalName": "b",
+      "to": "clearWordBoardSupportReferences",
+      "evidence": "Source-purpose review: Clears the static text and scratch arrays for the word-board dictionary.",
       "confidence": "reviewed"
     },
     {
@@ -10162,7 +10526,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-lexicominos-rules.mjs": "407068f51801d5f59706f9b1a51b92d3ce7dda65d765eac9640c3e370f3b044d",
-      "lexicominos-names.json": "60004b71b7bbd8980f884d0882adba056dee415e75c278aeafd5d31f7342fc7b",
+      "lexicominos-names.json": "c0f571286f3fca4fe2ca0f79683139fdaab64cfbba683886d7ba3ea87580552b",
       "reproduce-lexicominos.mjs": "e1c24466083fff6a218772ecf30ba63a0a8990b92c02a2782bc76177b5238062",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
