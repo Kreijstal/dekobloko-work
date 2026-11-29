@@ -1189,6 +1189,51 @@
       "bb",
       "LoginDialogSupport",
       "Opens the login dialog and provides framed tooltip and archive artwork helpers."
+    ],
+    [
+      "sa",
+      "SoundEffectPlayback",
+      "Tracks a PCM stream and its base volume so active sound effects can follow the current volume setting."
+    ],
+    [
+      "gm",
+      "MineSplashSound",
+      "Picks a splash variation and starts it in an available playback slot."
+    ],
+    [
+      "tf",
+      "FullscreenFrameDisposer",
+      "Requests display restoration, waits for it to finish, and disposes the fullscreen frame."
+    ],
+    [
+      "bg",
+      "QuickChatParameterType",
+      "Stores the ID and encoded response width for a Quick Chat parameter."
+    ],
+    [
+      "ud",
+      "MeshMaterial",
+      "Holds the packed material value read by the software mesh loader."
+    ],
+    [
+      "pe",
+      "ContactListEntry",
+      "Stores a player name, optional secondary text, and sequence index for the client contact lists."
+    ],
+    [
+      "id",
+      "ChatHistoryEntry",
+      "Captures a chat message, its source and category, and the optional Quick Chat data stored with it."
+    ],
+    [
+      "pf",
+      "AccountTextInput",
+      "Holds account form text and whether it should be submitted."
+    ],
+    [
+      "gn",
+      "StartupMediaSupport",
+      "Loads the logo jingle and provides asset helpers used by the startup interface."
     ]
   ],
   "methods": [
@@ -13490,6 +13535,272 @@
       "(I)V",
       "clearEmailCredentialSharedReferences",
       "Source-purpose review: Releases the shared display strings and decoded sprite metadata references."
+    ],
+    [
+      "gm",
+      "b",
+      "(I)V",
+      "playRandomMineSplash",
+      "Source-purpose review: Chooses from the five splash samples and plays the result in an available slot."
+    ],
+    [
+      "ll",
+      "a",
+      "(BI)I",
+      "nextGameRandomInt",
+      "Source-purpose review: Returns a bounded pseudorandom integer from the shared game random generator."
+    ],
+    [
+      "kf",
+      "a",
+      "(Lrc;B)V",
+      "removeSoundEffectFromMixer",
+      "Source-purpose review: Removes the supplied sound effect stream from the game mixer."
+    ],
+    [
+      "al",
+      "e",
+      "(I)V",
+      "suspendTrackedMineSounds",
+      "Source-purpose review: Removes the active tracked streams from the mixer while keeping unfinished streams available to resume."
+    ],
+    [
+      "kh",
+      "a",
+      "(B)V",
+      "resumeTrackedMineSounds",
+      "Source-purpose review: Registers unfinished tracked streams with the mixer again."
+    ],
+    [
+      "ma",
+      "a",
+      "(II)V",
+      "setSoundEffectVolume",
+      "Source-purpose review: Updates the sound effect volume for active PCM streams and removes entries whose playback finished."
+    ],
+    [
+      "fc",
+      "a",
+      "(Z)V",
+      "decreaseSoundEffectVolumeStep",
+      "Source-purpose review: Lowers the sound effect volume to the previous 32-unit step or to zero."
+    ],
+    [
+      "ol",
+      "a",
+      "(B)V",
+      "increaseMusicVolumeStep",
+      "Source-purpose review: Raises the music volume to the next 32-unit step up to 256."
+    ],
+    [
+      "gb",
+      "b",
+      "(I)V",
+      "serviceAudioOutputs",
+      "Source-purpose review: Services both audio outputs and periodically removes finished tracking entries."
+    ],
+    [
+      "ac",
+      "a",
+      "(B)V",
+      "playMineVictoryMusic",
+      "Source-purpose review: Starts the loaded mine victory track."
+    ],
+    [
+      "kj",
+      "a",
+      "(B)V",
+      "playMineDefeatMusic",
+      "Source-purpose review: Starts the loaded mine defeat track."
+    ],
+    [
+      "mk",
+      "a",
+      "(ZLwh;I)V",
+      "playMusicAtFullVolume",
+      "Source-purpose review: Switches to the supplied music track using the full-volume setting."
+    ],
+    [
+      "el",
+      "a",
+      "(II)V",
+      "playMusicForMine",
+      "Source-purpose review: Selects the normal or expansion mine track after the current victory or defeat track has cleared."
+    ],
+    [
+      "dl",
+      "a",
+      "(ZLwh;III)V",
+      "switchSecondaryMidiTrack",
+      "Source-purpose review: Passes the supplied track, timing, and loop setting to the additional MIDI output."
+    ],
+    [
+      "di",
+      "a",
+      "(Lwh;ZZIII)V",
+      "scheduleMidiTrackSwitch",
+      "Source-purpose review: Starts the track immediately if the MIDI reader is inactive, or schedules a switch on a tick boundary."
+    ],
+    [
+      "di",
+      "c",
+      "(II)V",
+      "setMidiTimeScale",
+      "Source-purpose review: Sets the time scale used to convert MIDI ticks to output samples."
+    ],
+    [
+      "di",
+      "b",
+      "(ZI)V",
+      "resetMidiPlaybackState",
+      "Source-purpose review: Clears active or sustained notes according to mode, resets channel controls, and restores each channel instrument."
+    ],
+    [
+      "gn",
+      "a",
+      "(Lbj;B)V",
+      "loadLogoJingle",
+      "Source-purpose review: Loads the Vorbis setup and decodes the logo jingle to PCM."
+    ],
+    [
+      "ul",
+      "a",
+      "(I)V",
+      "initializeLogoShadingTable",
+      "Source-purpose review: Synchronizes the projection clip and builds the logo shading lookup table."
+    ],
+    [
+      "im",
+      "b",
+      "(I)[Lsj;",
+      "getLoginMethodPreferences",
+      "Source-purpose review: Returns the known stored login method values."
+    ],
+    [
+      "sj",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "matchesLoginMethodToken",
+      "Source-purpose review: Compares the supplied token with the value stored in this login method."
+    ],
+    [
+      "pm",
+      "b",
+      "(I)[Lbg;",
+      "getQuickChatParameterTypes",
+      "Source-purpose review: Returns the registered Quick Chat parameter types."
+    ],
+    [
+      "in",
+      "a",
+      "(IB)Lbg;",
+      "findQuickChatParameterTypeById",
+      "Source-purpose review: Finds the registered parameter type with the requested ID."
+    ],
+    [
+      "tk",
+      "a",
+      "(ILld;)[Lud;",
+      "decodePackedMeshMaterials",
+      "Source-purpose review: Reads the packed material table, reusing earlier entries where an index is encoded."
+    ],
+    [
+      "ol",
+      "a",
+      "(II)I",
+      "getSignedBitLength",
+      "Source-purpose review: Returns the bit length used by the packed mesh index reader."
+    ],
+    [
+      "an",
+      "a",
+      "(BLjava/lang/String;)Lpe;",
+      "findPrimaryContactByName",
+      "Source-purpose review: Looks up the normalized player name in the primary contact list and checks the matching hash bucket."
+    ],
+    [
+      "nd",
+      "a",
+      "(ILjava/lang/String;)Lpe;",
+      "findSecondaryContactByName",
+      "Source-purpose review: Looks up the normalized player name in the secondary contact list and verifies the matching entry."
+    ],
+    [
+      "kh",
+      "a",
+      "(Lid;I)V",
+      "appendBoundedChatHistory",
+      "Source-purpose review: Adds a chat entry while limiting the retained entries in each category."
+    ],
+    [
+      "pf",
+      "b",
+      "(B)Z",
+      "shouldSubmitText",
+      "Source-purpose review: Reports whether the account request should include the stored text."
+    ],
+    [
+      "pf",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getText",
+      "Source-purpose review: Returns the stored text for this account form value."
+    ],
+    [
+      "pf",
+      "a",
+      "(Lwe;Ljava/lang/String;IILmg;)V",
+      "computeJustifiedCaretPositions",
+      "Source-purpose review: Computes caret positions using the font metrics and the current justification width."
+    ],
+    [
+      "ie",
+      "a",
+      "(Ljava/applet/Applet;Z)V",
+      "updateBrowserNavigationLinks",
+      "Source-purpose review: Updates the hosting applet navigation destinations through the existing JavaScript callback."
+    ],
+    [
+      "ci",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "matchesLocalDisplayName",
+      "Source-purpose review: Normalizes the supplied name and checks it against the current local display name."
+    ],
+    [
+      "ci",
+      "a",
+      "(I)Z",
+      "canAttemptAutomaticReconnect",
+      "Source-purpose review: Checks the connection state and login mode before the client attempts to reconnect."
+    ],
+    [
+      "sb",
+      "a",
+      "(I)V",
+      "pollSavedMineHintHistory",
+      "Source-purpose review: Requests saved hints, merges them with local hint history, and saves the merged result."
+    ],
+    [
+      "tk",
+      "b",
+      "(Z)V",
+      "popRasterTarget",
+      "Source-purpose review: Restores the previous target and clip and returns the snapshot to the reusable pool."
+    ],
+    [
+      "u",
+      "a",
+      "(Ljava/lang/String;Lbj;Ljava/lang/String;ILjava/lang/String;)Ljava/lang/String;",
+      "formatArchiveGroupLoadingProgress",
+      "Source-purpose review: Selects the loading text and formats progress for the named archive group."
+    ],
+    [
+      "qn",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;ZLbj;)Ljava/lang/String;",
+      "formatArchiveLoadingProgress",
+      "Source-purpose review: Selects the loading text and formats the archive-wide progress percentage."
     ]
   ],
   "fields": [
