@@ -1130,6 +1130,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:t",
+      "originalName": "t",
+      "to": "GameMenuController",
+      "evidence": "Keeps the screen ID and menu selection and handles drawing and input for that screen.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ta",
       "originalName": "ta",
       "to": "SpriteGeometry",
@@ -4497,6 +4504,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fleas.a(BII)V",
+      "originalName": "a",
+      "to": "refreshMovingPlatformBounds",
+      "evidence": "Source-purpose review: Recalculates the moving platforms’ travel bounds after terrain changes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fleas.a(I)V",
       "originalName": "a",
       "to": "clearClientResources",
@@ -4504,10 +4518,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fleas.a(ILvh;I)V",
+      "originalName": "a",
+      "to": "writePendingControlRequest",
+      "evidence": "Source-purpose review: Appends the request opcode and the pending record’s short and byte fields to the outgoing packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.a(IZIII)V",
+      "originalName": "a",
+      "to": "handleFleaTileContact",
+      "evidence": "Source-purpose review: Applies the contacted tile behavior including clearing terrain, teleporting the flea and registering an escape.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fleas.b(B)V",
       "originalName": "b",
       "to": "disposeClient",
       "evidence": "Source-purpose review: Releases the client’s running resources before the applet detaches listeners and its canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.b(III)V",
+      "originalName": "b",
+      "to": "placeSelectedTerrainPiece",
+      "evidence": "Source-purpose review: Places the chosen block or slope on an empty board tile and updates the tile’s collision cells.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.b(ZI)Z",
+      "originalName": "b",
+      "to": "loadGameResources",
+      "evidence": "Source-purpose review: Waits for the archive indexes and required groups, then loads game fonts, art and audio and reports readiness.",
       "confidence": "reviewed"
     },
     {
@@ -4522,6 +4564,55 @@
       "originalName": "d",
       "to": "renderClientFrame",
       "evidence": "Source-purpose review: Draws the current client frame after the applet updates the drawing canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.f(Z)V",
+      "originalName": "f",
+      "to": "openGameResourceArchives",
+      "evidence": "Source-purpose review: Applies pending localization data, resets timing and opens the game archive slots.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.g(B)V",
+      "originalName": "g",
+      "to": "loadGameArtwork",
+      "evidence": "Source-purpose review: Loads the game sprite sheets and menu graphics and prepares scaled rendering assets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.h(B)V",
+      "originalName": "h",
+      "to": "resetFrameTiming",
+      "evidence": "Source-purpose review: Resets the clock and clears the two sample histories used by the client loop.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.i(B)V",
+      "originalName": "i",
+      "to": "updateMenuOrGame",
+      "evidence": "Source-purpose review: Advances gameplay or handles the active menu and processes the transition between them.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.j(B)V",
+      "originalName": "j",
+      "to": "loadGameSoundEffects",
+      "evidence": "Source-purpose review: Loads and resamples the named effects for placing terrain, rescuing fleas and other gameplay events.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.l(I)V",
+      "originalName": "l",
+      "to": "updateGameplay",
+      "evidence": "Source-purpose review: Advances the game tick, handles board input and moves fleas through the level.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fleas.m(I)V",
+      "originalName": "m",
+      "to": "clearGameStaticReferences",
+      "evidence": "Source-purpose review: Releases the game’s static text and resource references.",
       "confidence": "reviewed"
     },
     {
@@ -9173,10 +9264,164 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:t.a(B)V",
+      "originalName": "a",
+      "to": "updateMenuInput",
+      "evidence": "Source-purpose review: Updates scrolling artwork and processes the active screen’s key and pointer events.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(BI)Z",
+      "originalName": "a",
+      "to": "isMenuOptionEnabled",
+      "evidence": "Source-purpose review: Disables the instructions page buttons at their respective ends and checks access to the selected level.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(I)V",
+      "originalName": "a",
+      "to": "drawLevelSelectionScreen",
+      "evidence": "Source-purpose review: Draws the list, selected level preview, access markers and rescue requirements.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(IB)I",
+      "originalName": "a",
+      "to": "getMenuOptionY",
+      "evidence": "Source-purpose review: Returns the vertical position of an option from the screen layout and row index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(II)I",
+      "originalName": "a",
+      "to": "getMenuOptionRight",
+      "evidence": "Source-purpose review: Returns the exclusive right edge from the screen bounds or the individual option width.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(IIB)I",
+      "originalName": "a",
+      "to": "findMenuOptionAt",
+      "evidence": "Source-purpose review: Returns the first enabled option whose bounds contain the coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(IIZ)V",
+      "originalName": "a",
+      "to": "drawMenuOption",
+      "evidence": "Source-purpose review: Looks up the localized option label and draws it inside its calculated bounds with the current selection styling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(Z)V",
+      "originalName": "a",
+      "to": "drawGameCompletionScreen",
+      "evidence": "Source-purpose review: Draws the congratulations text, total score and animated sprites after completing Flea Circus.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(ZB)V",
+      "originalName": "a",
+      "to": "drawAwardsScreen",
+      "evidence": "Source-purpose review: Draws the award icons with locked and earned states, selected award description, and its score and difficulty.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(ZBI)V",
+      "originalName": "a",
+      "to": "handleMenuOptionInput",
+      "evidence": "Source-purpose review: Resolves the option ID, handles activation and routes the corresponding screen or action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.a(ZZ)V",
+      "originalName": "a",
+      "to": "initializeMenuSelection",
+      "evidence": "Source-purpose review: Sets the default or retained choice for the screen and initializes the pointer selection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.b(B)V",
+      "originalName": "b",
+      "to": "handleMenuKeyEvent",
+      "evidence": "Source-purpose review: Moves the selection in response to arrow keys using the current screen layout.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.b(BI)I",
+      "originalName": "b",
+      "to": "getMenuOptionX",
+      "evidence": "Source-purpose review: Returns the left coordinate including horizontal spacing for highscore and instruction choices.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.b(I)I",
+      "originalName": "b",
+      "to": "pickUnusedMenuSpriteIndex",
+      "evidence": "Source-purpose review: Samples a sprite index until it is positive and differs from every active scrolling sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.b(II)V",
+      "originalName": "b",
+      "to": "drawMenuPreviewSprite",
+      "evidence": "Source-purpose review: Draws the selected illustration in the menu panel with a common tint.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.c(B)V",
+      "originalName": "c",
+      "to": "drawInstructionsPage",
+      "evidence": "Source-purpose review: Shows the current instruction page number, heading, paragraphs and illustrations.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.c(I)V",
+      "originalName": "c",
+      "to": "drawGuestProgressNotice",
+      "evidence": "Source-purpose review: Shows the guest login notice and chooses prompts based on whether scores, awards or level progress are present.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.c(II)I",
+      "originalName": "c",
+      "to": "getMenuOptionHeight",
+      "evidence": "Source-purpose review: Returns the option height used by hit testing and rendering.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.d(I)V",
+      "originalName": "d",
+      "to": "drawHighscores",
+      "evidence": "Source-purpose review: Requests the highscore table when needed and draws the selected category with ranks, names, scores and the local result.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.e(I)V",
+      "originalName": "e",
+      "to": "advanceScrollingMenuSprites",
+      "evidence": "Source-purpose review: Moves the two sets of sprites in opposite directions and replaces offscreen sprites as they wrap.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.f(I)V",
+      "originalName": "f",
+      "to": "drawMenuScreen",
+      "evidence": "Source-purpose review: Draws the shared menu background, dispatches the screen content and renders its options.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:t.g(I)V",
       "originalName": "g",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 2 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 e52f6cfe59f9e57dd66c7ba092956822803f7fb89e6b9f2e5f1334f9d6b78da1.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:t.h(I)V",
+      "originalName": "h",
+      "to": "drawLevelCompleteSummary",
+      "evidence": "Source-purpose review: Shows the level name, rescued flea count, score and bonus under the localized level complete heading.",
       "confidence": "reviewed"
     },
     {
@@ -10393,7 +10638,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-fleacircus-rules.mjs": "3571dfc1819af06339a362abfbbea0548fcee4d30cc87325631cf51df11ca831",
-      "fleacircus-names.json": "60fa3e2c9a5be23a1f6ef5a4b112c0d2e127f55c7f8cd1ded38bcaa53830f6dc",
+      "fleacircus-names.json": "08715a14acdefef78d20ae321eb353c1364e0bb8dca5a1080667f754950a48b1",
       "reproduce-fleacircus.mjs": "f9b33bab5d0ce8492e00e3654e2ea6dd17c6e6fa2ad9d811f295323e567ca043",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
