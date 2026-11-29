@@ -738,6 +738,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:g",
+      "originalName": "g",
+      "to": "TextureProjectionBasis",
+      "evidence": "Builds the camera-space texture basis by mapping the three supplied UV coordinates to triangle vertices.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ga",
       "originalName": "ga",
       "to": "ClientException",
@@ -1172,10 +1179,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:mp",
+      "originalName": "mp",
+      "to": "MeshRenderCache",
+      "evidence": "Stores transformed mesh vertices, the transform and lighting keys that produced them, and per-face rendering data.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:na",
       "originalName": "na",
       "to": "LabeledWidgetContainer",
       "evidence": "Draws a text label beside a child widget using a bitmap font.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:nf",
+      "originalName": "nf",
+      "to": "SceneTriangleRenderer",
+      "evidence": "Projects camera-space triangles, clips against the near plane and dispatches the flat, shaded or textured raster operation.",
       "confidence": "reviewed"
     },
     {
@@ -4861,6 +4882,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:g.a([I[I[I[I[I)V",
+      "originalName": "a",
+      "to": "computeTextureBasis",
+      "evidence": "Source-purpose review: Uses the inverse of the homogeneous UV matrix to compute three camera-space texture reference points.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ga.a(BC)C",
       "originalName": "a",
       "to": "normalizeAccountNameCharacter",
@@ -7969,6 +7997,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nf.a()V",
+      "originalName": "a",
+      "to": "drawPreparedTriangle",
+      "evidence": "Source-purpose review: Routes near-plane triangles through clipping and dispatches other triangles according to the retained mode flags.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nf.a(IIIIIII)V",
+      "originalName": "a",
+      "to": "drawVisibleFlatTriangle",
+      "evidence": "Source-purpose review: Rejects a triangle wholly outside the screen bounds and dispatches flat-color rasterization.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nf.a(IIIIIIIII)V",
+      "originalName": "a",
+      "to": "drawVisibleShadedTriangle",
+      "evidence": "Source-purpose review: Rejects a triangle wholly outside the screen bounds and dispatches per-vertex shaded rasterization.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nf.a(IIIIIIIIIIIIIIIIIII)V",
+      "originalName": "a",
+      "to": "drawVisibleTexturedTriangle",
+      "evidence": "Source-purpose review: Rejects a triangle wholly outside the screen bounds and supplies vertex colors, texture basis and texture id to the rasterizer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nf.a(II[I[I[IIII)V",
+      "originalName": "a",
+      "to": "drawCameraSpaceTriangle",
+      "evidence": "Source-purpose review: Projects camera-space coordinates, saves depth and colors, and queues the drawing path with the appropriate clipping flags.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nf.b()V",
+      "originalName": "b",
+      "to": "clipAndDrawNearPlaneTriangle",
+      "evidence": "Source-purpose review: Intersects the triangle with the near plane, interpolates its vertex colors and draws the resulting triangle or quad.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nf.c()V",
       "originalName": "c",
       "to": "clearStaticReferences",
@@ -10055,10 +10125,101 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sg.a(II)Z",
+      "originalName": "a",
+      "to": "isNextFaceFarther",
+      "evidence": "Source-purpose review: Compares the next pending face depths of two mesh slots when building and updating the draw heap.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(IIII)V",
+      "originalName": "a",
+      "to": "setMeshSlotPosition",
+      "evidence": "Source-purpose review: Stores the three translation components for the given scene slot.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(IIIIII)V",
+      "originalName": "a",
+      "to": "lightMeshSlotIfNeeded",
+      "evidence": "Source-purpose review: Builds lit geometry for the selected slot when its model does not have one.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(IIILt;ILt;ILt;)V",
+      "originalName": "a",
+      "to": "drawBlendedSpriteMasks",
+      "evidence": "Source-purpose review: Clips the three aligned sprite masks to the raster bounds and blends the remaining pixel region.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(IIZ)I",
+      "originalName": "a",
+      "to": "applyFaceLightness",
+      "evidence": "Source-purpose review: Returns clamped texture lightness or a modulated untextured face color according to the texture flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(ILkh;)V",
+      "originalName": "a",
+      "to": "setMeshSlotModel",
+      "evidence": "Source-purpose review: Installs a model, allocates its vertex and face buffers, updates cache references and clears terrain overrides when replacing slot zero.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(ILpj;I)Z",
+      "originalName": "a",
+      "to": "shouldCullFace",
+      "evidence": "Source-purpose review: Tests hidden face type, orientation, near plane and screen bounds, including the special terrain override handling.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sg.a(I[Lti;)V",
       "originalName": "a",
       "to": "setTriangleOverrides",
       "evidence": "Source-purpose review: Copies the provided triangles into the auxiliary scene triangle array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(Lkh;)V",
+      "originalName": "a",
+      "to": "copyLitMeshVerticesToCache",
+      "evidence": "Source-purpose review: Copies vertices that are already in lit mesh form into the render cache and clears its lighting key.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(Lkh;IIIII)V",
+      "originalName": "a",
+      "to": "applyDirectionalLighting",
+      "evidence": "Source-purpose review: Builds or updates the lit mesh using face and vertex normals, ambient light and the requested light direction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(Lkh;[I)V",
+      "originalName": "a",
+      "to": "updateTransformedMeshVertices",
+      "evidence": "Source-purpose review: Recomputes the cached mesh vertices when the rotation basis changes and invalidates their cached lighting.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a(Llm;)V",
+      "originalName": "a",
+      "to": "addTerrainShadowCaster",
+      "evidence": "Source-purpose review: Finds terrain faces affected by the projecting shape, creating their triangle masks and adding the shape when needed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a([I)V",
+      "originalName": "a",
+      "to": "renderScene",
+      "evidence": "Source-purpose review: Applies the camera transform and per-slot translation to each visible mesh, computes depth bounds and draws the scene in depth order.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.a([II[II[II[IIIIIII)V",
+      "originalName": "a",
+      "to": "addBlendedSpriteMaskPixels",
+      "evidence": "Source-purpose review: Weights the three overlapping sprite masks and saturating-adds the resulting tinted pixels to the destination.",
       "confidence": "reviewed"
     },
     {
@@ -10069,10 +10230,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sg.b()V",
+      "originalName": "b",
+      "to": "drawFacesInDepthOrder",
+      "evidence": "Source-purpose review: Sorts each slot and uses a heap to merge and draw the faces from farthest depth to nearest.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sg.b(I)Lti;",
       "originalName": "b",
       "to": "extractMeshTriangle",
       "evidence": "Source-purpose review: Builds a triangle from the selected face’s three vertex indices and material.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.b(II)I",
+      "originalName": "b",
+      "to": "getFaceRelativeDepth",
+      "evidence": "Source-purpose review: Returns the deepest of the three face vertices minus the scene minimum depth.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.b(Llm;)V",
+      "originalName": "b",
+      "to": "removeTerrainShadowCaster",
+      "evidence": "Source-purpose review: Passes the removed shape to each active terrain triangle shadow mask.",
       "confidence": "reviewed"
     },
     {
@@ -10083,10 +10265,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sg.c(I)V",
+      "originalName": "c",
+      "to": "drawProjectedObjectSprite",
+      "evidence": "Source-purpose review: Projects the object marker and either draws its sprite or blends the three oriented player sprites.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.c(II)V",
+      "originalName": "c",
+      "to": "drawMeshFace",
+      "evidence": "Source-purpose review: Selects sprite or triangle rendering for a face, computes its texture basis and applies the applicable terrain shadow mask.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sg.d(I)V",
       "originalName": "d",
       "to": "disableMeshSlot",
       "evidence": "Source-purpose review: Replaces the requested slot with the empty mesh and marks it disabled.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sg.e(I)V",
+      "originalName": "e",
+      "to": "sortVisibleMeshFacesByDepth",
+      "evidence": "Source-purpose review: Culls faces and sorts the remaining indices into coarse and fine depth buckets.",
       "confidence": "reviewed"
     },
     {
@@ -12472,7 +12675,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "e9681b153baa64b0c3001e4af82a16d24b9a7cec2f1ab6de070bdd0274a3362e",
+      "torquing-names.json": "051a14153261e6e372bc328797e5c763a3ca74922c04b7c67dd0d55cc78081be",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

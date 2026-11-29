@@ -704,6 +704,21 @@
       "h",
       "IntArrayReadRequest",
       "Pending server request carrying an integer buffer, a one-byte selector and a completion flag checked when consuming the response."
+    ],
+    [
+      "g",
+      "TextureProjectionBasis",
+      "Builds the camera-space texture basis by mapping the three supplied UV coordinates to triangle vertices."
+    ],
+    [
+      "mp",
+      "MeshRenderCache",
+      "Stores transformed mesh vertices, the transform and lighting keys that produced them, and per-face rendering data."
+    ],
+    [
+      "nf",
+      "SceneTriangleRenderer",
+      "Projects camera-space triangles, clips against the near plane and dispatches the flat, shaded or textured raster operation."
     ]
   ],
   "methods": [
@@ -10842,6 +10857,188 @@
       "(I)V",
       "clearStaticReferences",
       "Source-purpose review: Clears the static login placeholder and retains the original keyboard guard path."
+    ],
+    [
+      "g",
+      "a",
+      "([I[I[I[I[I)V",
+      "computeTextureBasis",
+      "Source-purpose review: Uses the inverse of the homogeneous UV matrix to compute three camera-space texture reference points."
+    ],
+    [
+      "nf",
+      "a",
+      "(IIIIIII)V",
+      "drawVisibleFlatTriangle",
+      "Source-purpose review: Rejects a triangle wholly outside the screen bounds and dispatches flat-color rasterization."
+    ],
+    [
+      "nf",
+      "a",
+      "()V",
+      "drawPreparedTriangle",
+      "Source-purpose review: Routes near-plane triangles through clipping and dispatches other triangles according to the retained mode flags."
+    ],
+    [
+      "nf",
+      "b",
+      "()V",
+      "clipAndDrawNearPlaneTriangle",
+      "Source-purpose review: Intersects the triangle with the near plane, interpolates its vertex colors and draws the resulting triangle or quad."
+    ],
+    [
+      "nf",
+      "a",
+      "(IIIIIIIII)V",
+      "drawVisibleShadedTriangle",
+      "Source-purpose review: Rejects a triangle wholly outside the screen bounds and dispatches per-vertex shaded rasterization."
+    ],
+    [
+      "nf",
+      "a",
+      "(II[I[I[IIII)V",
+      "drawCameraSpaceTriangle",
+      "Source-purpose review: Projects camera-space coordinates, saves depth and colors, and queues the drawing path with the appropriate clipping flags."
+    ],
+    [
+      "nf",
+      "a",
+      "(IIIIIIIIIIIIIIIIIII)V",
+      "drawVisibleTexturedTriangle",
+      "Source-purpose review: Rejects a triangle wholly outside the screen bounds and supplies vertex colors, texture basis and texture id to the rasterizer."
+    ],
+    [
+      "sg",
+      "a",
+      "(IIII)V",
+      "setMeshSlotPosition",
+      "Source-purpose review: Stores the three translation components for the given scene slot."
+    ],
+    [
+      "sg",
+      "c",
+      "(II)V",
+      "drawMeshFace",
+      "Source-purpose review: Selects sprite or triangle rendering for a face, computes its texture basis and applies the applicable terrain shadow mask."
+    ],
+    [
+      "sg",
+      "c",
+      "(I)V",
+      "drawProjectedObjectSprite",
+      "Source-purpose review: Projects the object marker and either draws its sprite or blends the three oriented player sprites."
+    ],
+    [
+      "sg",
+      "a",
+      "(IIZ)I",
+      "applyFaceLightness",
+      "Source-purpose review: Returns clamped texture lightness or a modulated untextured face color according to the texture flag."
+    ],
+    [
+      "sg",
+      "b",
+      "(Llm;)V",
+      "removeTerrainShadowCaster",
+      "Source-purpose review: Passes the removed shape to each active terrain triangle shadow mask."
+    ],
+    [
+      "sg",
+      "a",
+      "([I)V",
+      "renderScene",
+      "Source-purpose review: Applies the camera transform and per-slot translation to each visible mesh, computes depth bounds and draws the scene in depth order."
+    ],
+    [
+      "sg",
+      "a",
+      "([II[II[II[IIIIIII)V",
+      "addBlendedSpriteMaskPixels",
+      "Source-purpose review: Weights the three overlapping sprite masks and saturating-adds the resulting tinted pixels to the destination."
+    ],
+    [
+      "sg",
+      "a",
+      "(ILkh;)V",
+      "setMeshSlotModel",
+      "Source-purpose review: Installs a model, allocates its vertex and face buffers, updates cache references and clears terrain overrides when replacing slot zero."
+    ],
+    [
+      "sg",
+      "b",
+      "(II)I",
+      "getFaceRelativeDepth",
+      "Source-purpose review: Returns the deepest of the three face vertices minus the scene minimum depth."
+    ],
+    [
+      "sg",
+      "a",
+      "(IIIIII)V",
+      "lightMeshSlotIfNeeded",
+      "Source-purpose review: Builds lit geometry for the selected slot when its model does not have one."
+    ],
+    [
+      "sg",
+      "a",
+      "(Llm;)V",
+      "addTerrainShadowCaster",
+      "Source-purpose review: Finds terrain faces affected by the projecting shape, creating their triangle masks and adding the shape when needed."
+    ],
+    [
+      "sg",
+      "a",
+      "(ILpj;I)Z",
+      "shouldCullFace",
+      "Source-purpose review: Tests hidden face type, orientation, near plane and screen bounds, including the special terrain override handling."
+    ],
+    [
+      "sg",
+      "a",
+      "(IIILt;ILt;ILt;)V",
+      "drawBlendedSpriteMasks",
+      "Source-purpose review: Clips the three aligned sprite masks to the raster bounds and blends the remaining pixel region."
+    ],
+    [
+      "sg",
+      "a",
+      "(Lkh;[I)V",
+      "updateTransformedMeshVertices",
+      "Source-purpose review: Recomputes the cached mesh vertices when the rotation basis changes and invalidates their cached lighting."
+    ],
+    [
+      "sg",
+      "e",
+      "(I)V",
+      "sortVisibleMeshFacesByDepth",
+      "Source-purpose review: Culls faces and sorts the remaining indices into coarse and fine depth buckets."
+    ],
+    [
+      "sg",
+      "a",
+      "(II)Z",
+      "isNextFaceFarther",
+      "Source-purpose review: Compares the next pending face depths of two mesh slots when building and updating the draw heap."
+    ],
+    [
+      "sg",
+      "a",
+      "(Lkh;)V",
+      "copyLitMeshVerticesToCache",
+      "Source-purpose review: Copies vertices that are already in lit mesh form into the render cache and clears its lighting key."
+    ],
+    [
+      "sg",
+      "a",
+      "(Lkh;IIIII)V",
+      "applyDirectionalLighting",
+      "Source-purpose review: Builds or updates the lit mesh using face and vertex normals, ambient light and the requested light direction."
+    ],
+    [
+      "sg",
+      "b",
+      "()V",
+      "drawFacesInDepthOrder",
+      "Source-purpose review: Sorts each slot and uses a heap to merge and draw the faces from farthest depth to nearest."
     ]
   ],
   "fields": [
