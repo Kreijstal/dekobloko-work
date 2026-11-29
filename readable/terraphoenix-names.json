@@ -784,6 +784,36 @@
       "a",
       "ClientSharedState",
       "Holds the active fullscreen window, shared pointer-input lock, and common client text."
+    ],
+    [
+      "aa",
+      "RasterStateSnapshot",
+      "A reusable deque node storing the raster pixels, dimensions and clip bounds."
+    ],
+    [
+      "cc",
+      "CampaignSaveRequest",
+      "A queued request whose payload is the encoded campaign state."
+    ],
+    [
+      "re",
+      "EquipmentDefinition",
+      "Defines an equipment type with display text, magazine capacity, accuracy modifiers and action costs."
+    ],
+    [
+      "se",
+      "BattleIndicator",
+      "Stores a battle overlay position, type and associated unit for the indicator renderer."
+    ],
+    [
+      "rh",
+      "QuickChatParameterType",
+      "Stores the descriptor of a quick-chat parameter, including the identifier used by the type resolver."
+    ],
+    [
+      "ec",
+      "TextValidationResult",
+      "Pairs a submitted string with flags indicating whether validation completed and whether it passed."
     ]
   ],
   "methods": [
@@ -12021,6 +12051,370 @@
       "(IIIIIIIB)Leg;",
       "queueAndSendAchievementUpdate",
       "Source-purpose review: Enqueues an achievement update and serializes it immediately."
+    ],
+    [
+      "am",
+      "a",
+      "(Lfa;ZLfa;Lfa;B)V",
+      "initializeAccountInterface",
+      "Source-purpose review: Loads account UI assets, initializes the dialog root and resets the account form state."
+    ],
+    [
+      "am",
+      "g",
+      "(B)V",
+      "clearMeshDepthBucketCounts",
+      "Source-purpose review: Zeros the face counts indexed by mesh depth bucket before a new mesh is processed."
+    ],
+    [
+      "am",
+      "a",
+      "(BLjava/awt/Canvas;)V",
+      "attachCanvasInputListeners",
+      "Source-purpose review: Registers keyboard, mouse, and optional wheel handlers on the canvas."
+    ],
+    [
+      "am",
+      "a",
+      "(Ljava/lang/String;Z)Z",
+      "containsNonAsciiAlphanumeric",
+      "Source-purpose review: Returns whether the string contains a character outside the ASCII letters and digits."
+    ],
+    [
+      "bb",
+      "a",
+      "(III)I",
+      "findNoticeMenuItemAt",
+      "Source-purpose review: Hit-tests the notice menu rows to find the button under the specified coordinates."
+    ],
+    [
+      "bb",
+      "a",
+      "(I)V",
+      "clearNoticeMenuStatics",
+      "Source-purpose review: Clears the shared references used by the notice menu helper."
+    ],
+    [
+      "bb",
+      "a",
+      "(Lfa;IILvg;)V",
+      "initializeStartupLogo",
+      "Source-purpose review: Loads the logo assets and sets the starting animation time."
+    ],
+    [
+      "bb",
+      "b",
+      "(I)V",
+      "resetArchiveConnectionErrors",
+      "Source-purpose review: Zeros the archive connection error count and last error code."
+    ],
+    [
+      "bb",
+      "a",
+      "(BLjava/net/URL;Ljava/applet/Applet;)Ljava/net/URL;",
+      "applyAppletSessionSettingsToUrl",
+      "Source-purpose review: Passes session or settings overrides to the applet URL builder when they differ from the original parameters."
+    ],
+    [
+      "ce",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/String;Lfa;)[Lci;",
+      "loadNamedSpriteFrames",
+      "Source-purpose review: Finds the archive file by group and file name and loads its decoded sprite frames."
+    ],
+    [
+      "ce",
+      "b",
+      "(I)J",
+      "getGameConnectionElapsedMillis",
+      "Source-purpose review: Returns the elapsed milliseconds since the game connection timer started."
+    ],
+    [
+      "ce",
+      "a",
+      "(I)V",
+      "clearSharedTableText",
+      "Source-purpose review: Clears the static string on the table class during client shutdown."
+    ],
+    [
+      "ec",
+      "a",
+      "(Z)Z",
+      "isAccepted",
+      "Source-purpose review: Returns the outcome flag for the validated text."
+    ],
+    [
+      "ec",
+      "a",
+      "(Ljava/lang/String;ILfa;Lfa;Ljava/lang/String;)Lqj;",
+      "loadNamedBitmapFont",
+      "Source-purpose review: Resolves the archive group and file and loads the corresponding bitmap font."
+    ],
+    [
+      "ec",
+      "a",
+      "(I)Z",
+      "hasValidationResponse",
+      "Source-purpose review: Reports whether a validation result has been recorded for the string."
+    ],
+    [
+      "ec",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getSubmittedText",
+      "Source-purpose review: Returns the text associated with this validation result."
+    ],
+    [
+      "ec",
+      "a",
+      "(ZI)V",
+      "recordValidationResponse",
+      "Source-purpose review: Marks the request complete and stores its acceptance flag."
+    ],
+    [
+      "eh",
+      "c",
+      "(I)V",
+      "clearAppletShellStatics",
+      "Source-purpose review: Clears shared references held on the applet shell during shutdown."
+    ],
+    [
+      "eh",
+      "d",
+      "(I)V",
+      "recreateGameCanvas",
+      "Source-purpose review: Removes the old canvas and initializes a replacement with the current container bounds and focus listener."
+    ],
+    [
+      "eh",
+      "a",
+      "(ILdh;)V",
+      "writeClientRandomSeed",
+      "Source-purpose review: Reads the stored 24-byte client seed or writes a fallback when the seed cannot be read."
+    ],
+    [
+      "eh",
+      "a",
+      "(I[Ljava/lang/String;)V",
+      "publishAccountNameSuggestions",
+      "Source-purpose review: Updates the name suggestions on any active account forms."
+    ],
+    [
+      "ej",
+      "m",
+      "(I)V",
+      "clearArchiveAndUiReferences",
+      "Source-purpose review: Releases the shared archive and account interface references."
+    ],
+    [
+      "ej",
+      "f",
+      "(B)Ljava/lang/String;",
+      "getRequestedPolicyPage",
+      "Source-purpose review: Returns the selected terms, privacy or conduct document path."
+    ],
+    [
+      "ej",
+      "a",
+      "(IILdh;II)V",
+      "writeClientVersionHeader",
+      "Source-purpose review: Writes the archive handshake opcode and client version fields to the buffer."
+    ],
+    [
+      "ej",
+      "a",
+      "(ILjava/awt/Canvas;)V",
+      "drawLoadingFrame",
+      "Source-purpose review: Draws the current client loading dialog and presents the raster on the canvas."
+    ],
+    [
+      "ej",
+      "g",
+      "(B)Ljava/lang/String;",
+      "getRegistrationAgreementText",
+      "Source-purpose review: Returns the loaded registration agreement text or an empty string."
+    ],
+    [
+      "ga",
+      "a",
+      "(I)I",
+      "pollArchiveConnection",
+      "Source-purpose review: Advances the archive socket and handshake through its pending states and returns the current result."
+    ],
+    [
+      "ga",
+      "d",
+      "(I)V",
+      "drawSharedPanelFrame",
+      "Source-purpose review: Draws the frame around the centered shared client panel using its current dimensions."
+    ],
+    [
+      "ga",
+      "a",
+      "(BILfa;I)[Lbg;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Decodes the archive sprite sheet and returns its indexed sprite frames."
+    ],
+    [
+      "ga",
+      "a",
+      "(BILcc;)V",
+      "queueAndSendCampaignSave",
+      "Source-purpose review: Queues the campaign save request and writes it to the outgoing buffer."
+    ],
+    [
+      "ij",
+      "a",
+      "(ZZZI)Ljava/lang/String;",
+      "getDiscardResultsSuffix",
+      "Source-purpose review: Selects the localized result-discard warning for the combination of loss flags."
+    ],
+    [
+      "ij",
+      "a",
+      "(Z)V",
+      "popRasterState",
+      "Source-purpose review: Restores the previous raster and clip and recycles the saved snapshot."
+    ],
+    [
+      "ij",
+      "a",
+      "(I)V",
+      "clearClientTextReferences",
+      "Source-purpose review: Clears the localized text arrays and associated references."
+    ],
+    [
+      "il",
+      "a",
+      "(ILci;)V",
+      "pushSpriteRenderTarget",
+      "Source-purpose review: Saves the current raster and binds the sprite’s pixels as the new render target."
+    ],
+    [
+      "il",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lfa;I)Lci;",
+      "loadNamedSprite",
+      "Source-purpose review: Looks up the archive group and file and loads the first sprite."
+    ],
+    [
+      "il",
+      "a",
+      "(BLjava/lang/String;)[B",
+      "loadGameTextBytes",
+      "Source-purpose review: Reads a named localized game text asset from the text archive."
+    ],
+    [
+      "lf",
+      "a",
+      "(ZLjava/lang/String;Ljava/lang/String;Lfa;)[Lbg;",
+      "loadNamedIndexedSpriteFrames",
+      "Source-purpose review: Loads indexed frames from an archive group and file resolved by name."
+    ],
+    [
+      "lf",
+      "a",
+      "(Z)V",
+      "closeArchiveAndCacheServices",
+      "Source-purpose review: Closes the archive connection, then stops disk cache services and closes the underlying files."
+    ],
+    [
+      "lf",
+      "a",
+      "([ILbg;I)Lbg;",
+      "copyIndexedSpriteWithPalette",
+      "Source-purpose review: Copies the source sprite’s fields and installs the supplied replacement palette."
+    ],
+    [
+      "lf",
+      "b",
+      "(Z)V",
+      "clearKeyboardAndMenuStatics",
+      "Source-purpose review: Clears the shared keyboard and menu text references during shutdown."
+    ],
+    [
+      "nl",
+      "a",
+      "(Lfa;Lfa;BII)Lqj;",
+      "loadBitmapFontById",
+      "Source-purpose review: Loads the indexed glyph sheet and decodes the matching font metrics."
+    ],
+    [
+      "nl",
+      "a",
+      "(BLjava/lang/String;Ljava/applet/Applet;)V",
+      "openAppletRelativePage",
+      "Source-purpose review: Resolves the path against the applet code base and opens it through the browser bridge."
+    ],
+    [
+      "pb",
+      "a",
+      "(IZILfa;)[Lci;",
+      "loadSpriteFramesById",
+      "Source-purpose review: Loads a sprite sheet by archive IDs and constructs the decoded sprite frames."
+    ],
+    [
+      "pb",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getActiveAccountName",
+      "Source-purpose review: Selects the account name for the current login form state."
+    ],
+    [
+      "pb",
+      "a",
+      "(I)V",
+      "clearRasterSnapshotPool",
+      "Source-purpose review: Releases the reusable raster snapshots along with the shared text reference."
+    ],
+    [
+      "qb",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/String;Lfa;)Lbg;",
+      "loadNamedIndexedSprite",
+      "Source-purpose review: Resolves the archive file and loads its first indexed sprite."
+    ],
+    [
+      "qb",
+      "a",
+      "(CB)Z",
+      "isAllowedAccountNameCharacter",
+      "Source-purpose review: Accepts ASCII letters and digits plus the supported account-name separators."
+    ],
+    [
+      "qb",
+      "b",
+      "(I)V",
+      "handleRankingResponsePacket",
+      "Source-purpose review: Finds the pending ranking request matching the received identifier and stores the returned rows."
+    ],
+    [
+      "vj",
+      "g",
+      "(I)V",
+      "initializeEquipmentDefinitions",
+      "Source-purpose review: Populates the equipment definitions from the requested starting index onward."
+    ],
+    [
+      "vj",
+      "a",
+      "(I)V",
+      "showPostLoginMessageDialog",
+      "Source-purpose review: Closes existing dialogs and creates the message display when needed."
+    ],
+    [
+      "vj",
+      "h",
+      "(I)V",
+      "clearWidgetSharedResources",
+      "Source-purpose review: Releases the shared text and widget resources during shutdown."
+    ],
+    [
+      "vj",
+      "a",
+      "(ZZIBI)Lfa;",
+      "openStartupArchive",
+      "Source-purpose review: Opens an archive for the startup client with the requested archive ID and flags."
     ]
   ],
   "fields": [
