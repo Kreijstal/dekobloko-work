@@ -1234,6 +1234,76 @@
       "gn",
       "StartupMediaSupport",
       "Loads the logo jingle and provides asset helpers used by the startup interface."
+    ],
+    [
+      "qg",
+      "DialWidgetRenderer",
+      "Draws a circular dial with a selection marker, indicator line, and label."
+    ],
+    [
+      "qh",
+      "CheckboxWidgetRenderer",
+      "Draws a checkbox border, check mark, and focus decoration."
+    ],
+    [
+      "fl",
+      "MarkerSliderRenderer",
+      "Draws marker positions along the slider track and renders its label."
+    ],
+    [
+      "gk",
+      "GradientBorderTextRenderer",
+      "Draws a gradient border before delegating to the standard text renderer."
+    ],
+    [
+      "en",
+      "AccountNameSuggestionSupport",
+      "Publishes the returned name suggestions to the active account form."
+    ],
+    [
+      "im",
+      "GamePacketInput",
+      "Polls incoming game packets and maintains delayed packets before dispatch."
+    ],
+    [
+      "kj",
+      "IncomingGamePacketState",
+      "Holds the incoming packet buffer and reads pending payload lengths."
+    ],
+    [
+      "si",
+      "ClientConnectionSupport",
+      "Closes the game connection and advances the separate archive connection."
+    ],
+    [
+      "eb",
+      "ClientStartupSupport",
+      "Opens startup archives and advances the startup state into interactive login."
+    ],
+    [
+      "dg",
+      "InteractiveLoginLauncher",
+      "Enables interactive login and opens the account menu after closing startup dialogs."
+    ],
+    [
+      "mn",
+      "LoadingProgressSupport",
+      "Creates the progress dialog when needed and updates its loading status."
+    ],
+    [
+      "sj",
+      "LoginMethodPreference",
+      "Stores the login method token and writes it to the browser preference cookie."
+    ],
+    [
+      "sf",
+      "MonotonicClientClock",
+      "Provides the client time with compensation for system clock changes."
+    ],
+    [
+      "h",
+      "ClientTextAndRasterSupport",
+      "Contains the delimiter-based text splitter alongside retained software raster and client notice helpers."
     ]
   ],
   "methods": [
@@ -13801,6 +13871,405 @@
       "(Ljava/lang/String;Ljava/lang/String;ZLbj;)Ljava/lang/String;",
       "formatArchiveLoadingProgress",
       "Source-purpose review: Selects the loading text and formats the archive-wide progress percentage."
+    ],
+    [
+      "ed",
+      "a",
+      "(I)V",
+      "advanceStartupIntroFrame",
+      "Source-purpose review: Advances the intro animation frame counter used by the startup loop."
+    ],
+    [
+      "ed",
+      "a",
+      "(BZ)V",
+      "openLoginPanelForGuestUpgrade",
+      "Source-purpose review: Opens the account transition login panel with the supplied flag."
+    ],
+    [
+      "ed",
+      "c",
+      "(I)V",
+      "clearAccountAndNoticeResources",
+      "Source-purpose review: Releases the shared notification text, statistics, and widget sprites."
+    ],
+    [
+      "ed",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;I)V",
+      "replaceLoginPanel",
+      "Source-purpose review: Replaces the active account dialog content with a new login panel."
+    ],
+    [
+      "ed",
+      "a",
+      "(ZB)Z",
+      "pollLoginSocketConnection",
+      "Source-purpose review: Waits for the login socket request and initializes the connection when it completes."
+    ],
+    [
+      "ed",
+      "a",
+      "(Z)V",
+      "beginGuestUpgradeLogin",
+      "Source-purpose review: Stores the guest login transition mode, opens the login panel, and restarts the login stage."
+    ],
+    [
+      "r",
+      "a",
+      "(I)V",
+      "beginGuestUpgradeWithExistingAccount",
+      "Source-purpose review: Starts the guest upgrade flow with the existing-account login form."
+    ],
+    [
+      "ie",
+      "a",
+      "(ZZI)V",
+      "openLoginPanelWithMode",
+      "Source-purpose review: Opens the login dialog with both supplied mode flags."
+    ],
+    [
+      "fl",
+      "a",
+      "(B)V",
+      "resetLoginPanelText",
+      "Source-purpose review: Replaces the current login panel with an empty identifier."
+    ],
+    [
+      "ob",
+      "a",
+      "(BLpf;Lpf;)I",
+      "pollAccountDetailsValidation",
+      "Source-purpose review: Polls the account service in validation mode for the two account form values."
+    ],
+    [
+      "j",
+      "a",
+      "(IIZILpf;Ljava/lang/String;Lpf;)I",
+      "pollAccountServiceRequest",
+      "Source-purpose review: Advances the account validation or creation request and returns its current result."
+    ],
+    [
+      "re",
+      "a",
+      "(IZZLjava/lang/String;ZLjava/lang/String;)I",
+      "pollGameLoginHandshake",
+      "Source-purpose review: Advances game login and returns its current result after selecting the appropriate credentials."
+    ],
+    [
+      "qg",
+      "a",
+      "(Lvf;IIIIJILjava/lang/String;ZIZZII)V",
+      "initializeGameConnectionState",
+      "Source-purpose review: Stores the connection parameters and allocates both packet buffers."
+    ],
+    [
+      "qi",
+      "a",
+      "(Ljava/lang/String;ILik;ZILjava/lang/String;Ljava/lang/String;)Z",
+      "beginAccountCreation",
+      "Source-purpose review: Opens the account-creation progress dialog and records the submitted form values."
+    ],
+    [
+      "ee",
+      "a",
+      "(Ljava/lang/String;[Ljava/lang/String;BI)V",
+      "completeAccountCreationRequest",
+      "Source-purpose review: Publishes the account creation result, including suggested names when supplied."
+    ],
+    [
+      "fe",
+      "f",
+      "(I)Lpf;",
+      "getAccountNameInput",
+      "Source-purpose review: Wraps the current account name and its submission flag for the account request."
+    ],
+    [
+      "fc",
+      "b",
+      "(B)Ljava/lang/String;",
+      "getAccountNameForCurrentFlow",
+      "Source-purpose review: Returns the account name or name candidate associated with the current validation stage."
+    ],
+    [
+      "fe",
+      "e",
+      "(I)V",
+      "openAccountCreationForm",
+      "Source-purpose review: Creates and installs the account creation form in the active dialog."
+    ],
+    [
+      "fe",
+      "j",
+      "(I)Z",
+      "hasStartupIntroFinished",
+      "Source-purpose review: Checks whether the intro counter has passed its final frame."
+    ],
+    [
+      "en",
+      "a",
+      "([Ljava/lang/String;I)V",
+      "publishAccountNameSuggestions",
+      "Source-purpose review: Copies the suggested names to the relevant open account forms."
+    ],
+    [
+      "im",
+      "a",
+      "(B)V",
+      "initializeAccountDialogs",
+      "Source-purpose review: Initializes the shared widget theme and host before opening the login dialog."
+    ],
+    [
+      "mj",
+      "a",
+      "(ZLbj;ILbj;Lbj;)V",
+      "initializeStartupInterface",
+      "Source-purpose review: Initializes the email query, loads interface assets, opens the dialogs, and resets account status."
+    ],
+    [
+      "cl",
+      "a",
+      "(ILjava/lang/CharSequence;)Ljava/lang/String;",
+      "normalizeAccountName",
+      "Source-purpose review: Trims name separators and normalizes the retained characters for account-name matching."
+    ],
+    [
+      "qh",
+      "a",
+      "(ZLjava/lang/CharSequence;Z)Ljava/lang/String;",
+      "getAccountNameFormatError",
+      "Source-purpose review: Reports name length and separator placement errors."
+    ],
+    [
+      "fl",
+      "a",
+      "(BLjava/lang/CharSequence;Z)Ljava/lang/String;",
+      "getDisplayNameValidationError",
+      "Source-purpose review: Checks display name structure and returns the error for an unsupported character."
+    ],
+    [
+      "qa",
+      "a",
+      "(BLjava/lang/CharSequence;)Ljava/lang/String;",
+      "getAccountNameValidationError",
+      "Source-purpose review: Delegates account-name validation and returns the resulting error text."
+    ],
+    [
+      "ek",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "hasInvalidPasswordLength",
+      "Source-purpose review: Checks whether the password is outside the configured length limits."
+    ],
+    [
+      "im",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)Z",
+      "excludesTextAndItsReverse",
+      "Source-purpose review: Checks for the absence of the supplied text and its reversed form."
+    ],
+    [
+      "td",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/String;)Z",
+      "passesPasswordRestrictions",
+      "Source-purpose review: Applies the existing password length, character, and account-name restrictions."
+    ],
+    [
+      "a",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)Z",
+      "containsTextOrReverseIgnoringUnderscores",
+      "Source-purpose review: Removes underscores from the comparison string before checking either text direction."
+    ],
+    [
+      "qa",
+      "a",
+      "(I)J",
+      "getConnectionElapsedMillis",
+      "Source-purpose review: Returns elapsed client time since the connection attempt finished opening its socket."
+    ],
+    [
+      "kj",
+      "b",
+      "(I)Z",
+      "readPendingPacketPayload",
+      "Source-purpose review: Reads a pending variable payload length when necessary and waits until the payload is available."
+    ],
+    [
+      "kj",
+      "a",
+      "(Z)Z",
+      "isGuestSession",
+      "Source-purpose review: Returns the flag for guest play, with the original optional hint reset guard."
+    ],
+    [
+      "kj",
+      "a",
+      "(I)V",
+      "resetTutorialHints",
+      "Source-purpose review: Clears the active hint queues, resets seen flags, and resets the hint history."
+    ],
+    [
+      "kj",
+      "a",
+      "(II)V",
+      "setGameScoreMultiplier",
+      "Source-purpose review: Stores the new multiplier using the representation expected by the existing accessor."
+    ],
+    [
+      "kj",
+      "b",
+      "(Z)V",
+      "clearIncomingPacketReferences",
+      "Source-purpose review: Releases the incoming packet buffer and shared references."
+    ],
+    [
+      "si",
+      "a",
+      "(I)V",
+      "closeGameConnection",
+      "Source-purpose review: Closes the active game socket and clears its client reference."
+    ],
+    [
+      "si",
+      "a",
+      "(B)I",
+      "pollArchiveNetwork",
+      "Source-purpose review: Services the archive sources and advances their network connection if necessary."
+    ],
+    [
+      "fn",
+      "b",
+      "(Z)I",
+      "pollArchiveConnection",
+      "Source-purpose review: Advances the archive connection until a socket is attached or a connection error is reported."
+    ],
+    [
+      "eb",
+      "a",
+      "(B)V",
+      "enterInteractiveLoginStage",
+      "Source-purpose review: Starts interactive login and records its startup stage when the current mode permits it."
+    ],
+    [
+      "dg",
+      "a",
+      "(B)V",
+      "launchInteractiveLogin",
+      "Source-purpose review: Enables interactive login, closes open startup dialogs, and displays the account menu."
+    ],
+    [
+      "dl",
+      "a",
+      "(I)Z",
+      "isInteractiveLoginEnabled",
+      "Source-purpose review: Returns the interactive login flag used by the account controls."
+    ],
+    [
+      "qd",
+      "a",
+      "(IZI)V",
+      "showClientNotice",
+      "Source-purpose review: Selects the requested notice and initializes its button layout and display state."
+    ],
+    [
+      "qd",
+      "a",
+      "(ILjava/lang/String;)V",
+      "queueAppletPageNavigation",
+      "Source-purpose review: Stores the requested applet page and sends the menu to the navigation action."
+    ],
+    [
+      "h",
+      "a",
+      "(I)V",
+      "showNoticeIfVisible",
+      "Source-purpose review: Reconfigures the selected notice when the notice overlay is already visible."
+    ],
+    [
+      "dl",
+      "b",
+      "(I)I",
+      "handleClientNoticeInput",
+      "Source-purpose review: Updates notice navigation and returns the selected action or the timed dismissal."
+    ],
+    [
+      "mn",
+      "a",
+      "(BFZLjava/lang/String;)V",
+      "updateLoadingProgressDialog",
+      "Source-purpose review: Creates the progress dialog as needed and updates its text, fraction, and drawing state."
+    ],
+    [
+      "im",
+      "a",
+      "([II)Z",
+      "pollIncomingGamePacket",
+      "Source-purpose review: Reads the next game packet or returns a delayed packet ready for dispatch."
+    ],
+    [
+      "bk",
+      "a",
+      "(BI)V",
+      "flushOutgoingPackets",
+      "Source-purpose review: Flushes queued packets and emits the existing keepalive when the output has been idle."
+    ],
+    [
+      "ob",
+      "l",
+      "(I)Z",
+      "isGameConnectionReady",
+      "Source-purpose review: Checks for an active game socket in the ready connection state."
+    ],
+    [
+      "ob",
+      "h",
+      "(I)V",
+      "handleOpenUrlPacket",
+      "Source-purpose review: Reads the received URL and opens it using the supplied window mode."
+    ],
+    [
+      "cn",
+      "a",
+      "(Ljava/applet/Applet;Ljava/lang/String;IZ)V",
+      "openExternalUrl",
+      "Source-purpose review: Opens the requested URL through the platform integration or the applet context."
+    ],
+    [
+      "sl",
+      "e",
+      "(I)Lvi;",
+      "getDefaultWidgetTheme",
+      "Source-purpose review: Lazily initializes and returns the shared default widget theme."
+    ],
+    [
+      "pb",
+      "a",
+      "(I)V",
+      "showProgressDialog",
+      "Source-purpose review: Closes other dialogs and shows the shared progress dialog."
+    ],
+    [
+      "in",
+      "a",
+      "([Ljava/lang/CharSequence;I)Ljava/lang/String;",
+      "joinText",
+      "Source-purpose review: Joins every provided text segment into one string."
+    ],
+    [
+      "cl",
+      "p",
+      "(I)V",
+      "decreaseMusicVolumeStep",
+      "Source-purpose review: Decreases the music volume to the previous 32-unit step or to zero."
+    ],
+    [
+      "ba",
+      "a",
+      "(Lbj;Lbj;Lbj;ZLbj;)V",
+      "loadMineMusicTracks",
+      "Source-purpose review: Loads the named mine tracks and prepares their sound samples."
     ]
   ],
   "fields": [
