@@ -141,7 +141,12 @@
     ["jb","ContextualClientException","Wraps a throwable and diagnostic string that are read by the client’s compact exception formatter."],
     ["vg","VertexMesh","Stores mesh coordinates, face arrays and cached bounds. The decoder fills those arrays directly."],
     ["gg","AbstractSprite","Supplies shared dimensions and offsets inherited by the RGB sprite implementation."],
-    ["bf","DelayedOutboundPacket","Queues an outgoing packet payload with its packet ID and scheduled delivery time."]
+    ["bf","DelayedInboundPacket","Stores an already received packet until its scheduled processing time. The poller restores the saved opcode and payload to its inbound decoding state."],
+    ["fm","LoginCredentialPayload","Defines login credential encoding and the protocol kind shared by the concrete login variants."],
+    ["ob","EmailLoginCredentials","Holds an email-form account identifier and a password and writes both as text."],
+    ["wk","UsernameLoginCredentials","Holds a packed account username and the supplied password."],
+    ["qa","AlternateUsernameLoginCredentials","Uses the packed username credential fields with the alternate protocol kind."],
+    ["gh","LoginCredentialKind","Stores the protocol ID written for each type of login credentials."]
   ],
   "methods": [
     ["ag","a","(I)I","pollWheelRotation","Abstract/concrete wheel polling contract reviewed: return accumulated rotation and clear it; preserve invalid-guard assignments and original synchronization."],
@@ -1483,7 +1488,26 @@
     ["vg","a","(I)V","computeVertexBounds","Source-purpose review: Computes and caches the mesh bounds from its vertex coordinates."],
     ["vg","a","(Z)V","setVertexBoundsValid","Source-purpose review: Updates the cache flag used to determine whether vertex bounds must be recomputed."],
     ["vg","a","(BIII)V","translateVertices","Source-purpose review: Adds the three offsets to the mesh vertices and invalidates the stored bounds."],
-    ["vg","a","(IIBII)V","scaleVertices","Source-purpose review: Scales the mesh vertices with axis-specific numerators over a common denominator."]
+    ["vg","a","(IIBII)V","scaleVertices","Source-purpose review: Scales the mesh vertices with axis-specific numerators over a common denominator."],
+    ["eh","a","(IBILjava/awt/Component;)V","initializeFramebuffer","Source-purpose review: Declares initialization against an AWT host component and dimensions."],
+    ["rj","a","(IBILjava/awt/Component;)V","initializeFramebuffer","Source-purpose review: Creates an integer pixel array, wraps it in a buffered image and saves the owning component."],
+    ["wf","a","(IBILjava/awt/Component;)V","initializeFramebuffer","Source-purpose review: Allocates the pixel array and prepares the image using the image producer fallback."],
+    ["eh","a","(BLjava/awt/Graphics;II)V","drawFramebuffer","Source-purpose review: Declares drawing the framebuffer image to an AWT graphics target at the supplied coordinates."],
+    ["rj","a","(BLjava/awt/Graphics;II)V","drawFramebuffer","Source-purpose review: Draws the buffered image at the requested coordinates."],
+    ["wf","a","(BLjava/awt/Graphics;II)V","drawFramebuffer","Source-purpose review: Updates consumers and draws the fallback image at the requested coordinates."],
+    ["fm","a","(Lwl;B)V","writeLoginCredentials","Source-purpose review: Declares how a login credential variant writes its fields to the buffer."],
+    ["ob","a","(Lwl;B)V","writeLoginCredentials","Source-purpose review: Writes the email identifier and password strings."],
+    ["wk","a","(Lwl;B)V","writeLoginCredentials","Source-purpose review: Writes the packed username and the password string."],
+    ["fm","a","(I)Lgh;","getLoginCredentialKind","Source-purpose review: Declares the protocol kind shared with the credential serializer."],
+    ["ob","a","(I)Lgh;","getLoginCredentialKind","Source-purpose review: Returns the protocol kind for email identifiers."],
+    ["qa","a","(I)Lgh;","getLoginCredentialKind","Source-purpose review: Returns the protocol kind associated with this alternate username credential."],
+    ["wk","a","(I)Lgh;","getLoginCredentialKind","Source-purpose review: Returns the protocol kind for the default username credentials."],
+    ["vi","a","([II)Z","pollInboundGamePacket","Source-purpose review: Reads the next opcode and payload or restores a previously received packet whose processing time has arrived."],
+    ["fh","a","(B)Z","pollInboundPacketPayload","Source-purpose review: Reads the optional variable-length prefix and checks whether the complete payload is buffered."],
+    ["hm","a","(ZLjava/lang/String;Ljava/lang/String;I)Lfm;","createLoginPayloadForIdentifier","Source-purpose review: Distinguishes email identifiers from usernames, then creates the serializable credential variant."],
+    ["jm","a","(ZLfm;IBZ)V","buildLoginRequest","Source-purpose review: Assembles the credential payload and client information in the request buffer and finalizes its length."],
+    ["sb","a","(JLjava/lang/String;ZLjava/lang/String;I)Lfm;","createLoginCredentialPayload","Source-purpose review: Picks the protocol payload implementation for an email or one of the packed username variants."],
+    ["dh","a","(Ljava/lang/Throwable;Ljava/lang/String;)Ljb;","wrapClientException","Source-purpose review: Adds context to a previously wrapped client error or wraps the supplied throwable with new context."]
   ],
   "fields": [
     ["fn","field_h","Ljava/nio/ByteBuffer;","buffer","Sole instance ByteBuffer allocated directly and read/written by bytes operations; preserve nullable/guard states."]

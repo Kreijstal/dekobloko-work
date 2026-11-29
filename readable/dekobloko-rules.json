@@ -544,8 +544,8 @@
     {
       "symbol": "C:bf",
       "originalName": "bf",
-      "to": "DelayedOutboundPacket",
-      "evidence": "Queues an outgoing packet payload with its packet ID and scheduled delivery time.",
+      "to": "DelayedInboundPacket",
+      "evidence": "Stores an already received packet until its scheduled processing time. The poller restores the saved opcode and payload to its inbound decoding state.",
       "confidence": "reviewed"
     },
     {
@@ -1020,9 +1020,9 @@
     {
       "symbol": "C:fm",
       "originalName": "fm",
-      "to": "MixedSupport043",
-      "evidence": "Structural category: Utility or mixed responsibility (low); numbered category label, finer purpose unresolved.",
-      "confidence": "category"
+      "to": "LoginCredentialPayload",
+      "evidence": "Defines login credential encoding and the protocol kind shared by the concrete login variants.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "C:fn",
@@ -1083,9 +1083,9 @@
     {
       "symbol": "C:gh",
       "originalName": "gh",
-      "to": "MixedSupport048",
-      "evidence": "Structural category: Utility or mixed responsibility (low); numbered category label, finer purpose unresolved.",
-      "confidence": "category"
+      "to": "LoginCredentialKind",
+      "evidence": "Stores the protocol ID written for each type of login credentials.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "C:gi",
@@ -1881,9 +1881,9 @@
     {
       "symbol": "C:ob",
       "originalName": "ob",
-      "to": "MixedSupport090",
-      "evidence": "Structural category: Utility or mixed responsibility (low); numbered category label, finer purpose unresolved.",
-      "confidence": "category"
+      "to": "EmailLoginCredentials",
+      "evidence": "Holds an email-form account identifier and a password and writes both as text.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "C:oc",
@@ -2084,9 +2084,9 @@
     {
       "symbol": "C:qa",
       "originalName": "qa",
-      "to": "MixedSupport103",
-      "evidence": "Structural category: Utility or mixed responsibility (low); numbered category label, finer purpose unresolved.",
-      "confidence": "category"
+      "to": "AlternateUsernameLoginCredentials",
+      "evidence": "Uses the packed username credential fields with the alternate protocol kind.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "C:qb",
@@ -2784,9 +2784,9 @@
     {
       "symbol": "C:wk",
       "originalName": "wk",
-      "to": "GameDomainSupport006",
-      "evidence": "Structural category: Game and lobby domain logic (low); numbered category label, finer purpose unresolved.",
-      "confidence": "category"
+      "to": "UsernameLoginCredentials",
+      "evidence": "Holds a packed account username and the supplied password.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "C:wl",
@@ -131759,9 +131759,9 @@
     {
       "symbol": "M:dh.a(Ljava/lang/Throwable;Ljava/lang/String;)Ljb;",
       "originalName": "a",
-      "to": "computeDiagnosticSupport0020365",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "wrapClientException",
+      "evidence": "Source-purpose review: Adds context to a previously wrapped client error or wraps the supplied throwable with new context.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:dh.a(Lmm;IILcc;Lcc;Lcc;IILmm;IIIIZIIIIII)V",
@@ -132235,9 +132235,9 @@
     {
       "symbol": "M:eh.a(BLjava/awt/Graphics;II)V",
       "originalName": "a",
-      "to": "performAction0421",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "drawFramebuffer",
+      "evidence": "Source-purpose review: Declares drawing the framebuffer image to an AWT graphics target at the supplied coordinates.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:eh.a(B[B)V",
@@ -132256,9 +132256,9 @@
     {
       "symbol": "M:eh.a(IBILjava/awt/Component;)V",
       "originalName": "a",
-      "to": "performAction0424",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "initializeFramebuffer",
+      "evidence": "Source-purpose review: Declares initialization against an AWT host component and dimensions.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:ei.a()I",
@@ -133110,9 +133110,9 @@
     {
       "symbol": "M:fh.a(B)Z",
       "originalName": "a",
-      "to": "computeBoolean0524",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "pollInboundPacketPayload",
+      "evidence": "Source-purpose review: Reads the optional variable-length prefix and checks whether the complete payload is buffered.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:fh.a(BLcl;I)V",
@@ -133278,9 +133278,9 @@
     {
       "symbol": "M:fm.a(I)Lgh;",
       "originalName": "a",
-      "to": "computeMixedSupport0480543",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "getLoginCredentialKind",
+      "evidence": "Source-purpose review: Declares the protocol kind shared with the credential serializer.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:fm.a(IIIIIII)V",
@@ -133292,9 +133292,9 @@
     {
       "symbol": "M:fm.a(Lwl;B)V",
       "originalName": "a",
-      "to": "performAction0545",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "writeLoginCredentials",
+      "evidence": "Source-purpose review: Declares how a login credential variant writes its fields to the buffer.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:fm.a(Z)V",
@@ -134433,9 +134433,9 @@
     {
       "symbol": "M:hm.a(ZLjava/lang/String;Ljava/lang/String;I)Lfm;",
       "originalName": "a",
-      "to": "computeMixedSupport0430672",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "createLoginPayloadForIdentifier",
+      "evidence": "Source-purpose review: Distinguishes email identifiers from usernames, then creates the serializable credential variant.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:hm.b(I)V",
@@ -135819,9 +135819,9 @@
     {
       "symbol": "M:jm.a(ZLfm;IBZ)V",
       "originalName": "a",
-      "to": "performAction0827",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "buildLoginRequest",
+      "evidence": "Source-purpose review: Assembles the credential payload and client information in the request buffer and finalizes its length.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:jm.b(Ljava/lang/String;B)Ltb;",
@@ -139151,9 +139151,9 @@
     {
       "symbol": "M:ob.a(I)Lgh;",
       "originalName": "a",
-      "to": "computeMixedSupport0480543",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "getLoginCredentialKind",
+      "evidence": "Source-purpose review: Returns the protocol kind for email identifiers.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:ob.a(II)Lve;",
@@ -139179,9 +139179,9 @@
     {
       "symbol": "M:ob.a(Lwl;B)V",
       "originalName": "a",
-      "to": "performAction0545",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "writeLoginCredentials",
+      "evidence": "Source-purpose review: Writes the email identifier and password strings.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:ob.b(B)Ljg;",
@@ -140502,9 +140502,9 @@
     {
       "symbol": "M:qa.a(I)Lgh;",
       "originalName": "a",
-      "to": "computeMixedSupport0480543",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "getLoginCredentialKind",
+      "evidence": "Source-purpose review: Returns the protocol kind associated with this alternate username credential.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:qa.a(II)V",
@@ -141958,16 +141958,16 @@
     {
       "symbol": "M:rj.a(BLjava/awt/Graphics;II)V",
       "originalName": "a",
-      "to": "performAction0421",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "drawFramebuffer",
+      "evidence": "Source-purpose review: Draws the buffered image at the requested coordinates.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:rj.a(IBILjava/awt/Component;)V",
       "originalName": "a",
-      "to": "performAction0424",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "initializeFramebuffer",
+      "evidence": "Source-purpose review: Creates an integer pixel array, wraps it in a buffered image and saves the owning component.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:rk.a(IIII)V",
@@ -142245,9 +142245,9 @@
     {
       "symbol": "M:sb.a(JLjava/lang/String;ZLjava/lang/String;I)Lfm;",
       "originalName": "a",
-      "to": "computeMixedSupport0431472",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "createLoginCredentialPayload",
+      "evidence": "Source-purpose review: Picks the protocol payload implementation for an email or one of the packed username variants.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:sb.c(B)V",
@@ -144415,9 +144415,9 @@
     {
       "symbol": "M:vi.a([II)Z",
       "originalName": "a",
-      "to": "computeBoolean1728",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "pollInboundGamePacket",
+      "evidence": "Source-purpose review: Reads the next opcode and payload or restores a previously received packet whose processing time has arrived.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:vi.c(I)Ljava/lang/Object;",
@@ -144947,16 +144947,16 @@
     {
       "symbol": "M:wf.a(BLjava/awt/Graphics;II)V",
       "originalName": "a",
-      "to": "performAction0421",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "drawFramebuffer",
+      "evidence": "Source-purpose review: Updates consumers and draws the fallback image at the requested coordinates.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:wf.a(IBILjava/awt/Component;)V",
       "originalName": "a",
-      "to": "performAction0424",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "initializeFramebuffer",
+      "evidence": "Source-purpose review: Allocates the pixel array and prepares the image using the image producer fallback.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:wf.a(IIIIIIIIIIIIZIII)V",
@@ -145178,9 +145178,9 @@
     {
       "symbol": "M:wk.a(I)Lgh;",
       "originalName": "a",
-      "to": "computeMixedSupport0480543",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "getLoginCredentialKind",
+      "evidence": "Source-purpose review: Returns the protocol kind for the default username credentials.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:wk.a(III)V",
@@ -145199,9 +145199,9 @@
     {
       "symbol": "M:wk.a(Lwl;B)V",
       "originalName": "a",
-      "to": "performAction0545",
-      "evidence": "Resolved override family; type-based operation label, finer purpose unresolved.",
-      "confidence": "typed"
+      "to": "writeLoginCredentials",
+      "evidence": "Source-purpose review: Writes the packed username and the password string.",
+      "confidence": "reviewed"
     },
     {
       "symbol": "M:wk.b(I)I",
@@ -194804,7 +194804,7 @@
       "game-export.mjs": "1878ebe8e0a08f4571439a303871ce38714994ea4cef817184aafb0ce78894c7",
       "compilation-stubs.mjs": "eb46a81ed597d8c9482eaaccc34f10724711a1e04c9ff3e27daf595f872805c2",
       "reproduce-dekobloko.mjs": "2a1c461995165406fd2fad26551c82dbc06aa441ae38cff980551230c1b2144b",
-      "dekobloko-reviewed-names.json": "35944581b8ea21fe66ebd70faf7bcc3ab91ac11f5588e5208ae0550140fc5ef8",
+      "dekobloko-reviewed-names.json": "3ae11c77a86d21abbb0dfe75bb11938721754ca6e3c8cce9f163c77a705718ff",
       "dekobloko-provisional-names.json": "99a1f75e618d2dd63a8885728ecdfb70e4fa3bc7f1b3bd584951c5a27359cb30",
       "catalog-naming-coverage.mjs": "0a733b0a7e4a2779b01b5c15f1e7b027c0fdfed9012851e35f420d3bfcf6ce43",
       "naming-coverage.mjs": "f08c6a4e75d77374cf878304c4585fb95099216424bcf9124f29ae30cd44f6f2"
