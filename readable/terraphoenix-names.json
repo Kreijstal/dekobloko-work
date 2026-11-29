@@ -759,6 +759,31 @@
       "nd",
       "HighscoreQuery",
       "Carries the pending query parameters and the returned name, score, and rank rows."
+    ],
+    [
+      "k",
+      "DequeCursor",
+      "Tracks an independent traversal position through an intrusive deque."
+    ],
+    [
+      "vb",
+      "SecondaryNodeHashTable",
+      "Stores nodes in keyed buckets using their secondary links and supports repeated keys."
+    ],
+    [
+      "bm",
+      "NineSliceFrame",
+      "Stores frame sprite pieces and uses the nine-slice renderer to draw within arbitrary bounds."
+    ],
+    [
+      "fb",
+      "ScoreSubmission",
+      "Stores the queued score values, game and leaderboard identifiers, and submission metadata."
+    ],
+    [
+      "a",
+      "ClientSharedState",
+      "Holds the active fullscreen window, shared pointer-input lock, and common client text."
     ]
   ],
   "methods": [
@@ -11751,6 +11776,251 @@
       "(I)Ljava/awt/Container;",
       "getWindowedCanvasContainer",
       "Source-purpose review: Returns the separate client window when present or the applet container otherwise."
+    ],
+    [
+      "k",
+      "c",
+      "(I)Luf;",
+      "nextBackward",
+      "Source-purpose review: Returns the node at the current cursor and moves to its previous link."
+    ],
+    [
+      "k",
+      "a",
+      "(B)Luf;",
+      "beginBackward",
+      "Source-purpose review: Starts traversal at the back of the deque and prepares the previous node for the next call."
+    ],
+    [
+      "k",
+      "a",
+      "(BLuf;)Luf;",
+      "beginBackwardAt",
+      "Source-purpose review: Starts backward traversal at the supplied node, or at the last node when none is specified."
+    ],
+    [
+      "k",
+      "b",
+      "(I)Luf;",
+      "beginForward",
+      "Source-purpose review: Starts traversal at the front of the deque and prepares the next node for the next call."
+    ],
+    [
+      "k",
+      "a",
+      "(ILuf;)Luf;",
+      "beginForwardAt",
+      "Source-purpose review: Starts forward traversal at the supplied node, or at the first node when none is specified."
+    ],
+    [
+      "k",
+      "d",
+      "(I)Luf;",
+      "nextForward",
+      "Source-purpose review: Returns the node at the current cursor and moves to its next link."
+    ],
+    [
+      "k",
+      "a",
+      "(ILjava/lang/String;Z)V",
+      "showLoginResult",
+      "Source-purpose review: Maps a login result to the dialog state and updates the account form."
+    ],
+    [
+      "k",
+      "a",
+      "(I)Lfd;",
+      "getDefaultLabelPainter",
+      "Source-purpose review: Returns the shared label painter, constructing it with the standard font on first use."
+    ],
+    [
+      "vb",
+      "c",
+      "(B)Lvh;",
+      "findNextByKey",
+      "Source-purpose review: Continues through the bucket from the previous lookup to find another node with the same key."
+    ],
+    [
+      "vb",
+      "a",
+      "(IJ)Lvh;",
+      "get",
+      "Source-purpose review: Finds the first node with the key and advances the cursor for additional matches."
+    ],
+    [
+      "vb",
+      "a",
+      "(ZLvh;J)V",
+      "put",
+      "Source-purpose review: Unlinks the node from its previous owner and inserts it into the target key bucket."
+    ],
+    [
+      "vb",
+      "b",
+      "(B)Ljava/lang/String;",
+      "getStartupLoadingMessage",
+      "Source-purpose review: Reports the current startup loading stage and includes a percentage when available."
+    ],
+    [
+      "vb",
+      "a",
+      "(I)Z",
+      "pollMasterArchiveIndex",
+      "Source-purpose review: Polls the startup archive provider for its master index."
+    ],
+    [
+      "bm",
+      "a",
+      "(IIIII)V",
+      "drawFrame",
+      "Source-purpose review: Draws the frame sprite pieces at the supplied position and dimensions."
+    ],
+    [
+      "bm",
+      "a",
+      "(IIB)V",
+      "drawTileTargetMarker",
+      "Source-purpose review: Draws the concentric black and white circles that mark the target tile."
+    ],
+    [
+      "bm",
+      "a",
+      "(ZI)Ldc;",
+      "decodeChatMessagePacket",
+      "Source-purpose review: Reads the chat message metadata and text and constructs the message object."
+    ],
+    [
+      "bm",
+      "a",
+      "(II[IIBIIII)Lfb;",
+      "queueAndSendScoreSubmission",
+      "Source-purpose review: Creates a submission, adds it to the pending queue and writes the request."
+    ],
+    [
+      "bm",
+      "a",
+      "(IB)V",
+      "setAccountWorkflowState",
+      "Source-purpose review: Assigns the requested stage of the client account workflow."
+    ],
+    [
+      "bm",
+      "a",
+      "(B)V",
+      "clearFrameSharedText",
+      "Source-purpose review: Clears the shared strings on the frame class."
+    ],
+    [
+      "mh",
+      "a",
+      "(Lfb;II)V",
+      "writeScoreSubmission",
+      "Source-purpose review: Writes the queued score submission and closes the variable-length request."
+    ],
+    [
+      "mh",
+      "a",
+      "(BII)V",
+      "recordAchievementUnlock",
+      "Source-purpose review: Sets the achievement bit, queues its notification, and submits or defers the unlock record."
+    ],
+    [
+      "mh",
+      "a",
+      "(B)V",
+      "drawBenefitsScreenshotPreview",
+      "Source-purpose review: Draws the current membership screenshot in the preview frame or renders its placeholder."
+    ],
+    [
+      "gb",
+      "a",
+      "(BLnd;I)V",
+      "writeHighscoreQuery",
+      "Source-purpose review: Writes the leaderboard ID and requested result range to the outbound buffer."
+    ],
+    [
+      "o",
+      "b",
+      "(IB)V",
+      "resendHighscoreSubmissionsAndQueries",
+      "Source-purpose review: Iterates both pending queues and reissues score submissions and leaderboard queries."
+    ],
+    [
+      "ah",
+      "a",
+      "(II)V",
+      "resendPendingLeaderboardRequests",
+      "Source-purpose review: Reissues each pending request from the leaderboard lookup queue."
+    ],
+    [
+      "a",
+      "b",
+      "(I)[I",
+      "createAchievementStateWords",
+      "Source-purpose review: Allocates the word array populated by achievement replies."
+    ],
+    [
+      "a",
+      "a",
+      "(II)V",
+      "selectStartupLoadingMessages",
+      "Source-purpose review: Selects the localized startup loading strings by language index."
+    ],
+    [
+      "a",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)Z",
+      "containsNameOrReverseIgnoringUnderscores",
+      "Source-purpose review: Removes underscores from the second string and checks for the first string or its reverse."
+    ],
+    [
+      "te",
+      "a",
+      "(B)V",
+      "readAchievementProgressReply",
+      "Source-purpose review: Processes achievement progress results or acknowledgements and unlinks the matching pending request."
+    ],
+    [
+      "te",
+      "a",
+      "(BIIIIIZ)V",
+      "drawDepthTestedImpactSphere",
+      "Source-purpose review: Draws the projected sphere used by impact effects and optionally records its depth."
+    ],
+    [
+      "rj",
+      "a",
+      "(I[I)Z",
+      "pollIncomingGamePacket",
+      "Source-purpose review: Reads an incoming game packet or releases a queued packet when its scheduled time arrives."
+    ],
+    [
+      "rj",
+      "a",
+      "(I)V",
+      "readIntegerRecordResponse",
+      "Source-purpose review: Reads the returned integer-record data into the queued request and completes it."
+    ],
+    [
+      "rj",
+      "a",
+      "(IILme;)V",
+      "writeIntegerRecordRequest",
+      "Source-purpose review: Writes the record request and its requested selector to the outbound buffer."
+    ],
+    [
+      "qc",
+      "a",
+      "(ILeg;B)V",
+      "writeAchievementUpdate",
+      "Source-purpose review: Writes the queued achievement update, checksum, and packet length."
+    ],
+    [
+      "cl",
+      "a",
+      "(IIIIIIIB)Leg;",
+      "queueAndSendAchievementUpdate",
+      "Source-purpose review: Enqueues an achievement update and serializes it immediately."
     ]
   ],
   "fields": [

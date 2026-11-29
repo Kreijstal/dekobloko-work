@@ -857,6 +857,13 @@
       "confidence": "structural"
     },
     {
+      "symbol": "C:a",
+      "originalName": "a",
+      "to": "ClientSharedState",
+      "evidence": "Holds the active fullscreen window, shared pointer-input lock, and common client text.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ac",
       "originalName": "ac",
       "to": "WidgetPointerListener",
@@ -959,6 +966,13 @@
       "originalName": "$CfrPartitionedBody",
       "to": "GameTextLoader",
       "evidence": "Local loader carries the resource archive and temporary decode state across 4 sections with 709 bound game interface text lookups.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:bm",
+      "originalName": "bm",
+      "to": "NineSliceFrame",
+      "evidence": "Stores frame sprite pieces and uses the nine-slice renderer to draw within arbitrary bounds.",
       "confidence": "reviewed"
     },
     {
@@ -1176,6 +1190,13 @@
       "originalName": "fa",
       "to": "Archive",
       "evidence": "Synchronized cache of decoded group and file byte arrays addressed by id or name.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:fb",
+      "originalName": "fb",
+      "to": "ScoreSubmission",
+      "evidence": "Stores the queued score values, game and leaderboard identifiers, and submission metadata.",
       "confidence": "reviewed"
     },
     {
@@ -1533,6 +1554,13 @@
       "originalName": "jm",
       "to": "DelegatingCanvas",
       "evidence": "Canvas wrapping another Component whose paint and update it forwards.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:k",
+      "originalName": "k",
+      "to": "DequeCursor",
+      "evidence": "Tracks an independent traversal position through an intrusive deque.",
       "confidence": "reviewed"
     },
     {
@@ -2219,6 +2247,13 @@
       "originalName": "v",
       "to": "FieldValidatorProvider",
       "evidence": "Exposes the validator attached to a form input to the status display and submission checks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:vb",
+      "originalName": "vb",
+      "to": "SecondaryNodeHashTable",
+      "evidence": "Stores nodes in keyed buckets using their secondary links and supports repeated keys.",
       "confidence": "reviewed"
     },
     {
@@ -3216,6 +3251,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:a.a(II)V",
+      "originalName": "a",
+      "to": "selectStartupLoadingMessages",
+      "evidence": "Source-purpose review: Selects the localized startup loading strings by language index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:a.a(Ljava/lang/String;ILjava/lang/String;)Z",
+      "originalName": "a",
+      "to": "containsNameOrReverseIgnoringUnderscores",
+      "evidence": "Source-purpose review: Removes underscores from the second string and checks for the first string or its reverse.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:a.b(I)[I",
+      "originalName": "b",
+      "to": "createAchievementStateWords",
+      "evidence": "Source-purpose review: Allocates the word array populated by achievement replies.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:aa.a(IIIII)Lnd;",
       "originalName": "a",
       "to": "getOrRequestHighscores",
@@ -3486,6 +3542,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 2 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 9cc9b1ee146976cb7ca5b69b5282d05b44cf4edfe78ed9369383098d07f6cb2a.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ah.a(II)V",
+      "originalName": "a",
+      "to": "resendPendingLeaderboardRequests",
+      "evidence": "Source-purpose review: Reissues each pending request from the leaderboard lookup queue.",
       "confidence": "reviewed"
     },
     {
@@ -4084,6 +4147,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bm.a(B)V",
+      "originalName": "a",
+      "to": "clearFrameSharedText",
+      "evidence": "Source-purpose review: Clears the shared strings on the frame class.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bm.a(IB)V",
+      "originalName": "a",
+      "to": "setAccountWorkflowState",
+      "evidence": "Source-purpose review: Assigns the requested stage of the client account workflow.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bm.a(IIB)V",
+      "originalName": "a",
+      "to": "drawTileTargetMarker",
+      "evidence": "Source-purpose review: Draws the concentric black and white circles that mark the target tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bm.a(IIIII)V",
+      "originalName": "a",
+      "to": "drawFrame",
+      "evidence": "Source-purpose review: Draws the frame sprite pieces at the supplied position and dimensions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bm.a(II[IIBIIII)Lfb;",
+      "originalName": "a",
+      "to": "queueAndSendScoreSubmission",
+      "evidence": "Source-purpose review: Creates a submission, adds it to the pending queue and writes the request.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bm.a(ZI)Ldc;",
+      "originalName": "a",
+      "to": "decodeChatMessagePacket",
+      "evidence": "Source-purpose review: Reads the chat message metadata and text and constructs the message object.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:c.a(BLjava/applet/Applet;)V",
       "originalName": "a",
       "to": "openSubscriptionPage",
@@ -4627,6 +4732,13 @@
       "originalName": "a",
       "to": "handleKey",
       "evidence": "Source-purpose review: Handles a key code or typed character in the receiving widget using the caller’s root widget for focus handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cl.a(IIIIIIIB)Leg;",
+      "originalName": "a",
+      "to": "queueAndSendAchievementUpdate",
+      "evidence": "Source-purpose review: Enqueues an achievement update and serializes it immediately.",
       "confidence": "reviewed"
     },
     {
@@ -6996,6 +7108,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gb.a(BLnd;I)V",
+      "originalName": "a",
+      "to": "writeHighscoreQuery",
+      "evidence": "Source-purpose review: Writes the leaderboard ID and requested result range to the outbound buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gb.a(CLgl;II)Z",
       "originalName": "a",
       "to": "handleKey",
@@ -8921,10 +9040,66 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:k.a(B)Luf;",
+      "originalName": "a",
+      "to": "beginBackward",
+      "evidence": "Source-purpose review: Starts traversal at the back of the deque and prepares the previous node for the next call.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:k.a(BLuf;)Luf;",
+      "originalName": "a",
+      "to": "beginBackwardAt",
+      "evidence": "Source-purpose review: Starts backward traversal at the supplied node, or at the last node when none is specified.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:k.a(I)Lfd;",
+      "originalName": "a",
+      "to": "getDefaultLabelPainter",
+      "evidence": "Source-purpose review: Returns the shared label painter, constructing it with the standard font on first use.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:k.a(ILjava/lang/String;Z)V",
+      "originalName": "a",
+      "to": "showLoginResult",
+      "evidence": "Source-purpose review: Maps a login result to the dialog state and updates the account form.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:k.a(ILuf;)Luf;",
+      "originalName": "a",
+      "to": "beginForwardAt",
+      "evidence": "Source-purpose review: Starts forward traversal at the supplied node, or at the first node when none is specified.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:k.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 11 null writes to 5 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 46b070da6348145f793eb464fc4c8b35d048a172a4c551b2ce170636894395ca.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:k.b(I)Luf;",
+      "originalName": "b",
+      "to": "beginForward",
+      "evidence": "Source-purpose review: Starts traversal at the front of the deque and prepares the next node for the next call.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:k.c(I)Luf;",
+      "originalName": "c",
+      "to": "nextBackward",
+      "evidence": "Source-purpose review: Returns the node at the current cursor and moves to its previous link.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:k.d(I)Luf;",
+      "originalName": "d",
+      "to": "nextForward",
+      "evidence": "Source-purpose review: Returns the node at the current cursor and moves to its next link.",
       "confidence": "reviewed"
     },
     {
@@ -10153,10 +10328,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mh.a(B)V",
+      "originalName": "a",
+      "to": "drawBenefitsScreenshotPreview",
+      "evidence": "Source-purpose review: Draws the current membership screenshot in the preview frame or renders its placeholder.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(BII)V",
+      "originalName": "a",
+      "to": "recordAchievementUnlock",
+      "evidence": "Source-purpose review: Sets the achievement bit, queues its notification, and submits or defers the unlock record.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mh.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 3 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 5d578bac9ca53eba106f294df3afd1a321c7c585ce8ace9304029c1a258b5381.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(Lfb;II)V",
+      "originalName": "a",
+      "to": "writeScoreSubmission",
+      "evidence": "Source-purpose review: Writes the queued score submission and closes the variable-length request.",
       "confidence": "reviewed"
     },
     {
@@ -10619,6 +10815,13 @@
       "originalName": "a",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 3 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:o.b(IB)V",
+      "originalName": "b",
+      "to": "resendHighscoreSubmissionsAndQueries",
+      "evidence": "Source-purpose review: Iterates both pending queues and reissues score submissions and leaderboard queries.",
       "confidence": "reviewed"
     },
     {
@@ -11441,6 +11644,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qc.a(ILeg;B)V",
+      "originalName": "a",
+      "to": "writeAchievementUpdate",
+      "evidence": "Source-purpose review: Writes the queued achievement update, checksum, and packet length.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qd.$cfr$intArgs$a$e9dea5688aa5(II)V",
       "originalName": "$cfr$intArgs$a$e9dea5688aa5",
       "to": "playIndexedSoundEffectWithIntGuard",
@@ -12029,6 +12239,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rj.a(I)V",
+      "originalName": "a",
+      "to": "readIntegerRecordResponse",
+      "evidence": "Source-purpose review: Reads the returned integer-record data into the queued request and completes it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.a(IILme;)V",
+      "originalName": "a",
+      "to": "writeIntegerRecordRequest",
+      "evidence": "Source-purpose review: Writes the record request and its requested selector to the outbound buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.a(I[I)Z",
+      "originalName": "a",
+      "to": "pollIncomingGamePacket",
+      "evidence": "Source-purpose review: Reads an incoming game packet or releases a queued packet when its scheduled time arrives.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rk.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -12509,6 +12740,20 @@
       "originalName": "a",
       "to": "drawWithOpacity",
       "evidence": "Source-purpose review: Clips the sprite rectangle and blends the visible pixels into the raster using the supplied opacity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(B)V",
+      "originalName": "a",
+      "to": "readAchievementProgressReply",
+      "evidence": "Source-purpose review: Processes achievement progress results or acknowledgements and unlinks the matching pending request.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(BIIIIIZ)V",
+      "originalName": "a",
+      "to": "drawDepthTestedImpactSphere",
+      "evidence": "Source-purpose review: Draws the projected sphere used by impact effects and optionally records its depth.",
       "confidence": "reviewed"
     },
     {
@@ -13195,6 +13440,41 @@
       "originalName": "a",
       "to": "encodeCp1252Character",
       "evidence": "Source-purpose review: Encodes a UTF-16 code unit as a signed CP1252 byte for text hashes and byte-indexed glyph lookup. Terra Phoenix reads the flag and returns -25 before mapping for byte other than -128.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vb.a(I)Z",
+      "originalName": "a",
+      "to": "pollMasterArchiveIndex",
+      "evidence": "Source-purpose review: Polls the startup archive provider for its master index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vb.a(IJ)Lvh;",
+      "originalName": "a",
+      "to": "get",
+      "evidence": "Source-purpose review: Finds the first node with the key and advances the cursor for additional matches.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vb.a(ZLvh;J)V",
+      "originalName": "a",
+      "to": "put",
+      "evidence": "Source-purpose review: Unlinks the node from its previous owner and inserts it into the target key bucket.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vb.b(B)Ljava/lang/String;",
+      "originalName": "b",
+      "to": "getStartupLoadingMessage",
+      "evidence": "Source-purpose review: Reports the current startup loading stage and includes a percentage when available.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vb.c(B)Lvh;",
+      "originalName": "c",
+      "to": "findNextByKey",
+      "evidence": "Source-purpose review: Continues through the bucket from the previous lookup to find another node with the same key.",
       "confidence": "reviewed"
     },
     {
@@ -14481,7 +14761,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-terraphoenix-rules.mjs": "2b9ef0307d7e8ad8295f9a6d9e8e1d74cc01f0b1d1f8bbcad95b45bfce2e3b38",
-      "terraphoenix-names.json": "e2bad0faf9232af8aa9b58d895c10ecf9da52eaeeb0ef59884932320e08424f0",
+      "terraphoenix-names.json": "b9862ca035629533ddc4d135bc822bd9744c522666e8014c4fecc7d915f56f12",
       "reproduce-terraphoenix.mjs": "26ebcd63f823ab4b28fe91b15329343bbc2ebca2f78d4652cffe0e8f8baf425a",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
