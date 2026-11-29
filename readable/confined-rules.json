@@ -794,6 +794,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:id",
+      "originalName": "id",
+      "to": "EnemyShip",
+      "evidence": "Shared enemy ship movement, aiming, shield state and attack factories.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ie",
       "originalName": "ie",
       "to": "DelegatingCanvas",
@@ -1193,6 +1200,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:oc",
+      "originalName": "oc",
+      "to": "IncomingChatMessage",
+      "evidence": "Retains the decoded sender, message text, quick-chat links and channel metadata.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:od",
       "originalName": "od",
       "to": "MeshData",
@@ -1389,6 +1403,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:rd",
+      "originalName": "rd",
+      "to": "EnemyFighter",
+      "evidence": "Enemy ship that selects a movement pattern, tracks a formation leader or rock, and fires from configured hardpoints.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:re",
       "originalName": "re",
       "to": "MicrosoftDirectSoundBackend",
@@ -1578,6 +1599,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:u",
+      "originalName": "u",
+      "to": "RockObstacle",
+      "evidence": "A tunnel rock that draws its size-specific model and breaks into smaller moving rocks when destroyed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ub",
       "originalName": "ub",
       "to": "CacheFileLocator",
@@ -1690,6 +1718,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:vm",
+      "originalName": "vm",
+      "to": "EnemyEnergyBolt",
+      "evidence": "Enemy projectile that computes its intercept direction and plays the enemy bolt launch and ambient samples.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:w",
       "originalName": "w",
       "to": "LoginPanel",
@@ -1708,6 +1743,13 @@
       "originalName": "$CfrPartitionedBody",
       "to": "ClientTextLoader",
       "evidence": "Local loader carries the resource archive and temporary decode state across 4 sections with 744 bound shared client interface text lookups.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wc",
+      "originalName": "wc",
+      "to": "BossShip",
+      "evidence": "Boss entity with type-specific models and sounds and a phase-driven attack loop.",
       "confidence": "reviewed"
     },
     {
@@ -6534,10 +6576,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:id.a(BI)V",
+      "originalName": "a",
+      "to": "randomizeTunnelMotionFromPosition",
+      "evidence": "Source-purpose review: Derives the starting angle and radius from the current tunnel position and chooses new oscillation rates.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:id.a(DBDD)V",
       "originalName": "a",
       "to": "shiftWorldOrigin",
       "evidence": "Source-purpose review: Rebases the scene entity and its stored motion estimate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.a(DDBDDDD)V",
+      "originalName": "a",
+      "to": "alignShipAxis",
+      "evidence": "Source-purpose review: Aligns a local ship axis with the requested world direction, then chooses an angle around that direction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.a(DDDDDBDDD)V",
+      "originalName": "a",
+      "to": "configureTunnelOscillation",
+      "evidence": "Source-purpose review: Sets the radial and azimuth motion rates, phases, and radius from the selected profile parameters.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.a(DDZD)V",
+      "originalName": "a",
+      "to": "aimAtPlayer",
+      "evidence": "Source-purpose review: Builds the aiming direction from the ship position to the current player position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.a(DZDD)V",
+      "originalName": "a",
+      "to": "turnShipAxisToward",
+      "evidence": "Source-purpose review: Turns the retained ship axis toward the requested direction by at most one tenth of a radian per call.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.a(IB)V",
+      "originalName": "a",
+      "to": "updateShipSteering",
+      "evidence": "Source-purpose review: Supplies the motion update before the shared ship tick advances velocity and position.",
       "confidence": "reviewed"
     },
     {
@@ -6548,10 +6632,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:id.a(ILdf;IIII)Lgj;",
+      "originalName": "a",
+      "to": "createFullscreenCanvas",
+      "evidence": "Source-purpose review: Creates the fullscreen AWT frame and attaches a canvas sized to its display area.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:id.a(IZD)D",
       "originalName": "a",
       "to": "applyDamage",
       "evidence": "Source-purpose review: The hit and radial damage callers pass a damage amount. Implementations absorb, reduce or pass through damage, and return the remaining amount.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.a(Lkg;Ljava/math/BigInteger;II[BLjava/math/BigInteger;I)V",
+      "originalName": "a",
+      "to": "writeRsaXteaEnvelope",
+      "evidence": "Source-purpose review: Writes the XTEA-encrypted payload and its RSA-wrapped session key to the destination buffer.",
       "confidence": "reviewed"
     },
     {
@@ -6583,10 +6681,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:id.b(BI)V",
+      "originalName": "b",
+      "to": "steerAlongTunnelPath",
+      "evidence": "Source-purpose review: Updates the desired path, then adjusts lateral velocity with a capped acceleration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.b(DZDD)V",
+      "originalName": "b",
+      "to": "aimAlongTunnel",
+      "evidence": "Source-purpose review: Aligns the orientation to the fixed tunnel direction and records whether to keep that alignment.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.c(BI)V",
+      "originalName": "c",
+      "to": "tickEnemyShipMotion",
+      "evidence": "Source-purpose review: Updates the shield and applies the current orientation and motion before advancing the tunnel entity.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:id.c(I)Z",
       "originalName": "c",
       "to": "canBeHitByProjectileRay",
       "evidence": "Source-purpose review: The projectile ray invokes this eligibility test on a prospective target before solving the ray-sphere intersection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.c(II)V",
+      "originalName": "c",
+      "to": "resendPendingHighscoreRequests",
+      "evidence": "Source-purpose review: Retransmits the pending highscore submissions and queries.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.d(II)V",
+      "originalName": "d",
+      "to": "placeShipOnTunnelPath",
+      "evidence": "Source-purpose review: Places the ship at its current cross-section offset and derives the lateral velocity from the next position.",
       "confidence": "reviewed"
     },
     {
@@ -6601,6 +6734,34 @@
       "originalName": "f",
       "to": "isAlliedWithPlayer",
       "evidence": "Source-purpose review: The ship and companion return true, spawned pieces inherit their source affiliation, and target selection uses this flag to distinguish the player side from the opposing side.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.h(B)Lpm;",
+      "originalName": "h",
+      "to": "createEnergyBolt",
+      "evidence": "Source-purpose review: Supplies the normal enemy shot produced on its separate firing timer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.i(B)Lpm;",
+      "originalName": "i",
+      "to": "createMissile",
+      "evidence": "Source-purpose review: Supplies the missile produced on the secondary firing timer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.l(I)V",
+      "originalName": "l",
+      "to": "initializeShipLightning",
+      "evidence": "Source-purpose review: Creates the ship lightning arc and its associated sound source.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:id.m(I)V",
+      "originalName": "m",
+      "to": "advanceTunnelMotionAngles",
+      "evidence": "Source-purpose review: Advances the movement angles by their current rates and wraps them through a full turn.",
       "confidence": "reviewed"
     },
     {
@@ -11091,6 +11252,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pm.a(Lvg;Z)V",
+      "originalName": "a",
+      "to": "drawOffscreenIndicator",
+      "evidence": "Source-purpose review: Defines the optional entity indicator hook called while rendering the tunnel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pm.a(ZLee;)V",
       "originalName": "a",
       "to": "onMovingEntityContact",
@@ -11133,6 +11301,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pm.f(B)V",
+      "originalName": "f",
+      "to": "removeMissileTargetLock",
+      "evidence": "Source-purpose review: Provides the hook called when a missile releases its target.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pm.f(I)Z",
       "originalName": "f",
       "to": "isAlliedWithPlayer",
@@ -11154,10 +11329,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pm.h(I)V",
+      "originalName": "h",
+      "to": "addMissileTargetLock",
+      "evidence": "Source-purpose review: Provides the hook called when a tracking missile acquires the entity.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pm.i(I)Z",
       "originalName": "i",
       "to": "participatesInTunnelCollisions",
       "evidence": "Source-purpose review: This predicate gates the tunnel wall collision pass. The ship and companion variants also test their position against the end of the tunnel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.j(I)D",
+      "originalName": "j",
+      "to": "getTargetSelectionPenalty",
+      "evidence": "Source-purpose review: Supplies an optional additive cost for missile target selection.",
       "confidence": "reviewed"
     },
     {
@@ -11693,10 +11882,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rd.a(DDBD)V",
+      "originalName": "a",
+      "to": "configureRadialMotion",
+      "evidence": "Source-purpose review: Keeps the azimuth fixed while setting a radial oscillation around the tunnel center.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.a(DDDB)V",
+      "originalName": "a",
+      "to": "configureCircularMotion",
+      "evidence": "Source-purpose review: Retains a constant radius and sets the azimuth speed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.a(DDDDB)V",
+      "originalName": "a",
+      "to": "configureCombinedOscillation",
+      "evidence": "Source-purpose review: Configures oscillation in both radius and azimuth.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.a(DDIIDDIDDD)V",
+      "originalName": "a",
+      "to": "chooseFighterMovementPattern",
+      "evidence": "Source-purpose review: Chooses the radial, angular, combined or configurable motion profile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.a(IB)V",
+      "originalName": "a",
+      "to": "updateShipSteering",
+      "evidence": "Source-purpose review: Steers the fighter along its path or toward its formation or obstacle-relative waypoint.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rd.a(II)V",
       "originalName": "a",
       "to": "updateForTunnelSegment",
       "evidence": "Source-purpose review: Updates one entity for the current simulation tick with the tunnel segment containing its longitudinal position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.a(Ljava/lang/String;IILjava/lang/String;ZLjava/lang/String;I)I",
+      "originalName": "a",
+      "to": "pollAccountCreation",
+      "evidence": "Source-purpose review: Wraps the two text values and advances the account registration request.",
       "confidence": "reviewed"
     },
     {
@@ -11714,6 +11945,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rd.a(Lvg;Z)V",
+      "originalName": "a",
+      "to": "drawOffscreenIndicator",
+      "evidence": "Source-purpose review: Projects the off-screen fighter onto the screen edge and draws its indicator model.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.d(BI)V",
+      "originalName": "d",
+      "to": "synchronizeFormationMotion",
+      "evidence": "Source-purpose review: Copies the motion state along the linked formation and advances the leader from the stored offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.f(B)V",
+      "originalName": "f",
+      "to": "removeMissileTargetLock",
+      "evidence": "Source-purpose review: Decrements the fighter tracking count when a missile releases it.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rd.g(I)V",
       "originalName": "g",
       "to": "handleDestruction",
@@ -11721,10 +11973,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rd.h(B)Lpm;",
+      "originalName": "h",
+      "to": "createEnergyBolt",
+      "evidence": "Source-purpose review: Creates an energy bolt at the selected fighter hardpoint and cycles the hardpoint index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.h(I)V",
+      "originalName": "h",
+      "to": "addMissileTargetLock",
+      "evidence": "Source-purpose review: Increments the number of missiles tracking the fighter.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.i(B)Lpm;",
+      "originalName": "i",
+      "to": "createMissile",
+      "evidence": "Source-purpose review: Chooses the fighter missile type and launches it from the current hardpoint.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.j(I)D",
+      "originalName": "j",
+      "to": "getTargetSelectionPenalty",
+      "evidence": "Source-purpose review: Adds a penalty for each missile already tracking the fighter.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rd.n(I)V",
       "originalName": "n",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rd.o(I)Z",
+      "originalName": "o",
+      "to": "isInactiveFighter",
+      "evidence": "Source-purpose review: Reports when the fighter is no longer active for formation following.",
       "confidence": "reviewed"
     },
     {
@@ -14255,6 +14542,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vm.a(IZ)Loc;",
+      "originalName": "a",
+      "to": "readIncomingChatMessage",
+      "evidence": "Source-purpose review: Decodes channel metadata, sender information and either a quick-chat phrase or Huffman text.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vm.a(Lmn;B)V",
       "originalName": "a",
       "to": "collectEntityLights",
@@ -14269,6 +14563,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vm.a(Lnf;I)V",
+      "originalName": "a",
+      "to": "pushSpriteRasterTarget",
+      "evidence": "Source-purpose review: Saves the prior raster and binds the sprite pixels as the new render target.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vm.c(Z)V",
       "originalName": "c",
       "to": "clearStaticReferences",
@@ -14280,6 +14581,13 @@
       "originalName": "g",
       "to": "handleDestruction",
       "evidence": "Source-purpose review: Runs the entity destruction callback. Overrides can remove attachments, spawn collision effects, or update ship and level state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vm.h(B)V",
+      "originalName": "h",
+      "to": "closeArchiveAndCacheServices",
+      "evidence": "Source-purpose review: Closes the archive connection and background cache services.",
       "confidence": "reviewed"
     },
     {
@@ -14409,6 +14717,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wc.a(IB)V",
+      "originalName": "a",
+      "to": "updateShipSteering",
+      "evidence": "Source-purpose review: Updates the boss steering using the current tunnel movement path.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wc.a(II)V",
       "originalName": "a",
       "to": "updateForTunnelSegment",
@@ -14430,6 +14745,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wc.a(ZI)V",
+      "originalName": "a",
+      "to": "advanceBossCombatPhase",
+      "evidence": "Source-purpose review: Chooses new path motion and advances to the next phase in the cycle.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wc.a(ZLee;)V",
       "originalName": "a",
       "to": "onMovingEntityContact",
@@ -14437,10 +14759,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wc.e(II)V",
+      "originalName": "e",
+      "to": "setBossActionFrame",
+      "evidence": "Source-purpose review: Selects the action animation frame and updates the frame duration and linked sound level.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.f(II)V",
+      "originalName": "f",
+      "to": "beginBossCombatPhase",
+      "evidence": "Source-purpose review: Selects the timed combat phase and applies its attack, movement and shield flags.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wc.g(I)V",
       "originalName": "g",
       "to": "handleDestruction",
       "evidence": "Source-purpose review: Runs the entity destruction callback. Overrides can remove attachments, spawn collision effects, or update ship and level state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.g(II)V",
+      "originalName": "g",
+      "to": "setBossBaseAnimationFrame",
+      "evidence": "Source-purpose review: Selects the base animation frame, its duration and the sounds triggered by it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.h(B)Lpm;",
+      "originalName": "h",
+      "to": "createEnergyBolt",
+      "evidence": "Source-purpose review: Fires an energy bolt from the next hardpoint for the current boss type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.i(B)Lpm;",
+      "originalName": "i",
+      "to": "createMissile",
+      "evidence": "Source-purpose review: Chooses the boss missile type and cycles through its hardpoints.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.n(I)V",
+      "originalName": "n",
+      "to": "clearBossAndArchiveStatics",
+      "evidence": "Source-purpose review: Clears retained shared archives, interface sprites and status text.",
       "confidence": "reviewed"
     },
     {
@@ -14747,7 +15111,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-confined-rules.mjs": "a08806d13e3259a5e4a49e9de85dc6561b20a6ffc335a49925ea5169596b7ee2",
-      "confined-names.json": "35e751113a7ff643cbf02b8053ae3f6b38e5a6764093181ea49abe4c6b6f5924",
+      "confined-names.json": "a2084eec34f8a8bcd57f1241a751cfddcacd0916537c85ac2581b4b0766b0cd9",
       "reproduce-confined.mjs": "9b3831fbe343e76865b33804d8980f36e4b2b1bbbf79b4539c6903b6f9ec7e92",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
