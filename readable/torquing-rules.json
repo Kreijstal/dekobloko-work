@@ -612,6 +612,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:dq",
+      "originalName": "dq",
+      "to": "WidgetTheme",
+      "evidence": "Builds the default widget renderers and supplies themed tooltips, divider lines and highlights.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:e",
       "originalName": "e",
       "to": "UsernameLoginCredentials",
@@ -1071,6 +1078,13 @@
       "originalName": "jh",
       "to": "SingleChildWidgetContainer",
       "evidence": "Container that holds one widget and delegates drawing, layout, pointer input and focus to that child.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:jk",
+      "originalName": "jk",
+      "to": "MenuTransitionSupport",
+      "evidence": "Draws the staged title-to-menu transition and presents the shared waiting dialog.",
       "confidence": "reviewed"
     },
     {
@@ -1578,6 +1592,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:se",
+      "originalName": "se",
+      "to": "StatefulWidgetRenderer",
+      "evidence": "Draws widgets by merging the visual styles selected by their interaction states.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:sf",
       "originalName": "sf",
       "to": "DisplayMode",
@@ -1785,6 +1806,13 @@
       "originalName": "up",
       "to": "EmailAvailabilityRequest",
       "evidence": "Retains the requested email, completion state and availability result used by the email field validator.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:v",
+      "originalName": "v",
+      "to": "WidgetVisualStyle",
+      "evidence": "Retains the nine-slice frame, icon, text colors, offsets and alpha for one widget state.",
       "confidence": "reviewed"
     },
     {
@@ -4088,6 +4116,48 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dq.a(IIIIIII)V",
+      "originalName": "a",
+      "to": "fillThemedHighlight",
+      "evidence": "Source-purpose review: Fills the requested highlight rectangle using the supplied alpha and color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dq.a(IIILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "drawWrappedTooltip",
+      "evidence": "Source-purpose review: Measures and wraps tooltip text, constrains the box to the raster, and draws the themed box and paragraph.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dq.a(IIZIII)V",
+      "originalName": "a",
+      "to": "drawThemeDivider",
+      "evidence": "Source-purpose review: Draws a divider line between the supplied coordinates in the given color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dq.a(ILjava/lang/String;II)V",
+      "originalName": "a",
+      "to": "drawTooltip",
+      "evidence": "Source-purpose review: Dispatches to the wrapping or single-line tooltip style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dq.a(Ljava/lang/String;IIB)V",
+      "originalName": "a",
+      "to": "drawSingleLineTooltip",
+      "evidence": "Source-purpose review: Fits the tooltip to the raster and paints a border, fill and single line of text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dq.a(Luc;B)V",
+      "originalName": "a",
+      "to": "initializeDefaultStyles",
+      "evidence": "Source-purpose review: Creates and configures the standard text, button and framed widget styles using the supplied font.",
       "confidence": "reviewed"
     },
     {
@@ -7080,10 +7150,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jk.a(B)V",
+      "originalName": "a",
+      "to": "drawTitleMenuTransition",
+      "evidence": "Source-purpose review: Draws the backdrop and the staged scaled or full-size menu graphics during the title transition.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jk.a(I)V",
       "originalName": "a",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 1 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jk.a(Ljava/lang/String;BZ)V",
+      "originalName": "a",
+      "to": "showWaitingDialog",
+      "evidence": "Source-purpose review: Creates and opens the shared progress dialog with the supplied status message.",
       "confidence": "reviewed"
     },
     {
@@ -8557,6 +8641,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mh.a(B)V",
+      "originalName": "a",
+      "to": "handleMenuKeyInput",
+      "evidence": "Source-purpose review: Handles menu shortcuts, moves the keyboard selection and dispatches the resulting action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(BI)I",
+      "originalName": "a",
+      "to": "getOptionRight",
+      "evidence": "Source-purpose review: Returns the fixed right edge or the next indexed boundary for a horizontal layout.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mh.a(BZ)V",
       "originalName": "a",
       "to": "initializeMenuScreen",
@@ -8564,10 +8662,87 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mh.a(I)V",
+      "originalName": "a",
+      "to": "handleMenuPointerInput",
+      "evidence": "Source-purpose review: Handles pointer control for score tabs, level pages and menu options before activating the selected entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(IB)V",
+      "originalName": "a",
+      "to": "drawHighscoreTable",
+      "evidence": "Source-purpose review: Draws the guest login prompt or the selected highscore list and highlights the current score when present.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(IBZ)V",
+      "originalName": "a",
+      "to": "activateOptionAtIndex",
+      "evidence": "Source-purpose review: Translates a menu item index into its action and dispatches the action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(II)I",
+      "originalName": "a",
+      "to": "getOptionTop",
+      "evidence": "Source-purpose review: Returns the common menu top or the per-option top for a vertically arranged menu.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(III)I",
+      "originalName": "a",
+      "to": "findOptionAt",
+      "evidence": "Source-purpose review: Maps pointer coordinates to the option under the pointer using the active menu layout and special hit areas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(IIIIIII)V",
+      "originalName": "a",
+      "to": "fillCircleWithBorder",
+      "evidence": "Source-purpose review: Draws symmetric fill and border spans for the outer and inner radii.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(IIIIIIII)V",
+      "originalName": "a",
+      "to": "drawHighlightedRoundedPanel",
+      "evidence": "Source-purpose review: Fills and outlines the rounded panel, then limits the highlight color to its top and left edges.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(ILdf;)Lof;",
+      "originalName": "a",
+      "to": "decodePackedVertexMesh",
+      "evidence": "Source-purpose review: Reads the bit-packed vertex mesh and its optional face and surface data.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(IZIZ)V",
+      "originalName": "a",
+      "to": "dispatchMenuAction",
+      "evidence": "Source-purpose review: Applies the action selected by the active menu, including level transitions and account dialog actions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(ZB)V",
+      "originalName": "a",
+      "to": "drawAchievementGallery",
+      "evidence": "Source-purpose review: Draws unlocked and locked achievement icons and shows the selected achievement details.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mh.a(ZI)V",
       "originalName": "a",
       "to": "updateMenuScreen",
       "evidence": "Source-purpose review: Reads input for the active screen and advances menu navigation, dialogue, or action dispatch.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(ZIII)V",
+      "originalName": "a",
+      "to": "drawMenuOption",
+      "evidence": "Source-purpose review: Draws the option label and associated level or status artwork in the selected style.",
       "confidence": "reviewed"
     },
     {
@@ -8585,10 +8760,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mh.b(II)I",
+      "originalName": "b",
+      "to": "getOptionLeft",
+      "evidence": "Source-purpose review: Returns the fixed left edge or the indexed left edge for a horizontal layout.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mh.c(I)V",
       "originalName": "c",
       "to": "renderMenuScreen",
       "evidence": "Source-purpose review: Draws the background, layers, and screen-specific menu content.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.c(II)Z",
+      "originalName": "c",
+      "to": "isMenuOptionEnabled",
+      "evidence": "Source-purpose review: Reports whether the current page permits the requested menu action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.d(II)I",
+      "originalName": "d",
+      "to": "mapSelectionToOptionIndex",
+      "evidence": "Source-purpose review: Reverses the two option indices on menu eleven and preserves the no-selection sentinel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.e(II)Lt;",
+      "originalName": "e",
+      "to": "renderLevelPreview",
+      "evidence": "Source-purpose review: Renders a terrain and level-object thumbnail into a cached sprite for the selected level.",
       "confidence": "reviewed"
     },
     {
@@ -11091,10 +11294,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:se.a(BLjava/lang/String;)[B",
+      "originalName": "a",
+      "to": "loadLoginResourceGroupBytes",
+      "evidence": "Source-purpose review: Loads the unnamed file from the supplied login resource group.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:se.a(BLt;)V",
+      "originalName": "a",
+      "to": "setIconForAllStates",
+      "evidence": "Source-purpose review: Assigns the same icon to each defined widget state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:se.a(II)Lv;",
+      "originalName": "a",
+      "to": "createStyleForState",
+      "evidence": "Source-purpose review: Installs a new style in the requested widget state slot and returns it.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:se.a(IIIZLgm;)V",
       "originalName": "a",
       "to": "paintWidget",
       "evidence": "Source-purpose review: Paints the supplied widget at its origin. The base widget chooses when to call the painter and supplies the render flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:se.a(I[Lt;)V",
+      "originalName": "a",
+      "to": "setFrameSpritesForStates",
+      "evidence": "Source-purpose review: Updates the frame sprites of the existing styles from the given state onward.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:se.a(Lse;IZ)V",
+      "originalName": "a",
+      "to": "copyRendererStylesTo",
+      "evidence": "Source-purpose review: Copies the base layout and either copies each visual style or shares their references according to the flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:se.a([Lt;IB)V",
+      "originalName": "a",
+      "to": "setFrameSpritesForState",
+      "evidence": "Source-purpose review: Creates the requested style slot as needed and assigns its frame sprites.",
       "confidence": "reviewed"
     },
     {
@@ -13002,6 +13247,83 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:v.a(BI)Lv;",
+      "originalName": "a",
+      "to": "setTextColor",
+      "evidence": "Source-purpose review: Sets the style foreground text color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(BLv;)V",
+      "originalName": "a",
+      "to": "copyTo",
+      "evidence": "Source-purpose review: Copies the icon, frame, text settings and offsets into the destination style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(IB)Lv;",
+      "originalName": "a",
+      "to": "setHorizontalOffset",
+      "evidence": "Source-purpose review: Stores the horizontal offset used for the style icon and text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(IBLgm;Lv;ILse;)V",
+      "originalName": "a",
+      "to": "applyTo",
+      "evidence": "Source-purpose review: Draws the current accumulated style when requested and then copies the overrides present in this style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(II)Lv;",
+      "originalName": "a",
+      "to": "setTextShadowColor",
+      "evidence": "Source-purpose review: Sets the text shadow color passed to paragraph drawing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(IIIBI)V",
+      "originalName": "a",
+      "to": "fillClippedCircle",
+      "evidence": "Source-purpose review: Fills symmetric horizontal spans for a circle while clipping them to the raster bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(ILse;Lgm;IB)V",
+      "originalName": "a",
+      "to": "draw",
+      "evidence": "Source-purpose review: Draws the nine-slice frame and aligned icon, then paints the resolved label using the accumulated style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(IZ)Lv;",
+      "originalName": "a",
+      "to": "setDrawBeforeApplying",
+      "evidence": "Source-purpose review: Makes this style draw and reset the accumulated style before its values are applied.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.a(I[Lt;)Lv;",
+      "originalName": "a",
+      "to": "setFrameSprites",
+      "evidence": "Source-purpose review: Retains the nine-slice sprite array for this style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.b(B)V",
+      "originalName": "b",
+      "to": "resetAccumulator",
+      "evidence": "Source-purpose review: Clears the frame and icon and restores the base colors, offsets and alpha.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:v.b(BI)Lv;",
+      "originalName": "b",
+      "to": "setVerticalOffset",
+      "evidence": "Source-purpose review: Stores the vertical offset used for the style icon and text.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:va.a(IIIIILgm;B)Z",
       "originalName": "a",
       "to": "pointerPressed",
@@ -13865,7 +14187,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "641aca14df41568ca184cc3439835bbcccb8f4604ff8605ed85856923b2a69e2",
+      "torquing-names.json": "82add10d97bdcff40c4eec533d4f7d19d521688b37a654bbaa296bb76acc879d",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
