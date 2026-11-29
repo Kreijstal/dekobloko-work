@@ -780,6 +780,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ib",
+      "originalName": "ib",
+      "to": "FillGasEditorTool",
+      "evidence": "Selects the editor tool that fills the targeted tile with gas.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ic",
       "originalName": "ic",
       "to": "ProxySocketConnector",
@@ -889,6 +896,13 @@
       "originalName": "k",
       "to": "EmailFormatValidator",
       "evidence": "Checks the account email address and supplies feedback when the format is invalid.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ka",
+      "originalName": "ka",
+      "to": "FillWaterEditorTool",
+      "evidence": "Selects the editor tool that fills the targeted tile with water.",
       "confidence": "reviewed"
     },
     {
@@ -1263,6 +1277,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:rb",
+      "originalName": "rb",
+      "to": "MineFluidGrid",
+      "evidence": "Stores and updates water, oil, gas, and lava on a grid four times finer than the mine tiles.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:rc",
       "originalName": "rc",
       "to": "RawPcmStream",
@@ -1501,6 +1522,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:vh",
+      "originalName": "vh",
+      "to": "FillOilEditorTool",
+      "evidence": "Selects the editor tool that fills the targeted tile with oil.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:vj",
       "originalName": "vj",
       "to": "ImageProducerRasterBuffer",
@@ -1533,6 +1561,13 @@
       "originalName": "w",
       "to": "ValidationStatusWidget",
       "evidence": "Renders a validator message or fallback text together with a status sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wc",
+      "originalName": "wc",
+      "to": "ClearFluidEditorTool",
+      "evidence": "Selects the editor tool that clears the fluid from the targeted tile.",
       "confidence": "reviewed"
     },
     {
@@ -5911,6 +5946,97 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:je.a()Z",
+      "originalName": "a",
+      "to": "hasBurningOilNearMiner",
+      "evidence": "Source-purpose review: Checks for burning oil around the miner’s sub-tile position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.a(II)V",
+      "originalName": "a",
+      "to": "applyTileHeatingAndCooling",
+      "evidence": "Source-purpose review: Updates tile temperatures and their frozen flags based on the surrounding effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.a(IIII)Z",
+      "originalName": "a",
+      "to": "hasOilAtTileOffset",
+      "evidence": "Source-purpose review: Checks for oil at a local offset inside the requested tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.a(IILje;)V",
+      "originalName": "a",
+      "to": "spreadTileIllumination",
+      "evidence": "Source-purpose review: Passes attenuated light to the adjacent tiles with extra attenuation for solid or submerged cells.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.a(IILje;Lje;)V",
+      "originalName": "a",
+      "to": "revealNeighborsOfOpenTile",
+      "evidence": "Source-purpose review: Marks the surrounding mine cells visible when an empty tile is exposed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.a(IIZ)Lea;",
+      "originalName": "a",
+      "to": "selectAndDrawMinerSprite",
+      "evidence": "Source-purpose review: Selects the miner’s animation sprite and draws it with its current lighting and oil effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.a([IIIIIIIIIIIIIII)V",
+      "originalName": "a",
+      "to": "shadePixelsWithBilinearLight",
+      "evidence": "Source-purpose review: Interpolates the four corner light levels and scales the existing pixel colors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.b()V",
+      "originalName": "b",
+      "to": "carveStartingShaft",
+      "evidence": "Source-purpose review: Creates the central open shaft and the starting chamber in the first few rows.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.b(I)V",
+      "originalName": "b",
+      "to": "populateGeneratedMineRows",
+      "evidence": "Source-purpose review: Populates a 24-row section with rock, resources, and fluid cells using the current depth settings.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.b(II)V",
+      "originalName": "b",
+      "to": "drawMineTilesAndEffects",
+      "evidence": "Source-purpose review: Draws terrain, fluids, lighting, the miner, and foreground effects in viewport order.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.b(IIII)Z",
+      "originalName": "b",
+      "to": "hasRecentFluidAtTileOffset",
+      "evidence": "Source-purpose review: Checks the recent fluid surface state at a local offset within the tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.b(IILje;)V",
+      "originalName": "b",
+      "to": "updateFallingRockTile",
+      "evidence": "Source-purpose review: Advances cracked rock and moves unsupported tiles down while displacing water and nearby objects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.b(IIZ)V",
+      "originalName": "b",
+      "to": "drawWormLayers",
+      "evidence": "Source-purpose review: Draws the worm’s teeth, gums and rippling skin for the selected depth layer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:je.c()V",
       "originalName": "c",
       "to": "clearStaticReferences",
@@ -5918,10 +6044,59 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:je.c(II)V",
+      "originalName": "c",
+      "to": "drawTileLighting",
+      "evidence": "Source-purpose review: Draws the light falloff across visible tiles using the neighboring cells’ illumination.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.c(IIII)Z",
+      "originalName": "c",
+      "to": "hasWaterAtTileOffset",
+      "evidence": "Source-purpose review: Converts a tile and local offset into the global water test coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.d()V",
+      "originalName": "d",
+      "to": "tickMineTerrain",
+      "evidence": "Source-purpose review: Advances the terrain simulation, including lighting, rock movement, and fluid effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.d(II)V",
+      "originalName": "d",
+      "to": "relocateTrappedWaterToOpenTiles",
+      "evidence": "Source-purpose review: Searches outward from a submerged tile and moves water to an open neighbor above it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.d(IIII)Z",
+      "originalName": "d",
+      "to": "hasGasAtTileOffset",
+      "evidence": "Source-purpose review: Checks the gas flag at a local offset inside the requested tile.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:je.e()Lea;",
       "originalName": "e",
       "to": "getHiddenRelicSprite",
       "evidence": "Source-purpose review: Selects the hidden relic artwork for the generated mine.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.e(II)Z",
+      "originalName": "e",
+      "to": "blocksOilAtSubtile",
+      "evidence": "Source-purpose review: Checks the mine boundaries and side openings relevant to oil flow.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.e(IIII)I",
+      "originalName": "e",
+      "to": "getLavaLevelAtTileOffset",
+      "evidence": "Source-purpose review: Returns the lava level at a local offset inside the requested tile.",
       "confidence": "reviewed"
     },
     {
@@ -5939,6 +6114,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:je.g(II)V",
+      "originalName": "g",
+      "to": "drawRelicAndExposedCaveWalls",
+      "evidence": "Source-purpose review: Draws the hidden relic and the edges of visible cave cells.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:je.h()V",
       "originalName": "h",
       "to": "resetTileForGeneration",
@@ -5946,10 +6128,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:je.h(II)V",
+      "originalName": "h",
+      "to": "diffuseHeatAcrossTiles",
+      "evidence": "Source-purpose review: Transfers heat to cooler neighboring tiles, with the transfer strength based on whether the tiles are solid.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:je.i()[[Lje;",
       "originalName": "i",
       "to": "generateInitialMineGrid",
       "evidence": "Source-purpose review: Allocates the mine and collision grids, generates initial sections and carves the starting area.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.i(II)Z",
+      "originalName": "i",
+      "to": "blocksWaterAndGasAtSubtile",
+      "evidence": "Source-purpose review: Checks the mine boundaries and open tile neighbors on all four sides for water and gas movement.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.j()V",
+      "originalName": "j",
+      "to": "refreshVisibleTileLighting",
+      "evidence": "Source-purpose review: Reveals illuminated cells and refreshes nearby light levels in the visible mine.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.k()V",
+      "originalName": "k",
+      "to": "generateNextMineSection",
+      "evidence": "Source-purpose review: Advances the generated depth and chooses the relic position near the end of the Supervolcano.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:je.l()V",
+      "originalName": "l",
+      "to": "printRemainingGemValue",
+      "evidence": "Source-purpose review: Totals the value of uncollected gemstones and prints the result in developer mode.",
       "confidence": "reviewed"
     },
     {
@@ -8774,10 +8991,241 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rb.a(BC)Z",
+      "originalName": "a",
+      "to": "isAllowedPlayerNameCharacter",
+      "evidence": "Source-purpose review: Allows letters, digits, spaces, hyphens, and underscores while rejecting control characters.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(BII)I",
+      "originalName": "a",
+      "to": "getLavaLevelAtSubtile",
+      "evidence": "Source-purpose review: Returns the lava level stored at the requested sub-tile.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rb.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 3 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 610d0727378763ac6779491d1ecdbce85d33f350c25e5b842e12f1e25d8f6217.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IBI)Z",
+      "originalName": "a",
+      "to": "hasWaterInTile",
+      "evidence": "Source-purpose review: Checks whether any of the sixteen cells of the tile contain water.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IIB)Z",
+      "originalName": "a",
+      "to": "hasOilAtSubtile",
+      "evidence": "Source-purpose review: Returns the oil flag for the supplied sub-tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(III)V",
+      "originalName": "a",
+      "to": "clearGasAndTrailInTile",
+      "evidence": "Source-purpose review: Clears the gas cells and lingering trail intensities throughout the tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IIIBI)V",
+      "originalName": "a",
+      "to": "seedTileOilCells",
+      "evidence": "Source-purpose review: Seeds the tile with random oil cells using the requested density.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IIII)V",
+      "originalName": "a",
+      "to": "setGasTrailIntensity",
+      "evidence": "Source-purpose review: Writes the gas trail intensity at one sub-tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IIIII)V",
+      "originalName": "a",
+      "to": "seedTileGasCells",
+      "evidence": "Source-purpose review: Seeds the tile with random gas cells using the requested density.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IIIII[[Lje;)V",
+      "originalName": "a",
+      "to": "drawVisibleMineFluids",
+      "evidence": "Source-purpose review: Draws the visible water, gas, lava, oil, and flame effects in the viewport.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IIIIZ)V",
+      "originalName": "a",
+      "to": "seedTileWaterCells",
+      "evidence": "Source-purpose review: Seeds the tile with random water cells using the requested density.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IIIZ)V",
+      "originalName": "a",
+      "to": "setOilAtSubtile",
+      "evidence": "Source-purpose review: Sets the oil flag at one sub-tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(III[[Lje;)V",
+      "originalName": "a",
+      "to": "tickWaterAndGas",
+      "evidence": "Source-purpose review: Moves water and gas through open sub-tiles and updates their visible surface and trail state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IZI)Z",
+      "originalName": "a",
+      "to": "displaceWaterForFallingTile",
+      "evidence": "Source-purpose review: Displaces the water beneath a falling tile and reports whether water was moved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IZII)V",
+      "originalName": "a",
+      "to": "setWaterAtSubtile",
+      "evidence": "Source-purpose review: Sets whether the supplied sub-tile contains water.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(IZ[[Lje;I)V",
+      "originalName": "a",
+      "to": "tickOilAndCombustion",
+      "evidence": "Source-purpose review: Steps oil flow and spreads or clears burning-oil flags as the fluid moves.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(ZBII)V",
+      "originalName": "a",
+      "to": "igniteOilAcrossTile",
+      "evidence": "Source-purpose review: Applies the ignition flag throughout the tile’s sub-tiles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(ZIII)V",
+      "originalName": "a",
+      "to": "setTileLavaLevel",
+      "evidence": "Source-purpose review: Sets a uniform lava level throughout the tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.a(Z[[Lje;)V",
+      "originalName": "a",
+      "to": "tickLavaAndHeatDamage",
+      "evidence": "Source-purpose review: Moves the lava cells, tracks their heat, and applies damage and light to surrounding mine tiles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.b(IIB)Z",
+      "originalName": "b",
+      "to": "hasBurningOilInTile",
+      "evidence": "Source-purpose review: Checks whether any sub-tile of the tile has burning oil.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.b(III)V",
+      "originalName": "b",
+      "to": "clearWaterInTile",
+      "evidence": "Source-purpose review: Clears the water flags in the requested tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.b(IIII)V",
+      "originalName": "b",
+      "to": "fillTileGasRow",
+      "evidence": "Source-purpose review: Sets the four gas cells in the selected row of a tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.b(IZII)V",
+      "originalName": "b",
+      "to": "setGasAtSubtile",
+      "evidence": "Source-purpose review: Sets whether the supplied sub-tile contains gas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.c(IIB)V",
+      "originalName": "c",
+      "to": "fillTileWithGas",
+      "evidence": "Source-purpose review: Fills the requested editor tile with gas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.c(III)Z",
+      "originalName": "c",
+      "to": "hasBurningOilInSubtileArea",
+      "evidence": "Source-purpose review: Checks a four-by-four window of sub-tiles for the burning-oil flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.d(IIB)Z",
+      "originalName": "d",
+      "to": "hasRecentFluidAtSubtile",
+      "evidence": "Source-purpose review: Checks the short-lived fluid surface state at the requested sub-tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.d(III)V",
+      "originalName": "d",
+      "to": "fillTileWithOil",
+      "evidence": "Source-purpose review: Fills the requested editor tile with oil.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.e(IIB)V",
+      "originalName": "e",
+      "to": "removeFirstOilCellInTile",
+      "evidence": "Source-purpose review: Finds and removes the first oil cell in the requested tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.e(III)Z",
+      "originalName": "e",
+      "to": "hasWaterAtSubtile",
+      "evidence": "Source-purpose review: Returns the water flag for the supplied sub-tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.f(III)Z",
+      "originalName": "f",
+      "to": "hasOilInTile",
+      "evidence": "Source-purpose review: Checks all sixteen sub-tiles for oil.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.g(III)V",
+      "originalName": "g",
+      "to": "clearTileFluids",
+      "evidence": "Source-purpose review: Clears the water, oil, gas and lava cells inside the editor tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.h(III)V",
+      "originalName": "h",
+      "to": "fillTileWithWater",
+      "evidence": "Source-purpose review: Sets the water flag in all sixteen sub-tiles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.i(III)Z",
+      "originalName": "i",
+      "to": "hasGasAtSubtile",
+      "evidence": "Source-purpose review: Checks the gas flag with bounds checks for both coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rb.j(III)I",
+      "originalName": "j",
+      "to": "getGasTrailIntensity",
+      "evidence": "Source-purpose review: Returns the current gas trail intensity at the given sub-tile.",
       "confidence": "reviewed"
     },
     {
@@ -10909,6 +11357,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wc.a(I)[Lea;",
+      "originalName": "a",
+      "to": "buildDecodedRgbSpriteFrames",
+      "evidence": "Source-purpose review: Expands the indexed pixel planes through the current palette into RGB sprite frames.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.a(ILjava/awt/Canvas;Z)V",
+      "originalName": "a",
+      "to": "drawStartupScreenToCanvas",
+      "evidence": "Source-purpose review: Draws the loading or startup frame and sends it to the supplied canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wc.c(B)V",
+      "originalName": "c",
+      "to": "compactFaceDepthBuckets",
+      "evidence": "Source-purpose review: Packs the fixed-size face bins into one contiguous depth-ordered list.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wd.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -11226,7 +11695,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-minerdisturbance-rules.mjs": "16fcf2e48a0b24b7a3b5adfaa84bb4d835098253436d0d71784385c2e1228b80",
-      "minerdisturbance-names.json": "1ff39ab2041e897ef72f17a5b2fa4d376ac776d4d20ee7176d4c9b956126fcb2",
+      "minerdisturbance-names.json": "2dbf8827851f9d62d7042241d7555a88881b9d7ef46598633ac18dc58fa89d57",
       "reproduce-minerdisturbance.mjs": "9c29b772086ae02805a24c9b493bfd651e742e7206976e902e269a1ae4c1e5d3",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

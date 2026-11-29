@@ -789,6 +789,31 @@
       "q",
       "MineGridAndClientState",
       "Stores the active tile grid and initializes the shared applet client components."
+    ],
+    [
+      "rb",
+      "MineFluidGrid",
+      "Stores and updates water, oil, gas, and lava on a grid four times finer than the mine tiles."
+    ],
+    [
+      "wc",
+      "ClearFluidEditorTool",
+      "Selects the editor tool that clears the fluid from the targeted tile."
+    ],
+    [
+      "ib",
+      "FillGasEditorTool",
+      "Selects the editor tool that fills the targeted tile with gas."
+    ],
+    [
+      "ka",
+      "FillWaterEditorTool",
+      "Selects the editor tool that fills the targeted tile with water."
+    ],
+    [
+      "vh",
+      "FillOilEditorTool",
+      "Selects the editor tool that fills the targeted tile with oil."
     ]
   ],
   "methods": [
@@ -10164,6 +10189,440 @@
       "(ILvf;ILjava/lang/String;IIIII)V",
       "initializeAppletClientComponents",
       "Source-purpose review: Stores the applet configuration and constructs the shared resource and login components."
+    ],
+    [
+      "rb",
+      "b",
+      "(IIII)V",
+      "fillTileGasRow",
+      "Source-purpose review: Sets the four gas cells in the selected row of a tile."
+    ],
+    [
+      "rb",
+      "g",
+      "(III)V",
+      "clearTileFluids",
+      "Source-purpose review: Clears the water, oil, gas and lava cells inside the editor tile."
+    ],
+    [
+      "rb",
+      "a",
+      "(BII)I",
+      "getLavaLevelAtSubtile",
+      "Source-purpose review: Returns the lava level stored at the requested sub-tile."
+    ],
+    [
+      "rb",
+      "c",
+      "(III)Z",
+      "hasBurningOilInSubtileArea",
+      "Source-purpose review: Checks a four-by-four window of sub-tiles for the burning-oil flag."
+    ],
+    [
+      "rb",
+      "a",
+      "(Z[[Lje;)V",
+      "tickLavaAndHeatDamage",
+      "Source-purpose review: Moves the lava cells, tracks their heat, and applies damage and light to surrounding mine tiles."
+    ],
+    [
+      "rb",
+      "a",
+      "(IZI)Z",
+      "displaceWaterForFallingTile",
+      "Source-purpose review: Displaces the water beneath a falling tile and reports whether water was moved."
+    ],
+    [
+      "rb",
+      "j",
+      "(III)I",
+      "getGasTrailIntensity",
+      "Source-purpose review: Returns the current gas trail intensity at the given sub-tile."
+    ],
+    [
+      "rb",
+      "a",
+      "(IIIIZ)V",
+      "seedTileWaterCells",
+      "Source-purpose review: Seeds the tile with random water cells using the requested density."
+    ],
+    [
+      "rb",
+      "a",
+      "(IZII)V",
+      "setWaterAtSubtile",
+      "Source-purpose review: Sets whether the supplied sub-tile contains water."
+    ],
+    [
+      "rb",
+      "a",
+      "(IIIBI)V",
+      "seedTileOilCells",
+      "Source-purpose review: Seeds the tile with random oil cells using the requested density."
+    ],
+    [
+      "rb",
+      "a",
+      "(IBI)Z",
+      "hasWaterInTile",
+      "Source-purpose review: Checks whether any of the sixteen cells of the tile contain water."
+    ],
+    [
+      "rb",
+      "h",
+      "(III)V",
+      "fillTileWithWater",
+      "Source-purpose review: Sets the water flag in all sixteen sub-tiles."
+    ],
+    [
+      "rb",
+      "e",
+      "(IIB)V",
+      "removeFirstOilCellInTile",
+      "Source-purpose review: Finds and removes the first oil cell in the requested tile."
+    ],
+    [
+      "rb",
+      "b",
+      "(IZII)V",
+      "setGasAtSubtile",
+      "Source-purpose review: Sets whether the supplied sub-tile contains gas."
+    ],
+    [
+      "rb",
+      "a",
+      "(IIIII)V",
+      "seedTileGasCells",
+      "Source-purpose review: Seeds the tile with random gas cells using the requested density."
+    ],
+    [
+      "rb",
+      "d",
+      "(IIB)Z",
+      "hasRecentFluidAtSubtile",
+      "Source-purpose review: Checks the short-lived fluid surface state at the requested sub-tile."
+    ],
+    [
+      "rb",
+      "a",
+      "(BC)Z",
+      "isAllowedPlayerNameCharacter",
+      "Source-purpose review: Allows letters, digits, spaces, hyphens, and underscores while rejecting control characters."
+    ],
+    [
+      "rb",
+      "b",
+      "(IIB)Z",
+      "hasBurningOilInTile",
+      "Source-purpose review: Checks whether any sub-tile of the tile has burning oil."
+    ],
+    [
+      "rb",
+      "a",
+      "(ZBII)V",
+      "igniteOilAcrossTile",
+      "Source-purpose review: Applies the ignition flag throughout the tile’s sub-tiles."
+    ],
+    [
+      "rb",
+      "e",
+      "(III)Z",
+      "hasWaterAtSubtile",
+      "Source-purpose review: Returns the water flag for the supplied sub-tile."
+    ],
+    [
+      "rb",
+      "a",
+      "(ZIII)V",
+      "setTileLavaLevel",
+      "Source-purpose review: Sets a uniform lava level throughout the tile."
+    ],
+    [
+      "rb",
+      "f",
+      "(III)Z",
+      "hasOilInTile",
+      "Source-purpose review: Checks all sixteen sub-tiles for oil."
+    ],
+    [
+      "rb",
+      "i",
+      "(III)Z",
+      "hasGasAtSubtile",
+      "Source-purpose review: Checks the gas flag with bounds checks for both coordinates."
+    ],
+    [
+      "rb",
+      "a",
+      "(III[[Lje;)V",
+      "tickWaterAndGas",
+      "Source-purpose review: Moves water and gas through open sub-tiles and updates their visible surface and trail state."
+    ],
+    [
+      "rb",
+      "d",
+      "(III)V",
+      "fillTileWithOil",
+      "Source-purpose review: Fills the requested editor tile with oil."
+    ],
+    [
+      "rb",
+      "b",
+      "(III)V",
+      "clearWaterInTile",
+      "Source-purpose review: Clears the water flags in the requested tile."
+    ],
+    [
+      "rb",
+      "c",
+      "(IIB)V",
+      "fillTileWithGas",
+      "Source-purpose review: Fills the requested editor tile with gas."
+    ],
+    [
+      "rb",
+      "a",
+      "(III)V",
+      "clearGasAndTrailInTile",
+      "Source-purpose review: Clears the gas cells and lingering trail intensities throughout the tile."
+    ],
+    [
+      "rb",
+      "a",
+      "(IIB)Z",
+      "hasOilAtSubtile",
+      "Source-purpose review: Returns the oil flag for the supplied sub-tile."
+    ],
+    [
+      "rb",
+      "a",
+      "(IIII)V",
+      "setGasTrailIntensity",
+      "Source-purpose review: Writes the gas trail intensity at one sub-tile."
+    ],
+    [
+      "rb",
+      "a",
+      "(IIIZ)V",
+      "setOilAtSubtile",
+      "Source-purpose review: Sets the oil flag at one sub-tile."
+    ],
+    [
+      "rb",
+      "a",
+      "(IZ[[Lje;I)V",
+      "tickOilAndCombustion",
+      "Source-purpose review: Steps oil flow and spreads or clears burning-oil flags as the fluid moves."
+    ],
+    [
+      "rb",
+      "a",
+      "(IIIII[[Lje;)V",
+      "drawVisibleMineFluids",
+      "Source-purpose review: Draws the visible water, gas, lava, oil, and flame effects in the viewport."
+    ],
+    [
+      "je",
+      "c",
+      "(IIII)Z",
+      "hasWaterAtTileOffset",
+      "Source-purpose review: Converts a tile and local offset into the global water test coordinates."
+    ],
+    [
+      "je",
+      "i",
+      "(II)Z",
+      "blocksWaterAndGasAtSubtile",
+      "Source-purpose review: Checks the mine boundaries and open tile neighbors on all four sides for water and gas movement."
+    ],
+    [
+      "je",
+      "a",
+      "(IIII)Z",
+      "hasOilAtTileOffset",
+      "Source-purpose review: Checks for oil at a local offset inside the requested tile."
+    ],
+    [
+      "je",
+      "g",
+      "(II)V",
+      "drawRelicAndExposedCaveWalls",
+      "Source-purpose review: Draws the hidden relic and the edges of visible cave cells."
+    ],
+    [
+      "je",
+      "a",
+      "(IILje;Lje;)V",
+      "revealNeighborsOfOpenTile",
+      "Source-purpose review: Marks the surrounding mine cells visible when an empty tile is exposed."
+    ],
+    [
+      "je",
+      "a",
+      "(IILje;)V",
+      "spreadTileIllumination",
+      "Source-purpose review: Passes attenuated light to the adjacent tiles with extra attenuation for solid or submerged cells."
+    ],
+    [
+      "je",
+      "b",
+      "(II)V",
+      "drawMineTilesAndEffects",
+      "Source-purpose review: Draws terrain, fluids, lighting, the miner, and foreground effects in viewport order."
+    ],
+    [
+      "je",
+      "b",
+      "(IIII)Z",
+      "hasRecentFluidAtTileOffset",
+      "Source-purpose review: Checks the recent fluid surface state at a local offset within the tile."
+    ],
+    [
+      "je",
+      "b",
+      "(IILje;)V",
+      "updateFallingRockTile",
+      "Source-purpose review: Advances cracked rock and moves unsupported tiles down while displacing water and nearby objects."
+    ],
+    [
+      "je",
+      "e",
+      "(II)Z",
+      "blocksOilAtSubtile",
+      "Source-purpose review: Checks the mine boundaries and side openings relevant to oil flow."
+    ],
+    [
+      "je",
+      "a",
+      "([IIIIIIIIIIIIIII)V",
+      "shadePixelsWithBilinearLight",
+      "Source-purpose review: Interpolates the four corner light levels and scales the existing pixel colors."
+    ],
+    [
+      "je",
+      "b",
+      "(IIZ)V",
+      "drawWormLayers",
+      "Source-purpose review: Draws the worm’s teeth, gums and rippling skin for the selected depth layer."
+    ],
+    [
+      "je",
+      "a",
+      "(IIZ)Lea;",
+      "selectAndDrawMinerSprite",
+      "Source-purpose review: Selects the miner’s animation sprite and draws it with its current lighting and oil effects."
+    ],
+    [
+      "je",
+      "c",
+      "(II)V",
+      "drawTileLighting",
+      "Source-purpose review: Draws the light falloff across visible tiles using the neighboring cells’ illumination."
+    ],
+    [
+      "je",
+      "d",
+      "(II)V",
+      "relocateTrappedWaterToOpenTiles",
+      "Source-purpose review: Searches outward from a submerged tile and moves water to an open neighbor above it."
+    ],
+    [
+      "je",
+      "e",
+      "(IIII)I",
+      "getLavaLevelAtTileOffset",
+      "Source-purpose review: Returns the lava level at a local offset inside the requested tile."
+    ],
+    [
+      "je",
+      "j",
+      "()V",
+      "refreshVisibleTileLighting",
+      "Source-purpose review: Reveals illuminated cells and refreshes nearby light levels in the visible mine."
+    ],
+    [
+      "je",
+      "b",
+      "()V",
+      "carveStartingShaft",
+      "Source-purpose review: Creates the central open shaft and the starting chamber in the first few rows."
+    ],
+    [
+      "je",
+      "a",
+      "()Z",
+      "hasBurningOilNearMiner",
+      "Source-purpose review: Checks for burning oil around the miner’s sub-tile position."
+    ],
+    [
+      "je",
+      "k",
+      "()V",
+      "generateNextMineSection",
+      "Source-purpose review: Advances the generated depth and chooses the relic position near the end of the Supervolcano."
+    ],
+    [
+      "je",
+      "a",
+      "(II)V",
+      "applyTileHeatingAndCooling",
+      "Source-purpose review: Updates tile temperatures and their frozen flags based on the surrounding effects."
+    ],
+    [
+      "je",
+      "h",
+      "(II)V",
+      "diffuseHeatAcrossTiles",
+      "Source-purpose review: Transfers heat to cooler neighboring tiles, with the transfer strength based on whether the tiles are solid."
+    ],
+    [
+      "je",
+      "l",
+      "()V",
+      "printRemainingGemValue",
+      "Source-purpose review: Totals the value of uncollected gemstones and prints the result in developer mode."
+    ],
+    [
+      "je",
+      "b",
+      "(I)V",
+      "populateGeneratedMineRows",
+      "Source-purpose review: Populates a 24-row section with rock, resources, and fluid cells using the current depth settings."
+    ],
+    [
+      "je",
+      "d",
+      "(IIII)Z",
+      "hasGasAtTileOffset",
+      "Source-purpose review: Checks the gas flag at a local offset inside the requested tile."
+    ],
+    [
+      "je",
+      "d",
+      "()V",
+      "tickMineTerrain",
+      "Source-purpose review: Advances the terrain simulation, including lighting, rock movement, and fluid effects."
+    ],
+    [
+      "wc",
+      "a",
+      "(I)[Lea;",
+      "buildDecodedRgbSpriteFrames",
+      "Source-purpose review: Expands the indexed pixel planes through the current palette into RGB sprite frames."
+    ],
+    [
+      "wc",
+      "a",
+      "(ILjava/awt/Canvas;Z)V",
+      "drawStartupScreenToCanvas",
+      "Source-purpose review: Draws the loading or startup frame and sends it to the supplied canvas."
+    ],
+    [
+      "wc",
+      "c",
+      "(B)V",
+      "compactFaceDepthBuckets",
+      "Source-purpose review: Packs the fixed-size face bins into one contiguous depth-ordered list."
     ]
   ],
   "fields": [
