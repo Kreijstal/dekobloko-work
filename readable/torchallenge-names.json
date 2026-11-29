@@ -759,6 +759,46 @@
       "sa",
       "LoadingStatusAndSavePackets",
       "Builds the current archive-loading status message and writes outgoing saved-game updates."
+    ],
+    [
+      "od",
+      "SpriteRasterEffects",
+      "Implements brightness scaling, downsampling, additive blending and the generated tower doorway shading sprite."
+    ],
+    [
+      "vg",
+      "TriangleMesh",
+      "Stores vertices, triangle data and lazy bounds for the software-rendered logo mesh."
+    ],
+    [
+      "oc",
+      "TriangleRasterViewport",
+      "Keeps triangle-rasterizer dimensions, center, scanline offsets and fixed-point lookup tables."
+    ],
+    [
+      "aa",
+      "DualLinkNodeHashTable",
+      "Stores dual-link nodes in bucket lists with masked long keys and supports iterating over repeated keys."
+    ],
+    [
+      "ii",
+      "DualLinkNodeDeque",
+      "Maintains a deque of dual-link nodes around a sentinel and a forward traversal cursor."
+    ],
+    [
+      "rj",
+      "FieldValidationStatus",
+      "Provides the distinct marker instances used for validation outcomes and the pending state."
+    ],
+    [
+      "ti",
+      "LogoMeshMaterial",
+      "Carries the packed RGB color used when the logo renderer shades a mesh face."
+    ],
+    [
+      "h",
+      "NineSliceFrame",
+      "Wraps the sprite pieces used to draw a resizable interface frame."
     ]
   ],
   "methods": [
@@ -11310,6 +11350,370 @@
       "(IIZIZIIILjava/lang/String;IJZILuj;)V",
       "initializeGameConnectionState",
       "Source-purpose review: Allocates the inbound and outbound packet buffers and installs the connection configuration."
+    ],
+    [
+      "od",
+      "b",
+      "(Lka;IIII)V",
+      "drawAdditiveWithVerticalIntensityGradient",
+      "Source-purpose review: Blends the sprite additively with an intensity that changes per scanline."
+    ],
+    [
+      "od",
+      "a",
+      "(Lka;I)V",
+      "drawOpaqueWithBrightness",
+      "Source-purpose review: Copies the sprite at the raster origin with one brightness multiplier."
+    ],
+    [
+      "od",
+      "a",
+      "(III[I[IIIIIIIIII)V",
+      "blitAdditiveWithShiftedIntensity",
+      "Source-purpose review: Shifts the RGB channels to scale source intensity, skips transparent pixels and adds with saturation."
+    ],
+    [
+      "od",
+      "c",
+      "(Lka;IIII)V",
+      "drawHorizontallyDownsampledSprite",
+      "Source-purpose review: Reduces the sprite width by averaging source RGB pixels that contribute to each destination column."
+    ],
+    [
+      "od",
+      "b",
+      "([I[IIIIIIIIIII)V",
+      "blitHalfSizeAreaAverage",
+      "Source-purpose review: Averages each two-by-two source block, substituting the destination color for transparent source pixels."
+    ],
+    [
+      "od",
+      "a",
+      "(Lka;II)V",
+      "drawHalfSizeAreaAveraged",
+      "Source-purpose review: Clips the half-size sprite bounds and passes the surviving region to the block-average blitter."
+    ],
+    [
+      "od",
+      "a",
+      "([I[IIIIIIIIIII)V",
+      "blitOpaqueWithBrightness",
+      "Source-purpose review: Copies RGB pixels with one fixed-point brightness multiplier."
+    ],
+    [
+      "od",
+      "a",
+      "([I[IIIIIIIIIII[I)V",
+      "blitOpaqueWithColumnBrightness",
+      "Source-purpose review: Copies RGB pixels using a brightness multiplier indexed by source column."
+    ],
+    [
+      "od",
+      "a",
+      "(Lka;IIII)V",
+      "makeSpriteRectangleOpaque",
+      "Source-purpose review: Clamps a rectangle to the sprite and replaces its transparent pixels with dark nonzero pixels."
+    ],
+    [
+      "od",
+      "a",
+      "(IIIIILka;)V",
+      "drawAdditiveWithShiftIntensity",
+      "Source-purpose review: Clips an additive sprite and selects the saturated blitter for its shift-based intensity settings."
+    ],
+    [
+      "od",
+      "a",
+      "([IIIII)V",
+      "replaceTransparentPixelsInRectangle",
+      "Source-purpose review: Walks the requested rectangle and changes each zero pixel to a nonzero value."
+    ],
+    [
+      "od",
+      "a",
+      "(IIIIIILka;Lka;[I)V",
+      "buildDoorwayShadingSprite",
+      "Source-purpose review: Builds the graded and rotated side sections of the tower doorway sprite around a solid center."
+    ],
+    [
+      "od",
+      "a",
+      "(III[I[IIIIIIIII)V",
+      "blitAdditive",
+      "Source-purpose review: Adds opaque source colors to destination colors with per-channel saturation."
+    ],
+    [
+      "od",
+      "a",
+      "(III[I[IIIIIIIIIIII)V",
+      "blitAdditiveWithCombinedShifts",
+      "Source-purpose review: Scales source RGB by adding or subtracting two shifted values and applies saturated addition."
+    ],
+    [
+      "od",
+      "a",
+      "(Lka;[I)V",
+      "drawOpaqueWithColumnBrightness",
+      "Source-purpose review: Copies the sprite at the raster origin with one brightness multiplier per column."
+    ],
+    [
+      "vg",
+      "a",
+      "(BIII)V",
+      "translateVertices",
+      "Source-purpose review: Offsets each vertex along the three axes and invalidates the cached bounds."
+    ],
+    [
+      "vg",
+      "a",
+      "(IIIII)V",
+      "scaleVertices",
+      "Source-purpose review: Multiplies each vertex axis by its scale factor over a shared denominator."
+    ],
+    [
+      "vg",
+      "a",
+      "(I)V",
+      "invalidateBounds",
+      "Source-purpose review: Marks the cached mesh bounds stale after vertex changes."
+    ],
+    [
+      "vg",
+      "b",
+      "(I)V",
+      "computeBoundsIfNeeded",
+      "Source-purpose review: Finds the extrema of the three vertex coordinates and caches the resulting bounds."
+    ],
+    [
+      "vg",
+      "a",
+      "(II)Z",
+      "isTileIndexedEnemyType",
+      "Source-purpose review: Checks whether the supplied entity type is in the list used by the tile index."
+    ],
+    [
+      "oc",
+      "b",
+      "()V",
+      "updateViewportCenter",
+      "Source-purpose review: Updates the raster viewport center from its current dimensions."
+    ],
+    [
+      "oc",
+      "c",
+      "()V",
+      "syncViewportToRasterClip",
+      "Source-purpose review: Adopts the current software raster clip as the viewport bounds."
+    ],
+    [
+      "oc",
+      "a",
+      "(IIII)V",
+      "setViewportBounds",
+      "Source-purpose review: Sets the viewport dimensions and rebuilds the scanline offsets for the selected raster rectangle."
+    ],
+    [
+      "aa",
+      "a",
+      "(ZJ)Lw;",
+      "findFirstForKey",
+      "Source-purpose review: Selects a bucket by key, returns its first matching node and saves the traversal cursor."
+    ],
+    [
+      "aa",
+      "a",
+      "(B)Lw;",
+      "findNextForKey",
+      "Source-purpose review: Continues scanning the selected bucket for another node with the same key."
+    ],
+    [
+      "aa",
+      "a",
+      "(JLw;I)V",
+      "put",
+      "Source-purpose review: Unlinks a node if needed, then inserts it into the bucket for the supplied key."
+    ],
+    [
+      "aa",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared string, level name and sprite references."
+    ],
+    [
+      "aa",
+      "a",
+      "(IIIIIIII)V",
+      "drawHalfBlendedFlatTriangle",
+      "Source-purpose review: Orders a triangle’s vertices by scanline and dispatches its single-color half-blended rasterizer."
+    ],
+    [
+      "ii",
+      "a",
+      "(Z)I",
+      "size",
+      "Source-purpose review: Counts linked nodes until the deque sentinel is reached."
+    ],
+    [
+      "ii",
+      "a",
+      "(I)Lw;",
+      "first",
+      "Source-purpose review: Returns the first node and sets the forward iteration cursor."
+    ],
+    [
+      "ii",
+      "c",
+      "(I)Lw;",
+      "pollFirst",
+      "Source-purpose review: Unlinks and returns the first node unless the deque is empty."
+    ],
+    [
+      "ii",
+      "d",
+      "(I)Lw;",
+      "next",
+      "Source-purpose review: Returns the cursor node and advances to the next node until reaching the sentinel."
+    ],
+    [
+      "ii",
+      "a",
+      "(Lw;I)V",
+      "addLast",
+      "Source-purpose review: Unlinks the node if needed and inserts it immediately before the sentinel."
+    ],
+    [
+      "ii",
+      "b",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared sprite, stage geometry and entity references."
+    ],
+    [
+      "ii",
+      "a",
+      "(IIIIII)V",
+      "recolorGreenDominantPixels",
+      "Source-purpose review: Updates the colors of pixels in a clipped rectangle when green is strong enough and exceeds red."
+    ],
+    [
+      "rj",
+      "a",
+      "(I)V",
+      "clearValidationAndUiResources",
+      "Source-purpose review: Releases the shared archive, text, sprites and validation character data."
+    ],
+    [
+      "rj",
+      "a",
+      "(III[Lka;I)V",
+      "drawConfiguredPanelFrame",
+      "Source-purpose review: Reads the frame layout for the selected panel and passes it to the panel renderer."
+    ],
+    [
+      "ne",
+      "a",
+      "(IIIIIIII[Lka;IIIII)V",
+      "buildPanelFrameSprite",
+      "Source-purpose review: Builds the panel into a cleared temporary sprite, including its nine-slice frame and interior treatment."
+    ],
+    [
+      "qc",
+      "b",
+      "(I)V",
+      "clearMeshFaceBucketCounts",
+      "Source-purpose review: Zeros the counters later used for ordering mesh faces."
+    ],
+    [
+      "db",
+      "j",
+      "(I)V",
+      "compactFaceDepthBuckets",
+      "Source-purpose review: Concatenates the fixed-size runs of face indices into consecutive runs using the actual member counts."
+    ],
+    [
+      "mh",
+      "a",
+      "(I[B[IIZ)V",
+      "groupBucketedFacesByPriority",
+      "Source-purpose review: Traverses the bucketed faces and groups them according to their priority bytes."
+    ],
+    [
+      "ue",
+      "a",
+      "(ILpa;)[Lti;",
+      "decodeStartupLogoMaterials",
+      "Source-purpose review: Reads the packed material table and its per-entry RGB colors."
+    ],
+    [
+      "ni",
+      "a",
+      "(IBIIII[III)V",
+      "rasterizeHalfBlendedFlatTriangle",
+      "Source-purpose review: Steps triangle edges by scanline and passes constant-color spans to the half-blend routine."
+    ],
+    [
+      "vi",
+      "a",
+      "(IIIIIIIIIIIIIIII)V",
+      "drawHalfBlendedRgbTriangle",
+      "Source-purpose review: Orders the triangle vertices and their associated RGB components before rasterizing."
+    ],
+    [
+      "ug",
+      "a",
+      "(IB[IIIIIIII)V",
+      "blendHalfRgbScanline",
+      "Source-purpose review: Mixes interpolated RGB and destination RGB at half intensity for each pixel in the span."
+    ],
+    [
+      "ul",
+      "a",
+      "(IIIIILvg;II)V",
+      "drawLitMeshFaces",
+      "Source-purpose review: Applies material colors and lighting to the projected faces and dispatches flat or interpolated RGB triangle draws."
+    ],
+    [
+      "rd",
+      "a",
+      "([[IIIIZIIIII)V",
+      "drawRadialGlowParticles",
+      "Source-purpose review: Optionally randomizes the particle offsets and draws a radial glow at each position."
+    ],
+    [
+      "kf",
+      "a",
+      "(Lqe;II)I",
+      "indexEnemyAtTile",
+      "Source-purpose review: Adds an eligible enemy’s identifier to its tile bucket."
+    ],
+    [
+      "kc",
+      "a",
+      "(I[IBII)V",
+      "blendHalfFlatScanline",
+      "Source-purpose review: Blends a constant source half-color with each destination pixel at half intensity."
+    ],
+    [
+      "h",
+      "a",
+      "(II[III)V",
+      "interpolateArrayBetweenEndpoints",
+      "Source-purpose review: Fills a sequence of integer values between the supplied endpoints by linear interpolation."
+    ],
+    [
+      "h",
+      "a",
+      "(IIIII)V",
+      "drawNineSlice",
+      "Source-purpose review: Draws the stored frame sprites into the supplied rectangle."
+    ],
+    [
+      "h",
+      "a",
+      "(II)V",
+      "playUiSoundEffect",
+      "Source-purpose review: Plays the indexed sound effect using its configured playback setting."
     ]
   ],
   "fields": [
