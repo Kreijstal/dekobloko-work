@@ -661,6 +661,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:f",
+      "originalName": "f",
+      "to": "DefenceRun",
+      "evidence": "Owns the tile map, player state, turrets, enemies, and effects for a single game run.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:fc",
       "originalName": "fc",
       "to": "DirectByteStorage",
@@ -927,10 +934,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:kb",
+      "originalName": "kb",
+      "to": "Turret",
+      "evidence": "Stores the turret type, upgrade level, targeting geometry, and pending shots.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:kc",
       "originalName": "kc",
       "to": "BitmapFont",
       "evidence": "Stores glyph metrics, lays out formatted text, and calls abstract glyph rendering hooks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:kd",
+      "originalName": "kd",
+      "to": "DefenceTileMap",
+      "evidence": "Tracks the board tiles, their occupancy, and the traversal costs rebuilt during a run.",
       "confidence": "reviewed"
     },
     {
@@ -980,6 +1001,13 @@
       "originalName": "la",
       "to": "AudioOutput",
       "evidence": "PCM output controller: creates output devices,services adaptive frame buffers,schedules/mixes PCM stream children and disposes shared audio service membership. Identifier-only naming. Retain exact full argument widths/domains,guards,all constants and diagnostic strings,integer overflow,FP/cast order,aliases,partial writes,allocation/call/exception order,declared modifiers and override/native bindings. No intentional native or class-name-literal edits;existing meaningful names remain unchanged. Full owning body variants,compiler-bound field/call identities,helper/interface definitions and service consumers reviewed;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:lb",
+      "originalName": "lb",
+      "to": "DefencePlayerState",
+      "evidence": "Stores the player’s available resources, score, and tile coordinates.",
       "confidence": "reviewed"
     },
     {
@@ -1036,6 +1064,13 @@
       "originalName": "md",
       "to": "ProxySocketConnector",
       "evidence": "Uses the configured Java ProxySelector to try proxy routes for the destination and falls back to a direct connection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:me",
+      "originalName": "me",
+      "to": "WorldParticle",
+      "evidence": "Stores a temporary effect’s position, velocity, age, and effect type.",
       "confidence": "reviewed"
     },
     {
@@ -1102,6 +1137,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:nk",
+      "originalName": "nk",
+      "to": "DefenceGameView",
+      "evidence": "Renders the active run and translates player input into game actions.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:o",
       "originalName": "o",
       "to": "DualLinkNode",
@@ -1155,6 +1197,13 @@
       "originalName": "pc",
       "to": "StandardContentDialog",
       "evidence": "Uses the content transition dialog for an ordinary replaceable widget body.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:pd",
+      "originalName": "pd",
+      "to": "EnemyOrb",
+      "evidence": "Stores the type, position, health, and movement state of an enemy orb.",
       "confidence": "reviewed"
     },
     {
@@ -1547,6 +1596,13 @@
       "originalName": "we",
       "to": "NameSuggestionsPanel",
       "evidence": "Holds the normalized suggested names and their buttons. It forwards a selected suggestion or a request for more suggestions to the form that owns the panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wf",
+      "originalName": "wf",
+      "to": "ActiveDefenceRunState",
+      "evidence": "Keeps the active game run referenced by gameplay and menu code.",
       "confidence": "reviewed"
     },
     {
@@ -3636,6 +3692,104 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:f.a(B)V",
+      "originalName": "a",
+      "to": "clearRunResources",
+      "evidence": "Source-purpose review: Releases the retained run artwork.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(I)V",
+      "originalName": "a",
+      "to": "reconcileTurretsWithMap",
+      "evidence": "Source-purpose review: Removes turrets on invalid tiles or downgrades them and updates the occupied cells.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(II)Lkb;",
+      "originalName": "a",
+      "to": "findTurretAtTile",
+      "evidence": "Source-purpose review: Looks up the turret whose footprint contains a tile index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(IIB)V",
+      "originalName": "a",
+      "to": "unlockAchievement",
+      "evidence": "Source-purpose review: Marks a new achievement, queues its notification, and submits its record when eligible.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(IIBI)V",
+      "originalName": "a",
+      "to": "spawnParticleBurst",
+      "evidence": "Source-purpose review: Adds particles moving outward from the supplied tile, bounded by the map dimensions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(ILha;B)V",
+      "originalName": "a",
+      "to": "queueAchievementSubmission",
+      "evidence": "Source-purpose review: Queues the achievement record and sends its submission.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(Ljava/applet/Applet;Ljava/net/URL;I)Ljava/net/URL;",
+      "originalName": "a",
+      "to": "applyAppletSessionSettingsToUrl",
+      "evidence": "Source-purpose review: Passes settings and session URL overrides when the applet parameters differ.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(Lki;I)V",
+      "originalName": "a",
+      "to": "loadFinalFrameArtwork",
+      "evidence": "Source-purpose review: Loads the final-frame image and splits it into the top and bottom sprite regions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(Lse;I)Lwd;",
+      "originalName": "a",
+      "to": "readPackedAppletSettings",
+      "evidence": "Source-purpose review: Reads the saved option arrays and flag-selected fields from the settings buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(ZI)V",
+      "originalName": "a",
+      "to": "markRunFinished",
+      "evidence": "Source-purpose review: Sets the flag that prevents further simulation ticks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.a(ZJLjava/lang/String;ILjava/lang/String;)Lsh;",
+      "originalName": "a",
+      "to": "createLoginCredentials",
+      "evidence": "Source-purpose review: Selects the credential representation for the provided session key or identifier.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.b(B)V",
+      "originalName": "b",
+      "to": "tickDefenceSimulation",
+      "evidence": "Source-purpose review: Advances the run, updates turrets and enemies, and removes depleted entities.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.c(B)I",
+      "originalName": "c",
+      "to": "getTicksSinceKeyboardInput",
+      "evidence": "Source-purpose review: Returns the keyboard inactivity count used by connection servicing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:f.d(B)V",
+      "originalName": "d",
+      "to": "tickDefenceVisualEffects",
+      "evidence": "Source-purpose review: Advances turret animations and particle effects and removes expired particles.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fa.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -5449,10 +5603,101 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kb.a(B)V",
+      "originalName": "a",
+      "to": "tickTurretCombat",
+      "evidence": "Source-purpose review: Updates targeting and attacks for the selected turret type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(IBI)V",
+      "originalName": "a",
+      "to": "drawPendingShots",
+      "evidence": "Source-purpose review: Projects the shot endpoints into the current view and draws the shot lines.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(IFIIF)Z",
+      "originalName": "a",
+      "to": "enqueueTurretShot",
+      "evidence": "Source-purpose review: Adds a pending shot with its two endpoints and expiry time.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(III)V",
+      "originalName": "a",
+      "to": "drawTurret",
+      "evidence": "Source-purpose review: Projects the turret into the viewport and renders its sprites and effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(IIIIII)I",
+      "originalName": "a",
+      "to": "collectTargetTilesAlongRay",
+      "evidence": "Source-purpose review: Samples cells along a ray and appends eligible entries to the turret’s targetable tile list.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(ILpd;I)V",
+      "originalName": "a",
+      "to": "applyDamageToEnemy",
+      "evidence": "Source-purpose review: Accumulates damage for the selected enemy and updates the player score.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kb.a(Ljava/applet/Applet;ZLjava/lang/String;)V",
       "originalName": "a",
       "to": "writeAppletSettingsCookie",
       "evidence": "Source-purpose review: Writes the launcher settings cookie with the applet’s cookie prefix, host and expiry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.a(Lmg;Z)V",
+      "originalName": "a",
+      "to": "writeClientRandomSeed",
+      "evidence": "Source-purpose review: Reads the persistent client seed and writes its fixed-length data to the packet.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.b(B)V",
+      "originalName": "b",
+      "to": "advancePendingShots",
+      "evidence": "Source-purpose review: Ages and removes queued shots and checks eligible enemies for their effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.b(III)V",
+      "originalName": "b",
+      "to": "rebuildTurretGeometry",
+      "evidence": "Source-purpose review: Sets the turret position and recalculates targetable cells and shot storage.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.c(I)V",
+      "originalName": "c",
+      "to": "clearLinkedTurretPath",
+      "evidence": "Source-purpose review: Clears the tile flags along the connection to the paired turret.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.d(I)V",
+      "originalName": "d",
+      "to": "clearTurretFootprint",
+      "evidence": "Source-purpose review: Resets every tile covered by the turret’s footprint.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.e(I)V",
+      "originalName": "e",
+      "to": "updateTurretAnimation",
+      "evidence": "Source-purpose review: Adjusts the turret angle toward its target and advances visual effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kb.f(I)I",
+      "originalName": "f",
+      "to": "getPendingShotCount",
+      "evidence": "Source-purpose review: Counts pending entries in the shot ring buffer, including wraparound.",
       "confidence": "reviewed"
     },
     {
@@ -5614,6 +5859,55 @@
       "originalName": "c",
       "to": "drawCentred",
       "evidence": "Source-purpose review: Draws text centred on the supplied x coordinate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(B)V",
+      "originalName": "a",
+      "to": "recomputeTilePathCosts",
+      "evidence": "Source-purpose review: Resets the cost array and expands cheaper routes across the tile map.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(BI)V",
+      "originalName": "a",
+      "to": "addPathOriginTile",
+      "evidence": "Source-purpose review: Adds an origin tile index to the set used to start path cost propagation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(IB)I",
+      "originalName": "a",
+      "to": "getTileTraversalCost",
+      "evidence": "Source-purpose review: Combines the base terrain cost with current occupancy and dynamic penalties.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(IIIII)[Lhj;",
+      "originalName": "a",
+      "to": "buildSolidNineSliceFrame",
+      "evidence": "Source-purpose review: Creates nine solid-color sprites for the frame slices.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(IIIZ)V",
+      "originalName": "a",
+      "to": "drawVisibleTileLayer",
+      "evidence": "Source-purpose review: Draws the requested terrain layer over the tile range visible in the viewport.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(IZI)Z",
+      "originalName": "a",
+      "to": "isTileRayBlocking",
+      "evidence": "Source-purpose review: Treats out-of-bounds coordinates and the blocking tile type as stopping a ray.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kd.a(Z)Ljc;",
+      "originalName": "a",
+      "to": "getDefaultTextWidgetRenderer",
+      "evidence": "Source-purpose review: Creates and caches the default text renderer on demand.",
       "confidence": "reviewed"
     },
     {
@@ -6261,6 +6555,62 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lb.a(BI)V",
+      "originalName": "a",
+      "to": "adjustAvailableResources",
+      "evidence": "Source-purpose review: Adjusts the resource total and its complementary integrity value.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lb.a(I)V",
+      "originalName": "a",
+      "to": "decayPlayerDisplayTimer",
+      "evidence": "Source-purpose review: Decrements the player’s timer while it remains above the given floor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lb.a(Z)V",
+      "originalName": "a",
+      "to": "exitFullscreen",
+      "evidence": "Source-purpose review: Disposes the fullscreen window, restores windowed sizing, and optionally returns canvas focus.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lb.a(ZI)V",
+      "originalName": "a",
+      "to": "applyPackedChatModeSettings",
+      "evidence": "Source-purpose review: Decodes and bounds three chat mode settings from the state byte.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lb.b(I)Z",
+      "originalName": "b",
+      "to": "hasConsistentResources",
+      "evidence": "Source-purpose review: Verifies the resource total against its stored complement.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lb.b(Z)I",
+      "originalName": "b",
+      "to": "getAvailableResources",
+      "evidence": "Source-purpose review: Returns the resource amount used by turret affordability checks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lb.c(I)V",
+      "originalName": "c",
+      "to": "handleAchievementServiceReply",
+      "evidence": "Source-purpose review: Decodes award data or acknowledges the pending achievement submission.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lb.c(Z)V",
+      "originalName": "c",
+      "to": "resetAvailableResources",
+      "evidence": "Source-purpose review: Resets the resource amount and its integrity value.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lc.i(I)V",
       "originalName": "i",
       "to": "releaseDeclaredStaticReferences",
@@ -6804,6 +7154,27 @@
       "originalName": "d",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 5 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish each target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 9beb94ae9d9666a00c86c6d99e5caef836d0b14f7f656fa4b98866e9bf9d44b5.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:me.a(B)V",
+      "originalName": "a",
+      "to": "tickParticle",
+      "evidence": "Source-purpose review: Moves the effect, increases its age, and marks effects expired by type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:me.a(IIB)V",
+      "originalName": "a",
+      "to": "drawParticle",
+      "evidence": "Source-purpose review: Projects and renders the particle using its effect type and age.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:me.a(Ljava/lang/String;B)Z",
+      "originalName": "a",
+      "to": "hasUniformCharacters",
+      "evidence": "Source-purpose review: Checks whether every character matches the first character.",
       "confidence": "reviewed"
     },
     {
@@ -7486,10 +7857,80 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nk.a(B)I",
+      "originalName": "a",
+      "to": "pollAccountDialogInput",
+      "evidence": "Source-purpose review: Polls the account dialog’s input and returns its pending action or state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.a(I)V",
+      "originalName": "a",
+      "to": "cancelCameraPanAndSnap",
+      "evidence": "Source-purpose review: Clears the active pan timer and snaps the camera position to a four-pixel step.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.a(III)Z",
+      "originalName": "a",
+      "to": "canPlaceTurretAtTile",
+      "evidence": "Source-purpose review: Requires the turret footprint and its border to fit on eligible tiles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.a(IZ)V",
+      "originalName": "a",
+      "to": "drawDefenceGame",
+      "evidence": "Source-purpose review: Draws the terrain, world entities, interface, and effects for the current run.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.a(Z)V",
+      "originalName": "a",
+      "to": "handleGameplayKey",
+      "evidence": "Source-purpose review: Dispatches queued keyboard input while the game view is active.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.b(B)I",
+      "originalName": "b",
+      "to": "getWaveMusicGroup",
+      "evidence": "Source-purpose review: Chooses a track group using the wave range and upcoming boss type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.b(I)V",
+      "originalName": "b",
+      "to": "playWaveMusic",
+      "evidence": "Source-purpose review: Starts the track for the current wave group and updates the transition threshold.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.b(III)Z",
+      "originalName": "b",
+      "to": "canFitTurretBorder",
+      "evidence": "Source-purpose review: Checks that the footprint and its surrounding tiles stay within the map and clear of other turrets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.b(IZ)V",
+      "originalName": "b",
+      "to": "tickDefenceGameView",
+      "evidence": "Source-purpose review: Processes gameplay input and advances the simulation and visual effects.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nk.c(B)V",
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish each target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 bb4badb912b6dc4306db73ba3443756dc4fa8cb42d8a291af6f4e3128ef70e36.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.c(I)V",
+      "originalName": "c",
+      "to": "queueRunHighscore",
+      "evidence": "Source-purpose review: Creates the score submission for a completed run and its current level.",
       "confidence": "reviewed"
     },
     {
@@ -7763,6 +8204,27 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pd.a(IBI)V",
+      "originalName": "a",
+      "to": "drawEnemyOrb",
+      "evidence": "Source-purpose review: Draws the enemy sprite and visual effects at its projected world position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pd.c(I)V",
+      "originalName": "c",
+      "to": "tickEnemyOrb",
+      "evidence": "Source-purpose review: Advances the enemy’s movement and active effect timers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pd.d(I)V",
+      "originalName": "d",
+      "to": "advanceOrbAnimation",
+      "evidence": "Source-purpose review: Advances the orb animation frame and phase counters.",
       "confidence": "reviewed"
     },
     {
@@ -11037,7 +11499,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-orbdefence-rules.mjs": "7265f3a9f5e13a3fed5621337395faa83930486229ce2e8682b070f11e4f498e",
-      "orbdefence-names.json": "ee5aeaa7dd66f89c8a63718de5598e6b0ecac0be1abef6b82538d05e483838ca",
+      "orbdefence-names.json": "710539f0d4eeb2ef044e536d9dc3849314a30e0d77a58d1f118f52dbf813a985",
       "reproduce-orbdefence.mjs": "24edd3e6decd14f7af15c46ba33901279428686ce88376fa1945d21ab4b43608",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "game-export.mjs": "1878ebe8e0a08f4571439a303871ce38714994ea4cef817184aafb0ce78894c7",
