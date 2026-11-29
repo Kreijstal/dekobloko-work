@@ -769,6 +769,26 @@
       "wl",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "je",
+      "MineTile",
+      "Stores the flags and contents of one mine tile and allocates the shared mine grid."
+    ],
+    [
+      "gf",
+      "MineEntity",
+      "Represents a movable and drawable object in the mine, including gems, debris, and creatures."
+    ],
+    [
+      "bf",
+      "MineEditorTools",
+      "Owns the mine editor tool set, highlights the tile under the cursor, and applies edits to it."
+    ],
+    [
+      "q",
+      "MineGridAndClientState",
+      "Stores the active tile grid and initializes the shared applet client components."
     ]
   ],
   "methods": [
@@ -9941,6 +9961,209 @@
       "(BII)I",
       "positiveModulo",
       "Source-purpose review: Computes a nonnegative remainder with the branch’s sign adjustment."
+    ],
+    [
+      "MinerDisturbance",
+      "i",
+      "(B)Z",
+      "loadSupervolcanoAssets",
+      "Source-purpose review: Loads the Supervolcano artwork and reports when its staged load is complete."
+    ],
+    [
+      "MinerDisturbance",
+      "f",
+      "(B)V",
+      "updateMineGame",
+      "Source-purpose review: Advances the game counters, checks the active mode and runs the mine simulation."
+    ],
+    [
+      "MinerDisturbance",
+      "t",
+      "(I)V",
+      "drawMineScene",
+      "Source-purpose review: Draws the mine background, visible tiles and world objects into the game raster."
+    ],
+    [
+      "MinerDisturbance",
+      "j",
+      "(B)V",
+      "openGameResourceArchives",
+      "Source-purpose review: Opens the asset archives and loads the shared interface text."
+    ],
+    [
+      "MinerDisturbance",
+      "u",
+      "(I)V",
+      "tickMineSimulation",
+      "Source-purpose review: Advances the mining simulation, processes world entities and keeps the camera within the mine."
+    ],
+    [
+      "MinerDisturbance",
+      "k",
+      "(B)V",
+      "initializeMineEditorTools",
+      "Source-purpose review: Creates the development editor tools and registers their input handlers."
+    ],
+    [
+      "MinerDisturbance",
+      "x",
+      "(I)V",
+      "loadCommonMineAssets",
+      "Source-purpose review: Loads shared fonts, character animations, and mine interface artwork."
+    ],
+    [
+      "MinerDisturbance",
+      "w",
+      "(I)V",
+      "applyHorizontalMinerMovement",
+      "Source-purpose review: Applies the miner’s horizontal velocity and responds to neighboring solid tiles."
+    ],
+    [
+      "MinerDisturbance",
+      "a",
+      "(II)V",
+      "submitMineHighscore",
+      "Source-purpose review: Submits a positive score to the board for the current mine mode and invalidates the cached rows."
+    ],
+    [
+      "MinerDisturbance",
+      "r",
+      "(I)Z",
+      "loadVolcanoAssets",
+      "Source-purpose review: Loads the Volcano tile sprites, gemstones, and rankings artwork in stages."
+    ],
+    [
+      "MinerDisturbance",
+      "a",
+      "(ZB)V",
+      "finishLoadingMineGame",
+      "Source-purpose review: Waits for the required archives, loads the score tables, and initializes the first mine."
+    ],
+    [
+      "MinerDisturbance",
+      "h",
+      "(B)V",
+      "resetMineRun",
+      "Source-purpose review: Resets the active mode, counters, mine grid, entity slots and starting location."
+    ],
+    [
+      "bf",
+      "e",
+      "(I)[Luj;",
+      "getEditorInputTools",
+      "Source-purpose review: Returns the registered collection of editor input tools."
+    ],
+    [
+      "bf",
+      "b",
+      "(I)V",
+      "drawEditorTileCursor",
+      "Source-purpose review: Draws corner marks around the mine tile under the editor pointer."
+    ],
+    [
+      "bf",
+      "d",
+      "(I)V",
+      "applyEditorToolToTile",
+      "Source-purpose review: Applies the active editor tool to the grid tile under the cursor."
+    ],
+    [
+      "gf",
+      "b",
+      "(Z)V",
+      "drawEntityGlow",
+      "Source-purpose review: Draws a layered glow offset by distance and local illumination."
+    ],
+    [
+      "gf",
+      "c",
+      "(I)V",
+      "drawEntityThroughVisibleSubtiles",
+      "Source-purpose review: Clips the selected creature sprite to the visible portions of its tile neighborhood."
+    ],
+    [
+      "gf",
+      "b",
+      "(I)V",
+      "drawEntitySprite",
+      "Source-purpose review: Chooses and draws the world object sprite for the current kind and animation state."
+    ],
+    [
+      "gf",
+      "a",
+      "(Z)Z",
+      "usesGlowRenderPass",
+      "Source-purpose review: Identifies the entity kinds drawn in the separate glow pass."
+    ],
+    [
+      "gf",
+      "a",
+      "(B)Z",
+      "isGemstone",
+      "Source-purpose review: Identifies the collectible kinds whose sprites come from the gemstone sheet."
+    ],
+    [
+      "gf",
+      "d",
+      "(Z)Lgf;",
+      "tickMineEntity",
+      "Source-purpose review: Updates the object and returns the entity that should occupy its slot after the tick."
+    ],
+    [
+      "je",
+      "f",
+      "()V",
+      "resetMineGenerationState",
+      "Source-purpose review: Resets the generation limits and initializes the per-run random threshold."
+    ],
+    [
+      "je",
+      "e",
+      "()Lea;",
+      "getHiddenRelicSprite",
+      "Source-purpose review: Selects the hidden relic artwork for the generated mine."
+    ],
+    [
+      "je",
+      "i",
+      "()[[Lje;",
+      "generateInitialMineGrid",
+      "Source-purpose review: Allocates the mine and collision grids, generates initial sections and carves the starting area."
+    ],
+    [
+      "je",
+      "h",
+      "()V",
+      "resetTileForGeneration",
+      "Source-purpose review: Restores the tile defaults used before filling a new section."
+    ],
+    [
+      "je",
+      "g",
+      "()Z",
+      "isSolidTile",
+      "Source-purpose review: Tests the two flags that make the tile solid for adjacent entities and miner movement."
+    ],
+    [
+      "jf",
+      "b",
+      "(B)I",
+      "findFreeMineEntitySlot",
+      "Source-purpose review: Scans the mine entity pool for an unused slot."
+    ],
+    [
+      "q",
+      "a",
+      "(I)V",
+      "clearMineGridReferences",
+      "Source-purpose review: Releases the active grid and the shared validation text."
+    ],
+    [
+      "q",
+      "a",
+      "(ILvf;ILjava/lang/String;IIIII)V",
+      "initializeAppletClientComponents",
+      "Source-purpose review: Stores the applet configuration and constructs the shared resource and login components."
     ]
   ],
   "fields": [
