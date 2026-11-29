@@ -804,6 +804,41 @@
       "vf",
       "WordTileAnimation",
       "Stores the matched letters and interpolates their displayed coordinates and rotation during animation."
+    ],
+    [
+      "mk",
+      "TileFallConstraint",
+      "Links the supporting component to the component above it and stores the distance between them."
+    ],
+    [
+      "of",
+      "TileDropGraphBuilder",
+      "Builds the list of connected board components and connects components above one another with fall constraints."
+    ],
+    [
+      "sa",
+      "ArchiveLoadStep",
+      "Holds an archive, optional numeric or named group, and the status strings for a loading step."
+    ],
+    [
+      "td",
+      "ArchiveLoadingProgress",
+      "Tracks the archive loading steps and updates progress and status while waiting for required groups."
+    ],
+    [
+      "hb",
+      "NamedFontLoader",
+      "Resolves font names in the resource archive and delegates construction of binary or coverage bitmap fonts."
+    ],
+    [
+      "ul",
+      "RasterState",
+      "Stores the pixel array and raster dimensions, clipping limits and related raster bounds so the prior target can be restored."
+    ],
+    [
+      "gd",
+      "FloatingScoreLabel",
+      "Stores the awarded points as text, draws the label at its position and removes it when it rises out of view."
     ]
   ],
   "methods": [
@@ -10151,6 +10186,202 @@
       "(Lkd;ILkd;)V",
       "insertNodeBefore",
       "Source-purpose review: Unlinks the supplied node and inserts it directly before the target node."
+    ],
+    [
+      "mk",
+      "a",
+      "(I)V",
+      "finishOfflineStartup",
+      "Source-purpose review: Checks that offline mode is active, marks its startup as ready and resets the applet state."
+    ],
+    [
+      "of",
+      "a",
+      "([[CILij;)Lng;",
+      "buildTileFallConstraintGraph",
+      "Source-purpose review: Scans occupied cells, merges adjacent components and connects each component to its support below."
+    ],
+    [
+      "sa",
+      "a",
+      "(ILng;)[Lij;",
+      "initializeTileDropHeap",
+      "Source-purpose review: Assigns heap indices, redirects edges to surviving components and keeps the shortest edge for each pair."
+    ],
+    [
+      "sa",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the cached static strings and cache file handle owner."
+    ],
+    [
+      "sa",
+      "a",
+      "(BLjava/lang/String;)V",
+      "setLoginIdentifier",
+      "Source-purpose review: Sets the optional user-supplied identifier included by the login packet writer."
+    ],
+    [
+      "td",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lsh;I)[Ldb;",
+      "loadRgbSpriteFramesByName",
+      "Source-purpose review: Resolves a named archive group and file and loads the decoded RGB frames."
+    ],
+    [
+      "td",
+      "a",
+      "([IZ)Z",
+      "pollIncomingGamePacket",
+      "Source-purpose review: Reads the next ciphered opcode and payload when ready, or delivers a queued packet once its scheduled time arrives."
+    ],
+    [
+      "td",
+      "a",
+      "(I[II[BI)V",
+      "groupBucketedFacesByPriority",
+      "Source-purpose review: Reads faces from each depth bucket and appends them to the output slice for their priority."
+    ],
+    [
+      "td",
+      "a",
+      "(BLsa;I)V",
+      "updateDisplayedLoadProgress",
+      "Source-purpose review: Combines the current step progress with completed steps and formats its status text."
+    ],
+    [
+      "td",
+      "a",
+      "(I)Z",
+      "pollArchiveLoadSteps",
+      "Source-purpose review: Requests the required index and groups for each step and returns false while any step is incomplete."
+    ],
+    [
+      "hb",
+      "a",
+      "(Lsh;ILjava/lang/String;Ljava/lang/String;Lsh;)Lcd;",
+      "loadBinaryBitmapFontByName",
+      "Source-purpose review: Resolves named glyph resources and loads the font with binary glyph coverage."
+    ],
+    [
+      "hb",
+      "a",
+      "(IZ)V",
+      "processAccountDialogInput",
+      "Source-purpose review: Dispatches to the account dialog input poll from the game loop, ignoring its returned status."
+    ],
+    [
+      "hb",
+      "a",
+      "(Lsh;Ljava/lang/String;Ljava/lang/String;Lsh;I)Lmj;",
+      "loadCoverageBitmapFontByName",
+      "Source-purpose review: Resolves glyph resource identifiers and builds the bitmap font with glyph coverage values."
+    ],
+    [
+      "ul",
+      "a",
+      "(IIII[IIIIIIIIIIIII)V",
+      "rasterizeHalfBlendedRgbTriangle",
+      "Source-purpose review: Clips a triangle and interpolates vertex colors to draw half-blended RGB scanlines."
+    ],
+    [
+      "ul",
+      "a",
+      "(Lnc;Lsj;II)I",
+      "findSubmittedScoreRow",
+      "Source-purpose review: Finds the row in the selected high-score table whose values match the local score submission."
+    ],
+    [
+      "ul",
+      "a",
+      "([IIIIIIII)V",
+      "captureRasterState",
+      "Source-purpose review: Stores the backing pixel array and the supplied dimensions and clipping values."
+    ],
+    [
+      "ul",
+      "a",
+      "(Lsh;Lsh;Lsh;B)V",
+      "loadCommonInterfaceAssets",
+      "Source-purpose review: Loads the common interface frames, controls, fonts and palette variants from the supplied archives."
+    ],
+    [
+      "gd",
+      "c",
+      "(B)V",
+      "raiseAndExpireScoreLabel",
+      "Source-purpose review: Moves the score label upward by one pixel and unlinks it once it has passed the height limit."
+    ],
+    [
+      "gd",
+      "a",
+      "(B)V",
+      "drawScoreLabel",
+      "Source-purpose review: Draws the points centered at the label coordinates using the score font."
+    ],
+    [
+      "gd",
+      "d",
+      "(B)Z",
+      "pollMasterArchiveIndex",
+      "Source-purpose review: Polls the resource service until its master archive index is available."
+    ],
+    [
+      "vi",
+      "a",
+      "(B)V",
+      "setAccountDialogDismissedStatus",
+      "Source-purpose review: Sets the account dialog result consumed by the input poll when the dialog is dismissed."
+    ],
+    [
+      "vi",
+      "b",
+      "(I)[Ldb;",
+      "buildDecodedRgbSpriteFrames",
+      "Source-purpose review: Expands the decoded palette indices into RGB pixels and builds the sprite frames."
+    ],
+    [
+      "vi",
+      "a",
+      "(ILvb;I)V",
+      "writeRequestPacketWithChecksum",
+      "Source-purpose review: Writes the supplied request record into the outgoing packet buffer with its checksum and length."
+    ],
+    [
+      "vi",
+      "a",
+      "([BB)Lcd;",
+      "buildDecodedBinaryBitmapFont",
+      "Source-purpose review: Combines font metrics with decoded glyph data and releases the decoding buffers afterward."
+    ],
+    [
+      "vk",
+      "a",
+      "([[CI[[I)V",
+      "calculateAndApplyTileDropOffsets",
+      "Source-purpose review: Uses the heap to propagate minimum fall distances and applies their offsets to the board."
+    ],
+    [
+      "vk",
+      "a",
+      "(Lsh;ILhk;I)V",
+      "prepareStartupLogoAnimation",
+      "Source-purpose review: Loads logo assets and sets the animation clock offset and glow before playback."
+    ],
+    [
+      "vk",
+      "a",
+      "(B)V",
+      "handleLoginCapabilityReset",
+      "Source-purpose review: Clears the flag set from the login response and consumes the byte accompanying the server notification."
+    ],
+    [
+      "vk",
+      "a",
+      "(I)V",
+      "clearIteratorSupportString",
+      "Source-purpose review: Releases the static string retained by the iterator class."
     ]
   ],
   "fields": [

@@ -563,6 +563,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:gd",
+      "originalName": "gd",
+      "to": "FloatingScoreLabel",
+      "evidence": "Stores the awarded points as text, draws the label at its position and removes it when it rises out of view.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ge",
       "originalName": "ge",
       "to": "BufferedSocket",
@@ -616,6 +623,13 @@
       "originalName": "ha",
       "to": "FallingLetterPiece",
       "evidence": "Stores the four letters and the active orientation and coordinates of a falling piece.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:hb",
+      "originalName": "hb",
+      "to": "NamedFontLoader",
+      "evidence": "Resolves font names in the resource archive and delegates construction of binary or coverage bitmap fonts.",
       "confidence": "reviewed"
     },
     {
@@ -983,6 +997,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:mk",
+      "originalName": "mk",
+      "to": "TileFallConstraint",
+      "evidence": "Links the supporting component to the component above it and stores the distance between them.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ml",
       "originalName": "ml",
       "to": "WidgetFocusListener",
@@ -1071,6 +1092,13 @@
       "originalName": "od",
       "to": "Win32CursorManager",
       "evidence": "Source-purpose review: final Win32 cursor manager extends com.ms.dll.Callback;owns five private fields,including two volatile window/procedure ints and one volatile visibility boolean. Package-visible no-argument constructor starts visibility true;synchronized final callback routes existing window messages through bound User32 cursor/window-procedure operations. Complete class and all helper/callback/constructor bodies reviewed across23games,plus all53incoming helper contexts and50class reference contexts. Preserve native-facing callback name/signature,volatile fields,Root.alloc lifetime,monitor regions,window procedure chain,full primitive domains,guards/recursion/partial writes and call/exception order. No native implementation repairs or callback leaf renames.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:of",
+      "originalName": "of",
+      "to": "TileDropGraphBuilder",
+      "evidence": "Builds the list of connected board components and connects components above one another with fall constraints.",
       "confidence": "reviewed"
     },
     {
@@ -1270,6 +1298,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:sa",
+      "originalName": "sa",
+      "to": "ArchiveLoadStep",
+      "evidence": "Holds an archive, optional numeric or named group, and the status strings for a loading step.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:sd",
       "originalName": "sd",
       "to": "VorbisSample",
@@ -1323,6 +1358,13 @@
       "originalName": "tb",
       "to": "FrameTimer",
       "evidence": "FrameTimer source-purpose review: abstract timer contract or concrete System.nanoTime timestamps/sample buffer;all instance operations,typed factories and selected method callers reviewed;preserve existing behavior and full primitive parameter domains.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:td",
+      "originalName": "td",
+      "to": "ArchiveLoadingProgress",
+      "evidence": "Tracks the archive loading steps and updates progress and status while waiting for required groups.",
       "confidence": "reviewed"
     },
     {
@@ -1414,6 +1456,13 @@
       "originalName": "uk",
       "to": "ProgressDialog",
       "evidence": "Displays a progress indicator and can switch the indicator to an error state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ul",
+      "originalName": "ul",
+      "to": "RasterState",
+      "evidence": "Stores the pixel array and raster dimensions, clipping limits and related raster bounds so the prior target can be restored.",
       "confidence": "reviewed"
     },
     {
@@ -4357,6 +4406,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gd.a(B)V",
+      "originalName": "a",
+      "to": "drawScoreLabel",
+      "evidence": "Source-purpose review: Draws the points centered at the label coordinates using the score font.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gd.c(B)V",
+      "originalName": "c",
+      "to": "raiseAndExpireScoreLabel",
+      "evidence": "Source-purpose review: Moves the score label upward by one pixel and unlinks it once it has passed the height limit.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gd.d(B)Z",
+      "originalName": "d",
+      "to": "pollMasterArchiveIndex",
+      "evidence": "Source-purpose review: Polls the resource service until its master archive index is available.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gd.e(B)V",
       "originalName": "e",
       "to": "clearStaticReferences",
@@ -4711,6 +4781,27 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 1 null writes to 1 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish each target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 6eece8a29c257f7e2311bc6d79feb4ddeb444eb419d977e336b5e85d0f6a8b80.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hb.a(IZ)V",
+      "originalName": "a",
+      "to": "processAccountDialogInput",
+      "evidence": "Source-purpose review: Dispatches to the account dialog input poll from the game loop, ignoring its returned status.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hb.a(Lsh;ILjava/lang/String;Ljava/lang/String;Lsh;)Lcd;",
+      "originalName": "a",
+      "to": "loadBinaryBitmapFontByName",
+      "evidence": "Source-purpose review: Resolves named glyph resources and loads the font with binary glyph coverage.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hb.a(Lsh;Ljava/lang/String;Ljava/lang/String;Lsh;I)Lmj;",
+      "originalName": "a",
+      "to": "loadCoverageBitmapFontByName",
+      "evidence": "Source-purpose review: Resolves glyph resource identifiers and builds the bitmap font with glyph coverage values.",
       "confidence": "reviewed"
     },
     {
@@ -7101,6 +7192,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mk.a(I)V",
+      "originalName": "a",
+      "to": "finishOfflineStartup",
+      "evidence": "Source-purpose review: Checks that offline mode is active, marks its startup as ready and resets the applet state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ml.a(ZZLw;)V",
       "originalName": "a",
       "to": "onWidgetFocusChanged",
@@ -7784,6 +7882,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish each target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 41cb4b0732c7699b4c7cb06938e97470a7170492ac57c1f3f2c74071c2894902.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:of.a([[CILij;)Lng;",
+      "originalName": "a",
+      "to": "buildTileFallConstraintGraph",
+      "evidence": "Source-purpose review: Scans occupied cells, merges adjacent components and connects each component to its support below.",
       "confidence": "reviewed"
     },
     {
@@ -9026,6 +9131,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sa.a(BLjava/lang/String;)V",
+      "originalName": "a",
+      "to": "setLoginIdentifier",
+      "evidence": "Source-purpose review: Sets the optional user-supplied identifier included by the login packet writer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sa.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the cached static strings and cache file handle owner.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sa.a(ILng;)[Lij;",
+      "originalName": "a",
+      "to": "initializeTileDropHeap",
+      "evidence": "Source-purpose review: Assigns heap indices, redirects edges to surviving components and keeps the shortest edge for each pair.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sb.b(I)V",
       "originalName": "b",
       "to": "resetStaticState",
@@ -9691,6 +9817,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:td.a(BLsa;I)V",
+      "originalName": "a",
+      "to": "updateDisplayedLoadProgress",
+      "evidence": "Source-purpose review: Combines the current step progress with completed steps and formats its status text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:td.a(I)Z",
+      "originalName": "a",
+      "to": "pollArchiveLoadSteps",
+      "evidence": "Source-purpose review: Requests the required index and groups for each step and returns false while any step is incomplete.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:td.a(I[II[BI)V",
+      "originalName": "a",
+      "to": "groupBucketedFacesByPriority",
+      "evidence": "Source-purpose review: Reads faces from each depth bucket and appends them to the output slice for their priority.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:td.a(Ljava/lang/String;Ljava/lang/String;Lsh;I)[Ldb;",
+      "originalName": "a",
+      "to": "loadRgbSpriteFramesByName",
+      "evidence": "Source-purpose review: Resolves a named archive group and file and loads the decoded RGB frames.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:td.a([IZ)Z",
+      "originalName": "a",
+      "to": "pollIncomingGamePacket",
+      "evidence": "Source-purpose review: Reads the next ciphered opcode and payload when ready, or delivers a queued packet once its scheduled time arrives.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:td.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -10321,10 +10482,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ul.a(IIII[IIIIIIIIIIIII)V",
+      "originalName": "a",
+      "to": "rasterizeHalfBlendedRgbTriangle",
+      "evidence": "Source-purpose review: Clips a triangle and interpolates vertex colors to draw half-blended RGB scanlines.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ul.a(Ljava/lang/String;I)Z",
       "originalName": "a",
       "to": "openHttpUrlOnWindows",
       "evidence": "Source-purpose review: Opens an HTTP or HTTPS URL through the Windows launcher after checking its character set.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ul.a(Lnc;Lsj;II)I",
+      "originalName": "a",
+      "to": "findSubmittedScoreRow",
+      "evidence": "Source-purpose review: Finds the row in the selected high-score table whose values match the local score submission.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ul.a(Lsh;Lsh;Lsh;B)V",
+      "originalName": "a",
+      "to": "loadCommonInterfaceAssets",
+      "evidence": "Source-purpose review: Loads the common interface frames, controls, fonts and palette variants from the supplied archives.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ul.a([IIIIIIII)V",
+      "originalName": "a",
+      "to": "captureRasterState",
+      "evidence": "Source-purpose review: Stores the backing pixel array and the supplied dimensions and clipping values.",
       "confidence": "reviewed"
     },
     {
@@ -10531,10 +10720,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vi.a(B)V",
+      "originalName": "a",
+      "to": "setAccountDialogDismissedStatus",
+      "evidence": "Source-purpose review: Sets the account dialog result consumed by the input poll when the dialog is dismissed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vi.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vi.a(ILvb;I)V",
+      "originalName": "a",
+      "to": "writeRequestPacketWithChecksum",
+      "evidence": "Source-purpose review: Writes the supplied request record into the outgoing packet buffer with its checksum and length.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vi.a([BB)Lcd;",
+      "originalName": "a",
+      "to": "buildDecodedBinaryBitmapFont",
+      "evidence": "Source-purpose review: Combines font metrics with decoded glyph data and releases the decoding buffers afterward.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vi.b(I)[Ldb;",
+      "originalName": "b",
+      "to": "buildDecodedRgbSpriteFrames",
+      "evidence": "Source-purpose review: Expands the decoded palette indices into RGB pixels and builds the sprite frames.",
       "confidence": "reviewed"
     },
     {
@@ -10573,10 +10790,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vk.a(B)V",
+      "originalName": "a",
+      "to": "handleLoginCapabilityReset",
+      "evidence": "Source-purpose review: Clears the flag set from the login response and consumes the byte accompanying the server notification.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vk.a(I)V",
+      "originalName": "a",
+      "to": "clearIteratorSupportString",
+      "evidence": "Source-purpose review: Releases the static string retained by the iterator class.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vk.a(ILth;I[B)[B",
       "originalName": "a",
       "to": "readPackedByteArray",
       "evidence": "Source-purpose review: Reads the packed value width and base and reconstructs each byte from the encoded delta.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vk.a(Lsh;ILhk;I)V",
+      "originalName": "a",
+      "to": "prepareStartupLogoAnimation",
+      "evidence": "Source-purpose review: Loads logo assets and sets the animation clock offset and glow before playback.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vk.a([[CI[[I)V",
+      "originalName": "a",
+      "to": "calculateAndApplyTileDropOffsets",
+      "evidence": "Source-purpose review: Uses the heap to propagate minimum fall distances and applies their offsets to the board.",
       "confidence": "reviewed"
     },
     {
@@ -11191,7 +11436,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-lexicominos-rules.mjs": "407068f51801d5f59706f9b1a51b92d3ce7dda65d765eac9640c3e370f3b044d",
-      "lexicominos-names.json": "cc01780c3ca71f3ae197220404344566556e40950c9b3b24b939eb332b4c1a56",
+      "lexicominos-names.json": "0981e99b63542f10df03cabeb249b494ed75751841e22a5ccbc142aa83f7d6c3",
       "reproduce-lexicominos.mjs": "e1c24466083fff6a218772ecf30ba63a0a8990b92c02a2782bc76177b5238062",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
