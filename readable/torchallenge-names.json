@@ -1149,6 +1149,131 @@
       "gh",
       "ReflectionCheckRequest",
       "Carries a batch of reflection checks and their per-entry arguments and results."
+    ],
+    [
+      "a",
+      "LoginAndHighscoreState",
+      "Selects the current login password and holds the Highscores menu label."
+    ],
+    [
+      "ah",
+      "TowerProjectionSetup",
+      "Rebuilds the tower renderer and ensures its projection tables and sprite cache are ready."
+    ],
+    [
+      "ai",
+      "HuffmanAndNoticeSupport",
+      "Keeps the game Huffman decoder and shared notice layout state."
+    ],
+    [
+      "am",
+      "LoginCredentialKind",
+      "Represents the kind of credentials supplied to the common login flow."
+    ],
+    [
+      "cg",
+      "TowerAndMenuAssets",
+      "Keeps cropped tower strips, preview artwork and menu sound effects."
+    ],
+    [
+      "cj",
+      "LevelSelectionAndSoundState",
+      "Finds the highest available tower selection and holds the shared level sounds."
+    ],
+    [
+      "fk",
+      "TextFieldFrameRenderer",
+      "Paints the gradient and border before delegating to the common text field renderer."
+    ],
+    [
+      "hf",
+      "AchievementAndSavedProgressSupport",
+      "Keeps saved progress bytes and manages the achievement popup queue."
+    ],
+    [
+      "ij",
+      "PasswordFieldRenderer",
+      "Displays an asterisk for each character while using the shared text field frame."
+    ],
+    [
+      "ik",
+      "GameOverlayController",
+      "Opens the initial overlay and processes menu and overlay input."
+    ],
+    [
+      "jh",
+      "SavedProgressAndConnectionStatus",
+      "Checks and holds saved-progress readiness and the text for a connection failure."
+    ],
+    [
+      "ki",
+      "NoticeTextAndSoundState",
+      "Keeps the active positional sound and measures notice lines with the appropriate font."
+    ],
+    [
+      "le",
+      "BenefitsAndLoginState",
+      "Keeps the benefits navigation arrow and an intermediate login connection state."
+    ],
+    [
+      "mh",
+      "AssetAndAccountSupport",
+      "Loads named sprite assets and also holds account text validation routines."
+    ],
+    [
+      "nk",
+      "FrameTimingAndBossAssets",
+      "Stores the frame timing ring index, desktop window and third boss attack sprites."
+    ],
+    [
+      "oj",
+      "LocalizedClientText",
+      "Dispatches localized text records to the client and constructs the shared exception wrapper."
+    ],
+    [
+      "pf",
+      "BenefitsAndVictoryAssets",
+      "Keeps victory artwork and maps pointer positions to the benefits panel controls."
+    ],
+    [
+      "pl",
+      "EmailAndAppletSupport",
+      "Validates email addresses and handles clearing the saved applet session."
+    ],
+    [
+      "tj",
+      "BenefitsButtonHighlight",
+      "Paints the rotating highlight over the membership benefits button sprite."
+    ],
+    [
+      "ua",
+      "TextLayoutAndKeySprites",
+      "Computes justified text positions and keeps the keyboard hint sprites."
+    ],
+    [
+      "ub",
+      "BenefitsAndTileCollisionState",
+      "Holds the highlighted benefits sprite and the helper that checks nearby tile boundaries."
+    ],
+    [
+      "vc",
+      "ChecksumAndOverlayState",
+      "Keeps checksum state and exposes whether the game overlay is active."
+    ],
+    [
+      "vi",
+      "EmailValidationError",
+      "Represents a validation error returned when an email domain label fails its checks."
+    ],
+    [
+      "vk",
+      "RosterEntryAndVolumeSupport",
+      "Carries a player roster entry and updates the shared sound volume."
+    ],
+    [
+      "wf",
+      "NoticeAndArchiveSupport",
+      "Holds wrapped notice lines, the resource archive factory and the seal artwork."
     ]
   ],
   "methods": [
@@ -14479,6 +14604,433 @@
       "(IZZLt;Z)V",
       "writeGameLoginHandshake",
       "Source-purpose review: Serializes the game login handshake through the shared login buffer."
+    ],
+    [
+      "a",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getActiveLoginPassword",
+      "Source-purpose review: Returns the registration password while registering and the normal login password otherwise."
+    ],
+    [
+      "ah",
+      "b",
+      "(II)V",
+      "initializeTowerProjection",
+      "Source-purpose review: Builds the tower renderer, initializes its trigonometry tables and rebuilds its cached sprites."
+    ],
+    [
+      "ai",
+      "b",
+      "(I)V",
+      "clearCroppedTowerSpriteCache",
+      "Source-purpose review: Clears each cached sprite buffer and drops its enclosing array."
+    ],
+    [
+      "bd",
+      "a",
+      "(II)V",
+      "decodePackedVisibilityModes",
+      "Source-purpose review: Extracts three two-bit modes and clamps each to its highest supported value."
+    ],
+    [
+      "bd",
+      "d",
+      "(I)V",
+      "stopMusicTrack",
+      "Source-purpose review: Clears the active track through the music switcher."
+    ],
+    [
+      "bg",
+      "a",
+      "(IBLuj;Luf;)V",
+      "readAndQueueReflectionCheckRequest",
+      "Source-purpose review: Decodes a reflection request and queues the entries for the existing check handler."
+    ],
+    [
+      "ch",
+      "a",
+      "(IIIIZI[Lka;)V",
+      "drawNineSliceFrameWithOpacity",
+      "Source-purpose review: Draws the edge and corner frame sprites with the supplied opacity."
+    ],
+    [
+      "cj",
+      "a",
+      "(I)I",
+      "getHighestAvailableTower",
+      "Source-purpose review: Finds the highest selectable tower for the current character."
+    ],
+    [
+      "da",
+      "a",
+      "(IIIIII[I)V",
+      "defineMenuPageLayout",
+      "Source-purpose review: Stores the geometry and item index array for a menu page."
+    ],
+    [
+      "dh",
+      "a",
+      "(II)I",
+      "roundUpToEightByteBoundary",
+      "Source-purpose review: Rounds the supplied byte count up to the next eight-byte boundary when needed."
+    ],
+    [
+      "dj",
+      "f",
+      "(B)V",
+      "returnFromOfflinePlayToAccountPrompt",
+      "Source-purpose review: Switches out of offline play and reopens the login dialog with its account prompt enabled."
+    ],
+    [
+      "ed",
+      "a",
+      "(BI)V",
+      "tickLevelEntitiesAndAudio",
+      "Source-purpose review: Advances simulation entities, transient effects and the level audio loops."
+    ],
+    [
+      "ef",
+      "a",
+      "(ILh;BI)V",
+      "configureNoticePanelFrame",
+      "Source-purpose review: Stores the shared notice frame and its geometry."
+    ],
+    [
+      "eh",
+      "b",
+      "(B)V",
+      "initializeBenefitsPanelState",
+      "Source-purpose review: Creates the shared state used by the membership benefits panel."
+    ],
+    [
+      "ei",
+      "a",
+      "(BII)V",
+      "playRateLimitedTowerSound",
+      "Source-purpose review: Plays the requested sound when its shared cooldown slot allows it."
+    ],
+    [
+      "ei",
+      "a",
+      "(BLjava/lang/CharSequence;)Z",
+      "isDecimalInteger",
+      "Source-purpose review: Checks whether the text can be parsed as a base-ten integer."
+    ],
+    [
+      "gf",
+      "a",
+      "(IB)I",
+      "countLowFiveBits",
+      "Source-purpose review: Counts the set bits in the low five-bit value used by progress checks."
+    ],
+    [
+      "gl",
+      "a",
+      "([BB)Lnf;",
+      "buildDecodedAlphaBitmapFont",
+      "Source-purpose review: Combines the decoded glyph arrays with font metrics and releases the decode buffers."
+    ],
+    [
+      "hb",
+      "a",
+      "(Lpa;I)V",
+      "writeReflectionCheckResults",
+      "Source-purpose review: Serializes results from the queued reflection check using the existing reply format."
+    ],
+    [
+      "hc",
+      "a",
+      "(Luf;B)V",
+      "writeClientRandomSeed",
+      "Source-purpose review: Reads the stored client seed and writes it to the login buffer."
+    ],
+    [
+      "hf",
+      "a",
+      "(I)Z",
+      "isGameSocketLoggedIn",
+      "Source-purpose review: Checks that the socket is open and the connection has reached the logged-in state."
+    ],
+    [
+      "hf",
+      "a",
+      "(I[BILpa;)[B",
+      "readPackedByteArray",
+      "Source-purpose review: Reads a byte array packed as small offsets from a shared base value."
+    ],
+    [
+      "il",
+      "a",
+      "(ZI)V",
+      "openConfiguredGameNoticeOverlay",
+      "Source-purpose review: Builds the frame if necessary and opens the game notice overlay with that frame."
+    ],
+    [
+      "il",
+      "a",
+      "(ILjava/awt/Canvas;)V",
+      "drawLoadingOverlayToCanvas",
+      "Source-purpose review: Draws the loading overlay and copies the raster to the supplied canvas."
+    ],
+    [
+      "jc",
+      "b",
+      "(III)V",
+      "playRateLimitedCharacterSound",
+      "Source-purpose review: Routes a character sound through its per-group cooldown."
+    ],
+    [
+      "jd",
+      "a",
+      "(B)V",
+      "drawStorySequenceFrame",
+      "Source-purpose review: Renders the current story scene and its timed image and text fades."
+    ],
+    [
+      "jf",
+      "m",
+      "(I)V",
+      "initializeFixedPointTangentTable",
+      "Source-purpose review: Builds the translation table for the first quadrant tangent values."
+    ],
+    [
+      "k",
+      "a",
+      "(I)V",
+      "showAccountRegistrationPanel",
+      "Source-purpose review: Creates the account registration panel and makes it active in the dialog host."
+    ],
+    [
+      "ki",
+      "a",
+      "(B)V",
+      "openOverlayMenuIfActive",
+      "Source-purpose review: Opens the overlay menu for the current game state if an overlay is active."
+    ],
+    [
+      "kl",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)Ljava/lang/String;",
+      "replaceLiteralText",
+      "Source-purpose review: Replaces occurrences of a literal substring with the supplied replacement."
+    ],
+    [
+      "ma",
+      "b",
+      "(Ljava/lang/String;B)Lvi;",
+      "validateEmailDomainLabel",
+      "Source-purpose review: Validates the length, hyphen placement and characters in an email domain label."
+    ],
+    [
+      "ma",
+      "e",
+      "(I)V",
+      "writePendingReflectionReplies",
+      "Source-purpose review: Writes ready reflection replies and patches the length of each packet."
+    ],
+    [
+      "mf",
+      "b",
+      "(I)V",
+      "initializeGameMenuPages",
+      "Source-purpose review: Defines the menu page layouts and creates the menu page objects."
+    ],
+    [
+      "n",
+      "g",
+      "(B)V",
+      "returnToLoginFormFromProgress",
+      "Source-purpose review: Replaces the login progress dialog with a login form containing the saved account name."
+    ],
+    [
+      "nh",
+      "g",
+      "(B)Z",
+      "canAdaptGameDisplaySize",
+      "Source-purpose review: Checks whether the configured game display can resize adaptively."
+    ],
+    [
+      "nh",
+      "a",
+      "(ZIII)Z",
+      "rankingEntryPrecedes",
+      "Source-purpose review: Compares ranking rows by their primary values and tie breakers."
+    ],
+    [
+      "nj",
+      "b",
+      "(I)V",
+      "settleCurrentDialogs",
+      "Source-purpose review: Snaps open dialogs to their current targets, freezes the progress display and clears the notice state."
+    ],
+    [
+      "ob",
+      "a",
+      "(III)V",
+      "recordProgressScoreDelta",
+      "Source-purpose review: Accumulates the score delta and queues a progress row during an ordinary run."
+    ],
+    [
+      "oi",
+      "a",
+      "(IIZI)V",
+      "configureNoticeTextColors",
+      "Source-purpose review: Stores the colors used by notice text and its selection state."
+    ],
+    [
+      "pf",
+      "a",
+      "(III)I",
+      "findBenefitsButtonAtPoint",
+      "Source-purpose review: Maps screen coordinates to a benefits button column or reports no hit."
+    ],
+    [
+      "qh",
+      "a",
+      "(IZ)V",
+      "prepareMenuBackground",
+      "Source-purpose review: Creates or reuses the menu raster and paints its background and border."
+    ],
+    [
+      "qk",
+      "a",
+      "(ZI)V",
+      "drawReconnectOverlay",
+      "Source-purpose review: Draws the reconnect dialogs over the startup background."
+    ],
+    [
+      "rb",
+      "a",
+      "(III)V",
+      "playRateLimitedUiSound",
+      "Source-purpose review: Plays a UI sound when the interface sound cooldown expires."
+    ],
+    [
+      "rb",
+      "a",
+      "(Llj;Ljava/lang/String;BLjava/lang/String;)Lge;",
+      "loadNamedIndexedSprite",
+      "Source-purpose review: Resolves the group and file names and loads the first indexed sprite."
+    ],
+    [
+      "rf",
+      "n",
+      "(I)V",
+      "resetNoticeDisplayState",
+      "Source-purpose review: Clears the current notice text, timing and selection."
+    ],
+    [
+      "rf",
+      "m",
+      "(I)V",
+      "drawFramedNotice",
+      "Source-purpose review: Draws the shared notice frame and then the notice contents."
+    ],
+    [
+      "sh",
+      "a",
+      "(IZ)V",
+      "initializeBenefitsSlideshow",
+      "Source-purpose review: Resets the slideshow timers and initializes the selected screenshot."
+    ],
+    [
+      "si",
+      "e",
+      "(B)V",
+      "buildGameNoticeFrameSprites",
+      "Source-purpose review: Draws the configured panel frame into a cache of sprites for the notice overlay."
+    ],
+    [
+      "si",
+      "a",
+      "(Z[Lka;II)V",
+      "drawNoticeWithFrameSprites",
+      "Source-purpose review: Sets the frame sprites and margins before drawing the framed notice."
+    ],
+    [
+      "t",
+      "a",
+      "(I)V",
+      "initializeGameMenuLabels",
+      "Source-purpose review: Populates the menu text table using the loaded localized labels."
+    ],
+    [
+      "ti",
+      "a",
+      "(Ljava/lang/String;I)V",
+      "handleCountryListResponse",
+      "Source-purpose review: Handles the completion callback used by the country-list request."
+    ],
+    [
+      "tj",
+      "a",
+      "(ZIII)V",
+      "drawBenefitsButtonWithHighlight",
+      "Source-purpose review: Draws the base button and moves a clipped white highlight along it when enabled."
+    ],
+    [
+      "ue",
+      "b",
+      "(B)V",
+      "buildMenuBorderSprites",
+      "Source-purpose review: Builds the menu border from corner artwork, gradients and cropped edge sprites."
+    ],
+    [
+      "uk",
+      "a",
+      "(IIIII[Lka;)V",
+      "drawTintedHorizontalThreeSlice",
+      "Source-purpose review: Tints the left and right pieces and repeats the center between them."
+    ],
+    [
+      "v",
+      "f",
+      "(B)Z",
+      "scheduleGameReconnect",
+      "Source-purpose review: Delegates reconnect scheduling to the shared reconnect state helper."
+    ],
+    [
+      "v",
+      "b",
+      "(IIIII)V",
+      "drawGradientTextFieldFrame",
+      "Source-purpose review: Draws the top and bottom rules and fills the text field with a gray vertical gradient."
+    ],
+    [
+      "vc",
+      "a",
+      "(I)Z",
+      "isGameOverlayActive",
+      "Source-purpose review: Returns whether the notice or account overlay is active."
+    ],
+    [
+      "vg",
+      "a",
+      "(IILka;IIIIII)V",
+      "drawClippedAdditiveOutline",
+      "Source-purpose review: Adds offset copies of the sprite inside the clip to create the moving highlight outline."
+    ],
+    [
+      "vk",
+      "a",
+      "(IB)V",
+      "setGameSoundVolume",
+      "Source-purpose review: Updates the shared volume and propagates it to live sound nodes."
+    ],
+    [
+      "w",
+      "c",
+      "(I)V",
+      "drawBenefitsScreenshotPreview",
+      "Source-purpose review: Draws the framed membership screenshot, blending to the next preview during a transition."
+    ],
+    [
+      "wb",
+      "a",
+      "(ZB)V",
+      "openLoginDialogForOfflineExit",
+      "Source-purpose review: Opens the common login dialog after exiting offline play."
     ]
   ],
   "fields": [
