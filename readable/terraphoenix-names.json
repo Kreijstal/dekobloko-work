@@ -814,6 +814,36 @@
       "ec",
       "TextValidationResult",
       "Pairs a submitted string with flags indicating whether validation completed and whether it passed."
+    ],
+    [
+      "cm",
+      "LoginMethodCode",
+      "Wraps the method ID written by the game login handshake."
+    ],
+    [
+      "ba",
+      "HighscorePlayerEntry",
+      "Holds the player and optional display names used to assemble the highscore result rows."
+    ],
+    [
+      "eg",
+      "AchievementUpdateRequest",
+      "Stores a queued achievement update and the corresponding score and campaign metadata."
+    ],
+    [
+      "od",
+      "EquipmentCatalog",
+      "Holds the equipment definitions used by battle and campaign management."
+    ],
+    [
+      "ig",
+      "AccountConnectionState",
+      "Holds the shared account socket referenced by the client login and registration flows."
+    ],
+    [
+      "wf",
+      "ReflectionCheckRequest",
+      "Stores a queued client reflection check and the operation and lookup status arrays."
     ]
   ],
   "methods": [
@@ -12415,6 +12445,370 @@
       "(ZZIBI)Lfa;",
       "openStartupArchive",
       "Source-purpose review: Opens an archive for the startup client with the requested archive ID and flags."
+    ],
+    [
+      "b",
+      "a",
+      "(ZLjava/lang/String;)Z",
+      "hasSecondaryContactNamed",
+      "Source-purpose review: Checks the secondary contact index for the supplied name."
+    ],
+    [
+      "b",
+      "a",
+      "(B)Z",
+      "isPendingReflectionCheckReady",
+      "Source-purpose review: Reports whether the queued check is present and its lookup operations have completed."
+    ],
+    [
+      "b",
+      "a",
+      "(BLjava/lang/String;)V",
+      "updateTooltipState",
+      "Source-purpose review: Updates the tooltip text and pointer-based delay as the hover target changes."
+    ],
+    [
+      "b",
+      "a",
+      "([BB)V",
+      "decodeIndexedSpriteSheet",
+      "Source-purpose review: Reads the frame metadata, palette and pixel indices from the encoded sprite sheet."
+    ],
+    [
+      "bi",
+      "a",
+      "(ILjava/lang/String;)Loa;",
+      "validateEmailAddress",
+      "Source-purpose review: Splits the address and validates its local part and domain."
+    ],
+    [
+      "bi",
+      "a",
+      "(ILjava/lang/String;[Ljava/lang/String;I)V",
+      "handleAccountCreationResult",
+      "Source-purpose review: Updates the account form with the returned status and any supplied name suggestions."
+    ],
+    [
+      "bi",
+      "a",
+      "(IIILjava/awt/Component;)Lte;",
+      "createComponentRasterBuffer",
+      "Source-purpose review: Creates the component raster using the preferred implementation or its fallback."
+    ],
+    [
+      "cm",
+      "a",
+      "(B)V",
+      "showAccountCreationForm",
+      "Source-purpose review: Replaces the current login dialog with a new account creation form."
+    ],
+    [
+      "cm",
+      "b",
+      "(B)Z",
+      "pollLengthPrefixedGamePacket",
+      "Source-purpose review: Reads the pending packet length when necessary and waits for the full payload."
+    ],
+    [
+      "cm",
+      "a",
+      "(I)Z",
+      "isAccountCreationOptionEnabled",
+      "Source-purpose review: Reads the boolean account-creation option passed to the account service."
+    ],
+    [
+      "dd",
+      "f",
+      "(B)Z",
+      "isAlternateAccountNameMode",
+      "Source-purpose review: Tests the current account identifier mode before wrapping the submitted name."
+    ],
+    [
+      "dd",
+      "a",
+      "(BLjava/lang/String;)Lq;",
+      "findSecondaryContactByName",
+      "Source-purpose review: Normalizes a contact name and looks it up in the secondary contact table."
+    ],
+    [
+      "dm",
+      "a",
+      "(BLjava/lang/String;)Lq;",
+      "findPrimaryContactByName",
+      "Source-purpose review: Looks up a normalized contact name in the primary contact table."
+    ],
+    [
+      "dm",
+      "a",
+      "(Z)V",
+      "clearSharedAccountAndGlyphStatics",
+      "Source-purpose review: Releases the account and glyph state stored on the class during shutdown."
+    ],
+    [
+      "dm",
+      "a",
+      "(B)V",
+      "markAppletStarted",
+      "Source-purpose review: Sets the startup marker on the current applet."
+    ],
+    [
+      "gb",
+      "g",
+      "(I)V",
+      "closeAccountConnection",
+      "Source-purpose review: Closes and clears the shared account connection when present."
+    ],
+    [
+      "gb",
+      "a",
+      "(IIIBIII)Z",
+      "containsPoint",
+      "Source-purpose review: Checks whether the point lies inside the half-open rectangular bounds."
+    ],
+    [
+      "gb",
+      "a",
+      "(III)V",
+      "scheduleOfflineLoginPanel",
+      "Source-purpose review: Records the panel stage and return screen before entering the offline login flow."
+    ],
+    [
+      "kb",
+      "a",
+      "(IIIB)V",
+      "configureNoticeFontColors",
+      "Source-purpose review: Stores the three colors provided by the client notice theme configuration."
+    ],
+    [
+      "le",
+      "a",
+      "(Z)Ljava/lang/String;",
+      "getLoginPasswordText",
+      "Source-purpose review: Returns the password value for the current sign-in flow."
+    ],
+    [
+      "le",
+      "a",
+      "(IIZ)V",
+      "allocateRankingRowBuffers",
+      "Source-purpose review: Makes sure the ranking response arrays can hold the expected rows."
+    ],
+    [
+      "le",
+      "b",
+      "(Z)V",
+      "shutdownGameClient",
+      "Source-purpose review: Releases input, fullscreen and archive resources and closes the game’s connections."
+    ],
+    [
+      "le",
+      "a",
+      "(ZB)Z",
+      "pollAccountSocketConnection",
+      "Source-purpose review: Requests and checks the account socket and wraps it when the connection is ready."
+    ],
+    [
+      "li",
+      "a",
+      "(I[Ljava/lang/String;IIILjava/applet/Applet;)V",
+      "readMembershipOfferParameters",
+      "Source-purpose review: Reads the applet’s membership blurb, currency and offer settings."
+    ],
+    [
+      "li",
+      "a",
+      "(ZLjava/lang/CharSequence;I)Z",
+      "hasValidAccountNameStructure",
+      "Source-purpose review: Checks the candidate length, allowed characters and positioning of name separators."
+    ],
+    [
+      "li",
+      "a",
+      "(III)I",
+      "multiplyFixed16",
+      "Source-purpose review: Multiplies the signed fixed-point operands using integer and fractional parts."
+    ],
+    [
+      "li",
+      "a",
+      "(I)V",
+      "clearMembershipOfferStatics",
+      "Source-purpose review: Clears the membership offer text reference during shutdown."
+    ],
+    [
+      "lk",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getLoginPrefillIdentifier",
+      "Source-purpose review: Selects a prefilled account identifier from the active form or its fallback."
+    ],
+    [
+      "nh",
+      "a",
+      "(JZILjava/lang/String;Ljava/lang/String;)Lnb;",
+      "createLoginCredentials",
+      "Source-purpose review: Chooses and creates the credential encoder for the current login method."
+    ],
+    [
+      "nh",
+      "d",
+      "(I)V",
+      "clearCredentialSupportStatics",
+      "Source-purpose review: Releases the static credential text and related array."
+    ],
+    [
+      "nh",
+      "a",
+      "(ILjava/lang/CharSequence;)Ljava/lang/String;",
+      "normalizeAsciiAccountIdentifier",
+      "Source-purpose review: Lowercases the ASCII identifier, replaces other characters with underscores and caps it at 20 characters."
+    ],
+    [
+      "ph",
+      "a",
+      "(IIIBII[III)V",
+      "rasterizeHalfBlendedTriangle",
+      "Source-purpose review: Rasterizes a clipped flat triangle and blends each covered span with the existing pixels."
+    ],
+    [
+      "ph",
+      "a",
+      "(Lhe;IIIII)Ljava/awt/Frame;",
+      "openFullscreenFrame",
+      "Source-purpose review: Selects a supported display mode and requests a fullscreen frame through the platform service."
+    ],
+    [
+      "ph",
+      "a",
+      "(ILbm;II)V",
+      "configureNoticePanelFrame",
+      "Source-purpose review: Sets the notice panel frame and its horizontal and vertical padding."
+    ],
+    [
+      "qc",
+      "a",
+      "([II[IIIIIIIII)V",
+      "blitScaledRgbSprite",
+      "Source-purpose review: Copies nontransparent pixels after scaling their color channels by the supplied intensity."
+    ],
+    [
+      "qc",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)Z",
+      "passesPasswordRestrictions",
+      "Source-purpose review: Applies the account password rules for character content, repetition and similarities to the account name."
+    ],
+    [
+      "qc",
+      "b",
+      "(I)V",
+      "clearClientServiceStatics",
+      "Source-purpose review: Clears shared sprite, packet and checksum support state during shutdown."
+    ],
+    [
+      "qc",
+      "a",
+      "(I)Lvc;",
+      "createFrameClock",
+      "Source-purpose review: Constructs the frame clock used to pace the game loop."
+    ],
+    [
+      "qc",
+      "a",
+      "(ZZI)V",
+      "showLoginDialog",
+      "Source-purpose review: Opens the client login dialog with the requested mode flags."
+    ],
+    [
+      "qc",
+      "a",
+      "(Ljava/lang/String;Lfa;Ljava/lang/String;B)Ljava/lang/String;",
+      "formatArchiveLoadStatus",
+      "Source-purpose review: Formats either the archive index wait text or the current load percentage."
+    ],
+    [
+      "ta",
+      "a",
+      "(Ljava/lang/String;ZI)V",
+      "showAccountLoginDialog",
+      "Source-purpose review: Creates and displays the account login dialog with the supplied initial text and mode."
+    ],
+    [
+      "ta",
+      "a",
+      "(Ljava/lang/CharSequence;I)I",
+      "parseDecimalInt",
+      "Source-purpose review: Parses the supplied character sequence as a decimal integer."
+    ],
+    [
+      "vf",
+      "a",
+      "(Lpl;Ljava/lang/String;ZIZLjava/lang/String;Ljava/lang/String;)Z",
+      "beginAccountCreation",
+      "Source-purpose review: Creates the progress dialog and stages the submitted account details for registration."
+    ],
+    [
+      "vf",
+      "a",
+      "(I)V",
+      "clearAccountFormStatics",
+      "Source-purpose review: Releases shared form strings during client shutdown."
+    ],
+    [
+      "vf",
+      "a",
+      "(Ljava/lang/String;I)V",
+      "submitLoginWithToken",
+      "Source-purpose review: Sets the login request token and opens the account login dialog."
+    ],
+    [
+      "vf",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lfa;Ljava/lang/String;I)Ljava/lang/String;",
+      "formatNamedGroupLoadingProgress",
+      "Source-purpose review: Formats loading progress for an archive group selected by name."
+    ],
+    [
+      "wf",
+      "a",
+      "(Ljava/lang/String;Z)I",
+      "findLevelResourceIndex",
+      "Source-purpose review: Searches the level resource names for the requested map and returns its slot."
+    ],
+    [
+      "wf",
+      "c",
+      "(I)V",
+      "resetMenuAndDialogState",
+      "Source-purpose review: Clears the current client notice and associated dialog references."
+    ],
+    [
+      "wf",
+      "a",
+      "(I)Z",
+      "isMainUiReady",
+      "Source-purpose review: Checks whether the current startup and account interface stages allow rendering the main UI."
+    ],
+    [
+      "wf",
+      "a",
+      "(ILjava/lang/String;)Loa;",
+      "rejectNumericEmailDomainLabel",
+      "Source-purpose review: Returns the validation result for an all-numeric final domain label."
+    ],
+    [
+      "tb",
+      "a",
+      "(III)V",
+      "setNoticeCenter",
+      "Source-purpose review: Updates the center coordinates for client notice layout."
+    ],
+    [
+      "tb",
+      "a",
+      "(Ljava/lang/String;Lgd;Lgd;ZIBI)I",
+      "pollAccountRegistrationRequest",
+      "Source-purpose review: Prepares the registration request and advances the account service connection while waiting for a result."
     ]
   ],
   "fields": [
