@@ -248,10 +248,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ac",
+      "originalName": "ac",
+      "to": "HorizontalFrameRenderer",
+      "evidence": "Draws a frame strip from two end sprites and a clipped tiled center.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ae",
       "originalName": "ae",
       "to": "RadialSelectorWidget",
       "evidence": "Projects pointer coordinates onto a discrete circular control and wraps the selected step into the configured range.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:af",
+      "originalName": "af",
+      "to": "FullscreenExitController",
+      "evidence": "Detaches input from the fullscreen canvas, releases that canvas and restores windowed focus.",
       "confidence": "reviewed"
     },
     {
@@ -392,6 +406,13 @@
       "originalName": "ce",
       "to": "LocalizedGameTextLoader",
       "evidence": "Reads locale-specific text files and fills the corresponding game and menu string resources.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:cg",
+      "originalName": "cg",
+      "to": "PendingControlRequest",
+      "evidence": "Stores the request subtype and short identifier the client writes while its acknowledgment is pending.",
       "confidence": "reviewed"
     },
     {
@@ -731,6 +752,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:hd",
+      "originalName": "hd",
+      "to": "StartupProgressRenderer",
+      "evidence": "Paints the early loading progress bar and retains its related login panel reference.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:he",
       "originalName": "he",
       "to": "DualLinkHashTable",
@@ -861,6 +889,20 @@
       "originalName": "jc",
       "to": "DelegatingCanvas",
       "evidence": "Complete constructor/paint/update contract and sole instance Component field reviewed: constructor retains exact delegate alias,paint/update forward exact Graphics reference to matching delegate method with original RuntimeException wrapping. Unrelated static helpers preserved. No owned/type-use native declarations. Exact same-spelling non-class literals,where present,are separately source-reviewed and pinned unchanged.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:jd",
+      "originalName": "jd",
+      "to": "AppletCanvasSupport",
+      "evidence": "Detaches canvas input listeners and resolves the container hosting the client canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:je",
+      "originalName": "je",
+      "to": "SessionFadeState",
+      "evidence": "Holds the fade phase used when moving between game session and menu states.",
       "confidence": "reviewed"
     },
     {
@@ -1057,6 +1099,13 @@
       "originalName": "ll",
       "to": "QuickChatPhraseLoader",
       "evidence": "Loads and caches quick-chat phrases from the ordinary and extended resource archives.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:m",
+      "originalName": "m",
+      "to": "LoginMethod",
+      "evidence": "Represents the saved login preference and matches the cookie value against its token.",
       "confidence": "reviewed"
     },
     {
@@ -1354,6 +1403,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:pl",
+      "originalName": "pl",
+      "to": "OfflineStartupSupport",
+      "evidence": "Marks offline startup as ready and updates the account transition state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:q",
       "originalName": "q",
       "to": "IndexedSpriteState",
@@ -1498,6 +1554,13 @@
       "originalName": "sa",
       "to": "ArchiveLoadStep",
       "evidence": "Holds an archive, optional numeric or named group, and the status strings for a loading step.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:sb",
+      "originalName": "sb",
+      "to": "ClientConnectionSetup",
+      "evidence": "Initializes packet buffers, connection settings, and the local cache handle, and prepares the reconnect flow.",
       "confidence": "reviewed"
     },
     {
@@ -1659,6 +1722,13 @@
       "originalName": "ui",
       "to": "WidgetStyleProperties",
       "evidence": "Stores optional widget colors, sprites and other style values and inherits those supplied by a parent style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:uj",
+      "originalName": "uj",
+      "to": "HyperlinkWidgetPainter",
+      "evidence": "Draws underlined hyperlink text and its keyboard focus outline.",
       "confidence": "reviewed"
     },
     {
@@ -2124,10 +2194,80 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:Lexicominos.a(BZ)Z",
+      "originalName": "a",
+      "to": "loadGameResources",
+      "evidence": "Source-purpose review: Waits for the required resource groups and prepares the game fonts, sounds, sprites and board art.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.a(BZII)V",
+      "originalName": "a",
+      "to": "startMenuTransition",
+      "evidence": "Source-purpose review: Selects the target menu, sets the transition direction and initializes its board or menu data.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.a(III)V",
+      "originalName": "a",
+      "to": "setOverlayCenter",
+      "evidence": "Source-purpose review: Sets the two coordinates used to center the game overlay.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.a(ILcg;I)V",
+      "originalName": "a",
+      "to": "writePendingControlRequest",
+      "evidence": "Source-purpose review: Writes the pending control request subtype and identifier after the ciphered opcode.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.a(ILdb;)Ldb;",
+      "originalName": "a",
+      "to": "buildPaddedSpriteOutline",
+      "evidence": "Source-purpose review: Creates a larger sprite and uses the input silhouette to make an outward outline.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.a(ILdb;BLdb;)V",
+      "originalName": "a",
+      "to": "drawProjectedMenuTransition",
+      "evidence": "Source-purpose review: Uses the current transition frame to project columns from either menu layer into the shared raster.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.a(ILdb;Ldb;I)V",
+      "originalName": "a",
+      "to": "renderBoardAndMenuLayers",
+      "evidence": "Source-purpose review: Renders the selected menu or active board into the two layer sprites and restores the raster.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.a(I[III[II[IB[I)V",
+      "originalName": "a",
+      "to": "composeProjectedLayers",
+      "evidence": "Source-purpose review: Samples the two layer surfaces using the projection map and switches interpolation quality based on the frame-rate estimate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.a(I[ILdb;[I[I)V",
+      "originalName": "a",
+      "to": "drawProjectedBoardSurface",
+      "evidence": "Source-purpose review: Draws the board sprite through interpolated column boundaries and clips each column to the raster.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:Lexicominos.a(Z)V",
       "originalName": "a",
       "to": "updateClient",
       "evidence": "Source-purpose review: Advances the game by one client tick after the applet copies its input focus state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.a([I[IZ)V",
+      "originalName": "a",
+      "to": "drawProjectedLayers",
+      "evidence": "Source-purpose review: Composites the supplied layer pixels into the client raster using the board projection table.",
       "confidence": "reviewed"
     },
     {
@@ -2145,10 +2285,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:Lexicominos.c(Z)V",
+      "originalName": "c",
+      "to": "processGameConnection",
+      "evidence": "Source-purpose review: Sends queued achievements, dispatches incoming game packets and requests the reconnect overlay when needed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:Lexicominos.d(I)V",
       "originalName": "d",
       "to": "renderClientFrame",
       "evidence": "Source-purpose review: Draws the current client frame after the applet updates the drawing canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.g(B)V",
+      "originalName": "g",
+      "to": "initializeLoadedGame",
+      "evidence": "Source-purpose review: Starts the menu music, requests online statistics when applicable and initializes the board projection and client state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.h(B)V",
+      "originalName": "h",
+      "to": "openGameResourceArchives",
+      "evidence": "Source-purpose review: Loads any available translation and opens the resource archives used by the game.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.o(I)V",
+      "originalName": "o",
+      "to": "clearAppletSupportReferences",
+      "evidence": "Source-purpose review: Releases the applet support strings and the common interface logo sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Lexicominos.p(I)Z",
+      "originalName": "p",
+      "to": "canRenderGameView",
+      "evidence": "Source-purpose review: Checks whether offline mode is active or the game has finished the online startup data gate.",
       "confidence": "reviewed"
     },
     {
@@ -2327,6 +2502,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ac.a(I)V",
+      "originalName": "a",
+      "to": "clearFrameSupportText",
+      "evidence": "Source-purpose review: Releases the static text held by the frame drawing utility.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ac.a(ZIZZ)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getAlternateClickHint",
+      "evidence": "Source-purpose review: Selects a click instruction by combining the caller flags into a table index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ac.a(ZI[Ldb;II)V",
+      "originalName": "a",
+      "to": "drawHorizontalThreeSlice",
+      "evidence": "Source-purpose review: Draws the fixed left and right frame ends and tiles the center inside the clipped span.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ad.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -2345,6 +2541,13 @@
       "originalName": "j",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:af.a(I)V",
+      "originalName": "a",
+      "to": "exitFullscreen",
+      "evidence": "Source-purpose review: Detaches the fullscreen canvas and restores keyboard focus to the windowed canvas.",
       "confidence": "reviewed"
     },
     {
@@ -2964,10 +3167,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ca.a(B)Z",
+      "originalName": "a",
+      "to": "shouldSendAccountName",
+      "evidence": "Source-purpose review: Tests the account form state used when deciding to include its name in the request.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ca.a(I)V",
       "originalName": "a",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.a(II)I",
+      "originalName": "a",
+      "to": "handleAccountServiceConnectionFailure",
+      "evidence": "Source-purpose review: Clears the pending account service connection, rotates the port and updates the retry and result state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.a(IIIIZ)V",
+      "originalName": "a",
+      "to": "pushIntersectedClip",
+      "evidence": "Source-purpose review: Saves the raster state and intersects the clip with the requested rectangle.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.a(I[ILbd;)V",
+      "originalName": "a",
+      "to": "decodePackedWordRectangle",
+      "evidence": "Source-purpose review: Decodes the packed position and size of the scored word rectangle.",
       "confidence": "reviewed"
     },
     {
@@ -2982,6 +3213,20 @@
       "originalName": "b",
       "to": "unlinkSecondary",
       "evidence": "If secondaryPrevious null return;splice both secondary neighbor links,clear secondaryNext;int12 then clears secondaryPrevious and returns. Other ints clear static String field_o before clearing secondaryPrevious. Preserve static side effect and exact order. Complete owning constructor/protocol or node operations reviewed. Preserve original argument widths/domains,overflow,guards,partial reads/writes,aliases,call/allocation/exception order and modifier/override relationships. Naming only;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.c(Z)V",
+      "originalName": "c",
+      "to": "closeClientServices",
+      "evidence": "Source-purpose review: Detaches input, closes the archive and cache services and disconnects the game socket.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.d(Z)Z",
+      "originalName": "d",
+      "to": "isClientViewAllowed",
+      "evidence": "Source-purpose review: Supplies the shared client-view gate, which permits the view in this build.",
       "confidence": "reviewed"
     },
     {
@@ -3412,10 +3657,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cf.a(CB)Z",
+      "originalName": "a",
+      "to": "isAccountNameSeparator",
+      "evidence": "Source-purpose review: Recognizes the whitespace, underscore and hyphen characters accepted as name separators.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cf.a(Lfc;B)V",
+      "originalName": "a",
+      "to": "dropUnsupportedBoardTiles",
+      "evidence": "Source-purpose review: Applies the board drop calculation to the tile grid and records resulting offsets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cf.c(I)Ljava/lang/String;",
+      "originalName": "c",
+      "to": "getPendingAccountPagePath",
+      "evidence": "Source-purpose review: Returns the page path held for the account dialog action.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cg.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cg.a(I)Z",
+      "originalName": "a",
+      "to": "hasActiveGameModal",
+      "evidence": "Source-purpose review: Checks whether the game modal controller has an open dialog.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cg.a(Lcd;Ldb;IIBIIC)V",
+      "originalName": "a",
+      "to": "drawTileWithCenteredLetter",
+      "evidence": "Source-purpose review: Draws the tile background and centers the supplied letter in it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cg.a([Ljava/lang/String;Lle;BLjava/lang/String;I)I",
+      "originalName": "a",
+      "to": "wrapBalancedText",
+      "evidence": "Source-purpose review: Adjusts line width before wrapping text into the supplied line array.",
       "confidence": "reviewed"
     },
     {
@@ -5386,10 +5673,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hd.a(I)V",
+      "originalName": "a",
+      "to": "clearStartupProgressPanel",
+      "evidence": "Source-purpose review: Releases the retained startup progress panel reference.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hd.a(IBLjava/lang/String;ZLjava/awt/Color;)V",
       "originalName": "a",
       "to": "drawStartupProgressBar",
       "evidence": "Source-purpose review: Draws the colored startup progress bar and its label to the applet canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hd.a(Ljava/lang/String;I)Z",
+      "originalName": "a",
+      "to": "hasUniformCharacters",
+      "evidence": "Source-purpose review: Checks that every character equals the first character in the supplied nonempty string.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hd.a([IIIIII[IIII)V",
+      "originalName": "a",
+      "to": "drawScaledTextureColumn",
+      "evidence": "Source-purpose review: Steps through the source column in fixed-point coordinates and copies its samples down a destination column.",
       "confidence": "reviewed"
     },
     {
@@ -6415,10 +6723,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jd.a(I)Ljava/awt/Container;",
+      "originalName": "a",
+      "to": "getClientContainer",
+      "evidence": "Source-purpose review: Returns the standalone frame when set, or the embedding applet otherwise.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jd.a(JI)Ljava/lang/String;",
       "originalName": "a",
       "to": "decodeBase37DisplayName",
       "evidence": "Source-purpose review: Decodes a base-37 name to display text and restores word capitalization.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(Ljava/awt/Canvas;I)V",
+      "originalName": "a",
+      "to": "detachCanvasInputListeners",
+      "evidence": "Source-purpose review: Detaches keyboard, mouse and optional wheel input from the supplied canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(ZZI)V",
+      "originalName": "a",
+      "to": "showLoginPanel",
+      "evidence": "Source-purpose review: Opens the login panel using the caller flags and default message.",
       "confidence": "reviewed"
     },
     {
@@ -6468,6 +6797,13 @@
       "originalName": "e",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jh.a(II)V",
+      "originalName": "a",
+      "to": "selectLocalizedLoadingMessages",
+      "evidence": "Source-purpose review: Selects the localized text used while the archives and client interface load.",
       "confidence": "reviewed"
     },
     {
@@ -6800,6 +7136,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kj.a(B)V",
+      "originalName": "a",
+      "to": "pollGameModalInput",
+      "evidence": "Source-purpose review: Updates the active modal, routes pointer and keyboard input and handles leaving fullscreen if needed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kj.a(I)V",
       "originalName": "a",
       "to": "skipFrames",
@@ -6839,6 +7182,13 @@
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 2 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish each target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 9399a3917a02e89b1ef763b0891dca699d9bdf14934e18637568e269f231210c.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kj.c(Z)V",
+      "originalName": "c",
+      "to": "finishClientDialogTransitions",
+      "evidence": "Source-purpose review: Runs the client dialog transition cleanup when requested.",
       "confidence": "reviewed"
     },
     {
@@ -7591,10 +7941,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:m.a(ILjava/lang/String;)Z",
+      "originalName": "a",
+      "to": "matchesLoginMethod",
+      "evidence": "Source-purpose review: Compares the supplied preference value with this login method token.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:m.a(Ljava/applet/Applet;I)V",
       "originalName": "a",
       "to": "rememberLoginMethod",
       "evidence": "Source-purpose review: Writes the login method’s stored token to the remembered-method cookie.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:m.a(Ljava/lang/String;IZ)V",
+      "originalName": "a",
+      "to": "showAccountLoginDialog",
+      "evidence": "Source-purpose review: Creates and displays the login dialog with the requested message and mode flags.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:m.a(ZZLjava/lang/String;Ljava/applet/Applet;)V",
+      "originalName": "a",
+      "to": "openExternalUrl",
+      "evidence": "Source-purpose review: Uses the platform URL opener when available and falls back to opening an applet browser tab.",
       "confidence": "reviewed"
     },
     {
@@ -8543,6 +8914,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nk.a(IZ)V",
+      "originalName": "a",
+      "to": "enableCommonPacketTypes",
+      "evidence": "Source-purpose review: Enables common client packet types and sets optional entries for this game.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nk.a(Ljava/lang/String;IIBI)V",
       "originalName": "a",
       "to": "readAppletParameters",
@@ -8554,6 +8932,13 @@
       "originalName": "a",
       "to": "processAccountUiActions",
       "evidence": "Source-purpose review: Dispatches account and login actions and polls the country list download when requested.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.a(ZZZBZ)V",
+      "originalName": "a",
+      "to": "configureEnabledPacketTypes",
+      "evidence": "Source-purpose review: Enables common packet types and the feature-specific responses selected by the caller.",
       "confidence": "reviewed"
     },
     {
@@ -8575,6 +8960,13 @@
       "originalName": "c",
       "to": "serviceFramework",
       "evidence": "Source-purpose review: Services the client’s resource loading and reconnect state, updates input, and handles canvas resets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.d(B)V",
+      "originalName": "d",
+      "to": "enableAuxiliaryRequestResponses",
+      "evidence": "Source-purpose review: Enables the response opcode handled by the auxiliary request queues.",
       "confidence": "reviewed"
     },
     {
@@ -8603,6 +8995,34 @@
       "originalName": "h",
       "to": "readSessionCookieUpdate",
       "evidence": "Source-purpose review: Reads the server-provided session value and updates the applet’s session cookie.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.i(I)V",
+      "originalName": "i",
+      "to": "enableHighScoreResponses",
+      "evidence": "Source-purpose review: Enables the opcode used for high-score results and submission acknowledgments.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.j(I)V",
+      "originalName": "j",
+      "to": "enableGameRequestResponses",
+      "evidence": "Source-purpose review: Enables the response opcode used for queued game submissions and queries.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.k(I)V",
+      "originalName": "k",
+      "to": "handleOpenUrlPacket",
+      "evidence": "Source-purpose review: Reads the flags and text of the incoming link and forwards it to the URL opener.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nk.l(I)V",
+      "originalName": "l",
+      "to": "enableControlAcknowledgments",
+      "evidence": "Source-purpose review: Enables the opcode that acknowledges pending control requests.",
       "confidence": "reviewed"
     },
     {
@@ -9313,6 +9733,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pl.a(B)V",
+      "originalName": "a",
+      "to": "completeOfflineLoginTransition",
+      "evidence": "Source-purpose review: Marks offline startup ready, updates the account dialog and clears the startup state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pl.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -9495,6 +9922,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qf.a(LLexicominos;I)V",
+      "originalName": "a",
+      "to": "configureOnlineMenus",
+      "evidence": "Source-purpose review: Builds online menu controllers and adds optional entries according to the available client features.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qf.a(ZILjava/lang/Object;)V",
       "originalName": "a",
       "to": "attachSocket",
@@ -9520,6 +9954,27 @@
       "originalName": "d",
       "to": "sendProtocolSetup",
       "evidence": "Source-purpose review: Writes the protocol setup message when the archive socket is attached.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qf.e(B)V",
+      "originalName": "e",
+      "to": "clearMenuSupportArrays",
+      "evidence": "Source-purpose review: Releases retained menu support arrays.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qf.f(I)V",
+      "originalName": "f",
+      "to": "finishDialogTransitions",
+      "evidence": "Source-purpose review: Finishes pending dialog and progress animations and clears any active tooltip.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qf.g(I)V",
+      "originalName": "g",
+      "to": "showEmailLoginForm",
+      "evidence": "Source-purpose review: Dismisses the existing account dialog and replaces its content with the email login form.",
       "confidence": "reviewed"
     },
     {
@@ -10185,6 +10640,20 @@
       "originalName": "a",
       "to": "initializeTileDropHeap",
       "evidence": "Source-purpose review: Assigns heap indices, redirects edges to surviving components and keeps the shortest edge for each pair.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.a(I)V",
+      "originalName": "a",
+      "to": "beginReconnectFlow",
+      "evidence": "Source-purpose review: Resets account state, closes current dialogs and shows the reconnect message.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.a(JLab;IIZIIIIILjava/lang/String;IIZ)V",
+      "originalName": "a",
+      "to": "initializeGameConnectionState",
+      "evidence": "Source-purpose review: Allocates packet buffers and sets endpoint, session parameters and optional cache state.",
       "confidence": "reviewed"
     },
     {
@@ -11574,6 +12043,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:uj.a(ILjava/awt/Canvas;)V",
+      "originalName": "a",
+      "to": "drawLoadingFrame",
+      "evidence": "Source-purpose review: Updates the reconnect or loading display and draws the raster to the client canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uj.a(Ljava/lang/String;Ljava/lang/Throwable;I)V",
+      "originalName": "a",
+      "to": "reportClientError",
+      "evidence": "Source-purpose review: Formats the error and its context, prints the report and submits the encoded message to the error service.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uj.a(Z)V",
+      "originalName": "a",
+      "to": "clearHyperlinkSupportReferences",
+      "evidence": "Source-purpose review: Releases the static text, data and parameter descriptor retained by the hyperlink painter.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:uk.a(IBI)V",
       "originalName": "a",
       "to": "drawDialogBackground",
@@ -12626,7 +13116,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-lexicominos-rules.mjs": "407068f51801d5f59706f9b1a51b92d3ce7dda65d765eac9640c3e370f3b044d",
-      "lexicominos-names.json": "0765537b5b5bfd689264010e064962ec7e8ac3431b8621200408455430812af2",
+      "lexicominos-names.json": "dd6daad2dbfc65cbcaaf86ccb34a2e3b624e9838971048ee900e0de45e206f9c",
       "reproduce-lexicominos.mjs": "e1c24466083fff6a218772ecf30ba63a0a8990b92c02a2782bc76177b5238062",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

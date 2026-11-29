@@ -1009,6 +1009,56 @@
       "wa",
       "PendingGameSubmission",
       "Stores the game submission values kept in the outgoing queue until the server acknowledges them."
+    ],
+    [
+      "ac",
+      "HorizontalFrameRenderer",
+      "Draws a frame strip from two end sprites and a clipped tiled center."
+    ],
+    [
+      "af",
+      "FullscreenExitController",
+      "Detaches input from the fullscreen canvas, releases that canvas and restores windowed focus."
+    ],
+    [
+      "hd",
+      "StartupProgressRenderer",
+      "Paints the early loading progress bar and retains its related login panel reference."
+    ],
+    [
+      "jd",
+      "AppletCanvasSupport",
+      "Detaches canvas input listeners and resolves the container hosting the client canvas."
+    ],
+    [
+      "je",
+      "SessionFadeState",
+      "Holds the fade phase used when moving between game session and menu states."
+    ],
+    [
+      "m",
+      "LoginMethod",
+      "Represents the saved login preference and matches the cookie value against its token."
+    ],
+    [
+      "cg",
+      "PendingControlRequest",
+      "Stores the request subtype and short identifier the client writes while its acknowledgment is pending."
+    ],
+    [
+      "sb",
+      "ClientConnectionSetup",
+      "Initializes packet buffers, connection settings, and the local cache handle, and prepares the reconnect flow."
+    ],
+    [
+      "uj",
+      "HyperlinkWidgetPainter",
+      "Draws underlined hyperlink text and its keyboard focus outline."
+    ],
+    [
+      "pl",
+      "OfflineStartupSupport",
+      "Marks offline startup as ready and updates the account transition state."
     ]
   ],
   "methods": [
@@ -11504,6 +11554,426 @@
       "(I)V",
       "resetAccountFlow",
       "Source-purpose review: Resets account dialog flags, its result code and both flow markers."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "(BZ)Z",
+      "loadGameResources",
+      "Source-purpose review: Waits for the required resource groups and prepares the game fonts, sounds, sprites and board art."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "(III)V",
+      "setOverlayCenter",
+      "Source-purpose review: Sets the two coordinates used to center the game overlay."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "(ILdb;Ldb;I)V",
+      "renderBoardAndMenuLayers",
+      "Source-purpose review: Renders the selected menu or active board into the two layer sprites and restores the raster."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "(I[III[II[IB[I)V",
+      "composeProjectedLayers",
+      "Source-purpose review: Samples the two layer surfaces using the projection map and switches interpolation quality based on the frame-rate estimate."
+    ],
+    [
+      "Lexicominos",
+      "g",
+      "(B)V",
+      "initializeLoadedGame",
+      "Source-purpose review: Starts the menu music, requests online statistics when applicable and initializes the board projection and client state."
+    ],
+    [
+      "Lexicominos",
+      "p",
+      "(I)Z",
+      "canRenderGameView",
+      "Source-purpose review: Checks whether offline mode is active or the game has finished the online startup data gate."
+    ],
+    [
+      "Lexicominos",
+      "c",
+      "(Z)V",
+      "processGameConnection",
+      "Source-purpose review: Sends queued achievements, dispatches incoming game packets and requests the reconnect overlay when needed."
+    ],
+    [
+      "Lexicominos",
+      "h",
+      "(B)V",
+      "openGameResourceArchives",
+      "Source-purpose review: Loads any available translation and opens the resource archives used by the game."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "([I[IZ)V",
+      "drawProjectedLayers",
+      "Source-purpose review: Composites the supplied layer pixels into the client raster using the board projection table."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "(I[ILdb;[I[I)V",
+      "drawProjectedBoardSurface",
+      "Source-purpose review: Draws the board sprite through interpolated column boundaries and clips each column to the raster."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "(ILdb;)Ldb;",
+      "buildPaddedSpriteOutline",
+      "Source-purpose review: Creates a larger sprite and uses the input silhouette to make an outward outline."
+    ],
+    [
+      "Lexicominos",
+      "o",
+      "(I)V",
+      "clearAppletSupportReferences",
+      "Source-purpose review: Releases the applet support strings and the common interface logo sprite."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "(BZII)V",
+      "startMenuTransition",
+      "Source-purpose review: Selects the target menu, sets the transition direction and initializes its board or menu data."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "(ILcg;I)V",
+      "writePendingControlRequest",
+      "Source-purpose review: Writes the pending control request subtype and identifier after the ciphered opcode."
+    ],
+    [
+      "Lexicominos",
+      "a",
+      "(ILdb;BLdb;)V",
+      "drawProjectedMenuTransition",
+      "Source-purpose review: Uses the current transition frame to project columns from either menu layer into the shared raster."
+    ],
+    [
+      "nk",
+      "j",
+      "(I)V",
+      "enableGameRequestResponses",
+      "Source-purpose review: Enables the response opcode used for queued game submissions and queries."
+    ],
+    [
+      "nk",
+      "i",
+      "(I)V",
+      "enableHighScoreResponses",
+      "Source-purpose review: Enables the opcode used for high-score results and submission acknowledgments."
+    ],
+    [
+      "nk",
+      "a",
+      "(IZ)V",
+      "enableCommonPacketTypes",
+      "Source-purpose review: Enables common client packet types and sets optional entries for this game."
+    ],
+    [
+      "nk",
+      "a",
+      "(ZZZBZ)V",
+      "configureEnabledPacketTypes",
+      "Source-purpose review: Enables common packet types and the feature-specific responses selected by the caller."
+    ],
+    [
+      "nk",
+      "l",
+      "(I)V",
+      "enableControlAcknowledgments",
+      "Source-purpose review: Enables the opcode that acknowledges pending control requests."
+    ],
+    [
+      "nk",
+      "k",
+      "(I)V",
+      "handleOpenUrlPacket",
+      "Source-purpose review: Reads the flags and text of the incoming link and forwards it to the URL opener."
+    ],
+    [
+      "nk",
+      "d",
+      "(B)V",
+      "enableAuxiliaryRequestResponses",
+      "Source-purpose review: Enables the response opcode handled by the auxiliary request queues."
+    ],
+    [
+      "ca",
+      "c",
+      "(Z)V",
+      "closeClientServices",
+      "Source-purpose review: Detaches input, closes the archive and cache services and disconnects the game socket."
+    ],
+    [
+      "ca",
+      "a",
+      "(B)Z",
+      "shouldSendAccountName",
+      "Source-purpose review: Tests the account form state used when deciding to include its name in the request."
+    ],
+    [
+      "ca",
+      "a",
+      "(IIIIZ)V",
+      "pushIntersectedClip",
+      "Source-purpose review: Saves the raster state and intersects the clip with the requested rectangle."
+    ],
+    [
+      "ca",
+      "a",
+      "(II)I",
+      "handleAccountServiceConnectionFailure",
+      "Source-purpose review: Clears the pending account service connection, rotates the port and updates the retry and result state."
+    ],
+    [
+      "ca",
+      "a",
+      "(I[ILbd;)V",
+      "decodePackedWordRectangle",
+      "Source-purpose review: Decodes the packed position and size of the scored word rectangle."
+    ],
+    [
+      "ca",
+      "d",
+      "(Z)Z",
+      "isClientViewAllowed",
+      "Source-purpose review: Supplies the shared client-view gate, which permits the view in this build."
+    ],
+    [
+      "qf",
+      "f",
+      "(I)V",
+      "finishDialogTransitions",
+      "Source-purpose review: Finishes pending dialog and progress animations and clears any active tooltip."
+    ],
+    [
+      "qf",
+      "e",
+      "(B)V",
+      "clearMenuSupportArrays",
+      "Source-purpose review: Releases retained menu support arrays."
+    ],
+    [
+      "qf",
+      "g",
+      "(I)V",
+      "showEmailLoginForm",
+      "Source-purpose review: Dismisses the existing account dialog and replaces its content with the email login form."
+    ],
+    [
+      "qf",
+      "a",
+      "(LLexicominos;I)V",
+      "configureOnlineMenus",
+      "Source-purpose review: Builds online menu controllers and adds optional entries according to the available client features."
+    ],
+    [
+      "kj",
+      "c",
+      "(Z)V",
+      "finishClientDialogTransitions",
+      "Source-purpose review: Runs the client dialog transition cleanup when requested."
+    ],
+    [
+      "kj",
+      "a",
+      "(B)V",
+      "pollGameModalInput",
+      "Source-purpose review: Updates the active modal, routes pointer and keyboard input and handles leaving fullscreen if needed."
+    ],
+    [
+      "ac",
+      "a",
+      "(ZI[Ldb;II)V",
+      "drawHorizontalThreeSlice",
+      "Source-purpose review: Draws the fixed left and right frame ends and tiles the center inside the clipped span."
+    ],
+    [
+      "ac",
+      "a",
+      "(I)V",
+      "clearFrameSupportText",
+      "Source-purpose review: Releases the static text held by the frame drawing utility."
+    ],
+    [
+      "ac",
+      "a",
+      "(ZIZZ)Ljava/lang/String;",
+      "getAlternateClickHint",
+      "Source-purpose review: Selects a click instruction by combining the caller flags into a table index."
+    ],
+    [
+      "af",
+      "a",
+      "(I)V",
+      "exitFullscreen",
+      "Source-purpose review: Detaches the fullscreen canvas and restores keyboard focus to the windowed canvas."
+    ],
+    [
+      "hd",
+      "a",
+      "(I)V",
+      "clearStartupProgressPanel",
+      "Source-purpose review: Releases the retained startup progress panel reference."
+    ],
+    [
+      "hd",
+      "a",
+      "([IIIIII[IIII)V",
+      "drawScaledTextureColumn",
+      "Source-purpose review: Steps through the source column in fixed-point coordinates and copies its samples down a destination column."
+    ],
+    [
+      "hd",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "hasUniformCharacters",
+      "Source-purpose review: Checks that every character equals the first character in the supplied nonempty string."
+    ],
+    [
+      "jd",
+      "a",
+      "(Ljava/awt/Canvas;I)V",
+      "detachCanvasInputListeners",
+      "Source-purpose review: Detaches keyboard, mouse and optional wheel input from the supplied canvas."
+    ],
+    [
+      "jd",
+      "a",
+      "(ZZI)V",
+      "showLoginPanel",
+      "Source-purpose review: Opens the login panel using the caller flags and default message."
+    ],
+    [
+      "jd",
+      "a",
+      "(I)Ljava/awt/Container;",
+      "getClientContainer",
+      "Source-purpose review: Returns the standalone frame when set, or the embedding applet otherwise."
+    ],
+    [
+      "m",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "matchesLoginMethod",
+      "Source-purpose review: Compares the supplied preference value with this login method token."
+    ],
+    [
+      "m",
+      "a",
+      "(Ljava/lang/String;IZ)V",
+      "showAccountLoginDialog",
+      "Source-purpose review: Creates and displays the login dialog with the requested message and mode flags."
+    ],
+    [
+      "m",
+      "a",
+      "(ZZLjava/lang/String;Ljava/applet/Applet;)V",
+      "openExternalUrl",
+      "Source-purpose review: Uses the platform URL opener when available and falls back to opening an applet browser tab."
+    ],
+    [
+      "cg",
+      "a",
+      "(Lcd;Ldb;IIBIIC)V",
+      "drawTileWithCenteredLetter",
+      "Source-purpose review: Draws the tile background and centers the supplied letter in it."
+    ],
+    [
+      "cg",
+      "a",
+      "(I)Z",
+      "hasActiveGameModal",
+      "Source-purpose review: Checks whether the game modal controller has an open dialog."
+    ],
+    [
+      "cg",
+      "a",
+      "([Ljava/lang/String;Lle;BLjava/lang/String;I)I",
+      "wrapBalancedText",
+      "Source-purpose review: Adjusts line width before wrapping text into the supplied line array."
+    ],
+    [
+      "sb",
+      "a",
+      "(I)V",
+      "beginReconnectFlow",
+      "Source-purpose review: Resets account state, closes current dialogs and shows the reconnect message."
+    ],
+    [
+      "sb",
+      "a",
+      "(JLab;IIZIIIIILjava/lang/String;IIZ)V",
+      "initializeGameConnectionState",
+      "Source-purpose review: Allocates packet buffers and sets endpoint, session parameters and optional cache state."
+    ],
+    [
+      "uj",
+      "a",
+      "(Z)V",
+      "clearHyperlinkSupportReferences",
+      "Source-purpose review: Releases the static text, data and parameter descriptor retained by the hyperlink painter."
+    ],
+    [
+      "uj",
+      "a",
+      "(ILjava/awt/Canvas;)V",
+      "drawLoadingFrame",
+      "Source-purpose review: Updates the reconnect or loading display and draws the raster to the client canvas."
+    ],
+    [
+      "uj",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/Throwable;I)V",
+      "reportClientError",
+      "Source-purpose review: Formats the error and its context, prints the report and submits the encoded message to the error service."
+    ],
+    [
+      "cf",
+      "a",
+      "(CB)Z",
+      "isAccountNameSeparator",
+      "Source-purpose review: Recognizes the whitespace, underscore and hyphen characters accepted as name separators."
+    ],
+    [
+      "cf",
+      "a",
+      "(Lfc;B)V",
+      "dropUnsupportedBoardTiles",
+      "Source-purpose review: Applies the board drop calculation to the tile grid and records resulting offsets."
+    ],
+    [
+      "cf",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getPendingAccountPagePath",
+      "Source-purpose review: Returns the page path held for the account dialog action."
+    ],
+    [
+      "pl",
+      "a",
+      "(B)V",
+      "completeOfflineLoginTransition",
+      "Source-purpose review: Marks offline startup ready, updates the account dialog and clears the startup state."
+    ],
+    [
+      "jh",
+      "a",
+      "(II)V",
+      "selectLocalizedLoadingMessages",
+      "Source-purpose review: Selects the localized text used while the archives and client interface load."
     ]
   ],
   "fields": [
