@@ -654,6 +654,46 @@
       "ga",
       "StatefulWidgetStyle",
       "Owns and applies the style layers for the widget states."
+    ],
+    [
+      "t",
+      "LoginCredentials",
+      "Abstract payload for the credential kind and serialization used during the account handshake."
+    ],
+    [
+      "kk",
+      "EmailLoginCredentials",
+      "Serializes the email address as text and the password in the common credential string format."
+    ],
+    [
+      "na",
+      "NumericLoginCredentials",
+      "Stores the numeric account identifier and accompanying password text."
+    ],
+    [
+      "ri",
+      "AlternateNumericLoginCredentials",
+      "Uses the numeric credentials serialization with the alternate credential kind."
+    ],
+    [
+      "lb",
+      "WeightedCacheEntry",
+      "Linked cache node with a weight and abstract accessors for its object and reference strength."
+    ],
+    [
+      "re",
+      "StrongCacheEntry",
+      "Stores the cached value directly and reports that it uses a strong reference."
+    ],
+    [
+      "je",
+      "WeightedLruCache",
+      "Indexes weighted entries and moves recently accessed values to the tail while evicting to fit the capacity."
+    ],
+    [
+      "nj",
+      "IntrusiveDequeCursor",
+      "Holds a deque and the current node while traversing either link direction."
     ]
   ],
   "methods": [
@@ -9294,6 +9334,461 @@
       "(Z)V",
       "resetEntityToSpawnPosition",
       "Source-purpose review: Restores the entity’s original tile coordinates, clears velocity and recomputes world coordinates."
+    ],
+    [
+      "t",
+      "a",
+      "(Luf;I)V",
+      "writeCredentials",
+      "Source-purpose review: Defines serialization for the concrete login credential payloads."
+    ],
+    [
+      "kk",
+      "a",
+      "(Luf;I)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the textual identifier and shared credential string to the packet."
+    ],
+    [
+      "na",
+      "a",
+      "(Luf;I)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the numeric identifier and shared credential string to the packet."
+    ],
+    [
+      "t",
+      "a",
+      "(Z)Lam;",
+      "getCredentialKind",
+      "Source-purpose review: Exposes the credential kind sent as part of the login handshake."
+    ],
+    [
+      "kk",
+      "a",
+      "(Z)Lam;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the kind used for email-based login credentials."
+    ],
+    [
+      "na",
+      "a",
+      "(Z)Lam;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the kind used for numeric account login credentials."
+    ],
+    [
+      "ri",
+      "a",
+      "(Z)Lam;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the alternate kind for the numeric credential format."
+    ],
+    [
+      "lb",
+      "c",
+      "(B)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Defines how a cache node obtains its stored value."
+    ],
+    [
+      "re",
+      "c",
+      "(B)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Reads the value held by the cache entry’s strong reference."
+    ],
+    [
+      "lb",
+      "e",
+      "(I)Z",
+      "usesSoftReference",
+      "Source-purpose review: Lets a lookup distinguish an entry that must be promoted back to a strong reference."
+    ],
+    [
+      "re",
+      "e",
+      "(I)Z",
+      "usesSoftReference",
+      "Source-purpose review: Reports that this entry holds the value directly."
+    ],
+    [
+      "t",
+      "a",
+      "(III)Z",
+      "isBitSet",
+      "Source-purpose review: Checks the requested bit in the integer mask."
+    ],
+    [
+      "t",
+      "b",
+      "(Z)V",
+      "tickTransientEffectTimers",
+      "Source-purpose review: Ages the timer on every active sprite effect in the scene."
+    ],
+    [
+      "t",
+      "d",
+      "(I)Ljava/lang/String;",
+      "getQueuedAccountPagePath",
+      "Source-purpose review: Returns the stored relative URL used by the account page action."
+    ],
+    [
+      "kk",
+      "c",
+      "(Z)Lbc;",
+      "getDefaultTextRenderer",
+      "Source-purpose review: Lazily constructs the shared text renderer from the default client font."
+    ],
+    [
+      "ri",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "queueAccountPageAction",
+      "Source-purpose review: Stores the relative account page path and queues action twelve."
+    ],
+    [
+      "lb",
+      "f",
+      "(I)[Lka;",
+      "buildDecodedRgbSpriteFrames",
+      "Source-purpose review: Expands each decoded indexed frame to RGB pixels with the shared palette."
+    ],
+    [
+      "lb",
+      "d",
+      "(I)V",
+      "clearCacheEntryStatics",
+      "Source-purpose review: Releases the cache entry type’s shared reference fields at shutdown."
+    ],
+    [
+      "lb",
+      "d",
+      "(B)V",
+      "initializeAbsoluteSineTable",
+      "Source-purpose review: Builds the 2048-entry fixed-point absolute sine table."
+    ],
+    [
+      "je",
+      "a",
+      "(ILjava/lang/Object;IJ)V",
+      "putWeightedValue",
+      "Source-purpose review: Removes the old key and evicts stale entries before storing a value with the supplied weight."
+    ],
+    [
+      "je",
+      "a",
+      "(Ljava/lang/String;I)Ljava/lang/String;",
+      "reverseString",
+      "Source-purpose review: Writes the source code units into the result in reverse order."
+    ],
+    [
+      "je",
+      "a",
+      "(IJ)V",
+      "removeValueByKey",
+      "Source-purpose review: Finds an entry by its long key and passes it to the entry removal routine."
+    ],
+    [
+      "je",
+      "a",
+      "(BLnc;)V",
+      "removeChildAudioStream",
+      "Source-purpose review: Detaches the supplied child stream from the shared mixer."
+    ],
+    [
+      "je",
+      "a",
+      "(BLjava/lang/String;)V",
+      "updateTooltipState",
+      "Source-purpose review: Tracks the pointer anchor, elapsed hover time and current tooltip text."
+    ],
+    [
+      "je",
+      "a",
+      "(Llb;I)V",
+      "unlinkCacheEntryAndRestoreCapacity",
+      "Source-purpose review: Unlinks the entry from both lookup and recency structures and returns its weight to capacity."
+    ],
+    [
+      "je",
+      "a",
+      "(Ljava/lang/Object;BJ)V",
+      "putValue",
+      "Source-purpose review: Stores the object with a default weight of one."
+    ],
+    [
+      "je",
+      "a",
+      "(JI)Ljava/lang/Object;",
+      "getValueAndRefreshRecency",
+      "Source-purpose review: Retrieves the value and promotes it to the newest entry, replacing the node when it held a soft reference."
+    ],
+    [
+      "nj",
+      "a",
+      "(Lka;I)V",
+      "setMembershipLogoSprite",
+      "Source-purpose review: Stores the loaded membership logo sprite for the common UI."
+    ],
+    [
+      "nj",
+      "a",
+      "(I)Lda;",
+      "beginBackward",
+      "Source-purpose review: Starts traversal at the sentinel’s previous node and advances the cursor along the previous link."
+    ],
+    [
+      "nj",
+      "a",
+      "(Lda;I)Lda;",
+      "beginBackwardAt",
+      "Source-purpose review: Starts previous-link traversal at a supplied node or the sentinel’s previous node."
+    ],
+    [
+      "nj",
+      "b",
+      "(Lda;I)Lda;",
+      "beginForwardAt",
+      "Source-purpose review: Starts next-link traversal at a supplied node or the sentinel’s next node."
+    ],
+    [
+      "nj",
+      "a",
+      "(Z)Lda;",
+      "nextForward",
+      "Source-purpose review: Reads the cursor’s node and advances through its next link, stopping at the sentinel."
+    ],
+    [
+      "nj",
+      "b",
+      "(B)V",
+      "clearDequeCursorStatics",
+      "Source-purpose review: Clears the cursor class’s shared sprite and parameter tables."
+    ],
+    [
+      "nj",
+      "c",
+      "(B)Lda;",
+      "nextBackward",
+      "Source-purpose review: Reads the cursor’s node and advances through its previous link, stopping at the sentinel."
+    ],
+    [
+      "nj",
+      "c",
+      "(I)Lda;",
+      "beginForward",
+      "Source-purpose review: Starts traversal at the sentinel’s next node and advances the cursor along the next link."
+    ],
+    [
+      "nj",
+      "a",
+      "(Ljava/lang/String;ZLjava/lang/String;Z)Lt;",
+      "createLoginCredentialsFromText",
+      "Source-purpose review: Selects textual email or base-37 account credentials for the entered account and password."
+    ],
+    [
+      "ga",
+      "a",
+      "([Lka;II)V",
+      "setFrameSpritesForState",
+      "Source-purpose review: Creates the layer if needed and assigns its frame sprites for the given widget state."
+    ],
+    [
+      "ga",
+      "a",
+      "(Lga;ZI)V",
+      "copyStatefulStyleTo",
+      "Source-purpose review: Copies base style settings and, when enabled, duplicates the state layers into the target style."
+    ],
+    [
+      "ga",
+      "a",
+      "(BLka;)V",
+      "setBackgroundSpriteForAllStates",
+      "Source-purpose review: Sets the background sprite on every existing widget state layer."
+    ],
+    [
+      "ga",
+      "a",
+      "(ILeg;[Ljava/lang/String;ILjava/lang/String;)I",
+      "wrapBalancedText",
+      "Source-purpose review: Measures the text and wraps it into lines using an adjusted target width to balance the result."
+    ],
+    [
+      "ga",
+      "a",
+      "(B[Lka;)V",
+      "setFrameSpritesForAllStates",
+      "Source-purpose review: Assigns the same frame sprite array to each existing state layer."
+    ],
+    [
+      "ga",
+      "a",
+      "(II)Lgj;",
+      "createAppearanceForState",
+      "Source-purpose review: Creates and stores a new appearance layer in the requested state slot."
+    ],
+    [
+      "gj",
+      "a",
+      "(B[Lka;)Lgj;",
+      "setFrameSprites",
+      "Source-purpose review: Updates the nine-slice sprite set of this style layer."
+    ],
+    [
+      "gj",
+      "a",
+      "(ZI)Lgj;",
+      "setPaintBeforeApplying",
+      "Source-purpose review: Controls whether this style draws the current accumulated layer before overriding it."
+    ],
+    [
+      "gj",
+      "a",
+      "(IB)Lgj;",
+      "setHorizontalContentOffset",
+      "Source-purpose review: Sets the horizontal offset used by the layer when drawing its sprite and text."
+    ],
+    [
+      "gj",
+      "b",
+      "(II)Lgj;",
+      "setTextColor",
+      "Source-purpose review: Sets the color supplied to the paragraph painter."
+    ],
+    [
+      "gj",
+      "a",
+      "(Lgj;B)V",
+      "copyAppearanceTo",
+      "Source-purpose review: Copies sprite, spacing and color settings to another appearance layer."
+    ],
+    [
+      "gj",
+      "a",
+      "(IIZ)V",
+      "openGameOverlayMenu",
+      "Source-purpose review: Builds the overlay rows and action mappings, then initializes the menu selection."
+    ],
+    [
+      "gj",
+      "a",
+      "(ILee;ILga;B)V",
+      "drawWidgetAppearance",
+      "Source-purpose review: Draws the style’s frame, aligned sprite and resolved label for the supplied widget."
+    ],
+    [
+      "gj",
+      "a",
+      "(IBI)Ljava/lang/String;",
+      "formatPageCounter",
+      "Source-purpose review: Formats the current page and page count separated by a slash."
+    ],
+    [
+      "gj",
+      "b",
+      "(IB)Lgj;",
+      "setTextShadowColor",
+      "Source-purpose review: Stores the shadow color supplied alongside the foreground color."
+    ],
+    [
+      "gj",
+      "a",
+      "(ILgj;Lga;IILee;)V",
+      "applyAppearanceOverrides",
+      "Source-purpose review: Copies the values specified by this layer onto the accumulated widget appearance."
+    ],
+    [
+      "gj",
+      "a",
+      "(II)Lgj;",
+      "setVerticalContentOffset",
+      "Source-purpose review: Sets the vertical offset used to draw the layer’s sprite and text."
+    ],
+    [
+      "gj",
+      "b",
+      "(I)V",
+      "resetAppearance",
+      "Source-purpose review: Clears the appearance artwork and restores the default opacity, colors and offsets."
+    ],
+    [
+      "qa",
+      "a",
+      "([IILge;)Lge;",
+      "copyIndexedSpriteWithPalette",
+      "Source-purpose review: Copies the sprite dimensions and index data while replacing its RGB palette."
+    ],
+    [
+      "qa",
+      "a",
+      "(I[Ljava/lang/CharSequence;)Ljava/lang/String;",
+      "joinAllText",
+      "Source-purpose review: Concatenates the entire supplied array of text fragments."
+    ],
+    [
+      "qa",
+      "a",
+      "(I)V",
+      "clearAccountInputStatics",
+      "Source-purpose review: Releases the shared references held by the account input class."
+    ],
+    [
+      "qa",
+      "b",
+      "(B)Z",
+      "shouldSubmitValue",
+      "Source-purpose review: Returns the boolean used by account creation to decide whether to include the wrapped value."
+    ],
+    [
+      "qa",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getText",
+      "Source-purpose review: Returns the stored text, normalized to an empty string at construction when the source was null."
+    ],
+    [
+      "ra",
+      "a",
+      "(IIIIIIII)V",
+      "drawTowerSurfaceBands",
+      "Source-purpose review: Draws the visible strips for the four surface bits in the tower tile."
+    ],
+    [
+      "ra",
+      "a",
+      "(I)I",
+      "getStartupGraphicsPercent",
+      "Source-purpose review: Returns the startup progress milestone based on available archive indexes and UI groups."
+    ],
+    [
+      "ra",
+      "a",
+      "(IIIII)Z",
+      "intersectsSolidTowerSurface",
+      "Source-purpose review: Tests the barrel-wrapped tile columns and subrows overlapped by a rectangle against solid surface flags."
+    ],
+    [
+      "ra",
+      "a",
+      "(ZIZLka;IIIII)V",
+      "drawTowerScene",
+      "Source-purpose review: Draws the visible tower rows with the requested render pass and clip bounds."
+    ],
+    [
+      "ra",
+      "b",
+      "(B)V",
+      "rebuildTowerColumnProjection",
+      "Source-purpose review: Recomputes the projection across the sixty-four angular columns using the tower radius tables."
+    ],
+    [
+      "ra",
+      "a",
+      "(II)V",
+      "buildCroppedTowerSpriteCache",
+      "Source-purpose review: Pre-renders each supported crop width into reusable tower sprite buffers."
     ]
   ],
   "fields": [
