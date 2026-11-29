@@ -709,6 +709,41 @@
       "ja",
       "ClientScreenState",
       "Holds the current screen ID and prepares the text and button layout for client notices."
+    ],
+    [
+      "g",
+      "WidgetNode",
+      "A renderable widget with a child list, inherited styling and local bounds."
+    ],
+    [
+      "ol",
+      "VerticalScrollbar",
+      "Composes the arrow buttons, track regions and draggable thumb for a vertical scroll control."
+    ],
+    [
+      "bd",
+      "WidgetStyleLayer",
+      "Holds the background slices, icon, text settings and optional overrides for a widget appearance."
+    ],
+    [
+      "hf",
+      "StatefulWidgetStyle",
+      "Stores the style layers per widget state and applies them when drawing the widget."
+    ],
+    [
+      "hl",
+      "SecondaryNodeQueue",
+      "Implements a sentinel-rooted deque over the nodes’ secondary links."
+    ],
+    [
+      "ee",
+      "StartupMesh",
+      "Stores the startup mesh vertex and geometry arrays and computes the bounds used by the logo renderer."
+    ],
+    [
+      "mb",
+      "QuickChatPhrase",
+      "Decodes phrase text, related phrase IDs, and the parameter definitions for a quick-chat message."
     ]
   ],
   "methods": [
@@ -11029,6 +11064,356 @@
       "(BLjava/lang/String;Ljava/lang/String;)Z",
       "containsNameOrReverseWithoutUnderscores",
       "Source-purpose review: Checks the candidate text for the normalized name in either direction."
+    ],
+    [
+      "g",
+      "a",
+      "(BZ)V",
+      "drawWidgetTree",
+      "Source-purpose review: Draws the widget hierarchy using the full raster size as the root bounds."
+    ],
+    [
+      "g",
+      "a",
+      "(IIBIZI)V",
+      "updateWidgetTree",
+      "Source-purpose review: Advances widget motion, processes its clipped region, and updates child widgets."
+    ],
+    [
+      "g",
+      "a",
+      "(Lg;I)V",
+      "addChildWidget",
+      "Source-purpose review: Adds a child to the widget’s child list, allocating that list when needed."
+    ],
+    [
+      "g",
+      "a",
+      "(IZ)V",
+      "updateRootWidget",
+      "Source-purpose review: Resets the shared pointer state and updates the tree against the full render bounds."
+    ],
+    [
+      "g",
+      "a",
+      "(ILg;)V",
+      "inheritDefinedStyleProperties",
+      "Source-purpose review: Copies the explicitly set values from the source widget’s style."
+    ],
+    [
+      "g",
+      "a",
+      "(IIZZIZZZIZZ)V",
+      "renderWidgetAndChildren",
+      "Source-purpose review: Calculates screen coordinates, intersects the widget clip, and draws its content and child widgets."
+    ],
+    [
+      "ol",
+      "f",
+      "(I)Z",
+      "isScrollbarThumbHeld",
+      "Source-purpose review: Reports whether the scrollbar thumb is held for dragging."
+    ],
+    [
+      "ol",
+      "e",
+      "(B)Z",
+      "pollLineUp",
+      "Source-purpose review: Reports a top-arrow press or a repeated upward line scroll after the repeat delay."
+    ],
+    [
+      "ol",
+      "d",
+      "(B)Z",
+      "pollLineDown",
+      "Source-purpose review: Reports a bottom-arrow press or a repeated downward line scroll after the repeat delay."
+    ],
+    [
+      "ol",
+      "e",
+      "(I)Z",
+      "pollPageUp",
+      "Source-purpose review: Reports a press or repeat in the section of the track above the thumb."
+    ],
+    [
+      "ol",
+      "f",
+      "(B)Z",
+      "pollPageDown",
+      "Source-purpose review: Reports a press or repeat in the section of the track below the thumb."
+    ],
+    [
+      "ol",
+      "a",
+      "(IIIIIIII)V",
+      "setScrollbarBoundsAndRange",
+      "Source-purpose review: Assigns the scrollbar bounds and initializes the track for the supplied scroll range."
+    ],
+    [
+      "ol",
+      "a",
+      "(IIBZ)I",
+      "getScrollOffsetFromThumb",
+      "Source-purpose review: Converts the thumb position into a content scroll offset, clamping it when requested."
+    ],
+    [
+      "ol",
+      "a",
+      "(BIII)V",
+      "layoutScrollbarTrack",
+      "Source-purpose review: Positions the arrows, track regions and thumb using the viewport size, content size and offset."
+    ],
+    [
+      "ol",
+      "a",
+      "(III)I",
+      "getDraggedScrollOffset",
+      "Source-purpose review: Returns the content scroll offset represented by the current position of the dragged thumb."
+    ],
+    [
+      "bd",
+      "a",
+      "(II)Lbd;",
+      "setTextShadowColor",
+      "Source-purpose review: Sets the text shadow color used by the widget style layer."
+    ],
+    [
+      "bd",
+      "a",
+      "(ILgl;IILhf;)V",
+      "drawWidgetStyleLayer",
+      "Source-purpose review: Draws the layer’s frame slices, aligned icon and styled text."
+    ],
+    [
+      "bd",
+      "b",
+      "(IZ)Lbd;",
+      "setTextColor",
+      "Source-purpose review: Sets the text color on the style layer and returns it for chaining."
+    ],
+    [
+      "bd",
+      "a",
+      "(IZ)Lbd;",
+      "setPaintPreviousLayer",
+      "Source-purpose review: Controls whether the accumulated style is painted before applying this layer."
+    ],
+    [
+      "bd",
+      "b",
+      "(II)Lbd;",
+      "setHorizontalContentOffset",
+      "Source-purpose review: Sets the horizontal offset used when positioning the icon and text."
+    ],
+    [
+      "bd",
+      "c",
+      "(II)Lbd;",
+      "setVerticalContentOffset",
+      "Source-purpose review: Sets the vertical offset used when positioning the icon and text."
+    ],
+    [
+      "bd",
+      "a",
+      "(I)V",
+      "resetStyleLayer",
+      "Source-purpose review: Resets the icon, frame, offsets, and text settings before applying a new layer."
+    ],
+    [
+      "bd",
+      "a",
+      "(ILbd;)V",
+      "copyStyleLayerTo",
+      "Source-purpose review: Copies this layer’s style properties to the supplied layer."
+    ],
+    [
+      "bd",
+      "a",
+      "([Lci;B)Lbd;",
+      "setFrameSprites",
+      "Source-purpose review: Installs the sprite slices used to draw this layer’s frame."
+    ],
+    [
+      "bd",
+      "a",
+      "(Lgl;Lbd;Lhf;IBI)V",
+      "applyWidgetStyleOverrides",
+      "Source-purpose review: Optionally draws the previous style and then applies each explicitly defined style property."
+    ],
+    [
+      "hf",
+      "a",
+      "(II[Lci;)V",
+      "setStateFrameSprites",
+      "Source-purpose review: Sets the frame sprites for the specified widget state, creating the layer if necessary."
+    ],
+    [
+      "hf",
+      "a",
+      "(ILci;)V",
+      "setSharedContentSprite",
+      "Source-purpose review: Updates the content sprite on each populated widget state layer."
+    ],
+    [
+      "hf",
+      "a",
+      "([Lci;B)V",
+      "setSharedFrameSprites",
+      "Source-purpose review: Updates the frame sprites on each populated widget state layer."
+    ],
+    [
+      "hf",
+      "a",
+      "(ZLhf;B)V",
+      "copyWidgetStateStylesTo",
+      "Source-purpose review: Copies the base style and the six optional per-state style layers to the target style."
+    ],
+    [
+      "hf",
+      "a",
+      "(II)Lbd;",
+      "createStateStyleLayer",
+      "Source-purpose review: Creates and installs an empty style layer for the specified widget state."
+    ],
+    [
+      "hl",
+      "a",
+      "(Z)I",
+      "size",
+      "Source-purpose review: Counts nodes by walking the secondary links from the sentinel."
+    ],
+    [
+      "hl",
+      "a",
+      "(B)Lvh;",
+      "removeFirst",
+      "Source-purpose review: Removes and returns the first node if the deque is nonempty."
+    ],
+    [
+      "hl",
+      "a",
+      "(ILvh;)V",
+      "addLast",
+      "Source-purpose review: Unlinks an already-linked node and inserts it just before the sentinel."
+    ],
+    [
+      "hl",
+      "a",
+      "(I)Lvh;",
+      "nextForward",
+      "Source-purpose review: Returns the next node in the current iteration and clears the cursor at the sentinel."
+    ],
+    [
+      "hl",
+      "c",
+      "(I)Lvh;",
+      "beginForward",
+      "Source-purpose review: Starts iteration at the first node and records its successor as the cursor."
+    ],
+    [
+      "hl",
+      "a",
+      "(Lfa;IBI)Lci;",
+      "loadFirstIndexedSpriteById",
+      "Source-purpose review: Loads the sprite resource and returns the first decoded indexed sprite."
+    ],
+    [
+      "hl",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)V",
+      "showLoginForm",
+      "Source-purpose review: Closes the prior dialog and displays the login form with the supplied initial credentials."
+    ],
+    [
+      "ee",
+      "c",
+      "(B)V",
+      "ensureMeshBounds",
+      "Source-purpose review: Computes and caches the minimum and maximum coordinates for the mesh vertices."
+    ],
+    [
+      "ee",
+      "a",
+      "(I)V",
+      "invalidateMeshBounds",
+      "Source-purpose review: Marks the cached mesh bounds for recomputation."
+    ],
+    [
+      "ee",
+      "a",
+      "(ZIIII)V",
+      "scaleMeshVertices",
+      "Source-purpose review: Scales each vertex axis by its numerator and a common divisor."
+    ],
+    [
+      "ee",
+      "a",
+      "(ZIII)V",
+      "translateMeshVertices",
+      "Source-purpose review: Adds a separate coordinate offset to each vertex axis."
+    ],
+    [
+      "ee",
+      "a",
+      "(BLfa;)V",
+      "decodeStartupLogoAudio",
+      "Source-purpose review: Loads the startup logo music from the archive and decodes it to PCM."
+    ],
+    [
+      "ee",
+      "a",
+      "(B)V",
+      "handleContactListPacket",
+      "Source-purpose review: Decodes the received contact entries and updates the corresponding client lists."
+    ],
+    [
+      "ee",
+      "b",
+      "(B)V",
+      "clearStartupMeshStatics",
+      "Source-purpose review: Clears the static archive, text and image references on the mesh class."
+    ],
+    [
+      "mb",
+      "d",
+      "(I)Ljava/awt/Canvas;",
+      "getActiveGameCanvas",
+      "Source-purpose review: Returns the fullscreen canvas when available or the regular game canvas otherwise."
+    ],
+    [
+      "mb",
+      "c",
+      "(I)V",
+      "markRelatedPhrasesAsGlobal",
+      "Source-purpose review: Sets the global namespace flag on each related phrase ID."
+    ],
+    [
+      "mb",
+      "b",
+      "(II)Z",
+      "hasGameFeatureFlag",
+      "Source-purpose review: Checks the requested game feature flag with an unconditional match for the sentinel."
+    ],
+    [
+      "mb",
+      "a",
+      "(Ldh;Z)V",
+      "decodeQuickChatPhrase",
+      "Source-purpose review: Decodes phrase fields by opcode until the end marker."
+    ],
+    [
+      "mb",
+      "a",
+      "(Z)Ljava/lang/String;",
+      "getPhrasePreviewText",
+      "Source-purpose review: Joins phrase text fragments with ellipses where parameters will be substituted."
+    ],
+    [
+      "mb",
+      "a",
+      "(Ldh;BI)V",
+      "decodeQuickChatPhraseField",
+      "Source-purpose review: Decodes the text fragments, related phrase IDs, or parameter arrays associated with the given opcode."
     ]
   ],
   "fields": [

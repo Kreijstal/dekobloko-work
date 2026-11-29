@@ -920,6 +920,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:bd",
+      "originalName": "bd",
+      "to": "WidgetStyleLayer",
+      "evidence": "Holds the background slices, icon, text settings and optional overrides for a widget appearance.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:be",
       "originalName": "be",
       "to": "StrongCacheEntry",
@@ -1109,6 +1116,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ee",
+      "originalName": "ee",
+      "to": "StartupMesh",
+      "evidence": "Stores the startup mesh vertex and geometry arrays and computes the bounds used by the logo renderer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ef",
       "originalName": "ef",
       "to": "DisplayMode",
@@ -1211,6 +1225,13 @@
       "originalName": "fk",
       "to": "MidiFileReader",
       "evidence": "Reads MIDI track chunks and tracks the cursor, tick and running status of each track.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:g",
+      "originalName": "g",
+      "to": "WidgetNode",
+      "evidence": "A renderable widget with a child list, inherited styling and local bounds.",
       "confidence": "reviewed"
     },
     {
@@ -1319,6 +1340,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:hf",
+      "originalName": "hf",
+      "to": "StatefulWidgetStyle",
+      "evidence": "Stores the style layers per widget state and applies them when drawing the widget.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hg",
       "originalName": "hg",
       "to": "VorbisCodebook",
@@ -1351,6 +1379,13 @@
       "originalName": "hk",
       "to": "MissionResult",
       "evidence": "Stores the mission outcome, scores, casualty counts, and recovered equipment.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:hl",
+      "originalName": "hl",
+      "to": "SecondaryNodeQueue",
+      "evidence": "Implements a sentinel-rooted deque over the nodes’ secondary links.",
       "confidence": "reviewed"
     },
     {
@@ -1627,6 +1662,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:mb",
+      "originalName": "mb",
+      "to": "QuickChatPhrase",
+      "evidence": "Decodes phrase text, related phrase IDs, and the parameter definitions for a quick-chat message.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:md",
       "originalName": "md",
       "to": "VorbisResidue",
@@ -1778,6 +1820,13 @@
       "originalName": "oj",
       "to": "SpriteState",
       "evidence": "DualLinkNode subclass holding the full/trimmed dimension and offset integers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ol",
+      "originalName": "ol",
+      "to": "VerticalScrollbar",
+      "evidence": "Composes the arrow buttons, track regions and draggable thumb for a vertical scroll control.",
       "confidence": "reviewed"
     },
     {
@@ -3643,6 +3692,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bd.a(I)V",
+      "originalName": "a",
+      "to": "resetStyleLayer",
+      "evidence": "Source-purpose review: Resets the icon, frame, offsets, and text settings before applying a new layer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.a(II)Lbd;",
+      "originalName": "a",
+      "to": "setTextShadowColor",
+      "evidence": "Source-purpose review: Sets the text shadow color used by the widget style layer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.a(ILbd;)V",
+      "originalName": "a",
+      "to": "copyStyleLayerTo",
+      "evidence": "Source-purpose review: Copies this layer’s style properties to the supplied layer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.a(ILgl;IILhf;)V",
+      "originalName": "a",
+      "to": "drawWidgetStyleLayer",
+      "evidence": "Source-purpose review: Draws the layer’s frame slices, aligned icon and styled text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.a(IZ)Lbd;",
+      "originalName": "a",
+      "to": "setPaintPreviousLayer",
+      "evidence": "Source-purpose review: Controls whether the accumulated style is painted before applying this layer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.a(Lgl;Lbd;Lhf;IBI)V",
+      "originalName": "a",
+      "to": "applyWidgetStyleOverrides",
+      "evidence": "Source-purpose review: Optionally draws the previous style and then applies each explicitly defined style property.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bd.a(Ljava/lang/Throwable;Ljava/lang/String;I)V",
       "originalName": "a",
       "to": "reportClientError",
@@ -3650,10 +3741,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bd.a([Lci;B)Lbd;",
+      "originalName": "a",
+      "to": "setFrameSprites",
+      "evidence": "Source-purpose review: Installs the sprite slices used to draw this layer’s frame.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bd.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 4 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.b(II)Lbd;",
+      "originalName": "b",
+      "to": "setHorizontalContentOffset",
+      "evidence": "Source-purpose review: Sets the horizontal offset used when positioning the icon and text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.b(IZ)Lbd;",
+      "originalName": "b",
+      "to": "setTextColor",
+      "evidence": "Source-purpose review: Sets the text color on the style layer and returns it for chaining.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.c(II)Lbd;",
+      "originalName": "c",
+      "to": "setVerticalContentOffset",
+      "evidence": "Source-purpose review: Sets the vertical offset used when positioning the icon and text.",
       "confidence": "reviewed"
     },
     {
@@ -5505,6 +5624,55 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ee.a(B)V",
+      "originalName": "a",
+      "to": "handleContactListPacket",
+      "evidence": "Source-purpose review: Decodes the received contact entries and updates the corresponding client lists.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ee.a(BLfa;)V",
+      "originalName": "a",
+      "to": "decodeStartupLogoAudio",
+      "evidence": "Source-purpose review: Loads the startup logo music from the archive and decodes it to PCM.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ee.a(I)V",
+      "originalName": "a",
+      "to": "invalidateMeshBounds",
+      "evidence": "Source-purpose review: Marks the cached mesh bounds for recomputation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ee.a(ZIII)V",
+      "originalName": "a",
+      "to": "translateMeshVertices",
+      "evidence": "Source-purpose review: Adds a separate coordinate offset to each vertex axis.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ee.a(ZIIII)V",
+      "originalName": "a",
+      "to": "scaleMeshVertices",
+      "evidence": "Source-purpose review: Scales each vertex axis by its numerator and a common divisor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ee.b(B)V",
+      "originalName": "b",
+      "to": "clearStartupMeshStatics",
+      "evidence": "Source-purpose review: Clears the static archive, text and image references on the mesh class.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ee.c(B)V",
+      "originalName": "c",
+      "to": "ensureMeshBounds",
+      "evidence": "Source-purpose review: Computes and caches the minimum and maximum coordinates for the mesh vertices.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ef.a(BLjava/lang/String;)Z",
       "originalName": "a",
       "to": "isRepeatedCharacterString",
@@ -6506,6 +6674,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:g.a(BZ)V",
+      "originalName": "a",
+      "to": "drawWidgetTree",
+      "evidence": "Source-purpose review: Draws the widget hierarchy using the full raster size as the root bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:g.a(IIBIZI)V",
+      "originalName": "a",
+      "to": "updateWidgetTree",
+      "evidence": "Source-purpose review: Advances widget motion, processes its clipped region, and updates child widgets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:g.a(IIZZIZZZIZZ)V",
+      "originalName": "a",
+      "to": "renderWidgetAndChildren",
+      "evidence": "Source-purpose review: Calculates screen coordinates, intersects the widget clip, and draws its content and child widgets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:g.a(ILg;)V",
+      "originalName": "a",
+      "to": "inheritDefinedStyleProperties",
+      "evidence": "Source-purpose review: Copies the explicitly set values from the source widget’s style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:g.a(IZ)V",
+      "originalName": "a",
+      "to": "updateRootWidget",
+      "evidence": "Source-purpose review: Resets the shared pointer state and updates the tree against the full render bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:g.a(Lg;I)V",
+      "originalName": "a",
+      "to": "addChildWidget",
+      "evidence": "Source-purpose review: Adds a child to the widget’s child list, allocating that list when needed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:g.d(I)V",
       "originalName": "d",
       "to": "resetStaticState",
@@ -7395,10 +7605,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hf.a(II)Lbd;",
+      "originalName": "a",
+      "to": "createStateStyleLayer",
+      "evidence": "Source-purpose review: Creates and installs an empty style layer for the specified widget state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hf.a(II[Lci;)V",
+      "originalName": "a",
+      "to": "setStateFrameSprites",
+      "evidence": "Source-purpose review: Sets the frame sprites for the specified widget state, creating the layer if necessary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hf.a(ILci;)V",
+      "originalName": "a",
+      "to": "setSharedContentSprite",
+      "evidence": "Source-purpose review: Updates the content sprite on each populated widget state layer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hf.a(ILgl;IIZ)V",
       "originalName": "a",
       "to": "paintWidget",
       "evidence": "Source-purpose review: Paints the supplied widget at its origin. The base widget chooses when to call the painter and supplies the render flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hf.a(ZLhf;B)V",
+      "originalName": "a",
+      "to": "copyWidgetStateStylesTo",
+      "evidence": "Source-purpose review: Copies the base style and the six optional per-state style layers to the target style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hf.a([Lci;B)V",
+      "originalName": "a",
+      "to": "setSharedFrameSprites",
+      "evidence": "Source-purpose review: Updates the frame sprites on each populated widget state layer.",
       "confidence": "reviewed"
     },
     {
@@ -7528,10 +7773,59 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hl.a(B)Lvh;",
+      "originalName": "a",
+      "to": "removeFirst",
+      "evidence": "Source-purpose review: Removes and returns the first node if the deque is nonempty.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(BLjava/lang/String;Ljava/lang/String;)V",
+      "originalName": "a",
+      "to": "showLoginForm",
+      "evidence": "Source-purpose review: Closes the prior dialog and displays the login form with the supplied initial credentials.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(I)Lvh;",
+      "originalName": "a",
+      "to": "nextForward",
+      "evidence": "Source-purpose review: Returns the next node in the current iteration and clears the cursor at the sentinel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(ILvh;)V",
+      "originalName": "a",
+      "to": "addLast",
+      "evidence": "Source-purpose review: Unlinks an already-linked node and inserts it just before the sentinel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(Lfa;IBI)Lci;",
+      "originalName": "a",
+      "to": "loadFirstIndexedSpriteById",
+      "evidence": "Source-purpose review: Loads the sprite resource and returns the first decoded indexed sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(Z)I",
+      "originalName": "a",
+      "to": "size",
+      "evidence": "Source-purpose review: Counts nodes by walking the secondary links from the sentinel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hl.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.c(I)Lvh;",
+      "originalName": "c",
+      "to": "beginForward",
+      "evidence": "Source-purpose review: Starts iteration at the first node and records its successor as the cursor.",
       "confidence": "reviewed"
     },
     {
@@ -9495,10 +9789,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mb.a(Ldh;BI)V",
+      "originalName": "a",
+      "to": "decodeQuickChatPhraseField",
+      "evidence": "Source-purpose review: Decodes the text fragments, related phrase IDs, or parameter arrays associated with the given opcode.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mb.a(Ldh;Z)V",
+      "originalName": "a",
+      "to": "decodeQuickChatPhrase",
+      "evidence": "Source-purpose review: Decodes phrase fields by opcode until the end marker.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mb.a(Z)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getPhrasePreviewText",
+      "evidence": "Source-purpose review: Joins phrase text fragments with ellipses where parameters will be substituted.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mb.b(II)Z",
+      "originalName": "b",
+      "to": "hasGameFeatureFlag",
+      "evidence": "Source-purpose review: Checks the requested game feature flag with an unconditional match for the sentinel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mb.b(Z)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 3 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 762ce9a085a3105ac4f0587c8757e881cb659bbe6f434c4ef6837270c818d08d.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mb.c(I)V",
+      "originalName": "c",
+      "to": "markRelatedPhrasesAsGlobal",
+      "evidence": "Source-purpose review: Sets the global namespace flag on each related phrase ID.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mb.d(I)Ljava/awt/Canvas;",
+      "originalName": "d",
+      "to": "getActiveGameCanvas",
+      "evidence": "Source-purpose review: Returns the fullscreen canvas when available or the regular game canvas otherwise.",
       "confidence": "reviewed"
     },
     {
@@ -10178,6 +10514,69 @@
       "originalName": "d",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.a(BIII)V",
+      "originalName": "a",
+      "to": "layoutScrollbarTrack",
+      "evidence": "Source-purpose review: Positions the arrows, track regions and thumb using the viewport size, content size and offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.a(IIBZ)I",
+      "originalName": "a",
+      "to": "getScrollOffsetFromThumb",
+      "evidence": "Source-purpose review: Converts the thumb position into a content scroll offset, clamping it when requested.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.a(III)I",
+      "originalName": "a",
+      "to": "getDraggedScrollOffset",
+      "evidence": "Source-purpose review: Returns the content scroll offset represented by the current position of the dragged thumb.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.a(IIIIIIII)V",
+      "originalName": "a",
+      "to": "setScrollbarBoundsAndRange",
+      "evidence": "Source-purpose review: Assigns the scrollbar bounds and initializes the track for the supplied scroll range.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.d(B)Z",
+      "originalName": "d",
+      "to": "pollLineDown",
+      "evidence": "Source-purpose review: Reports a bottom-arrow press or a repeated downward line scroll after the repeat delay.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.e(B)Z",
+      "originalName": "e",
+      "to": "pollLineUp",
+      "evidence": "Source-purpose review: Reports a top-arrow press or a repeated upward line scroll after the repeat delay.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.e(I)Z",
+      "originalName": "e",
+      "to": "pollPageUp",
+      "evidence": "Source-purpose review: Reports a press or repeat in the section of the track above the thumb.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.f(B)Z",
+      "originalName": "f",
+      "to": "pollPageDown",
+      "evidence": "Source-purpose review: Reports a press or repeat in the section of the track below the thumb.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.f(I)Z",
+      "originalName": "f",
+      "to": "isScrollbarThumbHeld",
+      "evidence": "Source-purpose review: Reports whether the scrollbar thumb is held for dragging.",
       "confidence": "reviewed"
     },
     {
@@ -13739,7 +14138,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-terraphoenix-rules.mjs": "2b9ef0307d7e8ad8295f9a6d9e8e1d74cc01f0b1d1f8bbcad95b45bfce2e3b38",
-      "terraphoenix-names.json": "8bfd7a1fe31ab988bb0fb10463f0c13c999bf693d8d21df3ef4e348ea688eea8",
+      "terraphoenix-names.json": "aee2b0925a876d166437693973fe420f0d479c745deb101f673338c2746ae4e0",
       "reproduce-terraphoenix.mjs": "26ebcd63f823ab4b28fe91b15329343bbc2ebca2f78d4652cffe0e8f8baf425a",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
