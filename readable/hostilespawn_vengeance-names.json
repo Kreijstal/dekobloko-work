@@ -1449,6 +1449,41 @@
       "bi",
       "InvalidFieldStatusAndEffectRendering",
       "Owns the invalid-field marker and draws world effects using their projected positions, angles and fading sprites."
+    ],
+    [
+      "s",
+      "AccountRequestIdentifier",
+      "Stores the identifier string and whether to include it in a lookup request."
+    ],
+    [
+      "m",
+      "PendingBinarySubmission",
+      "Retains the submission bytes and the checksum used to match the queued response."
+    ],
+    [
+      "lb",
+      "AccountServicePacketHandlers",
+      "Advances account service requests and handles results for queued integer and achievement requests."
+    ],
+    [
+      "ml",
+      "AccountValidationAndPacketSupport",
+      "Validates account text and forwards the credential payload for packet encoding."
+    ],
+    [
+      "hg",
+      "CredentialPayloadWriter",
+      "Writes the encrypted account request body together with its encoded key block."
+    ],
+    [
+      "wd",
+      "IncomingGamePacketReader",
+      "Assembles incoming packets from the game socket and delivers queued packets when the latency simulation is active."
+    ],
+    [
+      "vg",
+      "AccountTextAndPasswordRules",
+      "Formats account and menu text templates and validates the supported password lengths."
     ]
   ],
   "methods": [
@@ -15535,6 +15570,363 @@
       "(I)Z",
       "hasStartupIntroFinished",
       "Source-purpose review: Checks the startup logo timer against the frame when the intro finishes."
+    ],
+    [
+      "ak",
+      "a",
+      "(ZLjava/lang/String;Ljava/lang/String;)V",
+      "showLoginFormWithPrefill",
+      "Source-purpose review: Closes the preceding account dialog and displays the login form initialized from the supplied values."
+    ],
+    [
+      "ba",
+      "e",
+      "(B)V",
+      "showAccountConnectionResult",
+      "Source-purpose review: Handles the connection attempt outcome and shows the corresponding connection message when needed."
+    ],
+    [
+      "dh",
+      "a",
+      "(B)V",
+      "readChatAvailabilityReply",
+      "Source-purpose review: Consumes the chat availability response byte and clears the pending flag."
+    ],
+    [
+      "ee",
+      "a",
+      "(ZIZILjava/lang/String;Ljava/lang/String;)I",
+      "pollGameLoginHandshake",
+      "Source-purpose review: Advances game login through the connection, challenge, credentials and response stages."
+    ],
+    [
+      "fc",
+      "i",
+      "(I)Z",
+      "isAppletStartupMarkerSet",
+      "Source-purpose review: Queries the startup marker on the active applet."
+    ],
+    [
+      "fj",
+      "k",
+      "(I)Ljava/lang/Boolean;",
+      "getEmailAvailabilityReply",
+      "Source-purpose review: Returns the boxed email availability flag retained for the last reply."
+    ],
+    [
+      "fj",
+      "a",
+      "(Ljava/lang/String;IZLjava/lang/String;IBLjava/lang/String;)I",
+      "pollAccountCreation",
+      "Source-purpose review: Wraps the registration identifiers and advances the account creation exchange."
+    ],
+    [
+      "fj",
+      "a",
+      "(ILm;Z)V",
+      "writeBinarySubmission",
+      "Source-purpose review: Serializes a queued binary submission and stores its checksum for matching the acknowledgement."
+    ],
+    [
+      "s",
+      "a",
+      "(I)Ljava/lang/String;",
+      "getIdentifier",
+      "Source-purpose review: Returns the identifier stored in this request."
+    ],
+    [
+      "s",
+      "a",
+      "(B)Z",
+      "shouldIncludeInLookup",
+      "Source-purpose review: Returns whether the value should be included in the account lookup request."
+    ],
+    [
+      "s",
+      "a",
+      "(ILfd;IILkd;Ljava/awt/Component;ZI)V",
+      "initializeClientAudioOutputs",
+      "Source-purpose review: Configures the two audio outputs and attaches the music stream and effects mixer."
+    ],
+    [
+      "s",
+      "a",
+      "(Lgb;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "formatNamedArchiveGroupProgress",
+      "Source-purpose review: Formats the loading percentage of the named archive group or returns the fallback while the index loads."
+    ],
+    [
+      "s",
+      "a",
+      "(Z)V",
+      "clearAccountRequestStatics",
+      "Source-purpose review: Clears the shared packet buffer, sprite and account strings."
+    ],
+    [
+      "s",
+      "a",
+      "(IIII)V",
+      "drawYellowTintedMenuSprite",
+      "Source-purpose review: Copies sufficiently bright menu sprite pixels to the game raster using the yellow tint."
+    ],
+    [
+      "m",
+      "c",
+      "(I)Z",
+      "hasOpenGuestPlayDialog",
+      "Source-purpose review: Reports whether the guest play dialog host currently has a top dialog."
+    ],
+    [
+      "m",
+      "a",
+      "(IZLfd;IIIIIIJLjava/lang/String;IIZ)V",
+      "initializeGameConnectionState",
+      "Source-purpose review: Initializes packet buffers, server and build configuration, and access to the local client seed file."
+    ],
+    [
+      "m",
+      "a",
+      "(Z)J",
+      "getGameConnectionElapsedMillis",
+      "Source-purpose review: Returns the time elapsed since the game connection attempt started."
+    ],
+    [
+      "lb",
+      "b",
+      "(I)V",
+      "readAchievementAndIntegerArrayReply",
+      "Source-purpose review: Completes a queued integer-array request with returned or default data, or acknowledges an achievement request."
+    ],
+    [
+      "lb",
+      "a",
+      "(IBLs;ZLs;Ljava/lang/String;I)I",
+      "pollAccountServiceRequest",
+      "Source-purpose review: Advances the account creation or lookup exchange and returns its response code when complete."
+    ],
+    [
+      "hg",
+      "a",
+      "([BIIILvi;Ljava/math/BigInteger;Ljava/math/BigInteger;)V",
+      "writeEncryptedCredentialPayload",
+      "Source-purpose review: Writes the padded encrypted payload and its wrapped key block to the supplied packet buffer."
+    ],
+    [
+      "ml",
+      "a",
+      "(BI)V",
+      "updateAccountScreenInput",
+      "Source-purpose review: Dispatches pending pointer and key input to the account screen."
+    ],
+    [
+      "ml",
+      "a",
+      "(ILjava/lang/String;)Lll;",
+      "validateEmailLocalPart",
+      "Source-purpose review: Checks the address segment before the at sign and returns the first local-part validation error."
+    ],
+    [
+      "ml",
+      "a",
+      "(Lvi;Ljava/math/BigInteger;ILjava/math/BigInteger;Lvi;)V",
+      "writeCredentialBufferPayload",
+      "Source-purpose review: Encrypts and writes the used portion of the supplied credential buffer."
+    ],
+    [
+      "ml",
+      "a",
+      "(BLjava/lang/CharSequence;)Ljava/lang/String;",
+      "getDisplayNameValidationError",
+      "Source-purpose review: Returns the validation message for the proposed display name."
+    ],
+    [
+      "ml",
+      "a",
+      "(IIIIIIIIIIIIIIZI)V",
+      "drawGouraudBlendedTriangle",
+      "Source-purpose review: Orders vertices by vertical coordinate before drawing the triangle with interpolated colors."
+    ],
+    [
+      "wd",
+      "a",
+      "(I[I)Z",
+      "pollIncomingGamePacket",
+      "Source-purpose review: Reads the next packet opcode and payload or delivers the next due packet from the latency queue."
+    ],
+    [
+      "vg",
+      "a",
+      "(ZLjava/lang/String;)Z",
+      "hasInvalidPasswordLength",
+      "Source-purpose review: Checks the password against the configured minimum and maximum lengths."
+    ],
+    [
+      "vg",
+      "a",
+      "(I)V",
+      "clearAccountTextAndSceneReferences",
+      "Source-purpose review: Clears retained account text, scene sprites and audio resources."
+    ],
+    [
+      "ic",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/Throwable;)V",
+      "reportClientError",
+      "Source-purpose review: Formats the exception and context, prints the client error and submits the diagnostic when the reporting applet is available."
+    ],
+    [
+      "ic",
+      "b",
+      "(Ljava/lang/String;B)Lll;",
+      "validateEmailDomain",
+      "Source-purpose review: Checks address domain length, splits the labels and validates the final suffix."
+    ],
+    [
+      "jm",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getCurrentEmailIdentifier",
+      "Source-purpose review: Returns the registration or pending email address, or the retained fallback identifier for this phase."
+    ],
+    [
+      "kj",
+      "b",
+      "(I)Ls;",
+      "buildAccountNameLookupIdentifier",
+      "Source-purpose review: Wraps the active account name and the flag indicating whether to include it in the lookup."
+    ],
+    [
+      "la",
+      "a",
+      "(ILjava/lang/String;B)V",
+      "showLoginResult",
+      "Source-purpose review: Updates the active login dialog for the server result and opens display-name selection when required."
+    ],
+    [
+      "la",
+      "b",
+      "(I)V",
+      "disposeClientAudioOutputs",
+      "Source-purpose review: Disposes both shared audio outputs when present."
+    ],
+    [
+      "la",
+      "a",
+      "(II)V",
+      "initializeLocalizedStartupLabels",
+      "Source-purpose review: Selects the startup and input message text for the client language."
+    ],
+    [
+      "la",
+      "a",
+      "(IZ)I",
+      "sampleMenuSineTable",
+      "Source-purpose review: Returns a sample from the 2048-entry menu sine table."
+    ],
+    [
+      "la",
+      "b",
+      "(Z)Ls;",
+      "buildEmailLookupIdentifier",
+      "Source-purpose review: Wraps the current email identifier with the flag for a pending availability request."
+    ],
+    [
+      "lc",
+      "a",
+      "(ZLgb;Lgb;ILgb;)V",
+      "initializeAccountFormResources",
+      "Source-purpose review: Resets the availability request, loads shared interface assets and initializes the account form state."
+    ],
+    [
+      "mb",
+      "a",
+      "(B)V",
+      "readIntegerRecordResponse",
+      "Source-purpose review: Completes an integer-array read or acknowledges a queued integer record by its selectors."
+    ],
+    [
+      "mb",
+      "d",
+      "(II)V",
+      "flushOutgoingGamePackets",
+      "Source-purpose review: Flushes the outgoing buffer to the active socket and queues a keepalive if the connection has been idle."
+    ],
+    [
+      "mb",
+      "c",
+      "(II)Lnd;",
+      "findQuickChatParameterTypeById",
+      "Source-purpose review: Scans the quick-chat parameter definitions for the requested wire id."
+    ],
+    [
+      "md",
+      "c",
+      "(I)V",
+      "setAppletStartupMarker",
+      "Source-purpose review: Sets the startup marker on the active applet."
+    ],
+    [
+      "pe",
+      "b",
+      "(Z)V",
+      "returnToLoginForm",
+      "Source-purpose review: Returns to the login form with the registration email retained."
+    ],
+    [
+      "pe",
+      "a",
+      "(BI)V",
+      "writeByteArrayReadRequest",
+      "Source-purpose review: Writes the opcode and the byte-array read request selectors."
+    ],
+    [
+      "pj",
+      "a",
+      "(Ls;Ls;I)I",
+      "pollAccountLookup",
+      "Source-purpose review: Delegates a name or email lookup to the account service without supplying a password."
+    ],
+    [
+      "qc",
+      "d",
+      "(I)Ljava/lang/String;",
+      "getAccountLoginIdentifier",
+      "Source-purpose review: Selects the identifier for login from the active registration, lookup or login state."
+    ],
+    [
+      "ta",
+      "p",
+      "(I)Z",
+      "isGuestSession",
+      "Source-purpose review: Returns the guest-session flag used when deciding whether to submit game progress."
+    ],
+    [
+      "ta",
+      "a",
+      "(ILjava/lang/String;Ljava/applet/Applet;)V",
+      "openAppletRelativePage",
+      "Source-purpose review: Resolves the supplied page against the applet code base and opens it with the current session parameters."
+    ],
+    [
+      "uj",
+      "a",
+      "(Ljava/lang/CharSequence;I)Ljava/lang/String;",
+      "canonicalizeDisplayName",
+      "Source-purpose review: Encodes the display name as a base-37 value and formats that value back into display text."
+    ],
+    [
+      "vk",
+      "c",
+      "(I)V",
+      "writeReadyReflectionReplies",
+      "Source-purpose review: Writes a response packet for each completed reflection request."
+    ],
+    [
+      "wb",
+      "a",
+      "(ZZZZ)Ljava/lang/String;",
+      "getSaveResultsRequirementMessage",
+      "Source-purpose review: Selects the login requirement message for the combination of achievements, score and progress."
     ]
   ],
   "fields": [
