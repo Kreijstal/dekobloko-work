@@ -872,8 +872,8 @@
     ],
     [
       "sj",
-      "CollisionAndStartupResources",
-      "Provides collision checks and browser launch support and holds the startup loading labels."
+      "SliderWidget",
+      "Maps pointer positions into the slider range and distinguishes free movement from snapping to the nearest tick."
     ],
     [
       "te",
@@ -1124,6 +1124,96 @@
       "vf",
       "LevelFourAndEmailValidation",
       "Stores the level-four briefing and checks email domain text."
+    ],
+    [
+      "bf",
+      "PlayfieldEntity",
+      "Stores the position and type of an active playfield entity and implements its movement and collision behavior."
+    ],
+    [
+      "d",
+      "PlayfieldEffect",
+      "Updates and renders the position, lifetime and appearance of a playfield effect."
+    ],
+    [
+      "dg",
+      "FullscreenCountdownAndTooltipState",
+      "Holds the fullscreen timeout message and resets the shared hover timing state."
+    ],
+    [
+      "ee",
+      "CharacterEncodingAndFrameState",
+      "Defines the extended Windows-1252 character table and draws the current loading or menu frame."
+    ],
+    [
+      "fb",
+      "ChatRecordAndNameSuggestionText",
+      "Stores a received chat record and the text for the alternate account-name action."
+    ],
+    [
+      "gh",
+      "CheckBoxWidget",
+      "Holds the checked flag and uses the shared checkbox renderer and style."
+    ],
+    [
+      "lb",
+      "MeshVertexData",
+      "Stores mesh coordinates, transformation data and cached per-axis bounds."
+    ],
+    [
+      "lh",
+      "MusicTrackData",
+      "Decodes the music track data and loads the referenced sound samples."
+    ],
+    [
+      "li",
+      "SpriteAlignmentAndEntityQueue",
+      "Pads sprite buffers and registers entities in the appropriate queue according to their type."
+    ],
+    [
+      "nb",
+      "LogoMeshAndSoftwareDrawing",
+      "Loads the logo mesh and performs clipped software drawing of the logo and menu frames."
+    ],
+    [
+      "o",
+      "PowerupType",
+      "Stores the numeric properties of each powerup instance and supplies some shared menu resources."
+    ],
+    [
+      "pb",
+      "IncomingChatAndAccountDialog",
+      "Decodes incoming chat records and opens the shared account dialog."
+    ],
+    [
+      "pd",
+      "AccountFeedbackMessages",
+      "Selects and displays the account validation feedback in the active dialog."
+    ],
+    [
+      "pg",
+      "ScoreMilestoneState",
+      "Computes the adjusted game score and unlocks the achievements at score milestones."
+    ],
+    [
+      "qi",
+      "TooltipAndIndexedSpriteSupport",
+      "Tracks tooltip visibility and builds indexed sprites from the current decode buffers."
+    ],
+    [
+      "re",
+      "PendingHighscoreSubmission",
+      "Stores the score submission fields and assigns an identifier for matching its reply."
+    ],
+    [
+      "rj",
+      "PendingAchievementStatusRequest",
+      "Stores the in-flight achievement status values and the shared achievement labels."
+    ],
+    [
+      "sa",
+      "HighscoreAndAccountCharacterSupport",
+      "Queues highscore work and tests which characters can appear in an account name."
     ]
   ],
   "methods": [
@@ -9855,6 +9945,125 @@
       "(II)Lff;",
       "loadQuickChatPhrase",
       "Source-purpose review: Looks up a cached phrase definition or decodes and caches it from the corresponding archive."
+    ],
+    [
+      "sj",
+      "e",
+      "(I)I",
+      "getSliderRange",
+      "Source-purpose review: Returns the scale range used to position the slider ticks."
+    ],
+    [
+      "sj",
+      "a",
+      "(II)I",
+      "getSliderTickPosition",
+      "Source-purpose review: Returns the selected tick value or the invalid sentinel when the index is out of range."
+    ],
+    [
+      "sj",
+      "e",
+      "(B)I",
+      "getSliderTickCount",
+      "Source-purpose review: Returns the number of configured slider tick values."
+    ],
+    [
+      "d",
+      "b",
+      "(II)V",
+      "drawMovingParticleMarker",
+      "Source-purpose review: Draws a small marker relative to the current horizontal offset."
+    ],
+    [
+      "d",
+      "a",
+      "(I)V",
+      "clearEffectSupportReferences",
+      "Source-purpose review: Releases the shared resources held on the effect class."
+    ],
+    [
+      "dg",
+      "a",
+      "(I)V",
+      "resetTooltipState",
+      "Source-purpose review: Clears the current tooltip and resets its pointer origin and elapsed counter."
+    ],
+    [
+      "ee",
+      "a",
+      "(ILjava/awt/Canvas;Z)V",
+      "drawStartupOrMenuFrame",
+      "Source-purpose review: Selects the loading indicator, startup logo or active menu before drawing the frame."
+    ],
+    [
+      "fb",
+      "b",
+      "(I)I",
+      "getChatRetentionGroup",
+      "Source-purpose review: Classifies the record for the chat history quotas."
+    ],
+    [
+      "lb",
+      "a",
+      "(I[Ljava/lang/String;Ljava/lang/String;Lqe;I)I",
+      "wrapBalancedText",
+      "Source-purpose review: Measures the supplied text and balances its line widths around explicit breaks."
+    ],
+    [
+      "lb",
+      "a",
+      "(IIBI)V",
+      "translateMeshVertices",
+      "Source-purpose review: Offsets the three vertex coordinates for every mesh vertex."
+    ],
+    [
+      "nb",
+      "a",
+      "(Lue;B)V",
+      "loadStartupLogoMeshes",
+      "Source-purpose review: Loads the logo model archive and prepares its mesh and auxiliary arrays."
+    ],
+    [
+      "o",
+      "a",
+      "(Z)V",
+      "initializeMenuLabels",
+      "Source-purpose review: Populates the indexed menu labels from the shared UI text strings."
+    ],
+    [
+      "pb",
+      "a",
+      "(IZ)Lfb;",
+      "readIncomingChatRecord",
+      "Source-purpose review: Decodes the incoming chat message and its subtype and optional fields."
+    ],
+    [
+      "pd",
+      "a",
+      "(Ljava/lang/String;IB)V",
+      "showAccountOutcome",
+      "Source-purpose review: Updates the account dialog with the selected feedback message and result."
+    ],
+    [
+      "pg",
+      "a",
+      "(ZB)V",
+      "unlockScoreMilestoneAchievements",
+      "Source-purpose review: Adjusts the score for the current mode and checks the score achievement thresholds."
+    ],
+    [
+      "qi",
+      "a",
+      "(BLjava/lang/String;)V",
+      "updateTooltipState",
+      "Source-purpose review: Captures the pointer origin and resets the display timer when tooltip text changes."
+    ],
+    [
+      "sa",
+      "a",
+      "(BC)Z",
+      "isAccountNameCharacter",
+      "Source-purpose review: Filters control characters and permits supported letters, digits and account-name delimiters."
     ]
   ],
   "fields": [
