@@ -1524,6 +1524,81 @@
       "lp",
       "AppletHostSupport",
       "Resolves the active AWT container used for the applet and standalone window."
+    ],
+    [
+      "c",
+      "MenuScreenInitializer",
+      "Creates the menu screens and registers the option indices for each screen."
+    ],
+    [
+      "jf",
+      "StartupLogoRenderer",
+      "Renders the timed logo mesh and then draws the title and glow sprites using the current fade."
+    ],
+    [
+      "jl",
+      "FootballSkinMesh",
+      "Builds the football skin from 60 golden-ratio polyhedron vertices and their neighboring edges."
+    ],
+    [
+      "jj",
+      "FullscreenFrameSupport",
+      "Selects and opens a fullscreen frame through the existing platform dispatcher."
+    ],
+    [
+      "w",
+      "InheritedWidgetStyle",
+      "Copies set style fields and assets from a parent style, using sentinel values for unset fields."
+    ],
+    [
+      "ae",
+      "ContactRosterEntry",
+      "Stores the retained current and alternate contact labels with an insertion index."
+    ],
+    [
+      "qm",
+      "ContactLookupSupport",
+      "Normalizes contact names and searches the current contact cache, comparing names when hash keys coincide."
+    ],
+    [
+      "ra",
+      "AccountNameCharacterRules",
+      "Contains the allowed name character table and ASCII-letter and separator predicates."
+    ],
+    [
+      "aq",
+      "AccountFlowState",
+      "Holds the account form completion flag used by submit and dialog result handling."
+    ],
+    [
+      "ie",
+      "FixedPointTrigSupport",
+      "Initializes the sampled sine and cosine tables used by the procedural texture operators."
+    ],
+    [
+      "ob",
+      "OutlinedBitmapFontFactory",
+      "Builds outlined bitmap glyphs from sprite masks and the font metrics data."
+    ],
+    [
+      "vi",
+      "DitheredSpriteRenderer",
+      "Draws clipped indexed and RGB sprites through a 4-by-4 coverage mask for menu sprite fades."
+    ],
+    [
+      "on",
+      "MenuBackdropState",
+      "Stores the frame and padding used for the overlay backdrop and exposes its visibility flag."
+    ],
+    [
+      "jn",
+      "MenuAndRankingLayout",
+      "Draws the current menu option labels and holds the ranking scratch layout helpers."
+    ],
+    [
+      "cd",
+      "MeshVertexCapacitySupport",
+      "Expands the coordinate arrays when the mesh needs room to add more vertices."
     ]
   ],
   "methods": [
@@ -15652,6 +15727,237 @@
       "(I)V",
       "clearStaticReferences",
       "Source-purpose review: Clears the archive and retained canvas state during teardown."
+    ],
+    [
+      "c",
+      "a",
+      "(LTorquing;I)V",
+      "initializeMenuScreens",
+      "Source-purpose review: Registers the menu screen instances and their initial action arrays."
+    ],
+    [
+      "c",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lla;)Ljava/lang/String;",
+      "formatArchiveGroupLoadingProgress",
+      "Source-purpose review: Chooses the waiting label before the archive index loads or displays the requested group percentage."
+    ],
+    [
+      "jf",
+      "a",
+      "(III)V",
+      "drawStartupLogoFrame",
+      "Source-purpose review: Renders the intro mesh and composites its timed title and glow layers into the current frame."
+    ],
+    [
+      "jl",
+      "b",
+      "(B)V",
+      "resetArchiveConnectionErrors",
+      "Source-purpose review: Clears the last recorded archive error and consecutive failure count."
+    ],
+    [
+      "jl",
+      "a",
+      "(DDDB)I",
+      "addRoundedVertex",
+      "Source-purpose review: Rounds the generated coordinates and forwards them in mesh axis order to the vertex builder."
+    ],
+    [
+      "jl",
+      "a",
+      "(IIIIZI)I",
+      "findOrAddTriangle",
+      "Source-purpose review: Checks for an existing triangle with the same cyclic vertex order before appending a new face."
+    ],
+    [
+      "jj",
+      "a",
+      "(Lvh;IIIII)Ljava/awt/Frame;",
+      "openFullscreenFrame",
+      "Source-purpose review: Selects a supported display mode and requests its fullscreen frame through the platform service."
+    ],
+    [
+      "jj",
+      "a",
+      "(Lsm;[II)Lsm;",
+      "copyIndexedSpriteWithPalette",
+      "Source-purpose review: Copies the indexed sprite dimensions and indices while substituting the caller’s palette."
+    ],
+    [
+      "w",
+      "a",
+      "(ILw;)V",
+      "inheritStyle",
+      "Source-purpose review: Copies parent style values that differ from the unset default and preserves the caller’s remaining defaults."
+    ],
+    [
+      "w",
+      "a",
+      "(BIIIIII)V",
+      "drawUnclippedShapeRectangleOutline",
+      "Source-purpose review: Draws the full top and bottom border spans and the two sides on intermediate rows."
+    ],
+    [
+      "w",
+      "c",
+      "(B)V",
+      "drawMenuOverlayBackdrop",
+      "Source-purpose review: Draws the frame around the measured menu and then draws the menu labels."
+    ],
+    [
+      "qm",
+      "a",
+      "(Ljava/lang/String;B)Lae;",
+      "findContactByName",
+      "Source-purpose review: Looks up the normalized name by its hash and compares candidate names to handle collisions."
+    ],
+    [
+      "ra",
+      "a",
+      "(CB)Z",
+      "isAsciiLetter",
+      "Source-purpose review: Recognizes uppercase and lowercase ASCII letters through their character-code ranges."
+    ],
+    [
+      "ra",
+      "a",
+      "(B)V",
+      "pollLoadingDialogInput",
+      "Source-purpose review: Processes pointer and keyboard events on the loading dialog host."
+    ],
+    [
+      "ie",
+      "a",
+      "(I)V",
+      "initializeTextureTrigTables",
+      "Source-purpose review: Builds the fixed-point sine and cosine sampling arrays used by texture wave and edge calculations."
+    ],
+    [
+      "ao",
+      "b",
+      "(II)I",
+      "sampleFixedPointCosine",
+      "Source-purpose review: Returns the fixed-point cosine table value at the wrapped angle."
+    ],
+    [
+      "ob",
+      "a",
+      "(I[I[BZ[Lsm;)Lpk;",
+      "buildOutlinedBitmapFont",
+      "Source-purpose review: Builds the glyph coverage categories and uses them with the font metrics to construct an outlined font."
+    ],
+    [
+      "vi",
+      "a",
+      "(ILsm;II[I)V",
+      "drawIndexedSpriteWithDither",
+      "Source-purpose review: Clips the indexed sprite and uses the current fade mask to decide which pixels to write."
+    ],
+    [
+      "vi",
+      "a",
+      "(ILt;II[I)V",
+      "drawRgbSpriteWithDither",
+      "Source-purpose review: Clips the RGB sprite and uses the current fade mask to decide which pixels to copy."
+    ],
+    [
+      "vi",
+      "a",
+      "([I[IIIIIIIIII)V",
+      "blitDitheredRgbPixels",
+      "Source-purpose review: Copies only pixels whose bit is set in the selected row of the repeating dither pattern."
+    ],
+    [
+      "vi",
+      "a",
+      "([I[B[IIIIIIIIIII)V",
+      "blitDitheredIndexedPixels",
+      "Source-purpose review: Looks up palette colors and writes only pixels selected by the repeating dither pattern."
+    ],
+    [
+      "on",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Drops the retained label and hash storage during teardown."
+    ],
+    [
+      "on",
+      "a",
+      "(IILfn;B)V",
+      "configureMenuBackdrop",
+      "Source-purpose review: Stores the nine-slice frame and its horizontal and vertical padding."
+    ],
+    [
+      "on",
+      "b",
+      "(I)Z",
+      "isMenuOverlayVisible",
+      "Source-purpose review: Returns the flag set when the menu overlay is opened and cleared when it closes."
+    ],
+    [
+      "jn",
+      "a",
+      "(III)V",
+      "ensureRankingScratchCapacity",
+      "Source-purpose review: Expands temporary ranking index and score arrays based on the number of player names and requested rows."
+    ],
+    [
+      "jn",
+      "b",
+      "(B)V",
+      "drawMenuOverlayOptions",
+      "Source-purpose review: Draws the overlay actions and its fullscreen timer using the current selection and layout."
+    ],
+    [
+      "cd",
+      "a",
+      "(Lrm;II)V",
+      "ensureMeshVertexCapacity",
+      "Source-purpose review: Expands the mesh’s three coordinate arrays to make room for the requested additional vertices."
+    ],
+    [
+      "cd",
+      "a",
+      "(II)I",
+      "sampleSine2048",
+      "Source-purpose review: Returns a sine-table entry with its index wrapped to a 2,048-step angle."
+    ],
+    [
+      "ef",
+      "a",
+      "(IIIII)V",
+      "drawClippedShapeHorizontalLine",
+      "Source-purpose review: Checks the row bounds and clamps the endpoints before writing the horizontal line."
+    ],
+    [
+      "nb",
+      "a",
+      "(IIIII)V",
+      "configureMenuOptionDimensions",
+      "Source-purpose review: Stores the interface spacing and dimensions used to lay out the menu options."
+    ],
+    [
+      "bh",
+      "a",
+      "(IBII)V",
+      "configureOverlayColors",
+      "Source-purpose review: Stores the colors used by the selected, normal, and other overlay components."
+    ],
+    [
+      "nn",
+      "a",
+      "(I)V",
+      "initializeLocalizedMenuLabels",
+      "Source-purpose review: Populates the display labels for menu actions and other localized UI choices."
+    ],
+    [
+      "km",
+      "a",
+      "(I)V",
+      "resetAccountFlowState",
+      "Source-purpose review: Clears the account flow flags and resets the requests to their initial phases."
     ]
   ],
   "fields": [
