@@ -1034,6 +1034,101 @@
       "tl",
       "TutorialAndRasterBlendSupport",
       "Sets tutorial hint flags and supplies a software span blend used by the polygon rasterizer."
+    ],
+    [
+      "dh",
+      "ArchiveRetryAndInputState",
+      "Rotates archive connection ports on failure and holds shared input state."
+    ],
+    [
+      "lf",
+      "ArchiveConnectionSupport",
+      "Drives connection setup and attaches a socket after the archive service handshake."
+    ],
+    [
+      "kd",
+      "ArchiveSocketRequestState",
+      "Holds the pending asynchronous socket request examined by the archive handshake."
+    ],
+    [
+      "em",
+      "CheckboxWidget",
+      "Stores a checked state and toggles it on activation."
+    ],
+    [
+      "gh",
+      "ArchiveIndexAndRegistrationSupport",
+      "Supports archive master-index loading and exposes the age from the registration form."
+    ],
+    [
+      "mk",
+      "BytePayloadRequest",
+      "Intrusive request holding a byte payload and a tag used to match the acknowledgement."
+    ],
+    [
+      "p",
+      "HighscoreAndAccountResponseSupport",
+      "Decodes highscore table or submission responses and applies account lookup results."
+    ],
+    [
+      "pf",
+      "ClientClockAndRandomSupport",
+      "Keeps corrected time and exposes a bounded sample from the shared random generator."
+    ],
+    [
+      "wi",
+      "CheckboxPainter",
+      "Paints the checkbox background, the tick for an active value and the focus outline."
+    ],
+    [
+      "v",
+      "LevelArchiveAndAudioSupport",
+      "Installs the level asset archive and initializes the pair of audio outputs with separate mixers."
+    ],
+    [
+      "qg",
+      "GameSocketAndFullscreenSupport",
+      "Stores the game socket request and connection time and creates the fullscreen canvas."
+    ],
+    [
+      "vf",
+      "RasterStateSupport",
+      "Saves the active raster and clipping bounds on a stack of reusable records."
+    ],
+    [
+      "jf",
+      "RasterStateSnapshot",
+      "Retains raster dimensions, clipping coordinates and the pixel buffer for later restoration."
+    ],
+    [
+      "kh",
+      "ArchivePollingAndRegistrationSupport",
+      "Polls archive load progress and initializes the account registration request."
+    ],
+    [
+      "ld",
+      "SessionAndAudioSupport",
+      "Services both audio outputs and checks whether the authenticated online session is active."
+    ],
+    [
+      "vi",
+      "AccountDialogAndFishSupport",
+      "Opens the account dialog and resets the number of active fish sprites."
+    ],
+    [
+      "n",
+      "BitmapFontAndProjectileSupport",
+      "Loads a bitmap font and launches a pooled projectile with the supplied direction."
+    ],
+    [
+      "ke",
+      "AchievementNoticeAndErrorSupport",
+      "Measures the current achievement notification and reports client errors."
+    ],
+    [
+      "me",
+      "ShortValueWriteRequest",
+      "Intrusive pending record whose sender serializes a byte selector and a short value."
     ]
   ],
   "methods": [
@@ -11620,6 +11715,384 @@
       "(IBIIIIII)V",
       "darkenRasterColors",
       "Source-purpose review: Subtracts channel values according to the green threshold and clamps the results to zero."
+    ],
+    [
+      "dh",
+      "a",
+      "(ZI)I",
+      "recordArchiveHandshakeFailure",
+      "Source-purpose review: Clears the in-flight socket, swaps the active and fallback ports and records the failure."
+    ],
+    [
+      "lf",
+      "a",
+      "(I)I",
+      "pollArchiveServerConnection",
+      "Source-purpose review: Advances the archive server socket and handshake state and installs the connected socket."
+    ],
+    [
+      "lf",
+      "a",
+      "(IIIIIII)Z",
+      "containsPointInRectangle",
+      "Source-purpose review: Checks whether the point lies in the rectangle with inclusive top and left edges."
+    ],
+    [
+      "lf",
+      "a",
+      "(II)V",
+      "writeEmptyBytePayloadRequest",
+      "Source-purpose review: Writes a packet opcode, a payload flag and a zero byte count for the queued empty request."
+    ],
+    [
+      "em",
+      "a",
+      "(ZIZZII)Lad;",
+      "openCachedResourceArchive",
+      "Source-purpose review: Opens an archive with optional disk stores and starts prefetching if requested."
+    ],
+    [
+      "ff",
+      "a",
+      "(I)V",
+      "resetArchiveFailureState",
+      "Source-purpose review: Clears the archive connection failure count and error code before retry."
+    ],
+    [
+      "ff",
+      "a",
+      "(ZILbi;)I",
+      "pollAccountMenuActions",
+      "Source-purpose review: Delegates to the game applet to poll the pending account UI actions."
+    ],
+    [
+      "ff",
+      "a",
+      "(ZLta;Lta;I)V",
+      "configureNoticeTextMetrics",
+      "Source-purpose review: Stores the notice fonts and applies their height and descent to the notice layout."
+    ],
+    [
+      "ff",
+      "a",
+      "(Lta;[Lle;III[Lle;IIIZIIIIILta;)V",
+      "configureClientNoticeAndChoices",
+      "Source-purpose review: Initializes the notice theme with the supplied fonts and sprites and configures its choice layout."
+    ],
+    [
+      "ff",
+      "a",
+      "(ZILjava/lang/String;Ljava/lang/String;)V",
+      "showLoginDialogWithCredentials",
+      "Source-purpose review: Stores both login fields before opening the account dialog."
+    ],
+    [
+      "ff",
+      "a",
+      "(II)V",
+      "updateBackgroundFish",
+      "Source-purpose review: Spawns fish, advances animation frames and updates fish positions and velocities relative to the waterline."
+    ],
+    [
+      "gh",
+      "a",
+      "(I)I",
+      "getRegistrationAge",
+      "Source-purpose review: Returns the age read from the registration form and used in account creation."
+    ],
+    [
+      "mk",
+      "e",
+      "(I)Ljava/lang/String;",
+      "getActiveAccountPassword",
+      "Source-purpose review: Uses the registration password during account creation and the login password otherwise."
+    ],
+    [
+      "mk",
+      "f",
+      "(I)V",
+      "advanceAchievementNotification",
+      "Source-purpose review: Moves the popup through slide-in, display and slide-out, then advances to the next queued achievement."
+    ],
+    [
+      "p",
+      "b",
+      "(I)V",
+      "handleHighscoreResponsePacket",
+      "Source-purpose review: Decodes a highscore table or matches a highscore submission acknowledgement and unlinks the associated pending record."
+    ],
+    [
+      "p",
+      "a",
+      "(Ljava/lang/String;BI[Ljava/lang/String;)V",
+      "applyAccountNameLookupResult",
+      "Source-purpose review: Applies a successful result, alternate name suggestions or an error response to the account UI."
+    ],
+    [
+      "pf",
+      "a",
+      "(BI)I",
+      "nextBoundedRandomInt",
+      "Source-purpose review: Samples the shared random generator with the supplied bound."
+    ],
+    [
+      "pf",
+      "a",
+      "(BLvl;I)V",
+      "writeIntegerRecordUpdate",
+      "Source-purpose review: Writes the record selectors and four integer values and ends the packet with its checksum and length."
+    ],
+    [
+      "wi",
+      "a",
+      "(II)V",
+      "resendPendingShortValueWrites",
+      "Source-purpose review: Traverses the pending short-value records and writes each to the outgoing buffer."
+    ],
+    [
+      "wi",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases shared sprite, text and archive references."
+    ],
+    [
+      "qc",
+      "a",
+      "(Lme;BI)V",
+      "writeShortValueRequest",
+      "Source-purpose review: Writes the packet opcode, a byte selector and a short value for a pending write record."
+    ],
+    [
+      "v",
+      "a",
+      "(BLad;)V",
+      "initializeLevelArchive",
+      "Source-purpose review: Installs the supplied game-level archive and loads the selected level."
+    ],
+    [
+      "v",
+      "a",
+      "(IZILmd;Ljava/awt/Component;)V",
+      "initializeGameAudioOutputs",
+      "Source-purpose review: Configures the two audio outputs and assigns each a new PCM stream mixer."
+    ],
+    [
+      "vg",
+      "c",
+      "(Z)Z",
+      "isGameViewReady",
+      "Source-purpose review: Checks both client and startup state before allowing the game view to run."
+    ],
+    [
+      "vg",
+      "a",
+      "(ILhb;)Z",
+      "readBooleanBit",
+      "Source-purpose review: Reads a one-bit flag from the packet buffer."
+    ],
+    [
+      "vg",
+      "a",
+      "(I)V",
+      "decreaseMusicVolume",
+      "Source-purpose review: Decreases the current music volume by 32 with a floor of zero."
+    ],
+    [
+      "qg",
+      "a",
+      "(BI)I",
+      "integerBitWidth",
+      "Source-purpose review: Returns the bit width needed for an integer, with separate signed-negative and positive paths."
+    ],
+    [
+      "vf",
+      "a",
+      "(Z)V",
+      "queueQuitAppletAction",
+      "Source-purpose review: Queues the action that opens the applet exit page."
+    ],
+    [
+      "vf",
+      "a",
+      "(B)V",
+      "pushRasterState",
+      "Source-purpose review: Obtains a raster snapshot, captures the current drawing state and pushes it onto the stack."
+    ],
+    [
+      "jf",
+      "a",
+      "(IIIIIII[I)V",
+      "captureRasterState",
+      "Source-purpose review: Records the active pixel buffer, dimensions and clip bounds."
+    ],
+    [
+      "jf",
+      "a",
+      "(I)I",
+      "findLowestPieceTop",
+      "Source-purpose review: Finds the maximum screen-space top coordinate among active puzzle pieces."
+    ],
+    [
+      "jf",
+      "e",
+      "(I)V",
+      "clearRasterSnapshotStatics",
+      "Source-purpose review: Releases the snapshot class shared text, array and login method references."
+    ],
+    [
+      "kh",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the shared client state reference."
+    ],
+    [
+      "kh",
+      "a",
+      "(B)I",
+      "pollArchiveNetwork",
+      "Source-purpose review: Services archive providers and starts or advances the archive socket if disconnected."
+    ],
+    [
+      "kh",
+      "a",
+      "(Ljava/lang/String;IZLjava/lang/String;ILbg;Ljava/lang/String;)Z",
+      "beginAccountCreation",
+      "Source-purpose review: Shows the registration wait dialog and sets the pending account creation fields."
+    ],
+    [
+      "ld",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "setSelectedAccountName",
+      "Source-purpose review: Stores the chosen name used when the account dialog opens."
+    ],
+    [
+      "ld",
+      "a",
+      "(Z)V",
+      "serviceAudioAndPruneStreams",
+      "Source-purpose review: Services both audio outputs and periodically unlinks streams that have finished."
+    ],
+    [
+      "ld",
+      "a",
+      "(Lrb;ILrb;)Z",
+      "contactSortsAfter",
+      "Source-purpose review: Compares contact order with priority for the current world and a penalty for offline contacts."
+    ],
+    [
+      "ld",
+      "b",
+      "(Z)Z",
+      "isOnlineGameSessionActive",
+      "Source-purpose review: Checks for a game in progress with a live connection and an authenticated session."
+    ],
+    [
+      "vi",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared text references."
+    ],
+    [
+      "vi",
+      "a",
+      "(Ljava/lang/String;IZ)V",
+      "showAccountDialog",
+      "Source-purpose review: Creates the account dialog with the supplied heading and adds it to the dialog stack."
+    ],
+    [
+      "vi",
+      "a",
+      "(ILjava/lang/CharSequence;)I",
+      "parseDecimalInt",
+      "Source-purpose review: Parses the character sequence as a signed base-ten integer."
+    ],
+    [
+      "vi",
+      "a",
+      "(Z)V",
+      "resetBackgroundFish",
+      "Source-purpose review: Clears the number of active fish sprites."
+    ],
+    [
+      "n",
+      "a",
+      "(Lad;Lad;BII)Lvk;",
+      "loadBinaryBitmapFontById",
+      "Source-purpose review: Loads and builds a binary bitmap font using the supplied archive identifiers."
+    ],
+    [
+      "n",
+      "a",
+      "(IIIII)V",
+      "launchProjectile",
+      "Source-purpose review: Starts a pooled projectile at the launcher and normalizes its velocity toward the chosen direction."
+    ],
+    [
+      "ke",
+      "b",
+      "(I)V",
+      "initializeAchievementNotification",
+      "Source-purpose review: Resets the notification animation and computes the popup dimensions from the achievement text."
+    ],
+    [
+      "ke",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "printClientError",
+      "Source-purpose review: Prints the error message after processing encoded newlines."
+    ],
+    [
+      "na",
+      "a",
+      "(I)Ljava/lang/Boolean;",
+      "takeEmailAvailabilityResponse",
+      "Source-purpose review: Returns the most recent availability response and clears the slot."
+    ],
+    [
+      "na",
+      "a",
+      "(BLli;)V",
+      "queueSoundSamplePlayback",
+      "Source-purpose review: Links the sample stream to active playback tracking and adds it to the effects mixer."
+    ],
+    [
+      "ib",
+      "c",
+      "(I)V",
+      "playCollisionSound",
+      "Source-purpose review: Finds a free or expired stream slot and queues the collision sound there."
+    ],
+    [
+      "hd",
+      "b",
+      "(Z)Ljava/awt/Container;",
+      "getActiveHostContainer",
+      "Source-purpose review: Returns the fullscreen host if present or the active applet otherwise."
+    ],
+    [
+      "ei",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared AWT image reference."
+    ],
+    [
+      "ll",
+      "a",
+      "(I)V",
+      "drawActivePuzzlePieces",
+      "Source-purpose review: Traverses the active pieces and draws them in passes according to piece state."
+    ],
+    [
+      "ni",
+      "a",
+      "(ILhb;)[Led;",
+      "decodeStartupLogoMaterials",
+      "Source-purpose review: Reads packed logo materials and resolves references to earlier entries in the material table."
     ]
   ],
   "fields": [
