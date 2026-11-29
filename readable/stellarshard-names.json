@@ -719,6 +719,21 @@
       "ua",
       "LoginCredentialKind",
       "Represents the numeric credential discriminator used in login headers."
+    ],
+    [
+      "ib",
+      "MenuRowController",
+      "Owns a menu’s bounds, row selection and pointer-repeat logic and exposes hooks for row drawing and activation."
+    ],
+    [
+      "hk",
+      "PendingRankingTableRequest",
+      "Holds the table selector fields used when queuing and writing a rankings query."
+    ],
+    [
+      "vl",
+      "ProjectileAndImpactEffect",
+      "Tracks projectile movement, impact effects and collisions with game entities."
     ]
   ],
   "methods": [
@@ -9450,6 +9465,258 @@
       "(IILpb;III)V",
       "drawSpriteWithHorizontalOpacityGradient",
       "Source-purpose review: Blends a sprite into the clipped raster with opacity interpolated across its width."
+    ],
+    [
+      "ib",
+      "a",
+      "(IIBIIZ)V",
+      "handleMenuPointerAction",
+      "Source-purpose review: Routes the initial or repeated pointer action to the primary or secondary row handler."
+    ],
+    [
+      "ib",
+      "a",
+      "(B)V",
+      "drawMenu",
+      "Source-purpose review: Draws the rows in order with the highlighted flag set for the selected row."
+    ],
+    [
+      "ib",
+      "a",
+      "(BII)I",
+      "findMenuRowAt",
+      "Source-purpose review: Maps the pointer coordinates to a valid row within the menu bounds."
+    ],
+    [
+      "ib",
+      "a",
+      "(II)V",
+      "activateMenuRow",
+      "Source-purpose review: Defines the menu activation hook for primary input on the row."
+    ],
+    [
+      "ib",
+      "b",
+      "(II)V",
+      "handleSecondaryMenuAction",
+      "Source-purpose review: Defines the secondary input hook used when menu pointer input is other than button one."
+    ],
+    [
+      "ib",
+      "a",
+      "(ZIII)V",
+      "drawMenuRow",
+      "Source-purpose review: Defines the drawing hook for a menu row at the requested position and highlighting state."
+    ],
+    [
+      "ib",
+      "a",
+      "(Z)V",
+      "updateMenuPointerSelection",
+      "Source-purpose review: Hit-tests the pointer, records the row and sends initial and repeated pointer actions."
+    ],
+    [
+      "ij",
+      "b",
+      "(I)V",
+      "handleMenuKeyboardInput",
+      "Source-purpose review: Moves the selected row for keyboard navigation and dispatches other row-level shortcuts."
+    ],
+    [
+      "ij",
+      "a",
+      "(BII)I",
+      "findMenuRowAt",
+      "Source-purpose review: Hit-tests the menu row while taking unavailable rows into account on the current screen."
+    ],
+    [
+      "ij",
+      "a",
+      "(IIBIIZ)V",
+      "handleMenuPointerAction",
+      "Source-purpose review: Handles level-screen-specific pointer actions including the audio value controls."
+    ],
+    [
+      "ij",
+      "b",
+      "(II)V",
+      "handleSecondaryMenuAction",
+      "Source-purpose review: Applies the secondary row actions, such as decrementing a setting."
+    ],
+    [
+      "ij",
+      "a",
+      "(II)V",
+      "activateMenuRow",
+      "Source-purpose review: Dispatches the selected menu entry according to the active screen and starts the corresponding navigation or action."
+    ],
+    [
+      "ij",
+      "a",
+      "(ZIII)V",
+      "drawMenuRow",
+      "Source-purpose review: Renders the selected row with the level-screen layout and highlight rules."
+    ],
+    [
+      "ij",
+      "a",
+      "(ZI)V",
+      "increaseMenuSetting",
+      "Source-purpose review: Increments the selected menu value with the range limits for each setting."
+    ],
+    [
+      "ij",
+      "c",
+      "(II)V",
+      "handleSelectedMenuRowShortcut",
+      "Source-purpose review: Dispatches the current row’s left, right or confirm keyboard shortcut."
+    ],
+    [
+      "ij",
+      "a",
+      "(IIZIZLjava/lang/String;I)Z",
+      "drawInteractiveMenuLabel",
+      "Source-purpose review: Draws the label with hover and selection colors and reports whether the current input activates it."
+    ],
+    [
+      "ij",
+      "a",
+      "(ILgk;Ljava/lang/String;Lpf;Ljava/lang/String;)Ljj;",
+      "loadTrackerModuleByName",
+      "Source-purpose review: Resolves the named archive resource and loads its tracker module and samples."
+    ],
+    [
+      "ij",
+      "a",
+      "(B)V",
+      "drawMenu",
+      "Source-purpose review: Draws the active level screen and menu content, including results and options."
+    ],
+    [
+      "qe",
+      "a",
+      "(Ljava/lang/String;ZZLjava/lang/String;ILjava/lang/String;I)I",
+      "pollAccountCreation",
+      "Source-purpose review: Wraps the account form identifiers and advances the registration exchange."
+    ],
+    [
+      "qe",
+      "a",
+      "(I)Lqe;",
+      "tickEntity",
+      "Source-purpose review: Updates entity movement and behavior, spawns projectiles or effects and resolves collisions for surviving entities."
+    ],
+    [
+      "qe",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/Throwable;)V",
+      "reportClientError",
+      "Source-purpose review: Formats the exception and message for the client reporting path."
+    ],
+    [
+      "qe",
+      "e",
+      "(I)V",
+      "drawEntity",
+      "Source-purpose review: Draws the entity at its game position with the visuals and effects belonging to its type."
+    ],
+    [
+      "qe",
+      "a",
+      "(Z)V",
+      "drawMinimapMarker",
+      "Source-purpose review: Converts the entity coordinates to map space and draws its marker."
+    ],
+    [
+      "qe",
+      "d",
+      "(I)V",
+      "resolveEntityCollisions",
+      "Source-purpose review: Checks overlap with other entities, then resolves the collision for applicable pairs."
+    ],
+    [
+      "qe",
+      "b",
+      "(B)V",
+      "integrateMovementAndWrap",
+      "Source-purpose review: Applies velocity and turn deltas and wraps coordinates past the game area."
+    ],
+    [
+      "qe",
+      "c",
+      "(I)V",
+      "handleEntityDestruction",
+      "Source-purpose review: Creates the destruction effect, awards any score and updates the associated game state."
+    ],
+    [
+      "qe",
+      "a",
+      "(II)V",
+      "playCollisionSound",
+      "Source-purpose review: Chooses an entity collision sound with volume based on distance from the player."
+    ],
+    [
+      "qe",
+      "c",
+      "(B)I",
+      "getCollisionHalfExtent",
+      "Source-purpose review: Returns the collision half-extent used by overlap checks for the current entity type."
+    ],
+    [
+      "qe",
+      "a",
+      "(BII)V",
+      "offsetForCameraScroll",
+      "Source-purpose review: Shifts the entity coordinates by the camera scroll delta."
+    ],
+    [
+      "qe",
+      "b",
+      "(II)Z",
+      "readPendingGameSocketBytes",
+      "Source-purpose review: Buffers available inbound bytes and reports whether the requested count is ready."
+    ],
+    [
+      "vl",
+      "b",
+      "(B)V",
+      "resolveProjectileCollisions",
+      "Source-purpose review: Checks projectile overlap and applies collision effects to the corresponding entity."
+    ],
+    [
+      "vl",
+      "a",
+      "(ILpb;)V",
+      "drawProjectileEffect",
+      "Source-purpose review: Renders the active projectile or impact effect at its current position."
+    ],
+    [
+      "vl",
+      "a",
+      "(B)Lvl;",
+      "tickProjectileEffect",
+      "Source-purpose review: Advances the projectile lifetime and effect behavior and returns the surviving projectile."
+    ],
+    [
+      "vl",
+      "a",
+      "(IIZ)V",
+      "offsetForCameraScroll",
+      "Source-purpose review: Shifts the projectile position by the camera scroll delta."
+    ],
+    [
+      "vl",
+      "a",
+      "(Z)V",
+      "integrateProjectileMovement",
+      "Source-purpose review: Adds the projectile’s velocity to its coordinates."
+    ],
+    [
+      "vl",
+      "a",
+      "(ILqe;Z)Z",
+      "intersectsEntitySprite",
+      "Source-purpose review: Checks the entity bounds and, when required, the opaque pixels at the projectile position."
     ]
   ],
   "fields": [

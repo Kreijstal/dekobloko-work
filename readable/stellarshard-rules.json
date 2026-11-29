@@ -661,6 +661,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:hk",
+      "originalName": "hk",
+      "to": "PendingRankingTableRequest",
+      "evidence": "Holds the table selector fields used when queuing and writing a rankings query.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hl",
       "originalName": "hl",
       "to": "PcmStreamMixer",
@@ -679,6 +686,13 @@
       "originalName": "ia",
       "to": "FullscreenStatusDialog",
       "evidence": "Displays a fullscreen status notice and a button to dismiss it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ib",
+      "originalName": "ib",
+      "to": "MenuRowController",
+      "evidence": "Owns a menu’s bounds, row selection and pointer-repeat logic and exposes hooks for row drawing and activation.",
       "confidence": "reviewed"
     },
     {
@@ -1456,6 +1470,13 @@
       "originalName": "vk",
       "to": "TextLayout",
       "evidence": "Stores the wrapped lines of a widget’s text and maps between text offsets and rendered positions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:vl",
+      "originalName": "vl",
+      "to": "ProjectileAndImpactEffect",
+      "evidence": "Tracks projectile movement, impact effects and collisions with game entities.",
       "confidence": "reviewed"
     },
     {
@@ -5316,6 +5337,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ib.a(B)V",
+      "originalName": "a",
+      "to": "drawMenu",
+      "evidence": "Source-purpose review: Draws the rows in order with the highlighted flag set for the selected row.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ib.a(BII)I",
+      "originalName": "a",
+      "to": "findMenuRowAt",
+      "evidence": "Source-purpose review: Maps the pointer coordinates to a valid row within the menu bounds.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ib.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -5323,10 +5358,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ib.a(II)V",
+      "originalName": "a",
+      "to": "activateMenuRow",
+      "evidence": "Source-purpose review: Defines the menu activation hook for primary input on the row.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ib.a(IIBIIZ)V",
+      "originalName": "a",
+      "to": "handleMenuPointerAction",
+      "evidence": "Source-purpose review: Routes the initial or repeated pointer action to the primary or secondary row handler.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ib.a(JJ)J",
       "originalName": "a",
       "to": "bitwiseOr",
       "evidence": "Source-purpose review: Returns the bitwise disjunction of the two primitive operands.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ib.a(Z)V",
+      "originalName": "a",
+      "to": "updateMenuPointerSelection",
+      "evidence": "Source-purpose review: Hit-tests the pointer, records the row and sends initial and repeated pointer actions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ib.a(ZIII)V",
+      "originalName": "a",
+      "to": "drawMenuRow",
+      "evidence": "Source-purpose review: Defines the drawing hook for a menu row at the requested position and highlighting state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ib.b(II)V",
+      "originalName": "b",
+      "to": "handleSecondaryMenuAction",
+      "evidence": "Source-purpose review: Defines the secondary input hook used when menu pointer input is other than button one.",
       "confidence": "reviewed"
     },
     {
@@ -5642,6 +5712,83 @@
       "originalName": "d",
       "to": "getTooltipText",
       "evidence": "Source-purpose review: Returns the widget’s current tooltip or validation hint, including a hovered link’s tooltip in the rich-text implementation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(B)V",
+      "originalName": "a",
+      "to": "drawMenu",
+      "evidence": "Source-purpose review: Draws the active level screen and menu content, including results and options.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(BII)I",
+      "originalName": "a",
+      "to": "findMenuRowAt",
+      "evidence": "Source-purpose review: Hit-tests the menu row while taking unavailable rows into account on the current screen.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(II)V",
+      "originalName": "a",
+      "to": "activateMenuRow",
+      "evidence": "Source-purpose review: Dispatches the selected menu entry according to the active screen and starts the corresponding navigation or action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(IIBIIZ)V",
+      "originalName": "a",
+      "to": "handleMenuPointerAction",
+      "evidence": "Source-purpose review: Handles level-screen-specific pointer actions including the audio value controls.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(IIZIZLjava/lang/String;I)Z",
+      "originalName": "a",
+      "to": "drawInteractiveMenuLabel",
+      "evidence": "Source-purpose review: Draws the label with hover and selection colors and reports whether the current input activates it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(ILgk;Ljava/lang/String;Lpf;Ljava/lang/String;)Ljj;",
+      "originalName": "a",
+      "to": "loadTrackerModuleByName",
+      "evidence": "Source-purpose review: Resolves the named archive resource and loads its tracker module and samples.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(ZI)V",
+      "originalName": "a",
+      "to": "increaseMenuSetting",
+      "evidence": "Source-purpose review: Increments the selected menu value with the range limits for each setting.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.a(ZIII)V",
+      "originalName": "a",
+      "to": "drawMenuRow",
+      "evidence": "Source-purpose review: Renders the selected row with the level-screen layout and highlight rules.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.b(I)V",
+      "originalName": "b",
+      "to": "handleMenuKeyboardInput",
+      "evidence": "Source-purpose review: Moves the selected row for keyboard navigation and dispatches other row-level shortcuts.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.b(II)V",
+      "originalName": "b",
+      "to": "handleSecondaryMenuAction",
+      "evidence": "Source-purpose review: Applies the secondary row actions, such as decrementing a setting.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ij.c(II)V",
+      "originalName": "c",
+      "to": "handleSelectedMenuRowShortcut",
+      "evidence": "Source-purpose review: Dispatches the current row’s left, right or confirm keyboard shortcut.",
       "confidence": "reviewed"
     },
     {
@@ -8494,6 +8641,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(BII)V",
+      "originalName": "a",
+      "to": "offsetForCameraScroll",
+      "evidence": "Source-purpose review: Shifts the entity coordinates by the camera scroll delta.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(BLjava/lang/String;Z)I",
       "originalName": "a",
       "to": "measureSelectedFontTextWidth",
@@ -8501,10 +8655,87 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(I)Lqe;",
+      "originalName": "a",
+      "to": "tickEntity",
+      "evidence": "Source-purpose review: Updates entity movement and behavior, spawns projectiles or effects and resolves collisions for surviving entities.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(II)V",
+      "originalName": "a",
+      "to": "playCollisionSound",
+      "evidence": "Source-purpose review: Chooses an entity collision sound with volume based on distance from the player.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(ILjava/lang/String;Ljava/lang/Throwable;)V",
+      "originalName": "a",
+      "to": "reportClientError",
+      "evidence": "Source-purpose review: Formats the exception and message for the client reporting path.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Ljava/lang/String;ZZLjava/lang/String;ILjava/lang/String;I)I",
+      "originalName": "a",
+      "to": "pollAccountCreation",
+      "evidence": "Source-purpose review: Wraps the account form identifiers and advances the registration exchange.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Z)V",
+      "originalName": "a",
+      "to": "drawMinimapMarker",
+      "evidence": "Source-purpose review: Converts the entity coordinates to map space and draws its marker.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(B)V",
+      "originalName": "b",
+      "to": "integrateMovementAndWrap",
+      "evidence": "Source-purpose review: Applies velocity and turn deltas and wraps coordinates past the game area.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.b(I)Lpb;",
       "originalName": "b",
       "to": "currentSprite",
       "evidence": "Wraps the heading into 0..255 and returns the rotation frame, or an animation frame for kind 11.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(II)Z",
+      "originalName": "b",
+      "to": "readPendingGameSocketBytes",
+      "evidence": "Source-purpose review: Buffers available inbound bytes and reports whether the requested count is ready.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.c(B)I",
+      "originalName": "c",
+      "to": "getCollisionHalfExtent",
+      "evidence": "Source-purpose review: Returns the collision half-extent used by overlap checks for the current entity type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.c(I)V",
+      "originalName": "c",
+      "to": "handleEntityDestruction",
+      "evidence": "Source-purpose review: Creates the destruction effect, awards any score and updates the associated game state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.d(I)V",
+      "originalName": "d",
+      "to": "resolveEntityCollisions",
+      "evidence": "Source-purpose review: Checks overlap with other entities, then resolves the collision for applicable pairs.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.e(I)V",
+      "originalName": "e",
+      "to": "drawEntity",
+      "evidence": "Source-purpose review: Draws the entity at its game position with the visuals and effects belonging to its type.",
       "confidence": "reviewed"
     },
     {
@@ -10426,10 +10657,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vl.a(B)Lvl;",
+      "originalName": "a",
+      "to": "tickProjectileEffect",
+      "evidence": "Source-purpose review: Advances the projectile lifetime and effect behavior and returns the surviving projectile.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vl.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 5 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vl.a(IIZ)V",
+      "originalName": "a",
+      "to": "offsetForCameraScroll",
+      "evidence": "Source-purpose review: Shifts the projectile position by the camera scroll delta.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vl.a(ILpb;)V",
+      "originalName": "a",
+      "to": "drawProjectileEffect",
+      "evidence": "Source-purpose review: Renders the active projectile or impact effect at its current position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vl.a(ILqe;Z)Z",
+      "originalName": "a",
+      "to": "intersectsEntitySprite",
+      "evidence": "Source-purpose review: Checks the entity bounds and, when required, the opaque pixels at the projectile position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vl.a(Z)V",
+      "originalName": "a",
+      "to": "integrateProjectileMovement",
+      "evidence": "Source-purpose review: Adds the projectile’s velocity to its coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vl.b(B)V",
+      "originalName": "b",
+      "to": "resolveProjectileCollisions",
+      "evidence": "Source-purpose review: Checks projectile overlap and applies collision effects to the corresponding entity.",
       "confidence": "reviewed"
     },
     {
@@ -10799,7 +11072,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-stellarshard-rules.mjs": "e0aad811358351403390d3f71317f31025d7e9ef8434ab5477a9473e966eb7de",
-      "stellarshard-names.json": "fe4e7e421585012c19baa5243d81266ee52b33b5600a44ad6ed5654e9835e629",
+      "stellarshard-names.json": "de274fa082310b68c0d8f253bd01843f5d3f1b3d027502f3cfdcb1cd10638159",
       "reproduce-stellarshard.mjs": "bd81f17e3db3182b75b19f828dfc185d0ec0f4b8ca0f78caa8495e2ff6f4a0a1",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
