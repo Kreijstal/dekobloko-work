@@ -639,6 +639,31 @@
       "qk",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "al",
+      "SecondaryNodeQueue",
+      "Owns the circular secondary-link sentinel and exposes queue insertion and traversal."
+    ],
+    [
+      "d",
+      "TrackerModulePlayer",
+      "Tracks the module order, tick and per-channel sample playback state for the mixer."
+    ],
+    [
+      "db",
+      "SpriteBackedWidgetStyle",
+      "Composes a sprite frame, optional centered sprite and styled text for a widget state."
+    ],
+    [
+      "ha",
+      "CipheredBitPacketBuffer",
+      "Extends the byte buffer with an ISAAC cipher and independent bit cursor for packet decoding."
+    ],
+    [
+      "wa",
+      "WeightedObjectCache",
+      "Stores entries by long key and maintains a second queue for recency-based eviction."
     ]
   ],
   "methods": [
@@ -8677,6 +8702,300 @@
       "([BIIB)V",
       "fillByteArrayRange",
       "Source-purpose review: Fills the requested byte array segment with the same byte value."
+    ],
+    [
+      "al",
+      "b",
+      "(B)I",
+      "size",
+      "Source-purpose review: Counts the nodes between the head and the sentinel."
+    ],
+    [
+      "al",
+      "a",
+      "(B)Lah;",
+      "removeFirst",
+      "Source-purpose review: Unlinks and returns the first secondary node, or returns null when the sentinel is first."
+    ],
+    [
+      "al",
+      "a",
+      "(BLah;)V",
+      "addLast",
+      "Source-purpose review: Unlinks the node from any existing queue and inserts it immediately before the sentinel."
+    ],
+    [
+      "al",
+      "a",
+      "(I)Lah;",
+      "next",
+      "Source-purpose review: Returns the cursor node and advances toward the next link."
+    ],
+    [
+      "al",
+      "b",
+      "(Z)V",
+      "clearMeshFaceBucketCounts",
+      "Source-purpose review: Zeros the shared per-bucket mesh face count array."
+    ],
+    [
+      "al",
+      "a",
+      "(Z)Lah;",
+      "first",
+      "Source-purpose review: Returns the head and initializes the queue traversal cursor."
+    ],
+    [
+      "d",
+      "a",
+      "(II)V",
+      "setChannelPlaybackRate",
+      "Source-purpose review: Converts the requested playback rate into a fixed-point sample step for the channel."
+    ],
+    [
+      "d",
+      "d",
+      "(I)V",
+      "setMasterVolume",
+      "Source-purpose review: Sets the global gain multiplier applied to channel sample ramps."
+    ],
+    [
+      "d",
+      "a",
+      "(I)V",
+      "fadeOutChannel",
+      "Source-purpose review: Fades out the current channel stream and clears its slot."
+    ],
+    [
+      "d",
+      "f",
+      "()V",
+      "resetPlaybackState",
+      "Source-purpose review: Reinitializes order, tick and channel state for the loaded module."
+    ],
+    [
+      "d",
+      "a",
+      "(III)V",
+      "rampChannelVolumeAndPan",
+      "Source-purpose review: Clamps volume and pan and starts the channel sample’s gain ramp."
+    ],
+    [
+      "d",
+      "g",
+      "()V",
+      "allocateChannelState",
+      "Source-purpose review: Allocates the playback state arrays at the module channel count."
+    ],
+    [
+      "d",
+      "d",
+      "()Z",
+      "advancePlaybackTick",
+      "Source-purpose review: Advances the tracker tick and applies the decoded note and effect commands to the playback channels."
+    ],
+    [
+      "d",
+      "c",
+      "()V",
+      "resetWhileDetached",
+      "Source-purpose review: Resets playback after confirming that the player has been detached from the mixer."
+    ],
+    [
+      "d",
+      "a",
+      "(IIIIII)V",
+      "startChannelSample",
+      "Source-purpose review: Replaces the current channel sample and applies its position, loop and gain settings."
+    ],
+    [
+      "db",
+      "a",
+      "(B[Lpb;)Ldb;",
+      "setFrameSprites",
+      "Source-purpose review: Stores the sprite array drawn for the widget frame and returns the style builder."
+    ],
+    [
+      "db",
+      "a",
+      "(BZ)Ldb;",
+      "setReplaceUnderlyingStyle",
+      "Source-purpose review: Sets whether the underlying appearance is painted and reset before applying this style."
+    ],
+    [
+      "db",
+      "a",
+      "(Ltc;Ldb;IILrj;I)V",
+      "applyStyleOverrides",
+      "Source-purpose review: Copies the configured values into the active style and optionally paints the previous layer."
+    ],
+    [
+      "db",
+      "a",
+      "(IZ)Ldb;",
+      "setContentHorizontalOffset",
+      "Source-purpose review: Sets the horizontal origin adjustment for the widget sprite and text."
+    ],
+    [
+      "db",
+      "a",
+      "(II)Ldb;",
+      "setTextColor",
+      "Source-purpose review: Sets the foreground color forwarded to paragraph rendering."
+    ],
+    [
+      "db",
+      "a",
+      "(ZI)Ldb;",
+      "setTextShadow",
+      "Source-purpose review: Sets the text shadow color passed to the paragraph renderer."
+    ],
+    [
+      "db",
+      "a",
+      "(I)V",
+      "finishAccountRequest",
+      "Source-purpose review: Closes the account dialog and reports pending notices or connection failure from the account exchange."
+    ],
+    [
+      "db",
+      "a",
+      "(Ldb;Z)V",
+      "copyStyleTo",
+      "Source-purpose review: Copies the appearance values into another widget style."
+    ],
+    [
+      "db",
+      "a",
+      "(B)V",
+      "resetStyle",
+      "Source-purpose review: Resets the frame, offsets, text colors and opacity to their defaults."
+    ],
+    [
+      "db",
+      "b",
+      "(II)Ldb;",
+      "setContentVerticalOffset",
+      "Source-purpose review: Sets the vertical origin adjustment for the widget sprite and text."
+    ],
+    [
+      "db",
+      "a",
+      "(ILtc;Lrj;II)V",
+      "drawWidgetAppearance",
+      "Source-purpose review: Draws the configured frame, content sprite and resolved paragraph for the supplied widget."
+    ],
+    [
+      "ha",
+      "h",
+      "(B)I",
+      "readCipheredByte",
+      "Source-purpose review: Reads an unsigned byte after subtracting the next cipher value."
+    ],
+    [
+      "ha",
+      "a",
+      "([BZII)V",
+      "readCipheredBytes",
+      "Source-purpose review: Decodes successive bytes into the requested slice of the output array."
+    ],
+    [
+      "ha",
+      "f",
+      "(II)V",
+      "writeCipheredByte",
+      "Source-purpose review: Adds the next cipher value and appends the encoded byte."
+    ],
+    [
+      "ha",
+      "a",
+      "([II)V",
+      "initializeCipher",
+      "Source-purpose review: Initializes the buffer’s cipher from the supplied seed words."
+    ],
+    [
+      "ha",
+      "a",
+      "(Ljava/math/BigInteger;Lka;Lka;ILjava/math/BigInteger;)V",
+      "writeEncryptedLoginPayload",
+      "Source-purpose review: Passes the login payload to the encrypted credential writer."
+    ],
+    [
+      "ha",
+      "k",
+      "(I)I",
+      "findFreeScorePopupSlot",
+      "Source-purpose review: Finds the first free slot in the array used for in-game score popups."
+    ],
+    [
+      "ha",
+      "e",
+      "(II)I",
+      "readBits",
+      "Source-purpose review: Reads a field at the bit cursor, advancing across byte boundaries when needed."
+    ],
+    [
+      "ha",
+      "g",
+      "(B)V",
+      "endBitAccess",
+      "Source-purpose review: Converts the bit cursor back to the next byte offset."
+    ],
+    [
+      "ha",
+      "j",
+      "(I)V",
+      "beginBitAccess",
+      "Source-purpose review: Derives the bit cursor from the current byte position."
+    ],
+    [
+      "wa",
+      "a",
+      "(I)Ljava/lang/String;",
+      "readPendingBrowserUrl",
+      "Source-purpose review: Reads the URL string forwarded to the applet browser callback."
+    ],
+    [
+      "wa",
+      "b",
+      "(I)V",
+      "clearWeightedCacheReferences",
+      "Source-purpose review: Drops the static support references at shutdown."
+    ],
+    [
+      "wa",
+      "a",
+      "(Ljava/lang/Object;JI)V",
+      "put",
+      "Source-purpose review: Stores an object with the default entry weight of one."
+    ],
+    [
+      "wa",
+      "a",
+      "(IIJLjava/lang/Object;)V",
+      "putWeighted",
+      "Source-purpose review: Stores an object at the specified weight and evicts old entries until it fits."
+    ],
+    [
+      "wa",
+      "b",
+      "(JB)Ljava/lang/Object;",
+      "get",
+      "Source-purpose review: Retrieves the cached object and refreshes its recency, replacing a live soft-reference entry when appropriate."
+    ],
+    [
+      "wa",
+      "a",
+      "(Lgj;B)V",
+      "removeEntry",
+      "Source-purpose review: Unlinks an entry from both cache structures and restores its weight capacity."
+    ],
+    [
+      "wa",
+      "a",
+      "(JB)V",
+      "remove",
+      "Source-purpose review: Finds and removes the entry stored under the supplied key."
     ]
   ],
   "fields": [
