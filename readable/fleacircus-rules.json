@@ -157,6 +157,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ag",
+      "originalName": "ag",
+      "to": "WeightedLruCache",
+      "evidence": "Looks up entries by key, updates recency on access and evicts the oldest entries until the inserted weight fits.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ah",
       "originalName": "ah",
       "to": "SectorCacheStore",
@@ -206,6 +213,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:bf",
+      "originalName": "bf",
+      "to": "SecondaryNodeQueue",
+      "evidence": "Links queued requests through their secondary links and supplies FIFO removal and traversal.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:bi",
       "originalName": "bi",
       "to": "IndexedSprite",
@@ -238,6 +252,13 @@
       "originalName": "ca",
       "to": "AccountRegistrationPanel",
       "evidence": "Builds the six named registration fields, attaches the corresponding validators, and submits the account form.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:cb",
+      "originalName": "cb",
+      "to": "WeightedCacheEntry",
+      "evidence": "Defines a weighted cache node with a value accessor and a flag distinguishing soft references from strong ones.",
       "confidence": "reviewed"
     },
     {
@@ -542,6 +563,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:hb",
+      "originalName": "hb",
+      "to": "StatefulWidgetPainter",
+      "evidence": "Combines a default style with widget-state layers and draws the resulting frame and content.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hc",
       "originalName": "hc",
       "to": "IntrusiveNodeHashTable",
@@ -644,6 +672,13 @@
       "originalName": "jb",
       "to": "FieldValidator",
       "evidence": "Defines the status and feedback queries, edit timestamp notification, and missing-input check shared by the field validators.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:jd",
+      "originalName": "jd",
+      "to": "WidgetTheme",
+      "evidence": "Supplies standard widget paint styles and renders tooltips using the theme’s font and colors.",
       "confidence": "reviewed"
     },
     {
@@ -976,6 +1011,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:pj",
+      "originalName": "pj",
+      "to": "StrongCacheEntry",
+      "evidence": "Keeps a strong reference to the value stored by a weighted cache entry.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:pk",
       "originalName": "pk",
       "to": "DraggableWidgetContainer",
@@ -1151,6 +1193,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:te",
+      "originalName": "te",
+      "to": "WidgetStyleLayer",
+      "evidence": "Stores a layer of frame, image, text and layout overrides that can be applied before painting a widget.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:tf",
       "originalName": "tf",
       "to": "AlphaWidgetContainer",
@@ -1288,6 +1337,13 @@
       "originalName": "wc",
       "to": "MusicPatch",
       "evidence": "Maps MIDI notes to sample IDs, decoded samples, tuning, gain, pan and envelopes for one instrument patch.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:we",
+      "originalName": "we",
+      "to": "IntrusiveDequeCursor",
+      "evidence": "Traverses an intrusive deque in either direction with a cursor independent of the deque’s own traversal state.",
       "confidence": "reviewed"
     },
     {
@@ -1655,10 +1711,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ag.a(BJ)Ljava/lang/Object;",
+      "originalName": "a",
+      "to": "get",
+      "evidence": "Source-purpose review: Returns a cached value, refreshes its recency and restores a strong reference when needed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ag.a(I)V",
       "originalName": "a",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 2 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ag.a(IJLjava/lang/Object;I)V",
+      "originalName": "a",
+      "to": "putWeighted",
+      "evidence": "Source-purpose review: Replaces an existing key, evicts entries until the weight fits, and inserts the new value in recency order.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ag.a(JB)V",
+      "originalName": "a",
+      "to": "removeByKey",
+      "evidence": "Source-purpose review: Finds the entry for a key and removes it from the cache.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ag.a(Lcb;I)V",
+      "originalName": "a",
+      "to": "removeEntry",
+      "evidence": "Source-purpose review: Unlinks the entry from the key table and recency deque and refunds its weight.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ag.a(Ljava/lang/Object;BJ)V",
+      "originalName": "a",
+      "to": "put",
+      "evidence": "Source-purpose review: Inserts a value with the default unit weight.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ag.a(ZIZIZI)Lrh;",
+      "originalName": "a",
+      "to": "openCachedResourceArchive",
+      "evidence": "Source-purpose review: Opens the requested resource archive using the index and group disk caches when available.",
       "confidence": "reviewed"
     },
     {
@@ -1963,10 +2061,73 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bf.a(B)I",
+      "originalName": "a",
+      "to": "size",
+      "evidence": "Source-purpose review: Counts queued nodes by following their links to the sentinel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(I)Lpa;",
+      "originalName": "a",
+      "to": "removeFirst",
+      "evidence": "Source-purpose review: Unlinks and returns the queue head when the queue contains a node.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(II)[Ldd;",
+      "originalName": "a",
+      "to": "createSolidFrameCenter",
+      "evidence": "Source-purpose review: Builds a nine-slice frame array with only the solid center sprite populated.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(ILjava/applet/Applet;)V",
+      "originalName": "a",
+      "to": "updateBrowserNavigationLinks",
+      "evidence": "Source-purpose review: Updates the surrounding site navigation URLs using the applet’s base.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(Lih;I[BI)[B",
+      "originalName": "a",
+      "to": "readPackedByteArray",
+      "evidence": "Source-purpose review: Reads the length, common base and encoded offsets, reusing an array of the correct size.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(Lpa;I)V",
+      "originalName": "a",
+      "to": "addLast",
+      "evidence": "Source-purpose review: Unlinks the node from its old queue and inserts it before this queue’s sentinel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(Z)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the queue class’s static resources and text.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bf.a(ZI)I",
       "originalName": "a",
       "to": "roundUpPowerOfTwo",
       "evidence": "Round an integer through decrement,OR with unsigned shifts1,2,4,8,16,and increment. Retain exact signed32-bit overflow,all argument positions,guard thresholds,partial evaluation,early returns,field writes and diagnostic wrappers. Complete original-body SHA256 9deb5a8c572e4ab009544da61c932770a3aad1c226e2806262a91b21cb3b6000. Naming only;preserve full original JVM parameter widths/domains,all operators/constants/diagnostic strings,integer overflow,FP/cast order,shared aliases,partial writes,allocation/call/exception order,and declared modifiers. No class,field,parameter,local,native or class-name-literal changes. Existing meaningful aliases remain unchanged except the one explicitly reviewed Wizard Run correction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.b(B)Lpa;",
+      "originalName": "b",
+      "to": "beginForward",
+      "evidence": "Source-purpose review: Starts traversal at the queue head and retains the successor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.c(B)Lpa;",
+      "originalName": "c",
+      "to": "nextForward",
+      "evidence": "Source-purpose review: Returns the saved node and advances to its successor until the sentinel is reached.",
       "confidence": "reviewed"
     },
     {
@@ -2355,6 +2516,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cb.a(IIIII)[Ldd;",
+      "originalName": "a",
+      "to": "buildSolidNineSliceFrame",
+      "evidence": "Source-purpose review: Builds the frame array with filled slices in the configured colors.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cb.a(ILjava/lang/String;Ljava/applet/Applet;)V",
       "originalName": "a",
       "to": "writeAppletSessionCookie",
@@ -2362,10 +2530,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cb.a(Ljava/lang/String;Ljava/lang/String;Lrh;B)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatArchiveLoadingProgress",
+      "evidence": "Source-purpose review: Chooses a loading message and inserts the archive’s current progress percentage.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cb.c(B)Z",
+      "originalName": "c",
+      "to": "isSoftReference",
+      "evidence": "Source-purpose review: Defines whether the entry uses a soft reference and needs promotion on successful access.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cb.f(I)V",
       "originalName": "f",
       "to": "releaseDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 6 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cb.g(I)Ljava/lang/Object;",
+      "originalName": "g",
+      "to": "getValue",
+      "evidence": "Source-purpose review: Defines access to the value retained by a cache entry.",
       "confidence": "reviewed"
     },
     {
@@ -5295,10 +5484,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hb.a(B[Ldd;)V",
+      "originalName": "a",
+      "to": "setFrameSpritesForAllStates",
+      "evidence": "Source-purpose review: Applies the same frame sprites across the state styles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hb.a(II)Lte;",
+      "originalName": "a",
+      "to": "createStateStyle",
+      "evidence": "Source-purpose review: Creates and installs a new style for the specified widget state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hb.a(IIZLqa;I)V",
       "originalName": "a",
       "to": "paintWidget",
       "evidence": "Source-purpose review: Paints the supplied widget at its origin. The base widget chooses when to call the painter and supplies the render flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hb.a(Ldd;I)V",
+      "originalName": "a",
+      "to": "setContentSpriteForStates",
+      "evidence": "Source-purpose review: Applies the content sprite beginning at the specified state index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hb.a(ZLhb;B)V",
+      "originalName": "a",
+      "to": "copyStateStylesTo",
+      "evidence": "Source-purpose review: Copies the base painter and, when requested, copies each state style into the destination painter.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hb.a([Ldd;II)V",
+      "originalName": "a",
+      "to": "setFrameSpritesForState",
+      "evidence": "Source-purpose review: Creates the specified state style if needed and sets its frame sprites.",
       "confidence": "reviewed"
     },
     {
@@ -6233,10 +6457,73 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jd.a(B)V",
+      "originalName": "a",
+      "to": "clearWidgetThemeStaticReferences",
+      "evidence": "Source-purpose review: Releases the theme class’s static texts and gameplay array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(BILjava/lang/String;I)V",
+      "originalName": "a",
+      "to": "drawSingleLineTooltip",
+      "evidence": "Source-purpose review: Fits the tooltip rectangle to one line and constrains it to the raster bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(IIIIII)V",
+      "originalName": "a",
+      "to": "drawRasterLine",
+      "evidence": "Source-purpose review: Delegates the endpoints and color to the software raster’s line renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(IILjava/lang/String;I)V",
+      "originalName": "a",
+      "to": "drawTooltip",
+      "evidence": "Source-purpose review: Chooses wrapped or single-line tooltip rendering from the theme setting.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(IIZIIII)V",
+      "originalName": "a",
+      "to": "fillTranslucentRectangle",
+      "evidence": "Source-purpose review: Passes the rectangle geometry, color and alpha to the raster fill.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(Lfa;Z)V",
+      "originalName": "a",
+      "to": "initializeWidgetStyles",
+      "evidence": "Source-purpose review: Builds the default painters, their state styles and the supporting frame sprites.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jd.a(Ljava/lang/String;I)Lmk;",
       "originalName": "a",
       "to": "pollAccountNameCheck",
       "evidence": "Complete query declaration/body and validator constructor/text/status/reset bodies, cache fields and explicit availability diagnostics reviewed. Query pending check precedes wrong-int8947848 recursive self-call(null,-64); preserve recursion and possible StackOverflowError before name/state updates on nonpending paths. Completed matching name consumes cached result, new request writes state/name/cache. Text validator evaluates47%((24-byte)/46) after caching and before both availability diagnostics. Status int!=160 forces availability true before syntax/cache checks. Reset false Boolean invokes vf.c(false) before checkedName clear, retaining cache if helper fails; no guard/call/alias/error changes. Full original argument domains, stale-name handling, pending behavior, shared singleton identity and allocation/error context remain unchanged; identifiers only.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(ZI)I",
+      "originalName": "a",
+      "to": "lookupFixedPointSine",
+      "evidence": "Source-purpose review: Returns the sine in 16.16 fixed point using a 2048-entry angle table.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(ZIBLwk;I)V",
+      "originalName": "a",
+      "to": "switchMusicTrack",
+      "evidence": "Source-purpose review: Passes the requested track and playback settings to the shared music player.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jd.a(ZILjava/lang/String;I)V",
+      "originalName": "a",
+      "to": "drawWrappedTooltip",
+      "evidence": "Source-purpose review: Measures and wraps tooltip text, then draws it within a padded background and border.",
       "confidence": "reviewed"
     },
     {
@@ -8067,6 +8354,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pj.a(BIIII)V",
+      "originalName": "a",
+      "to": "drawGradientRectangleOutline",
+      "evidence": "Source-purpose review: Draws the top and bottom borders and shades the two vertical sides from dark to light.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pj.c(B)Z",
+      "originalName": "c",
+      "to": "isSoftReference",
+      "evidence": "Source-purpose review: Reports false for this strong-reference entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pj.d(B)V",
+      "originalName": "d",
+      "to": "closeArchiveAndCacheServices",
+      "evidence": "Source-purpose review: Shuts down archive services and closes the backing cache file handles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pj.e(B)V",
+      "originalName": "e",
+      "to": "handleRankingResponsePacket",
+      "evidence": "Source-purpose review: Reads the ranking response and finds the pending request by the packet’s request ID.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pj.g(I)Ljava/lang/Object;",
+      "originalName": "g",
+      "to": "getValue",
+      "evidence": "Source-purpose review: Returns the strongly retained cache value.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pj.h(I)V",
       "originalName": "h",
       "to": "discardDeclaredStaticReferences",
@@ -9502,10 +9824,87 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:te.a(I)V",
+      "originalName": "a",
+      "to": "resetStyle",
+      "evidence": "Source-purpose review: Restores the default text colors and opacity and clears the active frame and sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(IB)Lte;",
+      "originalName": "a",
+      "to": "setTextColor",
+      "evidence": "Source-purpose review: Sets the text color, with negative values suppressing label drawing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(II)Lte;",
+      "originalName": "a",
+      "to": "setTextShadowColor",
+      "evidence": "Source-purpose review: Sets the color passed to the text renderer for shadows.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(Lhb;Lqa;III)V",
+      "originalName": "a",
+      "to": "drawWidgetAppearance",
+      "evidence": "Source-purpose review: Draws the frame, aligned content sprite and text using the composed style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(Lte;I)V",
+      "originalName": "a",
+      "to": "copyStyleTo",
+      "evidence": "Source-purpose review: Copies frame, sprite, text and layout values to the supplied style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(Lte;ILqa;Lhb;II)V",
+      "originalName": "a",
+      "to": "applyStyleOverrides",
+      "evidence": "Source-purpose review: Draws and resets the accumulated style if requested, then copies configured overrides onto it.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:te.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(ZB)Lte;",
+      "originalName": "a",
+      "to": "setDrawPreviousLayer",
+      "evidence": "Source-purpose review: Sets whether this style draws the accumulated layer before applying its overrides.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(ZI)Lte;",
+      "originalName": "a",
+      "to": "setHorizontalContentOffset",
+      "evidence": "Source-purpose review: Sets the offset added to the widget and text X coordinates when drawing content.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(Z[Ldd;)Lte;",
+      "originalName": "a",
+      "to": "setFrameSprites",
+      "evidence": "Source-purpose review: Stores the sprite array used for the widget frame.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.b(II)V",
+      "originalName": "b",
+      "to": "pollAccountInterface",
+      "evidence": "Source-purpose review: Runs the shared account interface event poll and discards its return status.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.c(II)Lte;",
+      "originalName": "c",
+      "to": "setVerticalContentOffset",
+      "evidence": "Source-purpose review: Sets the offset added to the widget and text Y coordinates when drawing content.",
       "confidence": "reviewed"
     },
     {
@@ -10461,6 +10860,69 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:we.a(B)Llh;",
+      "originalName": "a",
+      "to": "beginBackward",
+      "evidence": "Source-purpose review: Returns the deque tail and saves its predecessor for this cursor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.a(BI)I",
+      "originalName": "a",
+      "to": "lookupFixedPointCosine8192",
+      "evidence": "Source-purpose review: Returns 16.16 cosine for an angle with 8192 units per turn using quarter-wave symmetry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.a(BLlh;)Llh;",
+      "originalName": "a",
+      "to": "beginForwardAt",
+      "evidence": "Source-purpose review: Starts forward traversal at the requested node, defaulting to the deque head.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.a(I)V",
+      "originalName": "a",
+      "to": "saveCurrentRasterState",
+      "evidence": "Source-purpose review: Takes a raster-state record from the pool and pushes the current pixel buffer and clip bounds onto the saved-state stack.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.a(II)V",
+      "originalName": "a",
+      "to": "setSlideshowTiming",
+      "evidence": "Source-purpose review: Sets the slideshow pause, rotation interval and fixed-point motion step from the timing scale.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.a(Z)Llh;",
+      "originalName": "a",
+      "to": "nextBackward",
+      "evidence": "Source-purpose review: Follows predecessor links until the cursor reaches the sentinel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.b(BLlh;)Llh;",
+      "originalName": "b",
+      "to": "beginBackwardAt",
+      "evidence": "Source-purpose review: Starts reverse traversal at the supplied node, defaulting to the deque tail.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.b(I)Llh;",
+      "originalName": "b",
+      "to": "beginForward",
+      "evidence": "Source-purpose review: Returns the deque head and saves its successor for this cursor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.c(I)Llh;",
+      "originalName": "c",
+      "to": "nextForward",
+      "evidence": "Source-purpose review: Follows the forward links until the cursor reaches the sentinel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wf.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -10638,7 +11100,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-fleacircus-rules.mjs": "3571dfc1819af06339a362abfbbea0548fcee4d30cc87325631cf51df11ca831",
-      "fleacircus-names.json": "08715a14acdefef78d20ae321eb353c1364e0bb8dca5a1080667f754950a48b1",
+      "fleacircus-names.json": "028a60f3733730ae8136fa4d20773e7942764dfd8c8aeb5038e827506082a451",
       "reproduce-fleacircus.mjs": "f9b33bab5d0ce8492e00e3654e2ea6dd17c6e6fa2ad9d811f295323e567ca043",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
