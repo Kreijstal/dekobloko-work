@@ -1599,6 +1599,121 @@
       "cd",
       "MeshVertexCapacitySupport",
       "Expands the coordinate arrays when the mesh needs room to add more vertices."
+    ],
+    [
+      "bq",
+      "AccountAndAchievementLabels",
+      "Holds a Create action label and the Straight and Narrow achievement title."
+    ],
+    [
+      "de",
+      "IntroAndMenuResources",
+      "Holds the startup title sprite and the per-screen spacing used to lay out menu entries."
+    ],
+    [
+      "ef",
+      "Cp1252ExtensionTable",
+      "Holds the Unicode mappings for the CP1252 extension byte range used by text decoding."
+    ],
+    [
+      "eo",
+      "MembershipTextResources",
+      "Holds the account-name explanation and the full-access membership banner."
+    ],
+    [
+      "hg",
+      "TorquingTextResources",
+      "Loads the localized game name, achievement names and criteria, and menu labels from the language archive."
+    ],
+    [
+      "hj",
+      "IntroAnimationState",
+      "Holds the intro animation completion flag and retained title sprite."
+    ],
+    [
+      "ib",
+      "AccountDialogResources",
+      "Holds the active account-creation panel and a shared connection-error label."
+    ],
+    [
+      "ii",
+      "LongArrayPoolEntry",
+      "Carries a returned long-array buffer through the reusable pool deque."
+    ],
+    [
+      "ip",
+      "AppletContextSupport",
+      "Resolves the current applet through its override and default applet references."
+    ],
+    [
+      "jb",
+      "ContactImpulseSolver",
+      "Solves the coupled contact force terms for moving bodies and writes the resulting impulse components."
+    ],
+    [
+      "ji",
+      "ClientPresentationSupport",
+      "Supplies startup frame drawing, clipped menu geometry and tooltip drawing."
+    ],
+    [
+      "k",
+      "QuickChatParameterKind",
+      "Stores the Quick Chat parameter kind ID and the fixed number of definition values read for that kind."
+    ],
+    [
+      "ke",
+      "RankingMetricSupport",
+      "Decodes the compact ranking metrics used by the leaderboard response reader."
+    ],
+    [
+      "km",
+      "ClientClock",
+      "Provides corrected wall-clock timestamps to client code and compensates for clock movement backwards."
+    ],
+    [
+      "l",
+      "ArchiveContainerSupport",
+      "Reads container sizes and routes the archive payload through the selected decompression path."
+    ],
+    [
+      "mk",
+      "ClientRasterState",
+      "Holds the active AWT raster buffer used to present a rendered frame."
+    ],
+    [
+      "oc",
+      "ChatFilterCounts",
+      "Stores the counts per chat filter category used to cap message history."
+    ],
+    [
+      "oe",
+      "FrameTimingSupport",
+      "Sets the frame interval and provides the AWT event-queue wakeup used by the client loop."
+    ],
+    [
+      "ol",
+      "ContactCandidateSupport",
+      "Checks prospective contact points against the current contact set, replacing duplicates or appending another candidate."
+    ],
+    [
+      "qf",
+      "GameServiceRequestQueue",
+      "Holds the pending game-service requests consulted while resending and reading responses."
+    ],
+    [
+      "qi",
+      "PointerAndAccountState",
+      "Retains the AWT pointer coordinate and the account dialog state used by the client."
+    ],
+    [
+      "to",
+      "LevelProgressRequestState",
+      "Holds the level-progress request deque used when sending again and matching responses."
+    ],
+    [
+      "ug",
+      "FullscreenExitSupport",
+      "Restores the prior canvas after fullscreen and returns focus to the game."
     ]
   ],
   "methods": [
@@ -15958,6 +16073,223 @@
       "(I)V",
       "resetAccountFlowState",
       "Source-purpose review: Clears the account flow flags and resets the requests to their initial phases."
+    ],
+    [
+      "hg",
+      "a",
+      "(BLla;)V",
+      "loadLocalizedGameText",
+      "Source-purpose review: Reads localized game labels and achievement names and requirements from the active language archive."
+    ],
+    [
+      "hg",
+      "a",
+      "(Z)V",
+      "clearStaticReferences",
+      "Source-purpose review: Drops the retained tooltip, random, parser and flow references during teardown."
+    ],
+    [
+      "hg",
+      "a",
+      "(ZIII[Lt;)V",
+      "drawHorizontalThreeSlice",
+      "Source-purpose review: Draws the left and right pieces and repeats the middle sprite within the clipped width."
+    ],
+    [
+      "ug",
+      "a",
+      "(I)V",
+      "restoreCanvasAfterFullscreen",
+      "Source-purpose review: Detaches the fullscreen canvas, returns to the previous display mode and restores input focus."
+    ],
+    [
+      "qi",
+      "a",
+      "(I[SB)[S",
+      "copyShortPrefix",
+      "Source-purpose review: Allocates a new short array and copies the requested leading portion."
+    ],
+    [
+      "to",
+      "a",
+      "(I)V",
+      "clearLevelProgressReferences",
+      "Source-purpose review: Drops the request deques and shared title during teardown."
+    ],
+    [
+      "mk",
+      "a",
+      "(B)Z",
+      "shouldPollDisconnectedDialog",
+      "Source-purpose review: Checks that the game is past startup, the disconnected state is active and the game has no connected session."
+    ],
+    [
+      "mk",
+      "a",
+      "(Z)V",
+      "buildDisconnectedGameHelpText",
+      "Source-purpose review: Combines the shared reconnect and level-resume labels."
+    ],
+    [
+      "mk",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the retained raster and graphics references."
+    ],
+    [
+      "ji",
+      "a",
+      "(Lrm;I)V",
+      "appendHiddenMeshFace",
+      "Source-purpose review: Extends the vertex and face arrays and marks the appended degenerate face with the hidden-face sentinel."
+    ],
+    [
+      "ji",
+      "b",
+      "(I)[Lhe;",
+      "getLoginFormOptions",
+      "Source-purpose review: Returns the three shared option records added to the account-selection display."
+    ],
+    [
+      "k",
+      "a",
+      "(II)V",
+      "drawMenuGradientBackground",
+      "Source-purpose review: Draws the gradient colors configured for the current menu screen."
+    ],
+    [
+      "jb",
+      "a",
+      "([DZ[DDDI)V",
+      "solveContactImpulses",
+      "Source-purpose review: Solves the contact system, removes unsupported constraints and writes the resulting response components."
+    ],
+    [
+      "jb",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears retained support objects and strings during teardown."
+    ],
+    [
+      "ol",
+      "a",
+      "([DB)V",
+      "addContactCandidate",
+      "Source-purpose review: Checks for a duplicate contact point and keeps the selected contact or appends the new one."
+    ],
+    [
+      "oc",
+      "a",
+      "(BII[BIIIII[B)V",
+      "blitNonzeroMaskBytes",
+      "Source-purpose review: Copies nonzero coverage bytes over another mask, skipping transparent source entries."
+    ],
+    [
+      "il",
+      "f",
+      "(I)V",
+      "readHighscoreTableResponse",
+      "Source-purpose review: Matches the request ID to a waiting table, reads the player and score arrays, and marks the result complete."
+    ],
+    [
+      "il",
+      "a",
+      "(BI)V",
+      "setStartupLocaleText",
+      "Source-purpose review: Applies the selected language’s startup, connecting and text-loading labels."
+    ],
+    [
+      "il",
+      "c",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the retained strings, arrays and frame reference."
+    ],
+    [
+      "km",
+      "a",
+      "(BI)V",
+      "resendLevelProgressRequests",
+      "Source-purpose review: Resends the queued level-completion records and level-progress queries."
+    ],
+    [
+      "jd",
+      "a",
+      "(ZI)V",
+      "resendPendingGameServiceRequests",
+      "Source-purpose review: Resends the queued checksummed payloads and simple game-service requests."
+    ],
+    [
+      "l",
+      "a",
+      "(ILqp;I)V",
+      "sendAchievementProgressUpdate",
+      "Source-purpose review: Writes the pending achievement update fields, checksum and payload length."
+    ],
+    [
+      "hj",
+      "a",
+      "(ZI)V",
+      "sendAchievementStateRequest",
+      "Source-purpose review: Writes the game service operation for the queued achievement state request."
+    ],
+    [
+      "va",
+      "a",
+      "(Lh;BI)V",
+      "sendLevelProgressQuery",
+      "Source-purpose review: Writes the service subtype and requested level-progress selector."
+    ],
+    [
+      "va",
+      "a",
+      "(ZIIIIII[II)Lwc;",
+      "queueHighscoreSubmission",
+      "Source-purpose review: Creates the pending submission, queues it for retry and sends it."
+    ],
+    [
+      "va",
+      "a",
+      "(IBLjava/util/Random;)I",
+      "nextBoundedRandomInt",
+      "Source-purpose review: Returns a random value in the specified bound, with a separate path for power-of-two bounds."
+    ],
+    [
+      "wh",
+      "b",
+      "(I)V",
+      "readLevelProgressResponse",
+      "Source-purpose review: Reads the level progress response into the pending request’s bit array and unlinks the completed node."
+    ],
+    [
+      "wh",
+      "g",
+      "(B)V",
+      "clearNormalMapStatics",
+      "Source-purpose review: Drops the retained menu labels, sprite array and animation scratch state."
+    ],
+    [
+      "ac",
+      "a",
+      "(Ljava/lang/String;I)Lae;",
+      "findIgnoredContactByName",
+      "Source-purpose review: Looks up an ignored contact by its normalized key, checking alternate candidates for the same hash."
+    ],
+    [
+      "ac",
+      "a",
+      "(Lfj;I)Z",
+      "readBooleanByte",
+      "Source-purpose review: Reads one unsigned byte and interprets the encoded boolean."
+    ],
+    [
+      "ld",
+      "a",
+      "(B)V",
+      "readContactRosterUpdate",
+      "Source-purpose review: Handles the contact roster payload, including normalized name lookups, roster entries and updated filter settings."
     ]
   ],
   "fields": [
