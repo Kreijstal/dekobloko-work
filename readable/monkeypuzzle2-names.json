@@ -969,6 +969,71 @@
       "vj",
       "ClientNoticeAndLevelHeaderSupport",
       "Draws notice frames and reads the scene field from a level header."
+    ],
+    [
+      "sg",
+      "MenuSelectionController",
+      "Maintains menu selection, records keyboard events and tracks held pointer input and activation repeats."
+    ],
+    [
+      "dl",
+      "DualLinkNodeDeque",
+      "Keeps secondary links in a circular deque and stores a traversal cursor."
+    ],
+    [
+      "vd",
+      "SecondaryNodeHashTable",
+      "Uses secondary node links for hash buckets and tracks the key and node for successive matching entries."
+    ],
+    [
+      "wh",
+      "QuickChatPhraseArchive",
+      "Loads and caches local and global QuickChat phrase definitions."
+    ],
+    [
+      "h",
+      "EmailAvailabilityQuery",
+      "Holds the address being checked by the registration flow and records completion and the returned availability result."
+    ],
+    [
+      "bb",
+      "EmailQueryState",
+      "Holds the active email availability query and exposes its pending state."
+    ],
+    [
+      "jc",
+      "EmailQueryAndPieceConnectionSupport",
+      "Starts availability checks and merges or updates connected puzzle pieces."
+    ],
+    [
+      "k",
+      "ProgressMarkerRequest",
+      "Intrusive request holding progress marker data and a completion flag consumed during the game update."
+    ],
+    [
+      "qj",
+      "DiscreteSliderWidget",
+      "Tracks integer positions along a slider and handles placing and removing slider markers."
+    ],
+    [
+      "ok",
+      "GameMenuAndGuestPlaySupport",
+      "Initializes menu labels and exposes and requests guest play."
+    ],
+    [
+      "ne",
+      "DomainValidationAndNoticeSupport",
+      "Validates email domains and provides drawing and reset helpers for the client notices."
+    ],
+    [
+      "ph",
+      "PasswordPolicySupport",
+      "Validates password length, composition and similarity to account details."
+    ],
+    [
+      "tl",
+      "TutorialAndRasterBlendSupport",
+      "Sets tutorial hint flags and supplies a software span blend used by the polygon rasterizer."
     ]
   ],
   "methods": [
@@ -11037,6 +11102,524 @@
       "(IZ)V",
       "drawAllDialogLayers",
       "Source-purpose review: Delegates to the dialog host to draw all current layers."
+    ],
+    [
+      "sg",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "showAccountDialogForSelectedName",
+      "Source-purpose review: Stores the selected account name and opens the account dialog."
+    ],
+    [
+      "sg",
+      "b",
+      "(B)V",
+      "captureKeyboardEvent",
+      "Source-purpose review: Clears activation and captures the current key when no pointer button is held."
+    ],
+    [
+      "sg",
+      "a",
+      "(II)V",
+      "setKeyboardSelection",
+      "Source-purpose review: Sets the keyboard selection when no pointer button is held."
+    ],
+    [
+      "sg",
+      "a",
+      "(B)Z",
+      "isPointerButtonHeld",
+      "Source-purpose review: Tests the tracked pointer button."
+    ],
+    [
+      "sg",
+      "f",
+      "(I)Z",
+      "isLeftPressed",
+      "Source-purpose review: Tests the captured key against left arrow code 96 in the keyboard mapping table."
+    ],
+    [
+      "sg",
+      "a",
+      "(IIIZ)V",
+      "setSelectionState",
+      "Source-purpose review: Stores the held button, selection source and the corresponding selected option."
+    ],
+    [
+      "sg",
+      "d",
+      "(I)Z",
+      "isRightPressed",
+      "Source-purpose review: Tests the captured key against right arrow code 97 in the keyboard mapping table."
+    ],
+    [
+      "sg",
+      "a",
+      "(IZII)I",
+      "pollAccountDialogInput",
+      "Source-purpose review: Delegates to the same account dialog action poll checked by the caller."
+    ],
+    [
+      "sg",
+      "e",
+      "(I)V",
+      "updateVerticalKeyboardSelection",
+      "Source-purpose review: Clears activation and moves selection with wrapped up and down arrow navigation."
+    ],
+    [
+      "sg",
+      "c",
+      "(I)Z",
+      "isHomePressed",
+      "Source-purpose review: Tests the captured key against Home code 102 in the keyboard mapping table."
+    ],
+    [
+      "sg",
+      "c",
+      "(B)Z",
+      "isPrimaryActivation",
+      "Source-purpose review: Tests the initial pointer press, Enter or Space."
+    ],
+    [
+      "sg",
+      "a",
+      "(BIZ)V",
+      "resetPointerSelection",
+      "Source-purpose review: Clears the held pointer button and restores the option if pointer selection is active."
+    ],
+    [
+      "sg",
+      "a",
+      "(IIZ)V",
+      "updatePointerSelection",
+      "Source-purpose review: Tracks the press and repeat timer and selects the option under the pointer when released."
+    ],
+    [
+      "sg",
+      "g",
+      "(I)Z",
+      "isRepeatableActivation",
+      "Source-purpose review: Tests the initial or repeated pointer activation, Enter or Space."
+    ],
+    [
+      "sg",
+      "a",
+      "(Ljava/lang/String;Z)Z",
+      "hasUniformCharacters",
+      "Source-purpose review: Compares the string against repetitions of its first character."
+    ],
+    [
+      "sg",
+      "b",
+      "(I)Z",
+      "isEndPressed",
+      "Source-purpose review: Tests the captured key against End code 103 in the keyboard mapping table."
+    ],
+    [
+      "dl",
+      "c",
+      "(I)V",
+      "clear",
+      "Source-purpose review: Unlinks all secondary nodes and clears the cursor."
+    ],
+    [
+      "dl",
+      "a",
+      "(Z)Lbf;",
+      "beginForward",
+      "Source-purpose review: Returns the first node and initializes traversal in the same direction as removals."
+    ],
+    [
+      "dl",
+      "c",
+      "(B)Lbf;",
+      "nextForward",
+      "Source-purpose review: Returns the current node and advances toward the end of the deque."
+    ],
+    [
+      "dl",
+      "a",
+      "(Lbf;B)V",
+      "addLast",
+      "Source-purpose review: Links the node immediately before the sentinel in the removal direction."
+    ],
+    [
+      "dl",
+      "a",
+      "(I)I",
+      "size",
+      "Source-purpose review: Counts nodes by walking the circular links to the sentinel."
+    ],
+    [
+      "dl",
+      "a",
+      "(B)Lbf;",
+      "removeFirst",
+      "Source-purpose review: Unlinks and returns the node directly after the sentinel."
+    ],
+    [
+      "dl",
+      "a",
+      "(ILbf;)V",
+      "addFirst",
+      "Source-purpose review: Links the node immediately after the sentinel in the removal direction."
+    ],
+    [
+      "dl",
+      "a",
+      "(ILad;)V",
+      "loadStartupFinalFrameSlices",
+      "Source-purpose review: Loads the startup final frame and renders its top and bottom into separate sprites."
+    ],
+    [
+      "vd",
+      "a",
+      "(Lbf;JI)V",
+      "put",
+      "Source-purpose review: Inserts the node into the bucket selected by its key."
+    ],
+    [
+      "vd",
+      "b",
+      "(I)Lbf;",
+      "findNextByKey",
+      "Source-purpose review: Continues searching the current hash bucket for the retained key."
+    ],
+    [
+      "vd",
+      "a",
+      "(JZ)Lbf;",
+      "findFirstByKey",
+      "Source-purpose review: Selects a bucket and finds the first node with the requested key."
+    ],
+    [
+      "vd",
+      "a",
+      "([Ljava/lang/CharSequence;B)Ljava/lang/String;",
+      "joinText",
+      "Source-purpose review: Joins the full array of character sequences."
+    ],
+    [
+      "vd",
+      "a",
+      "(Z)Lmj;",
+      "getSharedPcmMixer",
+      "Source-purpose review: Returns the shared PCM mixer used during audio initialization."
+    ],
+    [
+      "vd",
+      "a",
+      "(ZLjava/lang/String;Lad;Lad;Ljava/lang/String;)Lvk;",
+      "loadBinaryBitmapFontByName",
+      "Source-purpose review: Resolves the archive group and file names and loads the corresponding bitmap font."
+    ],
+    [
+      "wh",
+      "a",
+      "(II)Lpi;",
+      "getPhrase",
+      "Source-purpose review: Gets a cached QuickChat phrase or decodes it from the local or global archive."
+    ],
+    [
+      "wh",
+      "a",
+      "([Ljava/lang/String;Z)V",
+      "publishAccountNameSuggestions",
+      "Source-purpose review: Updates both active dialogs that consume account name suggestions."
+    ],
+    [
+      "wh",
+      "a",
+      "(BLle;)V",
+      "padSpriteToMultipleOfFour",
+      "Source-purpose review: Adds transparent rows and columns and copies the existing pixels into the expanded sprite."
+    ],
+    [
+      "h",
+      "b",
+      "(I)Z",
+      "isAvailable",
+      "Source-purpose review: Returns the stored availability flag examined by the registration email validator."
+    ],
+    [
+      "h",
+      "b",
+      "(IZ)V",
+      "complete",
+      "Source-purpose review: Stores the availability result and marks the query complete."
+    ],
+    [
+      "h",
+      "a",
+      "(I)Z",
+      "isComplete",
+      "Source-purpose review: Returns the completion flag checked before reading the query result."
+    ],
+    [
+      "h",
+      "a",
+      "(Z)Ljava/lang/String;",
+      "getEmailAddress",
+      "Source-purpose review: Returns the address supplied when the validation query was created."
+    ],
+    [
+      "h",
+      "a",
+      "(IZLjava/lang/String;Ljava/lang/String;)Lkc;",
+      "createLoginCredentialsFromText",
+      "Source-purpose review: Creates login credentials using an email address or a base-37 account name."
+    ],
+    [
+      "h",
+      "a",
+      "(IIIZIIILle;)V",
+      "expandSpriteOutline",
+      "Source-purpose review: Clips a rectangle and expands its sprite silhouette to produce a colored outline."
+    ],
+    [
+      "bb",
+      "a",
+      "(B)Z",
+      "isEmailQueryPending",
+      "Source-purpose review: Checks whether the active email query is still awaiting a result."
+    ],
+    [
+      "bb",
+      "a",
+      "(I)V",
+      "compactFaceDepthBuckets",
+      "Source-purpose review: Moves the bucket contents into consecutive ranges for face depth sorting."
+    ],
+    [
+      "jc",
+      "a",
+      "(ILjava/lang/String;)Lh;",
+      "getOrRefreshEmailQuery",
+      "Source-purpose review: Starts a query for the new address when the previous query has completed."
+    ],
+    [
+      "ti",
+      "a",
+      "(IZ)V",
+      "completeEmailQuery",
+      "Source-purpose review: Forwards the availability response to the active query."
+    ],
+    [
+      "je",
+      "a",
+      "(Ljava/lang/Object;IIJ)V",
+      "putWeighted",
+      "Source-purpose review: Adds a weighted entry and evicts old entries until it fits the remaining capacity."
+    ],
+    [
+      "je",
+      "a",
+      "(Lb;I)V",
+      "removeEntry",
+      "Source-purpose review: Unlinks an entry from both structures and restores the weight it consumed."
+    ],
+    [
+      "je",
+      "a",
+      "(JLjava/lang/Object;I)V",
+      "put",
+      "Source-purpose review: Adds a cache entry with unit weight."
+    ],
+    [
+      "je",
+      "a",
+      "(JB)Ljava/lang/Object;",
+      "get",
+      "Source-purpose review: Looks up the cached value, discards expired references and promotes recovered soft entries."
+    ],
+    [
+      "je",
+      "a",
+      "(IJ)V",
+      "removeByKey",
+      "Source-purpose review: Finds and removes the cache entry with the supplied key."
+    ],
+    [
+      "je",
+      "a",
+      "(II)Lk;",
+      "queueProgressMarkerRequest",
+      "Source-purpose review: Enqueues a request to receive the progress marker result and writes the marker selector."
+    ],
+    [
+      "je",
+      "a",
+      "(I)V",
+      "showEmptyLoginForm",
+      "Source-purpose review: Opens the login form with an empty account name and no supplied password."
+    ],
+    [
+      "k",
+      "a",
+      "(Ljava/applet/Applet;BLjava/lang/String;)V",
+      "openAppletRelativePage",
+      "Source-purpose review: Resolves a page relative to the applet codebase and opens it through the browser bridge."
+    ],
+    [
+      "ck",
+      "a",
+      "(BLug;)Lug;",
+      "beginBackwardAt",
+      "Source-purpose review: Returns the starting node and sets the cursor along previous links."
+    ],
+    [
+      "ck",
+      "a",
+      "(Z)Lug;",
+      "nextBackward",
+      "Source-purpose review: Returns the cursor node and follows its previous link."
+    ],
+    [
+      "ck",
+      "b",
+      "(B)Lug;",
+      "beginForward",
+      "Source-purpose review: Starts traversal from the next link of the sentinel and follows next links."
+    ],
+    [
+      "ck",
+      "a",
+      "(I)Lug;",
+      "nextForward",
+      "Source-purpose review: Returns the cursor node and follows its next link."
+    ],
+    [
+      "ck",
+      "a",
+      "(B)Lug;",
+      "beginBackward",
+      "Source-purpose review: Starts traversal from the previous link of the sentinel and follows previous links."
+    ],
+    [
+      "ck",
+      "a",
+      "(ILug;)Lug;",
+      "beginForwardAt",
+      "Source-purpose review: Returns the starting node and sets the cursor along next links."
+    ],
+    [
+      "qj",
+      "a",
+      "(Ljava/lang/String;ZLjava/lang/String;)Z",
+      "excludesTextAndItsReverse",
+      "Source-purpose review: Tests that the first string contains neither the second string nor its reverse."
+    ],
+    [
+      "qj",
+      "l",
+      "(I)Laj;",
+      "getEmailQueryState",
+      "Source-purpose review: Packages the email address and pending state for the registration response poll."
+    ],
+    [
+      "qj",
+      "a",
+      "(Z)I",
+      "getMarkerCount",
+      "Source-purpose review: Returns the size of the collection of positions drawn by SliderPainter."
+    ],
+    [
+      "qj",
+      "k",
+      "(I)I",
+      "getValueRange",
+      "Source-purpose review: Returns the range that maps marker values to pixels along the slider track."
+    ],
+    [
+      "qj",
+      "a",
+      "(ZI)I",
+      "getMarkerPosition",
+      "Source-purpose review: Returns a stored marker position or minus one for an invalid index."
+    ],
+    [
+      "ok",
+      "b",
+      "(I)V",
+      "initializeMenuLabels",
+      "Source-purpose review: Populates the table of menu labels from localized strings."
+    ],
+    [
+      "ok",
+      "a",
+      "(Z)Z",
+      "isGuestPlay",
+      "Source-purpose review: Returns the guest mode flag set by account action four and cleared after a successful authenticated login."
+    ],
+    [
+      "ok",
+      "a",
+      "(I)V",
+      "queueGuestPlayAction",
+      "Source-purpose review: Queues the guest play action dispatched as account action four."
+    ],
+    [
+      "ne",
+      "a",
+      "(Z)V",
+      "resetClientDialogState",
+      "Source-purpose review: Snaps dialog transitions, stops the progress animation and resets the input state."
+    ],
+    [
+      "ph",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)Z",
+      "isAcceptablePassword",
+      "Source-purpose review: Applies password length and composition rules and tests similarity to the supplied account identifier."
+    ],
+    [
+      "tl",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "hasInvalidPasswordLength",
+      "Source-purpose review: Rejects missing passwords or lengths outside the configured inclusive range."
+    ],
+    [
+      "tl",
+      "a",
+      "(IIBI[I)V",
+      "blendHalfRgbSpan",
+      "Source-purpose review: Adds each halved destination RGB value to the supplied premultiplied color."
+    ],
+    [
+      "kk",
+      "a",
+      "(ILhb;[BB)[B",
+      "readPackedByteArray",
+      "Source-purpose review: Reads a count, element bit width and base value then expands the encoded offsets."
+    ],
+    [
+      "kk",
+      "a",
+      "(BZ)V",
+      "drawInstructionsOrTipsPanel",
+      "Source-purpose review: Draws the animated monkey header and selects the instructions or current tutorial information according to the active menu page."
+    ],
+    [
+      "kk",
+      "d",
+      "(I)I",
+      "navigateThreeOptionMenu",
+      "Source-purpose review: Adjusts the selected option by arrow direction across the three option positions."
+    ],
+    [
+      "kk",
+      "a",
+      "(II)I",
+      "navigateMenuGrid",
+      "Source-purpose review: Uses the grid width to move the selection between rows and columns."
+    ],
+    [
+      "kk",
+      "a",
+      "(IBIIIIII)V",
+      "darkenRasterColors",
+      "Source-purpose review: Subtracts channel values according to the green threshold and clamps the results to zero."
     ]
   ],
   "fields": [
