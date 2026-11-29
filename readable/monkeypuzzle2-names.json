@@ -894,6 +894,81 @@
       "wg",
       "VineParticle",
       "Stores a vine particle’s current and previous position and accumulated acceleration for Verlet integration."
+    ],
+    [
+      "af",
+      "CanvasInputAndNoticeSupport",
+      "Attaches the canvas listeners and provides the configuration entry point for the notice frame."
+    ],
+    [
+      "bd",
+      "LoginDialogAndPreviewState",
+      "Opens login dialogs and keeps the reused preview pieces and login message references."
+    ],
+    [
+      "ci",
+      "VineAndMenuLayoutSupport",
+      "Draws the vine from its particle positions and defines the bounds and options for each menu page."
+    ],
+    [
+      "cl",
+      "HighscoreAndMeshSupport",
+      "Stores the local highscore display text and the mesh face-priority bucket counts."
+    ],
+    [
+      "db",
+      "CircularSelectorPainter",
+      "Paints a circular selection widget, its indicator and its text."
+    ],
+    [
+      "dj",
+      "StartupStatusAndSpriteResources",
+      "Reports the current startup archive stage and stores reusable sprites loaded for the game."
+    ],
+    [
+      "dk",
+      "TooltipAndWidgetTheme",
+      "Draws tooltip frames and builds the default button and input styles."
+    ],
+    [
+      "fe",
+      "ClientNoticeTextResources",
+      "Keeps the notice font and localized account and loading messages."
+    ],
+    [
+      "gj",
+      "ClientNoticeAndMenuTransitions",
+      "Configures the notice theme, allocates menu preview surfaces and sets the page transition."
+    ],
+    [
+      "kl",
+      "SceneRasterEffects",
+      "Applies an RGB tint or a sine-wave displacement to a raster region."
+    ],
+    [
+      "lc",
+      "UnderlinedLinkPainter",
+      "Paints underlined text links and draws the focus outline."
+    ],
+    [
+      "mc",
+      "SliderPainter",
+      "Paints the slider track and its positions and draws the associated caption."
+    ],
+    [
+      "mg",
+      "BeveledTextWidget",
+      "Adds a beveled border to the inherited text drawing behavior."
+    ],
+    [
+      "q",
+      "AccountNameAndNoticeHitTesting",
+      "Validates the account name and finds the notice action at a pointer location."
+    ],
+    [
+      "vj",
+      "ClientNoticeAndLevelHeaderSupport",
+      "Draws notice frames and reads the scene field from a level header."
     ]
   ],
   "methods": [
@@ -10535,6 +10610,433 @@
       "([FI[F)V",
       "addVectorInPlace",
       "Source-purpose review: Adds the supplied vector component-wise to the destination."
+    ],
+    [
+      "aa",
+      "a",
+      "(Lta;ILjava/lang/String;Z[Ljava/lang/String;)I",
+      "wrapNoticeText",
+      "Source-purpose review: Breaks the notice text into rows and optionally adjusts the width to balance their lengths."
+    ],
+    [
+      "aa",
+      "a",
+      "(I)V",
+      "disposeClientFrames",
+      "Source-purpose review: Disposes the existing application frames when present."
+    ],
+    [
+      "af",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared client and notice artwork references."
+    ],
+    [
+      "af",
+      "a",
+      "(ILjava/awt/Canvas;)V",
+      "attachCanvasInputListeners",
+      "Source-purpose review: Attaches keyboard, mouse and optional wheel input listeners to the canvas."
+    ],
+    [
+      "af",
+      "a",
+      "(I[Lle;II)V",
+      "configureNoticePanelFrame",
+      "Source-purpose review: Builds the notice frame, sets its padding and draws the current notice."
+    ],
+    [
+      "al",
+      "a",
+      "(Lad;B)Z",
+      "tryLoadAllArchiveGroups",
+      "Source-purpose review: Checks the selected archive’s group completion for the startup loader."
+    ],
+    [
+      "al",
+      "a",
+      "(B)I",
+      "getNoticeContentHeight",
+      "Source-purpose review: Returns the height reserved for the currently laid-out notice rows."
+    ],
+    [
+      "al",
+      "c",
+      "(B)V",
+      "playRandomLevelAmbientSound",
+      "Source-purpose review: Chooses one of three sound effects used during a level."
+    ],
+    [
+      "cf",
+      "a",
+      "(B)V",
+      "enterConnectionLostState",
+      "Source-purpose review: Opens the connection-loss dialog and records the reconnect state."
+    ],
+    [
+      "ci",
+      "a",
+      "(I)V",
+      "drawVine",
+      "Source-purpose review: Draws each vine segment rotated to follow the angle between successive particles."
+    ],
+    [
+      "ci",
+      "a",
+      "(IIIII[II)V",
+      "defineMenuPageLayout",
+      "Source-purpose review: Stores each page’s bounds, spacing and option array."
+    ],
+    [
+      "ci",
+      "a",
+      "(B)Z",
+      "getAccountRegistrationOption",
+      "Source-purpose review: Returns the boolean option supplied by the registration form."
+    ],
+    [
+      "db",
+      "b",
+      "(B)V",
+      "initializeMenuPageLayouts",
+      "Source-purpose review: Registers menu option arrays and initializes the measured page layout."
+    ],
+    [
+      "dj",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getStartupLoadingStatus",
+      "Source-purpose review: Returns the archive or resource stage label and group progress when available."
+    ],
+    [
+      "dk",
+      "a",
+      "(ILjava/lang/String;II)V",
+      "drawWrappedTooltip",
+      "Source-purpose review: Wraps and positions tooltip text within the raster and draws the framed tooltip."
+    ],
+    [
+      "dk",
+      "a",
+      "(Ljava/lang/String;IILbe;Lta;)V",
+      "computeJustifiedCaretPositions",
+      "Source-purpose review: Computes caret positions from measured text prefixes, justified spaces and inline markup."
+    ],
+    [
+      "dk",
+      "a",
+      "(IIIIIII)V",
+      "fillWidgetRectangleAlpha",
+      "Source-purpose review: Fills the widget rectangle with the supplied color and opacity."
+    ],
+    [
+      "dk",
+      "a",
+      "(IB)Z",
+      "hasAtMostOneSetBit",
+      "Source-purpose review: Uses the lowest set bit test, with zero also accepted."
+    ],
+    [
+      "dk",
+      "a",
+      "(Lta;Z)V",
+      "initializeDefaultWidgetStyles",
+      "Source-purpose review: Builds the default stateful appearance styles using the supplied font and color scheme."
+    ],
+    [
+      "dk",
+      "a",
+      "(ILjava/lang/String;BI)V",
+      "drawSingleLineTooltip",
+      "Source-purpose review: Measures one line, constrains the box to the raster and draws the tooltip."
+    ],
+    [
+      "dk",
+      "a",
+      "(IIILjava/lang/String;)V",
+      "drawTooltip",
+      "Source-purpose review: Selects the one-line or wrapped tooltip layout for the supplied text."
+    ],
+    [
+      "dk",
+      "a",
+      "(IIIIII)V",
+      "drawWidgetLine",
+      "Source-purpose review: Draws the configured line between the supplied endpoints."
+    ],
+    [
+      "fi",
+      "b",
+      "(I)V",
+      "shutdownClientServices",
+      "Source-purpose review: Detaches the input handlers, closes archive services and flushes the final packet when a game connection is ready."
+    ],
+    [
+      "gj",
+      "a",
+      "(B)V",
+      "allocateAchievementPanelBuffers",
+      "Source-purpose review: Allocates the three sprites used by the achievement panel."
+    ],
+    [
+      "gj",
+      "a",
+      "(I)V",
+      "clearNoticeSupportReferences",
+      "Source-purpose review: Releases the static notice text and support references."
+    ],
+    [
+      "gj",
+      "a",
+      "(IIIIIIIIILta;IILta;ILgg;IIIILgg;Lgg;)V",
+      "configureClientNoticeTheme",
+      "Source-purpose review: Sets the notice fonts, layout metrics and frame sprites through the existing configuration routines."
+    ],
+    [
+      "gj",
+      "a",
+      "(III)V",
+      "beginMenuPageTransition",
+      "Source-purpose review: Records the source and target page plus the starting animation step."
+    ],
+    [
+      "j",
+      "b",
+      "(I)V",
+      "clearMenuArtworkAndSupportReferences",
+      "Source-purpose review: Releases shared sprites and account dialog references."
+    ],
+    [
+      "j",
+      "a",
+      "(I)I",
+      "pollClientNoticeAction",
+      "Source-purpose review: Processes key and pointer selection and returns the client notice action."
+    ],
+    [
+      "jj",
+      "a",
+      "(ILki;II)Z",
+      "testPieceAgainstCollisionMask",
+      "Source-purpose review: Aligns the piece’s collision outline with the level mask and checks overlapping coverage."
+    ],
+    [
+      "ka",
+      "b",
+      "(I)V",
+      "drawRiverBorder",
+      "Source-purpose review: Draws the river border sprite for the current scene."
+    ],
+    [
+      "ka",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getLocalDisplayName",
+      "Source-purpose review: Returns the cached display name or an empty string if absent."
+    ],
+    [
+      "kk",
+      "a",
+      "(IB)I",
+      "getOptionLeft",
+      "Source-purpose review: Returns the left edge of the selected option according to the active page layout."
+    ],
+    [
+      "kk",
+      "a",
+      "(ZZ)V",
+      "updatePointerSelection",
+      "Source-purpose review: Hit-tests the pointer and sends the current option to the selection controller."
+    ],
+    [
+      "kk",
+      "a",
+      "(I)V",
+      "tickMenuPage",
+      "Source-purpose review: Updates the menu transition and input for the active page."
+    ],
+    [
+      "kk",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/Throwable;)V",
+      "reportClientError",
+      "Source-purpose review: Formats the exception context and prepares the client error report."
+    ],
+    [
+      "kk",
+      "a",
+      "(IIZ)V",
+      "drawMenuOption",
+      "Source-purpose review: Lays out and draws the selected menu option’s text and artwork."
+    ],
+    [
+      "kk",
+      "a",
+      "(IZ)I",
+      "getOptionHeight",
+      "Source-purpose review: Returns the height of the menu option hit area on the normal call path."
+    ],
+    [
+      "kk",
+      "a",
+      "(III)I",
+      "findOptionAt",
+      "Source-purpose review: Returns the index of the menu option that contains the point or the outside sentinel."
+    ],
+    [
+      "kk",
+      "a",
+      "(IZI)V",
+      "activateMenuOption",
+      "Source-purpose review: Dispatches the selected menu action according to the current page and activation mode."
+    ],
+    [
+      "kk",
+      "c",
+      "(B)V",
+      "resetPageTransition",
+      "Source-purpose review: Resets the page transition and sets its target to the current page."
+    ],
+    [
+      "kk",
+      "b",
+      "(II)I",
+      "getOptionRight",
+      "Source-purpose review: Returns the right edge for the current layout or adds the sprite width to the left edge."
+    ],
+    [
+      "kk",
+      "a",
+      "(BI)I",
+      "getOptionTop",
+      "Source-purpose review: Returns the vertical position of an option in the current page layout."
+    ],
+    [
+      "kl",
+      "a",
+      "(IIIIII)V",
+      "blendRasterRegionWithLuminanceTint",
+      "Source-purpose review: Blends the original pixels with a luminance-scaled tint color."
+    ],
+    [
+      "kl",
+      "a",
+      "(IIIIIII)V",
+      "shiftRasterRowsBySine",
+      "Source-purpose review: Displaces rows within the clip using a sine-based horizontal offset."
+    ],
+    [
+      "mc",
+      "a",
+      "(ILle;)V",
+      "pushSpriteRasterTarget",
+      "Source-purpose review: Saves the raster state and uses the passed sprite as the active drawing buffer."
+    ],
+    [
+      "ne",
+      "a",
+      "(Ljava/lang/String;B)Lam;",
+      "validateEmailDomain",
+      "Source-purpose review: Validates the domain length and each dot-separated label."
+    ],
+    [
+      "ne",
+      "a",
+      "(B)V",
+      "drawClientNoticeRows",
+      "Source-purpose review: Draws the notice text rows and selected action states, with the countdown when present."
+    ],
+    [
+      "nj",
+      "a",
+      "(ZILjava/lang/String;Ljava/lang/String;ZILjava/lang/String;)I",
+      "pollAccountCreation",
+      "Source-purpose review: Builds the account form values and polls the registration request."
+    ],
+    [
+      "nj",
+      "a",
+      "(III)V",
+      "drawStartupLogoAnimation",
+      "Source-purpose review: Applies the timed fade and draws the logo frames into the startup raster."
+    ],
+    [
+      "pf",
+      "b",
+      "(I)I",
+      "getNoticeContentWidth",
+      "Source-purpose review: Returns the width covered by the notice contents."
+    ],
+    [
+      "q",
+      "a",
+      "(IBI)I",
+      "findNoticeActionAt",
+      "Source-purpose review: Measures the action rows and returns the action under the pointer."
+    ],
+    [
+      "vl",
+      "a",
+      "(IIIZ)[Lle;",
+      "createBeveledSinglePixelFrame",
+      "Source-purpose review: Builds the beveled frame using one-pixel solid tiles."
+    ],
+    [
+      "vj",
+      "a",
+      "(B)V",
+      "drawClientNoticeFrame",
+      "Source-purpose review: Draws the padded frame and its notice rows."
+    ],
+    [
+      "vj",
+      "a",
+      "([FB[F)[F",
+      "addVectors",
+      "Source-purpose review: Returns the sum of two 2D vectors as a new array."
+    ],
+    [
+      "vj",
+      "a",
+      "(II)I",
+      "readLevelSceneIndex",
+      "Source-purpose review: Reads the scene index after the first byte of a level header."
+    ],
+    [
+      "kk",
+      "b",
+      "(B)V",
+      "drawMenuPage",
+      "Source-purpose review: Draws the menu artwork, active panel and menu options."
+    ],
+    [
+      "kk",
+      "b",
+      "(I)V",
+      "drawHighscorePanel",
+      "Source-purpose review: Queries the highscore table and draws the selected result rows in the menu panel."
+    ],
+    [
+      "kk",
+      "c",
+      "(I)V",
+      "drawAccountRequiredPanel",
+      "Source-purpose review: Draws the notification that a free account is required for the selected feature."
+    ],
+    [
+      "ri",
+      "a",
+      "(BIZ)V",
+      "drawAchievementPanel",
+      "Source-purpose review: Draws the achievement icons, earned state and details for the highlighted achievement."
+    ],
+    [
+      "vj",
+      "a",
+      "(IZ)V",
+      "drawAllDialogLayers",
+      "Source-purpose review: Delegates to the dialog host to draw all current layers."
     ]
   ],
   "fields": [
