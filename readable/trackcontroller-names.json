@@ -654,6 +654,106 @@
       "wl",
       "MidiInstrumentNoteUsage",
       "Stores the note bitmap attached to each instrument identifier by the MIDI analyzer."
+    ],
+    [
+      "ad",
+      "StrongObjectCacheEntry",
+      "Retains a strong reference to its cached value and reports that it is not a soft entry."
+    ],
+    [
+      "aj",
+      "PendingHighscoreSubmission",
+      "Records a pending highscore submission with a generated request sequence and the stored metric values."
+    ],
+    [
+      "cd",
+      "MenuSelectionState",
+      "Tracks the focused item and pointer or keyboard actions for the current menu."
+    ],
+    [
+      "cf",
+      "PendingAchievementSubmission",
+      "Retains the achievement category and gameplay values queued for later acknowledgment."
+    ],
+    [
+      "dh",
+      "PendingProgressSubmission",
+      "Holds progress milestone and run metrics written when the current track advances."
+    ],
+    [
+      "ha",
+      "MidiVoice",
+      "Represents an active MIDI note with a sample stream, channel, instrument and update counters."
+    ],
+    [
+      "ki",
+      "QuickChatPhraseCache",
+      "Loads quick chat phrases from the ordinary or extended archive and caches them by ID."
+    ],
+    [
+      "li",
+      "PcmSoundEffectVolumeEntry",
+      "Stores an active PCM effect, its owner and its original gain so it can track the game volume."
+    ],
+    [
+      "mh",
+      "MidiInstrumentPatch",
+      "Decodes a MIDI instrument patch and retains the samples and parameters for each note."
+    ],
+    [
+      "nh",
+      "LoginCredentialKind",
+      "Represents a login credential type and carries its wire identifier."
+    ],
+    [
+      "nk",
+      "PendingProgressQuery",
+      "Retains pending progress query state and the numeric output values supplied by the response."
+    ],
+    [
+      "oc",
+      "PackedTrackCellDirection",
+      "Stores a packed track cell coordinate and its two signed direction components."
+    ],
+    [
+      "rd",
+      "WidgetThemeAndTooltipStyle",
+      "Creates the shared widget styling layers and supplies tooltip fonts and drawing metrics."
+    ],
+    [
+      "sg",
+      "ArchiveLoadingStage",
+      "Describes an archive loading stage with a group selector and associated text."
+    ],
+    [
+      "sk",
+      "ArchiveLoadingProgress",
+      "Walks the configured archive loading stages and exposes the current message and fractional progress."
+    ],
+    [
+      "th",
+      "PendingAchievementQuery",
+      "Retains pending completion state and achievement values returned by the server."
+    ],
+    [
+      "ti",
+      "PendingRankingTableRequest",
+      "Keeps queued ranking query options and the name, account ID and metric arrays populated by the response."
+    ],
+    [
+      "ve",
+      "SocialContactEntry",
+      "Stores the contact names and order data populated by contact list packets."
+    ],
+    [
+      "vg",
+      "SavedRasterState",
+      "Holds the active raster buffer, dimensions and clip bounds so the caller can restore them later."
+    ],
+    [
+      "vh",
+      "WeightedObjectCacheEntry",
+      "Defines the stored cache weight and the value and reference-strength accessors for its entries."
     ]
   ],
   "methods": [
@@ -8895,6 +8995,314 @@
       "(Z)Lnh;",
       "getCredentialKind",
       "Source-purpose review: Returns the credential kind for the string account identifier payload."
+    ],
+    [
+      "ad",
+      "a",
+      "(B)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Returns the retained strong cache value."
+    ],
+    [
+      "ad",
+      "f",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Reports that the entry retains a strong value."
+    ],
+    [
+      "aj",
+      "a",
+      "(ZLve;Lve;)Z",
+      "sortsAfterContact",
+      "Source-purpose review: Compares contact ranking with adjustments for the active world and offline entries."
+    ],
+    [
+      "aj",
+      "a",
+      "(B)Ljava/lang/String;",
+      "readSessionCookiePacketValue",
+      "Source-purpose review: Reads the cookie value from the incoming packet buffer."
+    ],
+    [
+      "aj",
+      "a",
+      "(BLjava/lang/String;)V",
+      "updateTooltipState",
+      "Source-purpose review: Updates the current tooltip using the latest pointer location and hover timer."
+    ],
+    [
+      "cf",
+      "a",
+      "(B)Z",
+      "isAccountNameValidationActive",
+      "Source-purpose review: Tests whether the account name validation phase is active for the pending identifier."
+    ],
+    [
+      "dh",
+      "a",
+      "(IIII)Lnk;",
+      "createAndQueueProgressQuery",
+      "Source-purpose review: Creates the typed progress query with an output array, queues it and sends the request."
+    ],
+    [
+      "dh",
+      "a",
+      "(Ljava/lang/String;JLjava/applet/Applet;Ljava/lang/String;I)V",
+      "writeBrowserCookie",
+      "Source-purpose review: Builds the cookie value and expiry and sends it to the applet page."
+    ],
+    [
+      "dh",
+      "d",
+      "(I)V",
+      "clearProgressClassReferences",
+      "Source-purpose review: Clears the shared progress class references during shutdown."
+    ],
+    [
+      "dh",
+      "e",
+      "(I)[Lqj;",
+      "buildDecodedRgbOrArgbSprites",
+      "Source-purpose review: Expands decoded palette indices and optional alpha into the sprite array."
+    ],
+    [
+      "ei",
+      "a",
+      "(ILng;[I)Lng;",
+      "copyIndexedSpriteWithPalette",
+      "Source-purpose review: Copies the indexed sprite metadata and replaces its palette with the supplied array."
+    ],
+    [
+      "ei",
+      "a",
+      "(B)Ljava/lang/String;",
+      "formatClientLoadingStatus",
+      "Source-purpose review: Selects loading status text from the current interface archive readiness and progress."
+    ],
+    [
+      "ei",
+      "a",
+      "(Lqj;I)V",
+      "padSpriteDimensionsToMultipleOfFour",
+      "Source-purpose review: Pads the sprite storage to the next four-pixel dimension boundary when needed."
+    ],
+    [
+      "ei",
+      "d",
+      "(I)V",
+      "shutDownClientServices",
+      "Source-purpose review: Closes the canvas input, archive and network services during client shutdown."
+    ],
+    [
+      "ih",
+      "a",
+      "(Luf;I)V",
+      "exitFullscreen",
+      "Source-purpose review: Passes the retained fullscreen window and platform service to the fullscreen disposal helper."
+    ],
+    [
+      "ii",
+      "a",
+      "(B)V",
+      "serviceAudioAndPruneFinishedEffects",
+      "Source-purpose review: Services the audio players and regularly removes the finished effects from their tracking list."
+    ],
+    [
+      "ij",
+      "a",
+      "(I)V",
+      "releaseMouseInputHandler",
+      "Source-purpose review: Drops the shared mouse handler while holding its synchronization lock."
+    ],
+    [
+      "ij",
+      "a",
+      "(Ldh;II)V",
+      "enqueueAndWriteProgressSubmission",
+      "Source-purpose review: Queues a pending progress submission and writes its request."
+    ],
+    [
+      "ij",
+      "b",
+      "(I)Z",
+      "alwaysTrue",
+      "Source-purpose review: Returns true through either guard path, preserving the side effect of the uncommon argument."
+    ],
+    [
+      "ij",
+      "a",
+      "(BIZ)V",
+      "showSessionMenu",
+      "Source-purpose review: Initializes the selected session menu layout and its actions and marks it active."
+    ],
+    [
+      "jh",
+      "a",
+      "(I)V",
+      "initializeAccountDialogHost",
+      "Source-purpose review: Creates the account dialog host with the current widget theme and opens its login panel."
+    ],
+    [
+      "kj",
+      "a",
+      "(B)Lng;",
+      "buildFirstDecodedIndexedSprite",
+      "Source-purpose review: Constructs an indexed sprite from the first decoded result and clears the shared decode buffers."
+    ],
+    [
+      "kj",
+      "d",
+      "(I)V",
+      "advanceStartupLogoTick",
+      "Source-purpose review: Advances the shared startup logo animation tick for the selected caller mode."
+    ],
+    [
+      "li",
+      "d",
+      "(I)Ljava/lang/String;",
+      "getAccountDisplayName",
+      "Source-purpose review: Returns the retained display name or an empty string when no name is stored."
+    ],
+    [
+      "nk",
+      "b",
+      "(Z)V",
+      "pushRasterState",
+      "Source-purpose review: Captures the current raster state in a pooled holder and pushes it onto the restore stack."
+    ],
+    [
+      "nk",
+      "a",
+      "(II)V",
+      "writeAchievementQueryPacket",
+      "Source-purpose review: Writes the specified achievement opcode and fixed query variant bytes."
+    ],
+    [
+      "nk",
+      "a",
+      "(ZIZ)V",
+      "openAccountLoginPanel",
+      "Source-purpose review: Opens the login panel with the requested display and login mode flags."
+    ],
+    [
+      "oc",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/String;)V",
+      "replaceContentWithLoginForm",
+      "Source-purpose review: Closes the current account dialog and replaces its content with a new login form."
+    ],
+    [
+      "q",
+      "a",
+      "(Z)V",
+      "writeReadyReflectionCheckResponses",
+      "Source-purpose review: Writes the ready reflection check replies and patches each packet payload length."
+    ],
+    [
+      "ql",
+      "c",
+      "(I)V",
+      "clearTextWidgetReferences",
+      "Source-purpose review: Clears the static text widget reference during shutdown."
+    ],
+    [
+      "sg",
+      "a",
+      "(IIIIII)V",
+      "appendRankingWorkspaceRow",
+      "Source-purpose review: Appends a ranking row in the working arrays and updates the metric bounds."
+    ],
+    [
+      "sk",
+      "a",
+      "(Z)Z",
+      "pollArchiveLoadingStages",
+      "Source-purpose review: Polls the pending archive stages and reports whether each required resource has loaded."
+    ],
+    [
+      "sk",
+      "a",
+      "(IILsg;)V",
+      "updateArchiveLoadingProgress",
+      "Source-purpose review: Updates the progress label and fractional progress for the current stage."
+    ],
+    [
+      "sk",
+      "a",
+      "(ILkk;II)Z",
+      "decodeArchivedSpriteSheet",
+      "Source-purpose review: Loads the requested archive bytes and decodes the sprite sheet when available."
+    ],
+    [
+      "th",
+      "d",
+      "(I)V",
+      "clearClientFeatureFlags",
+      "Source-purpose review: Clears the shared bit mask used to test feature flag indices."
+    ],
+    [
+      "th",
+      "f",
+      "(I)Lkh;",
+      "buildAccountValidationIdentifier",
+      "Source-purpose review: Builds the account identifier object with its current validation phase flag."
+    ],
+    [
+      "ti",
+      "a",
+      "(IBLcf;)V",
+      "enqueueAndWriteAchievementSubmission",
+      "Source-purpose review: Queues an achievement submission and writes its request using the supplied opcode."
+    ],
+    [
+      "ti",
+      "a",
+      "(Ljava/lang/String;Lkk;Ljava/lang/String;I)Lng;",
+      "loadNamedIndexedSprite",
+      "Source-purpose review: Resolves the archive group and file by name and loads the indexed sprite."
+    ],
+    [
+      "vg",
+      "a",
+      "(III[IIIII)V",
+      "captureRasterState",
+      "Source-purpose review: Saves the target pixel array along with the current raster dimensions and clip bounds."
+    ],
+    [
+      "vh",
+      "h",
+      "(I)V",
+      "clearSessionMenuState",
+      "Source-purpose review: Clears the cached session menu resources and resets the active flag."
+    ],
+    [
+      "vh",
+      "a",
+      "(IIZIZ)Lkk;",
+      "createConfiguredArchive",
+      "Source-purpose review: Passes the archive ID and options to the resource archive factory."
+    ],
+    [
+      "vh",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)V",
+      "submitLoginFields",
+      "Source-purpose review: Forwards the two supplied login fields to the account login handler."
+    ],
+    [
+      "vh",
+      "f",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Defines the cache entry reference-strength accessor."
+    ],
+    [
+      "vh",
+      "a",
+      "(B)Ljava/lang/Object;",
+      "getValue",
+      "Source-purpose review: Defines the accessor for the value held by the cache entry."
     ]
   ],
   "fields": [
