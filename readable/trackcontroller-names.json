@@ -784,6 +784,46 @@
       "uh",
       "MidiInstrumentEnvelope",
       "Retains the note envelope and modulation values populated while decoding the instrument patch."
+    ],
+    [
+      "ag",
+      "LeaderboardPlayerName",
+      "Stores the name and optional alternate name used by the ranking table response and its rows."
+    ],
+    [
+      "dc",
+      "SpriteBackedButtonRenderer",
+      "Draws a three-piece button frame tinted for the widget state and lays out the button text."
+    ],
+    [
+      "dd",
+      "HighlightedTextWidgetRenderer",
+      "Applies a widget highlight when requested and delegates the text rendering to the base renderer."
+    ],
+    [
+      "ei",
+      "PendingByteArrayWrite",
+      "Holds the payload bytes and computed checksum of a queued byte-array write request."
+    ],
+    [
+      "kh",
+      "LoginIdentifier",
+      "Retains an account identifier and the flag used to include its text in the account exchange."
+    ],
+    [
+      "kj",
+      "PendingReflectionCheck",
+      "Holds the reflection check job handles, argument arrays, operation tags and results."
+    ],
+    [
+      "qk",
+      "SliderWidget",
+      "Maps pointer position to the slider range and uses the configured tick table for selection and drawing."
+    ],
+    [
+      "wa",
+      "DelayedInboundPacket",
+      "Stores a packet opcode, payload and release timestamp for the incoming packet delay queue."
     ]
   ],
   "methods": [
@@ -9879,6 +9919,335 @@
       "(BZ)V",
       "configureFullscreenAndInput",
       "Source-purpose review: Applies the current windowed or fullscreen input and display configuration."
+    ],
+    [
+      "ag",
+      "b",
+      "(I)Z",
+      "isSessionMenuActive",
+      "Source-purpose review: Returns the shared flag that controls display and input for the session menu overlay."
+    ],
+    [
+      "cb",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;B)Z",
+      "excludesTextAndItsReverse",
+      "Source-purpose review: Returns true when the candidate contains neither the supplied sequence nor its reversal."
+    ],
+    [
+      "cb",
+      "a",
+      "(IBII[Lqj;I)V",
+      "drawTintedHorizontalThreeSlice",
+      "Source-purpose review: Draws a horizontal frame of tinted left, right and repeating center sprites."
+    ],
+    [
+      "cb",
+      "b",
+      "(B)V",
+      "handleSavedDataResponse",
+      "Source-purpose review: Dispatches saved data payload and acknowledgment variants and checks the packet checksum."
+    ],
+    [
+      "cd",
+      "d",
+      "(I)Z",
+      "isMenuConfirmRequested",
+      "Source-purpose review: Tests the pending pointer and enter key states that can confirm the menu selection."
+    ],
+    [
+      "cd",
+      "a",
+      "(IIIZI)V",
+      "updateSelectionFromPointer",
+      "Source-purpose review: Hit-tests both tracked pointer positions and updates the selection using those results."
+    ],
+    [
+      "cd",
+      "a",
+      "(Z)Z",
+      "isMinimumValueShortcutPressed",
+      "Source-purpose review: Checks the shortcut that selects the minimum slider or settings value."
+    ],
+    [
+      "cd",
+      "e",
+      "(I)Z",
+      "isPointerSelectionInProgress",
+      "Source-purpose review: Tests whether a pointer interaction is currently tracked by the menu selection."
+    ],
+    [
+      "cd",
+      "a",
+      "(B)V",
+      "updateSelectionFromLeftRightKeys",
+      "Source-purpose review: Consumes the latest key and wraps the active item index when left or right is pressed."
+    ],
+    [
+      "cd",
+      "b",
+      "(B)V",
+      "updateSelectionFromUpDownKeys",
+      "Source-purpose review: Consumes the latest key and moves through the menu items on up and down input."
+    ],
+    [
+      "cd",
+      "b",
+      "(I)Z",
+      "isMaximumValueShortcutPressed",
+      "Source-purpose review: Checks the shortcut that selects the maximum slider or settings value."
+    ],
+    [
+      "cd",
+      "a",
+      "(IIZI)V",
+      "resetSelectionMode",
+      "Source-purpose review: Clears pointer interaction state and initializes either the active or alternate menu selection."
+    ],
+    [
+      "cd",
+      "a",
+      "(I)Z",
+      "isRightKeyPressed",
+      "Source-purpose review: Checks the retained key code for the rightward action."
+    ],
+    [
+      "cd",
+      "a",
+      "(III)V",
+      "updateMenuSelection",
+      "Source-purpose review: Updates the selected item and activation state from the two pointer hit-test results."
+    ],
+    [
+      "cd",
+      "f",
+      "(I)V",
+      "setPendingPointerAction",
+      "Source-purpose review: Sets the pointer action flag and refreshes the key when there is no active pointer interaction."
+    ],
+    [
+      "cd",
+      "a",
+      "(IZB)V",
+      "resetSelection",
+      "Source-purpose review: Resets pointer tracking and updates the selected item when selection mode is enabled."
+    ],
+    [
+      "cd",
+      "a",
+      "(IIIIIII)I",
+      "findMenuRowAt",
+      "Source-purpose review: Returns the row index at the pointer coordinates using the menu bounds and row height."
+    ],
+    [
+      "cd",
+      "b",
+      "(Z)Z",
+      "isSelectionActivated",
+      "Source-purpose review: Recognizes either a pointer activation or a keyboard confirmation."
+    ],
+    [
+      "cd",
+      "c",
+      "(B)Z",
+      "isLeftKeyPressed",
+      "Source-purpose review: Checks the retained key code for the leftward action."
+    ],
+    [
+      "dc",
+      "a",
+      "(IIIIIIIIIIIIIIII)V",
+      "drawHalfBlendedShadedTriangle",
+      "Source-purpose review: Orders the triangle coordinates and passes the interpolated RGB values to the software triangle rasterizer."
+    ],
+    [
+      "dd",
+      "c",
+      "(B)Z",
+      "pollMasterArchiveIndex",
+      "Source-purpose review: Polls the master archive index and returns its readiness."
+    ],
+    [
+      "fe",
+      "a",
+      "(Lbh;I)V",
+      "removeSoundEffectStream",
+      "Source-purpose review: Removes the supplied sound effect stream from the shared audio mixer."
+    ],
+    [
+      "fe",
+      "j",
+      "(I)V",
+      "clearLogoResourcesReference",
+      "Source-purpose review: Drops the class static reference during shutdown."
+    ],
+    [
+      "fe",
+      "a",
+      "(ILkk;)V",
+      "loadStartupLogoMeshesAndMaterials",
+      "Source-purpose review: Loads the startup logo mesh archive, decodes its materials and prepares the model data."
+    ],
+    [
+      "gb",
+      "a",
+      "(II)V",
+      "resendPendingByteArrayWrites",
+      "Source-purpose review: Walks the pending byte-array write queue and resends each request."
+    ],
+    [
+      "hj",
+      "a",
+      "(IIIIB)Lti;",
+      "getOrRequestRankingTable",
+      "Source-purpose review: Returns the pending ranking query with the supplied key or queues and sends a new one."
+    ],
+    [
+      "jf",
+      "e",
+      "(I)V",
+      "resetAccountLoginState",
+      "Source-purpose review: Clears the active account flags and resets the login and validation phases."
+    ],
+    [
+      "kc",
+      "a",
+      "(IBLei;)V",
+      "writeByteArrayRequestPacket",
+      "Source-purpose review: Serializes the nullable byte-array payload with a checksum and retains its checksum in the queued request."
+    ],
+    [
+      "kc",
+      "b",
+      "(I)V",
+      "handleAchievementResponsePacket",
+      "Source-purpose review: Dispatches achievement query and submission responses to the corresponding pending records."
+    ],
+    [
+      "kh",
+      "a",
+      "(ZIILkk;)Lqj;",
+      "loadFirstRgbSpriteById",
+      "Source-purpose review: Reads the requested sprite sheet and constructs its first RGB frame."
+    ],
+    [
+      "kh",
+      "a",
+      "(Lkk;Ljava/lang/String;Lkk;Ljava/lang/String;I)Lck;",
+      "loadPaletteBitmapFontByName",
+      "Source-purpose review: Resolves the named glyph resources and passes the identifiers to the palette-font loader."
+    ],
+    [
+      "kh",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getIdentifier",
+      "Source-purpose review: Returns the identity string retained for the account request."
+    ],
+    [
+      "kh",
+      "a",
+      "(I)Z",
+      "shouldIncludeIdentifierInRequest",
+      "Source-purpose review: Returns whether the account lookup payload should include the retained identifier."
+    ],
+    [
+      "md",
+      "a",
+      "(Lkd;IZIZ)V",
+      "writeLoginPacket",
+      "Source-purpose review: Writes account credentials, session values and client configuration into the login request."
+    ],
+    [
+      "md",
+      "a",
+      "(ILcf;I)V",
+      "writeAchievementSubmissionPacket",
+      "Source-purpose review: Writes the achievement submission and backpatches its checksummed packet length."
+    ],
+    [
+      "me",
+      "d",
+      "(I)[Lng;",
+      "buildDecodedIndexedSpriteFrames",
+      "Source-purpose review: Constructs indexed sprites using the shared decoded frame metrics and color palette."
+    ],
+    [
+      "me",
+      "a",
+      "(II)V",
+      "flushPendingGamePackets",
+      "Source-purpose review: Queues an idle keepalive as needed and writes the pending packets to the game socket."
+    ],
+    [
+      "me",
+      "a",
+      "(Ldh;II)V",
+      "writeProgressSubmissionPacket",
+      "Source-purpose review: Writes the progress milestone and captured run metrics as a checksummed packet."
+    ],
+    [
+      "me",
+      "a",
+      "(Ljava/lang/String;ZILkh;IILkh;)I",
+      "pollAccountCreationOrLookupRequest",
+      "Source-purpose review: Advances the account request through connection, credential write and response polling."
+    ],
+    [
+      "qk",
+      "b",
+      "(Z)Ljava/lang/String;",
+      "getLoginPasswordText",
+      "Source-purpose review: Chooses the retained password text for the active login mode."
+    ],
+    [
+      "qk",
+      "a",
+      "(ILjava/lang/CharSequence;)Ljava/lang/String;",
+      "normalizeAsciiAccountIdentifier",
+      "Source-purpose review: Limits the length of the account identifier and normalizes it for validation."
+    ],
+    [
+      "qk",
+      "a",
+      "(II)I",
+      "getSliderTickValue",
+      "Source-purpose review: Returns a tick position by index or an absent result outside the tick table."
+    ],
+    [
+      "qk",
+      "j",
+      "(I)Lwj;",
+      "createGameClock",
+      "Source-purpose review: Constructs the clock used to schedule client frames."
+    ],
+    [
+      "qk",
+      "c",
+      "(Z)I",
+      "getSliderTickCount",
+      "Source-purpose review: Returns how many tick positions are configured for the slider."
+    ],
+    [
+      "qk",
+      "k",
+      "(I)I",
+      "getSliderMaximum",
+      "Source-purpose review: Returns the maximum value used when scaling the slider tick positions."
+    ],
+    [
+      "rd",
+      "a",
+      "(I)V",
+      "acknowledgeQueuedValueRequest",
+      "Source-purpose review: Consumes the acknowledgment fields and unlinks the oldest pending value request."
+    ],
+    [
+      "rd",
+      "a",
+      "(Ljf;II)V",
+      "writeBytePairRequestPacket",
+      "Source-purpose review: Writes the supplied opcode and both byte values from the pending record."
     ]
   ],
   "fields": [
