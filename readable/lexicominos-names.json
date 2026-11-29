@@ -1059,6 +1059,96 @@
       "pl",
       "OfflineStartupSupport",
       "Marks offline startup as ready and updates the account transition state."
+    ],
+    [
+      "bd",
+      "IntegerDequeNode",
+      "Stores an integer such as a packed board coordinate or word rectangle while linked into a deque."
+    ],
+    [
+      "rb",
+      "DialogTransitionPhase",
+      "Acts as an identity token for fade-out, content resizing and fade-in of a dialog."
+    ],
+    [
+      "tg",
+      "PendingPayloadRequest",
+      "Stores the identifier and optional byte payload for a request awaiting acknowledgement."
+    ],
+    [
+      "p",
+      "PayloadRequestWriter",
+      "Writes an identified request with optional payload bytes into the outgoing packet buffer."
+    ],
+    [
+      "pb",
+      "PendingLookupQuery",
+      "Acts as the queued marker consumed when the lookup response arrives."
+    ],
+    [
+      "vh",
+      "PendingGameQueryQueue",
+      "Holds pending array-result queries and resends achievement queries from the related queues."
+    ],
+    [
+      "qa",
+      "HuffmanCodec",
+      "Decodes bits by traversing the prefix tree and emits the symbol encoded at each leaf."
+    ],
+    [
+      "il",
+      "CachedArchiveFactory",
+      "Creates resource archives backed by cached index and group files when available."
+    ],
+    [
+      "wd",
+      "DisplayNameValidator",
+      "Returns the display name format error or falls back to checking each allowed name character."
+    ],
+    [
+      "ah",
+      "EmailLocalPartValidator",
+      "Validates the mailbox part of the email address including its quoted form and escape handling."
+    ],
+    [
+      "d",
+      "HighScoreNameEntry",
+      "Holds the names and row selection flag for a player entry decoded into the ranking table."
+    ],
+    [
+      "sc",
+      "FieldValidationState",
+      "Acts as a marker for the validation state reported by the account form validators."
+    ],
+    [
+      "oh",
+      "FullscreenFrameSupport",
+      "Chooses an eligible display mode and requests a fullscreen frame from the platform service."
+    ],
+    [
+      "pd",
+      "ReflectionCheckRequest",
+      "Stores the descriptors, pending lookup results and argument data for the requested reflection checks."
+    ],
+    [
+      "fg",
+      "GamePacketLengthTable",
+      "Holds the packet-length lookup table used to frame incoming game packets."
+    ],
+    [
+      "ud",
+      "HighScoreTableRequests",
+      "Finds the active request for a score table or queues a new request for its identifier."
+    ],
+    [
+      "eh",
+      "TileLetterRenderer",
+      "Draws a string as a row of letter tiles and leaves gaps for spaces."
+    ],
+    [
+      "fl",
+      "CoverageFontBuilder",
+      "Constructs a bitmap font from metrics and the decoded glyph palette and pixels."
     ]
   ],
   "methods": [
@@ -11974,6 +12064,496 @@
       "(II)V",
       "selectLocalizedLoadingMessages",
       "Source-purpose review: Selects the localized text used while the archives and client interface load."
+    ],
+    [
+      "bd",
+      "a",
+      "(Ljava/lang/CharSequence;I)Z",
+      "isValidDisplayName",
+      "Source-purpose review: Delegates the display name check to the name format and character validator."
+    ],
+    [
+      "bd",
+      "a",
+      "(II)V",
+      "resendQueuedLookupRequests",
+      "Source-purpose review: Traverses both lookup queues and resends their request packets."
+    ],
+    [
+      "bd",
+      "c",
+      "(Z)Z",
+      "isGameConnectionEstablished",
+      "Source-purpose review: Checks that a socket is assigned and the login state has reached the game connection marker."
+    ],
+    [
+      "rb",
+      "a",
+      "(BLjava/lang/String;)V",
+      "submitIdentifierAndStartLogin",
+      "Source-purpose review: Saves the submitted identifier and opens the login flow."
+    ],
+    [
+      "rb",
+      "a",
+      "(IIIIIIIII)[Ldb;",
+      "buildBorderedNineSliceSprites",
+      "Source-purpose review: Builds the nine frame tiles and paints their fill and border colors."
+    ],
+    [
+      "rb",
+      "a",
+      "(Z)V",
+      "handleControlAcknowledgment",
+      "Source-purpose review: Consumes the control response payload and removes its pending request."
+    ],
+    [
+      "rb",
+      "a",
+      "(Ljava/lang/String;ZZI)V",
+      "openLoginPanelDialog",
+      "Source-purpose review: Resets the account flow and installs the login panel in the dialog controller."
+    ],
+    [
+      "tg",
+      "a",
+      "(Ljava/math/BigInteger;ILjava/math/BigInteger;BLwf;I[B)V",
+      "writeHybridEncryptedPayload",
+      "Source-purpose review: Writes the encrypted payload together with its public-key-wrapped session key block."
+    ],
+    [
+      "tg",
+      "a",
+      "(ZZI)V",
+      "drawAccountOverlay",
+      "Source-purpose review: Draws the account overlay, dimming the previous screen when requested."
+    ],
+    [
+      "tg",
+      "a",
+      "(I)V",
+      "clearRequestSupportApplet",
+      "Source-purpose review: Releases the applet reference retained by the pending request class."
+    ],
+    [
+      "tg",
+      "a",
+      "(Lwh;ILwh;III)V",
+      "configureMenuFrameStyles",
+      "Source-purpose review: Sets the menu frame sprite sets and spacing values."
+    ],
+    [
+      "p",
+      "a",
+      "(Ltg;IB)V",
+      "writePayloadRequest",
+      "Source-purpose review: Writes the optional request payload with its length and records the identifier used to match the response."
+    ],
+    [
+      "pb",
+      "c",
+      "(Z)Z",
+      "scheduleReconnectCheck",
+      "Source-purpose review: Sets the reconnect flag and deadline and returns whether the client is reconnecting."
+    ],
+    [
+      "vh",
+      "a",
+      "(ZI)V",
+      "resendPendingAchievementRequests",
+      "Source-purpose review: Writes each pending achievement submission and repeats the queued queries."
+    ],
+    [
+      "vh",
+      "a",
+      "(B)V",
+      "clearGameQueryQueue",
+      "Source-purpose review: Releases the pending query deque."
+    ],
+    [
+      "vh",
+      "a",
+      "(BI[II)V",
+      "insertionSortWithStride",
+      "Source-purpose review: Sorts one interleaved subsequence by moving values over the specified stride."
+    ],
+    [
+      "qa",
+      "b",
+      "(I)V",
+      "clearStartupFontReferences",
+      "Source-purpose review: Releases the retained startup font resources."
+    ],
+    [
+      "qa",
+      "a",
+      "(II[BII[B)I",
+      "decodeHuffmanBytes",
+      "Source-purpose review: Traverses the stored prefix tree until the requested number of decoded bytes has been produced."
+    ],
+    [
+      "il",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZII)I",
+      "pollAccountCreation",
+      "Source-purpose review: Packages the supplied account fields and returns the status of the account creation exchange."
+    ],
+    [
+      "il",
+      "a",
+      "(ZIZIZI)Lsh;",
+      "createCachedResourceArchive",
+      "Source-purpose review: Opens cache files when available and constructs and configures the resource archive."
+    ],
+    [
+      "wd",
+      "a",
+      "(BCLjava/lang/CharSequence;)I",
+      "countCharacterOccurrences",
+      "Source-purpose review: Counts how many times the supplied character occurs in the sequence."
+    ],
+    [
+      "wd",
+      "a",
+      "(ZLjava/lang/CharSequence;B)Ljava/lang/String;",
+      "getDisplayNameValidationError",
+      "Source-purpose review: Returns the format error unless an accepted character check rejects the name outright."
+    ],
+    [
+      "wd",
+      "a",
+      "(B)V",
+      "clearNameValidatorSupportArray",
+      "Source-purpose review: Releases the static integer grid retained by the utility."
+    ],
+    [
+      "ah",
+      "a",
+      "(Ljava/lang/String;B)Ltf;",
+      "validateEmailLocalPart",
+      "Source-purpose review: Checks the mailbox name length, quoting and allowed characters."
+    ],
+    [
+      "ah",
+      "a",
+      "(B)[Laj;",
+      "getQuickChatParameterTypes",
+      "Source-purpose review: Returns the registered parameter type descriptors for the Quick Chat decoder."
+    ],
+    [
+      "d",
+      "a",
+      "(B)Z",
+      "shouldReconnectGameSocket",
+      "Source-purpose review: Checks whether the online game is active and lacks an established game connection."
+    ],
+    [
+      "d",
+      "a",
+      "(I[IIIIIII[III)V",
+      "blendBrightnessLimitedSpritePixels",
+      "Source-purpose review: Blends nontransparent sprite pixels at the given alpha with their brightness limited by the backing raster."
+    ],
+    [
+      "sc",
+      "a",
+      "(IBLjava/lang/String;)V",
+      "showAccountLoginResult",
+      "Source-purpose review: Updates the login dialog with the response code and message and clears credentials where required."
+    ],
+    [
+      "sc",
+      "a",
+      "(IIII)V",
+      "setInterfaceThemeColors",
+      "Source-purpose review: Stores the three colors shared by the account interface theme."
+    ],
+    [
+      "oh",
+      "a",
+      "(IIIBILab;)Ljava/awt/Frame;",
+      "enterFullscreenFrame",
+      "Source-purpose review: Checks display support, selects a compatible mode and requests its fullscreen frame."
+    ],
+    [
+      "oh",
+      "a",
+      "(Lsh;I)Z",
+      "tryLoadAllArchiveGroups",
+      "Source-purpose review: Returns whether all groups of the supplied archive can now be loaded."
+    ],
+    [
+      "oh",
+      "a",
+      "(ILdb;ZLjava/lang/String;II)V",
+      "drawRightAlignedTileText",
+      "Source-purpose review: Places a row of letter tiles with its final tile at the supplied horizontal anchor."
+    ],
+    [
+      "pd",
+      "a",
+      "(Ljava/lang/String;ILjava/applet/Applet;)V",
+      "openAppletRelativePage",
+      "Source-purpose review: Resolves the relative path against the applet code base and opens the resolved page."
+    ],
+    [
+      "pd",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;I)Z",
+      "containsNameOrReverseAfterRemovingSeparator",
+      "Source-purpose review: Removes the separator from the candidate text and checks for the name or its reverse."
+    ],
+    [
+      "pd",
+      "a",
+      "(I)V",
+      "popRasterState",
+      "Source-purpose review: Restores the previous raster and clip and returns the saved state object to its pool."
+    ],
+    [
+      "fg",
+      "a",
+      "(B)V",
+      "storeClientSeedFromPacket",
+      "Source-purpose review: Writes the next 24 incoming bytes to the client seed file and advances the packet position."
+    ],
+    [
+      "ud",
+      "a",
+      "(IIIII)Lsj;",
+      "getOrRequestHighScoreTable",
+      "Source-purpose review: Reuses an existing pending high-score table or creates and sends a new request."
+    ],
+    [
+      "eh",
+      "a",
+      "(ILdb;IILjava/lang/String;I)V",
+      "drawTileText",
+      "Source-purpose review: Draws one tile per non-space letter and advances past empty positions."
+    ],
+    [
+      "eh",
+      "a",
+      "(Lvb;IB)V",
+      "queueAchievementUnlock",
+      "Source-purpose review: Queues the achievement submission and immediately writes its request."
+    ],
+    [
+      "fl",
+      "a",
+      "([BB)Lmj;",
+      "buildDecodedCoverageBitmapFont",
+      "Source-purpose review: Builds the font from decoded glyph pixels and metrics and frees the shared decoding buffers."
+    ],
+    [
+      "bh",
+      "a",
+      "(BI)V",
+      "resendQueuedControlRequests",
+      "Source-purpose review: Writes each control request that is still pending."
+    ],
+    [
+      "bh",
+      "a",
+      "(IZ)V",
+      "drawDimmedAccountOverlay",
+      "Source-purpose review: Draws the translucent account overlay over the current frame."
+    ],
+    [
+      "bh",
+      "b",
+      "(BI)V",
+      "sortAndLimitRankingEntries",
+      "Source-purpose review: Sorts the two ranking groups and caps their visible entry count."
+    ],
+    [
+      "bh",
+      "a",
+      "(ZLjava/lang/CharSequence;I)Z",
+      "hasValidDisplayNameCharacters",
+      "Source-purpose review: Confirms that the name passes format checks and contains only permitted characters."
+    ],
+    [
+      "dd",
+      "a",
+      "(II)V",
+      "writeSimpleLookupQuery",
+      "Source-purpose review: Writes the request opcode followed by the fixed length and lookup query subtype."
+    ],
+    [
+      "dd",
+      "a",
+      "(BI)I",
+      "bitLength",
+      "Source-purpose review: Computes the number of bits needed to represent the input, with an explicit zero case."
+    ],
+    [
+      "dd",
+      "a",
+      "(ZZZI)Ljava/lang/String;",
+      "getDiscardPrompt",
+      "Source-purpose review: Selects wording for the discard prompt from the three flags."
+    ],
+    [
+      "dd",
+      "a",
+      "(I)V",
+      "clearRasterSupportReferences",
+      "Source-purpose review: Releases the static strings and array retained by the raster support class."
+    ],
+    [
+      "dd",
+      "a",
+      "([II)V",
+      "shellSortIntegers",
+      "Source-purpose review: Sorts the array in place using successively smaller stride lengths."
+    ],
+    [
+      "ee",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;ZLsh;Lsh;)Lvj;",
+      "loadSpriteFontByName",
+      "Source-purpose review: Resolves the named glyph file and loads the corresponding sprite-backed font."
+    ],
+    [
+      "ee",
+      "b",
+      "(I)V",
+      "runLoadingFrameHook",
+      "Source-purpose review: Provides the loading frame hook, whose normal call returns immediately."
+    ],
+    [
+      "ee",
+      "a",
+      "(BLdb;)V",
+      "padSpriteToFourPixelAlignment",
+      "Source-purpose review: Expands the backing pixels and adjusts sprite offsets to four-pixel boundaries."
+    ],
+    [
+      "ee",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;Lsh;)Ljava/lang/String;",
+      "formatArchiveLoadingProgress",
+      "Source-purpose review: Returns the waiting label until the index is ready, then formats the archive load percentage."
+    ],
+    [
+      "ee",
+      "a",
+      "(IC)Z",
+      "isDisplayNameCharacter",
+      "Source-purpose review: Accepts alphanumeric characters and the allowed separators while rejecting control characters."
+    ],
+    [
+      "u",
+      "b",
+      "(II)V",
+      "updateStartupLogoMeshTransform",
+      "Source-purpose review: Computes the logo mesh rotation and placement for the current startup animation frame."
+    ],
+    [
+      "u",
+      "j",
+      "(B)V",
+      "clearArchiveServiceReference",
+      "Source-purpose review: Releases the retained archive update service reference."
+    ],
+    [
+      "u",
+      "h",
+      "(Z)V",
+      "switchToLoginPanel",
+      "Source-purpose review: Closes the current account dialog and installs a login panel prefilled with the active identifier."
+    ],
+    [
+      "u",
+      "l",
+      "(B)V",
+      "handleGameRequestResponse",
+      "Source-purpose review: Dispatches the array result or submission acknowledgment and removes the matching pending entry."
+    ],
+    [
+      "u",
+      "j",
+      "(I)V",
+      "pollKeyboardInputState",
+      "Source-purpose review: Updates pressed keys by consuming the buffered keyboard events while holding the input handler monitor."
+    ],
+    [
+      "pg",
+      "a",
+      "(I)V",
+      "handleLookupResponse",
+      "Source-purpose review: Reads the lookup reply and acknowledges the associated queue entry."
+    ],
+    [
+      "pg",
+      "a",
+      "(B)V",
+      "initializePendingChecksQueue",
+      "Source-purpose review: Allocates the deque used for pending client checks."
+    ],
+    [
+      "ed",
+      "a",
+      "(ILwf;)V",
+      "writeClientRandomSeed",
+      "Source-purpose review: Reads the local client seed and writes it to the supplied packet buffer."
+    ],
+    [
+      "ed",
+      "a",
+      "(ILsh;)V",
+      "loadStartupLogoJingle",
+      "Source-purpose review: Loads Vorbis setup data and decodes the startup logo audio."
+    ],
+    [
+      "ed",
+      "a",
+      "(Lsh;Z)[Leb;",
+      "loadDictionaryIndexAndWordTables",
+      "Source-purpose review: Reads dictionary metadata and loads the packed word tables for each entry."
+    ],
+    [
+      "dl",
+      "a",
+      "(ILsh;BLsh;I)Lcd;",
+      "loadBinaryBitmapFontById",
+      "Source-purpose review: Loads the specified glyph sheet and metrics and constructs the binary bitmap font."
+    ],
+    [
+      "dl",
+      "b",
+      "(I)V",
+      "resetFrameTiming",
+      "Source-purpose review: Resets the timing clock and clears the two frame timing histories."
+    ],
+    [
+      "cl",
+      "a",
+      "(ZBZII)Lsh;",
+      "openStartupResourceArchive",
+      "Source-purpose review: Creates the startup archive through the cached archive factory."
+    ],
+    [
+      "cl",
+      "a",
+      "(Lth;I)[Lnj;",
+      "decodeStartupLogoMaterials",
+      "Source-purpose review: Decodes the startup logo material table using bit-packed fields."
+    ],
+    [
+      "cl",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)V",
+      "replaceAccountPanelWithLogin",
+      "Source-purpose review: Closes the existing dialog and replaces its content with a login panel using the supplied values."
+    ],
+    [
+      "cl",
+      "p",
+      "(I)I",
+      "getConfiguredTickRate",
+      "Source-purpose review: Converts the configured nanosecond tick duration into ticks per second."
     ]
   ],
   "fields": [
