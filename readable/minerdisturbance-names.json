@@ -1544,6 +1544,81 @@
       "oa",
       "DefaultTextStyle",
       "Lazily supplies the default style for text widgets."
+    ],
+    [
+      "d",
+      "HintAndKeyboardSupport",
+      "Checks saved hint history and holds the AWT key-code lookup used by the keyboard handler."
+    ],
+    [
+      "el",
+      "MineMusicSelection",
+      "Selects the music for each mine and holds the flag set when the user confirms the menu choice."
+    ],
+    [
+      "gl",
+      "ReflectionCheckRequest",
+      "Stores the per-operation data and results for a queued reflection check record."
+    ],
+    [
+      "he",
+      "AccountStatusText",
+      "Provides the successful account-creation status and confirmation label."
+    ],
+    [
+      "ii",
+      "ClientSoundAndShortcutSupport",
+      "Starts sound effects and stores the keyboard shortcuts drawn in the help overlay."
+    ],
+    [
+      "ja",
+      "MineHintTimingNode",
+      "Provides the idle counter used to pace the mine hints and extends the dual-linked node base."
+    ],
+    [
+      "kc",
+      "AccountConnectionResources",
+      "Holds the data-server connection error, account storage help text, and account connection key constant."
+    ],
+    [
+      "km",
+      "MineMusicAndScoreState",
+      "Holds the active MIDI stream and the final-score format string."
+    ],
+    [
+      "lg",
+      "GameTextResources",
+      "Reads named localization resources from the supplied archive and applies them to the game strings."
+    ],
+    [
+      "mb",
+      "AccountDialogHostState",
+      "Holds the account dialog host and exposes the age entered in the account form."
+    ],
+    [
+      "nd",
+      "HighscoreAndContactSupport",
+      "Checks returned highscore rows and looks up normalized names in the secondary contact list."
+    ],
+    [
+      "ph",
+      "TitleMusicAndTextSupport",
+      "Holds the title MIDI track and decodes text bytes with the Windows-1252 extension table."
+    ],
+    [
+      "rf",
+      "LoginAndMineState",
+      "Holds the login packet buffer and progress label and supplies the miner fire sprite condition."
+    ],
+    [
+      "u",
+      "LoadingTextAndAccountLabels",
+      "Formats resource loading progress and holds two account dialog button labels."
+    ],
+    [
+      "wd",
+      "SpriteAndAccountValidationState",
+      "Holds decoded sprite sheet height and the ASCII alphanumeric characters allowed by the account form."
     ]
   ],
   "methods": [
@@ -15392,6 +15467,356 @@
       "(Z)V",
       "closeArchiveAndCacheServices",
       "Source-purpose review: Closes archive connections, the cache worker, and the open cache files."
+    ],
+    [
+      "d",
+      "a",
+      "(B)V",
+      "clearHintAndKeyboardReferences",
+      "Source-purpose review: Releases the keyboard lookup and account creation failure text during shutdown."
+    ],
+    [
+      "gl",
+      "a",
+      "(II)V",
+      "markMineHintShownDuringRun",
+      "Source-purpose review: Marks the supplied hint only while the run and hint tracking are active."
+    ],
+    [
+      "km",
+      "a",
+      "(B)V",
+      "showProgressDialogAndPostAction",
+      "Source-purpose review: Shows the progress dialog and publishes account dialog action 4."
+    ],
+    [
+      "mb",
+      "b",
+      "(B)I",
+      "getPendingRegistrationAge",
+      "Source-purpose review: Returns the age staged in the account creation form."
+    ],
+    [
+      "nd",
+      "a",
+      "(II)Z",
+      "hasLoadedHighscoreEntry",
+      "Source-purpose review: Checks that the selected highscore request completed and contains the expected row entry."
+    ],
+    [
+      "rf",
+      "a",
+      "(I)Z",
+      "shouldUseBurningJetpackSprites",
+      "Source-purpose review: Selects the jetpack fire variant while the player is burning or the fire countdown remains active."
+    ],
+    [
+      "u",
+      "a",
+      "(I)Z",
+      "deferReconnectAndCheckLoadingStage",
+      "Source-purpose review: Delegates to the reconnect delay helper and returns whether the client is in the loading stage."
+    ],
+    [
+      "g",
+      "a",
+      "(B)Z",
+      "armReconnectDelayAndCheckLoadingStage",
+      "Source-purpose review: Suppresses the immediate reconnect notice, schedules a delay, and reports loading stage 11."
+    ],
+    [
+      "a",
+      "a",
+      "(Z)Ljava/lang/String;",
+      "getVisibleTooltip",
+      "Source-purpose review: Returns tooltip text only between the appearance and expiration thresholds."
+    ],
+    [
+      "am",
+      "c",
+      "(B)I",
+      "countSeenMineHints",
+      "Source-purpose review: Counts hints already seen in either mine where the hint applies."
+    ],
+    [
+      "am",
+      "a",
+      "(Lbj;I)V",
+      "loadMineSoundEffects",
+      "Source-purpose review: Loads the mine sound samples from the archive and resamples them for the mixer."
+    ],
+    [
+      "bf",
+      "c",
+      "(I)V",
+      "clearSharedKeyboardHandler",
+      "Source-purpose review: Clears the global keyboard handler while holding its monitor."
+    ],
+    [
+      "ll",
+      "a",
+      "(I)V",
+      "clearSharedMouseHandler",
+      "Source-purpose review: Clears the global mouse handler while holding its monitor."
+    ],
+    [
+      "ll",
+      "b",
+      "(B)V",
+      "clearMouseAndDialogReferences",
+      "Source-purpose review: Releases the dialog and text references and clears the shared mouse handler."
+    ],
+    [
+      "gi",
+      "a",
+      "(II)V",
+      "resendPendingSavedDataPackets",
+      "Source-purpose review: Restarts pending saved-data writes and queries in queue order using the supplied opcode."
+    ],
+    [
+      "hc",
+      "a",
+      "(IIIIIII)Z",
+      "isPointInsideRectangle",
+      "Source-purpose review: Checks a point against an inclusive minimum and exclusive maximum on each rectangle axis."
+    ],
+    [
+      "hm",
+      "d",
+      "(B)V",
+      "processOverlayDialogInput",
+      "Source-purpose review: Advances the overlay dialog stack and forwards pointer and keyboard events."
+    ],
+    [
+      "hn",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getAccountIdentifierWithFallback",
+      "Source-purpose review: Returns the account identifier or the first available local fallback."
+    ],
+    [
+      "hn",
+      "a",
+      "(B)V",
+      "readAndNormalizeAccountIdentifier",
+      "Source-purpose review: Reads the account identifier from the current packet and stores its normalized form."
+    ],
+    [
+      "i",
+      "a",
+      "(I[I[I)[I",
+      "mergeAchievementFlags",
+      "Source-purpose review: Combines the two arrays of achievement flag words with bitwise OR."
+    ],
+    [
+      "me",
+      "a",
+      "(I[I[I)[I",
+      "removeAchievementFlags",
+      "Source-purpose review: Clears the supplied achievement flags from the first array of bit words."
+    ],
+    [
+      "jc",
+      "a",
+      "(BLwe;[Ljava/lang/String;ILjava/lang/String;)I",
+      "wrapBalancedText",
+      "Source-purpose review: Wraps the supplied text into a line buffer and balances the line width."
+    ],
+    [
+      "jc",
+      "a",
+      "(IIIIZII)V",
+      "sortRankingRowRange",
+      "Source-purpose review: Sorts the requested range of ranking rows using the ranking comparator."
+    ],
+    [
+      "jh",
+      "a",
+      "(Ljava/lang/CharSequence;I)I",
+      "hashCp1252Text",
+      "Source-purpose review: Computes a rolling hash from the encoded Windows-1252 bytes of the supplied text."
+    ],
+    [
+      "jk",
+      "a",
+      "(Ljava/applet/Applet;ILjava/lang/String;)V",
+      "openAppletRelativePage",
+      "Source-purpose review: Resolves a relative page against the applet code base and opens it through the browser integration."
+    ],
+    [
+      "k",
+      "f",
+      "(I)V",
+      "snapshotPointerInput",
+      "Source-purpose review: Copies mouse coordinates and button state into the per-tick snapshot under the handler lock."
+    ],
+    [
+      "ke",
+      "a",
+      "(IILjava/util/Random;)I",
+      "nextBoundedRandomInt",
+      "Source-purpose review: Generates a uniformly distributed random value below a positive bound."
+    ],
+    [
+      "ke",
+      "a",
+      "(Lwh;ZIZ)V",
+      "changeMusicTrack",
+      "Source-purpose review: Switches the requested MIDI track and updates the channel gain on the active player."
+    ],
+    [
+      "kn",
+      "a",
+      "(Lid;B)V",
+      "appendUniqueChatMessage",
+      "Source-purpose review: Skips chat messages with an existing identifier before appending to chat history."
+    ],
+    [
+      "kn",
+      "a",
+      "(ILjava/applet/Applet;)V",
+      "clearAppletSession",
+      "Source-purpose review: Clears the applet session cookie and reloads the page."
+    ],
+    [
+      "lb",
+      "a",
+      "(II)Lbj;",
+      "openCachedResourceArchive",
+      "Source-purpose review: Opens the requested cached resource archive using the game defaults."
+    ],
+    [
+      "lb",
+      "a",
+      "(ZII)I",
+      "floorDivideByPositiveInt",
+      "Source-purpose review: Divides by a positive integer and rounds negative quotients toward negative infinity."
+    ],
+    [
+      "lh",
+      "b",
+      "(ILjava/lang/String;)[B",
+      "readLocalizedGameTextResource",
+      "Source-purpose review: Fetches a named game text entry from the active localization archive."
+    ],
+    [
+      "mm",
+      "a",
+      "(ZLwh;IIZI)V",
+      "switchMidiTrack",
+      "Source-purpose review: Updates the current track and schedules the new track on the shared MIDI player."
+    ],
+    [
+      "ni",
+      "a",
+      "(II)Z",
+      "isMineHintShownOrSaved",
+      "Source-purpose review: Checks both the runtime suppression flag and the saved history for a hint."
+    ],
+    [
+      "wj",
+      "g",
+      "(I)Z",
+      "haveAllApplicableMineHintsBeenSeen",
+      "Source-purpose review: Checks the saved flags for all hints applicable to the current mine."
+    ],
+    [
+      "ok",
+      "a",
+      "(ILjava/lang/CharSequence;Z)Z",
+      "hasValidAccountNameStructure",
+      "Source-purpose review: Checks account-name length, normalization and separator placement."
+    ],
+    [
+      "pb",
+      "d",
+      "(I)V",
+      "startLoginWithRegistrationCredentials",
+      "Source-purpose review: Starts login with the credentials staged by the registration form and sets the login flow flag."
+    ],
+    [
+      "pn",
+      "a",
+      "(III)V",
+      "ensureRankingWorkspace",
+      "Source-purpose review: Allocates or grows the arrays that hold ranking data and sorting indices."
+    ],
+    [
+      "pn",
+      "b",
+      "(I)V",
+      "increaseSoundEffectVolume",
+      "Source-purpose review: Rounds the sound-effect volume up to the next 32-point step, capped at 256."
+    ],
+    [
+      "pn",
+      "b",
+      "(B)V",
+      "drawKeyboardShortcutOverlay",
+      "Source-purpose review: Draws the shortcut help panel and its exit prompt over the current frame."
+    ],
+    [
+      "ql",
+      "a",
+      "(I)V",
+      "resetArchiveNetworkReadOffsets",
+      "Source-purpose review: Resets the archive connection read and packet offsets."
+    ],
+    [
+      "s",
+      "a",
+      "(I)I",
+      "pollAccountDialogInputResult",
+      "Source-purpose review: Updates the account dialog and returns a pending action when available."
+    ],
+    [
+      "s",
+      "a",
+      "([IIIII)V",
+      "blendHalfOpacityColorSpan",
+      "Source-purpose review: Adds a constant color contribution to the halved destination RGB channels."
+    ],
+    [
+      "tg",
+      "a",
+      "(ILjava/lang/String;)V",
+      "updateTooltipState",
+      "Source-purpose review: Advances tooltip timing and tracks changes to pointer coordinates and tooltip text."
+    ],
+    [
+      "tn",
+      "a",
+      "(II)Z",
+      "hasAtMostOneBitSet",
+      "Source-purpose review: Checks whether the value is zero or only one bit is set."
+    ],
+    [
+      "ub",
+      "a",
+      "(II)I",
+      "approximateIntegerSquareRoot",
+      "Source-purpose review: Approximates the square root using a lookup table and integer shifts."
+    ],
+    [
+      "vb",
+      "a",
+      "(Lea;I)V",
+      "pushSpriteRasterTarget",
+      "Source-purpose review: Saves the current raster target and points drawing at the supplied sprite pixels."
+    ],
+    [
+      "vl",
+      "a",
+      "(Lpe;Lpe;I)Z",
+      "sortsAfterContact",
+      "Source-purpose review: Compares two contacts by their presence and sort values."
+    ],
+    [
+      "vl",
+      "h",
+      "(I)V",
+      "resetAccountFlowState",
+      "Source-purpose review: Clears account-flow flags, posts a dialog action and resets both pending account states."
     ]
   ],
   "fields": [
