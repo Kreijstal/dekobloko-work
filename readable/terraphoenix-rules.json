@@ -1200,6 +1200,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ga",
+      "originalName": "ga",
+      "to": "SquadMemberProfile",
+      "evidence": "Stores a recruit name, statistics, armor and equipment for an individual squad member.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:gb",
       "originalName": "gb",
       "to": "WidgetContainer",
@@ -1673,6 +1680,13 @@
       "originalName": "og",
       "to": "AccountRequestState",
       "evidence": "Complete instance contract reviewed: final Object subclass, no instance fields or declared constructor, one toString override that throws IllegalStateException (Orb Defence retains RuntimeException context), exactly three shared instances across five static fields. Full cached username-query contract was reviewed at888c; current7de query/file independently inverse-restores to identical original input. Those identities encode request lifecycle, not labels or unrelated static utility roles. All typed field declarations/initializations reviewed, no native owned/type-use declarations. Preserve default constructors, identity/null aliases, state transitions and every unrelated static method/field; same-spelling non-class literals explicitly pinned unchanged.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:oh",
+      "originalName": "oh",
+      "to": "EquipmentInstance",
+      "evidence": "Keeps an item type and its current charge or ammunition from the equipment definition.",
       "confidence": "reviewed"
     },
     {
@@ -2516,10 +2530,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:Terraphoenix.B(I)V",
+      "originalName": "B",
+      "to": "initializeGameArchives",
+      "evidence": "Source-purpose review: Opens the game resource archives and initializes the resources used by the interface.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:Terraphoenix.a(B)V",
       "originalName": "a",
       "to": "renderClientFrame",
       "evidence": "Source-purpose review: Draws the current client frame after the applet updates the drawing canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(B[B)I",
+      "originalName": "a",
+      "to": "readPackedFlag",
+      "evidence": "Source-purpose review: Reads the next single-bit flag from the packed campaign buffer.",
       "confidence": "reviewed"
     },
     {
@@ -2530,10 +2558,143 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:Terraphoenix.a(IB)V",
+      "originalName": "a",
+      "to": "recruitAndEquipSquadMember",
+      "evidence": "Source-purpose review: Fills the roster slot with a recruit and assigns available armor and weapons from the inventory.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(II)V",
+      "originalName": "a",
+      "to": "setMissionNumberTooltip",
+      "evidence": "Source-purpose review: Sets the mission tooltip using the mission number within the active campaign and its localized label.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(IIIII)V",
+      "originalName": "a",
+      "to": "drawInsetPanel",
+      "evidence": "Source-purpose review: Draws the inset panel with three surrounding outlines and a black interior.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(II[B)V",
+      "originalName": "a",
+      "to": "writePackedFourBitValue",
+      "evidence": "Source-purpose review: Writes a four-bit value to the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(I[B)I",
+      "originalName": "a",
+      "to": "readPackedEquipmentType",
+      "evidence": "Source-purpose review: Reads the five-bit equipment selector stored for a squad member.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(I[BI)V",
+      "originalName": "a",
+      "to": "writePackedSixBitValue",
+      "evidence": "Source-purpose review: Writes a six-bit statistic to the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(I[BII)V",
+      "originalName": "a",
+      "to": "writePackedBits",
+      "evidence": "Source-purpose review: Writes low-order bits into the current byte and advances the campaign stream byte and bit cursors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(Ljava/lang/String;IB)V",
+      "originalName": "a",
+      "to": "setMissionVariantTooltip",
+      "evidence": "Source-purpose review: Sets the mission tooltip with the campaign-relative mission number and its variant suffix.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(Ljava/lang/String;IIII)V",
+      "originalName": "a",
+      "to": "drawCenteredMenuText",
+      "evidence": "Source-purpose review: Draws the supplied menu label centered in the current UI font.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(Lud;IIIIILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "drawCenteredTextWithOutline",
+      "evidence": "Source-purpose review: Offsets the text in four directions to draw the outline, then draws the centered foreground text.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:Terraphoenix.a(Z)V",
       "originalName": "a",
       "to": "updateClient",
       "evidence": "Source-purpose review: Advances the game by one client tick after the applet copies its input focus state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(ZI)V",
+      "originalName": "a",
+      "to": "advanceMenuPanelTransition",
+      "evidence": "Source-purpose review: Moves the panel toward its target width and advances the animated background counter.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(ZIBILjava/lang/String;)Z",
+      "originalName": "a",
+      "to": "drawTextMenuButtonAndTestPointer",
+      "evidence": "Source-purpose review: Draws the translucent text button and reports when the pointer is over its bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a(Z[B)I",
+      "originalName": "a",
+      "to": "readPackedTwoBitValue",
+      "evidence": "Source-purpose review: Reads the next two-bit value from the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a([BB)I",
+      "originalName": "a",
+      "to": "readPackedEightBitValue",
+      "evidence": "Source-purpose review: Reads the next eight-bit value from the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a([BI)I",
+      "originalName": "a",
+      "to": "readPackedFourBitValue",
+      "evidence": "Source-purpose review: Reads the next four-bit value from the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a([BIB)V",
+      "originalName": "a",
+      "to": "writePackedFlag",
+      "evidence": "Source-purpose review: Writes a single-bit flag to the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a([BII)V",
+      "originalName": "a",
+      "to": "writePackedEightBitValue",
+      "evidence": "Source-purpose review: Writes an eight-bit value to the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a([BZ)I",
+      "originalName": "a",
+      "to": "readPackedSevenBitValue",
+      "evidence": "Source-purpose review: Reads the next seven-bit value from the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.a([BZZ)V",
+      "originalName": "a",
+      "to": "restoreCampaignProgress",
+      "evidence": "Source-purpose review: Reads the packed campaign roster, mission and inventory state from the supplied save data.",
       "confidence": "reviewed"
     },
     {
@@ -2544,10 +2705,101 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:Terraphoenix.b(II[B)V",
+      "originalName": "b",
+      "to": "writePackedFieldOfWidth",
+      "evidence": "Source-purpose review: Writes a field using the supplied value and bit width.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.b(I[BI)V",
+      "originalName": "b",
+      "to": "writePackedValue",
+      "evidence": "Source-purpose review: Writes a packed field with the bit width supplied by the caller.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.b(Z[B)I",
+      "originalName": "b",
+      "to": "readPackedSixBitValue",
+      "evidence": "Source-purpose review: Reads the next six-bit value from the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.b([BI)I",
+      "originalName": "b",
+      "to": "readPackedThreeBitValue",
+      "evidence": "Source-purpose review: Reads the next three-bit value from the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.b([BII)I",
+      "originalName": "b",
+      "to": "readPackedBits",
+      "evidence": "Source-purpose review: Collects the requested bits in low-order-first order and advances the byte and bit cursors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.c([BII)V",
+      "originalName": "c",
+      "to": "writePackedTwoBitValue",
+      "evidence": "Source-purpose review: Writes a two-bit value to the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.d([BII)V",
+      "originalName": "d",
+      "to": "writePackedSevenBitValue",
+      "evidence": "Source-purpose review: Writes a seven-bit statistic to the packed campaign buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:Terraphoenix.f(I)V",
       "originalName": "f",
       "to": "initializeClient",
       "evidence": "Source-purpose review: Initializes the client before the applet starts its main update and render loop.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.f(Z)V",
+      "originalName": "f",
+      "to": "drawCampaignBackdrop",
+      "evidence": "Source-purpose review: Selects and draws the menu backdrop for the current campaign.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.m(B)V",
+      "originalName": "m",
+      "to": "tickGameClient",
+      "evidence": "Source-purpose review: Advances interface timing, handles input, and dispatches the active game screen update.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.o(B)[B",
+      "originalName": "o",
+      "to": "encodeCampaignProgress",
+      "evidence": "Source-purpose review: Serializes the campaign mission, squad roster, inventory and score into the packed save buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.q(I)V",
+      "originalName": "q",
+      "to": "readLocalDisplayNamePacket",
+      "evidence": "Source-purpose review: Reads the local account display name from the packet and stores its normalized form.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.t(I)V",
+      "originalName": "t",
+      "to": "loadMenuAndBattleSprites",
+      "evidence": "Source-purpose review: Loads named menu backdrops, mission icons and the sprites used by the battlefield interface.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:Terraphoenix.v(I)V",
+      "originalName": "v",
+      "to": "drawMenuPanelFrame",
+      "evidence": "Source-purpose review: Draws both side sprites and the translucent central menu panel.",
       "confidence": "reviewed"
     },
     {
@@ -4217,6 +4469,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dl.a(I)V",
+      "originalName": "a",
+      "to": "rebuildTileMovementFlags",
+      "evidence": "Source-purpose review: Rebuilds traversal flags from the tile terrain and its edge objects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dl.a(II)I",
+      "originalName": "a",
+      "to": "getDirectionalMovementCost",
+      "evidence": "Source-purpose review: Converts each of the eight direction indices to the neighbor coordinates used by the movement test.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dl.a(III)I",
+      "originalName": "a",
+      "to": "getNeighborMovementCost",
+      "evidence": "Source-purpose review: Adapts the pathfinding coordinate offsets to the tile movement cost calculation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dl.a(IIII)I",
+      "originalName": "a",
+      "to": "getMovementCostAtLevel",
+      "evidence": "Source-purpose review: Finds the requested vertical tile layer and computes the neighbor movement cost there.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dl.a(ILjava/applet/Applet;)V",
       "originalName": "a",
       "to": "openSupportPage",
@@ -4228,6 +4508,20 @@
       "originalName": "a",
       "to": "reloadAppletPage",
       "evidence": "Source-purpose review: Opens the reload page in the current browser frame and preserves the applet query string.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dl.a(Z)V",
+      "originalName": "a",
+      "to": "remapTileAssetIdentifiers",
+      "evidence": "Source-purpose review: Replaces the tile and object identifiers with their mapped sprite and terrain values.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dl.a(ZBII)I",
+      "originalName": "a",
+      "to": "computeNeighborMovementCost",
+      "evidence": "Source-purpose review: Checks adjacent terrain and edge constraints and calculates the movement cost for the destination.",
       "confidence": "reviewed"
     },
     {
@@ -11786,7 +12080,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-terraphoenix-rules.mjs": "2b9ef0307d7e8ad8295f9a6d9e8e1d74cc01f0b1d1f8bbcad95b45bfce2e3b38",
-      "terraphoenix-names.json": "cf32cf486d5e2f46d175a462e546b95bdea73060ba56afb4f4dc1843046efe1d",
+      "terraphoenix-names.json": "d536795efab95541e8fc71f2fdd89b055302c19c27a784aa1212b99434b9d303",
       "reproduce-terraphoenix.mjs": "26ebcd63f823ab4b28fe91b15329343bbc2ebca2f78d4652cffe0e8f8baf425a",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
