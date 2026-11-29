@@ -774,6 +774,11 @@
       "we",
       "ScaledEllipse",
       "Scales center and radius coordinates and draws a filled or bordered ellipse."
+    ],
+    [
+      "wl",
+      "TrackerMusicPlayer",
+      "Interprets the level soundtrack patterns on mixer ticks and manages per-channel PCM sample playback."
     ]
   ],
   "methods": [
@@ -11549,6 +11554,76 @@
       "(IIIIIIIIII)V",
       "drawCubicCurve",
       "Source-purpose review: Chooses the bounded or clipped raster path for the four control points."
+    ],
+    [
+      "wl",
+      "a",
+      "(Z)V",
+      "setLooping",
+      "Source-purpose review: Sets the flag that allows the mixer to continue scheduling after the song reaches its end."
+    ],
+    [
+      "wl",
+      "f",
+      "()Z",
+      "advancePlaybackTick",
+      "Source-purpose review: Advances tracker ticks, rows and patterns, applies channel effects, and reports a wrap at the end of the song."
+    ],
+    [
+      "wl",
+      "a",
+      "(I)V",
+      "setMasterVolume",
+      "Source-purpose review: Stores the scaled master volume used when starting or ramping the channel samples."
+    ],
+    [
+      "wl",
+      "g",
+      "()V",
+      "resetWhileDetached",
+      "Source-purpose review: Checks that the player is detached from the mixer and resets its playback state."
+    ],
+    [
+      "wl",
+      "e",
+      "()V",
+      "allocateChannelState",
+      "Source-purpose review: Allocates arrays according to the song channel count and initializes playback state."
+    ],
+    [
+      "wl",
+      "c",
+      "()V",
+      "resetPlaybackState",
+      "Source-purpose review: Resets pattern and tick positions, reloads initial tempo and clears channel effect state."
+    ],
+    [
+      "wl",
+      "a",
+      "(III)V",
+      "rampChannelVolumeAndPan",
+      "Source-purpose review: Clamps the channel volume and pan before ramping its active sample at the mixer tick rate."
+    ],
+    [
+      "wl",
+      "a",
+      "(II)V",
+      "setChannelPlaybackRate",
+      "Source-purpose review: Updates the active stream step from the requested sample frequency and the output rate."
+    ],
+    [
+      "wl",
+      "b",
+      "(I)V",
+      "fadeOutChannel",
+      "Source-purpose review: Fades the current sample out and releases the channel reference."
+    ],
+    [
+      "wl",
+      "a",
+      "(IIIIII)V",
+      "startChannelSample",
+      "Source-purpose review: Fades the old sample, creates a stream for the new sample with its loop settings, and attaches it to the mixer when active."
     ]
   ],
   "fields": [

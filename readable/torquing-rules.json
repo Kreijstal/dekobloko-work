@@ -1774,6 +1774,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:wl",
+      "originalName": "wl",
+      "to": "TrackerMusicPlayer",
+      "evidence": "Interprets the level soundtrack patterns on mixer ticks and manages per-channel PCM sample playback.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:wm",
       "originalName": "wm",
       "to": "TextFieldListener",
@@ -12995,10 +13002,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wl.a(I)V",
+      "originalName": "a",
+      "to": "setMasterVolume",
+      "evidence": "Source-purpose review: Stores the scaled master volume used when starting or ramping the channel samples.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(II)V",
+      "originalName": "a",
+      "to": "setChannelPlaybackRate",
+      "evidence": "Source-purpose review: Updates the active stream step from the requested sample frequency and the output rate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(III)V",
+      "originalName": "a",
+      "to": "rampChannelVolumeAndPan",
+      "evidence": "Source-purpose review: Clamps the channel volume and pan before ramping its active sample at the mixer tick rate.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(IIIIII)V",
+      "originalName": "a",
+      "to": "startChannelSample",
+      "evidence": "Source-purpose review: Fades the old sample, creates a stream for the new sample with its loop settings, and attaches it to the mixer when active.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wl.a(Luh;)I",
       "originalName": "a",
       "to": "onScheduledEvent",
       "evidence": "Run the scheduled mixer listener callback and return the original next frame delay or negative unschedule result. Preserve the retained virtual dispatch and caller monitor. Concrete tracker callbacks first call their original state updater,conditionally return minus one,and otherwise compute ((sampleRate<<9)+(sampleRate<<7))/(tempo*scale) with original int overflow and division behavior. Complete original-body SHA256 a2a67d302a9b45f0ccd63daaa356869499ae9f2013baf5307ffa4c6d1b488f98. Naming only. Entire original selected bodies and compiler-bound calls/fields were source-reviewed;support/owning PCM contracts and exact game-specific exceptional branches retained. Preserve all JVM widths/domains,original literals/operators,overflow,FP/casts,shared aliases,partial writes,allocation/call/exception order,visibility/modifiers,native and override bindings. No bodies,fields,parameters,locals or intentional native/class-name literals change. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(Z)V",
+      "originalName": "a",
+      "to": "setLooping",
+      "evidence": "Source-purpose review: Sets the flag that allows the mixer to continue scheduling after the song reaches its end.",
       "confidence": "reviewed"
     },
     {
@@ -13009,10 +13051,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wl.b(I)V",
+      "originalName": "b",
+      "to": "fadeOutChannel",
+      "evidence": "Source-purpose review: Fades the current sample out and releases the channel reference.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.c()V",
+      "originalName": "c",
+      "to": "resetPlaybackState",
+      "evidence": "Source-purpose review: Resets pattern and tick positions, reloads initial tempo and clears channel effect state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wl.d()V",
       "originalName": "d",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.e()V",
+      "originalName": "e",
+      "to": "allocateChannelState",
+      "evidence": "Source-purpose review: Allocates arrays according to the song channel count and initializes playback state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.f()Z",
+      "originalName": "f",
+      "to": "advancePlaybackTick",
+      "evidence": "Source-purpose review: Advances tracker ticks, rows and patterns, applies channel effects, and reports a wrap at the end of the song.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.g()V",
+      "originalName": "g",
+      "to": "resetWhileDetached",
+      "evidence": "Source-purpose review: Checks that the player is detached from the mixer and resets its playback state.",
       "confidence": "reviewed"
     },
     {
@@ -13207,7 +13284,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "b06da24816593e51da7479faf26193115d235dfb8d85367929010858c91d5ac9",
+      "torquing-names.json": "5373ff0b61d0648b06d3611d2a88056c3836defa33a61800cde5014b8754760a",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
