@@ -779,6 +779,36 @@
       "wl",
       "TrackerMusicPlayer",
       "Interprets the level soundtrack patterns on mixer ticks and manages per-channel PCM sample playback."
+    ],
+    [
+      "lh",
+      "TrackerModule",
+      "Stores the decoded tracker order, patterns, tempo, channel data and resolved instrument samples."
+    ],
+    [
+      "ih",
+      "TrackerModuleArchiveAccess",
+      "Resolves the archive group and file names used to load the tracker soundtrack modules."
+    ],
+    [
+      "vd",
+      "ClientMusicState",
+      "Retains the active tracker player and the resource archive supplying the client audio assets."
+    ],
+    [
+      "mc",
+      "ActiveSampleStreamNode",
+      "Links a retained PCM sample stream into the list used to avoid duplicate sound playback."
+    ],
+    [
+      "cl",
+      "LogoIntroResources",
+      "Owns the top section of the final intro frame and invokes the logo asset and animation initialization."
+    ],
+    [
+      "ni",
+      "ChecksummedPayloadRequest",
+      "Intrusive queued packet record holding bytes and the checksum retained when serializing them."
     ]
   ],
   "methods": [
@@ -11624,6 +11654,188 @@
       "(IIIIII)V",
       "startChannelSample",
       "Source-purpose review: Fades the old sample, creates a stream for the new sample with its loop settings, and attaches it to the mixer when active."
+    ],
+    [
+      "lh",
+      "a",
+      "(I)Lha;",
+      "createNanoFrameTimer",
+      "Source-purpose review: Constructs the nanosecond-based frame timer."
+    ],
+    [
+      "lh",
+      "a",
+      "(B)V",
+      "loadPendingInstrumentSamples",
+      "Source-purpose review: Resolves missing effects or music samples through the sound cache and releases the lookup state when all samples are ready."
+    ],
+    [
+      "ih",
+      "a",
+      "(ILjava/lang/String;Lfi;Lla;Ljava/lang/String;)Llh;",
+      "loadTrackerModuleByName",
+      "Source-purpose review: Resolves the named archive group and file and loads the tracker module by id."
+    ],
+    [
+      "ih",
+      "b",
+      "(Z)V",
+      "closeAccountSocket",
+      "Source-purpose review: Closes the active account socket and releases its shared reference."
+    ],
+    [
+      "qo",
+      "a",
+      "(IIILfi;Lla;)Llh;",
+      "loadTrackerModuleById",
+      "Source-purpose review: Loads the module bytes from the supplied group and file and decodes them with the supplied sample cache."
+    ],
+    [
+      "np",
+      "a",
+      "(Lwl;ZI)V",
+      "replaceActiveMusicPlayer",
+      "Source-purpose review: Applies the current volume, optionally resets the incoming tracker, updates mixer listeners and flushes queued audio."
+    ],
+    [
+      "jh",
+      "a",
+      "(Lwl;I)V",
+      "restartMusicWithPlayer",
+      "Source-purpose review: Switches the tracker player and requests that it start from the beginning."
+    ],
+    [
+      "np",
+      "a",
+      "(B)Z",
+      "pollKeyEvent",
+      "Source-purpose review: Reads the next key event under the shared input lock and wraps the read index around the queue."
+    ],
+    [
+      "np",
+      "a",
+      "(III)V",
+      "setLoopingSample",
+      "Source-purpose review: Selects a looping sample, adjusts the active sample volume or removes the sample for the off value."
+    ],
+    [
+      "lj",
+      "a",
+      "(Lnj;B)V",
+      "removeClientSampleStream",
+      "Source-purpose review: Removes a sample stream from the client mixer under the shared lock."
+    ],
+    [
+      "ni",
+      "a",
+      "(Lnj;Z)V",
+      "addClientSampleStream",
+      "Source-purpose review: Registers the sample stream on the client mixer under its shared lock."
+    ],
+    [
+      "ip",
+      "a",
+      "(ZLnj;)V",
+      "addSampleStreamIfDistinct",
+      "Source-purpose review: Drops finished tracked samples and skips a new stream when an equivalent sample is already playing at roughly the same volume."
+    ],
+    [
+      "ni",
+      "a",
+      "(BLjava/applet/Applet;Ljava/lang/String;JLjava/lang/String;)V",
+      "writeAppletCookie",
+      "Source-purpose review: Formats the applet cookie with the configured domain and lifetime and sends the assignment to the browser."
+    ],
+    [
+      "ql",
+      "a",
+      "(ILuh;Luh;)V",
+      "setClientAudioMixers",
+      "Source-purpose review: Stores the music and effects mixers and links the client sample mixer to the effects path."
+    ],
+    [
+      "th",
+      "a",
+      "(ILgg;)V",
+      "playGameSound",
+      "Source-purpose review: Plays the sample with the requested playback rate and scales volume by the client sound setting."
+    ],
+    [
+      "fq",
+      "a",
+      "(ZILgg;I)V",
+      "playScaledGameSound",
+      "Source-purpose review: Plays a sample at the requested rate with volume scaled by the client sound setting."
+    ],
+    [
+      "qj",
+      "a",
+      "(IIILgg;)V",
+      "playDelayedGameSound",
+      "Source-purpose review: Plays a sample after the requested delay with volume scaled by the client sound setting."
+    ],
+    [
+      "cl",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the logo frame, the retained UI strings and the scratch coordinate array."
+    ],
+    [
+      "cl",
+      "a",
+      "(IZLuh;Lla;)V",
+      "initializeLogoIntro",
+      "Source-purpose review: Initializes the logo scene and audio, preloads the final frame and sets the negative animation start tick."
+    ],
+    [
+      "kl",
+      "a",
+      "(BLla;)V",
+      "loadIntroFinalFrameSections",
+      "Source-purpose review: Loads the final logo frame image and splits it into two sprites for the transition."
+    ],
+    [
+      "le",
+      "a",
+      "(ILla;)V",
+      "loadIntroLogoMeshes",
+      "Source-purpose review: Decodes the logo mesh records and centers each mesh while retaining its original center for the animation."
+    ],
+    [
+      "vd",
+      "a",
+      "(IBIIII)V",
+      "drawClippedRectangleOutline",
+      "Source-purpose review: Clamps rectangle bounds and draws only the horizontal and vertical border segments within the clip."
+    ],
+    [
+      "vd",
+      "a",
+      "(I)V",
+      "readAchievementResponse",
+      "Source-purpose review: Reads a queued integer response or achievement acknowledgement and closes the account socket on invalid response state."
+    ],
+    [
+      "vd",
+      "a",
+      "(ILjava/lang/CharSequence;Z)Ljava/lang/String;",
+      "getNameValidationMessage",
+      "Source-purpose review: Returns the validation result or a generic name error when the input contains a meaningful character."
+    ],
+    [
+      "l",
+      "a",
+      "(Lni;II)V",
+      "sendChecksummedPayload",
+      "Source-purpose review: Writes the counted payload with a checksum, stores the checksum on the pending request and backpatches the packet length."
+    ],
+    [
+      "rg",
+      "a",
+      "(Z)Luh;",
+      "getStartupPcmMixer",
+      "Source-purpose review: Returns the shared mixer used to play the startup logo audio."
     ]
   ],
   "fields": [

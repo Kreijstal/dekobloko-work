@@ -493,6 +493,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:cl",
+      "originalName": "cl",
+      "to": "LogoIntroResources",
+      "evidence": "Owns the top section of the final intro frame and invokes the logo asset and animation initialization.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:cm",
       "originalName": "cm",
       "to": "RichTextLayout",
@@ -948,6 +955,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ih",
+      "originalName": "ih",
+      "to": "TrackerModuleArchiveAccess",
+      "evidence": "Resolves the archive group and file names used to load the tracker soundtrack modules.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ij",
       "originalName": "ij",
       "to": "PasswordValidator",
@@ -1130,6 +1144,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:lh",
+      "originalName": "lh",
+      "to": "TrackerModule",
+      "evidence": "Stores the decoded tracker order, patterns, tempo, channel data and resolved instrument samples.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:li",
       "originalName": "li",
       "to": "CoverageBitmapFont",
@@ -1183,6 +1204,13 @@
       "originalName": "ma",
       "to": "SynthesizerVoice",
       "evidence": "Decodes one instrument voice and generates samples from its oscillators, envelopes and filter.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:mc",
+      "originalName": "mc",
+      "to": "ActiveSampleStreamNode",
+      "evidence": "Links a retained PCM sample stream into the list used to avoid duplicate sound playback.",
       "confidence": "reviewed"
     },
     {
@@ -1267,6 +1295,13 @@
       "originalName": "ng",
       "to": "WidgetActivationListener",
       "evidence": "Declares the callback that receives an activated widget and its input context. Account forms and other panels implement it to act on the triggering control.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ni",
+      "originalName": "ni",
+      "to": "ChecksummedPayloadRequest",
+      "evidence": "Intrusive queued packet record holding bytes and the checksum retained when serializing them.",
       "confidence": "reviewed"
     },
     {
@@ -1701,6 +1736,13 @@
       "originalName": "vc",
       "to": "MouseWheelInput",
       "evidence": "Abstract wheel-input hook.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:vd",
+      "originalName": "vd",
+      "to": "ClientMusicState",
+      "evidence": "Retains the active tracker player and the resource archive supplying the client audio assets.",
       "confidence": "reviewed"
     },
     {
@@ -3381,6 +3423,20 @@
       "originalName": "a",
       "to": "onWidgetPointerReleased",
       "evidence": "Source-purpose review: Receives a pointer release from the interactive widget’s release handler.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cl.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the logo frame, the retained UI strings and the scratch coordinate array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cl.a(IZLuh;Lla;)V",
+      "originalName": "a",
+      "to": "initializeLogoIntro",
+      "evidence": "Source-purpose review: Initializes the logo scene and audio, preloads the final frame and sets the negative animation start tick.",
       "confidence": "reviewed"
     },
     {
@@ -5120,6 +5176,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fq.a(ZILgg;I)V",
+      "originalName": "a",
+      "to": "playScaledGameSound",
+      "evidence": "Source-purpose review: Plays a sample at the requested rate with volume scaled by the client sound setting.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fq.g(B)V",
       "originalName": "g",
       "to": "clearStaticReferences",
@@ -6345,6 +6408,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ih.a(ILjava/lang/String;Lfi;Lla;Ljava/lang/String;)Llh;",
+      "originalName": "a",
+      "to": "loadTrackerModuleByName",
+      "evidence": "Source-purpose review: Resolves the named archive group and file and loads the tracker module by id.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ih.b(Z)V",
+      "originalName": "b",
+      "to": "closeAccountSocket",
+      "evidence": "Source-purpose review: Closes the active account socket and releases its shared reference.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ii.a(Ljava/lang/Throwable;I)Ljava/lang/String;",
       "originalName": "a",
       "to": "formatCompactExceptionTrace",
@@ -6468,6 +6545,13 @@
       "originalName": "c",
       "to": "resolveDisplayText",
       "evidence": "Source-purpose review: Resolves the content string that the layout and drawing routines display for the widget.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ip.a(ZLnj;)V",
+      "originalName": "a",
+      "to": "addSampleStreamIfDistinct",
+      "evidence": "Source-purpose review: Drops finished tracked samples and skips a new stream when an equivalent sample is already playing at roughly the same volume.",
       "confidence": "reviewed"
     },
     {
@@ -6706,6 +6790,13 @@
       "originalName": "a",
       "to": "appendDebugTree",
       "evidence": "Source-purpose review: Enters the widget in the diagnostic tree, then appends the widget properties and descendant entries.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jh.a(Lwl;I)V",
+      "originalName": "a",
+      "to": "restartMusicWithPlayer",
+      "evidence": "Source-purpose review: Switches the tracker player and requests that it start from the beginning.",
       "confidence": "reviewed"
     },
     {
@@ -7297,6 +7388,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kl.a(BLla;)V",
+      "originalName": "a",
+      "to": "loadIntroFinalFrameSections",
+      "evidence": "Source-purpose review: Loads the final logo frame image and splits it into two sprites for the transition.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kl.a(I)V",
       "originalName": "a",
       "to": "skipFrames",
@@ -7434,6 +7532,13 @@
       "originalName": "a",
       "to": "decompressArchiveContainer",
       "evidence": "Source-purpose review: Reads the compression type and lengths, checks size limits, and copies the stored payload or dispatches to Bzip2 or gzip.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:l.a(Lni;II)V",
+      "originalName": "a",
+      "to": "sendChecksummedPayload",
+      "evidence": "Source-purpose review: Writes the counted payload with a checksum, stores the checksum on the pending request and backpatches the packet length.",
       "confidence": "reviewed"
     },
     {
@@ -7661,6 +7766,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:le.a(ILla;)V",
+      "originalName": "a",
+      "to": "loadIntroLogoMeshes",
+      "evidence": "Source-purpose review: Decodes the logo mesh records and centers each mesh while retaining its original center for the animation.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lf.a()I",
       "originalName": "a",
       "to": "getSchedulingCost",
@@ -7787,6 +7899,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lh.a(B)V",
+      "originalName": "a",
+      "to": "loadPendingInstrumentSamples",
+      "evidence": "Source-purpose review: Resolves missing effects or music samples through the sound cache and releases the lookup state when all samples are ready.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lh.a(I)Lha;",
+      "originalName": "a",
+      "to": "createNanoFrameTimer",
+      "evidence": "Source-purpose review: Constructs the nanosecond-based frame timer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lh.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
@@ -7833,6 +7959,13 @@
       "originalName": "a",
       "to": "removeFirst",
       "evidence": "Read sentinel.field_p first;int!=4 recursively calls same method with121 before endpoint test;then unlink non-sentinel with0 if call returns. Complete collection constructor and all instance operations reviewed with exact node-link/cursor context. Preserve original argument widths/domains,overflow,guards,partial reads/writes,aliasing,call/allocation/exception order,modifiers and meaningful existing names. Identifier-only change;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lj.a(Lnj;B)V",
+      "originalName": "a",
+      "to": "removeClientSampleStream",
+      "evidence": "Source-purpose review: Removes a sample stream from the client mixer under the shared lock.",
       "confidence": "reviewed"
     },
     {
@@ -8466,6 +8599,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ni.a(BLjava/applet/Applet;Ljava/lang/String;JLjava/lang/String;)V",
+      "originalName": "a",
+      "to": "writeAppletCookie",
+      "evidence": "Source-purpose review: Formats the applet cookie with the configured domain and lifetime and sends the assignment to the browser.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ni.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -8484,6 +8624,13 @@
       "originalName": "a",
       "to": "drawRasterToCanvas",
       "evidence": "Source-purpose review: Gets the canvas graphics, draws the current raster and requests a repaint if drawing fails.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ni.a(Lnj;Z)V",
+      "originalName": "a",
+      "to": "addClientSampleStream",
+      "evidence": "Source-purpose review: Registers the sample stream on the client mixer under its shared lock.",
       "confidence": "reviewed"
     },
     {
@@ -8921,6 +9068,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:np.a(B)Z",
+      "originalName": "a",
+      "to": "pollKeyEvent",
+      "evidence": "Source-purpose review: Reads the next key event under the shared input lock and wraps the read index around the queue.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:np.a(III)V",
+      "originalName": "a",
+      "to": "setLoopingSample",
+      "evidence": "Source-purpose review: Selects a looping sample, adjusts the active sample volume or removes the sample for the off value.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:np.a(I[BII)[B",
       "originalName": "a",
       "to": "whirlpoolDigest",
@@ -8932,6 +9093,13 @@
       "originalName": "a",
       "to": "advanceTicks",
       "evidence": "Source-purpose review: Frame timer source-purpose review: all selected-owner concrete bodies/abstract declarations,complete override families and incoming caller/construction contexts covered. Preserve full primitive domains,all original guards,global flags,recursive calls,arithmetic/sample/store/allocation/exception order and literals. Contracts catalog-frame-timers-1-method-contracts-12-not-applied.json.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:np.a(Lwl;ZI)V",
+      "originalName": "a",
+      "to": "replaceActiveMusicPlayer",
+      "evidence": "Source-purpose review: Applies the current volume, optionally resets the incoming tracker, updates mixer listeners and flushes queued audio.",
       "confidence": "reviewed"
     },
     {
@@ -10097,6 +10265,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qj.a(IIILgg;)V",
+      "originalName": "a",
+      "to": "playDelayedGameSound",
+      "evidence": "Source-purpose review: Plays a sample after the requested delay with volume scaled by the client sound setting.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qj.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -10115,6 +10290,13 @@
       "originalName": "a",
       "to": "detachMouseInput",
       "evidence": "Source-purpose review: Unregisters the game mouse, motion, and focus listeners from the component.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ql.a(ILuh;Luh;)V",
+      "originalName": "a",
+      "to": "setClientAudioMixers",
+      "evidence": "Source-purpose review: Stores the music and effects mixers and links the client sample mixer to the effects path.",
       "confidence": "reviewed"
     },
     {
@@ -10150,6 +10332,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qo.a(IIILfi;Lla;)Llh;",
+      "originalName": "a",
+      "to": "loadTrackerModuleById",
+      "evidence": "Source-purpose review: Loads the module bytes from the supplied group and file and decodes them with the supplied sample cache.",
       "confidence": "reviewed"
     },
     {
@@ -10304,6 +10493,13 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rg.a(Z)Luh;",
+      "originalName": "a",
+      "to": "getStartupPcmMixer",
+      "evidence": "Source-purpose review: Returns the shared mixer used to play the startup logo audio.",
       "confidence": "reviewed"
     },
     {
@@ -11420,6 +11616,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:th.a(ILgg;)V",
+      "originalName": "a",
+      "to": "playGameSound",
+      "evidence": "Source-purpose review: Plays the sample with the requested playback rate and scales volume by the client sound setting.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:th.a(ILgm;CI)Z",
       "originalName": "a",
       "to": "handleKey",
@@ -12526,6 +12729,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vd.a(I)V",
+      "originalName": "a",
+      "to": "readAchievementResponse",
+      "evidence": "Source-purpose review: Reads a queued integer response or achievement acknowledgement and closes the account socket on invalid response state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vd.a(IBIIII)V",
+      "originalName": "a",
+      "to": "drawClippedRectangleOutline",
+      "evidence": "Source-purpose review: Clamps rectangle bounds and draws only the horizontal and vertical border segments within the clip.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vd.a(ILjava/lang/CharSequence;Z)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getNameValidationMessage",
+      "evidence": "Source-purpose review: Returns the validation result or a generic name error when the input contains a meaningful character.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vd.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -13284,7 +13508,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "5373ff0b61d0648b06d3611d2a88056c3836defa33a61800cde5014b8754760a",
+      "torquing-names.json": "f591920342dc9b2fc55389719b39722a4d56062f39ccc7b34964a9efad75ab15",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
