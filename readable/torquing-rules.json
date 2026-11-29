@@ -388,6 +388,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ap",
+      "originalName": "ap",
+      "to": "VectorMath3D",
+      "evidence": "Implements vector products, distances, projected triangle tests and rotation calculations used by level geometry.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ba",
       "originalName": "ba",
       "to": "NameSuggestionListener",
@@ -567,6 +574,13 @@
       "originalName": "ec",
       "to": "TextureProvider",
       "evidence": "Supplies texture pixels, average colours and format properties to the model and triangle rasterizer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ed",
+      "originalName": "ed",
+      "to": "RotationQuaternion",
+      "evidence": "Holds a scalar and three axis components, supports axis-angle construction and multiplication, and writes a fixed-point rotation matrix.",
       "confidence": "reviewed"
     },
     {
@@ -955,6 +969,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:kg",
+      "originalName": "kg",
+      "to": "MeshSlotEffect",
+      "evidence": "Installs a temporary one-face model in a scene batch slot and disables the slot when the effect expires.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:kh",
       "originalName": "kh",
       "to": "Model",
@@ -1260,6 +1281,13 @@
       "originalName": "q",
       "to": "IntrusiveNode",
       "evidence": "Long key plus two reciprocal links; subclassed by buffers and list nodes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:qa",
+      "originalName": "qa",
+      "to": "TriangleContactSupport",
+      "evidence": "Computes the nearest point, distance and normal for triangle geometry, with shared account and menu text retained by the same owner.",
       "confidence": "reviewed"
     },
     {
@@ -2425,6 +2453,118 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ap.a(DDDDDD)D",
+      "originalName": "a",
+      "to": "distanceBetweenPoints",
+      "evidence": "Source-purpose review: Returns the Euclidean distance of two three-dimensional points.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a(DDDDDDDDDDDD[D)V",
+      "originalName": "a",
+      "to": "findClosestPointOnTriangleEdges",
+      "evidence": "Source-purpose review: Projects onto each of the three bounded edges, then returns the nearest point and distance in the result array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a(D[D[D)V",
+      "originalName": "a",
+      "to": "accumulateScaledVector",
+      "evidence": "Source-purpose review: Adds scaled source values into the existing destination values.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a(IIIIIIIIIIIIDDD)Z",
+      "originalName": "a",
+      "to": "isPointInsideProjectedTriangle",
+      "evidence": "Source-purpose review: Drops the dominant normal axis and tests the projected barycentric coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([DD[D[D)V",
+      "originalName": "a",
+      "to": "addScaledVector",
+      "evidence": "Source-purpose review: Writes the sum of a base vector and a scaled vector into the destination.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([DI)V",
+      "originalName": "a",
+      "to": "normalizeVector3",
+      "evidence": "Source-purpose review: Scales the three components to unit length when their squared length differs from one by the original tolerance.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([DIDDD)D",
+      "originalName": "a",
+      "to": "distanceBetweenPoints",
+      "evidence": "Source-purpose review: Reads three coordinates from the array and delegates to the point-distance calculation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([DI[DI)D",
+      "originalName": "a",
+      "to": "dotProduct3",
+      "evidence": "Source-purpose review: Adds the three component products for two packed double vectors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([DI[DI[DI)V",
+      "originalName": "a",
+      "to": "crossProductSecondByFirst",
+      "evidence": "Source-purpose review: Computes the cross product in second-input by first-input order for double vectors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([DI[DI[DID)V",
+      "originalName": "a",
+      "to": "computeQuaternionRate",
+      "evidence": "Source-purpose review: Applies the angular-velocity rotation for the time step and divides the quaternion component deltas by elapsed time.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([IIII)[I",
+      "originalName": "a",
+      "to": "buildFixedPointRotation",
+      "evidence": "Source-purpose review: Looks up sine and cosine for three angles and rotates the three fixed-point basis vectors into the matrix.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([IIIIIIIIIIIIII)V",
+      "originalName": "a",
+      "to": "rotateFixedPointVector",
+      "evidence": "Source-purpose review: Rotates a basis vector using the precomputed angles and writes fixed-point components at the requested offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([II[II)I",
+      "originalName": "a",
+      "to": "dotProduct3",
+      "evidence": "Source-purpose review: Adds the three component products for two packed integer vectors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([II[II[II)V",
+      "originalName": "a",
+      "to": "crossProductSecondByFirst",
+      "evidence": "Source-purpose review: Computes the cross product in second-input by first-input order for integer vectors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.a([I[I)[I",
+      "originalName": "a",
+      "to": "buildFixedPointRotation",
+      "evidence": "Source-purpose review: Reads the three rotation angles and delegates to the fixed-point basis builder.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ap.b([DI[DI)D",
+      "originalName": "b",
+      "to": "distanceBetweenPoints",
+      "evidence": "Source-purpose review: Reads the two points at their respective array offsets and computes their distance.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:aq.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -2628,10 +2768,73 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bi.a(B)V",
+      "originalName": "a",
+      "to": "startLevelRotation",
+      "evidence": "Source-purpose review: Starts the rotating level state by enforcing its initial nonzero angle.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.a(BI)V",
+      "originalName": "a",
+      "to": "addRunScore",
+      "evidence": "Source-purpose review: Adds score to the player total and deducts it from the remaining amount, doubling it when all collectible markers have been reached.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.a(BLjava/lang/String;)Z",
+      "originalName": "a",
+      "to": "hasNameListEntry",
+      "evidence": "Source-purpose review: Checks whether the normalized name lookup resolves to a stored entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.a(BLkh;II)V",
+      "originalName": "a",
+      "to": "setPlayerModel",
+      "evidence": "Source-purpose review: Updates the player model and retains the two render settings alongside it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.a(I)V",
+      "originalName": "a",
+      "to": "incrementRepulsionCharges",
+      "evidence": "Source-purpose review: Increments the charge counter read when applying the object repulsion effect.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bi.a(IBI)V",
       "originalName": "a",
       "to": "awardAchievement",
       "evidence": "Source-purpose review: Marks an achievement bit, queues its notification, and either sends or defers the progress update.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.a(IDDLsg;DI)V",
+      "originalName": "a",
+      "to": "applyObjectRepulsion",
+      "evidence": "Source-purpose review: Applies an outward impulse from the supplied object coordinates and queues the corresponding scene and audio effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.a(II)V",
+      "originalName": "a",
+      "to": "markOrbCollected",
+      "evidence": "Source-purpose review: Updates a collectible marker to its collected color and refreshes the related sound cues.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.a(IILsg;I)V",
+      "originalName": "a",
+      "to": "addMeshSlotEffect",
+      "evidence": "Source-purpose review: Creates an effect for a scene mesh slot and stores it in a reusable or newly added effect entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.a(Lfj;B)Lwe;",
+      "originalName": "a",
+      "to": "readScaledShape",
+      "evidence": "Source-purpose review: Decodes four signed coordinates, two medium color values and an unsigned style value into the scaled shape record.",
       "confidence": "reviewed"
     },
     {
@@ -2656,10 +2859,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bi.a(ZI)V",
+      "originalName": "a",
+      "to": "setObjectType31FaceValues",
+      "evidence": "Source-purpose review: Finds the first level object of type 31 and writes the supplied value into three of its face arrays.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.b(B)V",
+      "originalName": "b",
+      "to": "leaveLevelRun",
+      "evidence": "Source-purpose review: Updates score display state and returns to the menu screen selected by account and run state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bi.b(BI)V",
       "originalName": "b",
       "to": "addLevelTime",
       "evidence": "Source-purpose review: Adds the bonus time from the pickup to the remaining run timer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.b(I)V",
+      "originalName": "b",
+      "to": "prepareRunScoreDisplay",
+      "evidence": "Source-purpose review: Updates the saved score display state or creates its pending summary using the player total and highscore entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.b(II)V",
+      "originalName": "b",
+      "to": "showRunResultScreen",
+      "evidence": "Source-purpose review: Stores the requested result variant, switches to the run result screen and updates the two related resource groups.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bi.c(B)V",
+      "originalName": "c",
+      "to": "enableSpikes",
+      "evidence": "Source-purpose review: Enables the spike attachment on the player model and installs the combined mesh.",
       "confidence": "reviewed"
     },
     {
@@ -3454,10 +3692,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ed.a(B)V",
+      "originalName": "a",
+      "to": "normalize",
+      "evidence": "Source-purpose review: Rescales all four components when the squared length falls outside the unit-length tolerance.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ed.a(BI)I",
       "originalName": "a",
       "to": "alignLengthToEightBytes",
       "evidence": "Source-purpose review: Adds enough padding to round the supplied payload length up to an eight-byte boundary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(DDDBD)V",
+      "originalName": "a",
+      "to": "setFromAxisAngle",
+      "evidence": "Source-purpose review: Uses sine and cosine of half the angle to build the rotation quaternion from an axis.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(I)V",
+      "originalName": "a",
+      "to": "tickQueuedNotifications",
+      "evidence": "Source-purpose review: Updates entries in the queued notification deque and invokes the refresh helper once for each removed entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(Led;I)V",
+      "originalName": "a",
+      "to": "multiplyAndNormalize",
+      "evidence": "Source-purpose review: Multiplies this quaternion by the supplied quaternion and normalizes the resulting components.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(Z)V",
+      "originalName": "a",
+      "to": "setIdentity",
+      "evidence": "Source-purpose review: Sets the scalar to one and the three axis components to zero.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a([IB)V",
+      "originalName": "a",
+      "to": "writeFixedPointRotationMatrix",
+      "evidence": "Source-purpose review: Writes the nine rotation coefficients to slots three through eleven as values scaled by 65536.",
       "confidence": "reviewed"
     },
     {
@@ -6296,6 +6576,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kg.a(B)I",
+      "originalName": "a",
+      "to": "getStartupArchiveProgress",
+      "evidence": "Source-purpose review: Reports the current progress milestone while polling archive indexes and required startup groups.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kg.a(I)V",
+      "originalName": "a",
+      "to": "resetMouseInputQueue",
+      "evidence": "Source-purpose review: Installs a new intrusive deque in the shared mouse input state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kg.a(Z)V",
+      "originalName": "a",
+      "to": "advanceAndExpireMeshEffect",
+      "evidence": "Source-purpose review: Increments the face effect counter and disables the scene slot on its next expiry boundary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kg.a([IB)Z",
+      "originalName": "a",
+      "to": "pollSimulatedPacketDelay",
+      "evidence": "Source-purpose review: Queues incoming bytes with a simulated delay or restores a due packet to the receive buffer and rolls its opcode history.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kg.b(B)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the retained static reference after the guard path.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kh.a(Lkh;B)V",
       "originalName": "a",
       "to": "trimToUsedCounts",
@@ -8974,6 +9289,27 @@
       "originalName": "f",
       "to": "unlink",
       "evidence": "Clears both reciprocal links when the node is linked.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qa.a(B)V",
+      "originalName": "a",
+      "to": "finishAccountDialog",
+      "evidence": "Source-purpose review: Clears the pending state, populates the account result notice for a positive keep-progress mask, and closes or switches the dialog.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qa.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Releases the retained account and menu text arrays and string.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qa.a(IIIIIIBII[DI)[D",
+      "originalName": "a",
+      "to": "findClosestTriangleContact",
+      "evidence": "Source-purpose review: Evaluates the projected contact point against the face and falls back to the closest edge, returning distance and normal components.",
       "confidence": "reviewed"
     },
     {
@@ -11716,7 +12052,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "3eeb84bf36eae1966f0b91a9a4d7a63a721150597fc22c8ec40f0e3dc44aa538",
+      "torquing-names.json": "7097e09aac66dbbc0e7e921c7f7e996831d7ee9a82625545375b83569af8d8a5",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

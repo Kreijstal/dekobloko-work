@@ -644,6 +644,26 @@
       "iq",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "ap",
+      "VectorMath3D",
+      "Implements vector products, distances, projected triangle tests and rotation calculations used by level geometry."
+    ],
+    [
+      "ed",
+      "RotationQuaternion",
+      "Holds a scalar and three axis components, supports axis-angle construction and multiplication, and writes a fixed-point rotation matrix."
+    ],
+    [
+      "kg",
+      "MeshSlotEffect",
+      "Installs a temporary one-face model in a scene batch slot and disables the slot when the effect expires."
+    ],
+    [
+      "qa",
+      "TriangleContactSupport",
+      "Computes the nearest point, distance and normal for triangle geometry, with shared account and menu text retained by the same owner."
     ]
   ],
   "methods": [
@@ -10110,6 +10130,314 @@
       "(JJ)J",
       "bitXorLong",
       "Source-purpose review: Returns the bitwise XOR of the two long operands."
+    ],
+    [
+      "ap",
+      "a",
+      "([II[II)I",
+      "dotProduct3",
+      "Source-purpose review: Adds the three component products for two packed integer vectors."
+    ],
+    [
+      "ap",
+      "a",
+      "([DI[DI)D",
+      "dotProduct3",
+      "Source-purpose review: Adds the three component products for two packed double vectors."
+    ],
+    [
+      "ap",
+      "a",
+      "([DIDDD)D",
+      "distanceBetweenPoints",
+      "Source-purpose review: Reads three coordinates from the array and delegates to the point-distance calculation."
+    ],
+    [
+      "ap",
+      "a",
+      "([DD[D[D)V",
+      "addScaledVector",
+      "Source-purpose review: Writes the sum of a base vector and a scaled vector into the destination."
+    ],
+    [
+      "ap",
+      "a",
+      "([II[II[II)V",
+      "crossProductSecondByFirst",
+      "Source-purpose review: Computes the cross product in second-input by first-input order for integer vectors."
+    ],
+    [
+      "ap",
+      "a",
+      "(IIIIIIIIIIIIDDD)Z",
+      "isPointInsideProjectedTriangle",
+      "Source-purpose review: Drops the dominant normal axis and tests the projected barycentric coordinates."
+    ],
+    [
+      "ap",
+      "a",
+      "(DDDDDDDDDDDD[D)V",
+      "findClosestPointOnTriangleEdges",
+      "Source-purpose review: Projects onto each of the three bounded edges, then returns the nearest point and distance in the result array."
+    ],
+    [
+      "ap",
+      "b",
+      "([DI[DI)D",
+      "distanceBetweenPoints",
+      "Source-purpose review: Reads the two points at their respective array offsets and computes their distance."
+    ],
+    [
+      "ap",
+      "a",
+      "([I[I)[I",
+      "buildFixedPointRotation",
+      "Source-purpose review: Reads the three rotation angles and delegates to the fixed-point basis builder."
+    ],
+    [
+      "ap",
+      "a",
+      "([DI)V",
+      "normalizeVector3",
+      "Source-purpose review: Scales the three components to unit length when their squared length differs from one by the original tolerance."
+    ],
+    [
+      "ap",
+      "a",
+      "([IIII)[I",
+      "buildFixedPointRotation",
+      "Source-purpose review: Looks up sine and cosine for three angles and rotates the three fixed-point basis vectors into the matrix."
+    ],
+    [
+      "ap",
+      "a",
+      "(DDDDDD)D",
+      "distanceBetweenPoints",
+      "Source-purpose review: Returns the Euclidean distance of two three-dimensional points."
+    ],
+    [
+      "ap",
+      "a",
+      "(D[D[D)V",
+      "accumulateScaledVector",
+      "Source-purpose review: Adds scaled source values into the existing destination values."
+    ],
+    [
+      "ap",
+      "a",
+      "([IIIIIIIIIIIIII)V",
+      "rotateFixedPointVector",
+      "Source-purpose review: Rotates a basis vector using the precomputed angles and writes fixed-point components at the requested offset."
+    ],
+    [
+      "ap",
+      "a",
+      "([DI[DI[DID)V",
+      "computeQuaternionRate",
+      "Source-purpose review: Applies the angular-velocity rotation for the time step and divides the quaternion component deltas by elapsed time."
+    ],
+    [
+      "ap",
+      "a",
+      "([DI[DI[DI)V",
+      "crossProductSecondByFirst",
+      "Source-purpose review: Computes the cross product in second-input by first-input order for double vectors."
+    ],
+    [
+      "ed",
+      "a",
+      "(Led;I)V",
+      "multiplyAndNormalize",
+      "Source-purpose review: Multiplies this quaternion by the supplied quaternion and normalizes the resulting components."
+    ],
+    [
+      "ed",
+      "a",
+      "(B)V",
+      "normalize",
+      "Source-purpose review: Rescales all four components when the squared length falls outside the unit-length tolerance."
+    ],
+    [
+      "ed",
+      "a",
+      "(DDDBD)V",
+      "setFromAxisAngle",
+      "Source-purpose review: Uses sine and cosine of half the angle to build the rotation quaternion from an axis."
+    ],
+    [
+      "ed",
+      "a",
+      "([IB)V",
+      "writeFixedPointRotationMatrix",
+      "Source-purpose review: Writes the nine rotation coefficients to slots three through eleven as values scaled by 65536."
+    ],
+    [
+      "ed",
+      "a",
+      "(I)V",
+      "tickQueuedNotifications",
+      "Source-purpose review: Updates entries in the queued notification deque and invokes the refresh helper once for each removed entry."
+    ],
+    [
+      "ed",
+      "a",
+      "(Z)V",
+      "setIdentity",
+      "Source-purpose review: Sets the scalar to one and the three axis components to zero."
+    ],
+    [
+      "qa",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the retained account and menu text arrays and string."
+    ],
+    [
+      "qa",
+      "a",
+      "(B)V",
+      "finishAccountDialog",
+      "Source-purpose review: Clears the pending state, populates the account result notice for a positive keep-progress mask, and closes or switches the dialog."
+    ],
+    [
+      "qa",
+      "a",
+      "(IIIIIIBII[DI)[D",
+      "findClosestTriangleContact",
+      "Source-purpose review: Evaluates the projected contact point against the face and falls back to the closest edge, returning distance and normal components."
+    ],
+    [
+      "kg",
+      "a",
+      "([IB)Z",
+      "pollSimulatedPacketDelay",
+      "Source-purpose review: Queues incoming bytes with a simulated delay or restores a due packet to the receive buffer and rolls its opcode history."
+    ],
+    [
+      "kg",
+      "a",
+      "(I)V",
+      "resetMouseInputQueue",
+      "Source-purpose review: Installs a new intrusive deque in the shared mouse input state."
+    ],
+    [
+      "kg",
+      "a",
+      "(Z)V",
+      "advanceAndExpireMeshEffect",
+      "Source-purpose review: Increments the face effect counter and disables the scene slot on its next expiry boundary."
+    ],
+    [
+      "kg",
+      "a",
+      "(B)I",
+      "getStartupArchiveProgress",
+      "Source-purpose review: Reports the current progress milestone while polling archive indexes and required startup groups."
+    ],
+    [
+      "kg",
+      "b",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the retained static reference after the guard path."
+    ],
+    [
+      "bi",
+      "a",
+      "(II)V",
+      "markOrbCollected",
+      "Source-purpose review: Updates a collectible marker to its collected color and refreshes the related sound cues."
+    ],
+    [
+      "bi",
+      "a",
+      "(B)V",
+      "startLevelRotation",
+      "Source-purpose review: Starts the rotating level state by enforcing its initial nonzero angle."
+    ],
+    [
+      "bi",
+      "a",
+      "(BLkh;II)V",
+      "setPlayerModel",
+      "Source-purpose review: Updates the player model and retains the two render settings alongside it."
+    ],
+    [
+      "bi",
+      "a",
+      "(IILsg;I)V",
+      "addMeshSlotEffect",
+      "Source-purpose review: Creates an effect for a scene mesh slot and stores it in a reusable or newly added effect entry."
+    ],
+    [
+      "bi",
+      "b",
+      "(B)V",
+      "leaveLevelRun",
+      "Source-purpose review: Updates score display state and returns to the menu screen selected by account and run state."
+    ],
+    [
+      "bi",
+      "a",
+      "(ZI)V",
+      "setObjectType31FaceValues",
+      "Source-purpose review: Finds the first level object of type 31 and writes the supplied value into three of its face arrays."
+    ],
+    [
+      "bi",
+      "a",
+      "(Lfj;B)Lwe;",
+      "readScaledShape",
+      "Source-purpose review: Decodes four signed coordinates, two medium color values and an unsigned style value into the scaled shape record."
+    ],
+    [
+      "bi",
+      "a",
+      "(BLjava/lang/String;)Z",
+      "hasNameListEntry",
+      "Source-purpose review: Checks whether the normalized name lookup resolves to a stored entry."
+    ],
+    [
+      "bi",
+      "a",
+      "(BI)V",
+      "addRunScore",
+      "Source-purpose review: Adds score to the player total and deducts it from the remaining amount, doubling it when all collectible markers have been reached."
+    ],
+    [
+      "bi",
+      "a",
+      "(IDDLsg;DI)V",
+      "applyObjectRepulsion",
+      "Source-purpose review: Applies an outward impulse from the supplied object coordinates and queues the corresponding scene and audio effects."
+    ],
+    [
+      "bi",
+      "a",
+      "(I)V",
+      "incrementRepulsionCharges",
+      "Source-purpose review: Increments the charge counter read when applying the object repulsion effect."
+    ],
+    [
+      "bi",
+      "b",
+      "(I)V",
+      "prepareRunScoreDisplay",
+      "Source-purpose review: Updates the saved score display state or creates its pending summary using the player total and highscore entry."
+    ],
+    [
+      "bi",
+      "c",
+      "(B)V",
+      "enableSpikes",
+      "Source-purpose review: Enables the spike attachment on the player model and installs the combined mesh."
+    ],
+    [
+      "bi",
+      "b",
+      "(II)V",
+      "showRunResultScreen",
+      "Source-purpose review: Stores the requested result variant, switches to the run result screen and updates the two related resource groups."
     ]
   ],
   "fields": [
