@@ -569,6 +569,91 @@
       "tl",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "aa",
+      "QuickChatParameterType",
+      "Stores the quick chat parameter type identifier and number of configuration values to read."
+    ],
+    [
+      "bj",
+      "SecondaryNodeHashTableWithCursor",
+      "Stores secondary-link bucket sentinels and a key-specific lookup cursor."
+    ],
+    [
+      "bl",
+      "LoginMethod",
+      "Represents the token used to identify and remember a login method."
+    ],
+    [
+      "cg",
+      "MeshMaterial",
+      "Holds the sole instance color field read from each mesh material record."
+    ],
+    [
+      "ec",
+      "Base37LoginCredentials",
+      "Serializes a long account identifier with a password and supplies the corresponding credential kind."
+    ],
+    [
+      "ff",
+      "HuffmanTextDecoder",
+      "Expands packed text bytes by following the retained Huffman decoding tree."
+    ],
+    [
+      "gh",
+      "RotarySelectorRenderer",
+      "Paints the selector circle and selected spoke from the rotary widget angles, alongside its text."
+    ],
+    [
+      "gi",
+      "StatefulWidgetTheme",
+      "Keeps the per-state sprite styles and combines them into a working style for widget drawing."
+    ],
+    [
+      "kd",
+      "LoginCredentials",
+      "Defines the contract for writing login credentials and selecting their packet kind."
+    ],
+    [
+      "mb",
+      "SecondaryNodeQueueWithCursor",
+      "Maintains a secondary-link sentinel with insertion, removal, counting and a traversal cursor."
+    ],
+    [
+      "na",
+      "NineSliceFrame",
+      "Holds a sprite tile array and forwards its frame bounds to the nine-slice renderer."
+    ],
+    [
+      "ne",
+      "HyperlinkRenderer",
+      "Draws the widget text underlined and selects its link color for the current interaction state."
+    ],
+    [
+      "ob",
+      "QuickChatPhraseDefinition",
+      "Decodes phrase text fragments, linked phrase IDs and type-specific parameter values."
+    ],
+    [
+      "of",
+      "AlternateBase37LoginCredentials",
+      "Reuses the long account credential payload and selects the alternate credential kind."
+    ],
+    [
+      "qi",
+      "SpriteBackedWidgetStyle",
+      "Holds the frame and content sprites, offsets and text overrides used to paint a widget state."
+    ],
+    [
+      "sc",
+      "EmailLoginCredentials",
+      "Writes the string account identifier and password and reports the email credential kind."
+    ],
+    [
+      "wl",
+      "MidiInstrumentNoteUsage",
+      "Stores the note bitmap attached to each instrument identifier by the MIDI analyzer."
     ]
   ],
   "methods": [
@@ -8446,6 +8531,370 @@
       "(ZLjava/applet/Applet;)V",
       "openServerListPage",
       "Source-purpose review: Navigates the applet’s top frame to the server list relative to its codebase."
+    ],
+    [
+      "bj",
+      "b",
+      "(I)J",
+      "getGameSocketIdleMillis",
+      "Source-purpose review: Returns the elapsed milliseconds since the socket was connected or last received bytes."
+    ],
+    [
+      "bj",
+      "a",
+      "(I)Lgb;",
+      "nextNodeWithMatchingKey",
+      "Source-purpose review: Continues the current bucket scan until another node with the stored key is found."
+    ],
+    [
+      "bj",
+      "a",
+      "(Lgb;JI)V",
+      "put",
+      "Source-purpose review: Unlinks the node if needed, inserts it into the selected bucket and records its key."
+    ],
+    [
+      "bj",
+      "a",
+      "(IJ)Lgb;",
+      "getFirstNodeWithMatchingKey",
+      "Source-purpose review: Starts a bucket scan, storing the key and cursor for later matches."
+    ],
+    [
+      "bl",
+      "a",
+      "(IILuf;Lbe;)V",
+      "decodeAndQueueReflectionCheck",
+      "Source-purpose review: Decodes the reflection check packet and queues its descriptor lookup jobs."
+    ],
+    [
+      "bl",
+      "a",
+      "(B)I",
+      "pollArchiveSocketConnection",
+      "Source-purpose review: Requests the archive socket and advances the handshake and response state."
+    ],
+    [
+      "bl",
+      "a",
+      "(Ljava/lang/String;Z)Z",
+      "matchesLoginMethod",
+      "Source-purpose review: Compares the received login method token with the stored token when the guard permits lookup."
+    ],
+    [
+      "ec",
+      "a",
+      "(BLbe;)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the long account identifier followed by the password text."
+    ],
+    [
+      "ec",
+      "a",
+      "(I)Lqj;",
+      "buildFirstDecodedRgbSprite",
+      "Source-purpose review: Expands the first decoded indexed frame through the shared palette."
+    ],
+    [
+      "ec",
+      "a",
+      "(Z)Lnh;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the credential kind corresponding to the base-37 identifier payload."
+    ],
+    [
+      "ff",
+      "b",
+      "(I)V",
+      "clearSpriteDecodeBuffers",
+      "Source-purpose review: Releases shared sprite decode dimensions, palette and index data."
+    ],
+    [
+      "ff",
+      "a",
+      "([BIIII[B)I",
+      "decodeHuffmanBytes",
+      "Source-purpose review: Expands the input bytes by following the Huffman tree and returns the consumed input length."
+    ],
+    [
+      "gh",
+      "b",
+      "(I)V",
+      "clearRotaryRendererReferences",
+      "Source-purpose review: Drops the rotary renderer class static references during shutdown."
+    ],
+    [
+      "gh",
+      "a",
+      "(I)Z",
+      "isGameSessionConnected",
+      "Source-purpose review: Checks for a live game socket in the connected session phase."
+    ],
+    [
+      "gi",
+      "a",
+      "(BI)Lqi;",
+      "createStateStyle",
+      "Source-purpose review: Creates and installs a new style for the requested widget state."
+    ],
+    [
+      "gi",
+      "a",
+      "(ZLgi;I)V",
+      "copyStateStylesTo",
+      "Source-purpose review: Copies the base widget properties and the state style array to the target theme."
+    ],
+    [
+      "gi",
+      "a",
+      "(Lqj;I)V",
+      "setSharedContentSprite",
+      "Source-purpose review: Assigns the same content sprite to each initialized state style."
+    ],
+    [
+      "gi",
+      "a",
+      "(I[Lqj;)V",
+      "setSharedFrameSprites",
+      "Source-purpose review: Assigns the frame sprite array to each initialized state style."
+    ],
+    [
+      "gi",
+      "a",
+      "(I[Lqj;B)V",
+      "setStateFrameSprites",
+      "Source-purpose review: Creates the selected state style when absent and assigns its frame sprites."
+    ],
+    [
+      "kd",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "onCountryListResponse",
+      "Source-purpose review: Accepts the result of the country list fetch at the client callback."
+    ],
+    [
+      "kd",
+      "a",
+      "(BLbe;)V",
+      "writeCredentials",
+      "Source-purpose review: Defines the credential payload writer used by the login packet builder."
+    ],
+    [
+      "kd",
+      "a",
+      "(Z)Lnh;",
+      "getCredentialKind",
+      "Source-purpose review: Defines the wire credential kind accessor used before writing the payload."
+    ],
+    [
+      "mb",
+      "b",
+      "(I)Lgb;",
+      "beginQueueTraversal",
+      "Source-purpose review: Returns the first queued node and stores its successor as the traversal cursor."
+    ],
+    [
+      "mb",
+      "a",
+      "(I)Lgb;",
+      "removeFirst",
+      "Source-purpose review: Returns and unlinks the first queued node when the queue is nonempty."
+    ],
+    [
+      "mb",
+      "a",
+      "(IIIBI)V",
+      "pushRasterClip",
+      "Source-purpose review: Saves the raster state and intersects the clip with the supplied bounds."
+    ],
+    [
+      "mb",
+      "a",
+      "(BLqj;)V",
+      "pushSpriteRasterTarget",
+      "Source-purpose review: Saves the raster state before binding the supplied sprite as the target."
+    ],
+    [
+      "mb",
+      "a",
+      "(Lgb;Z)V",
+      "addLast",
+      "Source-purpose review: Unlinks the node from an old list and inserts it immediately before the queue sentinel."
+    ],
+    [
+      "mb",
+      "a",
+      "(B)Lgb;",
+      "nextQueuedNode",
+      "Source-purpose review: Returns the current traversal node and advances the cursor until the sentinel."
+    ],
+    [
+      "mb",
+      "c",
+      "(B)I",
+      "size",
+      "Source-purpose review: Counts the queue entries by following their secondary links back to the sentinel."
+    ],
+    [
+      "na",
+      "a",
+      "(ILla;[BI)[B",
+      "readPackedByteArray",
+      "Source-purpose review: Reads a packed byte array, reusing the destination when the decoded length matches."
+    ],
+    [
+      "na",
+      "a",
+      "(IIIBI)V",
+      "drawFrame",
+      "Source-purpose review: Renders the stored frame sprites at the supplied rectangle."
+    ],
+    [
+      "ob",
+      "a",
+      "(Lbe;IZ)V",
+      "decodePhraseField",
+      "Source-purpose review: Reads a quick chat field based on the supplied phrase opcode."
+    ],
+    [
+      "ob",
+      "a",
+      "(B)Ljava/lang/String;",
+      "formatPhrasePreview",
+      "Source-purpose review: Joins the static phrase text with placeholders for dynamic terms."
+    ],
+    [
+      "ob",
+      "a",
+      "(ZLbe;)V",
+      "decode",
+      "Source-purpose review: Reads and dispatches phrase opcodes until the terminating zero."
+    ],
+    [
+      "ob",
+      "a",
+      "(ZIFLjava/lang/String;)V",
+      "showLoadingProgressDialog",
+      "Source-purpose review: Creates the shared loading dialog, updates its message and redraws the progress layer."
+    ],
+    [
+      "ob",
+      "f",
+      "(I)V",
+      "markLinkedPhrasesAsExtended",
+      "Source-purpose review: Sets the extended archive bit on the linked phrase IDs."
+    ],
+    [
+      "ob",
+      "g",
+      "(I)Z",
+      "beginSessionRetryAndCheckStageEleven",
+      "Source-purpose review: Resets the retry timing and tests whether the login stage is eleven."
+    ],
+    [
+      "ob",
+      "a",
+      "(BLjava/lang/CharSequence;)Ljava/lang/String;",
+      "formatCanonicalDisplayName",
+      "Source-purpose review: Round-trips the supplied name through its base-37 encoding to get the canonical display form."
+    ],
+    [
+      "of",
+      "a",
+      "(Ljava/applet/Applet;Ljava/net/URL;Z)Ljava/net/URL;",
+      "applySessionOverridesToUrl",
+      "Source-purpose review: Applies changed settings and session values to the requested applet URL."
+    ],
+    [
+      "of",
+      "a",
+      "(Z)Lnh;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the alternate long-identifier credential kind."
+    ],
+    [
+      "qi",
+      "a",
+      "(IILal;ILgi;)V",
+      "drawWidgetAppearance",
+      "Source-purpose review: Draws the nine-slice frame, content sprite and styled widget text using the layout offsets."
+    ],
+    [
+      "qi",
+      "a",
+      "(ZLqi;)V",
+      "copyStyleTo",
+      "Source-purpose review: Copies the retained frame, content and draw style properties to the destination state."
+    ],
+    [
+      "qi",
+      "a",
+      "(ZI)Lqi;",
+      "setFlushBeforeApply",
+      "Source-purpose review: Controls whether a working style is rendered and reset before these overrides are applied."
+    ],
+    [
+      "qi",
+      "b",
+      "(I)V",
+      "persistSessionSeedBytes",
+      "Source-purpose review: Writes the 24 seed bytes at the beginning of the seed file."
+    ],
+    [
+      "qi",
+      "c",
+      "(I)[Lbl;",
+      "getKnownLoginMethods",
+      "Source-purpose review: Returns the three login method tokens in lookup order."
+    ],
+    [
+      "qi",
+      "a",
+      "(I[Lqj;)Lqi;",
+      "setFrameSprites",
+      "Source-purpose review: Sets the state frame sprites and returns the style for chaining."
+    ],
+    [
+      "qi",
+      "d",
+      "(I)V",
+      "resetFrameTimingHistory",
+      "Source-purpose review: Resets the frame timer and clears both timing sample rings."
+    ],
+    [
+      "qi",
+      "a",
+      "(B)V",
+      "resetStyleDefaults",
+      "Source-purpose review: Resets offsets and colors and clears the frame and content sprites from the working style."
+    ],
+    [
+      "qi",
+      "a",
+      "(Lgi;ILal;ILqi;I)V",
+      "applyStyleOverrides",
+      "Source-purpose review: Optionally flushes the current drawing state and applies the fields configured on this style."
+    ],
+    [
+      "sc",
+      "a",
+      "(Luf;IIIII)Ljava/awt/Frame;",
+      "openFullscreenFrame",
+      "Source-purpose review: Selects the display mode and waits for the platform service to open the fullscreen frame."
+    ],
+    [
+      "sc",
+      "a",
+      "(BLbe;)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the string identifier and password to the login buffer."
+    ],
+    [
+      "sc",
+      "a",
+      "(Z)Lnh;",
+      "getCredentialKind",
+      "Source-purpose review: Returns the credential kind for the string account identifier payload."
     ]
   ],
   "fields": [
