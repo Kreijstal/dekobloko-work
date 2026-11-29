@@ -1264,6 +1264,51 @@
       "gg",
       "ConnectedGameState",
       "Owns the marker associated with the established game connection."
+    ],
+    [
+      "ib",
+      "DialWidgetPainter",
+      "Draws the circular selector, current pointer, secondary mark and label."
+    ],
+    [
+      "jh",
+      "AppletRuntimeResources",
+      "Holds the applet platform service and shared startup resources."
+    ],
+    [
+      "jj",
+      "AccountDialogState",
+      "Holds the active account login dialog and its shared text and validation resources."
+    ],
+    [
+      "jl",
+      "AchievementSubmissionQueue",
+      "Holds the deque of sent achievement submissions awaiting acknowledgment."
+    ],
+    [
+      "ka",
+      "AccountDialogInput",
+      "Routes keyboard and pointer input to the account dialogs and returns their current action."
+    ],
+    [
+      "ne",
+      "LocalizedStartupState",
+      "Holds the flag consumed by the client to open game resources after localization becomes available."
+    ],
+    [
+      "nj",
+      "LogoMaterial",
+      "Holds a decoded startup logo mesh material color."
+    ],
+    [
+      "ob",
+      "OrbCoinArtwork",
+      "Holds the orb coin sprite and related game artwork used by the menu."
+    ],
+    [
+      "qc",
+      "MenuLayoutTables",
+      "Holds the menu option, position and projected board layout tables."
     ]
   ],
   "methods": [
@@ -13334,6 +13379,440 @@
       "(Lle;IIIIILwh;ILle;Lwh;IIIIIILwh;IIII)V",
       "configureInterfaceTheme",
       "Source-purpose review: Sets the fonts, frame sprites, colors and placement values for the account interface."
+    ],
+    [
+      "hf",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "handleCountryListResponse",
+      "Source-purpose review: Receives the country-list response in the account setup flow."
+    ],
+    [
+      "hh",
+      "a",
+      "(B)Lfh;",
+      "getDefaultWidgetTheme",
+      "Source-purpose review: Creates and caches the default widget theme with its fonts and spacing."
+    ],
+    [
+      "ia",
+      "a",
+      "(B)V",
+      "requestReconnectOverlay",
+      "Source-purpose review: Starts reconnect when the state requires it and marks the overlay as requested."
+    ],
+    [
+      "ib",
+      "a",
+      "(I[IIII)V",
+      "blendFlatHalfOpacitySpan",
+      "Source-purpose review: Adds the supplied half-strength color to half of every destination pixel in the span."
+    ],
+    [
+      "ii",
+      "a",
+      "(Ljava/lang/String;ZI)I",
+      "measureMenuTextWidth",
+      "Source-purpose review: Measures the text using the selected menu font."
+    ],
+    [
+      "ii",
+      "a",
+      "(ZZIZ)Ljava/lang/String;",
+      "getSavePromptLeadIn",
+      "Source-purpose review: Selects the leading save prompt text from the flags describing unsaved results."
+    ],
+    [
+      "ik",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getStartupLoadingLabel",
+      "Source-purpose review: Chooses the startup label according to the language and interface archive states."
+    ],
+    [
+      "ik",
+      "b",
+      "(B)V",
+      "clearWidgetPainterSupportReferences",
+      "Source-purpose review: Releases shared resources retained by the widget painter."
+    ],
+    [
+      "ja",
+      "a",
+      "(I)Z",
+      "shouldSendAccountPassword",
+      "Source-purpose review: Returns the account-state flag that controls password inclusion in the request."
+    ],
+    [
+      "jc",
+      "a",
+      "(B)V",
+      "loginAfterAccountCreation",
+      "Source-purpose review: Starts login with the account creation credentials and marks the follow-up dialog state."
+    ],
+    [
+      "jf",
+      "h",
+      "(I)V",
+      "clearSessionSupportReferences",
+      "Source-purpose review: Releases the credential kind markers and other retained session resources."
+    ],
+    [
+      "jg",
+      "a",
+      "(II)[Ldb;",
+      "createSingleTileFrame",
+      "Source-purpose review: Creates a nine-slice sprite array with one slot filled with a solid tile."
+    ],
+    [
+      "ji",
+      "a",
+      "(B)Z",
+      "pollKeyboardEvent",
+      "Source-purpose review: Reads the next event from the keyboard ring, or returns false when empty."
+    ],
+    [
+      "jl",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "requestAccountPage",
+      "Source-purpose review: Stores the relative page and queues the dialog action that opens it."
+    ],
+    [
+      "k",
+      "a",
+      "(IIII)V",
+      "setViewportBounds",
+      "Source-purpose review: Sets the viewport dimensions and prepares its per-scanline raster offsets."
+    ],
+    [
+      "k",
+      "b",
+      "()V",
+      "syncViewportToRasterClip",
+      "Source-purpose review: Copies the current raster clip into the viewport bounds."
+    ],
+    [
+      "k",
+      "c",
+      "()V",
+      "centerProjection",
+      "Source-purpose review: Sets the projection center to half the viewport width and height."
+    ],
+    [
+      "ka",
+      "a",
+      "(II)V",
+      "notifyAppletResize",
+      "Source-purpose review: Calls the applet host resize callback with the requested mode."
+    ],
+    [
+      "ka",
+      "a",
+      "(I)I",
+      "pollAccountDialogResult",
+      "Source-purpose review: Updates the dialog inputs and consumes a pending action or derives its current result."
+    ],
+    [
+      "kg",
+      "g",
+      "(I)Ljava/lang/String;",
+      "readServerMessageText",
+      "Source-purpose review: Reads the string associated with the server message packet."
+    ],
+    [
+      "ki",
+      "a",
+      "(ILjava/util/Random;I)V",
+      "pickNextGameplayTrack",
+      "Source-purpose review: Chooses a gameplay track distinct from both recent tracks and starts it."
+    ],
+    [
+      "ki",
+      "a",
+      "(B)Z",
+      "isOfflineMode",
+      "Source-purpose review: Returns the flag selecting offline gameplay."
+    ],
+    [
+      "kk",
+      "c",
+      "(I)Ljava/applet/Applet;",
+      "getHostApplet",
+      "Source-purpose review: Returns the configured host applet or the game applet fallback."
+    ],
+    [
+      "kl",
+      "a",
+      "(III[Ldb;ILle;IB[Ldb;ZII)V",
+      "applyAccountOverlayTheme",
+      "Source-purpose review: Passes the fonts, sprites and dimensions to the account overlay theme initializer."
+    ],
+    [
+      "l",
+      "i",
+      "(I)V",
+      "checkReconnectGuard",
+      "Source-purpose review: Runs the reconnect call site’s compatibility guard."
+    ],
+    [
+      "ld",
+      "i",
+      "(I)V",
+      "requestAccountDialogAction",
+      "Source-purpose review: Queues account dialog action four from the corresponding form input."
+    ],
+    [
+      "li",
+      "g",
+      "(Z)V",
+      "configureClientKeyCodeTable",
+      "Source-purpose review: Populates the client key code translations for the platform."
+    ],
+    [
+      "li",
+      "a",
+      "(B)V",
+      "clearLoginLayoutReferences",
+      "Source-purpose review: Releases the retained account result, descriptor and startup label."
+    ],
+    [
+      "mb",
+      "a",
+      "(BLjava/lang/String;)Lla;",
+      "createLoginIdentifier",
+      "Source-purpose review: Creates the validation state for the supplied login identifier."
+    ],
+    [
+      "mb",
+      "a",
+      "(IILjava/lang/String;[Ljava/lang/String;)V",
+      "handleAccountValidationReply",
+      "Source-purpose review: Updates the account validation state and creates an error, suggestions or success result."
+    ],
+    [
+      "mb",
+      "a",
+      "(I)V",
+      "compactFaceDepthBuckets",
+      "Source-purpose review: Moves the faces from each depth bucket into a contiguous array."
+    ],
+    [
+      "md",
+      "e",
+      "(I)V",
+      "clearBytePoolAndTextReferences",
+      "Source-purpose review: Releases the retained buffer pool and support text references."
+    ],
+    [
+      "md",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "matchesLocalDisplayName",
+      "Source-purpose review: Checks whether the supplied name matches the normalized local display name."
+    ],
+    [
+      "mg",
+      "a",
+      "(ILgb;Lgb;)I",
+      "pollAccountDetailsValidation",
+      "Source-purpose review: Runs the account request with the supplied name and password values."
+    ],
+    [
+      "mg",
+      "e",
+      "(I)V",
+      "runAccountStartupHook",
+      "Source-purpose review: Provides the account startup hook with an empty normal call path."
+    ],
+    [
+      "mh",
+      "b",
+      "(II)V",
+      "playSoundEffect",
+      "Source-purpose review: Plays the selected sound effect at the current configured effects volume."
+    ],
+    [
+      "na",
+      "a",
+      "(IZ)V",
+      "startLoopingSoundEffect",
+      "Source-purpose review: Resets an available sound stream and adds it to the mixer for continuous playback."
+    ],
+    [
+      "na",
+      "a",
+      "(ILjava/lang/CharSequence;)I",
+      "hashCp1252Text",
+      "Source-purpose review: Builds a rolling hash from the encoded characters in the supplied text."
+    ],
+    [
+      "na",
+      "a",
+      "(BLwa;I)V",
+      "writeGameSubmission",
+      "Source-purpose review: Serializes the queued game submission data and finalizes its length and checksum."
+    ],
+    [
+      "ng",
+      "a",
+      "(ILle;BLle;)V",
+      "configureOverlayFonts",
+      "Source-purpose review: Stores the overlay fonts and text width limit and updates the overlay center."
+    ],
+    [
+      "nl",
+      "a",
+      "(IIZIIII)V",
+      "sortRankingRowIndices",
+      "Source-purpose review: Sorts the ranking row index range by its configured comparison rules."
+    ],
+    [
+      "nl",
+      "a",
+      "(IILjava/lang/String;[Ljava/lang/String;)V",
+      "completeAccountCreationRequest",
+      "Source-purpose review: Resets the account creation state and stores its success, error or suggested names."
+    ],
+    [
+      "oc",
+      "a",
+      "(Lsh;III)[Ljb;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Decodes the given archive sheet and returns its indexed sprites."
+    ],
+    [
+      "ok",
+      "b",
+      "(B)[Lm;",
+      "getSupportedLoginMethods",
+      "Source-purpose review: Returns the preference tokens supported by the login panel."
+    ],
+    [
+      "pc",
+      "a",
+      "(IIBII)Lbd;",
+      "packWordRectangle",
+      "Source-purpose review: Encodes the position and dimensions of a word rectangle in a deque node."
+    ],
+    [
+      "pc",
+      "e",
+      "(I)I",
+      "pollAccountServiceHandshake",
+      "Source-purpose review: Polls the startup account socket and advances the handshake or retry result."
+    ],
+    [
+      "pe",
+      "a",
+      "(IIILle;I[Ldb;[Ldb;ILle;IIIIIZ)V",
+      "configureAccountOverlayFromSprites",
+      "Source-purpose review: Configures the account overlay theme from frame sprites and optionally requests fullscreen."
+    ],
+    [
+      "pj",
+      "a",
+      "(Ljava/lang/CharSequence;B)Ljava/lang/String;",
+      "formatCanonicalDisplayName",
+      "Source-purpose review: Encodes and decodes the display name through the canonical account-name representation."
+    ],
+    [
+      "pj",
+      "a",
+      "(IBILjava/awt/Component;)Ldd;",
+      "createComponentRasterBuffer",
+      "Source-purpose review: Creates and initializes the preferred raster buffer or its fallback for the supplied component."
+    ],
+    [
+      "q",
+      "a",
+      "(BZ)V",
+      "openLoginPanelWithMode",
+      "Source-purpose review: Opens the login panel with the requested mode flag."
+    ],
+    [
+      "qb",
+      "f",
+      "(I)V",
+      "recreateGameCanvas",
+      "Source-purpose review: Removes the old canvas and creates and attaches the replacement game canvas."
+    ],
+    [
+      "qb",
+      "e",
+      "(I)V",
+      "clearAppletRasterReferences",
+      "Source-purpose review: Releases static applet and projection resources."
+    ],
+    [
+      "qc",
+      "a",
+      "(III)V",
+      "startSessionFade",
+      "Source-purpose review: Records the menu targets and starts the session fade from its first frame."
+    ],
+    [
+      "qj",
+      "h",
+      "(I)Ljava/lang/String;",
+      "formatGamePacketDiagnostics",
+      "Source-purpose review: Formats the recent opcode history and the current packet payload in hex."
+    ],
+    [
+      "qj",
+      "a",
+      "(ILjava/lang/String;)[B",
+      "readSharedTextResource",
+      "Source-purpose review: Reads the named text resource from the shared archive."
+    ],
+    [
+      "ql",
+      "e",
+      "(Z)Ljb;",
+      "buildFirstDecodedIndexedSprite",
+      "Source-purpose review: Creates the first indexed sprite and frees the shared sheet decoding buffers."
+    ],
+    [
+      "r",
+      "a",
+      "(Ldf;I)V",
+      "appendBoundedChatHistory",
+      "Source-purpose review: Drops older messages above the channel and category limits before appending the new message."
+    ],
+    [
+      "ra",
+      "a",
+      "(III)V",
+      "drawStartupLogoSequence",
+      "Source-purpose review: Draws the logo meshes, silhouette and glow with opacity determined by the startup animation frame."
+    ],
+    [
+      "ra",
+      "b",
+      "(I)V",
+      "clearFullscreenCanvasSupportReferences",
+      "Source-purpose review: Releases the static canvas text and font resources."
+    ],
+    [
+      "ra",
+      "a",
+      "(IIIIII)V",
+      "addRankingRow",
+      "Source-purpose review: Stores the ranking row values and updates the bounds used while sorting the result."
+    ],
+    [
+      "ra",
+      "a",
+      "(I)Z",
+      "isGameOverlayOpen",
+      "Source-purpose review: Returns the open flag for the game overlay."
+    ],
+    [
+      "rc",
+      "a",
+      "(III)I",
+      "findOverlayOptionAt",
+      "Source-purpose review: Checks the pointer position against the laid-out overlay choice bounds."
     ]
   ],
   "fields": [
