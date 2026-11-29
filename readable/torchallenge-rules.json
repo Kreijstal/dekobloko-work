@@ -479,6 +479,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:cb",
+      "originalName": "cb",
+      "to": "TowerPassageAndCombatState",
+      "evidence": "Holds paired coordinates for dynamic passage tiles and the per-frame boss attack activity table.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:cc",
       "originalName": "cc",
       "to": "TextFieldListener",
@@ -1344,6 +1351,13 @@
       "originalName": "qj",
       "to": "CoverageBitmapFont",
       "evidence": "Converts a glyph palette to byte coverage and blends glyph pixels by that coverage.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:r",
+      "originalName": "r",
+      "to": "ArchiveLoadProgress",
+      "evidence": "Reports partial progress for the current archive requirement and advances through the remaining requirements.",
       "confidence": "reviewed"
     },
     {
@@ -2807,6 +2821,20 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cb.a(I)V",
+      "originalName": "a",
+      "to": "snapshotPointerInput",
+      "evidence": "Source-purpose review: Copies the current pointer and input values under the input lock and clears the consumed events.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cb.a(IIBI)V",
+      "originalName": "a",
+      "to": "updateNearestRocketeerActivity",
+      "evidence": "Source-purpose review: Finds a nearby rocketeer and dispatches the activity update for the selected enemy.",
       "confidence": "reviewed"
     },
     {
@@ -9341,6 +9369,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pl.a(III)Z",
+      "originalName": "a",
+      "to": "isRegisteredPassageEndpoint",
+      "evidence": "Source-purpose review: Tests whether the coordinates match either endpoint in the dynamic passage table.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pl.a(ILjava/lang/String;Lka;)V",
+      "originalName": "a",
+      "to": "setMembershipFrameAndCaption",
+      "evidence": "Source-purpose review: Stores the membership panel’s frame sprite and caption supplied by the asset loader.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pl.a(Llj;Llj;BLlj;)Z",
       "originalName": "a",
       "to": "areStartupUiAssetsReady",
@@ -9488,6 +9530,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.B(I)V",
+      "originalName": "B",
+      "to": "moveSecondBossTowardVerticalLane",
+      "evidence": "Source-purpose review: Moves the boss in a signed vertical direction until it reaches the lane selected from its horizontal position.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.C(I)V",
       "originalName": "C",
       "to": "spawnRockProjectile",
@@ -9502,10 +9551,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.E(I)V",
+      "originalName": "E",
+      "to": "tickFirstBoss",
+      "evidence": "Source-purpose review: Updates the first boss’s pursuit, jump and attack phases, including damage-triggered changes and defeat motion.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.F(I)V",
       "originalName": "F",
       "to": "advanceDefeatedBossMotion",
       "evidence": "Source-purpose review: Advances the defeated boss timer and applies its falling and horizontal movement.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.G(I)V",
+      "originalName": "G",
+      "to": "selectFirstBossMovementState",
+      "evidence": "Source-purpose review: Maps the first boss’s current movement phase to an animation state while preserving attack and defeat.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.H(I)V",
+      "originalName": "H",
+      "to": "resetPlayerAttackSequence",
+      "evidence": "Source-purpose review: Clears the attack contact flags, resets attack timing and clears the targets from the previous attack.",
       "confidence": "reviewed"
     },
     {
@@ -9520,6 +9590,27 @@
       "originalName": "J",
       "to": "isOnSameSideOfBoundaryAsPlayer",
       "evidence": "Source-purpose review: Compares the signs of the player and entity center offsets from the variant’s horizontal boundary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.K(I)V",
+      "originalName": "K",
+      "to": "resetEntityCollisionFlags",
+      "evidence": "Source-purpose review: Initializes the collision flags at the start of the entity tick.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.L(I)V",
+      "originalName": "L",
+      "to": "resetSecondBossNonAttackState",
+      "evidence": "Source-purpose review: Returns the second boss to the neutral state outside an attack or defeat sequence.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(B)V",
+      "originalName": "a",
+      "to": "enableEntityMovementCollision",
+      "evidence": "Source-purpose review: Restores the collision flags used for active movement.",
       "confidence": "reviewed"
     },
     {
@@ -9544,6 +9635,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(BZ)V",
+      "originalName": "a",
+      "to": "setAdjacentTowerPassageBlocked",
+      "evidence": "Source-purpose review: Updates the solid flags on the two neighboring tiles and removes or records their shared passage entry.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(B[[I)Z",
       "originalName": "a",
       "to": "isWithinTileRegion",
@@ -9565,10 +9663,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(IIBILka;I)V",
+      "originalName": "a",
+      "to": "drawRocketWithExhaustTrail",
+      "evidence": "Source-purpose review: Composites the rocket with three staggered exhaust sprites, flips it for facing and scales it to the projected bounds.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(III)I",
       "originalName": "a",
       "to": "getShortestDirectionTowardBounds",
       "evidence": "Source-purpose review: Compares the centers of two horizontal spans and chooses the shorter direction around the tower.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIB)V",
+      "originalName": "a",
+      "to": "drawThudderAfterimages",
+      "evidence": "Source-purpose review: Captures the projected positions for the thudder and draws earlier frames with age-based opacity.",
       "confidence": "reviewed"
     },
     {
@@ -9607,10 +9719,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(IIIZII)V",
+      "originalName": "a",
+      "to": "drawThirdCharacterAttackEffect",
+      "evidence": "Source-purpose review: Draws the third playable character’s frame-specific overlay with the configured additive effect.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIZ)I",
+      "originalName": "a",
+      "to": "getDistanceAlongFacingDirection",
+      "evidence": "Source-purpose review: Returns the distance from the entity center to the target center measured around the tower in the current facing direction.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(Lka;III)V",
       "originalName": "a",
       "to": "drawRotatingDefeatedSprite",
       "evidence": "Source-purpose review: Rotates the sprite using the defeat animation timer and draws it at the supplied position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Lka;II[IIIII)V",
+      "originalName": "a",
+      "to": "drawPlayerAnimationFrame",
+      "evidence": "Source-purpose review: Composites the player sprite and its current attack overlay to the screen or a supplied preview sprite.",
       "confidence": "reviewed"
     },
     {
@@ -9621,10 +9754,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(Lqe;ZZ)Z",
+      "originalName": "a",
+      "to": "applyPlayerAttackHitToEntity",
+      "evidence": "Source-purpose review: Checks whether the player can hit the target, subtracts damage and applies the eligible hit effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Z)V",
+      "originalName": "a",
+      "to": "configureBossMovementCollision",
+      "evidence": "Source-purpose review: Enables boss movement collision and selects the supplied movement option before updating its phase.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(ZBZ)Z",
       "originalName": "a",
       "to": "moveHorizontallyWithCollision",
       "evidence": "Source-purpose review: Applies horizontal velocity, resolves tile contacts and recomputes world coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(ZI)V",
+      "originalName": "a",
+      "to": "advanceBossAttackSequence",
+      "evidence": "Source-purpose review: Uses the boss animation table to advance timed strikes, sound cues, projectile spawning and follow-up states.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(ZIZZZ)V",
+      "originalName": "a",
+      "to": "accelerateAndMoveHorizontally",
+      "evidence": "Source-purpose review: Applies acceleration or braking, then attempts horizontal movement and clears blocked velocity.",
       "confidence": "reviewed"
     },
     {
@@ -9656,6 +9817,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.b(I)V",
+      "originalName": "b",
+      "to": "advancePlayerActionSequence",
+      "evidence": "Source-purpose review: Updates the player action frame, tests hit eligibility and transitions through the animation sequence.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(II)V",
+      "originalName": "b",
+      "to": "updateEnemyMovementIntent",
+      "evidence": "Source-purpose review: Dispatches enemy-specific steering, attack preparation and facing decisions based on the entity type.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.b(III)I",
       "originalName": "b",
       "to": "getWrappedHorizontalMidpoint",
@@ -9677,10 +9852,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.b(ZZ)V",
+      "originalName": "b",
+      "to": "updatePlayerAnimationFrame",
+      "evidence": "Source-purpose review: Chooses the player animation from movement and attack state and advances its sprite frame.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.c(B)I",
+      "originalName": "c",
+      "to": "getPlayerArenaLaneCode",
+      "evidence": "Source-purpose review: Packs the player’s arena column band and tower row into a single lane code.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.c(BI)Lqe;",
       "originalName": "c",
       "to": "tickLevelEntity",
       "evidence": "Source-purpose review: Updates projectiles, bosses, the player and other entities through their type-specific simulation paths.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.c(BZ)Z",
+      "originalName": "c",
+      "to": "overlapsExitTile",
+      "evidence": "Source-purpose review: Checks for an exit tile within the entity bounds and optionally aligns the entity to the tile.",
       "confidence": "reviewed"
     },
     {
@@ -9705,6 +9901,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.c(ZI)I",
+      "originalName": "c",
+      "to": "selectSecondBossTargetVerticalLane",
+      "evidence": "Source-purpose review: Maps the current horizontal lane, height and reverse flag to a target vertical lane.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.d(B)V",
       "originalName": "d",
       "to": "spawnHorizontalProjectile",
@@ -9719,6 +9922,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.d(I)V",
+      "originalName": "d",
+      "to": "updatePickupContact",
+      "evidence": "Source-purpose review: Processes player contact with pickups and other interactive level objects, then updates the score for the collected type.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.d(II)Z",
       "originalName": "d",
       "to": "moveVerticallyWithRockCollision",
@@ -9730,6 +9940,13 @@
       "originalName": "d",
       "to": "clearLevelEntityStatics",
       "evidence": "Source-purpose review: Releases the level entity’s shared arrays and text at shutdown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.e(B)V",
+      "originalName": "e",
+      "to": "tickHitRecoveryTimer",
+      "evidence": "Source-purpose review: Decrements the hit recovery timer and spawns the corresponding effect for eligible entity types.",
       "confidence": "reviewed"
     },
     {
@@ -9754,6 +9971,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.f(B)V",
+      "originalName": "f",
+      "to": "applyPickupEffect",
+      "evidence": "Source-purpose review: Chooses and applies the collected item’s type-specific power or feedback effect.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.f(I)Z",
+      "originalName": "f",
+      "to": "isThirdBossAttackState",
+      "evidence": "Source-purpose review: Recognizes the attack states used by the third boss update.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.f(II)I",
+      "originalName": "f",
+      "to": "selectSecondBossVerticalDirection",
+      "evidence": "Source-purpose review: Selects a signed vertical direction from the boss lane, player altitude and arena bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.f(Z)V",
+      "originalName": "f",
+      "to": "recoverSecondBossMotionAfterHit",
+      "evidence": "Source-purpose review: Adjusts horizontal speed after a hit and advances the second boss’s gravity and collision response.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.g(B)V",
       "originalName": "g",
       "to": "enterDefeatStateIfHealthDepleted",
@@ -9775,6 +10020,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.g(Z)Z",
+      "originalName": "g",
+      "to": "updateEnemyHorizontalMotion",
+      "evidence": "Source-purpose review: Moves enemies through the shared collision routine and updates speed, direction and sound when a path is blocked.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.h(B)V",
+      "originalName": "h",
+      "to": "resetBossPhaseCounters",
+      "evidence": "Source-purpose review: Clears the phase timer, attack contact gate and pending phase flags when the boss changes modes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.h(I)I",
       "originalName": "h",
       "to": "findOverlappingHorizontalBand",
@@ -9782,10 +10041,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.h(II)Lqe;",
+      "originalName": "h",
+      "to": "respawnOrCullEntity",
+      "evidence": "Source-purpose review: Checks whether the defeated or off-screen entity should be removed or restored at its stored spawn coordinates.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.h(Z)V",
       "originalName": "h",
       "to": "initializeBossVariantAttributes",
       "evidence": "Source-purpose review: Loads boss dimensions, health and movement parameters from the active variant tables.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.i(B)Z",
+      "originalName": "i",
+      "to": "applyContactDamageToPlayer",
+      "evidence": "Source-purpose review: Tests enemy contact bounds, applies damage and knockback, and reports whether the contacting entity is consumed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.i(I)V",
+      "originalName": "i",
+      "to": "moveSecondBossAlongLane",
+      "evidence": "Source-purpose review: Chooses the second boss’s facing from its lane and advances horizontally, adjusting altitude when needed.",
       "confidence": "reviewed"
     },
     {
@@ -9817,10 +10097,87 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.k(B)V",
+      "originalName": "k",
+      "to": "resetBossAttackFrame",
+      "evidence": "Source-purpose review: Restarts the boss attack frame and allows it to hit the player again.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.k(I)V",
+      "originalName": "k",
+      "to": "updateBossAnimationFrame",
+      "evidence": "Source-purpose review: Selects the boss animation from its state and advances the frame using the variant timing table.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.k(Z)Lqe;",
       "originalName": "k",
       "to": "advanceDefeatedEntityHorizontalMotion",
       "evidence": "Source-purpose review: Advances wrapped horizontal drift and stops it after the entity has crossed its movement limit.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.l(B)V",
+      "originalName": "l",
+      "to": "tickSecondBoss",
+      "evidence": "Source-purpose review: Selects the second boss’s response to damage, lane traversal, arena recovery or defeat.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.l(I)V",
+      "originalName": "l",
+      "to": "updateEnemyAnimationFrame",
+      "evidence": "Source-purpose review: Chooses the enemy animation from its simulation state and computes the frame from the animation clock.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.l(Z)V",
+      "originalName": "l",
+      "to": "startPlayerActionFromInput",
+      "evidence": "Source-purpose review: Selects exit, crouch or attack movement from player action input and the current state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.m(B)V",
+      "originalName": "m",
+      "to": "moveSecondBossOutsideArena",
+      "evidence": "Source-purpose review: Steers the second boss when outside the bounded arena and resumes lane movement upon reentry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.m(I)V",
+      "originalName": "m",
+      "to": "startOrAdvanceFirstBossAttack",
+      "evidence": "Source-purpose review: Starts the first boss’s attack once and advances its active animation on subsequent updates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.m(Z)I",
+      "originalName": "m",
+      "to": "findLaneAtCurrentColumn",
+      "evidence": "Source-purpose review: Finds a lane whose start or end column matches the entity’s current column.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.n(B)V",
+      "originalName": "n",
+      "to": "applyBossAttackFrameMotion",
+      "evidence": "Source-purpose review: Uses the current attack frame’s movement table to adjust the boss velocity and resolve tower contacts.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.n(I)V",
+      "originalName": "n",
+      "to": "clearEnemyHitMarkers",
+      "evidence": "Source-purpose review: Clears the per-attack marker on each non-player entity so a new attack can hit it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.o(B)V",
+      "originalName": "o",
+      "to": "tickThirdBoss",
+      "evidence": "Source-purpose review: Handles the third boss’s damage, facing changes, attack cooldown and gravity.",
       "confidence": "reviewed"
     },
     {
@@ -9845,10 +10202,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.q(I)Z",
+      "originalName": "q",
+      "to": "applyBossAttackHitToPlayer",
+      "evidence": "Source-purpose review: Applies the current boss frame’s damage and velocity transfer when its attack bounds reach the player.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.r(I)V",
       "originalName": "r",
       "to": "spawnHomingProjectile",
       "evidence": "Source-purpose review: Spawns entity type twenty-three at the current animation’s launch offset and initializes its lifetime.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.s(I)Z",
+      "originalName": "s",
+      "to": "bossAttackBoundsOverlapPlayer",
+      "evidence": "Source-purpose review: Tests the current boss frame’s two facing-adjusted attack boxes against the player across the tower seam.",
       "confidence": "reviewed"
     },
     {
@@ -9866,10 +10237,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.v(I)V",
+      "originalName": "v",
+      "to": "applyPlayerHorizontalInput",
+      "evidence": "Source-purpose review: Moves the player using the current velocity and accelerates from left or right input when the movement state allows it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.w(I)Z",
+      "originalName": "w",
+      "to": "isUnsupportedDuringGroundMovement",
+      "evidence": "Source-purpose review: Checks whether an entity in ground movement has lost contact with a solid surface.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.x(I)V",
       "originalName": "x",
       "to": "resetEntityFrameFlags",
       "evidence": "Source-purpose review: Clears the per-frame interaction and movement flags after processing the entity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.y(I)V",
+      "originalName": "y",
+      "to": "tryStartSecondBossAttack",
+      "evidence": "Source-purpose review: Uses player position, lane and damage threshold to start a close or ranged boss attack.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.z(I)V",
+      "originalName": "z",
+      "to": "applyPlayerActionFrameMotion",
+      "evidence": "Source-purpose review: Applies the movement values from the player action frame and resolves collision.",
       "confidence": "reviewed"
     },
     {
@@ -10237,6 +10636,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:r.a(I)Z",
+      "originalName": "a",
+      "to": "pollArchiveRequirements",
+      "evidence": "Source-purpose review: Checks index and group readiness for each requirement and updates its progress if it is still loading.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:r.a(IILni;)V",
+      "originalName": "a",
+      "to": "updateArchiveLoadingProgress",
+      "evidence": "Source-purpose review: Formats the current archive label and updates weighted progress for the active requirement.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:r.a(II[BB)Ljava/lang/String;",
       "originalName": "a",
       "to": "decodeCp1252String",
@@ -10290,6 +10703,13 @@
       "originalName": "b",
       "to": "rebuildTowerColumnProjection",
       "evidence": "Source-purpose review: Recomputes the projection across the sixty-four angular columns using the tower radius tables.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ra.c(I)I",
+      "originalName": "c",
+      "to": "getAccountValidationReplyLength",
+      "evidence": "Source-purpose review: Returns the one-byte response length used before reading the account validation flag.",
       "confidence": "reviewed"
     },
     {
@@ -12465,7 +12885,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torchallenge-rules.mjs": "c696ff6221c68e3b0e602236621fbd79c0e8903c027337dfc07ecd80a8291783",
-      "torchallenge-names.json": "508df3e574dfc313e99197511a4fad3a5dcc9aed9ecdc58a139547a1f3177f33",
+      "torchallenge-names.json": "950a778f5bf63b44ddf822e87ebd5926c79adad85f15f64f10ec63b11e88e11e",
       "reproduce-torchallenge.mjs": "b3388fa5e2619e82e11f0eae304b9ea97a779afb046e7272b5997c73407bf7be",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

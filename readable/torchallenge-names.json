@@ -714,6 +714,16 @@
       "g",
       "RadialSelectorRenderer",
       "Draws the circle, pointer direction and selected marker for the radial control."
+    ],
+    [
+      "r",
+      "ArchiveLoadProgress",
+      "Reports partial progress for the current archive requirement and advances through the remaining requirements."
+    ],
+    [
+      "cb",
+      "TowerPassageAndCombatState",
+      "Holds paired coordinates for dynamic passage tiles and the per-frame boss attack activity table."
     ]
   ],
   "methods": [
@@ -10334,6 +10344,412 @@
       "(IIIBI)V",
       "drawBossAnimationFrame",
       "Source-purpose review: Draws the active boss variant and its current animation layer with scaling and orientation."
+    ],
+    [
+      "qe",
+      "H",
+      "(I)V",
+      "resetPlayerAttackSequence",
+      "Source-purpose review: Clears the attack contact flags, resets attack timing and clears the targets from the previous attack."
+    ],
+    [
+      "qe",
+      "o",
+      "(B)V",
+      "tickThirdBoss",
+      "Source-purpose review: Handles the third boss’s damage, facing changes, attack cooldown and gravity."
+    ],
+    [
+      "qe",
+      "k",
+      "(B)V",
+      "resetBossAttackFrame",
+      "Source-purpose review: Restarts the boss attack frame and allows it to hit the player again."
+    ],
+    [
+      "qe",
+      "m",
+      "(B)V",
+      "moveSecondBossOutsideArena",
+      "Source-purpose review: Steers the second boss when outside the bounded arena and resumes lane movement upon reentry."
+    ],
+    [
+      "qe",
+      "l",
+      "(I)V",
+      "updateEnemyAnimationFrame",
+      "Source-purpose review: Chooses the enemy animation from its simulation state and computes the frame from the animation clock."
+    ],
+    [
+      "qe",
+      "i",
+      "(B)Z",
+      "applyContactDamageToPlayer",
+      "Source-purpose review: Tests enemy contact bounds, applies damage and knockback, and reports whether the contacting entity is consumed."
+    ],
+    [
+      "qe",
+      "a",
+      "(BZ)V",
+      "setAdjacentTowerPassageBlocked",
+      "Source-purpose review: Updates the solid flags on the two neighboring tiles and removes or records their shared passage entry."
+    ],
+    [
+      "qe",
+      "l",
+      "(B)V",
+      "tickSecondBoss",
+      "Source-purpose review: Selects the second boss’s response to damage, lane traversal, arena recovery or defeat."
+    ],
+    [
+      "qe",
+      "h",
+      "(II)Lqe;",
+      "respawnOrCullEntity",
+      "Source-purpose review: Checks whether the defeated or off-screen entity should be removed or restored at its stored spawn coordinates."
+    ],
+    [
+      "qe",
+      "y",
+      "(I)V",
+      "tryStartSecondBossAttack",
+      "Source-purpose review: Uses player position, lane and damage threshold to start a close or ranged boss attack."
+    ],
+    [
+      "qe",
+      "v",
+      "(I)V",
+      "applyPlayerHorizontalInput",
+      "Source-purpose review: Moves the player using the current velocity and accelerates from left or right input when the movement state allows it."
+    ],
+    [
+      "qe",
+      "i",
+      "(I)V",
+      "moveSecondBossAlongLane",
+      "Source-purpose review: Chooses the second boss’s facing from its lane and advances horizontally, adjusting altitude when needed."
+    ],
+    [
+      "qe",
+      "b",
+      "(ZZ)V",
+      "updatePlayerAnimationFrame",
+      "Source-purpose review: Chooses the player animation from movement and attack state and advances its sprite frame."
+    ],
+    [
+      "qe",
+      "h",
+      "(B)V",
+      "resetBossPhaseCounters",
+      "Source-purpose review: Clears the phase timer, attack contact gate and pending phase flags when the boss changes modes."
+    ],
+    [
+      "qe",
+      "b",
+      "(II)V",
+      "updateEnemyMovementIntent",
+      "Source-purpose review: Dispatches enemy-specific steering, attack preparation and facing decisions based on the entity type."
+    ],
+    [
+      "qe",
+      "a",
+      "(Lka;II[IIIII)V",
+      "drawPlayerAnimationFrame",
+      "Source-purpose review: Composites the player sprite and its current attack overlay to the screen or a supplied preview sprite."
+    ],
+    [
+      "qe",
+      "a",
+      "(Z)V",
+      "configureBossMovementCollision",
+      "Source-purpose review: Enables boss movement collision and selects the supplied movement option before updating its phase."
+    ],
+    [
+      "qe",
+      "E",
+      "(I)V",
+      "tickFirstBoss",
+      "Source-purpose review: Updates the first boss’s pursuit, jump and attack phases, including damage-triggered changes and defeat motion."
+    ],
+    [
+      "qe",
+      "f",
+      "(Z)V",
+      "recoverSecondBossMotionAfterHit",
+      "Source-purpose review: Adjusts horizontal speed after a hit and advances the second boss’s gravity and collision response."
+    ],
+    [
+      "qe",
+      "f",
+      "(II)I",
+      "selectSecondBossVerticalDirection",
+      "Source-purpose review: Selects a signed vertical direction from the boss lane, player altitude and arena bounds."
+    ],
+    [
+      "qe",
+      "s",
+      "(I)Z",
+      "bossAttackBoundsOverlapPlayer",
+      "Source-purpose review: Tests the current boss frame’s two facing-adjusted attack boxes against the player across the tower seam."
+    ],
+    [
+      "qe",
+      "d",
+      "(I)V",
+      "updatePickupContact",
+      "Source-purpose review: Processes player contact with pickups and other interactive level objects, then updates the score for the collected type."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIZ)I",
+      "getDistanceAlongFacingDirection",
+      "Source-purpose review: Returns the distance from the entity center to the target center measured around the tower in the current facing direction."
+    ],
+    [
+      "qe",
+      "f",
+      "(I)Z",
+      "isThirdBossAttackState",
+      "Source-purpose review: Recognizes the attack states used by the third boss update."
+    ],
+    [
+      "qe",
+      "G",
+      "(I)V",
+      "selectFirstBossMovementState",
+      "Source-purpose review: Maps the first boss’s current movement phase to an animation state while preserving attack and defeat."
+    ],
+    [
+      "qe",
+      "a",
+      "(B)V",
+      "enableEntityMovementCollision",
+      "Source-purpose review: Restores the collision flags used for active movement."
+    ],
+    [
+      "qe",
+      "m",
+      "(I)V",
+      "startOrAdvanceFirstBossAttack",
+      "Source-purpose review: Starts the first boss’s attack once and advances its active animation on subsequent updates."
+    ],
+    [
+      "qe",
+      "w",
+      "(I)Z",
+      "isUnsupportedDuringGroundMovement",
+      "Source-purpose review: Checks whether an entity in ground movement has lost contact with a solid surface."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIZII)V",
+      "drawThirdCharacterAttackEffect",
+      "Source-purpose review: Draws the third playable character’s frame-specific overlay with the configured additive effect."
+    ],
+    [
+      "qe",
+      "c",
+      "(ZI)I",
+      "selectSecondBossTargetVerticalLane",
+      "Source-purpose review: Maps the current horizontal lane, height and reverse flag to a target vertical lane."
+    ],
+    [
+      "qe",
+      "m",
+      "(Z)I",
+      "findLaneAtCurrentColumn",
+      "Source-purpose review: Finds a lane whose start or end column matches the entity’s current column."
+    ],
+    [
+      "qe",
+      "a",
+      "(ZIZZZ)V",
+      "accelerateAndMoveHorizontally",
+      "Source-purpose review: Applies acceleration or braking, then attempts horizontal movement and clears blocked velocity."
+    ],
+    [
+      "qe",
+      "q",
+      "(I)Z",
+      "applyBossAttackHitToPlayer",
+      "Source-purpose review: Applies the current boss frame’s damage and velocity transfer when its attack bounds reach the player."
+    ],
+    [
+      "qe",
+      "k",
+      "(I)V",
+      "updateBossAnimationFrame",
+      "Source-purpose review: Selects the boss animation from its state and advances the frame using the variant timing table."
+    ],
+    [
+      "qe",
+      "c",
+      "(BZ)Z",
+      "overlapsExitTile",
+      "Source-purpose review: Checks for an exit tile within the entity bounds and optionally aligns the entity to the tile."
+    ],
+    [
+      "qe",
+      "L",
+      "(I)V",
+      "resetSecondBossNonAttackState",
+      "Source-purpose review: Returns the second boss to the neutral state outside an attack or defeat sequence."
+    ],
+    [
+      "qe",
+      "a",
+      "(ZI)V",
+      "advanceBossAttackSequence",
+      "Source-purpose review: Uses the boss animation table to advance timed strikes, sound cues, projectile spawning and follow-up states."
+    ],
+    [
+      "qe",
+      "g",
+      "(Z)Z",
+      "updateEnemyHorizontalMotion",
+      "Source-purpose review: Moves enemies through the shared collision routine and updates speed, direction and sound when a path is blocked."
+    ],
+    [
+      "qe",
+      "B",
+      "(I)V",
+      "moveSecondBossTowardVerticalLane",
+      "Source-purpose review: Moves the boss in a signed vertical direction until it reaches the lane selected from its horizontal position."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIB)V",
+      "drawThudderAfterimages",
+      "Source-purpose review: Captures the projected positions for the thudder and draws earlier frames with age-based opacity."
+    ],
+    [
+      "qe",
+      "e",
+      "(B)V",
+      "tickHitRecoveryTimer",
+      "Source-purpose review: Decrements the hit recovery timer and spawns the corresponding effect for eligible entity types."
+    ],
+    [
+      "qe",
+      "n",
+      "(B)V",
+      "applyBossAttackFrameMotion",
+      "Source-purpose review: Uses the current attack frame’s movement table to adjust the boss velocity and resolve tower contacts."
+    ],
+    [
+      "qe",
+      "c",
+      "(B)I",
+      "getPlayerArenaLaneCode",
+      "Source-purpose review: Packs the player’s arena column band and tower row into a single lane code."
+    ],
+    [
+      "qe",
+      "f",
+      "(B)V",
+      "applyPickupEffect",
+      "Source-purpose review: Chooses and applies the collected item’s type-specific power or feedback effect."
+    ],
+    [
+      "qe",
+      "b",
+      "(I)V",
+      "advancePlayerActionSequence",
+      "Source-purpose review: Updates the player action frame, tests hit eligibility and transitions through the animation sequence."
+    ],
+    [
+      "qe",
+      "K",
+      "(I)V",
+      "resetEntityCollisionFlags",
+      "Source-purpose review: Initializes the collision flags at the start of the entity tick."
+    ],
+    [
+      "qe",
+      "a",
+      "(Lqe;ZZ)Z",
+      "applyPlayerAttackHitToEntity",
+      "Source-purpose review: Checks whether the player can hit the target, subtracts damage and applies the eligible hit effects."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIBILka;I)V",
+      "drawRocketWithExhaustTrail",
+      "Source-purpose review: Composites the rocket with three staggered exhaust sprites, flips it for facing and scales it to the projected bounds."
+    ],
+    [
+      "qe",
+      "n",
+      "(I)V",
+      "clearEnemyHitMarkers",
+      "Source-purpose review: Clears the per-attack marker on each non-player entity so a new attack can hit it."
+    ],
+    [
+      "qe",
+      "z",
+      "(I)V",
+      "applyPlayerActionFrameMotion",
+      "Source-purpose review: Applies the movement values from the player action frame and resolves collision."
+    ],
+    [
+      "qe",
+      "l",
+      "(Z)V",
+      "startPlayerActionFromInput",
+      "Source-purpose review: Selects exit, crouch or attack movement from player action input and the current state."
+    ],
+    [
+      "cb",
+      "a",
+      "(I)V",
+      "snapshotPointerInput",
+      "Source-purpose review: Copies the current pointer and input values under the input lock and clears the consumed events."
+    ],
+    [
+      "cb",
+      "a",
+      "(IIBI)V",
+      "updateNearestRocketeerActivity",
+      "Source-purpose review: Finds a nearby rocketeer and dispatches the activity update for the selected enemy."
+    ],
+    [
+      "r",
+      "a",
+      "(IILni;)V",
+      "updateArchiveLoadingProgress",
+      "Source-purpose review: Formats the current archive label and updates weighted progress for the active requirement."
+    ],
+    [
+      "r",
+      "a",
+      "(I)Z",
+      "pollArchiveRequirements",
+      "Source-purpose review: Checks index and group readiness for each requirement and updates its progress if it is still loading."
+    ],
+    [
+      "pl",
+      "a",
+      "(III)Z",
+      "isRegisteredPassageEndpoint",
+      "Source-purpose review: Tests whether the coordinates match either endpoint in the dynamic passage table."
+    ],
+    [
+      "pl",
+      "a",
+      "(ILjava/lang/String;Lka;)V",
+      "setMembershipFrameAndCaption",
+      "Source-purpose review: Stores the membership panel’s frame sprite and caption supplied by the asset loader."
+    ],
+    [
+      "ra",
+      "c",
+      "(I)I",
+      "getAccountValidationReplyLength",
+      "Source-purpose review: Returns the one-byte response length used before reading the account validation flag."
     ]
   ],
   "fields": [
