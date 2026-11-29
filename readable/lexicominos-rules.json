@@ -591,6 +591,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ff",
+      "originalName": "ff",
+      "to": "LitMeshRenderer",
+      "evidence": "Computes vertex lighting and draws the projected mesh faces in their sorted order.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:fh",
       "originalName": "fh",
       "to": "WidgetThemeAndTooltipStyle",
@@ -1067,6 +1074,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:mc",
+      "originalName": "mc",
+      "to": "PendingIntArrayQuery",
+      "evidence": "Tracks the query kind and integer response buffer retained by a pending request.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:md",
       "originalName": "md",
       "to": "StripedProgressWidget",
@@ -1176,6 +1190,13 @@
       "originalName": "ng",
       "to": "IntrusiveDeque",
       "evidence": "Owns a circular primary-link IntrusiveNode sentinel and an independent shared pending-node traversal cursor. Complete constructor and all instance methods independently reviewed,including every guard-dependent side effect and all partial link/cursor updates. Static helpers unchanged. Preserve argument widths/domains,guards,overflow,partial effects,aliasing,exceptions,modifiers and existing meaningful names. No native owner/type-use declarations or exact quoted class literals;identifier-only change.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:nh",
+      "originalName": "nh",
+      "to": "GameMusicSelector",
+      "evidence": "Selects the requested game track and switches to it using the requested timing and fade rate.",
       "confidence": "reviewed"
     },
     {
@@ -1421,6 +1442,13 @@
       "originalName": "re",
       "to": "ContentTransitionDialog",
       "evidence": "Replaces the dialog body by resizing the frame and changing the visible content.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:rg",
+      "originalName": "rg",
+      "to": "StartupLogoRenderer",
+      "evidence": "Transforms and depth-sorts the startup logo meshes before drawing them with the resulting lighting.",
       "confidence": "reviewed"
     },
     {
@@ -1715,6 +1743,13 @@
       "originalName": "w",
       "to": "UiWidget",
       "evidence": "Base UI widget with bounds, drawing, hit testing, keyboard focus, and pointer-event routing. InteractiveWidget extends it to activate buttons and other controls.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:wa",
+      "originalName": "wa",
+      "to": "PendingGameSubmission",
+      "evidence": "Stores the game submission values kept in the outgoing queue until the server acknowledges them.",
       "confidence": "reviewed"
     },
     {
@@ -2950,10 +2985,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cb.a(B)V",
+      "originalName": "a",
+      "to": "resetTooltipState",
+      "evidence": "Source-purpose review: Clears the active tooltip and resets its pointer state and counters.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cb.a(BZII)Z",
+      "originalName": "a",
+      "to": "rankingEntryPrecedes",
+      "evidence": "Source-purpose review: Compares leaderboard entries by the selected ranking criteria and breaks ties consistently.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cb.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish each target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 6927bd55db6b2154297eaacfeb01dbacd5c51c356f2e71b7dc341e7105ae5981.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cb.b(I)V",
+      "originalName": "b",
+      "to": "initializeLogoSpecularTable",
+      "evidence": "Source-purpose review: Initializes the logo rendering state and fills the specular intensity table using a power curve.",
       "confidence": "reviewed"
     },
     {
@@ -4567,6 +4623,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ff.a(IIIIIIBLpk;)V",
+      "originalName": "a",
+      "to": "drawLitMeshFaces",
+      "evidence": "Source-purpose review: Collects depth-sorted faces, computes their vertex colors and passes them to the triangle renderer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fg.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -5582,10 +5645,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hl.a(BLcb;Z)V",
+      "originalName": "a",
+      "to": "applySampleStartOffset",
+      "evidence": "Source-purpose review: Calculates the fixed-point start offset, reflecting it and reversing playback when it crosses a ping-pong loop end.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hl.a(I)V",
       "originalName": "a",
       "to": "skipFrames",
       "evidence": "Advance the original PCM stream state without producing its normal output buffer,including raw loop/ramp position,MIDI timing/voices,scheduled listener or container traversal and effect-specific behavior. Preserve every game-specific empty/guard/global branch,original arithmetic and mutation ordering. Complete original-body SHA256 75ad460a528943be1cd5eaa711eb73d91347195450e11668e367541503d97a4a. Naming only. Complete original owning/supporting bodies,compiler-bound fields/calls,root constructor/wrapper and selected override families source-reviewed. Preserve all JVM argument widths and domains,operators/constants/diagnostic literals,int overflow,FP/cast order,shared aliases,partial mutations,allocation/call/exception ordering,visibility/modifiers and native/override bindings. No fields,parameters,locals,method bodies or intentional native/class-name-literal edits. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(IBI)V",
+      "originalName": "a",
+      "to": "applyInitialChannelProgram",
+      "evidence": "Source-purpose review: Stores the channel initial program and bank and applies the program to the current channel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(II)V",
+      "originalName": "a",
+      "to": "releaseUnheldPortamentoNotes",
+      "evidence": "Source-purpose review: Moves active notes into release when portamento is active and they have no held note entry.",
       "confidence": "reviewed"
     },
     {
@@ -5610,10 +5694,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hl.a(IIZ)V",
+      "originalName": "a",
+      "to": "setChannelGain",
+      "evidence": "Source-purpose review: Stores gain for the selected channel, or applies the gain to all 16 channels.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(ILih;BLja;Lsh;)Z",
+      "originalName": "a",
+      "to": "loadTrackInstruments",
+      "evidence": "Source-purpose review: Loads instrument patches and their required samples before the track starts.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(IZI)V",
+      "originalName": "a",
+      "to": "setInitialChannelProgram",
+      "evidence": "Source-purpose review: Sets the channel program that later playback resets will restore.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(IZLih;)V",
+      "originalName": "a",
+      "to": "startTrack",
+      "evidence": "Source-purpose review: Starts the supplied MIDI track with the requested looping flag and resets playback state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hl.a(Lcb;I)I",
       "originalName": "a",
       "to": "computeNotePan",
       "evidence": "Source-purpose review: Combines channel pan and note pan to produce the stereo pan value.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(Lih;ZZI)V",
+      "originalName": "a",
+      "to": "initializeTrackPlayback",
+      "evidence": "Source-purpose review: Clears previous playback, parses the MIDI data, primes each track and schedules the earliest event.",
       "confidence": "reviewed"
     },
     {
@@ -5628,6 +5747,20 @@
       "originalName": "a",
       "to": "clearMidiPlayback",
       "evidence": "Clear the original MIDI decoder,drop the retained queued/current MIDI data reference,and call the original voice/controller reset delegate with the supplied boolean. Preserve synchronized locking,all exact guard branches,recursive calls and mutation/exception order. Complete original-body SHA256 e29c3110fb5251d64865eb7a6209ac650d3de13e258146d8d3fb9f1fa7e6960b. Naming only. Entire original selected bodies and compiler-bound calls/fields were source-reviewed;support/owning PCM contracts and exact game-specific exceptional branches retained. Preserve all JVM widths/domains,original literals/operators,overflow,FP/casts,shared aliases,partial writes,allocation/call/exception order,visibility/modifiers,native and override bindings. No bodies,fields,parameters,locals or intentional native/class-name literals change. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(ZII)V",
+      "originalName": "a",
+      "to": "setChannelRetriggerRate",
+      "evidence": "Source-purpose review: Updates the channel controller value and its exponential phase increment used to restart voices.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(ZLth;)Z",
+      "originalName": "a",
+      "to": "readBooleanBit",
+      "evidence": "Source-purpose review: Reads one bit from the bit buffer and returns whether it is set.",
       "confidence": "reviewed"
     },
     {
@@ -5649,6 +5782,13 @@
       "originalName": "b",
       "to": "advanceMidiEvents",
       "evidence": "Consume events at the current MIDI track/time boundary,dispatch or handle track end,reset/loop/stop as implemented,and retain exact next-track/time writeback. Preserve queued-message paths,all captured-global and guard branches,integer/long time arithmetic and exception diagnostics. Complete original-body SHA256 61f3148bbe5f9f5139edef5694c69fdef25846245e32b97044645f27e502aa43. Naming only. Entire original selected bodies and compiler-bound calls/fields were source-reviewed;support/owning PCM contracts and exact game-specific exceptional branches retained. Preserve all JVM widths/domains,original literals/operators,overflow,FP/casts,shared aliases,partial writes,allocation/call/exception order,visibility/modifiers,native and override bindings. No bodies,fields,parameters,locals or intentional native/class-name literals change. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.b(II)V",
+      "originalName": "b",
+      "to": "setMidiTimeScale",
+      "evidence": "Source-purpose review: Sets the timing multiplier used to convert MIDI event ticks to audio frames.",
       "confidence": "reviewed"
     },
     {
@@ -5680,6 +5820,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hl.c(II)V",
+      "originalName": "c",
+      "to": "resetChannelRetriggerPhase",
+      "evidence": "Source-purpose review: Resets each voice phase when the retrigger controller is enabled on the channel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hl.c(III)V",
       "originalName": "c",
       "to": "onChannelPressure",
@@ -5694,10 +5841,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hl.c(Z)V",
+      "originalName": "c",
+      "to": "clearMidiSupportReferences",
+      "evidence": "Source-purpose review: Releases static text and arrays retained by the MIDI stream class.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hl.d()Llk;",
       "originalName": "d",
       "to": "firstChildStream",
       "evidence": "Begin enumeration of immediate child PCM streams using the original null/raw,linked-mixer,voice-deque or paired-stream contract. Preserve all mutable iterator cursors,guard/global exceptional paths,casts and exact null behavior. Complete original-body SHA256 28035b0993e0fce24e1623115e35631bc1e6322abf6a868cd049ebba91b76e59. Naming only. Complete original owning/supporting bodies,compiler-bound fields/calls,root constructor/wrapper and selected override families source-reviewed. Preserve all JVM argument widths and domains,operators/constants/diagnostic literals,int overflow,FP/cast order,shared aliases,partial mutations,allocation/call/exception ordering,visibility/modifiers and native/override bindings. No fields,parameters,locals,method bodies or intentional native/class-name-literal edits. Existing meaningful aliases remain unchanged;no whole-game runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.d(I)V",
+      "originalName": "d",
+      "to": "handleHighScoreResponse",
+      "evidence": "Source-purpose review: Routes a score acknowledgment or fills the high-score table from the response rows.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.d(II)V",
+      "originalName": "d",
+      "to": "releaseAllNotes",
+      "evidence": "Source-purpose review: Clears note ownership and starts release for active notes on the selected channel or all channels.",
       "confidence": "reviewed"
     },
     {
@@ -5708,10 +5876,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hl.e(II)V",
+      "originalName": "e",
+      "to": "stopAllSounds",
+      "evidence": "Source-purpose review: Fades out and unlinks active voices on the selected channel or on all channels.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.f(II)V",
+      "originalName": "f",
+      "to": "resendPendingGameRequests",
+      "evidence": "Source-purpose review: Walks the pending submission and query queues and writes their requests again.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hl.g(II)V",
       "originalName": "g",
       "to": "handleMidiMessage",
       "evidence": "Source-purpose review: Dispatches packed MIDI bytes to note, pressure, program, pitch-bend, and controller handlers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.h(II)V",
+      "originalName": "h",
+      "to": "resetChannelControllers",
+      "evidence": "Source-purpose review: Restores the default values for one or all channels and clears active controller modes.",
       "confidence": "reviewed"
     },
     {
@@ -7444,6 +7633,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mc.a(I)V",
+      "originalName": "a",
+      "to": "clearUnreadMessageText",
+      "evidence": "Source-purpose review: Releases the static prompt that reports unread messages.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mc.a(ILjava/applet/Applet;)V",
+      "originalName": "a",
+      "to": "checkAppletUsernameParameter",
+      "evidence": "Source-purpose review: Reads the applet username parameter and checks its base-37 encoding.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mc.a(ZI)V",
+      "originalName": "a",
+      "to": "setLoginIdentifierValidationResult",
+      "evidence": "Source-purpose review: Stores the validation result on the current login identifier.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mc.b(ZI)Lmb;",
       "originalName": "b",
       "to": "createAccountSuccessResult",
@@ -8242,10 +8452,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nh.a(CIB)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "repeatCharacter",
+      "evidence": "Source-purpose review: Builds a string by filling the specified number of character slots with the supplied character.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nh.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish each target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 c19cef8530261556a795211f499f97464f1715acd4299ac842a4f3b8429a1e7c.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nh.a(IIIZ)V",
+      "originalName": "a",
+      "to": "switchToGameMusicTrack",
+      "evidence": "Source-purpose review: Selects a loaded track, stores its index and passes the fade duration and time scale to the music controller.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nh.a(Ljava/lang/String;Lsh;ZLjava/lang/String;)Ljb;",
+      "originalName": "a",
+      "to": "loadIndexedSpriteByName",
+      "evidence": "Source-purpose review: Finds the named archive group and file and decodes their indexed sprite.",
       "confidence": "reviewed"
     },
     {
@@ -9033,10 +9264,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pk.a(B)V",
+      "originalName": "a",
+      "to": "ensureVertexBounds",
+      "evidence": "Source-purpose review: Computes the cached minimum and maximum coordinates across all mesh vertices when the cache is invalid.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pk.a(I)V",
+      "originalName": "a",
+      "to": "clearMeshSupportReferences",
+      "evidence": "Source-purpose review: Releases the static text and applet service reference held by the mesh class.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pk.a(IIBII)V",
+      "originalName": "a",
+      "to": "scaleVertices",
+      "evidence": "Source-purpose review: Scales each coordinate axis by its multiplier and the common denominator.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pk.a(IIIII)V",
       "originalName": "a",
       "to": "drawClippedDottedRectangle",
       "evidence": "Source-purpose review: Writes alternating white pixels along the clipped vertical and horizontal rectangle edges.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pk.a(IIZI)V",
+      "originalName": "a",
+      "to": "translateVertices",
+      "evidence": "Source-purpose review: Adds the three offsets to the vertex coordinates and invalidates the cached bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pk.a(Lab;I)Z",
+      "originalName": "a",
+      "to": "isPlatformFullscreenAvailable",
+      "evidence": "Source-purpose review: Checks fullscreen support through the supplied applet platform service.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pk.b(I)V",
+      "originalName": "b",
+      "to": "invalidateVertexBounds",
+      "evidence": "Source-purpose review: Marks the cached mesh bounds as invalid after a geometry change.",
       "confidence": "reviewed"
     },
     {
@@ -9548,6 +9821,34 @@
       "originalName": "c",
       "to": "correctedCurrentTimeMillis",
       "evidence": "Read System.currentTimeMillis,apply the original retained correction when the sampled clock goes backwards,update the retained sample and return the corrected time where the original guard permits. Preserve synchronization and every game-specific guard,sentinel,recursive call,arithmetic trap and update order. Complete original-body SHA256 4c46e1e5594158b8847a4ea9d2d60d993c43c77369bcce6f4e77a1eb1737a402. Naming only;preserve full original JVM parameter widths/domains,all operators/constants/diagnostic strings,integer overflow,FP/cast order,shared aliases,partial writes,allocation/call/exception order,and declared modifiers. No class,field,parameter,local,native or class-name-literal changes. Existing meaningful aliases remain unchanged except the one explicitly reviewed Wizard Run correction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rg.a(I)V",
+      "originalName": "a",
+      "to": "clearKeyboardInputHandler",
+      "evidence": "Source-purpose review: Clears the keyboard handler reference while holding its monitor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rg.a([Ldb;IBI)V",
+      "originalName": "a",
+      "to": "configurePopupFrame",
+      "evidence": "Source-purpose review: Stores the popup frame sprites, border dimensions and then updates its layout.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rg.b(I)V",
+      "originalName": "b",
+      "to": "drawStartupLogoMeshes",
+      "evidence": "Source-purpose review: Projects logo geometry, depth-sorts the meshes and draws them with directional lighting.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rg.c(I)V",
+      "originalName": "c",
+      "to": "clearLogoSupportReferences",
+      "evidence": "Source-purpose review: Releases the retained shared text and array references.",
       "confidence": "reviewed"
     },
     {
@@ -11049,6 +11350,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:uf.a(IIIBIIIIIIIIIIII)V",
+      "originalName": "a",
+      "to": "drawHalfBlendedRgbTriangle",
+      "evidence": "Source-purpose review: Orders the input vertices and forwards their positions and colors to the half-blended rasterizer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:uf.a(ILjava/lang/String;)Lsc;",
       "originalName": "a",
       "to": "getValidationStatus",
@@ -11133,6 +11441,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:uh.a(B)V",
+      "originalName": "a",
+      "to": "clearMusicSupportReferences",
+      "evidence": "Source-purpose review: Releases the retained music controller and static UI resources.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uh.a(BILih;I)V",
+      "originalName": "a",
+      "to": "switchTrack",
+      "evidence": "Source-purpose review: Starts a track transition with full channel gain and the supplied fade duration and playback timing.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:uh.a(I)V",
       "originalName": "a",
       "to": "skipFrames",
@@ -11165,6 +11487,20 @@
       "originalName": "a",
       "to": "attachSynthesizers",
       "evidence": "Source-purpose review: Assigns the two MIDI synthesizers and resets the crossfade position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uh.a(Lsh;IBI)Ldb;",
+      "originalName": "a",
+      "to": "loadFirstRgbSpriteById",
+      "evidence": "Source-purpose review: Decodes sprite data from the archive group and file and returns its first RGB sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uh.a(Lsj;BI)V",
+      "originalName": "a",
+      "to": "writeHighScoreTableRequest",
+      "evidence": "Source-purpose review: Writes the request kind, table identifier and requested dimensions to the outgoing packet buffer.",
       "confidence": "reviewed"
     },
     {
@@ -11812,6 +12148,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wa.a(I)V",
+      "originalName": "a",
+      "to": "closeArchiveAndCacheServices",
+      "evidence": "Source-purpose review: Closes the account service connection and the archive and local cache services.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wb.a(B)Z",
       "originalName": "a",
       "to": "pollNetwork",
@@ -12239,6 +12582,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wj.b(I)[I",
+      "originalName": "b",
+      "to": "newAchievementValueArray",
+      "evidence": "Source-purpose review: Creates an empty eight-slot buffer for achievement query results.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wj.c(I)V",
+      "originalName": "c",
+      "to": "resetAccountFlow",
+      "evidence": "Source-purpose review: Resets account dialog flags, its result code and both flow markers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wj.c(Z)V",
+      "originalName": "c",
+      "to": "clearMusicPatchSupportReferences",
+      "evidence": "Source-purpose review: Releases the retained audio mixer, cache file and support text references.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wk.a(ILl;Lhh;)V",
       "originalName": "a",
       "to": "widgetDropped",
@@ -12262,7 +12626,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-lexicominos-rules.mjs": "407068f51801d5f59706f9b1a51b92d3ce7dda65d765eac9640c3e370f3b044d",
-      "lexicominos-names.json": "cca7941c4c722e4f6b119ad2975fe73e1f7e1c4b6d9c4089a07f1719b0b71cea",
+      "lexicominos-names.json": "0765537b5b5bfd689264010e064962ec7e8ac3431b8621200408455430812af2",
       "reproduce-lexicominos.mjs": "e1c24466083fff6a218772ecf30ba63a0a8990b92c02a2782bc76177b5238062",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

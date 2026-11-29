@@ -984,6 +984,31 @@
       "wi",
       "SliderWidget",
       "Stores a slider range and positions and converts a pointer press into a position along its track."
+    ],
+    [
+      "ff",
+      "LitMeshRenderer",
+      "Computes vertex lighting and draws the projected mesh faces in their sorted order."
+    ],
+    [
+      "rg",
+      "StartupLogoRenderer",
+      "Transforms and depth-sorts the startup logo meshes before drawing them with the resulting lighting."
+    ],
+    [
+      "nh",
+      "GameMusicSelector",
+      "Selects the requested game track and switches to it using the requested timing and fade rate."
+    ],
+    [
+      "mc",
+      "PendingIntArrayQuery",
+      "Tracks the query kind and integer response buffer retained by a pending request."
+    ],
+    [
+      "wa",
+      "PendingGameSubmission",
+      "Stores the game submission values kept in the outgoing queue until the server acknowledges them."
     ]
   ],
   "methods": [
@@ -11150,6 +11175,335 @@
       "(IIBLle;IIIII[Ldb;[Ldb;)V",
       "requestClientLoadingOverlay",
       "Source-purpose review: Delegates to the client transition that marks the loading overlay as requested."
+    ],
+    [
+      "hl",
+      "a",
+      "(IBI)V",
+      "applyInitialChannelProgram",
+      "Source-purpose review: Stores the channel initial program and bank and applies the program to the current channel."
+    ],
+    [
+      "hl",
+      "a",
+      "(ZII)V",
+      "setChannelRetriggerRate",
+      "Source-purpose review: Updates the channel controller value and its exponential phase increment used to restart voices."
+    ],
+    [
+      "hl",
+      "b",
+      "(II)V",
+      "setMidiTimeScale",
+      "Source-purpose review: Sets the timing multiplier used to convert MIDI event ticks to audio frames."
+    ],
+    [
+      "hl",
+      "c",
+      "(Z)V",
+      "clearMidiSupportReferences",
+      "Source-purpose review: Releases static text and arrays retained by the MIDI stream class."
+    ],
+    [
+      "hl",
+      "a",
+      "(ZLth;)Z",
+      "readBooleanBit",
+      "Source-purpose review: Reads one bit from the bit buffer and returns whether it is set."
+    ],
+    [
+      "hl",
+      "e",
+      "(II)V",
+      "stopAllSounds",
+      "Source-purpose review: Fades out and unlinks active voices on the selected channel or on all channels."
+    ],
+    [
+      "hl",
+      "a",
+      "(ILih;BLja;Lsh;)Z",
+      "loadTrackInstruments",
+      "Source-purpose review: Loads instrument patches and their required samples before the track starts."
+    ],
+    [
+      "hl",
+      "a",
+      "(BLcb;Z)V",
+      "applySampleStartOffset",
+      "Source-purpose review: Calculates the fixed-point start offset, reflecting it and reversing playback when it crosses a ping-pong loop end."
+    ],
+    [
+      "hl",
+      "f",
+      "(II)V",
+      "resendPendingGameRequests",
+      "Source-purpose review: Walks the pending submission and query queues and writes their requests again."
+    ],
+    [
+      "hl",
+      "a",
+      "(IIZ)V",
+      "setChannelGain",
+      "Source-purpose review: Stores gain for the selected channel, or applies the gain to all 16 channels."
+    ],
+    [
+      "hl",
+      "a",
+      "(Lih;ZZI)V",
+      "initializeTrackPlayback",
+      "Source-purpose review: Clears previous playback, parses the MIDI data, primes each track and schedules the earliest event."
+    ],
+    [
+      "hl",
+      "d",
+      "(I)V",
+      "handleHighScoreResponse",
+      "Source-purpose review: Routes a score acknowledgment or fills the high-score table from the response rows."
+    ],
+    [
+      "hl",
+      "d",
+      "(II)V",
+      "releaseAllNotes",
+      "Source-purpose review: Clears note ownership and starts release for active notes on the selected channel or all channels."
+    ],
+    [
+      "hl",
+      "c",
+      "(II)V",
+      "resetChannelRetriggerPhase",
+      "Source-purpose review: Resets each voice phase when the retrigger controller is enabled on the channel."
+    ],
+    [
+      "hl",
+      "a",
+      "(II)V",
+      "releaseUnheldPortamentoNotes",
+      "Source-purpose review: Moves active notes into release when portamento is active and they have no held note entry."
+    ],
+    [
+      "hl",
+      "a",
+      "(IZLih;)V",
+      "startTrack",
+      "Source-purpose review: Starts the supplied MIDI track with the requested looping flag and resets playback state."
+    ],
+    [
+      "hl",
+      "h",
+      "(II)V",
+      "resetChannelControllers",
+      "Source-purpose review: Restores the default values for one or all channels and clears active controller modes."
+    ],
+    [
+      "hl",
+      "a",
+      "(IZI)V",
+      "setInitialChannelProgram",
+      "Source-purpose review: Sets the channel program that later playback resets will restore."
+    ],
+    [
+      "pk",
+      "a",
+      "(I)V",
+      "clearMeshSupportReferences",
+      "Source-purpose review: Releases the static text and applet service reference held by the mesh class."
+    ],
+    [
+      "pk",
+      "a",
+      "(B)V",
+      "ensureVertexBounds",
+      "Source-purpose review: Computes the cached minimum and maximum coordinates across all mesh vertices when the cache is invalid."
+    ],
+    [
+      "pk",
+      "b",
+      "(I)V",
+      "invalidateVertexBounds",
+      "Source-purpose review: Marks the cached mesh bounds as invalid after a geometry change."
+    ],
+    [
+      "pk",
+      "a",
+      "(Lab;I)Z",
+      "isPlatformFullscreenAvailable",
+      "Source-purpose review: Checks fullscreen support through the supplied applet platform service."
+    ],
+    [
+      "pk",
+      "a",
+      "(IIZI)V",
+      "translateVertices",
+      "Source-purpose review: Adds the three offsets to the vertex coordinates and invalidates the cached bounds."
+    ],
+    [
+      "pk",
+      "a",
+      "(IIBII)V",
+      "scaleVertices",
+      "Source-purpose review: Scales each coordinate axis by its multiplier and the common denominator."
+    ],
+    [
+      "uh",
+      "a",
+      "(BILih;I)V",
+      "switchTrack",
+      "Source-purpose review: Starts a track transition with full channel gain and the supplied fade duration and playback timing."
+    ],
+    [
+      "uh",
+      "a",
+      "(Lsj;BI)V",
+      "writeHighScoreTableRequest",
+      "Source-purpose review: Writes the request kind, table identifier and requested dimensions to the outgoing packet buffer."
+    ],
+    [
+      "uh",
+      "a",
+      "(B)V",
+      "clearMusicSupportReferences",
+      "Source-purpose review: Releases the retained music controller and static UI resources."
+    ],
+    [
+      "uh",
+      "a",
+      "(Lsh;IBI)Ldb;",
+      "loadFirstRgbSpriteById",
+      "Source-purpose review: Decodes sprite data from the archive group and file and returns its first RGB sprite."
+    ],
+    [
+      "ff",
+      "a",
+      "(IIIIIIBLpk;)V",
+      "drawLitMeshFaces",
+      "Source-purpose review: Collects depth-sorted faces, computes their vertex colors and passes them to the triangle renderer."
+    ],
+    [
+      "rg",
+      "a",
+      "([Ldb;IBI)V",
+      "configurePopupFrame",
+      "Source-purpose review: Stores the popup frame sprites, border dimensions and then updates its layout."
+    ],
+    [
+      "rg",
+      "a",
+      "(I)V",
+      "clearKeyboardInputHandler",
+      "Source-purpose review: Clears the keyboard handler reference while holding its monitor."
+    ],
+    [
+      "rg",
+      "c",
+      "(I)V",
+      "clearLogoSupportReferences",
+      "Source-purpose review: Releases the retained shared text and array references."
+    ],
+    [
+      "rg",
+      "b",
+      "(I)V",
+      "drawStartupLogoMeshes",
+      "Source-purpose review: Projects logo geometry, depth-sorts the meshes and draws them with directional lighting."
+    ],
+    [
+      "cb",
+      "b",
+      "(I)V",
+      "initializeLogoSpecularTable",
+      "Source-purpose review: Initializes the logo rendering state and fills the specular intensity table using a power curve."
+    ],
+    [
+      "cb",
+      "a",
+      "(B)V",
+      "resetTooltipState",
+      "Source-purpose review: Clears the active tooltip and resets its pointer state and counters."
+    ],
+    [
+      "cb",
+      "a",
+      "(BZII)Z",
+      "rankingEntryPrecedes",
+      "Source-purpose review: Compares leaderboard entries by the selected ranking criteria and breaks ties consistently."
+    ],
+    [
+      "nh",
+      "a",
+      "(IIIZ)V",
+      "switchToGameMusicTrack",
+      "Source-purpose review: Selects a loaded track, stores its index and passes the fade duration and time scale to the music controller."
+    ],
+    [
+      "nh",
+      "a",
+      "(Ljava/lang/String;Lsh;ZLjava/lang/String;)Ljb;",
+      "loadIndexedSpriteByName",
+      "Source-purpose review: Finds the named archive group and file and decodes their indexed sprite."
+    ],
+    [
+      "nh",
+      "a",
+      "(CIB)Ljava/lang/String;",
+      "repeatCharacter",
+      "Source-purpose review: Builds a string by filling the specified number of character slots with the supplied character."
+    ],
+    [
+      "mc",
+      "a",
+      "(ZI)V",
+      "setLoginIdentifierValidationResult",
+      "Source-purpose review: Stores the validation result on the current login identifier."
+    ],
+    [
+      "mc",
+      "a",
+      "(I)V",
+      "clearUnreadMessageText",
+      "Source-purpose review: Releases the static prompt that reports unread messages."
+    ],
+    [
+      "mc",
+      "a",
+      "(ILjava/applet/Applet;)V",
+      "checkAppletUsernameParameter",
+      "Source-purpose review: Reads the applet username parameter and checks its base-37 encoding."
+    ],
+    [
+      "wa",
+      "a",
+      "(I)V",
+      "closeArchiveAndCacheServices",
+      "Source-purpose review: Closes the account service connection and the archive and local cache services."
+    ],
+    [
+      "uf",
+      "a",
+      "(IIIBIIIIIIIIIIII)V",
+      "drawHalfBlendedRgbTriangle",
+      "Source-purpose review: Orders the input vertices and forwards their positions and colors to the half-blended rasterizer."
+    ],
+    [
+      "wj",
+      "c",
+      "(Z)V",
+      "clearMusicPatchSupportReferences",
+      "Source-purpose review: Releases the retained audio mixer, cache file and support text references."
+    ],
+    [
+      "wj",
+      "b",
+      "(I)[I",
+      "newAchievementValueArray",
+      "Source-purpose review: Creates an empty eight-slot buffer for achievement query results."
+    ],
+    [
+      "wj",
+      "c",
+      "(I)V",
+      "resetAccountFlow",
+      "Source-purpose review: Resets account dialog flags, its result code and both flow markers."
     ]
   ],
   "fields": [
