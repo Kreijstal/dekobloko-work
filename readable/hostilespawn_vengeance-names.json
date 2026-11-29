@@ -1114,6 +1114,41 @@
       "na",
       "WidgetTheme",
       "Supplies the default widget colors, fonts, drawing styles and tooltip rendering."
+    ],
+    [
+      "qa",
+      "TileLightingAndSpriteDecoding",
+      "Computes and draws terrain lighting and materializes RGB and ARGB sprites from the decoded sprite sheet."
+    ],
+    [
+      "sa",
+      "TileLightingAndMenuResources",
+      "Calculates tile brightness and holds resources for the main menu, text renderer and campaign prompts."
+    ],
+    [
+      "eh",
+      "RasterAndMixerState",
+      "Holds the game PCM mixer and shadow raster and supplies the tile gradient and raster restore operations."
+    ],
+    [
+      "pc",
+      "RoutefindingAndMeshBuckets",
+      "Updates the mission routefinding grid and queues projected mesh faces in depth buckets."
+    ],
+    [
+      "qj",
+      "EntityMovementAndScoreRequests",
+      "Updates the position and interaction state of a mission entity and reissues pending score submissions and lookups."
+    ],
+    [
+      "wl",
+      "MissionStatisticsAndMenuDefaults",
+      "Totals the mission kill counts and stores the default menu options and widget theme data."
+    ],
+    [
+      "ac",
+      "QuickChatPhraseArchive",
+      "Loads and caches phrase definitions from the local or alternate archive according to the phrase ID."
     ]
   ],
   "methods": [
@@ -12883,6 +12918,286 @@
       "(ILvh;IIILvh;)V",
       "configureSessionOptionFrames",
       "Source-purpose review: Stores the selected and normal option frames and the padding used for drawing the session option rows."
+    ],
+    [
+      "qa",
+      "a",
+      "(I)[Lbd;",
+      "buildDecodedColorSprites",
+      "Source-purpose review: Builds RGB sprites from the palette and ARGB sprites when the sheet also includes alpha bytes."
+    ],
+    [
+      "qa",
+      "a",
+      "(IIIIIII)V",
+      "drawTerrainLighting",
+      "Source-purpose review: Draws terrain light and shadow across visible tiles using uniform opacity or interpolated corner values."
+    ],
+    [
+      "qa",
+      "a",
+      "(ZBLjava/lang/String;)V",
+      "showLoginDialog",
+      "Source-purpose review: Constructs and opens the login dialog with the supplied text and mode."
+    ],
+    [
+      "qa",
+      "a",
+      "(Z)V",
+      "advanceStartupLogoTimer",
+      "Source-purpose review: Advances the counter read by the startup logo renderer."
+    ],
+    [
+      "qa",
+      "a",
+      "([IIZ)Z",
+      "isPackedBitClear",
+      "Source-purpose review: Checks whether the requested bit is clear in the packed integer array."
+    ],
+    [
+      "pc",
+      "a",
+      "(I)V",
+      "updateMissionRoutefinding",
+      "Source-purpose review: Updates the map routefinding state and uses the current player and entity locations."
+    ],
+    [
+      "pc",
+      "a",
+      "(IIZLpf;B)V",
+      "bucketProjectedMeshFaces",
+      "Source-purpose review: Sorts projected faces into depth buckets and builds the per-group offsets."
+    ],
+    [
+      "pc",
+      "a",
+      "(ZZZ)V",
+      "openAccountLoginForm",
+      "Source-purpose review: Delegates to the login form setup with the caller-supplied mode flags."
+    ],
+    [
+      "pc",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "matchesLocalDisplayName",
+      "Source-purpose review: Compares the normalized supplied name with the normalized local player name."
+    ],
+    [
+      "pc",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;ZJLjava/applet/Applet;)V",
+      "setBrowserCookie",
+      "Source-purpose review: Formats the cookie value and expiry and passes it to the browser bridge."
+    ],
+    [
+      "pc",
+      "b",
+      "(I)V",
+      "clearSharedAccountText",
+      "Source-purpose review: Releases the shared account identifier separator during cleanup."
+    ],
+    [
+      "qj",
+      "a",
+      "(BI)V",
+      "resendPendingHighscoreRequests",
+      "Source-purpose review: Walks the queued score submissions and highscore lookups and sends them again."
+    ],
+    [
+      "qj",
+      "a",
+      "(Lgb;Lgb;III)Lfn;",
+      "loadBinaryBitmapFont",
+      "Source-purpose review: Loads the sprite data and font metrics and constructs the bitmap font when the sprite data is ready."
+    ],
+    [
+      "qj",
+      "a",
+      "(Lvi;B)V",
+      "readPackedPlayerStatistics",
+      "Source-purpose review: Decodes the four packed statistics consumed by the ranking row builder."
+    ],
+    [
+      "qj",
+      "a",
+      "(IILoc;Loc;)V",
+      "updateMissionEntityMovement",
+      "Source-purpose review: Uses the entity and player positions and the current routefinding state to update the selected entity movement."
+    ],
+    [
+      "qj",
+      "a",
+      "(ILjava/lang/String;I)Lfe;",
+      "createProxySocketFactory",
+      "Source-purpose review: Instantiates the proxy-aware factory and sets its destination host and port."
+    ],
+    [
+      "bc",
+      "d",
+      "(I)Z",
+      "isStartupPastInitialLoading",
+      "Source-purpose review: Checks whether both the account and resource initialization stages have crossed their thresholds."
+    ],
+    [
+      "bc",
+      "a",
+      "(B)V",
+      "clearSharedMissionReferences",
+      "Source-purpose review: Clears the shared state and message fields."
+    ],
+    [
+      "bc",
+      "a",
+      "(Loj;IIIBII[ZDD[II)V",
+      "updateWorldAndCamera",
+      "Source-purpose review: Updates visible entities, routefinding, the camera and the local world state, then ticks the mission script."
+    ],
+    [
+      "bc",
+      "c",
+      "(I)V",
+      "initializeMissionPrompts",
+      "Source-purpose review: Sets up the contextual prompts for the current mission and campaign."
+    ],
+    [
+      "rd",
+      "a",
+      "(Z)V",
+      "drawGameplayFrame",
+      "Source-purpose review: Draws the gameplay scene including entities, terrain lighting, mission overlays and the HUD."
+    ],
+    [
+      "dd",
+      "g",
+      "(I)V",
+      "drawContextualGameplayPrompts",
+      "Source-purpose review: Draws the current contextual gameplay messages and invokes the mission prompt drawing hook."
+    ],
+    [
+      "dd",
+      "c",
+      "(Z)Lin;",
+      "createNanoFrameTimer",
+      "Source-purpose review: Constructs a frame timer using the nano-time implementation."
+    ],
+    [
+      "dd",
+      "b",
+      "(Z)V",
+      "clearSharedMenuResources",
+      "Source-purpose review: Clears the static menu tables and associated graphics references."
+    ],
+    [
+      "oj",
+      "a",
+      "(II)Z",
+      "canTakeDamageFrom",
+      "Source-purpose review: Checks whether this entity type and mission state allow damage from the supplied effect type."
+    ],
+    [
+      "oj",
+      "d",
+      "(B)Z",
+      "canTriggerProximityDoor",
+      "Source-purpose review: Identifies the entity types that can open an unlocked door by approaching it."
+    ],
+    [
+      "oj",
+      "e",
+      "(B)V",
+      "onEntityDestroyed",
+      "Source-purpose review: Applies the timed destruction state and awards the destruction achievement for the matching entity type."
+    ],
+    [
+      "oj",
+      "a",
+      "(Loj;Loc;IDIDZ)V",
+      "updateSpawnCluster",
+      "Source-purpose review: Updates the spawn object and replaces it with smaller spawn when it is destroyed."
+    ],
+    [
+      "p",
+      "c",
+      "(I)I",
+      "getSceneryRenderLayer",
+      "Source-purpose review: Selects the scenery drawing pass from the object type."
+    ],
+    [
+      "og",
+      "a",
+      "(BLoc;)V",
+      "initializeLinkedEntityGroup",
+      "Source-purpose review: Creates the lead entity and its linked entities at the supplied starting tile and registers them with the mission."
+    ],
+    [
+      "vj",
+      "a",
+      "(Ljava/lang/String;I)[B",
+      "loadNamedMessageData",
+      "Source-purpose review: Loads the requested login or idle message resource by its name."
+    ],
+    [
+      "wl",
+      "b",
+      "(I)I",
+      "getTotalAlienKills",
+      "Source-purpose review: Adds the kill counts for the six alien categories."
+    ],
+    [
+      "ee",
+      "a",
+      "(IIZ)I",
+      "sampleAdjacentTileLight",
+      "Source-purpose review: Reads the map light value and halves it for the selected type of tile overlay."
+    ],
+    [
+      "lg",
+      "a",
+      "(IIII)V",
+      "drawSceneryLayer",
+      "Source-purpose review: Draws on-screen scenery entities for the requested render layer at the camera offset."
+    ],
+    [
+      "ih",
+      "a",
+      "(Loc;BLoc;)I",
+      "manhattanDistance",
+      "Source-purpose review: Adds the absolute horizontal and vertical differences between the two grid positions."
+    ],
+    [
+      "ih",
+      "a",
+      "(II)V",
+      "drawAnimatedScenery",
+      "Source-purpose review: Draws the special scenery animation frames and overlays for the visible object list."
+    ],
+    [
+      "ac",
+      "a",
+      "(II)Lhj;",
+      "getPhrase",
+      "Source-purpose review: Returns the cached phrase or reads and decodes the definition from its archive."
+    ],
+    [
+      "ac",
+      "a",
+      "(IIBLgb;)Lbd;",
+      "loadFirstColorSprite",
+      "Source-purpose review: Loads the sprite record from the archive and returns the first decoded color sprite."
+    ],
+    [
+      "ac",
+      "a",
+      "(IDIIDI)V",
+      "collectNearbyPickups",
+      "Source-purpose review: Checks nearby items and applies the weapon, ammunition and mission pickup effects."
+    ],
+    [
+      "ac",
+      "a",
+      "(ZZILjava/lang/String;)V",
+      "openAccountLoginPanel",
+      "Source-purpose review: Resets the account UI and opens the login controller in the shared widget container."
     ]
   ],
   "fields": [
