@@ -819,6 +819,76 @@
       "qd",
       "MenuSelectionState",
       "Retains the selected row, keyboard code and pointer activation state for menus and tabs."
+    ],
+    [
+      "b",
+      "SpriteButtonRenderer",
+      "Paints button labels over three-piece artwork tinted for the current widget state."
+    ],
+    [
+      "bb",
+      "CheckboxRenderer",
+      "Paints a checkbox, its selected mark and the adjacent label."
+    ],
+    [
+      "de",
+      "RankingRowSorter",
+      "Reorders the ranking row indices by the selected score column and resolves small partitions using the row comparator."
+    ],
+    [
+      "df",
+      "SliderRenderer",
+      "Draws the slider track, tick marks and centered label."
+    ],
+    [
+      "dj",
+      "AccountUiStep",
+      "Provides a singleton marker used when selecting the account form text and flags."
+    ],
+    [
+      "dk",
+      "SpriteCollision",
+      "Checks the intersection of two sprite rectangles for overlapping nontransparent pixels."
+    ],
+    [
+      "e",
+      "TooltipState",
+      "Holds and queries tooltip timing alongside shared UI resources and game state."
+    ],
+    [
+      "ed",
+      "NineSliceRenderer",
+      "Draws the stored corner, edge and center pieces around a requested rectangle."
+    ],
+    [
+      "eg",
+      "RankingRequestState",
+      "Holds the queue used to match ranking requests and the labels for ranking display modes."
+    ],
+    [
+      "eh",
+      "HighscoreResponseHandler",
+      "Reads highscore replies, matches requests and exposes shared highscore overlay resources."
+    ],
+    [
+      "fa",
+      "DelayedInboundPacket",
+      "Stores a scheduled dispatch timestamp, inbound opcode and packet payload in a deque node."
+    ],
+    [
+      "fc",
+      "IndexedSpriteLoader",
+      "Decodes an archive sprite sheet and returns its first palette-indexed sprite."
+    ],
+    [
+      "fd",
+      "PrimaryContactEntry",
+      "Stores a contact name and its insertion index in the primary contact list."
+    ],
+    [
+      "th",
+      "LoginHandshakeStage",
+      "Represents stages compared by identity during login handshake processing."
     ]
   ],
   "methods": [
@@ -10369,6 +10439,314 @@
       "(B)V",
       "compactFaceDepthBuckets",
       "Source-purpose review: Copies the per-depth face lists into one contiguous sequence."
+    ],
+    [
+      "ac",
+      "b",
+      "(I)V",
+      "clearAppletStaticReferences",
+      "Source-purpose review: Releases the applet’s retained classes, widgets and platform references during shutdown."
+    ],
+    [
+      "ac",
+      "d",
+      "(B)[I",
+      "newProgressReplyValues",
+      "Source-purpose review: Allocates the eight value slots used when reading progress replies."
+    ],
+    [
+      "ac",
+      "b",
+      "(B)Z",
+      "isAdaptiveCanvasResizeAvailable",
+      "Source-purpose review: Checks the platform adapter for adaptive resize support."
+    ],
+    [
+      "ac",
+      "c",
+      "(I)V",
+      "recreateGameCanvas",
+      "Source-purpose review: Removes the previous AWT canvas and creates and positions a replacement in the current container."
+    ],
+    [
+      "b",
+      "a",
+      "(IIILpf;)[Lek;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Loads the archive group and file and builds its palette-indexed sprite frames."
+    ],
+    [
+      "b",
+      "a",
+      "(CB)Z",
+      "isAllowedAccountNameCharacter",
+      "Source-purpose review: Accepts ASCII letters, digits and the supported name separators and rejects control characters."
+    ],
+    [
+      "b",
+      "a",
+      "(Ljava/lang/String;BJLjava/lang/String;Ljava/applet/Applet;)V",
+      "writeBrowserCookie",
+      "Source-purpose review: Writes a browser cookie with the applet domain and the supplied lifetime."
+    ],
+    [
+      "b",
+      "a",
+      "(II)V",
+      "recordCollectedComponent",
+      "Source-purpose review: Records the last collected component type and increments the counters for tracked types."
+    ],
+    [
+      "bb",
+      "a",
+      "(IIIII[IIII)Lnf;",
+      "queueAndSendHighscoreSubmission",
+      "Source-purpose review: Creates a highscore submission, retains it in the pending queue and sends the packet."
+    ],
+    [
+      "de",
+      "a",
+      "(IIIIIZI)V",
+      "sortRankingRowRange",
+      "Source-purpose review: Partitions ranking row indices around the selected score and uses adjacent swaps for small partitions."
+    ],
+    [
+      "de",
+      "a",
+      "(Ljava/lang/String;I)Lbk;",
+      "createAccountNameValidationResult",
+      "Source-purpose review: Creates the pending validation result associated with an account name."
+    ],
+    [
+      "df",
+      "a",
+      "(I)V",
+      "clearSessionFlags",
+      "Source-purpose review: Resets the bitfield tested by the session flag helper."
+    ],
+    [
+      "df",
+      "a",
+      "(ILjava/lang/String;)V",
+      "setOptionalLoginText",
+      "Source-purpose review: Stores the optional text written when the login payload sets its corresponding flag."
+    ],
+    [
+      "df",
+      "c",
+      "(I)V",
+      "handleRankingListResponse",
+      "Source-purpose review: Matches the incoming response to a queued ranking request and decodes its score rows."
+    ],
+    [
+      "dj",
+      "a",
+      "(Lpf;B)Z",
+      "tryLoadAllArchiveGroups",
+      "Source-purpose review: Checks whether all of the supplied archive’s groups are available."
+    ],
+    [
+      "dk",
+      "a",
+      "(Lpb;IILpb;II)Z",
+      "hasNontransparentPixelOverlap",
+      "Source-purpose review: Checks overlapping sprite coordinates for a pair of nontransparent pixels."
+    ],
+    [
+      "e",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getVisibleTooltip",
+      "Source-purpose review: Returns the current tooltip only during its display window."
+    ],
+    [
+      "ed",
+      "a",
+      "(III[Lpb;II)V",
+      "drawNineSliceFrame",
+      "Source-purpose review: Draws the corner pieces and clips and tiles the edges and center to fit the frame size."
+    ],
+    [
+      "eg",
+      "a",
+      "(I)I",
+      "findFreeParticleSlot",
+      "Source-purpose review: Scans the particle array for the first vacant slot and returns minus one if it is full."
+    ],
+    [
+      "eh",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lpf;Lpf;B)Lbm;",
+      "loadBitmapFontByName",
+      "Source-purpose review: Resolves the glyph sheet’s named archive group and file and loads its metrics."
+    ],
+    [
+      "eh",
+      "a",
+      "(I)V",
+      "handleHighscoreResponsePacket",
+      "Source-purpose review: Decodes highscore replies and applies their rows to the matching request."
+    ],
+    [
+      "eh",
+      "a",
+      "(IB)I",
+      "signedBitLength",
+      "Source-purpose review: Counts the bits needed to represent a positive value or a sign-extended negative value."
+    ],
+    [
+      "fa",
+      "a",
+      "(I)Z",
+      "isLoginStartupAllowed",
+      "Source-purpose review: Provides the startup gate checked by the account and startup loops, which returns true on every normal path."
+    ],
+    [
+      "fa",
+      "a",
+      "(Z)V",
+      "clearPacketSupportReferences",
+      "Source-purpose review: Releases the retained static packet support references during teardown."
+    ],
+    [
+      "fa",
+      "d",
+      "(I)I",
+      "pollArchiveServices",
+      "Source-purpose review: Polls the registered sources and advances the archive connection when the network poll cannot finish."
+    ],
+    [
+      "fa",
+      "a",
+      "(II)V",
+      "resendQueuedRankingRequests",
+      "Source-purpose review: Walks the ranking request queue and writes each pending request again."
+    ],
+    [
+      "fc",
+      "a",
+      "(ILpf;IZ)Lek;",
+      "loadFirstIndexedSpriteById",
+      "Source-purpose review: Decodes the selected archived sheet and returns its first indexed frame."
+    ],
+    [
+      "fd",
+      "d",
+      "(B)Z",
+      "isSessionMenuActive",
+      "Source-purpose review: Reads the menu flag set when the session menu is configured and cleared when it is torn down."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIIIIIIIIIIII)V",
+      "drawUpperDistortionScanline",
+      "Source-purpose review: Samples and shades a displaced raster row above the effect center and clamps to the top edge."
+    ],
+    [
+      "qe",
+      "b",
+      "(IIIIIIIIIIIIII)V",
+      "drawLowerDistortionScanline",
+      "Source-purpose review: Samples and shades a displaced raster row below the effect center and clamps to the bottom edge."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIII)V",
+      "setOverlayFontMetrics",
+      "Source-purpose review: Stores the ascent and line height metrics used by the overlay layout."
+    ],
+    [
+      "qe",
+      "a",
+      "(B)Z",
+      "isSpecialPickup",
+      "Source-purpose review: Identifies the spawned type-16 collectible that uses a dedicated draw path."
+    ],
+    [
+      "rb",
+      "k",
+      "(I)V",
+      "updateStartupAndAccountUi",
+      "Source-purpose review: Advances the startup logo or account actions according to resource and UI readiness."
+    ],
+    [
+      "rb",
+      "g",
+      "(I)[Lek;",
+      "buildDecodedIndexedSpriteFrames",
+      "Source-purpose review: Constructs the indexed frames from shared dimensions, byte indices and palette."
+    ],
+    [
+      "rb",
+      "j",
+      "(B)V",
+      "handleOpenUrlPacket",
+      "Source-purpose review: Reads the URL packet flags and decoded text and opens it through the applet."
+    ],
+    [
+      "rb",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)Z",
+      "containsTextOrReverse",
+      "Source-purpose review: Checks whether the first string contains the supplied text in either direction."
+    ],
+    [
+      "rb",
+      "j",
+      "(I)Ljava/lang/String;",
+      "getPendingAccountIdentifier",
+      "Source-purpose review: Returns the identifier selected by the current login or name-validation stage."
+    ],
+    [
+      "tc",
+      "a",
+      "(Lkl;IZ)V",
+      "requeueProgressSubmission",
+      "Source-purpose review: Adds the retained progress submission back to the queue and writes its packet."
+    ],
+    [
+      "tc",
+      "a",
+      "(IB)I",
+      "recordArchiveConnectionFailure",
+      "Source-purpose review: Clears connection state, records the reply code and returns a failure status once the retry threshold is reached."
+    ],
+    [
+      "th",
+      "b",
+      "(I)Z",
+      "isAtOrPastLoginReply",
+      "Source-purpose review: Tests whether the handshake has reached the primary reply, the account details reply or the completed stage."
+    ],
+    [
+      "th",
+      "a",
+      "(ZZI)V",
+      "showLoginPanel",
+      "Source-purpose review: Opens the login form with the requested flags and the default optional text."
+    ],
+    [
+      "th",
+      "a",
+      "(Lbd;Lbd;II)V",
+      "configureOverlayFonts",
+      "Source-purpose review: Stores the overlay fonts and width and initializes their layout metrics."
+    ],
+    [
+      "th",
+      "a",
+      "(ILfk;I)V",
+      "writeAchievementUnlockPacket",
+      "Source-purpose review: Writes the achievement unlock fields to the ciphered packet and completes the checksum and length."
+    ],
+    [
+      "th",
+      "a",
+      "(B)V",
+      "buildStartupLogoGlowSprite",
+      "Source-purpose review: Renders the logo into an off-screen sprite and softens its silhouette with successive blur passes."
     ]
   ],
   "fields": [
