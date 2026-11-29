@@ -749,6 +749,31 @@
       "ce",
       "AccountConnectionPhase",
       "Identity-based markers distinguished by the login socket state machine and packet readiness checks."
+    ],
+    [
+      "kj",
+      "ScaledVectorShape",
+      "Base for decoded vector drawing commands with separate fill and outline modes and coordinates scaled by the raster dimensions."
+    ],
+    [
+      "ak",
+      "ScaledLine",
+      "Scales two endpoints and draws an outlined line in the configured color."
+    ],
+    [
+      "cp",
+      "ScaledCubicCurve",
+      "Scales four control points, then delegates to the cubic curve rasterizer."
+    ],
+    [
+      "ll",
+      "ScaledRectangle",
+      "Scales corner coordinates and draws a rectangle using the selected border and fill colors."
+    ],
+    [
+      "we",
+      "ScaledEllipse",
+      "Scales center and radius coordinates and draws a filled or bordered ellipse."
     ]
   ],
   "methods": [
@@ -10472,8 +10497,8 @@
       "bi",
       "a",
       "(Lfj;B)Lwe;",
-      "readScaledShape",
-      "Source-purpose review: Decodes four signed coordinates, two medium color values and an unsigned style value into the scaled shape record."
+      "readScaledEllipse",
+      "Source-purpose review: Reads the four scaled ellipse coordinates, fill and outline colors, and border width."
     ],
     [
       "bi",
@@ -10535,15 +10560,15 @@
       "eh",
       "a",
       "(B)Llm;",
-      "createCollisionShape",
-      "Source-purpose review: Defines how subclasses build a fresh collision shape for their current pose."
+      "createShadowCasterShape",
+      "Source-purpose review: Creates the shadow caster registered with the scene terrain masks."
     ],
     [
       "eh",
       "b",
       "(I)V",
-      "refreshCollisionShape",
-      "Source-purpose review: Creates the current collision shape and updates the shapes registered with the scene mesh batch when it has changed."
+      "refreshShadowCasterShape",
+      "Source-purpose review: Replaces the shape registered for terrain shadow projection when its geometry changes."
     ],
     [
       "eh",
@@ -10584,8 +10609,8 @@
       "tl",
       "a",
       "(B)Llm;",
-      "createCollisionShape",
-      "Source-purpose review: Creates a sphere centered on the object position with its radius derived from the model."
+      "createShadowCasterShape",
+      "Source-purpose review: Creates the spherical shadow caster for the placed object using the model radius."
     ],
     [
       "tl",
@@ -10717,8 +10742,8 @@
       "vg",
       "a",
       "(B)Llm;",
-      "createCollisionShape",
-      "Source-purpose review: Creates the player radius-30 spherical collision shape at the current pose."
+      "createShadowCasterShape",
+      "Source-purpose review: Creates the player spherical shadow caster with a fixed radius of thirty."
     ],
     [
       "ti",
@@ -11342,6 +11367,188 @@
       "([D[DI[DDD[DZ[DI)I",
       "computeContactForceResponse",
       "Source-purpose review: Classifies the contact and computes the linear and angular force response using the normal, tangential velocity and friction."
+    ],
+    [
+      "ak",
+      "a",
+      "(BII)V",
+      "drawFill",
+      "Source-purpose review: Implements the unused fill mode with its retained guard behavior."
+    ],
+    [
+      "cp",
+      "a",
+      "(BII)V",
+      "drawFill",
+      "Source-purpose review: Implements the unused fill mode with its retained guard behavior."
+    ],
+    [
+      "kj",
+      "a",
+      "(BII)V",
+      "drawFill",
+      "Source-purpose review: Provides the fill-only draw variant selected when the shape has a fill color and no outline color."
+    ],
+    [
+      "ll",
+      "a",
+      "(BII)V",
+      "drawFill",
+      "Source-purpose review: Scales the corners and draws a rectangle with only the fill color."
+    ],
+    [
+      "we",
+      "a",
+      "(BII)V",
+      "drawFill",
+      "Source-purpose review: Scales the center and radii and draws a filled ellipse."
+    ],
+    [
+      "ak",
+      "a",
+      "(IIB)V",
+      "drawOutline",
+      "Source-purpose review: Scales the endpoints and draws the line in the outline color."
+    ],
+    [
+      "cp",
+      "a",
+      "(IIB)V",
+      "drawOutline",
+      "Source-purpose review: Scales four control points and draws the curve in the outline color."
+    ],
+    [
+      "kj",
+      "a",
+      "(IIB)V",
+      "drawOutline",
+      "Source-purpose review: Provides the outline-only draw variant selected when the shape has no fill color."
+    ],
+    [
+      "ll",
+      "a",
+      "(IIB)V",
+      "drawOutline",
+      "Source-purpose review: Scales the corners and draws the rectangle border with the retained width and color."
+    ],
+    [
+      "we",
+      "a",
+      "(IIB)V",
+      "drawOutline",
+      "Source-purpose review: Retains the guard-only path when an ellipse is requested with only an outline color."
+    ],
+    [
+      "ak",
+      "a",
+      "(III)V",
+      "drawFillAndOutline",
+      "Source-purpose review: Retains the guard-only path when a line is requested with both fill and outline colors."
+    ],
+    [
+      "cp",
+      "a",
+      "(III)V",
+      "drawFillAndOutline",
+      "Source-purpose review: Retains the guard-only path when a curve is requested with both fill and outline colors."
+    ],
+    [
+      "kj",
+      "a",
+      "(III)V",
+      "drawFillAndOutline",
+      "Source-purpose review: Provides the draw variant selected when the shape has both fill and outline colors."
+    ],
+    [
+      "ll",
+      "a",
+      "(III)V",
+      "drawFillAndOutline",
+      "Source-purpose review: Scales the corners and draws the bordered filled rectangle."
+    ],
+    [
+      "we",
+      "a",
+      "(III)V",
+      "drawFillAndOutline",
+      "Source-purpose review: Scales the center and radii and passes the fill, border color and border width to the ellipse rasterizer."
+    ],
+    [
+      "ak",
+      "a",
+      "(IIIB)[Lt;",
+      "createSolidNineSlice",
+      "Source-purpose review: Builds a one-pixel-edge nine-slice with the three requested colors."
+    ],
+    [
+      "ak",
+      "c",
+      "(I)Z",
+      "advancePendingKeyCursor",
+      "Source-purpose review: Finds the next eligible pressed key, clears released key states and advances the shared cursor."
+    ],
+    [
+      "ak",
+      "b",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the retained fullscreen error text after the existing guard behavior."
+    ],
+    [
+      "cp",
+      "b",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears both retained UI strings and preserves the original guard path."
+    ],
+    [
+      "kj",
+      "a",
+      "(I)V",
+      "queueReflectionCheckReplies",
+      "Source-purpose review: Writes one opcode and a length-prefixed result for each ready reflection check."
+    ],
+    [
+      "kj",
+      "a",
+      "(IIIII[IIIIIIIIIIII)V",
+      "drawHalfAlphaShadedTriangle",
+      "Source-purpose review: Scan-converts the screen-space triangle, stepping three color channels and delegating the half-alpha spans."
+    ],
+    [
+      "fh",
+      "a",
+      "(IIIIIIIII[I)V",
+      "blendHalfAlphaRgbSpan",
+      "Source-purpose review: Blends each interpolated RGB sample equally with its destination pixel and advances all three channel values."
+    ],
+    [
+      "we",
+      "a",
+      "(IIIII)V",
+      "drawClippedVerticalLine",
+      "Source-purpose review: Checks X bounds, clamps the two endpoints against the Y clip, and draws a vertical line."
+    ],
+    [
+      "wo",
+      "a",
+      "(IIIIII)V",
+      "fillEllipse",
+      "Source-purpose review: Uses the circle routine for equal radii and dispatches the clipped or in-bounds ellipse rasterizer otherwise."
+    ],
+    [
+      "wd",
+      "a",
+      "(IIIIZIII)V",
+      "drawFilledEllipseWithBorder",
+      "Source-purpose review: Dispatches to the circle or ellipse rasterizer using the radii and clip bounds, passing through border width and both colors."
+    ],
+    [
+      "qh",
+      "a",
+      "(IIIIIIIIII)V",
+      "drawCubicCurve",
+      "Source-purpose review: Chooses the bounded or clipped raster path for the four control points."
     ]
   ],
   "fields": [

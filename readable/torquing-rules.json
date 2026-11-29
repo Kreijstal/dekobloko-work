@@ -374,6 +374,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ak",
+      "originalName": "ak",
+      "to": "ScaledLine",
+      "evidence": "Scales two endpoints and draws an outlined line in the configured color.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:an",
       "originalName": "an",
       "to": "DirectDrawFullscreenManager",
@@ -497,6 +504,13 @@
       "originalName": "co",
       "to": "DiskCacheWorker",
       "evidence": "Source-purpose review: Runnable disk-cache worker owns ordinary queue/thread/stop/count state,starts a platform-service thread task,and services opcode2 writes/opcode3 reads outside the queue monitor. Source bodies,queue/stop/thread/counter/pending-field links and all bound incoming method contexts/construction sites reviewed. Keep run ABI,constructor visibility,nonvolatile fields,queue and IO order,ignored write bool,completion-on-error paths,all primitive domains/guards/partial effects and diagnostic wrapping.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:cp",
+      "originalName": "cp",
+      "to": "ScaledCubicCurve",
+      "evidence": "Scales four control points, then delegates to the cubic curve rasterizer.",
       "confidence": "reviewed"
     },
     {
@@ -1046,6 +1060,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:kj",
+      "originalName": "kj",
+      "to": "ScaledVectorShape",
+      "evidence": "Base for decoded vector drawing commands with separate fill and outline modes and coordinates scaled by the raster dimensions.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:kk",
       "originalName": "kk",
       "to": "VolumeScaledPcmStream",
@@ -1120,6 +1141,13 @@
       "originalName": "lj",
       "to": "SecondaryNodeDeque",
       "evidence": "Iterable over DualLinkNode secondary links with a sentinel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ll",
+      "originalName": "ll",
+      "to": "ScaledRectangle",
+      "evidence": "Scales corner coordinates and draws a rectangle using the selected border and fill colors.",
       "confidence": "reviewed"
     },
     {
@@ -1722,6 +1750,13 @@
       "originalName": "vp",
       "to": "NameSuggestionsPanel",
       "evidence": "Holds the normalized suggested names and their buttons. It forwards a selected suggestion or a request for more suggestions to the form that owns the panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:we",
+      "originalName": "we",
+      "to": "ScaledEllipse",
+      "evidence": "Scales center and radius coordinates and draws a filled or bordered ellipse.",
       "confidence": "reviewed"
     },
     {
@@ -2509,6 +2544,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ak.a(BII)V",
+      "originalName": "a",
+      "to": "drawFill",
+      "evidence": "Source-purpose review: Implements the unused fill mode with its retained guard behavior.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ak.a(IIB)V",
+      "originalName": "a",
+      "to": "drawOutline",
+      "evidence": "Source-purpose review: Scales the endpoints and draws the line in the outline color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ak.a(III)V",
+      "originalName": "a",
+      "to": "drawFillAndOutline",
+      "evidence": "Source-purpose review: Retains the guard-only path when a line is requested with both fill and outline colors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ak.a(IIIB)[Lt;",
+      "originalName": "a",
+      "to": "createSolidNineSlice",
+      "evidence": "Source-purpose review: Builds a one-pixel-edge nine-slice with the three requested colors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ak.b(I)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the retained fullscreen error text after the existing guard behavior.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ak.c(I)Z",
+      "originalName": "c",
+      "to": "advancePendingKeyCursor",
+      "evidence": "Source-purpose review: Finds the next eligible pressed key, clears released key states and advances the shared cursor.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:al.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -2959,8 +3036,8 @@
     {
       "symbol": "M:bi.a(Lfj;B)Lwe;",
       "originalName": "a",
-      "to": "readScaledShape",
-      "evidence": "Source-purpose review: Decodes four signed coordinates, two medium color values and an unsigned style value into the scaled shape record.",
+      "to": "readScaledEllipse",
+      "evidence": "Source-purpose review: Reads the four scaled ellipse coordinates, fill and outline colors, and border width.",
       "confidence": "reviewed"
     },
     {
@@ -3384,10 +3461,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cp.a(BII)V",
+      "originalName": "a",
+      "to": "drawFill",
+      "evidence": "Source-purpose review: Implements the unused fill mode with its retained guard behavior.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cp.a(IIB)V",
+      "originalName": "a",
+      "to": "drawOutline",
+      "evidence": "Source-purpose review: Scales four control points and draws the curve in the outline color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cp.a(III)V",
+      "originalName": "a",
+      "to": "drawFillAndOutline",
+      "evidence": "Source-purpose review: Retains the guard-only path when a curve is requested with both fill and outline colors.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cp.a(IIIII[[D[I)I",
       "originalName": "a",
       "to": "pivotConstraintTableau",
       "evidence": "Source-purpose review: Scales the pivot row, eliminates its column from the other rows and returns the replaced basis index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cp.b(I)V",
+      "originalName": "b",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears both retained UI strings and preserves the original guard path.",
       "confidence": "reviewed"
     },
     {
@@ -3932,8 +4037,8 @@
     {
       "symbol": "M:eh.a(B)Llm;",
       "originalName": "a",
-      "to": "createCollisionShape",
-      "evidence": "Source-purpose review: Defines how subclasses build a fresh collision shape for their current pose.",
+      "to": "createShadowCasterShape",
+      "evidence": "Source-purpose review: Creates the shadow caster registered with the scene terrain masks.",
       "confidence": "reviewed"
     },
     {
@@ -3960,8 +4065,8 @@
     {
       "symbol": "M:eh.b(I)V",
       "originalName": "b",
-      "to": "refreshCollisionShape",
-      "evidence": "Source-purpose review: Creates the current collision shape and updates the shapes registered with the scene mesh batch when it has changed.",
+      "to": "refreshShadowCasterShape",
+      "evidence": "Source-purpose review: Replaces the shape registered for terrain shadow projection when its geometry changes.",
       "confidence": "reviewed"
     },
     {
@@ -4529,6 +4634,13 @@
       "originalName": "$cfr$lcmp",
       "to": "compareLongs",
       "evidence": "Complete private static declaration/body source reviewed and exactly checked against archived pinned source. Signed64-bit comparison returning-1/0/1 without subtracting operands; preserve full long range and argument order. Pure comparison with no allocation/state/side effects; preserve all operators, result constants, operand types and caller behavior. No replacement of the comparison implementation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fh.a(IIIIIIIII[I)V",
+      "originalName": "a",
+      "to": "blendHalfAlphaRgbSpan",
+      "evidence": "Source-purpose review: Blends each interpolated RGB sample equally with its destination pixel and advances all three channel values.",
       "confidence": "reviewed"
     },
     {
@@ -7087,6 +7199,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kj.a(BII)V",
+      "originalName": "a",
+      "to": "drawFill",
+      "evidence": "Source-purpose review: Provides the fill-only draw variant selected when the shape has a fill color and no outline color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kj.a(I)V",
+      "originalName": "a",
+      "to": "queueReflectionCheckReplies",
+      "evidence": "Source-purpose review: Writes one opcode and a length-prefixed result for each ready reflection check.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kj.a(IIB)V",
+      "originalName": "a",
+      "to": "drawOutline",
+      "evidence": "Source-purpose review: Provides the outline-only draw variant selected when the shape has no fill color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kj.a(III)V",
+      "originalName": "a",
+      "to": "drawFillAndOutline",
+      "evidence": "Source-purpose review: Provides the draw variant selected when the shape has both fill and outline colors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kj.a(IIIII[IIIIIIIIIIII)V",
+      "originalName": "a",
+      "to": "drawHalfAlphaShadedTriangle",
+      "evidence": "Source-purpose review: Scan-converts the screen-space triangle, stepping three color channels and delegating the half-alpha spans.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kk.a()I",
       "originalName": "a",
       "to": "getSchedulingCost",
@@ -7700,6 +7847,27 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ll.a(BII)V",
+      "originalName": "a",
+      "to": "drawFill",
+      "evidence": "Source-purpose review: Scales the corners and draws a rectangle with only the fill color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ll.a(IIB)V",
+      "originalName": "a",
+      "to": "drawOutline",
+      "evidence": "Source-purpose review: Scales the corners and draws the rectangle border with the retained width and color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ll.a(III)V",
+      "originalName": "a",
+      "to": "drawFillAndOutline",
+      "evidence": "Source-purpose review: Scales the corners and draws the bordered filled rectangle.",
       "confidence": "reviewed"
     },
     {
@@ -9908,6 +10076,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qh.a(IIIIIIIIII)V",
+      "originalName": "a",
+      "to": "drawCubicCurve",
+      "evidence": "Source-purpose review: Chooses the bounded or clipped raster path for the four control points.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qi.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -11506,8 +11681,8 @@
     {
       "symbol": "M:tl.a(B)Llm;",
       "originalName": "a",
-      "to": "createCollisionShape",
-      "evidence": "Source-purpose review: Creates a sphere centered on the object position with its radius derived from the model.",
+      "to": "createShadowCasterShape",
+      "evidence": "Source-purpose review: Creates the spherical shadow caster for the placed object using the model radius.",
       "confidence": "reviewed"
     },
     {
@@ -12353,8 +12528,8 @@
     {
       "symbol": "M:vg.a(B)Llm;",
       "originalName": "a",
-      "to": "createCollisionShape",
-      "evidence": "Source-purpose review: Creates the player radius-30 spherical collision shape at the current pose.",
+      "to": "createShadowCasterShape",
+      "evidence": "Source-purpose review: Creates the player spherical shadow caster with a fixed radius of thirty.",
       "confidence": "reviewed"
     },
     {
@@ -12715,10 +12890,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wd.a(IIIIZIII)V",
+      "originalName": "a",
+      "to": "drawFilledEllipseWithBorder",
+      "evidence": "Source-purpose review: Dispatches to the circle or ellipse rasterizer using the radii and clip bounds, passing through border width and both colors.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wd.b(I)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.a(BII)V",
+      "originalName": "a",
+      "to": "drawFill",
+      "evidence": "Source-purpose review: Scales the center and radii and draws a filled ellipse.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.a(IIB)V",
+      "originalName": "a",
+      "to": "drawOutline",
+      "evidence": "Source-purpose review: Retains the guard-only path when an ellipse is requested with only an outline color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.a(III)V",
+      "originalName": "a",
+      "to": "drawFillAndOutline",
+      "evidence": "Source-purpose review: Scales the center and radii and passes the fill, border color and border width to the ellipse rasterizer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:we.a(IIIII)V",
+      "originalName": "a",
+      "to": "drawClippedVerticalLine",
+      "evidence": "Source-purpose review: Checks X bounds, clamps the two endpoints against the Y clip, and draws a vertical line.",
       "confidence": "reviewed"
     },
     {
@@ -12824,6 +13034,13 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wo.a(IIIIII)V",
+      "originalName": "a",
+      "to": "fillEllipse",
+      "evidence": "Source-purpose review: Uses the circle routine for equal radii and dispatches the clipped or in-bounds ellipse rasterizer otherwise.",
       "confidence": "reviewed"
     },
     {
@@ -12990,7 +13207,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "93b9f0c821625f463850a853ff32c4c7cfced4ad77d23ec74725474a9f1a46f8",
+      "torquing-names.json": "b06da24816593e51da7479faf26193115d235dfb8d85367929010858c91d5ac9",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
