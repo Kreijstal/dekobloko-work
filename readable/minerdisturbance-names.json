@@ -1079,6 +1079,66 @@
       "ki",
       "AchievementQuery",
       "Holds the returned achievement bit table and marks the pending query complete when a response arrives."
+    ],
+    [
+      "sl",
+      "AchievementSubmission",
+      "Stores an achievement ID and the accompanying score and run state for submission."
+    ],
+    [
+      "cm",
+      "AchievementPopupEntry",
+      "Stores the achievement ID for a queued popup."
+    ],
+    [
+      "ce",
+      "MineAchievementMenu",
+      "Updates achievement selection from the visible icon grid and builds the mine menu pages."
+    ],
+    [
+      "af",
+      "SavedDataReadRequest",
+      "Holds a pending saved-data request with its result bytes and completion state."
+    ],
+    [
+      "dm",
+      "ArchiveLoadProgress",
+      "Checks archive requirements in order and records the current loading percentage and status text."
+    ],
+    [
+      "hj",
+      "ArchiveLoadRequirement",
+      "Carries the archive, group selector, and display text for one loading requirement."
+    ],
+    [
+      "fc",
+      "QuickChatPhrase",
+      "Decodes phrase segments and linked phrase IDs and can build a preview with placeholders."
+    ],
+    [
+      "hb",
+      "QuickChatPhraseRepository",
+      "Retrieves and caches phrase definitions from the local or global archive according to the phrase ID."
+    ],
+    [
+      "ie",
+      "MineDebrisParticles",
+      "Owns the mine debris list and spawns, updates, draws, and clears its particles."
+    ],
+    [
+      "dn",
+      "MineDebrisParticle",
+      "Updates one piece of debris under gravity and draws its boulder sprite with the current rotation."
+    ],
+    [
+      "ne",
+      "MarkerSlider",
+      "Maps pointer positions to numeric markers on a range and stores them for the slider renderer."
+    ],
+    [
+      "jn",
+      "RankingResponseHandler",
+      "Finds the ranking request for an incoming reply and reads and sorts its player rows."
     ]
   ],
   "methods": [
@@ -12729,6 +12789,335 @@
       "(B)Ljava/lang/String;",
       "formatUnlockedAchievementBits",
       "Source-purpose review: Formats the unlocked achievement bit table for the debug display."
+    ],
+    [
+      "ie",
+      "a",
+      "(IIZII)V",
+      "spawnDebrisBetweenPoints",
+      "Source-purpose review: Spawns five debris particles with jittered coordinates around the provided points."
+    ],
+    [
+      "ie",
+      "a",
+      "(I)V",
+      "updateDebrisParticles",
+      "Source-purpose review: Advances each particle and removes those that have left the view or hit solid ground."
+    ],
+    [
+      "ie",
+      "a",
+      "(B)V",
+      "drawDebrisParticles",
+      "Source-purpose review: Draws every particle in the active list."
+    ],
+    [
+      "ie",
+      "c",
+      "(I)V",
+      "clearDebrisParticles",
+      "Source-purpose review: Removes all debris particles from the list."
+    ],
+    [
+      "ie",
+      "b",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the shared option label."
+    ],
+    [
+      "dn",
+      "a",
+      "(B)Z",
+      "advanceAndCheckExpiry",
+      "Source-purpose review: Updates particle coordinates, spin, and falling speed and checks whether it should be removed."
+    ],
+    [
+      "dn",
+      "a",
+      "(I)V",
+      "drawRotatedDebris",
+      "Source-purpose review: Draws the boulder sprite at the particle position using the current rotation and camera offsets."
+    ],
+    [
+      "dn",
+      "a",
+      "(Lbj;B)V",
+      "loadFinalFrameArtwork",
+      "Source-purpose review: Loads the final intro frame and splits it into two renderable sprites."
+    ],
+    [
+      "dn",
+      "a",
+      "(Ljava/lang/CharSequence;Z)Ljava/lang/String;",
+      "formatBase37DisplayName",
+      "Source-purpose review: Normalizes the text by encoding it and then decoding the canonical display form."
+    ],
+    [
+      "ne",
+      "a",
+      "(B)I",
+      "getMarkerRangeMaximum",
+      "Source-purpose review: Returns the maximum value used by the slider to scale marker positions."
+    ],
+    [
+      "ne",
+      "m",
+      "(I)I",
+      "getMarkerCount",
+      "Source-purpose review: Returns the number of marker positions held in the slider."
+    ],
+    [
+      "ne",
+      "a",
+      "(IZ)I",
+      "getMarkerValue",
+      "Source-purpose review: Returns the indexed marker value after checking the index against the marker list."
+    ],
+    [
+      "ne",
+      "a",
+      "(I[CLsb;B)Z",
+      "matchesDelimiterAtBufferedPosition",
+      "Source-purpose review: Checks a candidate delimiter by looking ahead in the byte buffer and restoring its position."
+    ],
+    [
+      "ne",
+      "a",
+      "(I)V",
+      "clearMenuTextAndArtwork",
+      "Source-purpose review: Releases shared menu text, artwork, and font archive references."
+    ],
+    [
+      "af",
+      "a",
+      "(Lsb;Lta;I)I",
+      "readDelimitedField",
+      "Source-purpose review: Reads one field, handles quoted delimiters and doubled quotes, and appends the value to the result list."
+    ],
+    [
+      "fn",
+      "a",
+      "(II)Laf;",
+      "requestSavedData",
+      "Source-purpose review: Enqueues a pending saved-data read and sends the request."
+    ],
+    [
+      "dm",
+      "a",
+      "(Lhj;II)V",
+      "updateDisplayedLoadProgress",
+      "Source-purpose review: Computes total progress for the current archive requirement and updates its display text."
+    ],
+    [
+      "dm",
+      "a",
+      "(Z)Z",
+      "pollArchiveRequirements",
+      "Source-purpose review: Walks the archive requirements until one is still loading and returns whether all requirements are ready."
+    ],
+    [
+      "ce",
+      "a",
+      "(IZZZ)V",
+      "updateAchievementGridSelection",
+      "Source-purpose review: Computes the visible achievement icon positions and updates which icon the pointer selected."
+    ],
+    [
+      "ce",
+      "a",
+      "(I)V",
+      "initializeMineMenuPages",
+      "Source-purpose review: Builds the page layouts for the mine menus."
+    ],
+    [
+      "ce",
+      "a",
+      "(III)I",
+      "multiplyFixedPoint16",
+      "Source-purpose review: Multiplies two 16.16 fixed-point numbers using their integer and fractional parts."
+    ],
+    [
+      "qa",
+      "a",
+      "(IIIIBIII)Lsl;",
+      "submitMineAchievement",
+      "Source-purpose review: Creates an achievement submission, puts it on the pending queue, and sends it."
+    ],
+    [
+      "qd",
+      "a",
+      "(IBLsl;)V",
+      "queueAchievementSubmission",
+      "Source-purpose review: Adds the supplied achievement submission to the pending queue and sends it."
+    ],
+    [
+      "qd",
+      "a",
+      "(IB)V",
+      "resendPendingAchievementRequests",
+      "Source-purpose review: Resends the queued achievement submissions and queries after reconnecting."
+    ],
+    [
+      "ed",
+      "b",
+      "(I)V",
+      "flushDeferredAchievementSubmissions",
+      "Source-purpose review: Moves deferred achievement submissions into the active submission queue."
+    ],
+    [
+      "bi",
+      "a",
+      "([IZ)Ljava/lang/String;",
+      "formatHexWordArray",
+      "Source-purpose review: Formats the supplied integers as comma-separated hexadecimal words in brackets."
+    ],
+    [
+      "jn",
+      "a",
+      "(I)V",
+      "resetMineHintHistory",
+      "Source-purpose review: Resets the local hint history and saves an empty account hint history when present."
+    ],
+    [
+      "jn",
+      "a",
+      "(B)V",
+      "handleRankingResponse",
+      "Source-purpose review: Matches the reply to its ranking request, reads and sorts the score rows, and removes the request from the pending list."
+    ],
+    [
+      "si",
+      "a",
+      "(II)V",
+      "sortRankingRows",
+      "Source-purpose review: Sorts the ranked rows and their index array and applies the requested display limit."
+    ],
+    [
+      "jn",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;Lbj;)Lea;",
+      "loadNamedRgbSprite",
+      "Source-purpose review: Resolves the named sheet and loads its first RGB frame."
+    ],
+    [
+      "el",
+      "a",
+      "(IILbj;I)Lea;",
+      "loadFirstRgbSpriteById",
+      "Source-purpose review: Decodes the requested sprite sheet and builds its first RGB frame."
+    ],
+    [
+      "ti",
+      "a",
+      "(I)Lea;",
+      "buildFirstDecodedRgbSprite",
+      "Source-purpose review: Expands the first frame palette indices into RGB pixels and clears the decode buffers."
+    ],
+    [
+      "qc",
+      "c",
+      "(I)Lea;",
+      "buildFirstDecodedRgbOrArgbSprite",
+      "Source-purpose review: Expands the first frame palette indices and includes the alpha plane when present."
+    ],
+    [
+      "fc",
+      "a",
+      "(IBLsb;)V",
+      "decodePhraseField",
+      "Source-purpose review: Reads a phrase data field according to its opcode."
+    ],
+    [
+      "fc",
+      "f",
+      "(I)Ljava/lang/String;",
+      "getPhrasePreviewText",
+      "Source-purpose review: Joins the phrase segments with ellipses that stand in for dynamic text."
+    ],
+    [
+      "fc",
+      "a",
+      "(ILsb;)V",
+      "decodePhrase",
+      "Source-purpose review: Reads phrase fields until the end opcode."
+    ],
+    [
+      "fc",
+      "g",
+      "(I)V",
+      "markLinkedPhrasesGlobal",
+      "Source-purpose review: Sets the global archive flag on the linked phrase IDs."
+    ],
+    [
+      "hb",
+      "a",
+      "(II)Lfc;",
+      "getQuickChatPhrase",
+      "Source-purpose review: Returns the cached phrase definition or loads it from the appropriate archive before caching it."
+    ],
+    [
+      "fc",
+      "a",
+      "(IB)V",
+      "setGameMusicVolume",
+      "Source-purpose review: Stores and applies the current volume to both configured music streams."
+    ],
+    [
+      "l",
+      "a",
+      "(Ljava/lang/String;B)Ljf;",
+      "getOrCreateEmailAvailabilityQuery",
+      "Source-purpose review: Returns the pending query or replaces a completed query when the address has changed."
+    ],
+    [
+      "bi",
+      "a",
+      "(ZZLjava/lang/CharSequence;)Z",
+      "hasValidDisplayNameCharacters",
+      "Source-purpose review: Checks the display name text and confirms each character is permitted."
+    ],
+    [
+      "bi",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "containsNonAsciiAlphanumeric",
+      "Source-purpose review: Checks for a character outside the allowed ASCII letter and digit ranges."
+    ],
+    [
+      "ra",
+      "a",
+      "(BC)Z",
+      "isAsciiLetter",
+      "Source-purpose review: Tests the upper- and lowercase ASCII letter ranges."
+    ],
+    [
+      "ra",
+      "a",
+      "(IC)Z",
+      "isAccountNameSeparator",
+      "Source-purpose review: Recognizes spaces, nonbreaking spaces, underscores, and hyphens as separators."
+    ],
+    [
+      "ra",
+      "a",
+      "(BLjava/lang/CharSequence;)Z",
+      "isValidDisplayName",
+      "Source-purpose review: Delegates display name validation to the configured character and length checks."
+    ],
+    [
+      "kb",
+      "a",
+      "(IZC)Ljava/lang/String;",
+      "repeatCharacter",
+      "Source-purpose review: Returns a string containing the requested number of copies of the supplied character."
+    ],
+    [
+      "re",
+      "a",
+      "(Ljava/lang/String;I)Ljava/lang/String;",
+      "reverseString",
+      "Source-purpose review: Copies the string characters into reverse order."
     ]
   ],
   "fields": [
