@@ -1139,6 +1139,56 @@
       "jn",
       "RankingResponseHandler",
       "Finds the ranking request for an incoming reply and reads and sorts its player rows."
+    ],
+    [
+      "mc",
+      "MinerMarket",
+      "Tracks equipment purchases and the remaining starting gold and handles the Miner Market screen."
+    ],
+    [
+      "dj",
+      "SoftwareRasterProjection",
+      "Stores the software viewport, the scanline offsets, and fixed-point lookup tables for projection."
+    ],
+    [
+      "nk",
+      "RasterTargetSnapshot",
+      "Holds the current raster pixel buffer, dimensions, and clip for later restoration."
+    ],
+    [
+      "wi",
+      "TintedButtonRenderer",
+      "Draws a three-slice button using the tint for its current state and centers the label."
+    ],
+    [
+      "vi",
+      "WidgetTheme",
+      "Builds the common widget styles and draws tooltips and other themed elements."
+    ],
+    [
+      "pa",
+      "LoadingStatusDisplay",
+      "Sets the text and progress fraction displayed while game assets load."
+    ],
+    [
+      "ff",
+      "MineMenuRenderSupport",
+      "Draws the current mine menu page and the gameplay layer used during page transitions."
+    ],
+    [
+      "ol",
+      "MineStoryText",
+      "Stores the story text used by the menu story pages."
+    ],
+    [
+      "sc",
+      "BeveledFrameFactory",
+      "Builds shaded frame tiles, including corners, edges, and center fill."
+    ],
+    [
+      "bb",
+      "LoginDialogSupport",
+      "Opens the login dialog and provides framed tooltip and archive artwork helpers."
     ]
   ],
   "methods": [
@@ -13118,6 +13168,328 @@
       "(Ljava/lang/String;I)Ljava/lang/String;",
       "reverseString",
       "Source-purpose review: Copies the string characters into reverse order."
+    ],
+    [
+      "mc",
+      "a",
+      "(IBI)V",
+      "activateMarketSelection",
+      "Source-purpose review: Dispatches the active shop action, including equipment changes and starting the run."
+    ],
+    [
+      "mc",
+      "a",
+      "(ZBLjava/lang/String;IZZZI)V",
+      "drawOutlinedMarketLabel",
+      "Source-purpose review: Draws the outlined label with the color for its current selection or disabled state."
+    ],
+    [
+      "mc",
+      "a",
+      "(IZLjava/lang/String;IBZ)V",
+      "drawMarketActionLabel",
+      "Source-purpose review: Draws a market action label using the standard outlined style."
+    ],
+    [
+      "mc",
+      "a",
+      "(I)Z",
+      "hasIncompleteEquipmentSelection",
+      "Source-purpose review: Checks the sum of the selected equipment costs against the starting allowance for this mine and synchronizes the score multiplier."
+    ],
+    [
+      "mc",
+      "a",
+      "(IIII)V",
+      "updateMarketScreen",
+      "Source-purpose review: Processes input, updates selection, advances the market animation, and closes the screen when its exit is complete."
+    ],
+    [
+      "mc",
+      "b",
+      "(I)V",
+      "drawMarketScreen",
+      "Source-purpose review: Renders the market background, equipment display, costs, and actions."
+    ],
+    [
+      "mc",
+      "a",
+      "(ZB)V",
+      "initializeMarketPointerTracking",
+      "Source-purpose review: Records the starting pointer coordinates or uses a sentinel until the first update."
+    ],
+    [
+      "mc",
+      "c",
+      "(I)V",
+      "showMenuAfterConnectionChange",
+      "Source-purpose review: Updates the menu after a connection change and shows either the connection failure or the notice with unread-message text."
+    ],
+    [
+      "nk",
+      "a",
+      "(IIIIIII[I)V",
+      "captureRasterState",
+      "Source-purpose review: Stores the supplied pixel buffer, raster dimensions, and clip bounds."
+    ],
+    [
+      "ti",
+      "a",
+      "(B)V",
+      "pushRasterTarget",
+      "Source-purpose review: Saves the current pixel buffer, dimensions, and clip in a reusable raster snapshot."
+    ],
+    [
+      "ti",
+      "a",
+      "(BII)V",
+      "setNoticeCenter",
+      "Source-purpose review: Stores the coordinates used to center the client notice."
+    ],
+    [
+      "oc",
+      "f",
+      "(I)V",
+      "updateMineMenu",
+      "Source-purpose review: Advances page transitions and handles the current menu page and achievement selection."
+    ],
+    [
+      "oc",
+      "d",
+      "(I)Z",
+      "isClientNoticeVisible",
+      "Source-purpose review: Returns the visibility flag set when opening the client notice."
+    ],
+    [
+      "ff",
+      "a",
+      "(Z)V",
+      "drawActiveMineMenu",
+      "Source-purpose review: Draws the current menu page and includes the game behind the menu during transitions."
+    ],
+    [
+      "ml",
+      "b",
+      "(II)I",
+      "activateMenuOption",
+      "Source-purpose review: Dispatches the selected option to the game, settings, or submenu and returns the next page when applicable."
+    ],
+    [
+      "ml",
+      "e",
+      "(I)I",
+      "handleMenuPageInput",
+      "Source-purpose review: Processes keyboard and pointer navigation and returns the result of activating the selected option."
+    ],
+    [
+      "ml",
+      "c",
+      "(I)Z",
+      "allowsPageTransition",
+      "Source-purpose review: Reports that this menu page can be left when the menu controller begins a transition."
+    ],
+    [
+      "ml",
+      "a",
+      "(IIZI)V",
+      "drawMineStoryPage",
+      "Source-purpose review: Draws the selected story text with its surrounding panel and scrolled text layout."
+    ],
+    [
+      "ml",
+      "a",
+      "(IZBIZ)V",
+      "drawMenuOption",
+      "Source-purpose review: Draws the selected menu option with its label and state-specific button artwork."
+    ],
+    [
+      "ml",
+      "b",
+      "(IB)V",
+      "drawUnsavedResultsPanel",
+      "Source-purpose review: Draws the explanation for saving or discarding results while logged out."
+    ],
+    [
+      "ml",
+      "a",
+      "(II)V",
+      "drawNoHighscoresPanel",
+      "Source-purpose review: Draws the empty highscores heading and its explanatory text in a framed panel."
+    ],
+    [
+      "sc",
+      "a",
+      "(IIIIIIBII)[Lea;",
+      "createBeveledFrameSprites",
+      "Source-purpose review: Draws the bevel pixels into the nine frame sprites using the supplied colors."
+    ],
+    [
+      "r",
+      "a",
+      "(BIIII)[Lea;",
+      "createWidgetBeveledFrame",
+      "Source-purpose review: Builds the beveled frame sprites used by the default widget theme."
+    ],
+    [
+      "vi",
+      "a",
+      "(IIIIIII)V",
+      "fillWidgetRectangleAlpha",
+      "Source-purpose review: Delegates a widget rectangle fill with the supplied color and opacity."
+    ],
+    [
+      "vi",
+      "a",
+      "(ILwe;)V",
+      "initializeDefaultWidgetTheme",
+      "Source-purpose review: Builds the theme colors, fonts, default renderer, and state-specific frames."
+    ],
+    [
+      "vi",
+      "a",
+      "(IILjava/lang/String;B)V",
+      "drawTooltip",
+      "Source-purpose review: Dispatches to the single-line or wrapped tooltip renderer."
+    ],
+    [
+      "vi",
+      "a",
+      "(ILjava/lang/String;II)V",
+      "drawSingleLineTooltip",
+      "Source-purpose review: Measures the label, clamps the tooltip to the raster, and draws its frame and text."
+    ],
+    [
+      "vi",
+      "a",
+      "(IIILjava/lang/String;)V",
+      "drawWrappedTooltip",
+      "Source-purpose review: Wraps and draws tooltip text inside a box whose dimensions are based on the content."
+    ],
+    [
+      "vi",
+      "a",
+      "(IIIBII)V",
+      "drawWidgetLine",
+      "Source-purpose review: Delegates line drawing to the software raster for the supplied endpoints and color."
+    ],
+    [
+      "bb",
+      "a",
+      "(Ljava/lang/String;ILwe;II)V",
+      "drawPointerTooltip",
+      "Source-purpose review: Draws the tooltip beside the current pointer while keeping it inside the raster bounds."
+    ],
+    [
+      "bb",
+      "a",
+      "(Ljava/lang/String;Lbj;ILjava/lang/String;)Lea;",
+      "loadNamedRgbOrArgbSprite",
+      "Source-purpose review: Finds a sprite sheet by name and loads its first frame with alpha when present."
+    ],
+    [
+      "bb",
+      "a",
+      "(IZLjava/lang/String;Z)V",
+      "openLoginPanelDialog",
+      "Source-purpose review: Closes existing dialogs and opens the login panel with the supplied mode flags."
+    ],
+    [
+      "kd",
+      "b",
+      "(I)I",
+      "handleExpansionKeyboardInput",
+      "Source-purpose review: Handles the keyboard selection of expansion panel actions."
+    ],
+    [
+      "kd",
+      "a",
+      "(I)V",
+      "prepareExpansionTitleAndPriceArtwork",
+      "Source-purpose review: Generates the expansion heading and rotated price badge once the font is ready."
+    ],
+    [
+      "kd",
+      "b",
+      "(B)V",
+      "drawExpansionSlide",
+      "Source-purpose review: Draws the current slide, a loading message if needed, and the transition from the previous slide."
+    ],
+    [
+      "kd",
+      "a",
+      "(ILjava/lang/String;Lwe;B[IIII)V",
+      "drawVerticalGradientText",
+      "Source-purpose review: Draws text clipped to each row using the corresponding gradient color."
+    ],
+    [
+      "kd",
+      "a",
+      "(B)V",
+      "initializeLocalHintHistory",
+      "Source-purpose review: Creates the default local mine hint history."
+    ],
+    [
+      "kd",
+      "a",
+      "(BFLea;[ILwe;IILjava/lang/String;II)V",
+      "drawScaledGradientText",
+      "Source-purpose review: Renders gradient text to a temporary sprite and scales it onto the destination artwork."
+    ],
+    [
+      "kd",
+      "c",
+      "(I)V",
+      "clearExpansionArtworkAndText",
+      "Source-purpose review: Releases the shared expansion artwork, copy, and associated state."
+    ],
+    [
+      "kd",
+      "a",
+      "(ZI)I",
+      "updateExpansionSlidesAndInput",
+      "Source-purpose review: Advances the slide animation, handles arrow navigation, and processes the panel actions."
+    ],
+    [
+      "im",
+      "a",
+      "(Lbj;BLbj;)V",
+      "setExpansionPanelArchives",
+      "Source-purpose review: Stores the archive references used to load expansion artwork and fonts."
+    ],
+    [
+      "im",
+      "a",
+      "(I[B)V",
+      "decodeIndexedSpriteSheet",
+      "Source-purpose review: Reads the frame offsets, dimensions, palette, and pixel planes from the packed sprite sheet."
+    ],
+    [
+      "fe",
+      "a",
+      "(BCLjava/lang/CharSequence;)I",
+      "countCharacterOccurrences",
+      "Source-purpose review: Counts how many characters in the supplied text match the requested character."
+    ],
+    [
+      "h",
+      "a",
+      "(CZLjava/lang/String;)[Ljava/lang/String;",
+      "splitOnCharacter",
+      "Source-purpose review: Splits the input around the supplied delimiter."
+    ],
+    [
+      "h",
+      "a",
+      "(II[IIIIIII)V",
+      "rasterizeHalfBlendedFlatTriangle",
+      "Source-purpose review: Clips a flat-color triangle to the software viewport and draws each span with half blending."
+    ],
+    [
+      "oc",
+      "e",
+      "(I)V",
+      "clearEmailCredentialSharedReferences",
+      "Source-purpose review: Releases the shared display strings and decoded sprite metadata references."
     ]
   ],
   "fields": [
