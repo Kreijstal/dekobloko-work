@@ -1137,8 +1137,8 @@
     ],
     [
       "jn",
-      "RankingResponseHandler",
-      "Finds the ranking request for an incoming reply and reads and sorts its player rows."
+      "DelayedGamePacket",
+      "Stores an incoming packet payload, opcode, and scheduled dispatch time when delay is enabled."
     ],
     [
       "mc",
@@ -1304,6 +1304,71 @@
       "h",
       "ClientTextAndRasterSupport",
       "Contains the delimiter-based text splitter alongside retained software raster and client notice helpers."
+    ],
+    [
+      "wb",
+      "HighscoreSubmission",
+      "Stores a queued score submission with its sequence ID and score values."
+    ],
+    [
+      "hf",
+      "SavedDataWriteRequest",
+      "Stores a saved-data payload and the request ID used to match its acknowledgment."
+    ],
+    [
+      "mj",
+      "RankingQuery",
+      "Carries the ranking request ID and requested row limit used when receiving ranking data."
+    ],
+    [
+      "nh",
+      "PendingRankingQueries",
+      "Owns the queue that holds pending ranking queries until their replies arrive."
+    ],
+    [
+      "sn",
+      "OutgoingGamePacketState",
+      "Holds the outgoing game packet buffer and the current score queries."
+    ],
+    [
+      "tj",
+      "HighscoreSubmissionQueue",
+      "Creates and enqueues score submissions and passes them to the packet writer."
+    ],
+    [
+      "lj",
+      "DelimitedTextField",
+      "Stores the string for a parsed delimited data field."
+    ],
+    [
+      "of",
+      "HalfBlendTriangleRasterizer",
+      "Rasterizes color-interpolated triangles with half blending against the existing software pixels."
+    ],
+    [
+      "nj",
+      "MineMenuBackdrop",
+      "Captures and draws the gameplay backdrop behind mine menus and their transitions."
+    ],
+    [
+      "ef",
+      "GameCanvasState",
+      "Holds the game canvas and shared software-rendering state."
+    ],
+    [
+      "ul",
+      "HuffmanDecoder",
+      "Decodes compressed bytes through the packed Huffman tree."
+    ],
+    [
+      "kl",
+      "EncodedNameLoginSupport",
+      "Holds the login credential kind used for encoded account names."
+    ],
+    [
+      "df",
+      "MineMenuPageSwitch",
+      "Initializes the destination menu page and sets the current and previous page indices."
     ]
   ],
   "methods": [
@@ -14270,6 +14335,293 @@
       "(Lbj;Lbj;Lbj;ZLbj;)V",
       "loadMineMusicTracks",
       "Source-purpose review: Loads the named mine tracks and prepares their sound samples."
+    ],
+    [
+      "tj",
+      "a",
+      "(IIIBI[IIII)Lwb;",
+      "queueHighscoreSubmission",
+      "Source-purpose review: Constructs the score submission, adds it to the pending queue, and sends it."
+    ],
+    [
+      "ab",
+      "a",
+      "(IILwb;)V",
+      "writeHighscoreSubmissionPacket",
+      "Source-purpose review: Writes the queued score values and completes the packet length and checksum."
+    ],
+    [
+      "nb",
+      "a",
+      "(BI)V",
+      "resendHighscoreSubmissionsAndQueries",
+      "Source-purpose review: Resends both pending score submissions and score queries."
+    ],
+    [
+      "g",
+      "a",
+      "(BI)V",
+      "resendRankingQueries",
+      "Source-purpose review: Sends each pending ranking query again."
+    ],
+    [
+      "fg",
+      "a",
+      "(BLsl;I)V",
+      "writeAchievementSubmissionPacket",
+      "Source-purpose review: Serializes the queued achievement ID and run data into the outgoing buffer."
+    ],
+    [
+      "le",
+      "a",
+      "(I[BI)Lhf;",
+      "queueSavedDataWrite",
+      "Source-purpose review: Queues a saved-data write request and passes it to the writer."
+    ],
+    [
+      "ag",
+      "a",
+      "(Lhf;II)V",
+      "writeSavedDataPacket",
+      "Source-purpose review: Writes the saved-data payload and adds its packet checksum and length."
+    ],
+    [
+      "h",
+      "b",
+      "(I)V",
+      "handleSavedDataReply",
+      "Source-purpose review: Verifies the returned saved bytes or removes the acknowledged write request."
+    ],
+    [
+      "le",
+      "a",
+      "(ILsb;III)V",
+      "writeConnectionPreamble",
+      "Source-purpose review: Writes the fixed preamble and the supplied connection values."
+    ],
+    [
+      "ta",
+      "a",
+      "(II)Z",
+      "readIncomingBytes",
+      "Source-purpose review: Reads the requested number of bytes into the incoming packet buffer when they are available."
+    ],
+    [
+      "sn",
+      "a",
+      "(B)Z",
+      "isMasterArchiveIndexReady",
+      "Source-purpose review: Polls the master archive index and returns whether it is available."
+    ],
+    [
+      "sn",
+      "a",
+      "([BLld;II)[B",
+      "readPackedByteArray",
+      "Source-purpose review: Reads a bit-packed byte array and reuses the provided buffer when it fits."
+    ],
+    [
+      "gd",
+      "a",
+      "(Lld;II[S)[S",
+      "readPackedShortArray",
+      "Source-purpose review: Reads the initial short and the packed values into a short array."
+    ],
+    [
+      "qm",
+      "a",
+      "(IIIZII)V",
+      "appendRankingRow",
+      "Source-purpose review: Adds the current ranking statistics to the row arrays and records their sort values."
+    ],
+    [
+      "ig",
+      "a",
+      "(I)Z",
+      "hasNewAchievementFlags",
+      "Source-purpose review: Checks whether any achievement flag has been set for the current run."
+    ],
+    [
+      "mh",
+      "a",
+      "([II)Z",
+      "hasNonzeroAchievementWord",
+      "Source-purpose review: Returns whether any of the eight achievement words is nonzero."
+    ],
+    [
+      "fa",
+      "b",
+      "(I)V",
+      "clearNewAchievementFlags",
+      "Source-purpose review: Zeros every word of the current-run achievement flags."
+    ],
+    [
+      "mh",
+      "b",
+      "(I)V",
+      "applyQueuedKeyboardChanges",
+      "Source-purpose review: Applies queued key changes and publishes the keyboard state for the next client tick."
+    ],
+    [
+      "mm",
+      "b",
+      "(B)Z",
+      "pollKeyboardEvent",
+      "Source-purpose review: Takes the next key event from the shared keyboard queue."
+    ],
+    [
+      "df",
+      "a",
+      "(III)V",
+      "switchMineMenuPage",
+      "Source-purpose review: Initializes the destination page and sets the current, requested, and previous indices."
+    ],
+    [
+      "fm",
+      "f",
+      "(B)V",
+      "returnToMineMenu",
+      "Source-purpose review: Resets the menu transition flags and returns to the menu display."
+    ],
+    [
+      "kf",
+      "a",
+      "(LMinerDisturbance;I)V",
+      "initializeMainMenu",
+      "Source-purpose review: Creates the default mine menus and records the owning game instance and initial page."
+    ],
+    [
+      "nj",
+      "a",
+      "(Z)V",
+      "drawMineMenuBackdrop",
+      "Source-purpose review: Captures the gameplay image as needed and draws it behind the menu with the transition opacity."
+    ],
+    [
+      "nj",
+      "a",
+      "(IIIIII[IIII)V",
+      "blendHalfRgbGradientSpan",
+      "Source-purpose review: Blends a color-interpolated horizontal span at half opacity into the destination pixels."
+    ],
+    [
+      "of",
+      "a",
+      "(IIIIIIIIIII[IIIIII)V",
+      "rasterizeHalfBlendedRgbTriangle",
+      "Source-purpose review: Clips and rasterizes a color-interpolated triangle using half-blended spans."
+    ],
+    [
+      "pd",
+      "a",
+      "(IIIIIIIIIBIIIIII)V",
+      "drawHalfBlendedRgbTriangle",
+      "Source-purpose review: Orders the triangle vertices and passes them to the half-blended rasterizer."
+    ],
+    [
+      "cn",
+      "a",
+      "(IIIIIIII)V",
+      "drawHalfBlendedFlatTriangle",
+      "Source-purpose review: Orders the triangle vertices by their vertical coordinates and passes them to the flat-color rasterizer."
+    ],
+    [
+      "ef",
+      "a",
+      "(I)V",
+      "clearFacePriorityCounts",
+      "Source-purpose review: Zeros the per-priority face counters before bucketing."
+    ],
+    [
+      "lj",
+      "a",
+      "(Lld;B)Lpb;",
+      "decodePackedMesh",
+      "Source-purpose review: Decodes vertex and face arrays into a software mesh."
+    ],
+    [
+      "hj",
+      "a",
+      "(Lbj;I)V",
+      "loadStartupLogoMeshesAndMaterials",
+      "Source-purpose review: Reads the logo mesh archive, decodes materials and meshes, and prepares their bounds."
+    ],
+    [
+      "oj",
+      "o",
+      "(I)V",
+      "drawStartupLogoMeshes",
+      "Source-purpose review: Computes logo transforms, projects the meshes, and draws the lit faces."
+    ],
+    [
+      "ii",
+      "a",
+      "(I)V",
+      "prepareStartupLogoGlow",
+      "Source-purpose review: Renders the startup logo into a sprite and prepares its softened glow."
+    ],
+    [
+      "pd",
+      "a",
+      "(III)V",
+      "drawStartupLogoAnimation",
+      "Source-purpose review: Renders the logo scene and applies the intro fade."
+    ],
+    [
+      "ln",
+      "c",
+      "(II)V",
+      "drawOpaque",
+      "Source-purpose review: Clips an indexed sprite and copies the entire covered rectangle."
+    ],
+    [
+      "ln",
+      "b",
+      "(II)V",
+      "drawWithIndexedSkipRuns",
+      "Source-purpose review: Clips the sprite and draws its indexed pixels with the skip-run blitter."
+    ],
+    [
+      "ul",
+      "a",
+      "(III[B[BI)I",
+      "decodeHuffmanBytes",
+      "Source-purpose review: Traverses the packed tree for each input bit and writes the decoded bytes."
+    ],
+    [
+      "pm",
+      "a",
+      "(IIII[Lea;)V",
+      "drawHorizontalThreeSlice",
+      "Source-purpose review: Draws the end sprites and repeats the middle sprite across a clipped strip."
+    ],
+    [
+      "hj",
+      "a",
+      "(B)Ljava/lang/String;",
+      "formatInboundPacketDebug",
+      "Source-purpose review: Formats the recent packet IDs and incoming bytes for client error reports."
+    ],
+    [
+      "di",
+      "a",
+      "(Ljava/lang/Throwable;ILjava/lang/String;)V",
+      "reportClientError",
+      "Source-purpose review: Formats the client error and reports it through the configured applet endpoint."
+    ],
+    [
+      "le",
+      "a",
+      "(BI)V",
+      "notifyBrowserResizeState",
+      "Source-purpose review: Passes the current resizing state to the applet callback."
+    ],
+    [
+      "ob",
+      "a",
+      "(ZBZZZ)V",
+      "configureGamePacketHandlers",
+      "Source-purpose review: Configures the active set of game packet handlers according to the supplied options."
     ]
   ],
   "fields": [
