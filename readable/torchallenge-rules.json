@@ -479,6 +479,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:be",
+      "originalName": "be",
+      "to": "MenuAndAccountSupport",
+      "evidence": "Updates the selected menu, renders the player energy meter and collects account form state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:bg",
       "originalName": "bg",
       "to": "LabeledWidgetContainer",
@@ -931,6 +938,13 @@
       "originalName": "ic",
       "to": "SingleChildWidgetContainer",
       "evidence": "Container that holds one widget and delegates drawing, layout, pointer input and focus to that child.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:id",
+      "originalName": "id",
+      "to": "ClientTimingAndPacketState",
+      "evidence": "Keeps the incoming packet buffer and provides the client frame timing reset.",
       "confidence": "reviewed"
     },
     {
@@ -1466,6 +1480,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:qk",
+      "originalName": "qk",
+      "to": "ContactEntry",
+      "evidence": "Stores the contact properties used by the contact list and its name index.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ql",
       "originalName": "ql",
       "to": "AchievementStateRequest",
@@ -1669,6 +1690,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:te",
+      "originalName": "te",
+      "to": "KeyboardAndLoginSupport",
+      "evidence": "Applies pending keyboard changes and forwards login results to the active panel.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:tf",
       "originalName": "tf",
       "to": "ArchiveIndex",
@@ -1813,6 +1841,20 @@
       "originalName": "vg",
       "to": "TriangleMesh",
       "evidence": "Stores vertices, triangle data and lazy bounds for the software-rendered logo mesh.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:vh",
+      "originalName": "vh",
+      "to": "EmailAvailabilityResult",
+      "evidence": "Holds the submitted address, the completion flag and the availability result used by the account form.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:vj",
+      "originalName": "vj",
+      "to": "CommonInterfaceAssets",
+      "evidence": "Loads shared validation, menu and frame artwork into the applet UI.",
       "confidence": "reviewed"
     },
     {
@@ -2593,6 +2635,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ag.a(I)V",
+      "originalName": "a",
+      "to": "drawMenuBorder",
+      "evidence": "Source-purpose review: Places the menu’s border sprites around the edge of the game raster.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ah.a(B)Z",
+      "originalName": "a",
+      "to": "isEmailAvailabilityPending",
+      "evidence": "Source-purpose review: Reports whether the current email lookup lacks a completed reply.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ah.a(BI)V",
       "originalName": "a",
       "to": "resendPendingLevelProgressPackets",
@@ -2859,10 +2915,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bc.a(BLjava/lang/String;Ljava/lang/String;)Z",
+      "originalName": "a",
+      "to": "containsNameOrReverseWithoutUnderscores",
+      "evidence": "Source-purpose review: Removes underscores from the name and checks for the supplied text or its reversal.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bc.a(I)I",
       "originalName": "a",
       "to": "getFontLineHeight",
       "evidence": "Source-purpose review: Returns the sum of the bitmap font’s vertical metrics.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bc.a(IC)Z",
+      "originalName": "a",
+      "to": "isDisplayNameCharacter",
+      "evidence": "Source-purpose review: Allows ASCII letters and digits and the permitted name separators.",
       "confidence": "reviewed"
     },
     {
@@ -3034,6 +3104,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:be.a(IBZ)V",
+      "originalName": "a",
+      "to": "selectGameMenu",
+      "evidence": "Source-purpose review: Stores the selected menu slot, resets its transition and updates the corresponding menu.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:be.a(II)Lql;",
       "originalName": "a",
       "to": "requestAchievementState",
@@ -3048,10 +3125,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:be.a(Z)Lqa;",
+      "originalName": "a",
+      "to": "getLoginIdentifierState",
+      "evidence": "Source-purpose review: Wraps the current login identifier and whether its check is pending.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:be.a(ZB)V",
       "originalName": "a",
       "to": "applyEmailAvailabilityReply",
       "evidence": "Source-purpose review: Passes the availability response to the current email validator.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:be.a(ZIIIIIII)I",
+      "originalName": "a",
+      "to": "drawPlayerEnergyMeter",
+      "evidence": "Source-purpose review: Draws the selected character’s drained or refilling energy meter and returns its animation phase.",
       "confidence": "reviewed"
     },
     {
@@ -3073,6 +3164,13 @@
       "originalName": "a",
       "to": "findSubmittedHighscoreRow",
       "evidence": "Source-purpose review: Locates the row that corresponds to a previous score submission.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bg.a(Lkb;IIILjava/awt/Component;Luj;IZ)V",
+      "originalName": "a",
+      "to": "initializeClientAudioOutputs",
+      "evidence": "Source-purpose review: Configures both audio outputs and connects the PCM mixer during client initialization.",
       "confidence": "reviewed"
     },
     {
@@ -3129,6 +3227,20 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bk.a(IC)Z",
+      "originalName": "a",
+      "to": "isAsciiLetter",
+      "evidence": "Source-purpose review: Accepts uppercase and lowercase ASCII letter ranges.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bk.a(Ljava/lang/CharSequence;ZB)Z",
+      "originalName": "a",
+      "to": "hasValidAccountNameStructure",
+      "evidence": "Source-purpose review: Checks the candidate’s length, normalization and permitted separator placement.",
       "confidence": "reviewed"
     },
     {
@@ -3783,6 +3895,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:df.a(IZLjava/lang/CharSequence;)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getDisplayNameValidationError",
+      "evidence": "Source-purpose review: Checks name structure and returns the error for an unsupported character when needed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:df.a(IZLjava/lang/String;)V",
       "originalName": "a",
       "to": "setHotspotTooltip",
@@ -3801,6 +3920,13 @@
       "originalName": "a",
       "to": "updatePointer",
       "evidence": "Source-purpose review: Hit-tests the current pointer position and updates the hover state, notifying the registered listener when it changes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.a(Ljava/lang/CharSequence;IZ)Z",
+      "originalName": "a",
+      "to": "isValidDisplayName",
+      "evidence": "Source-purpose review: Checks structure and walks the name to validate each character.",
       "confidence": "reviewed"
     },
     {
@@ -3829,6 +3955,13 @@
       "originalName": "b",
       "to": "getTooltipText",
       "evidence": "Source-purpose review: Returns the widget’s current tooltip or validation hint, including a hovered link’s tooltip in the rich-text implementation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:df.c(B)I",
+      "originalName": "c",
+      "to": "pollArchiveConnection",
+      "evidence": "Source-purpose review: Advances the archive socket handshake and reports readiness or the connection failure status.",
       "confidence": "reviewed"
     },
     {
@@ -5099,6 +5232,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fc.d(I)Z",
+      "originalName": "d",
+      "to": "isLoginIdentifierValidationPending",
+      "evidence": "Source-purpose review: Checks whether the login identifier is in its validation phase.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fd.a(BLda;J)V",
       "originalName": "a",
       "to": "put",
@@ -5106,10 +5246,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fd.a(BLka;)V",
+      "originalName": "a",
+      "to": "padSpriteToFourPixelAlignment",
+      "evidence": "Source-purpose review: Pads the sprite and adjusts its offsets to meet the four-pixel alignment requirement.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fd.a(I)V",
+      "originalName": "a",
+      "to": "showGuestPlayConfirmation",
+      "evidence": "Source-purpose review: Replaces the current panel with the guest-play confirmation form.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fd.a(IJ)Lda;",
       "originalName": "a",
       "to": "get",
       "evidence": "Read masked bucket first. Int<=72 calls original static helper(nullQk,-124,nullQk) before lookup-cursor assignment. Then both domains scan next links by key equality,advance after first match and clear on exhaustion. Preserve helper/global reads,duplicates and partial effects. Complete selected instance body,owning constructor and relevant link/cursor context reviewed. Preserve exact original argument widths/domains,guards,overflow,partial reads/writes,aliases,call/allocation/exception order and modifier/override relationships. Identifier-only change;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fd.a(Lqk;ILqk;)Z",
+      "originalName": "a",
+      "to": "contactSortsAfter",
+      "evidence": "Source-purpose review: Compares the sort positions of two contacts while accounting for contact state.",
       "confidence": "reviewed"
     },
     {
@@ -5890,6 +6051,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hc.a(IIIIIIII)V",
+      "originalName": "a",
+      "to": "playPositionalSoundEffect",
+      "evidence": "Source-purpose review: Selects the sound and plays it when the volume at the listener’s position is positive.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hc.d(B)V",
       "originalName": "d",
       "to": "readHighscoreResponse",
@@ -6037,6 +6205,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hl.a(B)V",
+      "originalName": "a",
+      "to": "initializeFixedPointReciprocals",
+      "evidence": "Source-purpose review: Fills the lookup table with scaled reciprocals for divisors from 1 to 1024.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hl.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -6044,10 +6219,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hl.a(II[Ljava/lang/String;Ljava/lang/String;)V",
+      "originalName": "a",
+      "to": "completeAccountCreationRequest",
+      "evidence": "Source-purpose review: Switches to the completed account flow and stores either success, suggestions or the supplied error.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hl.a(ILjava/applet/Applet;Ljava/lang/String;)V",
       "originalName": "a",
       "to": "writeAppletSettingsCookie",
       "evidence": "Source-purpose review: Writes the launcher settings cookie with the applet’s cookie prefix, host and expiry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.a(Luf;IIII)V",
+      "originalName": "a",
+      "to": "writeUpdateServerHandshake",
+      "evidence": "Source-purpose review: Writes the update-server handshake fields into the supplied packet buffer.",
       "confidence": "reviewed"
     },
     {
@@ -6485,6 +6674,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:il.f(I)Ljava/lang/String;",
+      "originalName": "f",
+      "to": "getAccountEmailInput",
+      "evidence": "Source-purpose review: Returns the email value for account creation or the current validation phase.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:il.g(I)V",
       "originalName": "g",
       "to": "clearStaticReferences",
@@ -6545,6 +6741,20 @@
       "originalName": "a",
       "to": "drawAlpha",
       "evidence": "Source-purpose review: Declares the indexed sprite opacity-blended draw operation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jc.a(Ljava/lang/String;I)Z",
+      "originalName": "a",
+      "to": "matchesLocalDisplayName",
+      "evidence": "Source-purpose review: Normalizes the supplied display name and compares it with the local account name.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jc.b(I)[Lge;",
+      "originalName": "b",
+      "to": "buildDecodedIndexedSpriteFrames",
+      "evidence": "Source-purpose review: Constructs indexed sprite frames from the decoded dimensions, palette and pixel planes.",
       "confidence": "reviewed"
     },
     {
@@ -7458,6 +7668,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kc.a(Ljava/lang/String;BLjava/lang/String;)Z",
+      "originalName": "a",
+      "to": "excludesTextAndItsReverse",
+      "evidence": "Source-purpose review: Checks that the second string contains neither the first string nor its reversal.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kc.a(Llj;I)V",
+      "originalName": "a",
+      "to": "loadLocalizedGameText",
+      "evidence": "Source-purpose review: Reads the localized title, achievement text, instructions and other interface strings from the selected archive.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kc.g(I)Lqa;",
+      "originalName": "g",
+      "to": "getAccountEmailState",
+      "evidence": "Source-purpose review: Wraps the current account email and the pending state of its availability lookup.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kd.a(I)V",
       "originalName": "a",
       "to": "resetStaticState",
@@ -8116,6 +8347,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:li.a(BLjava/lang/String;)Z",
+      "originalName": "a",
+      "to": "containsNonAsciiAlphanumeric",
+      "evidence": "Source-purpose review: Identifies a string containing a character outside the ASCII letter and digit ranges.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:li.a(ICBLee;)Z",
       "originalName": "a",
       "to": "handleKey",
@@ -8550,10 +8788,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mh.a(ILlj;Ljava/lang/String;Ljava/lang/String;)[Lge;",
+      "originalName": "a",
+      "to": "loadNamedIndexedSpriteFrames",
+      "evidence": "Source-purpose review: Resolves the requested archive names before decoding the indexed sprite frames.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mh.a(I[B[IIZ)V",
       "originalName": "a",
       "to": "groupBucketedFacesByPriority",
       "evidence": "Source-purpose review: Traverses the bucketed faces and groups them according to their priority bytes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(Ljava/lang/String;BF)V",
+      "originalName": "a",
+      "to": "setLoadingProgress",
+      "evidence": "Source-purpose review: Stores the currently displayed loading message and progress value.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:mh.a(Ljava/lang/String;ZLjava/lang/String;)Z",
+      "originalName": "a",
+      "to": "passesPasswordRestrictions",
+      "evidence": "Source-purpose review: Checks the password’s characters and whether it is too similar to the account name.",
       "confidence": "reviewed"
     },
     {
@@ -9674,6 +9933,13 @@
       "originalName": "a",
       "to": "attach",
       "evidence": "Complete concrete registration body and abstract contract reviewed. Preserve guard ordering, arithmetic, null callbacks, early returns and accumulator changes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:og.a(Ljava/lang/String;Z)Lvh;",
+      "originalName": "a",
+      "to": "createEmailAvailabilityResult",
+      "evidence": "Source-purpose review: Allocates an email availability result with the address supplied by the form.",
       "confidence": "reviewed"
     },
     {
@@ -11791,6 +12057,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qk.a(IIIIIIII)I",
+      "originalName": "a",
+      "to": "getDistanceAttenuatedVolume",
+      "evidence": "Source-purpose review: Attenuates sound using the vertical distance and the wrapped horizontal distance on the tower.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qk.a(Ljava/lang/String;Ljava/lang/String;Llj;I)Lka;",
       "originalName": "a",
       "to": "loadRgbSpriteByName",
@@ -11802,6 +12075,13 @@
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 1 null writes to 1 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 4ef4b7f938029a18c8248772035ca2fd48ab49afafd0f589c778acc677f39d9d.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qk.d(B)V",
+      "originalName": "d",
+      "to": "showDisplayNameSelection",
+      "evidence": "Source-purpose review: Closes the current dialog and replaces the panel with the display-name selection form.",
       "confidence": "reviewed"
     },
     {
@@ -12435,6 +12715,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sh.d(I)Lge;",
+      "originalName": "d",
+      "to": "buildFirstDecodedIndexedSprite",
+      "evidence": "Source-purpose review: Constructs the first indexed sprite and releases the temporary decode data.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sh.e(I)[B",
       "originalName": "e",
       "to": "getData",
@@ -12463,6 +12750,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:si.a(Ljava/lang/String;I)Lvh;",
+      "originalName": "a",
+      "to": "getEmailAvailabilityResult",
+      "evidence": "Source-purpose review: Retrieves the current result and replaces it when the completed result belongs to a different email address.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:si.c(B)Lee;",
       "originalName": "c",
       "to": "getFocusedChild",
@@ -12488,6 +12782,13 @@
       "originalName": "g",
       "to": "snapAndPruneDialogs",
       "evidence": "Source-purpose review: Moves each dialog immediately to its target opacity and unlinks finished closing dialogs.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:si.h(I)Ljava/lang/String;",
+      "originalName": "h",
+      "to": "getLoginIdentifier",
+      "evidence": "Source-purpose review: Reads the active username or email value for the current login mode.",
       "confidence": "reviewed"
     },
     {
@@ -12803,6 +13104,34 @@
       "originalName": "b",
       "to": "processBlock",
       "evidence": "Source-purpose review: Packs the current block into words and applies the ten Whirlpool rounds and feed-forward to the digest state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(B)V",
+      "originalName": "a",
+      "to": "clearKeyboardAndLoginResources",
+      "evidence": "Source-purpose review: Releases the shared input handler and login resources.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(I)V",
+      "originalName": "a",
+      "to": "consumeKeyboardQueue",
+      "evidence": "Source-purpose review: Transfers queued key transitions to the current key state while holding the input lock.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(IILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "handleGameLoginResult",
+      "evidence": "Source-purpose review: Updates the active login dialog and applies its result-specific state transitions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:te.a(IILo;)V",
+      "originalName": "a",
+      "to": "writeShortValueRequest",
+      "evidence": "Source-purpose review: Writes the pending request’s identifier and short value to the outgoing buffer.",
       "confidence": "reviewed"
     },
     {
@@ -13317,10 +13646,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ug.a(ILlj;)V",
+      "originalName": "a",
+      "to": "decodeStartupLogoAudio",
+      "evidence": "Source-purpose review: Loads the packed Vorbis headers and decodes the startup logo audio asset.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ug.a(IZ)V",
       "originalName": "a",
       "to": "shutdownApplet",
       "evidence": "Source-purpose review: Shuts down the applet and platform services, detaches the canvas, and clears client resources.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.a(Ljava/lang/CharSequence;ZI)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getAccountNameStructureError",
+      "evidence": "Source-purpose review: Returns the name length, normalization or separator error for a candidate.",
       "confidence": "reviewed"
     },
     {
@@ -13363,6 +13706,13 @@
       "originalName": "d",
       "to": "initializeGame",
       "evidence": "Called once from run after the canvas is created and before the tick loop.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ug.e(I)V",
+      "originalName": "e",
+      "to": "recreateGameCanvas",
+      "evidence": "Source-purpose review: Reattaches a replacement canvas to the applet or fullscreen container and restores focus handling.",
       "confidence": "reviewed"
     },
     {
@@ -13573,6 +13923,13 @@
       "originalName": "d",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 5 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ul.a(I)Z",
+      "originalName": "a",
+      "to": "loadArchiveMasterIndex",
+      "evidence": "Source-purpose review: Polls the archive manager for the master index and returns its readiness.",
       "confidence": "reviewed"
     },
     {
@@ -13793,6 +14150,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vf.a(ILjava/lang/String;)[B",
+      "originalName": "a",
+      "to": "readLocalizedTextResource",
+      "evidence": "Source-purpose review: Reads a named file from the active localization archive.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vg.a(BIII)V",
       "originalName": "a",
       "to": "translateVertices",
@@ -13835,10 +14199,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vh.a(BZ)V",
+      "originalName": "a",
+      "to": "completeAvailabilityCheck",
+      "evidence": "Source-purpose review: Marks the lookup completed and stores the availability value.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vh.a(BZILjava/lang/CharSequence;)I",
       "originalName": "a",
       "to": "parseIntInRadix",
       "evidence": "Source-purpose review: Reads a signed integer in the requested radix and throws a format error for invalid digits, missing digits or overflow.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vh.a(I)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getEmailAddress",
+      "evidence": "Source-purpose review: Returns the email address preserved with the validation result.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vh.a(II)V",
+      "originalName": "a",
+      "to": "resendPendingShortValueRequests",
+      "evidence": "Source-purpose review: Reissues each pending short-value request during reconnect.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vh.a(Z)Z",
+      "originalName": "a",
+      "to": "isEmailAvailable",
+      "evidence": "Source-purpose review: Returns the address availability result read by the confirmed-email validator.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vh.a([Lge;II[BII)Lrh;",
+      "originalName": "a",
+      "to": "buildOutlinedBitmapFont",
+      "evidence": "Source-purpose review: Builds outlined glyph images and the font that uses them.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vh.b(I)Z",
+      "originalName": "b",
+      "to": "hasAvailabilityReply",
+      "evidence": "Source-purpose review: Returns whether the address availability lookup has completed.",
       "confidence": "reviewed"
     },
     {
@@ -13863,6 +14269,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vj.a(Llj;Llj;ILlj;)V",
+      "originalName": "a",
+      "to": "loadCommonInterfaceAssets",
+      "evidence": "Source-purpose review: Loads shared frames, validation artwork and supporting interface assets from the archives.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vk.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -13881,6 +14294,13 @@
       "originalName": "a",
       "to": "mergeSavedGameState",
       "evidence": "Source-purpose review: Combines the returned and local state bits when the records have compatible lengths.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:w.a(BIILlj;)Lge;",
+      "originalName": "a",
+      "to": "loadFirstIndexedSpriteById",
+      "evidence": "Source-purpose review: Reads and decodes the specified sprite file, returning its first indexed frame.",
       "confidence": "reviewed"
     },
     {
@@ -14066,6 +14486,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wf.a(BLjava/lang/String;)Lqk;",
+      "originalName": "a",
+      "to": "findContactByName",
+      "evidence": "Source-purpose review: Normalizes a contact name and scans its hash bucket for a match.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wg.a()I",
       "originalName": "a",
       "to": "readBit",
@@ -14154,6 +14581,13 @@
       "originalName": "d",
       "to": "readBits",
       "evidence": "Read the requested bit count LSB-first across byte boundaries,retaining the exact signed shifts,mask calculations,32-bit accumulation,cursor updates and invalid-count behavior. Pre-rename body SHA256 2a594e66f1bddd1395c55faaf5f70adbb1fa1d3153d3d45cb8d85a082b279dc3. Complete method bodies and their variants reviewed with exact original descriptors,own-field accesses and bound audio caller contexts. Identifier-only naming;preserve argument widths,guards,signed overflow,FP evaluation,shared aliases,all partial writes,call/allocation/exception order,modifiers and override/native bindings. Existing meaningful names remain unchanged;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wh.a(BLjava/lang/CharSequence;)I",
+      "originalName": "a",
+      "to": "hashCp1252Text",
+      "evidence": "Source-purpose review: Builds the archive-name hash from the encoded Windows-1252 characters.",
       "confidence": "reviewed"
     },
     {
@@ -14299,7 +14733,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torchallenge-rules.mjs": "c696ff6221c68e3b0e602236621fbd79c0e8903c027337dfc07ecd80a8291783",
-      "torchallenge-names.json": "778deb1d79ddafbb5acba0d1a717d2d77b2c026611052af6a434c8baa685069c",
+      "torchallenge-names.json": "2cdc540fa2c9ca70c384d0af9a21a642974494e3928110bf23aec1d99ae3f029",
       "reproduce-torchallenge.mjs": "b3388fa5e2619e82e11f0eae304b9ea97a779afb046e7272b5997c73407bf7be",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

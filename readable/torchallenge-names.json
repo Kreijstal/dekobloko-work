@@ -844,6 +844,36 @@
       "bk",
       "LevelResultSubmission",
       "Carries the numeric level result queued for transmission and acknowledgment."
+    ],
+    [
+      "vh",
+      "EmailAvailabilityResult",
+      "Holds the submitted address, the completion flag and the availability result used by the account form."
+    ],
+    [
+      "vj",
+      "CommonInterfaceAssets",
+      "Loads shared validation, menu and frame artwork into the applet UI."
+    ],
+    [
+      "te",
+      "KeyboardAndLoginSupport",
+      "Applies pending keyboard changes and forwards login results to the active panel."
+    ],
+    [
+      "be",
+      "MenuAndAccountSupport",
+      "Updates the selected menu, renders the player energy meter and collects account form state."
+    ],
+    [
+      "qk",
+      "ContactEntry",
+      "Stores the contact properties used by the contact list and its name index."
+    ],
+    [
+      "id",
+      "ClientTimingAndPacketState",
+      "Keeps the incoming packet buffer and provides the client frame timing reset."
     ]
   ],
   "methods": [
@@ -12116,6 +12146,398 @@
       "(I)I",
       "pollArchiveConnections",
       "Source-purpose review: Polls the archive sources and returns the network archive status when reconnecting."
+    ],
+    [
+      "vh",
+      "a",
+      "(I)Ljava/lang/String;",
+      "getEmailAddress",
+      "Source-purpose review: Returns the email address preserved with the validation result."
+    ],
+    [
+      "vh",
+      "a",
+      "(BZ)V",
+      "completeAvailabilityCheck",
+      "Source-purpose review: Marks the lookup completed and stores the availability value."
+    ],
+    [
+      "vh",
+      "a",
+      "(Z)Z",
+      "isEmailAvailable",
+      "Source-purpose review: Returns the address availability result read by the confirmed-email validator."
+    ],
+    [
+      "vh",
+      "b",
+      "(I)Z",
+      "hasAvailabilityReply",
+      "Source-purpose review: Returns whether the address availability lookup has completed."
+    ],
+    [
+      "vh",
+      "a",
+      "(II)V",
+      "resendPendingShortValueRequests",
+      "Source-purpose review: Reissues each pending short-value request during reconnect."
+    ],
+    [
+      "vh",
+      "a",
+      "([Lge;II[BII)Lrh;",
+      "buildOutlinedBitmapFont",
+      "Source-purpose review: Builds outlined glyph images and the font that uses them."
+    ],
+    [
+      "og",
+      "a",
+      "(Ljava/lang/String;Z)Lvh;",
+      "createEmailAvailabilityResult",
+      "Source-purpose review: Allocates an email availability result with the address supplied by the form."
+    ],
+    [
+      "si",
+      "a",
+      "(Ljava/lang/String;I)Lvh;",
+      "getEmailAvailabilityResult",
+      "Source-purpose review: Retrieves the current result and replaces it when the completed result belongs to a different email address."
+    ],
+    [
+      "si",
+      "h",
+      "(I)Ljava/lang/String;",
+      "getLoginIdentifier",
+      "Source-purpose review: Reads the active username or email value for the current login mode."
+    ],
+    [
+      "il",
+      "f",
+      "(I)Ljava/lang/String;",
+      "getAccountEmailInput",
+      "Source-purpose review: Returns the email value for account creation or the current validation phase."
+    ],
+    [
+      "be",
+      "a",
+      "(Z)Lqa;",
+      "getLoginIdentifierState",
+      "Source-purpose review: Wraps the current login identifier and whether its check is pending."
+    ],
+    [
+      "kc",
+      "g",
+      "(I)Lqa;",
+      "getAccountEmailState",
+      "Source-purpose review: Wraps the current account email and the pending state of its availability lookup."
+    ],
+    [
+      "fc",
+      "d",
+      "(I)Z",
+      "isLoginIdentifierValidationPending",
+      "Source-purpose review: Checks whether the login identifier is in its validation phase."
+    ],
+    [
+      "ah",
+      "a",
+      "(B)Z",
+      "isEmailAvailabilityPending",
+      "Source-purpose review: Reports whether the current email lookup lacks a completed reply."
+    ],
+    [
+      "df",
+      "a",
+      "(IZLjava/lang/CharSequence;)Ljava/lang/String;",
+      "getDisplayNameValidationError",
+      "Source-purpose review: Checks name structure and returns the error for an unsupported character when needed."
+    ],
+    [
+      "df",
+      "a",
+      "(Ljava/lang/CharSequence;IZ)Z",
+      "isValidDisplayName",
+      "Source-purpose review: Checks structure and walks the name to validate each character."
+    ],
+    [
+      "ug",
+      "a",
+      "(Ljava/lang/CharSequence;ZI)Ljava/lang/String;",
+      "getAccountNameStructureError",
+      "Source-purpose review: Returns the name length, normalization or separator error for a candidate."
+    ],
+    [
+      "bk",
+      "a",
+      "(Ljava/lang/CharSequence;ZB)Z",
+      "hasValidAccountNameStructure",
+      "Source-purpose review: Checks the candidate’s length, normalization and permitted separator placement."
+    ],
+    [
+      "bk",
+      "a",
+      "(IC)Z",
+      "isAsciiLetter",
+      "Source-purpose review: Accepts uppercase and lowercase ASCII letter ranges."
+    ],
+    [
+      "bc",
+      "a",
+      "(IC)Z",
+      "isDisplayNameCharacter",
+      "Source-purpose review: Allows ASCII letters and digits and the permitted name separators."
+    ],
+    [
+      "li",
+      "a",
+      "(BLjava/lang/String;)Z",
+      "containsNonAsciiAlphanumeric",
+      "Source-purpose review: Identifies a string containing a character outside the ASCII letter and digit ranges."
+    ],
+    [
+      "kc",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/String;)Z",
+      "excludesTextAndItsReverse",
+      "Source-purpose review: Checks that the second string contains neither the first string nor its reversal."
+    ],
+    [
+      "bc",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)Z",
+      "containsNameOrReverseWithoutUnderscores",
+      "Source-purpose review: Removes underscores from the name and checks for the supplied text or its reversal."
+    ],
+    [
+      "mh",
+      "a",
+      "(Ljava/lang/String;ZLjava/lang/String;)Z",
+      "passesPasswordRestrictions",
+      "Source-purpose review: Checks the password’s characters and whether it is too similar to the account name."
+    ],
+    [
+      "jc",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "matchesLocalDisplayName",
+      "Source-purpose review: Normalizes the supplied display name and compares it with the local account name."
+    ],
+    [
+      "hl",
+      "a",
+      "(II[Ljava/lang/String;Ljava/lang/String;)V",
+      "completeAccountCreationRequest",
+      "Source-purpose review: Switches to the completed account flow and stores either success, suggestions or the supplied error."
+    ],
+    [
+      "te",
+      "a",
+      "(IILjava/lang/String;)V",
+      "handleGameLoginResult",
+      "Source-purpose review: Updates the active login dialog and applies its result-specific state transitions."
+    ],
+    [
+      "te",
+      "a",
+      "(I)V",
+      "consumeKeyboardQueue",
+      "Source-purpose review: Transfers queued key transitions to the current key state while holding the input lock."
+    ],
+    [
+      "te",
+      "a",
+      "(IILo;)V",
+      "writeShortValueRequest",
+      "Source-purpose review: Writes the pending request’s identifier and short value to the outgoing buffer."
+    ],
+    [
+      "te",
+      "a",
+      "(B)V",
+      "clearKeyboardAndLoginResources",
+      "Source-purpose review: Releases the shared input handler and login resources."
+    ],
+    [
+      "kc",
+      "a",
+      "(Llj;I)V",
+      "loadLocalizedGameText",
+      "Source-purpose review: Reads the localized title, achievement text, instructions and other interface strings from the selected archive."
+    ],
+    [
+      "vf",
+      "a",
+      "(ILjava/lang/String;)[B",
+      "readLocalizedTextResource",
+      "Source-purpose review: Reads a named file from the active localization archive."
+    ],
+    [
+      "wh",
+      "a",
+      "(BLjava/lang/CharSequence;)I",
+      "hashCp1252Text",
+      "Source-purpose review: Builds the archive-name hash from the encoded Windows-1252 characters."
+    ],
+    [
+      "vj",
+      "a",
+      "(Llj;Llj;ILlj;)V",
+      "loadCommonInterfaceAssets",
+      "Source-purpose review: Loads shared frames, validation artwork and supporting interface assets from the archives."
+    ],
+    [
+      "mh",
+      "a",
+      "(ILlj;Ljava/lang/String;Ljava/lang/String;)[Lge;",
+      "loadNamedIndexedSpriteFrames",
+      "Source-purpose review: Resolves the requested archive names before decoding the indexed sprite frames."
+    ],
+    [
+      "mh",
+      "a",
+      "(Ljava/lang/String;BF)V",
+      "setLoadingProgress",
+      "Source-purpose review: Stores the currently displayed loading message and progress value."
+    ],
+    [
+      "jc",
+      "b",
+      "(I)[Lge;",
+      "buildDecodedIndexedSpriteFrames",
+      "Source-purpose review: Constructs indexed sprite frames from the decoded dimensions, palette and pixel planes."
+    ],
+    [
+      "sh",
+      "d",
+      "(I)Lge;",
+      "buildFirstDecodedIndexedSprite",
+      "Source-purpose review: Constructs the first indexed sprite and releases the temporary decode data."
+    ],
+    [
+      "w",
+      "a",
+      "(BIILlj;)Lge;",
+      "loadFirstIndexedSpriteById",
+      "Source-purpose review: Reads and decodes the specified sprite file, returning its first indexed frame."
+    ],
+    [
+      "fd",
+      "a",
+      "(BLka;)V",
+      "padSpriteToFourPixelAlignment",
+      "Source-purpose review: Pads the sprite and adjusts its offsets to meet the four-pixel alignment requirement."
+    ],
+    [
+      "ug",
+      "e",
+      "(I)V",
+      "recreateGameCanvas",
+      "Source-purpose review: Reattaches a replacement canvas to the applet or fullscreen container and restores focus handling."
+    ],
+    [
+      "ug",
+      "a",
+      "(ILlj;)V",
+      "decodeStartupLogoAudio",
+      "Source-purpose review: Loads the packed Vorbis headers and decodes the startup logo audio asset."
+    ],
+    [
+      "hl",
+      "a",
+      "(B)V",
+      "initializeFixedPointReciprocals",
+      "Source-purpose review: Fills the lookup table with scaled reciprocals for divisors from 1 to 1024."
+    ],
+    [
+      "hl",
+      "a",
+      "(Luf;IIII)V",
+      "writeUpdateServerHandshake",
+      "Source-purpose review: Writes the update-server handshake fields into the supplied packet buffer."
+    ],
+    [
+      "df",
+      "c",
+      "(B)I",
+      "pollArchiveConnection",
+      "Source-purpose review: Advances the archive socket handshake and reports readiness or the connection failure status."
+    ],
+    [
+      "ul",
+      "a",
+      "(I)Z",
+      "loadArchiveMasterIndex",
+      "Source-purpose review: Polls the archive manager for the master index and returns its readiness."
+    ],
+    [
+      "bg",
+      "a",
+      "(Lkb;IIILjava/awt/Component;Luj;IZ)V",
+      "initializeClientAudioOutputs",
+      "Source-purpose review: Configures both audio outputs and connects the PCM mixer during client initialization."
+    ],
+    [
+      "qk",
+      "a",
+      "(IIIIIIII)I",
+      "getDistanceAttenuatedVolume",
+      "Source-purpose review: Attenuates sound using the vertical distance and the wrapped horizontal distance on the tower."
+    ],
+    [
+      "hc",
+      "a",
+      "(IIIIIIII)V",
+      "playPositionalSoundEffect",
+      "Source-purpose review: Selects the sound and plays it when the volume at the listener’s position is positive."
+    ],
+    [
+      "qk",
+      "d",
+      "(B)V",
+      "showDisplayNameSelection",
+      "Source-purpose review: Closes the current dialog and replaces the panel with the display-name selection form."
+    ],
+    [
+      "fd",
+      "a",
+      "(I)V",
+      "showGuestPlayConfirmation",
+      "Source-purpose review: Replaces the current panel with the guest-play confirmation form."
+    ],
+    [
+      "fd",
+      "a",
+      "(Lqk;ILqk;)Z",
+      "contactSortsAfter",
+      "Source-purpose review: Compares the sort positions of two contacts while accounting for contact state."
+    ],
+    [
+      "wf",
+      "a",
+      "(BLjava/lang/String;)Lqk;",
+      "findContactByName",
+      "Source-purpose review: Normalizes a contact name and scans its hash bucket for a match."
+    ],
+    [
+      "be",
+      "a",
+      "(IBZ)V",
+      "selectGameMenu",
+      "Source-purpose review: Stores the selected menu slot, resets its transition and updates the corresponding menu."
+    ],
+    [
+      "be",
+      "a",
+      "(ZIIIIIII)I",
+      "drawPlayerEnergyMeter",
+      "Source-purpose review: Draws the selected character’s drained or refilling energy meter and returns its animation phase."
+    ],
+    [
+      "ag",
+      "a",
+      "(I)V",
+      "drawMenuBorder",
+      "Source-purpose review: Places the menu’s border sprites around the edge of the game raster."
     ]
   ],
   "fields": [
