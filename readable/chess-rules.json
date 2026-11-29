@@ -374,6 +374,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:am",
+      "originalName": "am",
+      "to": "LobbyContactSupport",
+      "evidence": "Maintains lobby contacts and checks the active private-chat recipient and supported name characters.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ba",
       "originalName": "ba",
       "to": "RegistrationAgreementPane",
@@ -441,6 +448,13 @@
       "originalName": "c",
       "to": "BinaryBitmapFont",
       "evidence": "Uses byte masks to decide which glyph pixels receive the supplied colour.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ca",
+      "originalName": "ca",
+      "to": "LobbyRosterAndInterfaceSupport",
+      "evidence": "Updates the lobby contact panel, configures interface appearance and attaches the canvas input listeners.",
       "confidence": "reviewed"
     },
     {
@@ -563,6 +577,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:dj",
+      "originalName": "dj",
+      "to": "QuickChatPhraseDefinition",
+      "evidence": "Decodes the text segments, related phrase IDs and parameter metadata for a quick chat phrase.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:dk",
       "originalName": "dk",
       "to": "SecondaryNodeHashTable",
@@ -581,6 +602,13 @@
       "originalName": "dm",
       "to": "LoginCredentials",
       "evidence": "Base credential object that exposes its protocol type and writes its fields to the login buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:dn",
+      "originalName": "dn",
+      "to": "QuickChatMenuSupport",
+      "evidence": "Builds a quick chat menu by looking up the supplied phrase IDs and assigning each row a keyboard shortcut. Also contains shared font loading and browser helpers.",
       "confidence": "reviewed"
     },
     {
@@ -1109,6 +1137,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:lk",
+      "originalName": "lk",
+      "to": "AccountAndLobbyOverlaySupport",
+      "evidence": "Stores the standalone applet frame, handles account creation results and checks for lobby overlays that capture input.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ll",
       "originalName": "ll",
       "to": "SoundEnvelope",
@@ -1526,6 +1561,13 @@
       "originalName": "rg",
       "to": "WidgetEventListener",
       "evidence": "Common marker interface for the listener stored on a base UI widget. The widget checks narrower listener types before sending hover or focus events.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:rh",
+      "originalName": "rh",
+      "to": "ArchiveLoadingProgress",
+      "evidence": "Tracks the archive loading queue and computes the current startup progress message and value.",
       "confidence": "reviewed"
     },
     {
@@ -2404,10 +2446,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:a.a(B)Ljava/awt/Container;",
+      "originalName": "a",
+      "to": "getActiveFrameOrAppletContainer",
+      "evidence": "Source-purpose review: Returns the standalone frame when present or the active applet container.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:a.a(BCI)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "repeatCharacter",
+      "evidence": "Source-purpose review: Constructs a string containing the supplied character repeated the requested number of times.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:a.a(ILjava/awt/Component;)V",
       "originalName": "a",
       "to": "attachKeyboardListeners",
       "evidence": "Source-purpose review: Attaches the game keyboard listener and its focus listener to the supplied component.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:a.a(ILjava/lang/String;B)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "requestAddIgnore",
+      "evidence": "Source-purpose review: Validates a player name and the ignore-list state before queuing an add request, returning an error message on rejection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:a.a(ILjava/lang/String;I)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getLobbyGameClosureMessage",
+      "evidence": "Source-purpose review: Selects the displayed message for the table closure reason code.",
       "confidence": "reviewed"
     },
     {
@@ -3055,10 +3125,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:am.a(B)V",
+      "originalName": "a",
+      "to": "readContactRosterUpdate",
+      "evidence": "Source-purpose review: Reads updates to the friend and ignore rosters and their connection state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.a(IC)Z",
+      "originalName": "a",
+      "to": "isAllowedPlayerNameCharacter",
+      "evidence": "Source-purpose review: Accepts ASCII letters, digits and permitted separators while rejecting control characters.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:am.a(Lp;IB)Ljava/lang/String;",
       "originalName": "a",
       "to": "readHuffmanCompressedText",
       "evidence": "Source-purpose review: Reads the clipped length, decodes Huffman bytes and advances by the compressed bytes consumed before converting the decoded bytes to text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.a(ZLjava/lang/String;)Z",
+      "originalName": "a",
+      "to": "isActivePrivateChatRecipient",
+      "evidence": "Source-purpose review: Checks whether the name matches the recipient of the current private chat.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:am.b(B)Ljava/lang/String;",
+      "originalName": "b",
+      "to": "getCachedAccountIdentifier",
+      "evidence": "Source-purpose review: Returns the currently cached account identifier.",
       "confidence": "reviewed"
     },
     {
@@ -3675,6 +3773,34 @@
       "originalName": "a",
       "to": "blitGlyphClippedRows",
       "evidence": "Source-purpose review: Clips the glyph writes to each row’s permitted offset and width.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.a(I)I",
+      "originalName": "a",
+      "to": "getCurrentCalendarYear",
+      "evidence": "Source-purpose review: Returns the current year using the base year of the Date year offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.a(IBII)V",
+      "originalName": "a",
+      "to": "setOverlayCenter",
+      "evidence": "Source-purpose review: Stores the overlay center and associated screen dimension settings.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.a(III[Lkm;BII[Lkm;Ljava/lang/String;IILlh;ZIZ)V",
+      "originalName": "a",
+      "to": "configureInterfaceThemeFromSprites",
+      "evidence": "Source-purpose review: Wraps the sprite sets in frame renderers and configures the shared theme and dialog style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ca.a(ILjava/awt/Canvas;)V",
+      "originalName": "a",
+      "to": "attachCanvasInputListeners",
+      "evidence": "Source-purpose review: Attaches keyboard, mouse and available wheel listeners to the canvas.",
       "confidence": "reviewed"
     },
     {
@@ -4630,6 +4756,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dj.a(IILp;)V",
+      "originalName": "a",
+      "to": "decodeQuickChatPhraseTag",
+      "evidence": "Source-purpose review: Decodes the text, related phrases or parameter metadata for one phrase definition tag.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dj.a(Ljava/lang/CharSequence;I)[B",
       "originalName": "a",
       "to": "encodeCp1252Bytes",
@@ -4637,10 +4770,59 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dj.a(Lp;Z)V",
+      "originalName": "a",
+      "to": "decodeQuickChatPhrase",
+      "evidence": "Source-purpose review: Reads and dispatches tags until reaching the end marker.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dj.a(Z)V",
+      "originalName": "a",
+      "to": "resetReflectionCheckQueue",
+      "evidence": "Source-purpose review: Replaces the shared pending reflection-check deque with an empty one.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dj.a([BI)[B",
       "originalName": "a",
       "to": "decompressArchiveContainer",
       "evidence": "Source-purpose review: Reads the compression type and lengths, checks size limits, and copies the stored payload or dispatches to Bzip2 or gzip.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dj.d(B)V",
+      "originalName": "d",
+      "to": "clearPhraseSupportReferences",
+      "evidence": "Source-purpose review: Clears the static message and sprite references.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dj.e(B)Ljava/lang/String;",
+      "originalName": "e",
+      "to": "getPhrasePreviewText",
+      "evidence": "Source-purpose review: Joins the decoded static phrase segments with an ellipsis at each parameter placeholder.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dj.f(I)V",
+      "originalName": "f",
+      "to": "markRelatedPhrasesGlobal",
+      "evidence": "Source-purpose review: Applies the global namespace bit to each related phrase ID.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dj.g(I)V",
+      "originalName": "g",
+      "to": "layoutLobbyContactPane",
+      "evidence": "Source-purpose review: Places the contact-pane header widgets and scrolling area within the parent widget.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dj.h(I)Lgm;",
+      "originalName": "h",
+      "to": "createStartupLogoScreen",
+      "evidence": "Source-purpose review: Creates the startup logo screen using its game screen base type.",
       "confidence": "reviewed"
     },
     {
@@ -4725,6 +4907,34 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 7 null writes to 7 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 33cf0e5d1c877aebb25aba728d835b65cd7ba28ea65207249d3ff0d2e74c68b7.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dn.a(IB)V",
+      "originalName": "a",
+      "to": "notifyBrowserOfResize",
+      "evidence": "Source-purpose review: Calls the applet bridge resize callback with the supplied mode.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dn.a(IIBLum;Lum;)Lpm;",
+      "originalName": "a",
+      "to": "loadAlphaBitmapFontById",
+      "evidence": "Source-purpose review: Decodes the archive sprite glyphs and loads the corresponding font data by file and group ID.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dn.a(Lci;[ILci;Lci;I)Ldi;",
+      "originalName": "a",
+      "to": "buildQuickChatPhraseMenu",
+      "evidence": "Source-purpose review: Looks up each phrase preview and builds a menu with sequential keyboard shortcuts.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dn.a(Z)V",
+      "originalName": "a",
+      "to": "finishClientDialogTransitions",
+      "evidence": "Source-purpose review: Finishes the dialog transitions when requested.",
       "confidence": "reviewed"
     },
     {
@@ -5621,6 +5831,13 @@
       "originalName": "a",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 5 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fn.a(IIII)Z",
+      "originalName": "a",
+      "to": "routeLobbyKeyboardInput",
+      "evidence": "Source-purpose review: Routes keystrokes to the text prompt, quick chat menu, lobby shortcuts or lobby text entry.",
       "confidence": "reviewed"
     },
     {
@@ -8326,6 +8543,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lk.a(B)Z",
+      "originalName": "a",
+      "to": "isLobbyOverlayActive",
+      "evidence": "Source-purpose review: Checks whether a context menu, report panel or other modal input surface is active.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.a(Ljava/math/BigInteger;Lp;Lp;ILjava/math/BigInteger;)V",
+      "originalName": "a",
+      "to": "writeEncryptedCredentialPayload",
+      "evidence": "Source-purpose review: Passes the source credential bytes and RSA parameters to the packet encryption helper.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.a([Ljava/lang/String;IILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "completeAccountCreationRequest",
+      "evidence": "Source-purpose review: Stores the account creation response as suggestions, error or success according to the status.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ll.a()V",
       "originalName": "a",
       "to": "reset",
@@ -10615,6 +10853,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pc.a(Lci;IIBLci;)I",
+      "originalName": "a",
+      "to": "appendReportReasonButton",
+      "evidence": "Source-purpose review: Measures the report reason label and adds its button below the previous row.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pc.a(Ljava/lang/String;BLci;IILci;)I",
+      "originalName": "a",
+      "to": "appendReportReasonHeading",
+      "evidence": "Source-purpose review: Adds a heading widget to the report reasons column and advances its layout position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pc.a(Z)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getReportComment",
+      "evidence": "Source-purpose review: Returns the entered report comment.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pc.b(Z)Z",
+      "originalName": "b",
+      "to": "isReportMuteSelected",
+      "evidence": "Source-purpose review: Returns the selected state of the optional mute checkbox.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pc.b(ZB)I",
+      "originalName": "b",
+      "to": "pollReportReasonSelection",
+      "evidence": "Source-purpose review: Updates the report form widgets and returns the clicked reason index or the pending or dismissal status.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pc.f(B)Z",
+      "originalName": "f",
+      "to": "checkReportPanelDismissal",
+      "evidence": "Source-purpose review: Checks the pending report action sentinel and records dismissal when Enter is pressed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pc.k(I)V",
       "originalName": "k",
       "to": "clearDeclaredStaticReferences",
@@ -11518,6 +11798,62 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rf.b(B)[Lkm;",
+      "originalName": "b",
+      "to": "buildDecodedRgbOrArgbSprites",
+      "evidence": "Source-purpose review: Constructs sprite pixels from the decoded palette indices and optional alpha data.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rf.b(I)V",
+      "originalName": "b",
+      "to": "applyMatchButtonStyle",
+      "evidence": "Source-purpose review: Updates the matchmaking button state and appearance based on the selected game filter.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rf.b(II)V",
+      "originalName": "b",
+      "to": "setMasterVolumeFromLevel",
+      "evidence": "Source-purpose review: Stores the chosen volume level and scales it to the mixer volume range.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rh.a(IILlh;IIIIILle;ILle;Lle;IIILlh;IBII)V",
+      "originalName": "a",
+      "to": "configureInterfaceTheme",
+      "evidence": "Source-purpose review: Stores shared fonts and style dimensions and passes the frame settings to the client UI helpers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rh.a(Lhf;II)V",
+      "originalName": "a",
+      "to": "updateDisplayedLoadProgress",
+      "evidence": "Source-purpose review: Combines the current task and its percentage into the overall progress value and display text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rh.a(Ljava/net/URL;Ljava/applet/Applet;B)Ljava/net/URL;",
+      "originalName": "a",
+      "to": "applyAppletContextToNavigationUrl",
+      "evidence": "Source-purpose review: Applies client settings and session overrides to the supplied navigation URL when they differ from the applet parameters.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rh.a([Lkm;I)[Lkm;",
+      "originalName": "a",
+      "to": "useFullSpriteBounds",
+      "evidence": "Source-purpose review: Resets the sprites to their full canvas bounds without changing their pixel data.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rh.b(I)Z",
+      "originalName": "b",
+      "to": "pollArchiveLoadingProgress",
+      "evidence": "Source-purpose review: Advances through the archive loading tasks until completion or the first pending group.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ri.a(Lqn;I)V",
       "originalName": "a",
       "to": "onTextChanged",
@@ -11875,6 +12211,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sc.a(CI)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "characterToString",
+      "evidence": "Source-purpose review: Converts a character to a single-character string.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sc.a(IZ)V",
+      "originalName": "a",
+      "to": "selectLocalizedLoadingMessages",
+      "evidence": "Source-purpose review: Chooses the loading strings for the requested language index.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sc.a(Ljava/lang/String;IB)Laj;",
       "originalName": "a",
       "to": "createAccountErrorResult",
@@ -12005,6 +12355,41 @@
       "originalName": "a",
       "to": "countCharacterOccurrences",
       "evidence": "Source-purpose review: Counts occurrences of the requested character in the text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sh.a(B)V",
+      "originalName": "a",
+      "to": "openAccountProgressDialog",
+      "evidence": "Source-purpose review: Dismisses the current dialogs and opens the account progress prompt.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sh.a(II)Z",
+      "originalName": "a",
+      "to": "isLeapYear",
+      "evidence": "Source-purpose review: Checks leap years using the Julian rule before the calendar cutover and the Gregorian rule after it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sh.a(IIZIZ)Lum;",
+      "originalName": "a",
+      "to": "openCachedResourceArchive",
+      "evidence": "Source-purpose review: Opens the cached resource archive by forwarding its settings to the archive factory.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sh.a(I[B)Lc;",
+      "originalName": "a",
+      "to": "createBitmapFontFromDecodedGlyphs",
+      "evidence": "Source-purpose review: Builds a bitmap font from the decoded glyph data and clears the sprite workspace.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sh.b(I)I",
+      "originalName": "b",
+      "to": "pollArchiveNetworkConnection",
+      "evidence": "Source-purpose review: Advances the archive socket connection and returns its status, including handshake failures.",
       "confidence": "reviewed"
     },
     {
@@ -12309,6 +12694,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:tl.a(IIII)Z",
+      "originalName": "a",
+      "to": "handleActiveLobbyInput",
+      "evidence": "Source-purpose review: Handles menu and report dismissal before routing input to chat and other lobby controls.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:tl.a(IIIIIBI)V",
       "originalName": "a",
       "to": "setBoundsAndLayoutContents",
@@ -12320,6 +12712,13 @@
       "originalName": "a",
       "to": "measureCombinedContentWidth",
       "evidence": "Source-purpose review: Returns the combined width of the text and icon plus the requested spacing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.a(Z)V",
+      "originalName": "a",
+      "to": "initializeLogoShadingTable",
+      "evidence": "Source-purpose review: Initializes the startup logo shading lookup table with the power curve and saturated tail.",
       "confidence": "reviewed"
     },
     {
@@ -14460,7 +14859,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-chess-rules.mjs": "96e89726e9752b6c32c9c36b36b5bed50f637c08bf0e2c3963477590a7927127",
-      "chess-names.json": "5238fbe98680b0ac6921e0fbf997247f6d4879c0cf1d4b8c1cad4c2a269f410c",
+      "chess-names.json": "952019594bf0267a7e897018edf684d72bc511b40a782484a494c94225df23f1",
       "reproduce-chess.mjs": "83586202a6788e331bbadf9d01041fd32d100e7110eccafcbf80b4a91364ad46",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "game-export.mjs": "1878ebe8e0a08f4571439a303871ce38714994ea4cef817184aafb0ce78894c7",
