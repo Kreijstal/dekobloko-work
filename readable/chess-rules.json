@@ -1123,6 +1123,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:oj",
+      "originalName": "oj",
+      "to": "ChessMoveRecord",
+      "evidence": "Stores the origin square, destination square and promotion piece for one entry in move history.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ol",
       "originalName": "ol",
       "to": "AccountRegistrationPanel",
@@ -9208,10 +9215,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(IB)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getPieceNotationSymbol",
+      "evidence": "Source-purpose review: Looks up the piece letter after removing its side bits.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(III[I)V",
+      "originalName": "a",
+      "to": "renderBoardLayers",
+      "evidence": "Source-purpose review: Renders the board using the current projection, builds board overlays, and updates screen bounds for drawn pieces.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(ZII)I",
+      "originalName": "a",
+      "to": "drawReplayBoard",
+      "evidence": "Source-purpose review: Renders the board reconstructed at the selected history position into its overlay sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(ZIIII)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "formatMoveNotation",
+      "evidence": "Source-purpose review: Formats castling, normal moves, captures and promotions using the origin and destination squares.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.b(B)Z",
       "originalName": "b",
       "to": "restoreSavedCameraOrbit",
       "evidence": "Source-purpose review: Steps toward the previously saved tilt and yaw until the camera is restored.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(IIB)V",
+      "originalName": "b",
+      "to": "compositeBoardAndPieceLayers",
+      "evidence": "Source-purpose review: Composites the rendered board, overlay and piece sprites onto the current raster.",
       "confidence": "reviewed"
     },
     {
@@ -9222,10 +9264,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.c([IIII)V",
+      "originalName": "c",
+      "to": "drawLastMoveArrow",
+      "evidence": "Source-purpose review: Projects a mesh between the origin and destination of the latest move.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.d(I)I",
+      "originalName": "d",
+      "to": "getLastMoveOriginSquare",
+      "evidence": "Source-purpose review: Finds the latest populated move entry and returns its origin square.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.e(I)V",
+      "originalName": "e",
+      "to": "applyBoardShadowLayer",
+      "evidence": "Source-purpose review: Applies the multiply layer to the board raster within its clip and restores the original target.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.f(I)V",
       "originalName": "f",
       "to": "increaseCameraTilt",
       "evidence": "Source-purpose review: Applies a positive tilt step through the board camera’s orbit setter.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.f(II)V",
+      "originalName": "f",
+      "to": "rebuildMoveHistoryToPly",
+      "evidence": "Source-purpose review: Replays the move history to the requested ply and rebuilds the move text with check and mate suffixes.",
       "confidence": "reviewed"
     },
     {
@@ -9268,6 +9338,13 @@
       "originalName": "l",
       "to": "decreaseCameraYaw",
       "evidence": "Source-purpose review: Applies a negative yaw step through the board camera’s orbit setter.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.m(I)I",
+      "originalName": "m",
+      "to": "getLastMoveDestinationSquare",
+      "evidence": "Source-purpose review: Finds the latest populated move entry and returns its destination square.",
       "confidence": "reviewed"
     },
     {
@@ -10447,10 +10524,73 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:uk.a(B)I",
+      "originalName": "a",
+      "to": "countRecordedMoves",
+      "evidence": "Source-purpose review: Counts the nonempty entries in the board move history buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.a(BI)Z",
+      "originalName": "a",
+      "to": "isCheckmated",
+      "evidence": "Source-purpose review: Reports checkmate for a side whose king is in check and has no legal move.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:uk.a(BIII)V",
       "originalName": "a",
       "to": "applyMove",
       "evidence": "Source-purpose review: Applies a move to the indexed piece array and records the effects on the board and move history.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.a(I)Z",
+      "originalName": "a",
+      "to": "canSelectedPawnPromote",
+      "evidence": "Source-purpose review: Checks whether the selected pawn has a legal move onto its promotion rank.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.a(II)Z",
+      "originalName": "a",
+      "to": "isStalemated",
+      "evidence": "Source-purpose review: Reports stalemate for a side with no legal move and a king outside check.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.a(IIB)Z",
+      "originalName": "a",
+      "to": "hasLegalMoveFromSquare",
+      "evidence": "Source-purpose review: Tests whether the square contains a piece of the requested side with at least one legal destination.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.a(IIII)V",
+      "originalName": "a",
+      "to": "appendMoveHistoryRecord",
+      "evidence": "Source-purpose review: Grows the history buffer when needed and appends a completed move.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.a(IIZ)V",
+      "originalName": "a",
+      "to": "markCandidateMoveDestination",
+      "evidence": "Source-purpose review: Marks a candidate destination, optionally simulating the move to rule out leaving the king in check.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.a(IZI)V",
+      "originalName": "a",
+      "to": "selectSquareAndGenerateMoves",
+      "evidence": "Source-purpose review: Sets the selected square and computes the possible destinations for its piece.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.a(I[ZI)V",
+      "originalName": "a",
+      "to": "restoreMoveSelection",
+      "evidence": "Source-purpose review: Restores the selected square and the saved destination mask after a move probe.",
       "confidence": "reviewed"
     },
     {
@@ -10472,6 +10612,34 @@
       "originalName": "b",
       "to": "getPieceAt",
       "evidence": "Source-purpose review: Returns the encoded piece value at the requested square index.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.c(I)V",
+      "originalName": "c",
+      "to": "clearBoardStaticReferences",
+      "evidence": "Source-purpose review: Releases the shared board resources during shutdown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.c(II)Z",
+      "originalName": "c",
+      "to": "hasAnyLegalMove",
+      "evidence": "Source-purpose review: Searches the board for any piece of the requested side that can move and restores the selection afterward.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.d(II)V",
+      "originalName": "d",
+      "to": "recordCapturedPiece",
+      "evidence": "Source-purpose review: Appends the captured piece type to the history for the matching color.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:uk.e(II)Z",
+      "originalName": "e",
+      "to": "isKingInCheck",
+      "evidence": "Source-purpose review: Finds the king for the requested side and checks whether an opposing piece can reach its square.",
       "confidence": "reviewed"
     },
     {
@@ -10668,6 +10836,69 @@
       "originalName": "d",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Releases six static references during Chess shutdown. The fallback for a byte other than 73 invokes the original helper between the first and subsequent clears.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:un.a(BZ)V",
+      "originalName": "a",
+      "to": "advanceMatchTick",
+      "evidence": "Source-purpose review: Advances the match timer, updates the board camera and evaluates the current game outcome.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:un.a(I)V",
+      "originalName": "a",
+      "to": "handleBoardSquareSelection",
+      "evidence": "Source-purpose review: Updates the selected square and handles the selected legal destination, including promotion.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:un.a(II)V",
+      "originalName": "a",
+      "to": "commitSelectedMove",
+      "evidence": "Source-purpose review: Applies the selected move to a local game or submits it to the online match.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:un.a(Z)V",
+      "originalName": "a",
+      "to": "updateBoardOrbitFromPointerDrag",
+      "evidence": "Source-purpose review: Applies incremental yaw and tilt adjustments from secondary-button pointer movement.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:un.b(B)V",
+      "originalName": "b",
+      "to": "recordCheckDisplayTime",
+      "evidence": "Source-purpose review: Updates the display timestamp when either king is checked.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:un.b(I)Z",
+      "originalName": "b",
+      "to": "shouldFlipOnlineBoard",
+      "evidence": "Source-purpose review: Reports whether the online board uses the opposite side orientation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:un.b(ZI)V",
+      "originalName": "b",
+      "to": "advanceMatchMoveCounters",
+      "evidence": "Source-purpose review: Advances the primary move counter and optionally the secondary match counter.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:un.c(B)V",
+      "originalName": "c",
+      "to": "processBoardOrbitControls",
+      "evidence": "Source-purpose review: Reads the camera controls and updates the board orbit for the current frame.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:un.e(I)Ljava/lang/String;",
+      "originalName": "e",
+      "to": "getSelectedPieceCannotMoveMessage",
+      "evidence": "Source-purpose review: Returns the localized message when the selected piece has no legal destination on the current turn.",
       "confidence": "reviewed"
     },
     {
@@ -11982,7 +12213,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-chess-rules.mjs": "96e89726e9752b6c32c9c36b36b5bed50f637c08bf0e2c3963477590a7927127",
-      "chess-names.json": "09a105eabb9c487c5d3c22586f13a2f2b014c3c06037a253537883335afa0576",
+      "chess-names.json": "ecfce14d81406259307f3bcf98dc8d3b91b0c0739888b08b180b147f0eaa0c9d",
       "reproduce-chess.mjs": "83586202a6788e331bbadf9d01041fd32d100e7110eccafcbf80b4a91364ad46",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "game-export.mjs": "1878ebe8e0a08f4571439a303871ce38714994ea4cef817184aafb0ce78894c7",
