@@ -914,6 +914,106 @@
       "wj",
       "LoginAccountCreationResources",
       "Holds the free account prompt and widget references used by the login flow."
+    ],
+    [
+      "ah",
+      "QuickChatHelpAndProjection",
+      "Holds the descriptions of quick-chat menu actions and builds projection coefficients."
+    ],
+    [
+      "b",
+      "HuffmanDecoder",
+      "Walks a bitwise decoding tree to expand compressed bytes and holds shared archive and highscore resources."
+    ],
+    [
+      "ba",
+      "IntrusiveDequeIterator",
+      "Tracks a cursor and traverses the owning intrusive deque in both directions."
+    ],
+    [
+      "be",
+      "PulsePowerAndExclusiveText",
+      "Stores the pulse-power HUD label and the exclusive-offer text."
+    ],
+    [
+      "ci",
+      "SliderTrackRenderer",
+      "Paints the slider track, tick marks and caption using the associated slider widget."
+    ],
+    [
+      "ec",
+      "SignupAndLowGraphicsResources",
+      "Stores the account signup introduction and low graphics label and checks common UI assets."
+    ],
+    [
+      "g",
+      "CalendarAndArchiveResources",
+      "Stores the calendar month names and an archive reference used by the asset loader."
+    ],
+    [
+      "gi",
+      "HighscoreAndBackdropResources",
+      "Holds highscore text and prepares filtered backdrop pixels and frame sprites."
+    ],
+    [
+      "hc",
+      "ClientErrorReportingAndSignupText",
+      "Builds the client error reporting request and holds the signup news opt-in text."
+    ],
+    [
+      "j",
+      "LoadingTextAndAchievementArtwork",
+      "Formats archive loading messages and stores the large achievement sprites."
+    ],
+    [
+      "k",
+      "PasswordPatternChecks",
+      "Checks whether a supplied substring or its reversal appears in the text under validation."
+    ],
+    [
+      "kl",
+      "LastLoginAndArchiveState",
+      "Reads the last login method cookie and stores an archive handle and login text state."
+    ],
+    [
+      "ll",
+      "DelayedPacketAndLoginHelpers",
+      "Processes packet payloads held for a simulated delay and provides applet and login helpers."
+    ],
+    [
+      "ni",
+      "CheckBoxRenderer",
+      "Paints a labeled checkbox with a highlighted state and a cross marking the selected state."
+    ],
+    [
+      "oj",
+      "SolidSpriteFactoryAndAppletState",
+      "Creates solid-color sprites and holds the applet reference used by browser callbacks."
+    ],
+    [
+      "q",
+      "DelayedIncomingPacket",
+      "Stores a queued packet’s readiness timestamp, opcode and payload."
+    ],
+    [
+      "qa",
+      "LoadingTextAndDialogState",
+      "Stores the loading text translations and sets shared dialog content and notice text."
+    ],
+    [
+      "sk",
+      "PasswordRuleResultAndLinePainter",
+      "Provides the password length error text and draws a shaded software raster line."
+    ],
+    [
+      "wa",
+      "HyperlinkRendererAndOfferParameters",
+      "Paints an underlined hyperlink with a focus outline and reads the applet’s offer parameters."
+    ],
+    [
+      "wg",
+      "BrowserCookieAndGameResources",
+      "Writes browser cookies with the requested expiration and holds a shared game object."
     ]
   ],
   "methods": [
@@ -9435,6 +9535,104 @@
       "(ILw;Z)V",
       "copyStatefulStyleTo",
       "Source-purpose review: Copies the base widget properties and the corresponding individual style states."
+    ],
+    [
+      "ba",
+      "a",
+      "(Z)Lrf;",
+      "firstReverseNode",
+      "Source-purpose review: Starts at the sentinel’s previous link and saves the reverse cursor."
+    ],
+    [
+      "ba",
+      "a",
+      "(I)Lrf;",
+      "firstForwardNode",
+      "Source-purpose review: Starts at the sentinel’s next link and saves the forward cursor."
+    ],
+    [
+      "ba",
+      "a",
+      "(B)Lrf;",
+      "nextReverseNode",
+      "Source-purpose review: Returns the current node and advances through reverse links."
+    ],
+    [
+      "ba",
+      "b",
+      "(I)Lrf;",
+      "nextForwardNode",
+      "Source-purpose review: Returns the current node and advances through forward links."
+    ],
+    [
+      "ec",
+      "b",
+      "(B)I",
+      "getCommonUiLoadProgress",
+      "Source-purpose review: Estimates the loading percentage from shared UI asset archive progress."
+    ],
+    [
+      "j",
+      "b",
+      "(I)Ljava/lang/String;",
+      "formatAssetLoadingStatus",
+      "Source-purpose review: Formats the active loading stage and any available archive progress percentage."
+    ],
+    [
+      "ll",
+      "b",
+      "(I)Ljava/applet/Applet;",
+      "getActiveApplet",
+      "Source-purpose review: Returns the alternate applet when present, otherwise the default applet."
+    ],
+    [
+      "ll",
+      "a",
+      "([IB)Z",
+      "pollIncomingGamePacket",
+      "Source-purpose review: Advances to the next received packet, including payloads retained until their scheduled timestamp."
+    ],
+    [
+      "oj",
+      "a",
+      "(III)Lhl;",
+      "createSolidSquareSprite",
+      "Source-purpose review: Allocates the sprite and fills its pixels with the supplied color."
+    ],
+    [
+      "oj",
+      "d",
+      "(I)V",
+      "clearAppletAndSpriteSupportReferences",
+      "Source-purpose review: Releases the shared applet, sprite support and validation references."
+    ],
+    [
+      "qa",
+      "a",
+      "(BLjava/lang/String;)V",
+      "showClientNotice",
+      "Source-purpose review: Saves the notice text and activates its menu screen."
+    ],
+    [
+      "rd",
+      "a",
+      "(Ljava/lang/String;I)[B",
+      "loadNamedTextResourceBytes",
+      "Source-purpose review: Reads the bytes of the named file from the current text archive."
+    ],
+    [
+      "wa",
+      "a",
+      "(IIII[Ljava/lang/String;Ljava/applet/Applet;)V",
+      "readMembershipOfferParameters",
+      "Source-purpose review: Reads the headline game and achievement counts and offer currency from the applet."
+    ],
+    [
+      "wg",
+      "a",
+      "(BLjava/lang/String;Ljava/applet/Applet;Ljava/lang/String;J)V",
+      "writeBrowserCookie",
+      "Source-purpose review: Builds the cookie assignment with the supplied expiration and executes it through the applet browser bridge."
     ]
   ],
   "fields": [
