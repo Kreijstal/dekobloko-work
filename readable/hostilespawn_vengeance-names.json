@@ -1274,6 +1274,46 @@
       "ng",
       "ReflectionCheckRequest",
       "Stores a request id, operation types, platform lookup tasks, invocation arguments and result codes until the client sends a reply."
+    ],
+    [
+      "qh",
+      "MissionMapEditor",
+      "Holds the map tile planes, renders the current editor mode, and loads and saves the 100 by 100 tile map."
+    ],
+    [
+      "we",
+      "ObjectiveWaypointIndicator",
+      "Projects a world objective onto the screen and draws a smoothed directional marker."
+    ],
+    [
+      "kc",
+      "ClientContextException",
+      "Wraps the original throwable and the accumulated client call context."
+    ],
+    [
+      "ec",
+      "HudTextAndScoreLookupSupport",
+      "Draws fixed-advance HUD text, counts bits for completion totals, and queues a score lookup."
+    ],
+    [
+      "fg",
+      "SpriteLoadingAndHighscoreSupport",
+      "Loads named RGB sprites and identifies a submitted score in the returned highscore table."
+    ],
+    [
+      "eb",
+      "ClientAwtAndPacketSupport",
+      "Posts AWT wakeup events and finishes reading packets with fixed or length-prefixed framing."
+    ],
+    [
+      "qb",
+      "TrackedSoundNode",
+      "Pairs a sound stream with the node whose linkage is used to decide whether to keep tracking it."
+    ],
+    [
+      "bm",
+      "FieldValidationStatus",
+      "Provides distinct identity markers for field validation outcomes, including the pending marker and the invalid marker."
     ]
   ],
   "methods": [
@@ -14163,6 +14203,251 @@
       "(B[Ljava/lang/CharSequence;)Ljava/lang/String;",
       "joinTextFragments",
       "Source-purpose review: Joins every element of the supplied text fragment array."
+    ],
+    [
+      "qh",
+      "c",
+      "(I)[B",
+      "encodeMapTiles",
+      "Source-purpose review: Serializes the 100 by 100 tile grid into six bytes per tile."
+    ],
+    [
+      "qh",
+      "b",
+      "(B)V",
+      "drawMapEditor",
+      "Source-purpose review: Draws the tile map and the active brush preview or selection according to the editing mode."
+    ],
+    [
+      "qh",
+      "a",
+      "(I)I",
+      "getMarkerForSelectedTile",
+      "Source-purpose review: Maps the selected tile sprite index to the corresponding marker code, with minus one for ordinary tiles."
+    ],
+    [
+      "qh",
+      "a",
+      "(III)V",
+      "prepareLeaderboardScratch",
+      "Source-purpose review: Sizes the working arrays for the leaderboard response and resets the accumulated extrema and row count."
+    ],
+    [
+      "qh",
+      "a",
+      "(B)V",
+      "clearMapEditorStatics",
+      "Source-purpose review: Drops the shared sprites, key state and text references."
+    ],
+    [
+      "qh",
+      "a",
+      "([BI)V",
+      "decodeMapTiles",
+      "Source-purpose review: Unpacks the saved per-tile sprite, marker, surface type and flags into the editor planes."
+    ],
+    [
+      "qh",
+      "b",
+      "(I)V",
+      "processMapEditorInput",
+      "Source-purpose review: Handles tile edits and brush changes, and reads or saves the selected map in response to editor controls."
+    ],
+    [
+      "qh",
+      "a",
+      "([BB)V",
+      "loadMapTiles",
+      "Source-purpose review: Checks the load guard and delegates to the map tile decoder."
+    ],
+    [
+      "we",
+      "a",
+      "(B)V",
+      "drawWaypoint",
+      "Source-purpose review: Smooths the indicator position and draws an arrow towards the objective."
+    ],
+    [
+      "kc",
+      "a",
+      "(BLoc;)Z",
+      "isMarkedTileNearPlayer",
+      "Source-purpose review: Uses the point coordinates and tile index to test whether it is a marked tile near the player."
+    ],
+    [
+      "kc",
+      "a",
+      "(Ljava/lang/String;ZLjava/lang/String;)Z",
+      "containsTextOrReverse",
+      "Source-purpose review: Checks the supplied text for the search term or its reverse."
+    ],
+    [
+      "ec",
+      "a",
+      "([IB)I",
+      "countSetBits",
+      "Source-purpose review: Adds the number of set bits in each word of the integer array."
+    ],
+    [
+      "ec",
+      "a",
+      "(IIZLvm;IILjava/lang/String;)V",
+      "drawRightAlignedFixedAdvanceText",
+      "Source-purpose review: Draws from the last character to the first with a fixed horizontal advance."
+    ],
+    [
+      "ec",
+      "a",
+      "(IIZIIIII)Lhm;",
+      "queueScoreLookup",
+      "Source-purpose review: Creates a pending score lookup, puts it in the lookup queue and sends its request."
+    ],
+    [
+      "fg",
+      "a",
+      "(Lic;IZLjd;)I",
+      "findSubmittedHighscoreRow",
+      "Source-purpose review: Finds the row that matches the local display name, score and auxiliary values of the submission."
+    ],
+    [
+      "fg",
+      "b",
+      "(B)Ljava/awt/Container;",
+      "getAppletContainer",
+      "Source-purpose review: Returns the standalone frame when available and otherwise returns the applet."
+    ],
+    [
+      "fg",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lgb;Z)Lbd;",
+      "loadNamedRgbSprite",
+      "Source-purpose review: Resolves the named archive group and file and loads the RGB sprite."
+    ],
+    [
+      "fg",
+      "a",
+      "(I)Z",
+      "pollArchiveMasterIndex",
+      "Source-purpose review: Returns whether the archive master index has loaded."
+    ],
+    [
+      "ea",
+      "a",
+      "(Ljava/awt/Canvas;I)V",
+      "attachCanvasInputListeners",
+      "Source-purpose review: Attaches the keyboard, mouse and optional mouse wheel handlers to the canvas."
+    ],
+    [
+      "ea",
+      "a",
+      "(Ljd;II)V",
+      "writeHighscoreSubmission",
+      "Source-purpose review: Writes the pending submission data, appends its checksum and patches the packet length."
+    ],
+    [
+      "eb",
+      "b",
+      "(I)V",
+      "clearClientStatics",
+      "Source-purpose review: Releases the shared UI and audio resources and the outstanding download."
+    ],
+    [
+      "eb",
+      "a",
+      "(I)Z",
+      "readPendingGamePacketPayload",
+      "Source-purpose review: Reads the one-byte or two-byte length when the packet is variable length and returns whether the payload has arrived."
+    ],
+    [
+      "bb",
+      "b",
+      "(B)Ljava/lang/String;",
+      "readIncomingPacketString",
+      "Source-purpose review: Reads a string from the incoming game packet buffer."
+    ],
+    [
+      "bm",
+      "a",
+      "(BLjava/applet/Applet;)V",
+      "checkAppletUsernameParameter",
+      "Source-purpose review: Reads the username parameter and checks whether it has a valid nonzero base-37 representation."
+    ],
+    [
+      "l",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "requestAccountPage",
+      "Source-purpose review: Records the desired account page and queues the browser navigation action."
+    ],
+    [
+      "hj",
+      "d",
+      "(I)Ljava/lang/String;",
+      "getRequestedAccountPage",
+      "Source-purpose review: Returns the account page set by the link action."
+    ],
+    [
+      "ig",
+      "c",
+      "(Z)Z",
+      "canProcessAccountUi",
+      "Source-purpose review: Checks the client phase and blocking flags before handling account UI input."
+    ],
+    [
+      "wg",
+      "a",
+      "(ZII)[I",
+      "buildColorRamp",
+      "Source-purpose review: Computes 256 interpolated color entries from the supplied endpoint colors."
+    ],
+    [
+      "hi",
+      "a",
+      "(ILjava/lang/CharSequence;)I",
+      "parseDecimalInteger",
+      "Source-purpose review: Parses a decimal integer through the general radix parser."
+    ],
+    [
+      "hi",
+      "e",
+      "(I)V",
+      "clearValidatorStatics",
+      "Source-purpose review: Clears the shared message, integer scratch space and random generator."
+    ],
+    [
+      "il",
+      "a",
+      "(CB)Z",
+      "isAsciiLetter",
+      "Source-purpose review: Recognizes the ASCII uppercase and lowercase letter ranges."
+    ],
+    [
+      "jj",
+      "a",
+      "(Lp;ILp;)D",
+      "squaredWorldDistance",
+      "Source-purpose review: Returns the squared distance between two objects including their fractional tile positions."
+    ],
+    [
+      "ij",
+      "a",
+      "(IIIIZ)V",
+      "drawBeveledPanelOutline",
+      "Source-purpose review: Draws the top and bottom edges and the shaded vertical edges of a panel."
+    ],
+    [
+      "q",
+      "b",
+      "(I)V",
+      "serviceAudioAndPruneSoundNodes",
+      "Source-purpose review: Services both audio outputs and periodically removes entries whose tracked nodes have unlinked."
+    ],
+    [
+      "q",
+      "a",
+      "(I)V",
+      "clearSharedReferences",
+      "Source-purpose review: Drops the retained theme, mission, text, sprites and file references."
     ]
   ],
   "fields": [
