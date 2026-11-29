@@ -584,6 +584,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:eh",
+      "originalName": "eh",
+      "to": "LevelEntity",
+      "evidence": "Base for the player and placed objects. Holds their pose, mesh slot, level and collision shape.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ei",
       "originalName": "ei",
       "to": "IntrusiveDeque",
@@ -794,6 +801,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:h",
+      "originalName": "h",
+      "to": "IntArrayReadRequest",
+      "evidence": "Pending server request carrying an integer buffer, a one-byte selector and a completion flag checked when consuming the response.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ha",
       "originalName": "ha",
       "to": "FrameTimer",
@@ -917,6 +931,13 @@
       "originalName": "j",
       "to": "Bzip2State",
       "evidence": "Source-purpose review:32owned instance fields hold Bzip2 byte/bit counters,buffers,selectors and6x258decode tables;all constructor operations,typed synchronized byte-array decoder entry,bit reader and singleton construction reviewed. Preserve exact per-game14array allocation order/dimensions and two explicit zero stores;multidimensional array allocation/partial effects unchanged. Decoder entry captures lock target then rereads global state field,sets source/target/offset/count/bit fields in original order,calls decoder,and nulls input/output only on normal return. Do not add finally cleanup,lock changes,caching,bounds/count clamps,or alter unused supplied int. Bit reader preserves signed int arithmetic/shift masking,byte&255,buffer-index/count overflow,read/update/exception order and all literals. No method/field leaf aliases changed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ja",
+      "originalName": "ja",
+      "to": "ShadowTexture",
+      "evidence": "Serves a reusable single texture whose pixels are derived by darkening the source at shadow-mask positions.",
       "confidence": "reviewed"
     },
     {
@@ -1354,6 +1375,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:sb",
+      "originalName": "sb",
+      "to": "FloatingLevelText",
+      "evidence": "Holds text displayed at a level object screen position, rises on each tick and unlinks as its opacity fades.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:sc",
       "originalName": "sc",
       "to": "RegistrationAgreementPane",
@@ -1459,10 +1487,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ti",
+      "originalName": "ti",
+      "to": "TriangleShadowMask",
+      "evidence": "Aggregates projected occluders into a 64-by-64 mask for a terrain triangle and supplies texture variants for its coverage.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:tk",
       "originalName": "tk",
       "to": "EditableTextField",
       "evidence": "Edits and selects text, handles clipboard commands, and dispatches text change and submission events.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:tl",
+      "originalName": "tl",
+      "to": "LevelObject",
+      "evidence": "Models an object placed at level coordinates. Its type selects a model and the action applied on player contact.",
       "confidence": "reviewed"
     },
     {
@@ -1491,6 +1533,13 @@
       "originalName": "uc",
       "to": "BitmapFont",
       "evidence": "Stores glyph metrics, lays out formatted text, and calls abstract glyph rendering hooks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ud",
+      "originalName": "ud",
+      "to": "ShadowMaskContribution",
+      "evidence": "Retains a projecting shape and its generated rows in the terrain triangle shadow list.",
       "confidence": "reviewed"
     },
     {
@@ -1568,6 +1617,13 @@
       "originalName": "ve",
       "to": "AwtCursorController",
       "evidence": "Uses AWT Robot to move the pointer and manages the component’s visible, hidden and custom cursors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:vg",
+      "originalName": "vg",
+      "to": "PlayerBall",
+      "evidence": "Tracks the rolling player pose, fixed-radius collision shape, accumulated impulses, and optional spike attachment.",
       "confidence": "reviewed"
     },
     {
@@ -3769,10 +3825,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:eh.a(B)Llm;",
+      "originalName": "a",
+      "to": "createCollisionShape",
+      "evidence": "Source-purpose review: Defines how subclasses build a fresh collision shape for their current pose.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eh.a(I)V",
+      "originalName": "a",
+      "to": "removeFromScene",
+      "evidence": "Source-purpose review: Disables the entity mesh slot and removes its registered collision shape.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eh.a(IIIZ)V",
+      "originalName": "a",
+      "to": "drawBenefitsButtonFrame",
+      "evidence": "Source-purpose review: Draws the members benefits button frame and optionally animates a highlight across its width.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:eh.b(B)V",
       "originalName": "b",
       "to": "clearDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eh.b(I)V",
+      "originalName": "b",
+      "to": "refreshCollisionShape",
+      "evidence": "Source-purpose review: Creates the current collision shape and updates the shapes registered with the scene mesh batch when it has changed.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eh.c(B)V",
+      "originalName": "c",
+      "to": "closeValidationAndSetDialogMode",
+      "evidence": "Source-purpose review: Invokes the validated-field dialog close path and selects dialog mode four.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eh.c(I)V",
+      "originalName": "c",
+      "to": "updateMeshTransformFromPose",
+      "evidence": "Source-purpose review: Rounds the pose position, normalizes the rotation and updates the corresponding mesh slot transform.",
       "confidence": "reviewed"
     },
     {
@@ -5211,6 +5309,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:h.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the static login placeholder and retains the original keyboard guard path.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:h.a(Ljava/awt/Component;I)V",
       "originalName": "a",
       "to": "attachKeyboardListeners",
@@ -6072,6 +6177,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ja.a(Lec;I)Lja;",
+      "originalName": "a",
+      "to": "getFullyShadedTexture",
+      "evidence": "Source-purpose review: Darkens the entire source texture and caches the result by texture id, with a flat-color fallback.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ja.a([JI)Lja;",
+      "originalName": "a",
+      "to": "createShadedFlatColorTexture",
+      "evidence": "Source-purpose review: Uses each bit of the 64-row mask to choose between the base RGB color and its darker variant.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ja.a([JLec;I)Lja;",
+      "originalName": "a",
+      "to": "createPartiallyShadedTexture",
+      "evidence": "Source-purpose review: Applies the shadow mask to the 64- or 128-pixel texture and falls back to a flat color when source pixels are missing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ja.b()V",
+      "originalName": "b",
+      "to": "returnToReuseQueue",
+      "evidence": "Source-purpose review: Queues the texture for reuse when it is outside the secondary cache list.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ja.b(I)I",
       "originalName": "b",
       "to": "getAverageTextureColor",
@@ -6090,6 +6223,13 @@
       "originalName": "d",
       "to": "hasTexture",
       "evidence": "Source-purpose review: Reports whether a model may use the texture identifier.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ja.i(I)I",
+      "originalName": "i",
+      "to": "halveRgbChannels",
+      "evidence": "Source-purpose review: Reduces each RGB channel by roughly half without allowing bit borrows between channels.",
       "confidence": "reviewed"
     },
     {
@@ -9817,6 +9957,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:sb.a(B)V",
+      "originalName": "a",
+      "to": "advanceFadeAndRise",
+      "evidence": "Source-purpose review: Decreases text opacity, shifts it upward and removes the node once it has faded.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.a(I)V",
+      "originalName": "a",
+      "to": "clearStaticReferences",
+      "evidence": "Source-purpose review: Clears the retained weekday names.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.b(I)Z",
+      "originalName": "b",
+      "to": "pollArchiveMasterIndex",
+      "evidence": "Source-purpose review: Checks whether the master archive index is loaded through the shared archive queue.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sb.c(I)V",
+      "originalName": "c",
+      "to": "draw",
+      "evidence": "Source-purpose review: Draws the text around its retained screen coordinates with its current opacity.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:sc.a(BIILrb;)V",
       "originalName": "a",
       "to": "onTextHotspotActivated",
@@ -10608,10 +10776,87 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ti.a(B)I",
+      "originalName": "a",
+      "to": "getShadowCoverageState",
+      "evidence": "Source-purpose review: Returns empty, partial or full triangle mask coverage, using the face orientation to test its row boundaries.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.a(I)Z",
+      "originalName": "a",
+      "to": "collapseShadowContributions",
+      "evidence": "Source-purpose review: Copies the combined mask into the first entry array, releases the other arrays and replaces the list with one mask entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.a(II)Lec;",
+      "originalName": "a",
+      "to": "getShadedFlatColorTexture",
+      "evidence": "Source-purpose review: Creates or reuses the mask texture constructed from a flat color with no source texture.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.a(IILec;)Lec;",
+      "originalName": "a",
+      "to": "getShadedTexture",
+      "evidence": "Source-purpose review: Caches the fully shaded texture or a texture shaded only at bits set in the triangle mask.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.a(Lla;I)V",
+      "originalName": "a",
+      "to": "predecodeLogoAudio",
+      "evidence": "Source-purpose review: Loads the Vorbis setup and the Jagex logo sample from the archive, then decodes the full sample.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.a(Llm;I)V",
+      "originalName": "a",
+      "to": "removeOccluder",
+      "evidence": "Source-purpose review: Removes matching shape entries, releases their mask rows, and invalidates the aggregate mask and shaded texture.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ti.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.a(ZLlm;)V",
+      "originalName": "a",
+      "to": "addOccluder",
+      "evidence": "Source-purpose review: Adds a unique shape contribution and releases the aggregate rows and cached texture state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.b(B)V",
+      "originalName": "b",
+      "to": "releaseShadedTexture",
+      "evidence": "Source-purpose review: Returns the currently shaded texture to its reuse queue and clears the cached reference.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.b(I)V",
+      "originalName": "b",
+      "to": "readAndNormalizeAccountName",
+      "evidence": "Source-purpose review: Reads the retained name from the incoming packet and stores its normalized form alongside it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.c(B)Lti;",
+      "originalName": "c",
+      "to": "copyShadowState",
+      "evidence": "Source-purpose review: Copies the shadow entries and aggregate rows into a new shadow mask over the same triangle.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ti.c(I)V",
+      "originalName": "c",
+      "to": "rebuildCombinedShadowMask",
+      "evidence": "Source-purpose review: Refreshes individual shape masks and ORs their retained rows into the shared mask.",
       "confidence": "reviewed"
     },
     {
@@ -10748,10 +10993,80 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:tl.a(B)Llm;",
+      "originalName": "a",
+      "to": "createCollisionShape",
+      "evidence": "Source-purpose review: Creates a sphere centered on the object position with its radius derived from the model.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.a(ID)D",
+      "originalName": "a",
+      "to": "stepObjectMotion",
+      "evidence": "Source-purpose review: Advances enabled object physics, refreshes its model pose and returns its position projected onto the level direction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.a(IIII)Lh;",
+      "originalName": "a",
+      "to": "queueIntArrayRead",
+      "evidence": "Source-purpose review: Allocates the response buffer, stores the selector and queues and sends the read request.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.a(I[D)Z",
+      "originalName": "a",
+      "to": "overlapsPlayerSphere",
+      "evidence": "Source-purpose review: Compares the separation between the object and player centers against the sum of the two sphere radii.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.a(Lbi;I)V",
+      "originalName": "a",
+      "to": "applyContactEffect",
+      "evidence": "Source-purpose review: Projects the object coordinates to place feedback and applies the run action selected by the object type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.a(Lfj;B)Lak;",
+      "originalName": "a",
+      "to": "readScaledLineShape",
+      "evidence": "Source-purpose review: Reads scaled endpoints, line color and style into the line shape record.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:tl.d(B)V",
       "originalName": "d",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 3 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.d(I)Lkh;",
+      "originalName": "d",
+      "to": "getObjectModel",
+      "evidence": "Source-purpose review: Returns the model for this object type, caching recolored variants of the score and time pickups.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.e(B)V",
+      "originalName": "e",
+      "to": "resetToLevelPlacement",
+      "evidence": "Source-purpose review: Resets the pose to the placed coordinates, settles eligible object types and initializes the registered collision shape.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.e(I)I",
+      "originalName": "e",
+      "to": "getHorizontalBoundingRadius",
+      "evidence": "Source-purpose review: Caches the maximum radius in the model horizontal plane by object type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:tl.f(I)Z",
+      "originalName": "f",
+      "to": "isMovingRepulsionObject",
+      "evidence": "Source-purpose review: Tests the moving variant of the object that applies an outward impulse on contact.",
       "confidence": "reviewed"
     },
     {
@@ -11018,6 +11333,27 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 3 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ud.a(I)V",
+      "originalName": "a",
+      "to": "rasterizeShapeMask",
+      "evidence": "Source-purpose review: Projects the shape against the triangle and writes its oriented coverage to the 64-row mask, recording whether any bits were set.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ud.a(ZLti;)Lud;",
+      "originalName": "a",
+      "to": "copyForTriangle",
+      "evidence": "Source-purpose review: Copies the projecting shape, retained rows and empty flag to a contribution owned by another triangle.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ud.b(I)Ljava/lang/String;",
+      "originalName": "b",
+      "to": "getHoveredControlTooltip",
+      "evidence": "Source-purpose review: Returns the associated tooltip only when the control is enabled and the pointer falls within its horizontal range.",
       "confidence": "reviewed"
     },
     {
@@ -11504,6 +11840,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vg.a(B)Llm;",
+      "originalName": "a",
+      "to": "createCollisionShape",
+      "evidence": "Source-purpose review: Creates the player radius-30 spherical collision shape at the current pose.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.a(DDID)V",
+      "originalName": "a",
+      "to": "accumulateRepulsionImpulse",
+      "evidence": "Source-purpose review: Adds a fixed-magnitude impulse in the direction from the supplied point to the player.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.a(II)Lla;",
+      "originalName": "a",
+      "to": "openIndexedResourceArchive",
+      "evidence": "Source-purpose review: Delegates to the indexed archive factory with the fixed loading options used at startup.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.a(ILhc;)Lsg;",
+      "originalName": "a",
+      "to": "initializeLevelScene",
+      "evidence": "Source-purpose review: Creates the scene with terrain, the player model, placed objects and the terrain skirt, then initializes their poses.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.a(ILkh;)Lkh;",
+      "originalName": "a",
+      "to": "createModelWithSpikes",
+      "evidence": "Source-purpose review: Combines the supplied player mesh with the spike mesh and constructs the replacement model.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vg.a(Ljava/lang/CharSequence;B)[B",
       "originalName": "a",
       "to": "encodeCp1252Bytes",
@@ -11511,10 +11882,59 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:vg.a(Z[I)V",
+      "originalName": "a",
+      "to": "copyPositionTo",
+      "evidence": "Source-purpose review: Copies the three rounded player coordinates into the supplied destination.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.a([DI)V",
+      "originalName": "a",
+      "to": "resetPlayerPose",
+      "evidence": "Source-purpose review: Copies a new pose, clears impulses and spike state, settles the player against the terrain and updates the mesh.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.a([DZDZIZ)D",
+      "originalName": "a",
+      "to": "stepPlayerPhysics",
+      "evidence": "Source-purpose review: Advances the player pose with controls and accumulated impulses, clears the impulse buffer, and updates the render transform.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.a([Lsm;I)Lsm;",
+      "originalName": "a",
+      "to": "compositeIndexedSprites",
+      "evidence": "Source-purpose review: Takes the union of the input sprite bounds and composites clipped pixel regions using the shared palette.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.b(ILkh;)V",
+      "originalName": "b",
+      "to": "setSceneModel",
+      "evidence": "Source-purpose review: Combines the mesh with the spike attachment when enabled and installs it in the player mesh slot.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:vg.d(B)V",
       "originalName": "d",
       "to": "clearStaticReferences",
       "evidence": "Source-reviewed pure cleanup: only owned static reference null assignments, primitive parameter guards, return and braces after inert default locals. Each reference ownership and no-shadow binding proved against the current source/dictionary; guard order, partial cleanup and arithmetic-free predicates preserved. No scalar clearing or helper calls introduced.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.d(I)Z",
+      "originalName": "d",
+      "to": "allowsEmptyCredentials",
+      "evidence": "Source-purpose review: Reports the account mode tested by the submit path before it requires both credential fields to contain text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vg.e(I)V",
+      "originalName": "e",
+      "to": "enableSpikeAttachment",
+      "evidence": "Source-purpose review: Sets the spikes flag and reapplies the current model with its attachment.",
       "confidence": "reviewed"
     },
     {
@@ -12052,7 +12472,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torquing-rules.mjs": "b674df8f6fc057fcef43aaf3c7ed23d0ed0597554f2747a6ce7c641593b6a60c",
-      "torquing-names.json": "7097e09aac66dbbc0e7e921c7f7e996831d7ee9a82625545375b83569af8d8a5",
+      "torquing-names.json": "e9681b153baa64b0c3001e4af82a16d24b9a7cec2f1ab6de070bdd0274a3362e",
       "reproduce-torquing.mjs": "2a778be33cf09997c514713d57df9e717c13ffbbb82534f476bf9fdb039bf6a2",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

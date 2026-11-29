@@ -664,6 +664,46 @@
       "qa",
       "TriangleContactSupport",
       "Computes the nearest point, distance and normal for triangle geometry, with shared account and menu text retained by the same owner."
+    ],
+    [
+      "eh",
+      "LevelEntity",
+      "Base for the player and placed objects. Holds their pose, mesh slot, level and collision shape."
+    ],
+    [
+      "tl",
+      "LevelObject",
+      "Models an object placed at level coordinates. Its type selects a model and the action applied on player contact."
+    ],
+    [
+      "vg",
+      "PlayerBall",
+      "Tracks the rolling player pose, fixed-radius collision shape, accumulated impulses, and optional spike attachment."
+    ],
+    [
+      "ti",
+      "TriangleShadowMask",
+      "Aggregates projected occluders into a 64-by-64 mask for a terrain triangle and supplies texture variants for its coverage."
+    ],
+    [
+      "ja",
+      "ShadowTexture",
+      "Serves a reusable single texture whose pixels are derived by darkening the source at shadow-mask positions."
+    ],
+    [
+      "ud",
+      "ShadowMaskContribution",
+      "Retains a projecting shape and its generated rows in the terrain triangle shadow list."
+    ],
+    [
+      "sb",
+      "FloatingLevelText",
+      "Holds text displayed at a level object screen position, rises on each tick and unlinks as its opacity fades."
+    ],
+    [
+      "h",
+      "IntArrayReadRequest",
+      "Pending server request carrying an integer buffer, a one-byte selector and a completion flag checked when consuming the response."
     ]
   ],
   "methods": [
@@ -10438,6 +10478,370 @@
       "(II)V",
       "showRunResultScreen",
       "Source-purpose review: Stores the requested result variant, switches to the run result screen and updates the two related resource groups."
+    ],
+    [
+      "eh",
+      "c",
+      "(B)V",
+      "closeValidationAndSetDialogMode",
+      "Source-purpose review: Invokes the validated-field dialog close path and selects dialog mode four."
+    ],
+    [
+      "eh",
+      "a",
+      "(B)Llm;",
+      "createCollisionShape",
+      "Source-purpose review: Defines how subclasses build a fresh collision shape for their current pose."
+    ],
+    [
+      "eh",
+      "b",
+      "(I)V",
+      "refreshCollisionShape",
+      "Source-purpose review: Creates the current collision shape and updates the shapes registered with the scene mesh batch when it has changed."
+    ],
+    [
+      "eh",
+      "a",
+      "(IIIZ)V",
+      "drawBenefitsButtonFrame",
+      "Source-purpose review: Draws the members benefits button frame and optionally animates a highlight across its width."
+    ],
+    [
+      "eh",
+      "a",
+      "(I)V",
+      "removeFromScene",
+      "Source-purpose review: Disables the entity mesh slot and removes its registered collision shape."
+    ],
+    [
+      "eh",
+      "c",
+      "(I)V",
+      "updateMeshTransformFromPose",
+      "Source-purpose review: Rounds the pose position, normalizes the rotation and updates the corresponding mesh slot transform."
+    ],
+    [
+      "tl",
+      "a",
+      "(Lfj;B)Lak;",
+      "readScaledLineShape",
+      "Source-purpose review: Reads scaled endpoints, line color and style into the line shape record."
+    ],
+    [
+      "tl",
+      "f",
+      "(I)Z",
+      "isMovingRepulsionObject",
+      "Source-purpose review: Tests the moving variant of the object that applies an outward impulse on contact."
+    ],
+    [
+      "tl",
+      "a",
+      "(B)Llm;",
+      "createCollisionShape",
+      "Source-purpose review: Creates a sphere centered on the object position with its radius derived from the model."
+    ],
+    [
+      "tl",
+      "d",
+      "(I)Lkh;",
+      "getObjectModel",
+      "Source-purpose review: Returns the model for this object type, caching recolored variants of the score and time pickups."
+    ],
+    [
+      "tl",
+      "a",
+      "(IIII)Lh;",
+      "queueIntArrayRead",
+      "Source-purpose review: Allocates the response buffer, stores the selector and queues and sends the read request."
+    ],
+    [
+      "tl",
+      "a",
+      "(Lbi;I)V",
+      "applyContactEffect",
+      "Source-purpose review: Projects the object coordinates to place feedback and applies the run action selected by the object type."
+    ],
+    [
+      "tl",
+      "a",
+      "(I[D)Z",
+      "overlapsPlayerSphere",
+      "Source-purpose review: Compares the separation between the object and player centers against the sum of the two sphere radii."
+    ],
+    [
+      "tl",
+      "e",
+      "(I)I",
+      "getHorizontalBoundingRadius",
+      "Source-purpose review: Caches the maximum radius in the model horizontal plane by object type."
+    ],
+    [
+      "tl",
+      "a",
+      "(ID)D",
+      "stepObjectMotion",
+      "Source-purpose review: Advances enabled object physics, refreshes its model pose and returns its position projected onto the level direction."
+    ],
+    [
+      "tl",
+      "e",
+      "(B)V",
+      "resetToLevelPlacement",
+      "Source-purpose review: Resets the pose to the placed coordinates, settles eligible object types and initializes the registered collision shape."
+    ],
+    [
+      "vg",
+      "e",
+      "(I)V",
+      "enableSpikeAttachment",
+      "Source-purpose review: Sets the spikes flag and reapplies the current model with its attachment."
+    ],
+    [
+      "vg",
+      "a",
+      "([Lsm;I)Lsm;",
+      "compositeIndexedSprites",
+      "Source-purpose review: Takes the union of the input sprite bounds and composites clipped pixel regions using the shared palette."
+    ],
+    [
+      "vg",
+      "a",
+      "(DDID)V",
+      "accumulateRepulsionImpulse",
+      "Source-purpose review: Adds a fixed-magnitude impulse in the direction from the supplied point to the player."
+    ],
+    [
+      "vg",
+      "a",
+      "(ILhc;)Lsg;",
+      "initializeLevelScene",
+      "Source-purpose review: Creates the scene with terrain, the player model, placed objects and the terrain skirt, then initializes their poses."
+    ],
+    [
+      "vg",
+      "d",
+      "(I)Z",
+      "allowsEmptyCredentials",
+      "Source-purpose review: Reports the account mode tested by the submit path before it requires both credential fields to contain text."
+    ],
+    [
+      "vg",
+      "a",
+      "(Z[I)V",
+      "copyPositionTo",
+      "Source-purpose review: Copies the three rounded player coordinates into the supplied destination."
+    ],
+    [
+      "vg",
+      "b",
+      "(ILkh;)V",
+      "setSceneModel",
+      "Source-purpose review: Combines the mesh with the spike attachment when enabled and installs it in the player mesh slot."
+    ],
+    [
+      "vg",
+      "a",
+      "([DZDZIZ)D",
+      "stepPlayerPhysics",
+      "Source-purpose review: Advances the player pose with controls and accumulated impulses, clears the impulse buffer, and updates the render transform."
+    ],
+    [
+      "vg",
+      "a",
+      "(ILkh;)Lkh;",
+      "createModelWithSpikes",
+      "Source-purpose review: Combines the supplied player mesh with the spike mesh and constructs the replacement model."
+    ],
+    [
+      "vg",
+      "a",
+      "(II)Lla;",
+      "openIndexedResourceArchive",
+      "Source-purpose review: Delegates to the indexed archive factory with the fixed loading options used at startup."
+    ],
+    [
+      "vg",
+      "a",
+      "([DI)V",
+      "resetPlayerPose",
+      "Source-purpose review: Copies a new pose, clears impulses and spike state, settles the player against the terrain and updates the mesh."
+    ],
+    [
+      "vg",
+      "a",
+      "(B)Llm;",
+      "createCollisionShape",
+      "Source-purpose review: Creates the player radius-30 spherical collision shape at the current pose."
+    ],
+    [
+      "ti",
+      "a",
+      "(IILec;)Lec;",
+      "getShadedTexture",
+      "Source-purpose review: Caches the fully shaded texture or a texture shaded only at bits set in the triangle mask."
+    ],
+    [
+      "ti",
+      "a",
+      "(Llm;I)V",
+      "removeOccluder",
+      "Source-purpose review: Removes matching shape entries, releases their mask rows, and invalidates the aggregate mask and shaded texture."
+    ],
+    [
+      "ti",
+      "a",
+      "(II)Lec;",
+      "getShadedFlatColorTexture",
+      "Source-purpose review: Creates or reuses the mask texture constructed from a flat color with no source texture."
+    ],
+    [
+      "ti",
+      "c",
+      "(B)Lti;",
+      "copyShadowState",
+      "Source-purpose review: Copies the shadow entries and aggregate rows into a new shadow mask over the same triangle."
+    ],
+    [
+      "ti",
+      "c",
+      "(I)V",
+      "rebuildCombinedShadowMask",
+      "Source-purpose review: Refreshes individual shape masks and ORs their retained rows into the shared mask."
+    ],
+    [
+      "ti",
+      "a",
+      "(Lla;I)V",
+      "predecodeLogoAudio",
+      "Source-purpose review: Loads the Vorbis setup and the Jagex logo sample from the archive, then decodes the full sample."
+    ],
+    [
+      "ti",
+      "b",
+      "(I)V",
+      "readAndNormalizeAccountName",
+      "Source-purpose review: Reads the retained name from the incoming packet and stores its normalized form alongside it."
+    ],
+    [
+      "ti",
+      "a",
+      "(ZLlm;)V",
+      "addOccluder",
+      "Source-purpose review: Adds a unique shape contribution and releases the aggregate rows and cached texture state."
+    ],
+    [
+      "ti",
+      "b",
+      "(B)V",
+      "releaseShadedTexture",
+      "Source-purpose review: Returns the currently shaded texture to its reuse queue and clears the cached reference."
+    ],
+    [
+      "ti",
+      "a",
+      "(I)Z",
+      "collapseShadowContributions",
+      "Source-purpose review: Copies the combined mask into the first entry array, releases the other arrays and replaces the list with one mask entry."
+    ],
+    [
+      "ti",
+      "a",
+      "(B)I",
+      "getShadowCoverageState",
+      "Source-purpose review: Returns empty, partial or full triangle mask coverage, using the face orientation to test its row boundaries."
+    ],
+    [
+      "ja",
+      "b",
+      "()V",
+      "returnToReuseQueue",
+      "Source-purpose review: Queues the texture for reuse when it is outside the secondary cache list."
+    ],
+    [
+      "ja",
+      "a",
+      "(Lec;I)Lja;",
+      "getFullyShadedTexture",
+      "Source-purpose review: Darkens the entire source texture and caches the result by texture id, with a flat-color fallback."
+    ],
+    [
+      "ja",
+      "a",
+      "([JI)Lja;",
+      "createShadedFlatColorTexture",
+      "Source-purpose review: Uses each bit of the 64-row mask to choose between the base RGB color and its darker variant."
+    ],
+    [
+      "ja",
+      "a",
+      "([JLec;I)Lja;",
+      "createPartiallyShadedTexture",
+      "Source-purpose review: Applies the shadow mask to the 64- or 128-pixel texture and falls back to a flat color when source pixels are missing."
+    ],
+    [
+      "ja",
+      "i",
+      "(I)I",
+      "halveRgbChannels",
+      "Source-purpose review: Reduces each RGB channel by roughly half without allowing bit borrows between channels."
+    ],
+    [
+      "ud",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getHoveredControlTooltip",
+      "Source-purpose review: Returns the associated tooltip only when the control is enabled and the pointer falls within its horizontal range."
+    ],
+    [
+      "ud",
+      "a",
+      "(ZLti;)Lud;",
+      "copyForTriangle",
+      "Source-purpose review: Copies the projecting shape, retained rows and empty flag to a contribution owned by another triangle."
+    ],
+    [
+      "ud",
+      "a",
+      "(I)V",
+      "rasterizeShapeMask",
+      "Source-purpose review: Projects the shape against the triangle and writes its oriented coverage to the 64-row mask, recording whether any bits were set."
+    ],
+    [
+      "sb",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the retained weekday names."
+    ],
+    [
+      "sb",
+      "a",
+      "(B)V",
+      "advanceFadeAndRise",
+      "Source-purpose review: Decreases text opacity, shifts it upward and removes the node once it has faded."
+    ],
+    [
+      "sb",
+      "b",
+      "(I)Z",
+      "pollArchiveMasterIndex",
+      "Source-purpose review: Checks whether the master archive index is loaded through the shared archive queue."
+    ],
+    [
+      "sb",
+      "c",
+      "(I)V",
+      "draw",
+      "Source-purpose review: Draws the text around its retained screen coordinates with its current opacity."
+    ],
+    [
+      "h",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the static login placeholder and retains the original keyboard guard path."
     ]
   ],
   "fields": [
