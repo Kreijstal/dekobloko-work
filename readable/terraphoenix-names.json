@@ -654,6 +654,26 @@
       "ch",
       "ResearchScreen",
       "Renders the research equipment catalog and tracks the highlighted item and panel motion."
+    ],
+    [
+      "vl",
+      "SquadEquipmentScreen",
+      "Renders and animates the squad equipment screen opened from mission selection."
+    ],
+    [
+      "qk",
+      "WeightedObjectCache",
+      "Keeps objects in a keyed table and ordered queue and charges each entry against the available weight."
+    ],
+    [
+      "wc",
+      "WeightedCacheEntry",
+      "Defines the cached value or reference and carries the weight restored on eviction."
+    ],
+    [
+      "be",
+      "StrongCacheEntry",
+      "Holds the cached object directly in a field and identifies itself as a strong entry."
     ]
   ],
   "methods": [
@@ -10358,6 +10378,286 @@
       "(ZBIILTerraphoenix;I)V",
       "drawResearchArmorCard",
       "Source-purpose review: Renders the selected armor card and records its negative selection index."
+    ],
+    [
+      "Terraphoenix",
+      "r",
+      "(B)V",
+      "updateActiveBattleAndCamera",
+      "Source-purpose review: Advances the active battle, moves or restores the battle camera, and handles view shortcuts."
+    ],
+    [
+      "Terraphoenix",
+      "r",
+      "(I)V",
+      "toggleFullscreen",
+      "Source-purpose review: Exits an existing fullscreen frame or invokes fullscreen entry when none is open."
+    ],
+    [
+      "Terraphoenix",
+      "g",
+      "(Z)V",
+      "drawBriefingImageScan",
+      "Source-purpose review: Reveals the briefing image through a moving clip and draws the green scan lines."
+    ],
+    [
+      "e",
+      "a",
+      "(IIBIILci;)V",
+      "writeSceneryDepthMask",
+      "Source-purpose review: Writes depth for visible pixels of a scenery sprite using its depth template and map layer."
+    ],
+    [
+      "e",
+      "a",
+      "(IIILci;ZI)V",
+      "writeTileSpriteDepthMask",
+      "Source-purpose review: Writes depth values for the nontransparent pixels of the tile sprite, with an optional shaped depth profile."
+    ],
+    [
+      "e",
+      "a",
+      "(BIILci;)V",
+      "writeTallSceneryDepthMask",
+      "Source-purpose review: Writes the tall scenery sprite’s depth profile using its height and horizontal distance from the sprite center."
+    ],
+    [
+      "dk",
+      "a",
+      "(I)V",
+      "scatterTerrainFeatures",
+      "Source-purpose review: Uses neighboring terrain and randomized placement to add open terrain and scenery tiles during map generation."
+    ],
+    [
+      "dk",
+      "a",
+      "(B)V",
+      "placeCityMapSections",
+      "Source-purpose review: Finds clear map space for randomly selected city sections and decodes those sections into the map."
+    ],
+    [
+      "dl",
+      "a",
+      "(IZI)V",
+      "toggleSharedTileEdgeFlag",
+      "Source-purpose review: Toggles an edge bit on the current tile and the corresponding opposite edge on its neighbor."
+    ],
+    [
+      "dl",
+      "a",
+      "(II[Lgi;IBZ)I",
+      "drawIsometricTileStack",
+      "Source-purpose review: Renders the visible terrain and scenery, then recurses to draw higher layers."
+    ],
+    [
+      "dl",
+      "a",
+      "(ZII[IIIIIIIIIIIIII)V",
+      "rasterizeHalfBlendedGradientTriangle",
+      "Source-purpose review: Draws shaded triangle scanlines, blending the interpolated colors with the current pixels."
+    ],
+    [
+      "dl",
+      "b",
+      "(I)V",
+      "clearTileStaticReferences",
+      "Source-purpose review: Clears the static references associated with the map tile class."
+    ],
+    [
+      "gi",
+      "a",
+      "(IIIB)Lgi;",
+      "damageSceneryAndFloorTile",
+      "Source-purpose review: Applies the tile’s scenery or floor damage mapping and drops a unit if its floor is destroyed."
+    ],
+    [
+      "gi",
+      "a",
+      "(BZ)V",
+      "resolveProjectileImpact",
+      "Source-purpose review: Selects the impact cue and applies the effect to visible nearby tiles and units."
+    ],
+    [
+      "gi",
+      "a",
+      "(IIII)Lgi;",
+      "resolveSceneryCollision",
+      "Source-purpose review: Resolves a collision with scenery and replaces the hit object with its damaged variant when appropriate."
+    ],
+    [
+      "gi",
+      "a",
+      "(Ldl;ZI)Lgi;",
+      "damageXEdgeScenery",
+      "Source-purpose review: Applies the damage mapping to one axis of tile-edge objects and restores the matching edge flags."
+    ],
+    [
+      "gi",
+      "a",
+      "(BZLdl;)Lgi;",
+      "damageYEdgeScenery",
+      "Source-purpose review: Applies the damage mapping to the other tile-edge axis and updates the flags shared with its neighbor."
+    ],
+    [
+      "gi",
+      "a",
+      "(I)V",
+      "resolveDirectProjectileImpact",
+      "Source-purpose review: Invokes the impact handler with the direct-hit flag set."
+    ],
+    [
+      "gi",
+      "a",
+      "(Lfa;Lfa;Lfa;I)V",
+      "loadCommonInterfaceAssets",
+      "Source-purpose review: Loads the shared frames, buttons, logos, and fonts from the common UI archive."
+    ],
+    [
+      "vl",
+      "a",
+      "(LTerraphoenix;I)Lvl;",
+      "advanceEquipmentScreenTransition",
+      "Source-purpose review: Advances the equipment panel toward its open or closed position and activates the screen when fully open."
+    ],
+    [
+      "vl",
+      "a",
+      "(B)Lvl;",
+      "advanceEquipmentScreenExit",
+      "Source-purpose review: Slides the panel off-screen and removes it when its exit animation completes."
+    ],
+    [
+      "vl",
+      "a",
+      "(ILTerraphoenix;)V",
+      "drawSquadEquipmentScreen",
+      "Source-purpose review: Draws the equipment panel over the campaign view with its current slide offset and equipment selections."
+    ],
+    [
+      "vl",
+      "a",
+      "(ILjava/io/File;)[B",
+      "readEntireFile",
+      "Source-purpose review: Uses the file length to read all bytes, including map files read by the editor."
+    ],
+    [
+      "pc",
+      "a",
+      "(III)I",
+      "floorDivide",
+      "Source-purpose review: Uses the dividend sign to round division toward negative infinity for a positive divisor."
+    ],
+    [
+      "pc",
+      "a",
+      "(Lci;I)V",
+      "setMembershipLogoSprite",
+      "Source-purpose review: Stores the title sprite drawn beside the membership text in the membership panel."
+    ],
+    [
+      "ad",
+      "a",
+      "(II)V",
+      "updateIntroMeshTransform",
+      "Source-purpose review: Computes the current intro mesh transform from the elapsed animation frame and mesh orientation."
+    ],
+    [
+      "ad",
+      "a",
+      "(ZIZ)V",
+      "drawIntroOverlay",
+      "Source-purpose review: Dims or clears the frame before drawing the intro sequence overlay."
+    ],
+    [
+      "ad",
+      "a",
+      "(I)V",
+      "activateTutorialStep",
+      "Source-purpose review: Configures the current tutorial step and marks its panel active."
+    ],
+    [
+      "hk",
+      "a",
+      "(Z)V",
+      "clearMissionResultStaticReferences",
+      "Source-purpose review: Clears the static resources held by the mission result class."
+    ],
+    [
+      "hk",
+      "a",
+      "(II[BI[I)V",
+      "groupMeshFacesByPriority",
+      "Source-purpose review: Uses each face’s priority to group the faces from the existing depth buckets."
+    ],
+    [
+      "hk",
+      "a",
+      "(Ljava/awt/Canvas;B)V",
+      "detachCanvasInputListeners",
+      "Source-purpose review: Unregisters the keyboard, mouse, and optional wheel listeners from a canvas."
+    ],
+    [
+      "qk",
+      "a",
+      "(JI)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Fetches an entry by key, refreshes its recency, and removes or promotes reference-backed entries as needed."
+    ],
+    [
+      "qk",
+      "a",
+      "(BLjava/lang/Object;J)V",
+      "putUnitWeightValue",
+      "Source-purpose review: Inserts the supplied value under its key with the default weight of one."
+    ],
+    [
+      "qk",
+      "a",
+      "(BJ)V",
+      "removeCacheKey",
+      "Source-purpose review: Looks up the entry for the specified key and removes it."
+    ],
+    [
+      "qk",
+      "a",
+      "(Lwc;I)V",
+      "unlinkCacheEntryAndRestoreWeight",
+      "Source-purpose review: Unlinks an entry from both containers and restores its weight to the allocation."
+    ],
+    [
+      "qk",
+      "a",
+      "(Ljava/lang/Object;JIB)V",
+      "putWeightedValue",
+      "Source-purpose review: Debits the new entry’s weight, evicts older entries to free space, and inserts the value."
+    ],
+    [
+      "be",
+      "d",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Returns false for an entry that stores the cached value directly."
+    ],
+    [
+      "wc",
+      "d",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Declares the reference-kind check used to decide whether to promote a cache entry on lookup."
+    ],
+    [
+      "be",
+      "d",
+      "(B)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Returns the value stored by the strong cache entry."
+    ],
+    [
+      "wc",
+      "d",
+      "(B)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Declares value retrieval for each cache entry implementation."
     ]
   ],
   "fields": [
