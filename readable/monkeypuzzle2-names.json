@@ -659,6 +659,76 @@
       "ng",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "aj",
+      "AccountFormTextValue",
+      "Pairs the text supplied by an account form with the flag that controls whether the optional request includes it."
+    ],
+    [
+      "ak",
+      "StatefulStyledWidget",
+      "Maintains the per-state styles and combines them to paint the current widget."
+    ],
+    [
+      "cb",
+      "GameSocketAndFontSupport",
+      "Polls the game connection and loads bitmap fonts by archive names."
+    ],
+    [
+      "di",
+      "HighscoreSubmissionAndStartupSupport",
+      "Queues highscore submissions and checks the startup archive readiness."
+    ],
+    [
+      "ec",
+      "ClientStartupAndDialogSupport",
+      "Formats startup archive status, draws the startup meshes and polls the account dialog."
+    ],
+    [
+      "gg",
+      "NineSliceFrame",
+      "Stores frame sprites for the tiled frame drawing routine."
+    ],
+    [
+      "hc",
+      "WidgetAppearanceState",
+      "Stores and draws the frame, graphic, text insets and text colors for a widget state."
+    ],
+    [
+      "ig",
+      "MeshViewport",
+      "Stores the mesh projection center and scanline offsets derived from the software raster clip."
+    ],
+    [
+      "ii",
+      "WidgetStyleProperties",
+      "Stores configurable widget styles and merges properties defined by a supplied style."
+    ],
+    [
+      "lg",
+      "TrackerMusicModule",
+      "Stores tracker orders, pattern bytes and channel and sample data for playback."
+    ],
+    [
+      "pa",
+      "SpriteOverlapTest",
+      "Tests the intersection of two sprite masks for overlapping nontransparent pixels."
+    ],
+    [
+      "qf",
+      "TrackerModulePlayer",
+      "Tracks channel samples, advances pattern rows and schedules module changes in the PCM mixer."
+    ],
+    [
+      "ri",
+      "GameAssetsAndSpriteSupport",
+      "Loads game sound resources and builds indexed sprite variants for the interface."
+    ],
+    [
+      "ub",
+      "RasterBufferAndIntroSupport",
+      "Creates a component raster buffer with a fallback and exposes the intro animation completion test."
     ]
   ],
   "methods": [
@@ -8739,6 +8809,503 @@
       "([BIIB)V",
       "fillByteArrayRange",
       "Source-purpose review: Fills the requested byte array segment with the same byte value."
+    ],
+    [
+      "ai",
+      "b",
+      "(II)V",
+      "drawOpaque",
+      "Source-purpose review: Draws indexed pixels with fully opaque palette colors and clips to the raster."
+    ],
+    [
+      "aj",
+      "b",
+      "(I)Z",
+      "shouldIncludeText",
+      "Source-purpose review: Returns the form value’s flag used to decide whether the optional request includes the text."
+    ],
+    [
+      "aj",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getText",
+      "Source-purpose review: Returns the stored text."
+    ],
+    [
+      "ak",
+      "a",
+      "([Lle;II)V",
+      "setFrameSpritesForState",
+      "Source-purpose review: Allocates the state style if needed and assigns its frame sprites."
+    ],
+    [
+      "ak",
+      "a",
+      "([Lle;I)V",
+      "setFrameSpritesForAllStates",
+      "Source-purpose review: Updates frame sprites for every defined state."
+    ],
+    [
+      "ak",
+      "a",
+      "(ILak;Z)V",
+      "copyStateStylesTo",
+      "Source-purpose review: Copies the base style and optionally copies each defined appearance state into the target."
+    ],
+    [
+      "ak",
+      "c",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the static appearance support references."
+    ],
+    [
+      "ak",
+      "a",
+      "(BLle;)V",
+      "setOverlaySpriteForAllStates",
+      "Source-purpose review: Sets the aligned overlay sprite on every defined appearance state."
+    ],
+    [
+      "ak",
+      "a",
+      "(BI)Lhc;",
+      "createAppearanceForState",
+      "Source-purpose review: Replaces the appearance at the supplied state index and returns it for configuration."
+    ],
+    [
+      "cb",
+      "a",
+      "(IZ)Z",
+      "pollGameSocketConnection",
+      "Source-purpose review: Starts or polls the asynchronous game socket request and advances the connection phase when it resolves."
+    ],
+    [
+      "cb",
+      "b",
+      "(Z)V",
+      "clearSharedInputHandler",
+      "Source-purpose review: Releases the shared input handler under its lock."
+    ],
+    [
+      "cb",
+      "a",
+      "(Z)Z",
+      "isGameSessionConnected",
+      "Source-purpose review: Requires a game socket and the connected phase."
+    ],
+    [
+      "cb",
+      "a",
+      "(Ljava/lang/String;Lad;ILad;Ljava/lang/String;)Ltb;",
+      "loadCoverageBitmapFontByName",
+      "Source-purpose review: Resolves the glyph group and file names before loading the coverage font."
+    ],
+    [
+      "cc",
+      "b",
+      "(Z)V",
+      "initializeLogoRasterization",
+      "Source-purpose review: Syncs the mesh viewport and builds the specular lookup table used when drawing the startup logo."
+    ],
+    [
+      "cc",
+      "a",
+      "(IZZ)V",
+      "drawAccountDialogBackdrop",
+      "Source-purpose review: Clears or dims the raster before drawing the account overlay."
+    ],
+    [
+      "di",
+      "a",
+      "(IIII[IIIIB)Ld;",
+      "queueHighscoreSubmission",
+      "Source-purpose review: Queues the score record and writes the submission."
+    ],
+    [
+      "di",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/String;)Z",
+      "containsTextOrReverseIgnoringSeparators",
+      "Source-purpose review: Removes the supplied separator from the searched string and checks for the given text or its reverse."
+    ],
+    [
+      "dc",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/String;Lud;Lad;)Llg;",
+      "loadTrackerMusicByName",
+      "Source-purpose review: Looks up tracker music archive IDs from the group and file names."
+    ],
+    [
+      "dc",
+      "a",
+      "(B)V",
+      "clearMeshFaceDepthBuckets",
+      "Source-purpose review: Zeros every face depth bucket count."
+    ],
+    [
+      "ec",
+      "a",
+      "(I)I",
+      "pollAccountDialogAction",
+      "Source-purpose review: Processes pending pointer and keyboard input, then returns the account dialog action."
+    ],
+    [
+      "ec",
+      "b",
+      "(I)V",
+      "drawStartupLogoMeshes",
+      "Source-purpose review: Projects and renders the startup logo meshes."
+    ],
+    [
+      "ec",
+      "a",
+      "(Lad;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+      "formatArchiveLoadingStatus",
+      "Source-purpose review: Uses one label while the index loads and formats the archive completion percentage after the index is ready."
+    ],
+    [
+      "ei",
+      "a",
+      "(Lad;BLud;II)Llg;",
+      "loadTrackerMusicById",
+      "Source-purpose review: Reads the module file by group and file IDs and constructs the tracker module."
+    ],
+    [
+      "gg",
+      "a",
+      "([II[BII)V",
+      "groupMeshFacesByPriority",
+      "Source-purpose review: Distributes bucketed mesh faces into the priority groups used by the renderer."
+    ],
+    [
+      "gg",
+      "a",
+      "(IIZII)V",
+      "drawFrame",
+      "Source-purpose review: Draws the frame using the stored sprite slices."
+    ],
+    [
+      "gg",
+      "c",
+      "(I)I",
+      "getClientTickRate",
+      "Source-purpose review: Returns the tick rate in hertz from the tick interval in nanoseconds."
+    ],
+    [
+      "hc",
+      "a",
+      "(ILak;IILwe;Lhc;)V",
+      "applyDefinedAppearance",
+      "Source-purpose review: Optionally draws and resets the destination before applying the explicitly defined appearance properties."
+    ],
+    [
+      "hc",
+      "a",
+      "(BLgk;)V",
+      "readPackedScoreRow",
+      "Source-purpose review: Decodes the bit-packed integers belonging to a score row."
+    ],
+    [
+      "hc",
+      "a",
+      "(II)Lhc;",
+      "setVerticalContentOffset",
+      "Source-purpose review: Sets the Y offset used for the overlay sprite and text."
+    ],
+    [
+      "hc",
+      "a",
+      "(IB)Lhc;",
+      "setTextColor",
+      "Source-purpose review: Sets the text color, including the negative value that suppresses text drawing."
+    ],
+    [
+      "hc",
+      "a",
+      "(I[Lle;)Lhc;",
+      "setFrameSprites",
+      "Source-purpose review: Sets the frame sprites stored in this appearance."
+    ],
+    [
+      "hc",
+      "a",
+      "(Lak;Lwe;BII)V",
+      "drawWidgetAppearance",
+      "Source-purpose review: Draws the sliced frame, aligned overlay sprite and style-dependent text."
+    ],
+    [
+      "hc",
+      "b",
+      "(II)Lhc;",
+      "setHorizontalContentOffset",
+      "Source-purpose review: Sets the X offset used for the overlay sprite and text."
+    ],
+    [
+      "hc",
+      "a",
+      "(ZI)Lhc;",
+      "setTextShadowColor",
+      "Source-purpose review: Sets the text shadow color passed to the font renderer."
+    ],
+    [
+      "hc",
+      "a",
+      "(ILhc;)V",
+      "copyAppearanceTo",
+      "Source-purpose review: Copies each appearance field to the target."
+    ],
+    [
+      "hc",
+      "a",
+      "(BZ)Lhc;",
+      "setPaintBeforeApplying",
+      "Source-purpose review: Controls whether the destination appearance is painted before this style is applied."
+    ],
+    [
+      "hc",
+      "a",
+      "(I)V",
+      "resetAppearance",
+      "Source-purpose review: Returns the appearance fields to the default colors, offsets and opacity."
+    ],
+    [
+      "ig",
+      "b",
+      "()V",
+      "syncViewportToRasterClip",
+      "Source-purpose review: Uses the current software raster clip as the mesh viewport."
+    ],
+    [
+      "ig",
+      "c",
+      "()V",
+      "centerProjection",
+      "Source-purpose review: Places the projection center at the midpoint of the viewport."
+    ],
+    [
+      "ig",
+      "a",
+      "(IIII)V",
+      "setViewportBounds",
+      "Source-purpose review: Sets viewport dimensions and rebuilds the per-scanline offsets."
+    ],
+    [
+      "ii",
+      "a",
+      "(Lmd;Ljava/lang/String;IIIIIII)V",
+      "initializeArchiveServices",
+      "Source-purpose review: Stores connection settings and creates the archive network support objects."
+    ],
+    [
+      "ii",
+      "a",
+      "(Z)Ljava/applet/Applet;",
+      "getActiveApplet",
+      "Source-purpose review: Returns the embedding applet when present or the game applet."
+    ],
+    [
+      "ii",
+      "a",
+      "(Lii;Z)V",
+      "inheritDefinedStyleProperties",
+      "Source-purpose review: Copies the fields whose values are defined by the supplied widget style."
+    ],
+    [
+      "la",
+      "a",
+      "(Ljava/lang/Throwable;Ljava/lang/String;)Ldd;",
+      "wrapClientException",
+      "Source-purpose review: Adds context to an existing client exception or wraps the original throwable."
+    ],
+    [
+      "lg",
+      "b",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the static playback and shared support references."
+    ],
+    [
+      "lg",
+      "a",
+      "(B)V",
+      "readLocalDisplayName",
+      "Source-purpose review: Reads the supplied local player name and stores its normalized form."
+    ],
+    [
+      "lg",
+      "a",
+      "(I)V",
+      "loadPendingInstrumentSamples",
+      "Source-purpose review: Loads the missing instrument samples and releases the archive reference once all samples are available."
+    ],
+    [
+      "lh",
+      "a",
+      "(Lad;Lad;Lad;I)V",
+      "loadCommonInterfaceAssets",
+      "Source-purpose review: Loads the fonts, frame sprites, buttons and display mode artwork used by the shared interface."
+    ],
+    [
+      "o",
+      "a",
+      "(Z)[Lle;",
+      "buildDecodedRgbSpriteFrames",
+      "Source-purpose review: Expands the indexed frame pixels through the palette and constructs the RGB sprites."
+    ],
+    [
+      "pa",
+      "a",
+      "(Lle;IILle;II)Z",
+      "hasNontransparentPixelOverlap",
+      "Source-purpose review: Intersects the sprite extents and checks for a covered pixel in both masks."
+    ],
+    [
+      "pj",
+      "a",
+      "(B[B)Lvk;",
+      "buildDecodedBinaryBitmapFont",
+      "Source-purpose review: Constructs the binary bitmap font from glyph layout, pixel bytes and metrics."
+    ],
+    [
+      "qf",
+      "e",
+      "()V",
+      "resetPlaybackState",
+      "Source-purpose review: Resets the pattern position, tempo and channel data to the module defaults."
+    ],
+    [
+      "qf",
+      "e",
+      "(I)V",
+      "fadeOutChannel",
+      "Source-purpose review: Fades out the channel’s sample stream and clears its slot."
+    ],
+    [
+      "qf",
+      "a",
+      "(Llg;III)V",
+      "scheduleModuleTransition",
+      "Source-purpose review: Records the next module, order, row and transition option to be applied during playback."
+    ],
+    [
+      "qf",
+      "d",
+      "()Z",
+      "advancePlaybackTick",
+      "Source-purpose review: Advances tracker playback through the active tick, row and pattern changes."
+    ],
+    [
+      "qf",
+      "a",
+      "(I)V",
+      "setMasterVolume",
+      "Source-purpose review: Sets the module-wide volume factor used when adjusting sample channel gain."
+    ],
+    [
+      "qf",
+      "c",
+      "()V",
+      "allocateChannelState",
+      "Source-purpose review: Allocates per-channel sample and effect state based on the module’s channel count."
+    ],
+    [
+      "qf",
+      "a",
+      "(Z)V",
+      "setLoopPlayback",
+      "Source-purpose review: Controls whether playback continues when the module reaches its end."
+    ],
+    [
+      "qf",
+      "a",
+      "(III)V",
+      "rampChannelVolumeAndPan",
+      "Source-purpose review: Clamps volume and pan and updates the channel’s gain with a short ramp."
+    ],
+    [
+      "qf",
+      "a",
+      "(II)V",
+      "setChannelPlaybackRate",
+      "Source-purpose review: Converts the playback rate to a fixed-point sample step and applies it to the channel."
+    ],
+    [
+      "qf",
+      "a",
+      "(IIIIII)V",
+      "startChannelSample",
+      "Source-purpose review: Fades the previous channel and creates a sample stream with the requested rate, gain and pan."
+    ],
+    [
+      "ri",
+      "a",
+      "(Lai;Z[I)Lai;",
+      "copyIndexedSpriteWithPalette",
+      "Source-purpose review: Copies the sprite dimensions and pixel indices and sets the supplied palette."
+    ],
+    [
+      "ri",
+      "a",
+      "(Lad;ILad;Lad;)V",
+      "loadGameAudioAssets",
+      "Source-purpose review: Loads the theme and level tracks and the game’s resampled sound effects."
+    ],
+    [
+      "ri",
+      "a",
+      "(B)V",
+      "clearGameAssetReferences",
+      "Source-purpose review: Releases the static game asset references."
+    ],
+    [
+      "ub",
+      "a",
+      "(BILjava/awt/Component;I)Lba;",
+      "createComponentRasterBuffer",
+      "Source-purpose review: Initializes the preferred raster buffer for the AWT component or falls back to the other implementation."
+    ],
+    [
+      "ub",
+      "b",
+      "(Z)Z",
+      "hasStartupIntroFinished",
+      "Source-purpose review: Returns whether the intro tick counter has passed the last animation frame."
+    ],
+    [
+      "ub",
+      "a",
+      "(Z)V",
+      "clearRasterSupportReferences",
+      "Source-purpose review: Releases the raster support class’s static text references."
+    ],
+    [
+      "uj",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lad;Z)[Lai;",
+      "loadIndexedSpriteFramesByName",
+      "Source-purpose review: Resolves group and file names and delegates to the indexed sprite sheet loader."
+    ],
+    [
+      "ve",
+      "a",
+      "(IIILlg;)V",
+      "switchTrackerMusic",
+      "Source-purpose review: Schedules a transition in the current tracker or replaces the player and updates the mixer."
+    ],
+    [
+      "w",
+      "a",
+      "(II)V",
+      "setMusicVolume",
+      "Source-purpose review: Stores the client music volume and applies its scaled value to the tracker player."
+    ],
+    [
+      "wj",
+      "a",
+      "(BILad;I)[Lle;",
+      "loadRgbSpriteFramesById",
+      "Source-purpose review: Decodes the sheet by archive IDs and builds the RGB sprite frames."
     ]
   ],
   "fields": [
