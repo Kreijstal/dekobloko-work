@@ -799,6 +799,51 @@
       "h",
       "NineSliceFrame",
       "Wraps the sprite pieces used to draw a resizable interface frame."
+    ],
+    [
+      "pa",
+      "IsaacPacketBuffer",
+      "Extends the byte-oriented packet buffer with ISAAC opcode handling and a bit cursor."
+    ],
+    [
+      "ae",
+      "HighscoreQuery",
+      "Tracks a pending leaderboard request and carries the returned names, scores and timestamps."
+    ],
+    [
+      "ji",
+      "HighscoreSubmission",
+      "Carries an outgoing score submission, its request identifier and the returned server value."
+    ],
+    [
+      "tc",
+      "LevelProgressRequest",
+      "Carries the requested level-progress record and the completed response words."
+    ],
+    [
+      "rd",
+      "AchievementSubmission",
+      "Stores an achievement identifier and the associated values queued for submission."
+    ],
+    [
+      "ql",
+      "AchievementStateRequest",
+      "Carries the achievement-state words and completion flag returned by the server."
+    ],
+    [
+      "ue",
+      "RankingQuery",
+      "Identifies a pending ranking query and holds the requested row limit."
+    ],
+    [
+      "eh",
+      "SavedGameUpdate",
+      "Holds the save payload and the checksum used to correlate the acknowledgment."
+    ],
+    [
+      "bk",
+      "LevelResultSubmission",
+      "Carries the numeric level result queued for transmission and acknowledgment."
     ]
   ],
   "methods": [
@@ -11714,6 +11759,363 @@
       "(II)V",
       "playUiSoundEffect",
       "Source-purpose review: Plays the indexed sound effect using its configured playback setting."
+    ],
+    [
+      "pa",
+      "m",
+      "(I)V",
+      "endBitAccess",
+      "Source-purpose review: Rounds the consumed bit count up to the next byte position."
+    ],
+    [
+      "pa",
+      "a",
+      "(III[B)V",
+      "readCipheredBytes",
+      "Source-purpose review: Reads a run of bytes with the packet cipher and stores them at the requested destination offset."
+    ],
+    [
+      "pa",
+      "a",
+      "(I[Lka;)V",
+      "setMembershipSlideshowSprites",
+      "Source-purpose review: Stores the membership slideshow sprites and validates their count."
+    ],
+    [
+      "pa",
+      "o",
+      "(I)I",
+      "readCipheredOpcode",
+      "Source-purpose review: Reads an opcode byte and returns its unsigned value after applying the packet cipher."
+    ],
+    [
+      "pa",
+      "d",
+      "(II)V",
+      "writeCipheredOpcode",
+      "Source-purpose review: Appends an opcode byte using the next word from the packet cipher."
+    ],
+    [
+      "pa",
+      "l",
+      "(I)V",
+      "beginBitAccess",
+      "Source-purpose review: Initializes the bit cursor using the current byte position."
+    ],
+    [
+      "pa",
+      "e",
+      "(II)I",
+      "readBits",
+      "Source-purpose review: Advances the bit cursor while assembling the requested bits across byte boundaries."
+    ],
+    [
+      "pa",
+      "a",
+      "(B[I)V",
+      "setCipherSeed",
+      "Source-purpose review: Initializes the packet cipher with the supplied seed words."
+    ],
+    [
+      "pa",
+      "f",
+      "(B)V",
+      "closeArchiveAndCacheServices",
+      "Source-purpose review: Closes the archive stream, platform cache support and buffered cache file."
+    ],
+    [
+      "p",
+      "a",
+      "(I)V",
+      "clearDecodedSpriteData",
+      "Source-purpose review: Releases the temporary sprite dimensions, offsets, palette and pixel planes after decoding."
+    ],
+    [
+      "p",
+      "a",
+      "(I[I)Z",
+      "pollIncomingGamePacket",
+      "Source-purpose review: Reads an opcode and waits for the associated payload, with support for the configured packet delay."
+    ],
+    [
+      "md",
+      "a",
+      "(B)Z",
+      "readIncomingPacketPayloadIfReady",
+      "Source-purpose review: Resolves the variable payload length and reads the packet only once all bytes are available."
+    ],
+    [
+      "s",
+      "a",
+      "(ZZ)Z",
+      "pollGameSocketConnection",
+      "Source-purpose review: Requests the game socket and polls the platform service until it completes."
+    ],
+    [
+      "uf",
+      "a",
+      "(ZZILjava/lang/String;Ljava/lang/String;Z)I",
+      "pollGameLogin",
+      "Source-purpose review: Advances the client login state and returns the latest login result."
+    ],
+    [
+      "d",
+      "a",
+      "(Z)V",
+      "setAccountPacketHandlerEnabled",
+      "Source-purpose review: Controls whether the account packet handler is part of the reconnect sequence."
+    ],
+    [
+      "d",
+      "a",
+      "(ZZZZZ)V",
+      "configureGamePacketHandlers",
+      "Source-purpose review: Configures the requested groups of account and game packet handlers."
+    ],
+    [
+      "d",
+      "h",
+      "(I)V",
+      "clearArchiveAndStatusResources",
+      "Source-purpose review: Releases the client’s shared array, archive and status string."
+    ],
+    [
+      "pg",
+      "e",
+      "(I)I",
+      "getKeyboardIdleTicks",
+      "Source-purpose review: Returns the tick counter reset by keyboard input."
+    ],
+    [
+      "be",
+      "a",
+      "(ZB)V",
+      "applyEmailAvailabilityReply",
+      "Source-purpose review: Passes the availability response to the current email validator."
+    ],
+    [
+      "ae",
+      "a",
+      "(B[Ljava/lang/String;)V",
+      "publishAccountNameSuggestions",
+      "Source-purpose review: Updates the name suggestions in each active account panel."
+    ],
+    [
+      "il",
+      "a",
+      "(Ljava/lang/CharSequence;B)Ljava/lang/String;",
+      "normalizeAccountName",
+      "Source-purpose review: Trims account-name separators and normalizes the accepted characters."
+    ],
+    [
+      "ae",
+      "a",
+      "(I)V",
+      "disposeAudioOutputs",
+      "Source-purpose review: Disposes the two configured client audio outputs when present."
+    ],
+    [
+      "hc",
+      "d",
+      "(B)V",
+      "readHighscoreResponse",
+      "Source-purpose review: Decodes returned leaderboard rows or the acknowledgment for a score submission."
+    ],
+    [
+      "bg",
+      "a",
+      "(ILji;ILae;)I",
+      "findSubmittedHighscoreRow",
+      "Source-purpose review: Locates the row that corresponds to a previous score submission."
+    ],
+    [
+      "bg",
+      "a",
+      "(IBLae;)V",
+      "writeHighscoreQuery",
+      "Source-purpose review: Writes the lookup code and the query’s leaderboard and row parameters."
+    ],
+    [
+      "dh",
+      "a",
+      "(IIBII)Lae;",
+      "requestHighscores",
+      "Source-purpose review: Reuses the queued matching leaderboard query or creates and sends a new query."
+    ],
+    [
+      "ul",
+      "a",
+      "(ILji;I)V",
+      "writeHighscoreSubmission",
+      "Source-purpose review: Writes the score submission and its additional result words before applying the packet checksum."
+    ],
+    [
+      "wi",
+      "a",
+      "(II[IBIIIII)Lji;",
+      "submitHighscore",
+      "Source-purpose review: Creates the pending submission, queues it and writes its packet."
+    ],
+    [
+      "ni",
+      "a",
+      "(II)V",
+      "resendPendingHighscorePackets",
+      "Source-purpose review: Reissues the queued score submissions and leaderboard queries after reconnecting."
+    ],
+    [
+      "ji",
+      "a",
+      "(BILue;)V",
+      "writeRankingQuery",
+      "Source-purpose review: Writes the ranking query with its identifier and requested row limit."
+    ],
+    [
+      "e",
+      "a",
+      "(II)V",
+      "resendPendingRankingQueries",
+      "Source-purpose review: Reissues each ranking query in the pending queue."
+    ],
+    [
+      "v",
+      "b",
+      "(IIII)Ltc;",
+      "requestLevelProgress",
+      "Source-purpose review: Allocates the response words, queues the request and writes the lookup packet."
+    ],
+    [
+      "ue",
+      "a",
+      "(Ltc;II)V",
+      "writeLevelProgressQuery",
+      "Source-purpose review: Writes the progress lookup subtype and identifier."
+    ],
+    [
+      "ae",
+      "a",
+      "(ILbk;I)V",
+      "writeLevelResultSubmission",
+      "Source-purpose review: Writes a level result’s identifiers and numeric metrics with its checksum."
+    ],
+    [
+      "ee",
+      "a",
+      "(Lbk;IB)V",
+      "submitLevelResult",
+      "Source-purpose review: Adds the result to the pending list and writes its packet."
+    ],
+    [
+      "wj",
+      "b",
+      "(I)V",
+      "readLevelProgressResponse",
+      "Source-purpose review: Decodes returned progress words or acknowledges the matching submitted level result."
+    ],
+    [
+      "ah",
+      "a",
+      "(BI)V",
+      "resendPendingLevelProgressPackets",
+      "Source-purpose review: Reissues the queued level results and progress lookups."
+    ],
+    [
+      "fc",
+      "a",
+      "(Lrd;IZ)V",
+      "submitAchievement",
+      "Source-purpose review: Queues the achievement record and writes its submission packet."
+    ],
+    [
+      "mg",
+      "a",
+      "(ILrd;I)V",
+      "writeAchievementSubmission",
+      "Source-purpose review: Writes an achievement identifier and its submission fields with the packet checksum."
+    ],
+    [
+      "hf",
+      "a",
+      "(III)V",
+      "unlockAchievement",
+      "Source-purpose review: Marks a newly unlocked achievement and queues its display and submission records."
+    ],
+    [
+      "la",
+      "a",
+      "(B)V",
+      "readAchievementResponse",
+      "Source-purpose review: Reads returned achievement words or acknowledges a pending achievement submission."
+    ],
+    [
+      "fg",
+      "a",
+      "(IZ)V",
+      "resendPendingAchievementPackets",
+      "Source-purpose review: Reissues both queued achievement submissions and state queries."
+    ],
+    [
+      "db",
+      "i",
+      "(I)V",
+      "readSavedGameResponse",
+      "Source-purpose review: Handles a save load or a save update acknowledgment and checks the received data checksum."
+    ],
+    [
+      "vl",
+      "a",
+      "([BI)V",
+      "mergeSavedGameState",
+      "Source-purpose review: Combines the returned and local state bits when the records have compatible lengths."
+    ],
+    [
+      "ki",
+      "a",
+      "(Leh;II)V",
+      "submitSavedGameUpdate",
+      "Source-purpose review: Queues the save update and writes its packet."
+    ],
+    [
+      "ek",
+      "a",
+      "(II)V",
+      "resendPendingSavedGamePackets",
+      "Source-purpose review: Reissues queued save updates and load requests."
+    ],
+    [
+      "eh",
+      "a",
+      "(I)Z",
+      "hasStartupIntroFinished",
+      "Source-purpose review: Checks whether the startup intro clock has moved past the final animation tick."
+    ],
+    [
+      "rd",
+      "a",
+      "(IB)V",
+      "selectLocalizedLoadingMessages",
+      "Source-purpose review: Picks the initial loading labels from the selected language slot."
+    ],
+    [
+      "pk",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/String;Llj;Ljava/lang/String;)Ljava/lang/String;",
+      "formatNamedArchiveGroupLoadingStatus",
+      "Source-purpose review: Shows a waiting label until the archive index is available and then shows the named group’s percentage."
+    ],
+    [
+      "fc",
+      "a",
+      "(Ljava/lang/String;Llj;IILjava/lang/String;)Ljava/lang/String;",
+      "formatArchiveGroupLoadingStatus",
+      "Source-purpose review: Formats a resource group’s loading label and progress by numeric group ID."
+    ],
+    [
+      "bd",
+      "e",
+      "(I)I",
+      "pollArchiveConnections",
+      "Source-purpose review: Polls the archive sources and returns the network archive status when reconnecting."
     ]
   ],
   "fields": [
