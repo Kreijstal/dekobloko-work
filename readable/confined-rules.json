@@ -192,10 +192,24 @@
       "confidence": "structural"
     },
     {
+      "symbol": "C:ad",
+      "originalName": "ad",
+      "to": "ArchiveLoadingProgress",
+      "evidence": "Queues archive loading steps and updates the progress and label as it polls the required files.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ae",
       "originalName": "ae",
       "to": "SectorCacheStore",
       "evidence": "Source-purpose review: Sector-chain archive store binds archive index,data file,index file and entry-length limit. Six-byte index records point into520-byte sectors;small keys use8-byte headers/512payload and large keys10-byte headers/510payload. All constructor/read/write/chain-writer/toString bodies and construction/call contexts reviewed. Preserve index-before-payload writes,shared scratch buffer,original512next-link test even for510payload,EOF/IOException and guard paths,int multiplication-before-longcast and exact partial effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ag",
+      "originalName": "ag",
+      "to": "WeightedObjectCache",
+      "evidence": "Uses weighted entries in a hash table and an eviction deque, releasing entries as the budget runs out.",
       "confidence": "reviewed"
     },
     {
@@ -217,6 +231,13 @@
       "originalName": "am",
       "to": "SingleChildWidgetContainer",
       "evidence": "Container that holds one widget and delegates drawing, layout, pointer input and focus to that child.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:an",
+      "originalName": "an",
+      "to": "AchievementUnlockEvent",
+      "evidence": "Queues the identifier of an unlocked achievement for later display.",
       "confidence": "reviewed"
     },
     {
@@ -311,6 +332,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ca",
+      "originalName": "ca",
+      "to": "IntArrayReadRequest",
+      "evidence": "Pending read with the response bytes packed into its retained integer array.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:cd",
       "originalName": "cd",
       "to": "ImageProducerRasterBuffer",
@@ -346,6 +374,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:cm",
+      "originalName": "cm",
+      "to": "SkeletalAnimationFrame",
+      "evidence": "Decodes the animation transforms and their component values for the supplied rig.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:cn",
       "originalName": "cn",
       "to": "VorbisResidue",
@@ -364,6 +399,13 @@
       "originalName": "df",
       "to": "PlatformTaskDispatcher",
       "evidence": "Complete constructor,run loop,private FIFO enqueue routine and all instance request/shutdown/capability wrappers reviewed. Constructor discovers JVM/OS,optionally opens cache files and owned reflected fullscreen/cursor controllers,then starts daemon priority10 worker. Worker waits on queue,dispatches request kinds,sets volatile status1/2 and notifies request monitor; ThreadDeath is rethrown. Preserve every permission/vendor branch,reflection literal,task payload/identity,queue ordering,monitors,shutdown/resource order and guard/failure behavior. Unrelated static methods/fields remain unchanged. No owned/type-use native declarations or exact quoted owned class-name literals. Identifier-only rename.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:dg",
+      "originalName": "dg",
+      "to": "ReflectionCheckRequest",
+      "evidence": "Intrusive request holding reflection operation codes, pending platform requests and serialized arguments.",
       "confidence": "reviewed"
     },
     {
@@ -479,6 +521,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:fh",
+      "originalName": "fh",
+      "to": "HuffmanDecoder",
+      "evidence": "Traverses a packed Huffman tree and emits the decoded bytes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:fj",
       "originalName": "fj",
       "to": "UiWidget",
@@ -511,6 +560,13 @@
       "originalName": "ga",
       "to": "DequeWidgetContainer",
       "evidence": "Container that stores child widgets in an intrusive deque and traverses them for drawing, input and keyboard focus.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:gd",
+      "originalName": "gd",
+      "to": "ProgressMarkerRequest",
+      "evidence": "Pending request that receives the progress marker words and the first value before being marked complete.",
       "confidence": "reviewed"
     },
     {
@@ -563,10 +619,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:ha",
+      "originalName": "ha",
+      "to": "HighscoreGroup",
+      "evidence": "Holds the primary and secondary labels and selection flag for a highscore group.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:hb",
       "originalName": "hb",
       "to": "CipherPacketBuffer",
       "evidence": "PacketBuffer retaining an IsaacRandom used to offset outgoing opcodes; same shared role as Ace CipherPacketBuffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:hc",
+      "originalName": "hc",
+      "to": "DelayedServerPacket",
+      "evidence": "Holds the opcode, release time and payload of a packet delayed by simulated latency.",
       "confidence": "reviewed"
     },
     {
@@ -595,6 +665,13 @@
       "originalName": "hj",
       "to": "AgeValidator",
       "evidence": "Checks that the age input parses as an integer in the supported range and supplies feedback for invalid input.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:hl",
+      "originalName": "hl",
+      "to": "CachedTextureProvider",
+      "evidence": "Fetches brightness-specific texture pixels and maintains the texture cache.",
       "confidence": "reviewed"
     },
     {
@@ -1459,6 +1536,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:wa",
+      "originalName": "wa",
+      "to": "ArchiveLoadStep",
+      "evidence": "Retains the archive, optional group selectors and status messages for a loading step.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:wb$1$CfrPartitionedBody",
       "originalName": "$CfrPartitionedBody",
       "to": "ClientTextLoader",
@@ -1795,10 +1879,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ac.a(Ljava/awt/Canvas;B)V",
+      "originalName": "a",
+      "to": "attachCanvasInputListeners",
+      "evidence": "Source-purpose review: Attaches keyboard, mouse and optional input listeners to the canvas.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ad.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 1 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ad.a(BLmi;Ljava/lang/String;Ljava/lang/String;)V",
+      "originalName": "a",
+      "to": "addWholeArchive",
+      "evidence": "Source-purpose review: Queues the whole archive and the associated progress labels.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ad.a(I)Z",
+      "originalName": "a",
+      "to": "pollRequiredArchives",
+      "evidence": "Source-purpose review: Checks each archive and relevant groups in order and updates progress while an item is pending.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ad.a(Ljava/lang/String;Ljava/lang/String;IILmi;Ljava/lang/String;)V",
+      "originalName": "a",
+      "to": "addArchiveLoadStep",
+      "evidence": "Source-purpose review: Creates the new step and appends it to the expanded step array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ad.a(Lwa;ZI)V",
+      "originalName": "a",
+      "to": "updateDisplayedLoadProgress",
+      "evidence": "Source-purpose review: Updates the displayed progress and selects the pending or percentage label for the step.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ad.a(ZLjava/lang/String;Ljava/lang/String;Lmi;Ljava/lang/String;)V",
+      "originalName": "a",
+      "to": "addNamedArchiveGroup",
+      "evidence": "Source-purpose review: Queues the supplied named group and its loading messages.",
       "confidence": "reviewed"
     },
     {
@@ -1844,6 +1970,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ag.a(BJLjava/lang/Object;)V",
+      "originalName": "a",
+      "to": "put",
+      "evidence": "Source-purpose review: Stores the object as a unit-weight cache entry.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ag.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -1851,10 +1984,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ag.a(IJ)Ljava/lang/Object;",
+      "originalName": "a",
+      "to": "get",
+      "evidence": "Source-purpose review: Reads the cached value, discards expired references and updates access order.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ag.a(IJLjava/lang/Object;I)V",
+      "originalName": "a",
+      "to": "putWeighted",
+      "evidence": "Source-purpose review: Replaces the entry for the key and evicts entries until there is room for the new weight.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ag.a(ILjava/lang/Throwable;)Ljava/lang/String;",
       "originalName": "a",
       "to": "formatCompactExceptionTrace",
       "evidence": "Source-purpose review: Converts a throwable’s stack trace to a compact string for client diagnostics.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ag.a(ILnd;)V",
+      "originalName": "a",
+      "to": "removeEntry",
+      "evidence": "Source-purpose review: Unlinks the entry from both collections and restores its weight to the available budget.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ag.b(IJ)V",
+      "originalName": "b",
+      "to": "removeByKey",
+      "evidence": "Source-purpose review: Finds the entry under the key then removes it.",
       "confidence": "reviewed"
     },
     {
@@ -2177,6 +2338,13 @@
       "originalName": "f",
       "to": "layoutChild",
       "evidence": "Source-purpose review: Called when the wrapper’s bounds change to refresh or compute the layout of its sole child.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:an.a(II)I",
+      "originalName": "a",
+      "to": "highestOneBit",
+      "evidence": "Source-purpose review: Returns the highest set bit by filling the lower bits and then masking them away.",
       "confidence": "reviewed"
     },
     {
@@ -2565,6 +2733,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bn.a(ILhb;[SI)[S",
+      "originalName": "a",
+      "to": "readPackedShortArray",
+      "evidence": "Source-purpose review: Reads the entry count, bit width and base short and expands the encoded offsets.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:c.a(IBLok;Ljava/lang/String;)Lsd;",
       "originalName": "a",
       "to": "initializeSingleLineMetrics",
@@ -2614,10 +2789,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ca.c(I)V",
+      "originalName": "c",
+      "to": "buildNextPaletteChunk",
+      "evidence": "Source-purpose review: Generates the next group of palette entries and updates the range and remaining count.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cb.a(B)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cc.a(II)Lmi;",
+      "originalName": "a",
+      "to": "openCachedArchiveById",
+      "evidence": "Source-purpose review: Opens the selected archive with the shared cache options.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cc.a(ZLjava/lang/CharSequence;)I",
+      "originalName": "a",
+      "to": "parseDecimalInt",
+      "evidence": "Source-purpose review: Parses a signed base-ten integer from the character sequence.",
       "confidence": "reviewed"
     },
     {
@@ -2912,6 +3108,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 6 null writes to 6 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 fe8544c07fb5c48695ede20fe3be7feebe4d82e446c18f1f14e9531a8e53db94.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:cm.a(II)V",
+      "originalName": "a",
+      "to": "scaleTranslationTracks",
+      "evidence": "Source-purpose review: Scales the pivot and translation components while preserving the other transform types.",
       "confidence": "reviewed"
     },
     {
@@ -3895,6 +4098,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fh.a(IBLjava/lang/String;)V",
+      "originalName": "a",
+      "to": "handleGameLoginResult",
+      "evidence": "Source-purpose review: Updates the account dialog with the login result and clears the pending flags.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fh.a(I[BI[BIZ)I",
+      "originalName": "a",
+      "to": "decodeHuffmanBytes",
+      "evidence": "Source-purpose review: Reads bits through the code tree, writing the byte at each terminal node.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fh.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
@@ -4833,6 +5050,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ha.a(Ljava/lang/String;B)[B",
+      "originalName": "a",
+      "to": "readLocalizedMenuTextBytes",
+      "evidence": "Source-purpose review: Fetches the named menu text from the localized archive.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hb.a([BIII)V",
       "originalName": "a",
       "to": "readCipheredBytes",
@@ -5138,6 +5362,13 @@
       "originalName": "a",
       "to": "isTextureSize64",
       "evidence": "Source-purpose review: Reports whether to use the 64 by 64 texture sampling path.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.b(B)V",
+      "originalName": "b",
+      "to": "clearSharedMouseHandler",
+      "evidence": "Source-purpose review: Clears the shared mouse state under its lock.",
       "confidence": "reviewed"
     },
     {
@@ -6261,10 +6492,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jk.a(BI)I",
+      "originalName": "a",
+      "to": "alignLengthToEightBytes",
+      "evidence": "Source-purpose review: Rounds a length up to the next multiple of eight when needed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jk.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 1 null writes to 1 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 4232c1c2eb5a2840dec04029c2ef59ec9fbd9565699365b7a483395cccef81bf.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jk.a(II)V",
+      "originalName": "a",
+      "to": "updateStartupLogoMeshRotation",
+      "evidence": "Source-purpose review: Updates the pitch and yaw transform for a logo mesh according to the startup tick.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jk.b(I)Lnf;",
+      "originalName": "b",
+      "to": "buildFirstDecodedRgbSprite",
+      "evidence": "Source-purpose review: Expands the first indexed pixel plane to RGB and releases the decoder buffers.",
       "confidence": "reviewed"
     },
     {
@@ -13242,7 +13494,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-confined-rules.mjs": "a08806d13e3259a5e4a49e9de85dc6561b20a6ffc335a49925ea5169596b7ee2",
-      "confined-names.json": "8a8d5287b4c4ea4282de1b7c33741897bc65a32fd64f652f3b390c94ff3f545e",
+      "confined-names.json": "b9ee365dcfedd9e5c8ccc25950dcdd9a923e30553bb3d809c67507f4137a64dd",
       "reproduce-confined.mjs": "9b3831fbe343e76865b33804d8980f36e4b2b1bbbf79b4539c6903b6f9ec7e92",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
