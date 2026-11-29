@@ -734,6 +734,66 @@
       "vl",
       "ProjectileAndImpactEffect",
       "Tracks projectile movement, impact effects and collisions with game entities."
+    ],
+    [
+      "ab",
+      "StartupAndAchievementQueries",
+      "Initializes the startup animation and creates a queued achievement query."
+    ],
+    [
+      "af",
+      "PendingProgressQuery",
+      "Retains the numeric progress response array and whether it has arrived."
+    ],
+    [
+      "ag",
+      "EmailDomainLabelValidator",
+      "Validates one part of an email domain against its size and character restrictions."
+    ],
+    [
+      "aj",
+      "ClientFrameRateSupport",
+      "Provides the requested frame-rate setter and half-blended span drawing."
+    ],
+    [
+      "ak",
+      "ArchiveGroupLoadingStatus",
+      "Formats the archive loading label using the current group completion percentage."
+    ],
+    [
+      "am",
+      "LoginIdentifier",
+      "Carries the account identifier and the flag used by the account exchange to include its text."
+    ],
+    [
+      "bl",
+      "KeyboardMappingSupport",
+      "Installs the platform punctuation key mapping and retains static keyboard support data."
+    ],
+    [
+      "ca",
+      "LocalizedTextAndPacketSupport",
+      "Reads the named localized resources and provides packet writers for the shared account and game exchange."
+    ],
+    [
+      "ce",
+      "FrameTimingHistory",
+      "Retains the rolling frame timing samples used by the applet scheduling code."
+    ],
+    [
+      "ch",
+      "MenuAndResultText",
+      "Retains client setting labels and selects result text using the current save and score flags."
+    ],
+    [
+      "cm",
+      "FlightControlTextAndShipSprites",
+      "Retains the flight controls help and the rotated ship sprite array."
+    ],
+    [
+      "dc",
+      "RewardAndProjectileSupport",
+      "Consumes collected reward components and provides a way to choose a slot for spawned projectiles."
     ]
   ],
   "methods": [
@@ -9717,6 +9777,237 @@
       "(ILqe;Z)Z",
       "intersectsEntitySprite",
       "Source-purpose review: Checks the entity bounds and, when required, the opaque pixels at the projectile position."
+    ],
+    [
+      "ab",
+      "a",
+      "(II)Lhe;",
+      "queueAchievementQuery",
+      "Source-purpose review: Creates the pending achievement response record and sends its request."
+    ],
+    [
+      "ab",
+      "a",
+      "(Lpf;ZILhl;)V",
+      "initializeStartupLogoAnimation",
+      "Source-purpose review: Loads startup graphics and audio, initializes the renderer and sets the starting animation tick."
+    ],
+    [
+      "af",
+      "a",
+      "(IIII[Lpb;I)V",
+      "drawTintedThreePieceFrame",
+      "Source-purpose review: Uses the left, center and right sprites to draw a clipped tinted horizontal frame."
+    ],
+    [
+      "af",
+      "a",
+      "(ZB)V",
+      "drawDialogLayers",
+      "Source-purpose review: Draws all layers of the active dialog host."
+    ],
+    [
+      "af",
+      "a",
+      "(III)I",
+      "findGameTabAt",
+      "Source-purpose review: Hit-tests the two game tabs using their adjusted sprite bounds."
+    ],
+    [
+      "ag",
+      "a",
+      "(ILjava/lang/String;)Lwb;",
+      "validateEmailDomainLabel",
+      "Source-purpose review: Checks label length and character positions and returns an error result when invalid."
+    ],
+    [
+      "aj",
+      "a",
+      "([IZIII)V",
+      "drawHalfBlendedFlatSpan",
+      "Source-purpose review: Blends a constant source color into a horizontal destination span at half opacity."
+    ],
+    [
+      "ak",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lpf;BLjava/lang/String;)Ljava/lang/String;",
+      "formatArchiveGroupLoadingProgress",
+      "Source-purpose review: Returns the loading label or adds the group readiness percentage after the index is available."
+    ],
+    [
+      "am",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getIdentifier",
+      "Source-purpose review: Returns the account identifier retained by the login request."
+    ],
+    [
+      "am",
+      "a",
+      "(III)V",
+      "beginMenuScreenTransition",
+      "Source-purpose review: Stores the requested screen identifiers and begins the menu transition."
+    ],
+    [
+      "am",
+      "a",
+      "(I)Z",
+      "shouldIncludeIdentifierInRequest",
+      "Source-purpose review: Returns the flag controlling whether the login identifier is serialized."
+    ],
+    [
+      "bl",
+      "a",
+      "(Z)V",
+      "clearKeyboardMappingReferences",
+      "Source-purpose review: Clears the static references retained by the keyboard mapping support."
+    ],
+    [
+      "ca",
+      "a",
+      "(IIILpf;Lgk;)Ljj;",
+      "loadTrackerModuleById",
+      "Source-purpose review: Fetches the named module bytes by archive indexes and constructs the tracker module."
+    ],
+    [
+      "ca",
+      "a",
+      "(ILkl;B)V",
+      "writeProgressSubmissionPacket",
+      "Source-purpose review: Serializes the queued progress result, adds its checksum and writes the payload length."
+    ],
+    [
+      "ca",
+      "a",
+      "(ILjava/lang/String;)[B",
+      "readNamedGameTextBytes",
+      "Source-purpose review: Reads the named game text from the loaded string archive."
+    ],
+    [
+      "ca",
+      "a",
+      "(Lka;I)V",
+      "writeClientRandomSeed",
+      "Source-purpose review: Reads the persistent client seed and writes its bytes to the login payload."
+    ],
+    [
+      "ch",
+      "a",
+      "(ZZZI)Ljava/lang/String;",
+      "getSaveResultsRequirementLine",
+      "Source-purpose review: Selects the text explaining which game results require account sign-in."
+    ],
+    [
+      "dc",
+      "a",
+      "(I)I",
+      "consumeCollectedRewardComponents",
+      "Source-purpose review: Checks the collected components and consumes the required entries for the selected reward."
+    ],
+    [
+      "dc",
+      "a",
+      "(Lam;ILam;)I",
+      "pollAccountDetailsValidation",
+      "Source-purpose review: Advances the account details validation exchange with the supplied login identifiers."
+    ],
+    [
+      "dc",
+      "a",
+      "(Z)I",
+      "findLastFreeProjectileSlot",
+      "Source-purpose review: Searches the projectile pool from its last slot for the next available entry."
+    ],
+    [
+      "stellarshard",
+      "r",
+      "(I)V",
+      "clearGameResourceReferences",
+      "Source-purpose review: Drops the game’s retained static arrays and UI resources at shutdown."
+    ],
+    [
+      "stellarshard",
+      "k",
+      "(B)V",
+      "finishCurrentRun",
+      "Source-purpose review: Submits the run score when eligible, updates cumulative progress and returns to the results or menu state."
+    ],
+    [
+      "stellarshard",
+      "q",
+      "(I)V",
+      "playRandomAmbientSound",
+      "Source-purpose review: Occasionally schedules a randomized ambient sound at a varied playback rate."
+    ],
+    [
+      "stellarshard",
+      "p",
+      "(I)V",
+      "drawProjectedSpaceBackground",
+      "Source-purpose review: Transforms the background coordinates with the current camera matrix and draws the projected layers."
+    ],
+    [
+      "stellarshard",
+      "c",
+      "(II)V",
+      "requestScoreSubmission",
+      "Source-purpose review: Creates the score submission request when the score is eligible and there is none pending."
+    ],
+    [
+      "stellarshard",
+      "m",
+      "(B)V",
+      "startNewRun",
+      "Source-purpose review: Creates the player entity, resets score and wave state and advances into gameplay."
+    ],
+    [
+      "stellarshard",
+      "d",
+      "(Z)V",
+      "tickGameplayAndMenus",
+      "Source-purpose review: Handles flight controls and menu input and updates entities, projectiles, and wave transitions."
+    ],
+    [
+      "stellarshard",
+      "a",
+      "(ZZIZ)Ljava/lang/String;",
+      "getDiscardResultsSuffix",
+      "Source-purpose review: Selects the discard confirmation suffix based on pending result flags."
+    ],
+    [
+      "stellarshard",
+      "a",
+      "(ZB)V",
+      "loadPendingGameResources",
+      "Source-purpose review: Advances the game asset loading stages and draws the frame while open archives become ready."
+    ],
+    [
+      "stellarshard",
+      "n",
+      "(I)V",
+      "advanceWave",
+      "Source-purpose review: Increments the wave and accrued score, selects the wave composition and spawns its entities."
+    ],
+    [
+      "stellarshard",
+      "l",
+      "(B)V",
+      "enterFullscreen",
+      "Source-purpose review: Creates and initializes the fullscreen window when the current options permit it."
+    ],
+    [
+      "stellarshard",
+      "a",
+      "(JJ)J",
+      "bitwiseAnd",
+      "Source-purpose review: Returns the bitwise intersection of the two long operands."
+    ],
+    [
+      "stellarshard",
+      "o",
+      "(I)V",
+      "openGameArchivesAndLoadText",
+      "Source-purpose review: Loads localized text and opens the game resource archives used by the startup loop."
     ]
   ],
   "fields": [
