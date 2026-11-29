@@ -799,6 +799,66 @@
       "pd",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "be",
+      "MenuSelectionInput",
+      "Tracks the selected option, pointer presses and keyboard navigation for menu controls."
+    ],
+    [
+      "bh",
+      "DualLinkNodeDeque",
+      "Uses a sentinel and the secondary links on each dual-link node for insertion, removal and traversal."
+    ],
+    [
+      "cb",
+      "DualLinkNodeHashTable",
+      "Stores nodes in power-of-two hash buckets and scans a bucket for successive nodes with the same key."
+    ],
+    [
+      "cc",
+      "StartupStatusAndCursorSupport",
+      "Formats the current startup stage and reports whether the game can create a custom cursor."
+    ],
+    [
+      "de",
+      "PendingScoreLookup",
+      "Stores the request slot, returned scores and completion flag read by the client score lookup path."
+    ],
+    [
+      "dn",
+      "WeightedObjectCache",
+      "Associates keys with weighted cache entries and evicts entries from the queue to make room for new values."
+    ],
+    [
+      "e",
+      "MembershipExpansionPanel",
+      "Displays the expansion slideshow and the associated membership information and actions."
+    ],
+    [
+      "f",
+      "CheckboxWidgetRenderer",
+      "Renders a widget frame with a checkmark when the toggle is checked and adds the hover decoration."
+    ],
+    [
+      "fj",
+      "VerticalScrollbar",
+      "Composes the arrow buttons, track, page regions and draggable thumb of the vertical scrollbar."
+    ],
+    [
+      "fl",
+      "IntrusiveDequeCursor",
+      "Holds an independent traversal position in the supplied intrusive deque and walks its links in either direction."
+    ],
+    [
+      "ge",
+      "RasterProjectionViewport",
+      "Uses the raster clip to set the viewport dimensions, projection center and scanline offsets."
+    ],
+    [
+      "gl",
+      "SpriteSheetAndRadialShading",
+      "Slices a sprite sheet into equal cells and can darken the active raster based on distance from a point."
     ]
   ],
   "methods": [
@@ -10216,6 +10276,517 @@
       "(Ljava/applet/Applet;B)V",
       "openServerListPage",
       "Source-purpose review: Navigates the applet’s top frame to the server list relative to its codebase."
+    ],
+    [
+      "be",
+      "a",
+      "(BII)V",
+      "updatePointerSelection",
+      "Source-purpose review: Applies a click or hover to the current menu index."
+    ],
+    [
+      "be",
+      "a",
+      "(ZIII)V",
+      "initializeSelection",
+      "Source-purpose review: Sets the held pointer state and chooses the initial index based on the pointer mode."
+    ],
+    [
+      "be",
+      "c",
+      "(I)V",
+      "handlePreviousNextKey",
+      "Source-purpose review: Processes the previous or next option key and wraps at the end of the options."
+    ],
+    [
+      "be",
+      "b",
+      "(I)Z",
+      "isActivationRequested",
+      "Source-purpose review: Tests for pointer activation or one of the menu confirmation keys."
+    ],
+    [
+      "bh",
+      "a",
+      "(B)Ldk;",
+      "removeFirst",
+      "Source-purpose review: Unlinks and returns the first node, or returns null for an empty deque."
+    ],
+    [
+      "bh",
+      "b",
+      "(B)Ldk;",
+      "nextForward",
+      "Source-purpose review: Returns the cursor node and advances along the same link used to reach the first node."
+    ],
+    [
+      "bh",
+      "a",
+      "(B[IBIIIIIIII)V",
+      "drawTaperedGradientStroke",
+      "Source-purpose review: Fills a variable-width stroke with palette colors selected by distance from the segment and its end caps."
+    ],
+    [
+      "bh",
+      "c",
+      "(B)I",
+      "size",
+      "Source-purpose review: Counts the linked nodes between the sentinel and itself."
+    ],
+    [
+      "bh",
+      "d",
+      "(B)Ldk;",
+      "beginForward",
+      "Source-purpose review: Returns the first node and stores its successor as the traversal cursor."
+    ],
+    [
+      "bh",
+      "a",
+      "(Ldk;I)V",
+      "addLast",
+      "Source-purpose review: Unlinks the supplied node if needed and inserts it on the tail side of the sentinel."
+    ],
+    [
+      "cb",
+      "a",
+      "(Ljava/lang/String;I)Lll;",
+      "validateEmailDomainLabel",
+      "Source-purpose review: Checks the label length, allowed characters and hyphen placement."
+    ],
+    [
+      "cb",
+      "a",
+      "(ILoj;)V",
+      "drawGameplayHud",
+      "Source-purpose review: Draws the bottom game status area, its filled bar and numeric readouts."
+    ],
+    [
+      "cb",
+      "a",
+      "(JI)Ldk;",
+      "findFirstWithKey",
+      "Source-purpose review: Scans the selected hash bucket for the first matching node and saves the next link."
+    ],
+    [
+      "cb",
+      "a",
+      "(JLdk;I)V",
+      "put",
+      "Source-purpose review: Moves a node into its keyed bucket and writes the stored key."
+    ],
+    [
+      "cb",
+      "a",
+      "(I)Ldk;",
+      "findNextWithKey",
+      "Source-purpose review: Continues the current key search at the saved node in the same bucket."
+    ],
+    [
+      "cc",
+      "a",
+      "(B)Z",
+      "supportsCustomCursor",
+      "Source-purpose review: Reports whether startup found the AWT method that creates custom cursors."
+    ],
+    [
+      "cc",
+      "a",
+      "(I)Ljava/lang/String;",
+      "getStartupStatusMessage",
+      "Source-purpose review: Chooses the current startup status message and appends archive progress where available."
+    ],
+    [
+      "cm",
+      "a",
+      "(IIII)Lde;",
+      "queueScoreLookup",
+      "Source-purpose review: Allocates a score lookup result slot, links it into the pending list and sends the requested lookup."
+    ],
+    [
+      "cm",
+      "b",
+      "(B)Z",
+      "shouldShowStartupProgress",
+      "Source-purpose review: Tests client startup readiness and the progress screen conditions."
+    ],
+    [
+      "cm",
+      "a",
+      "(B)V",
+      "clearSharedIntArrays",
+      "Source-purpose review: Releases both static integer arrays held by this class."
+    ],
+    [
+      "cm",
+      "a",
+      "(Loc;Z)V",
+      "removeNearbySceneryItem",
+      "Source-purpose review: Clears the first live scenery entry within range that has an ID from the selected range."
+    ],
+    [
+      "de",
+      "c",
+      "(I)V",
+      "resetAccountFlowState",
+      "Source-purpose review: Clears the account flow flags and restores the common panel theme."
+    ],
+    [
+      "de",
+      "a",
+      "(Z)V",
+      "clearStaticReferences",
+      "Source-purpose review: Drops static UI sprites, status labels and login text during cleanup."
+    ],
+    [
+      "de",
+      "a",
+      "(III)I",
+      "positiveModulo",
+      "Source-purpose review: Calculates the nonnegative remainder for a positive modulus."
+    ],
+    [
+      "dn",
+      "a",
+      "(IILjava/lang/Object;J)V",
+      "putWeighted",
+      "Source-purpose review: Makes room for a new weighted entry, then adds it to both the keyed table and eviction queue."
+    ],
+    [
+      "dn",
+      "a",
+      "(I[I[IIII)V",
+      "drawExpandingPaletteRings",
+      "Source-purpose review: Draws up to two palette-mapped effects with radii and intensities based on the animation frame."
+    ],
+    [
+      "dn",
+      "a",
+      "(Llj;B)V",
+      "removeEntry",
+      "Source-purpose review: Unlinks the entry from both lists and credits its weight back to the cache capacity."
+    ],
+    [
+      "dn",
+      "a",
+      "(BJ)V",
+      "removeByKey",
+      "Source-purpose review: Finds the keyed entry and delegates to weighted entry removal."
+    ],
+    [
+      "dn",
+      "a",
+      "(IIIII)V",
+      "drawShadedHudIcon",
+      "Source-purpose review: Draws the indexed icon at the HUD position, using the dimmed palette when the active color is absent."
+    ],
+    [
+      "dn",
+      "a",
+      "(Ljava/lang/CharSequence;II)I",
+      "parseSignedIntInRadix",
+      "Source-purpose review: Delegates to the radix parser with signed input enabled."
+    ],
+    [
+      "dn",
+      "a",
+      "(IJ)Ljava/lang/Object;",
+      "get",
+      "Source-purpose review: Looks up a key, drops an expired value and moves a live entry to the newest position, promoting it if needed."
+    ],
+    [
+      "dn",
+      "a",
+      "(JILjava/lang/Object;)V",
+      "put",
+      "Source-purpose review: Adds an entry with a default weight of one."
+    ],
+    [
+      "e",
+      "a",
+      "(IZ)I",
+      "updateSlideshowAndInput",
+      "Source-purpose review: Advances the expansion slides, processes pointer or keyboard selection and returns the requested menu action."
+    ],
+    [
+      "e",
+      "a",
+      "(Z)I",
+      "handleKeyboardSelection",
+      "Source-purpose review: Advances the keyboard selection and returns the panel action for a confirmed option."
+    ],
+    [
+      "e",
+      "a",
+      "(I[IILjava/lang/String;IILvm;I)V",
+      "drawVerticalGradientText",
+      "Source-purpose review: Renders the text through one scanline of clipping at a time with a different color at each height."
+    ],
+    [
+      "e",
+      "a",
+      "(ILjava/applet/Applet;)V",
+      "updateBrowserNavigationLinks",
+      "Source-purpose review: Passes the applet-derived navigation paths to the browser page."
+    ],
+    [
+      "e",
+      "c",
+      "(I)V",
+      "drawSlideshow",
+      "Source-purpose review: Renders the current expansion slide or the placeholder and draws the outgoing transition."
+    ],
+    [
+      "e",
+      "a",
+      "(III)I",
+      "findButtonAtPoint",
+      "Source-purpose review: Maps coordinates in either of the two action button rectangles to its option index."
+    ],
+    [
+      "e",
+      "a",
+      "(II[ILvm;ILjava/lang/String;FILbd;I)V",
+      "drawScaledGradientText",
+      "Source-purpose review: Draws gradient text into a temporary raster and scales the result onto the target sprite."
+    ],
+    [
+      "e",
+      "b",
+      "(B)V",
+      "openMembershipLink",
+      "Source-purpose review: Opens the page used by the first expansion action button."
+    ],
+    [
+      "e",
+      "a",
+      "([Lpg;Ljava/lang/String;[Ljava/lang/String;Ljava/applet/Applet;IZ)V",
+      "configurePanel",
+      "Source-purpose review: Sets the expansion title, slides, descriptions, currency and selection handler."
+    ],
+    [
+      "e",
+      "a",
+      "(BZ)V",
+      "resetSlideshowAndSelection",
+      "Source-purpose review: Resets slideshow position and timing and initializes the selected option."
+    ],
+    [
+      "e",
+      "a",
+      "(I)V",
+      "buildPanelTextSprites",
+      "Source-purpose review: Renders the title, message and currency-dependent price into cached sprites."
+    ],
+    [
+      "e",
+      "a",
+      "(B)V",
+      "drawExpansionPanel",
+      "Source-purpose review: Draws the expansion layout and prepares themed assets through the membership resource archive."
+    ],
+    [
+      "eh",
+      "a",
+      "(IIIIII)V",
+      "applyTileLightingGradient",
+      "Source-purpose review: Interpolates brightness from four corner values and applies it to the pixels of the clipped tile."
+    ],
+    [
+      "eh",
+      "b",
+      "(Z)V",
+      "popRasterState",
+      "Source-purpose review: Pops and restores the saved raster target and clip rectangle."
+    ],
+    [
+      "eh",
+      "a",
+      "(B)I",
+      "getConfiguredTickRate",
+      "Source-purpose review: Converts the configured nanoseconds per tick to ticks per second."
+    ],
+    [
+      "f",
+      "a",
+      "(IILp;I)V",
+      "drawTimedPaletteRings",
+      "Source-purpose review: Converts the effect timer to a frame number and submits the two palette arrays for drawing."
+    ],
+    [
+      "f",
+      "a",
+      "(B)Z",
+      "queuePendingSoundSample",
+      "Source-purpose review: Adds the pending sound sample to the mixer and clears its slot."
+    ],
+    [
+      "f",
+      "a",
+      "(ILvi;)V",
+      "writeClientRandomSeed",
+      "Source-purpose review: Reads the client seed from its backing file, supplies fallback bytes when necessary and writes the result to the buffer."
+    ],
+    [
+      "fj",
+      "h",
+      "(I)Z",
+      "isThumbHeld",
+      "Source-purpose review: Checks the pressed state of the scrollbar thumb."
+    ],
+    [
+      "fj",
+      "a",
+      "(IIII)V",
+      "layoutScrollbarControls",
+      "Source-purpose review: Computes scrollbar arrow and track dimensions and the thumb size and position from content and scroll values."
+    ],
+    [
+      "fj",
+      "f",
+      "(I)Z",
+      "pollLineUp",
+      "Source-purpose review: Reports an up-arrow press or repeating hold."
+    ],
+    [
+      "fj",
+      "a",
+      "(IIIIIIII)V",
+      "setScrollbarBounds",
+      "Source-purpose review: Sets the outer scrollbar rectangle and lays out its children."
+    ],
+    [
+      "fj",
+      "a",
+      "(IZII)I",
+      "calculateThumbScrollOffset",
+      "Source-purpose review: Maps the thumb position to a scroll offset clamped to the scrollable range."
+    ],
+    [
+      "fj",
+      "j",
+      "(I)Z",
+      "pollLineDown",
+      "Source-purpose review: Reports a down-arrow press or repeating hold."
+    ],
+    [
+      "fj",
+      "g",
+      "(I)Z",
+      "pollPageUp",
+      "Source-purpose review: Reports a page-up click or repeating hold above the thumb."
+    ],
+    [
+      "fj",
+      "a",
+      "([BIILjava/io/File;)V",
+      "writeBytesToFile",
+      "Source-purpose review: Writes the requested byte count from the supplied array to the destination file."
+    ],
+    [
+      "fj",
+      "c",
+      "(Z)Z",
+      "pollPageDown",
+      "Source-purpose review: Reports a page-down click or repeating hold below the thumb."
+    ],
+    [
+      "fj",
+      "a",
+      "(IBI)I",
+      "getThumbScrollOffset",
+      "Source-purpose review: Returns the scroll offset computed from the current thumb position."
+    ],
+    [
+      "fl",
+      "a",
+      "(Lam;Z)Lam;",
+      "beginForwardAt",
+      "Source-purpose review: Starts a forward walk at the supplied node or at the first node and saves the forward link."
+    ],
+    [
+      "fl",
+      "d",
+      "(I)I",
+      "getPlayerRankIndex",
+      "Source-purpose review: Maps the player progress value to the current rank index using the rank threshold table."
+    ],
+    [
+      "fl",
+      "a",
+      "(Z)Lam;",
+      "nextBackward",
+      "Source-purpose review: Returns the current node and advances toward the first node."
+    ],
+    [
+      "fl",
+      "a",
+      "(I)Lam;",
+      "beginBackward",
+      "Source-purpose review: Starts walking from the last node of the deque."
+    ],
+    [
+      "fl",
+      "a",
+      "(ILam;)Lam;",
+      "beginBackwardAt",
+      "Source-purpose review: Starts a backward walk at the supplied node or the last node of the deque."
+    ],
+    [
+      "fl",
+      "c",
+      "(I)Lam;",
+      "nextForward",
+      "Source-purpose review: Returns the current node and follows its forward link."
+    ],
+    [
+      "fl",
+      "b",
+      "(I)Lam;",
+      "beginForward",
+      "Source-purpose review: Starts walking from the first node in the deque."
+    ],
+    [
+      "ge",
+      "b",
+      "()V",
+      "useRasterClip",
+      "Source-purpose review: Sets the projection viewport bounds from the current raster clip."
+    ],
+    [
+      "ge",
+      "a",
+      "()V",
+      "centerProjection",
+      "Source-purpose review: Places the projection center at the midpoint of the viewport dimensions."
+    ],
+    [
+      "ge",
+      "a",
+      "(IIII)V",
+      "setViewportBounds",
+      "Source-purpose review: Sets the dimensions and projection center and calculates the target raster offset for each scanline."
+    ],
+    [
+      "gl",
+      "a",
+      "(IIIIIIII[II[IIIIIIII)V",
+      "applyRadialShadingScanlines",
+      "Source-purpose review: Darkens RGB channels using the distance-derived opacity and advances the squared distance by incremental differences."
+    ],
+    [
+      "gl",
+      "a",
+      "(Lbd;II)[Lbd;",
+      "sliceSpriteSheet",
+      "Source-purpose review: Copies an evenly spaced row-major grid of cells into individual RGB sprites."
+    ],
+    [
+      "gl",
+      "a",
+      "(IIII[I)V",
+      "applyRadialShading",
+      "Source-purpose review: Clips the circular footprint to the raster and prepares the distance terms for the scanline loops."
     ]
   ],
   "fields": [
