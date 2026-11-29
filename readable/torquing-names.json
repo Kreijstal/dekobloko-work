@@ -1399,6 +1399,131 @@
       "ua",
       "FullscreenOverlayInput",
       "Handles pointer and key input for the overlay and applies the fullscreen confirmation timeout."
+    ],
+    [
+      "ai",
+      "DelayedIncomingPacket",
+      "Holds the delivery time, opcode and payload for the optional incoming packet delay queue."
+    ],
+    [
+      "qe",
+      "DelayedPacketQueue",
+      "Holds the deque used when reading and delivering delayed incoming packets."
+    ],
+    [
+      "oo",
+      "PacketReceiveState",
+      "Holds the expected incoming payload length and checks the current socket and session phase."
+    ],
+    [
+      "ah",
+      "IncomingPacketSupport",
+      "Reads variable-length payload sizes and checks whether the complete payload is available."
+    ],
+    [
+      "in",
+      "GameConnectionSetup",
+      "Initializes the packet buffers, platform dispatcher, and game connection parameters."
+    ],
+    [
+      "uk",
+      "SecondaryNodeHashTable",
+      "Stores and searches nodes through the secondary link chain and secondary key."
+    ],
+    [
+      "ne",
+      "HuffmanDecoder",
+      "Decodes the input bits using an integer tree and emits bytes when it reaches a negative leaf entry."
+    ],
+    [
+      "n",
+      "NoisePermutationEntry",
+      "Retains the seeded permutation byte table stored in the noise cache."
+    ],
+    [
+      "mb",
+      "ByteArrayPoolStorage",
+      "Retains one of the preallocated stacks of byte buffers that the array allocator reuses."
+    ],
+    [
+      "cc",
+      "LevelFileLoadState",
+      "Retains the pending archive key request that is polled before the level list can be read."
+    ],
+    [
+      "pn",
+      "SpriteAlphaBuffers",
+      "Holds the temporary per-frame alpha arrays populated by the sprite sheet decoder."
+    ],
+    [
+      "bl",
+      "MeshFaceNormal",
+      "Stores the three components of a flat-shaded face normal computed from a vertex cross product."
+    ],
+    [
+      "dd",
+      "MeshVertexNormal",
+      "Stores the sum of neighboring face normals and a contribution count for smooth lighting."
+    ],
+    [
+      "pa",
+      "MeshDataBase",
+      "Is the shared base for raw and lit mesh representations."
+    ],
+    [
+      "bk",
+      "LitMeshBase",
+      "Is the intermediate mesh base inherited by the lit model representation."
+    ],
+    [
+      "dj",
+      "MeshTextureMappingSupport",
+      "Builds a UV mapping from a source face and reuses or appends the matching texture triangle."
+    ],
+    [
+      "gi",
+      "MeshScalingSupport",
+      "Supplies the radius scaling wrapper used to prepare meshes for the game and UI."
+    ],
+    [
+      "le",
+      "IntroLogoMeshLoader",
+      "Loads and prepares the meshes used by the startup logo scene."
+    ],
+    [
+      "nc",
+      "ScrollingCircleRenderer",
+      "Renders the active circle-cluster sprites and applies menu-specific opacity levels."
+    ],
+    [
+      "bh",
+      "RankingRequestQueue",
+      "Holds the pending ranking request deque used by resend and response processing."
+    ],
+    [
+      "cn",
+      "AchievementRequirements",
+      "Stores the descriptions of the conditions displayed in the achievement gallery."
+    ],
+    [
+      "fa",
+      "AchievementUnlockState",
+      "Holds the unlocked achievement mask and shared request helpers."
+    ],
+    [
+      "rl",
+      "MembershipPriceTable",
+      "Supplies the localized monthly fees displayed on the membership screen."
+    ],
+    [
+      "sh",
+      "AccountDialogInput",
+      "Processes account form pointer and key events and reports the resulting flow state."
+    ],
+    [
+      "lp",
+      "AppletHostSupport",
+      "Resolves the active AWT container used for the applet and standalone window."
     ]
   ],
   "methods": [
@@ -15373,6 +15498,160 @@
       "(B)V",
       "refreshAccountDialogInput",
       "Source-purpose review: Calls the shared dialog refresh step at the account input update sites."
+    ],
+    [
+      "ah",
+      "a",
+      "(I)Z",
+      "isIncomingPayloadReady",
+      "Source-purpose review: Resolves an outstanding byte or short length marker and checks the buffered availability of that payload."
+    ],
+    [
+      "ah",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getRequestedPolicyPage",
+      "Source-purpose review: Returns the path queued for the applet policy-page request."
+    ],
+    [
+      "ah",
+      "b",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Releases the retained support records during teardown."
+    ],
+    [
+      "in",
+      "a",
+      "(IZLjava/lang/String;IIIILvh;ZIIJII)V",
+      "initializeGameConnectionState",
+      "Source-purpose review: Creates the input and output packet buffers and stores the connection configuration."
+    ],
+    [
+      "oo",
+      "a",
+      "(I)Z",
+      "isGameSessionConnected",
+      "Source-purpose review: Requires a socket and the logged-in session phase."
+    ],
+    [
+      "uk",
+      "b",
+      "(I)Lta;",
+      "findNextByKey",
+      "Source-purpose review: Continues the lookup of additional entries with the most recently searched key."
+    ],
+    [
+      "uk",
+      "a",
+      "(JI)Lta;",
+      "get",
+      "Source-purpose review: Selects a bucket from the key, then finds the first matching node by its secondary key."
+    ],
+    [
+      "uk",
+      "a",
+      "(Lta;JI)V",
+      "put",
+      "Source-purpose review: Unlinks the node from its previous secondary chain and inserts it into the requested bucket."
+    ],
+    [
+      "uk",
+      "a",
+      "(ZI)Z",
+      "hasSingleBitSetOrZero",
+      "Source-purpose review: Compares the original value to its lowest set bit, allowing the zero value."
+    ],
+    [
+      "ne",
+      "a",
+      "([BZI[BII)I",
+      "decodeHuffmanBytes",
+      "Source-purpose review: Walks the code tree one bit at a time and writes each completed code to the output slice."
+    ],
+    [
+      "ne",
+      "a",
+      "(Ljava/applet/Applet;I)V",
+      "checkAppletUsernameParameter",
+      "Source-purpose review: Reads the optional username from the applet and checks its encoded form."
+    ],
+    [
+      "n",
+      "a",
+      "(IZI)I",
+      "findMembershipButtonAtPoint",
+      "Source-purpose review: Tests the coordinates against the two membership button rectangles and returns their index or minus one."
+    ],
+    [
+      "n",
+      "c",
+      "(B)I",
+      "getTargetFramesPerSecond",
+      "Source-purpose review: Converts the configured nanoseconds per frame to frames per second."
+    ],
+    [
+      "cc",
+      "a",
+      "(IB[B)[B",
+      "copyBytePrefix",
+      "Source-purpose review: Copies the requested prefix into a freshly allocated byte array."
+    ],
+    [
+      "nc",
+      "a",
+      "(IZ)V",
+      "drawScrollingCircleClusters",
+      "Source-purpose review: Rebuilds a sprite when its display mode changes and draws each cluster with the appropriate opacity."
+    ],
+    [
+      "gi",
+      "a",
+      "(Lrm;BI)V",
+      "scaleMeshToRadius",
+      "Source-purpose review: Delegates mesh scaling to the implementation that uses the specified target radius."
+    ],
+    [
+      "gi",
+      "a",
+      "(B)V",
+      "clearStaticReferences",
+      "Source-purpose review: Drops the retained scratch array and the shared label at teardown."
+    ],
+    [
+      "dj",
+      "a",
+      "(IIILrm;IIIIIII)I",
+      "findOrAddTextureTriangle",
+      "Source-purpose review: Builds the texture mapping, reuses a matching mapping triangle when available and appends it otherwise."
+    ],
+    [
+      "sh",
+      "b",
+      "(I)I",
+      "pollAccountDialogResult",
+      "Source-purpose review: Processes controls and returns the current account dialog outcome."
+    ],
+    [
+      "lp",
+      "b",
+      "(I)Ljava/awt/Container;",
+      "getActiveCanvasHost",
+      "Source-purpose review: Returns the standalone host frame if present and otherwise uses the current applet."
+    ],
+    [
+      "lp",
+      "a",
+      "(IZI)[I",
+      "createPitchYawTransform",
+      "Source-purpose review: Creates a fixed-point rotation transform from the two supplied angles."
+    ],
+    [
+      "lp",
+      "a",
+      "(I)V",
+      "clearStaticReferences",
+      "Source-purpose review: Clears the archive and retained canvas state during teardown."
     ]
   ],
   "fields": [
