@@ -709,6 +709,11 @@
       "qf",
       "MenuFontResources",
       "Holds the indexed inline icons whose palettes are bound to the menu font."
+    ],
+    [
+      "g",
+      "RadialSelectorRenderer",
+      "Draws the circle, pointer direction and selected marker for the radial control."
     ]
   ],
   "methods": [
@@ -9277,8 +9282,8 @@
       "qe",
       "t",
       "(I)Z",
-      "isAtOrAbovePlayerHeight",
-      "Source-purpose review: Checks whether the entity’s vertical position is at least the player’s."
+      "isAtOrBelowPlayer",
+      "Source-purpose review: The comparison requires the entity Y coordinate to be at least the player Y coordinate. Tower projection maps increasing world Y to increasing screen Y."
     ],
     [
       "qe",
@@ -10021,6 +10026,314 @@
       "(B)V",
       "dimMenuIconPalettes",
       "Source-purpose review: Scales the channels of the two menu icon palettes down to dim their colors."
+    ],
+    [
+      "wl",
+      "c",
+      "(I)V",
+      "drawLevelFrame",
+      "Source-purpose review: Draws the tower scene, player and HUD for the current level."
+    ],
+    [
+      "wl",
+      "c",
+      "(B)V",
+      "queueRunScoreSubmission",
+      "Source-purpose review: Queues the current run score once when there is a positive score eligible for submission."
+    ],
+    [
+      "wl",
+      "a",
+      "(ILlj;)V",
+      "loadStartupLogoMeshesAndMaterials",
+      "Source-purpose review: Reads the logo archive, decodes its materials and mesh objects, and centers the meshes."
+    ],
+    [
+      "wl",
+      "a",
+      "(I)V",
+      "tickLevelSession",
+      "Source-purpose review: Advances level timers, updates the scene and player, and ages the notification queue."
+    ],
+    [
+      "wl",
+      "a",
+      "(Ljava/lang/String;I)V",
+      "setPendingDisplayName",
+      "Source-purpose review: Stores the entered display name for inclusion in the next account request."
+    ],
+    [
+      "wl",
+      "b",
+      "(B)V",
+      "drawAchievementNotification",
+      "Source-purpose review: Draws the current achievement badge and title with a timed slide position."
+    ],
+    [
+      "wl",
+      "a",
+      "(B)V",
+      "tickAchievementNotifications",
+      "Source-purpose review: Ages the front notification and removes it when the display time ends."
+    ],
+    [
+      "wl",
+      "d",
+      "(I)V",
+      "advanceLevelSelectionTransition",
+      "Source-purpose review: Starts the timed level selection transition, switches to the menu halfway through and clears the state at the end."
+    ],
+    [
+      "wl",
+      "b",
+      "(I)V",
+      "clearLevelSessionStatics",
+      "Source-purpose review: Releases the shared level data and sound-effect tables at shutdown."
+    ],
+    [
+      "qe",
+      "a",
+      "(III)I",
+      "getShortestDirectionTowardBounds",
+      "Source-purpose review: Compares the centers of two horizontal spans and chooses the shorter direction around the tower."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIII)I",
+      "getDirectionTowardNearestLane",
+      "Source-purpose review: Finds the closest eligible lane midpoint and returns the direction to it around the tower."
+    ],
+    [
+      "qe",
+      "b",
+      "(B)V",
+      "resetEntityFlagsBeforeTick",
+      "Source-purpose review: Calls the per-frame flag reset used by the entity update dispatch."
+    ],
+    [
+      "qe",
+      "a",
+      "(ZZ)V",
+      "applyGravityAndResolveVerticalCollision",
+      "Source-purpose review: Updates vertical fixed-point position, resolves penetration against tower surfaces and processes landings."
+    ],
+    [
+      "qe",
+      "u",
+      "(I)V",
+      "updatePlayerFacingAndComboTimer",
+      "Source-purpose review: Updates facing from movement intent and expires the temporary player combo state."
+    ],
+    [
+      "qe",
+      "d",
+      "(II)Z",
+      "moveVerticallyWithRockCollision",
+      "Source-purpose review: Applies signed vertical acceleration and checks whether the rock has crossed back into a solid surface."
+    ],
+    [
+      "qe",
+      "g",
+      "(B)V",
+      "enterDefeatStateIfHealthDepleted",
+      "Source-purpose review: Changes exhausted entities to the defeat state, consumes a player life when applicable and spawns the configured drop."
+    ],
+    [
+      "qe",
+      "b",
+      "(ZI)I",
+      "findContainingVerticalLane",
+      "Source-purpose review: Finds a lane whose vertical bounds contain the entity, optionally tightening the top edge."
+    ],
+    [
+      "qe",
+      "b",
+      "(BZ)I",
+      "findContainingHorizontalLane",
+      "Source-purpose review: Finds the horizontal lane containing the full entity width, with optional adjustment at the inner edges."
+    ],
+    [
+      "qe",
+      "e",
+      "(Z)V",
+      "advanceHorizontalMovementAndStopOnCollision",
+      "Source-purpose review: Steps the current horizontal velocity and clears it when the collision routine reports a block."
+    ],
+    [
+      "qe",
+      "d",
+      "(BI)V",
+      "moveTowardLaneTopEdge",
+      "Source-purpose review: Adjusts vertical velocity to move toward the selected lane’s top edge and applies the resulting step."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIIIIII)V",
+      "projectEntityBoundsToScreen",
+      "Source-purpose review: Transforms wrapped tower coordinates to screen-space left, right and vertical positions."
+    ],
+    [
+      "qe",
+      "b",
+      "(Z)V",
+      "faceTowardPlayer",
+      "Source-purpose review: Chooses facing from the shorter wrapped difference between the entity and player centers."
+    ],
+    [
+      "qe",
+      "g",
+      "(I)Lqe;",
+      "tickHorizontalProjectile",
+      "Source-purpose review: Decrements the projectile lifetime and advances its wrapped horizontal position before checking for a hit."
+    ],
+    [
+      "qe",
+      "g",
+      "(II)V",
+      "accelerateInFacingDirection",
+      "Source-purpose review: Sets directional input and accelerates horizontally in that direction up to the speed limit."
+    ],
+    [
+      "qe",
+      "j",
+      "(Z)V",
+      "markEntityDefeatedAndStop",
+      "Source-purpose review: Enters the defeat state with zero velocity and triggers the projectile or rock effect when applicable."
+    ],
+    [
+      "qe",
+      "h",
+      "(I)I",
+      "findOverlappingHorizontalBand",
+      "Source-purpose review: Checks the entity’s horizontal bounds against the two configured bands."
+    ],
+    [
+      "qe",
+      "a",
+      "(B[[I)Z",
+      "isWithinTileRegion",
+      "Source-purpose review: Checks whether the entity’s complete bounds fit inside a two-axis tile region."
+    ],
+    [
+      "qe",
+      "c",
+      "(I)Z",
+      "isCenterAtOrAboveRegionMidpoint",
+      "Source-purpose review: Checks the entity’s vertical center against the midpoint of the indexed arena region."
+    ],
+    [
+      "qe",
+      "C",
+      "(I)V",
+      "spawnRockProjectile",
+      "Source-purpose review: Creates the rock entity at a forward offset and gives it the current facing and launch speed."
+    ],
+    [
+      "qe",
+      "d",
+      "(B)V",
+      "spawnHorizontalProjectile",
+      "Source-purpose review: Creates entity type twenty-four with the selected frame offset and wraps its position before enqueueing."
+    ],
+    [
+      "qe",
+      "a",
+      "(Lqe;IZ)Z",
+      "playerAttackBoundsOverlapEntity",
+      "Source-purpose review: Builds the facing-adjusted player attack rectangle and tests it against the target across the tower seam."
+    ],
+    [
+      "qe",
+      "a",
+      "(ZBZ)Z",
+      "moveHorizontallyWithCollision",
+      "Source-purpose review: Applies horizontal velocity, resolves tile contacts and recomputes world coordinates."
+    ],
+    [
+      "qe",
+      "a",
+      "(BI)Z",
+      "canTraverseAdjacentTowerSurface",
+      "Source-purpose review: Samples neighboring columns and vertical steps in the specified direction to find a supported route."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIIIB)V",
+      "drawPlayerAfterimageTrail",
+      "Source-purpose review: Records recent player positions and draws the tinted afterimages before the current sprite."
+    ],
+    [
+      "qe",
+      "F",
+      "(I)V",
+      "advanceDefeatedBossMotion",
+      "Source-purpose review: Advances the defeated boss timer and applies its falling and horizontal movement."
+    ],
+    [
+      "qe",
+      "k",
+      "(Z)Lqe;",
+      "advanceDefeatedEntityHorizontalMotion",
+      "Source-purpose review: Advances wrapped horizontal drift and stops it after the entity has crossed its movement limit."
+    ],
+    [
+      "qe",
+      "a",
+      "(Lka;III)V",
+      "drawRotatingDefeatedSprite",
+      "Source-purpose review: Rotates the sprite using the defeat animation timer and draws it at the supplied position."
+    ],
+    [
+      "g",
+      "a",
+      "(II)Z",
+      "isGameFeatureEnabled",
+      "Source-purpose review: Checks the requested feature flag and accepts the default feature value."
+    ],
+    [
+      "af",
+      "a",
+      "(I)V",
+      "clearTowerWallArtworkStatics",
+      "Source-purpose review: Releases wall artwork, animation arrays and other static references."
+    ],
+    [
+      "qe",
+      "j",
+      "(I)V",
+      "applyVerticalPhysicsWithLanding",
+      "Source-purpose review: Runs the common vertical movement path with normal landing processing enabled."
+    ],
+    [
+      "qe",
+      "j",
+      "(B)Z",
+      "hasBossReachedDamageThreshold",
+      "Source-purpose review: Compares the accumulated boss damage against the active boss variant’s threshold."
+    ],
+    [
+      "qe",
+      "a",
+      "(BII)V",
+      "drawLevelEntity",
+      "Source-purpose review: Draws the projected entity, dispatching player, bosses, enemies and items to their respective drawing routines."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIIII)V",
+      "drawEnemyOrProjectileFrame",
+      "Source-purpose review: Draws enemy animation frames and special projectile sprites with the required projection and orientation."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIBI)V",
+      "drawBossAnimationFrame",
+      "Source-purpose review: Draws the active boss variant and its current animation layer with scaling and orientation."
     ]
   ],
   "fields": [

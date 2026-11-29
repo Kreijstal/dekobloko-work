@@ -717,6 +717,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:g",
+      "originalName": "g",
+      "to": "RadialSelectorRenderer",
+      "evidence": "Draws the circle, pointer direction and selected marker for the radial control.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ga",
       "originalName": "ga",
       "to": "StatefulWidgetStyle",
@@ -2289,6 +2296,13 @@
       "originalName": "b",
       "to": "resetStaticState",
       "evidence": "Source-purpose review: Resets declared static state through 10 null-reference stores and 1 primitive-literal stores. Source-bound effect grammar permits primitive guard/local expressions and conditional returns only,with no foreign fields/array effects/external calls;all bound stores/static ownership verified. Preserve full primitive domains,original literal values including nonzero guard-path writes,all conditional paths,casts,write/evaluation/allocation/exception order and modifiers. Parser passed11positive/20hostile fixtures;27representative bodies25callers human-reviewed. Purpose synonym avoids inherited/same-signature collisions;existing meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:af.a(I)V",
+      "originalName": "a",
+      "to": "clearTowerWallArtworkStatics",
+      "evidence": "Source-purpose review: Releases wall artwork, animation arrays and other static references.",
       "confidence": "reviewed"
     },
     {
@@ -4732,6 +4746,13 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 2 null writes to 1 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 5e07c1f9add37b6a490925cf7b5a83a5c6c7be88ebbfff631f625c58871cc902.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:g.a(II)Z",
+      "originalName": "a",
+      "to": "isGameFeatureEnabled",
+      "evidence": "Source-purpose review: Checks the requested feature flag and accepts the default feature value.",
       "confidence": "reviewed"
     },
     {
@@ -9467,10 +9488,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.C(I)V",
+      "originalName": "C",
+      "to": "spawnRockProjectile",
+      "evidence": "Source-purpose review: Creates the rock entity at a forward offset and gives it the current facing and launch speed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.D(I)Z",
       "originalName": "D",
       "to": "overlapsPlayerInExpandedBounds",
       "evidence": "Source-purpose review: Expands the horizontal and vertical contact bounds and adjusts for the tower seam before testing the player.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.F(I)V",
+      "originalName": "F",
+      "to": "advanceDefeatedBossMotion",
+      "evidence": "Source-purpose review: Advances the defeated boss timer and applies its falling and horizontal movement.",
       "confidence": "reviewed"
     },
     {
@@ -9488,10 +9523,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(BI)Z",
+      "originalName": "a",
+      "to": "canTraverseAdjacentTowerSurface",
+      "evidence": "Source-purpose review: Samples neighboring columns and vertical steps in the specified direction to find a supported route.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(BII)V",
+      "originalName": "a",
+      "to": "drawLevelEntity",
+      "evidence": "Source-purpose review: Draws the projected entity, dispatching player, bosses, enemies and items to their respective drawing routines.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(BLqe;)Z",
       "originalName": "a",
       "to": "setCameraRelativeEntityColumn",
       "evidence": "Source-purpose review: Records the tile column offset between the entity and the current camera position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(B[[I)Z",
+      "originalName": "a",
+      "to": "isWithinTileRegion",
+      "evidence": "Source-purpose review: Checks whether the entity’s complete bounds fit inside a two-axis tile region.",
       "confidence": "reviewed"
     },
     {
@@ -9509,10 +9565,94 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(III)I",
+      "originalName": "a",
+      "to": "getShortestDirectionTowardBounds",
+      "evidence": "Source-purpose review: Compares the centers of two horizontal spans and chooses the shorter direction around the tower.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIBI)V",
+      "originalName": "a",
+      "to": "drawBossAnimationFrame",
+      "evidence": "Source-purpose review: Draws the active boss variant and its current animation layer with scaling and orientation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIII)I",
+      "originalName": "a",
+      "to": "getDirectionTowardNearestLane",
+      "evidence": "Source-purpose review: Finds the closest eligible lane midpoint and returns the direction to it around the tower.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIIIB)V",
+      "originalName": "a",
+      "to": "drawPlayerAfterimageTrail",
+      "evidence": "Source-purpose review: Records recent player positions and draws the tinted afterimages before the current sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIIII)V",
+      "originalName": "a",
+      "to": "drawEnemyOrProjectileFrame",
+      "evidence": "Source-purpose review: Draws enemy animation frames and special projectile sprites with the required projection and orientation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIIIIII)V",
+      "originalName": "a",
+      "to": "projectEntityBoundsToScreen",
+      "evidence": "Source-purpose review: Transforms wrapped tower coordinates to screen-space left, right and vertical positions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Lka;III)V",
+      "originalName": "a",
+      "to": "drawRotatingDefeatedSprite",
+      "evidence": "Source-purpose review: Rotates the sprite using the defeat animation timer and draws it at the supplied position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Lqe;IZ)Z",
+      "originalName": "a",
+      "to": "playerAttackBoundsOverlapEntity",
+      "evidence": "Source-purpose review: Builds the facing-adjusted player attack rectangle and tests it against the target across the tower seam.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(ZBZ)Z",
+      "originalName": "a",
+      "to": "moveHorizontallyWithCollision",
+      "evidence": "Source-purpose review: Applies horizontal velocity, resolves tile contacts and recomputes world coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(ZZ)V",
+      "originalName": "a",
+      "to": "applyGravityAndResolveVerticalCollision",
+      "evidence": "Source-purpose review: Updates vertical fixed-point position, resolves penetration against tower surfaces and processes landings.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(B)V",
+      "originalName": "b",
+      "to": "resetEntityFlagsBeforeTick",
+      "evidence": "Source-purpose review: Calls the per-frame flag reset used by the entity update dispatch.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.b(BI)V",
       "originalName": "b",
       "to": "loadEntityMovementFlags",
       "evidence": "Source-purpose review: Reloads movement flags from the type and variant tables and supplies a default facing direction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(BZ)I",
+      "originalName": "b",
+      "to": "findContainingHorizontalLane",
+      "evidence": "Source-purpose review: Finds the horizontal lane containing the full entity width, with optional adjustment at the inner edges.",
       "confidence": "reviewed"
     },
     {
@@ -9523,10 +9663,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.b(Z)V",
+      "originalName": "b",
+      "to": "faceTowardPlayer",
+      "evidence": "Source-purpose review: Chooses facing from the shorter wrapped difference between the entity and player centers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(ZI)I",
+      "originalName": "b",
+      "to": "findContainingVerticalLane",
+      "evidence": "Source-purpose review: Finds a lane whose vertical bounds contain the entity, optionally tightening the top edge.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.c(BI)Lqe;",
       "originalName": "c",
       "to": "tickLevelEntity",
       "evidence": "Source-purpose review: Updates projectiles, bosses, the player and other entities through their type-specific simulation paths.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.c(I)Z",
+      "originalName": "c",
+      "to": "isCenterAtOrAboveRegionMidpoint",
+      "evidence": "Source-purpose review: Checks the entity’s vertical center against the midpoint of the indexed arena region.",
       "confidence": "reviewed"
     },
     {
@@ -9541,6 +9702,27 @@
       "originalName": "c",
       "to": "alignEntityToTileSurface",
       "evidence": "Source-purpose review: Sets the local vertical offset from the highest-priority surface flag in the entity’s tile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.d(B)V",
+      "originalName": "d",
+      "to": "spawnHorizontalProjectile",
+      "evidence": "Source-purpose review: Creates entity type twenty-four with the selected frame offset and wraps its position before enqueueing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.d(BI)V",
+      "originalName": "d",
+      "to": "moveTowardLaneTopEdge",
+      "evidence": "Source-purpose review: Adjusts vertical velocity to move toward the selected lane’s top edge and applies the resulting step.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.d(II)Z",
+      "originalName": "d",
+      "to": "moveVerticallyWithRockCollision",
+      "evidence": "Source-purpose review: Applies signed vertical acceleration and checks whether the rock has crossed back into a solid surface.",
       "confidence": "reviewed"
     },
     {
@@ -9565,6 +9747,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.e(Z)V",
+      "originalName": "e",
+      "to": "advanceHorizontalMovementAndStopOnCollision",
+      "evidence": "Source-purpose review: Steps the current horizontal velocity and clears it when the collision routine reports a block.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.g(B)V",
+      "originalName": "g",
+      "to": "enterDefeatStateIfHealthDepleted",
+      "evidence": "Source-purpose review: Changes exhausted entities to the defeat state, consumes a player life when applicable and spawns the configured drop.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.g(I)Lqe;",
+      "originalName": "g",
+      "to": "tickHorizontalProjectile",
+      "evidence": "Source-purpose review: Decrements the projectile lifetime and advances its wrapped horizontal position before checking for a hit.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.g(II)V",
+      "originalName": "g",
+      "to": "accelerateInFacingDirection",
+      "evidence": "Source-purpose review: Sets directional input and accelerates horizontally in that direction up to the speed limit.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.h(I)I",
+      "originalName": "h",
+      "to": "findOverlappingHorizontalBand",
+      "evidence": "Source-purpose review: Checks the entity’s horizontal bounds against the two configured bands.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.h(Z)V",
       "originalName": "h",
       "to": "initializeBossVariantAttributes",
@@ -9576,6 +9793,34 @@
       "originalName": "i",
       "to": "resetEntityToSpawnPosition",
       "evidence": "Source-purpose review: Restores the entity’s original tile coordinates, clears velocity and recomputes world coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.j(B)Z",
+      "originalName": "j",
+      "to": "hasBossReachedDamageThreshold",
+      "evidence": "Source-purpose review: Compares the accumulated boss damage against the active boss variant’s threshold.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.j(I)V",
+      "originalName": "j",
+      "to": "applyVerticalPhysicsWithLanding",
+      "evidence": "Source-purpose review: Runs the common vertical movement path with normal landing processing enabled.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.j(Z)V",
+      "originalName": "j",
+      "to": "markEntityDefeatedAndStop",
+      "evidence": "Source-purpose review: Enters the defeat state with zero velocity and triggers the projectile or rock effect when applicable.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.k(Z)Lqe;",
+      "originalName": "k",
+      "to": "advanceDefeatedEntityHorizontalMotion",
+      "evidence": "Source-purpose review: Advances wrapped horizontal drift and stops it after the entity has crossed its movement limit.",
       "confidence": "reviewed"
     },
     {
@@ -9609,8 +9854,15 @@
     {
       "symbol": "M:qe.t(I)Z",
       "originalName": "t",
-      "to": "isAtOrAbovePlayerHeight",
-      "evidence": "Source-purpose review: Checks whether the entity’s vertical position is at least the player’s.",
+      "to": "isAtOrBelowPlayer",
+      "evidence": "Source-purpose review: The comparison requires the entity Y coordinate to be at least the player Y coordinate. Tower projection maps increasing world Y to increasing screen Y.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.u(I)V",
+      "originalName": "u",
+      "to": "updatePlayerFacingAndComboTimer",
+      "evidence": "Source-purpose review: Updates facing from movement intent and expires the temporary player combo state.",
       "confidence": "reviewed"
     },
     {
@@ -12132,6 +12384,69 @@
       "to": "createAccountSuggestionsResult",
       "evidence": "Complete source declaration/body, five-field DTO instance contract, boolean constructor and all account-result panel instance methods reviewed, with exact account-created success label. Success int>-111 clears unrelated TorChallenge reference before allocating true and copying flag. Error byte<12 calls mg.a(34,null,-58) before false-result allocation; preserve exact call and propagated failures. Suggestions allocate false before wrong int!=-1 wk.c(false) call and caller-array assignment. Poller idle throw precedes true-guard String cleanup and ready consumption. UI marks handled, processes result/form/fallback and allocates message panel before byte<41 early return; preserve all guard domains, exceptions, calls, object/array identities and write order. Identifier edits only; retain caller array/object identity, defaults, original guard domains, all operators/branches and failure behavior.",
       "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(B)V",
+      "originalName": "a",
+      "to": "tickAchievementNotifications",
+      "evidence": "Source-purpose review: Ages the front notification and removes it when the display time ends.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(I)V",
+      "originalName": "a",
+      "to": "tickLevelSession",
+      "evidence": "Source-purpose review: Advances level timers, updates the scene and player, and ages the notification queue.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(ILlj;)V",
+      "originalName": "a",
+      "to": "loadStartupLogoMeshesAndMaterials",
+      "evidence": "Source-purpose review: Reads the logo archive, decodes its materials and mesh objects, and centers the meshes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(Ljava/lang/String;I)V",
+      "originalName": "a",
+      "to": "setPendingDisplayName",
+      "evidence": "Source-purpose review: Stores the entered display name for inclusion in the next account request.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.b(B)V",
+      "originalName": "b",
+      "to": "drawAchievementNotification",
+      "evidence": "Source-purpose review: Draws the current achievement badge and title with a timed slide position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.b(I)V",
+      "originalName": "b",
+      "to": "clearLevelSessionStatics",
+      "evidence": "Source-purpose review: Releases the shared level data and sound-effect tables at shutdown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.c(B)V",
+      "originalName": "c",
+      "to": "queueRunScoreSubmission",
+      "evidence": "Source-purpose review: Queues the current run score once when there is a positive score eligible for submission.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.c(I)V",
+      "originalName": "c",
+      "to": "drawLevelFrame",
+      "evidence": "Source-purpose review: Draws the tower scene, player and HUD for the current level.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.d(I)V",
+      "originalName": "d",
+      "to": "advanceLevelSelectionTransition",
+      "evidence": "Source-purpose review: Starts the timed level selection transition, switches to the menu halfway through and clears the state at the end.",
+      "confidence": "reviewed"
     }
   ],
   "classNameLiterals": {
@@ -12150,7 +12465,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-torchallenge-rules.mjs": "c696ff6221c68e3b0e602236621fbd79c0e8903c027337dfc07ecd80a8291783",
-      "torchallenge-names.json": "6bf3286700106df8323d2da46d896c9997bd91363b6b6f6ac0980a120a1019ba",
+      "torchallenge-names.json": "508df3e574dfc313e99197511a4fad3a5dcc9aed9ecdc58a139547a1f3177f33",
       "reproduce-torchallenge.mjs": "b3388fa5e2619e82e11f0eae304b9ea97a779afb046e7272b5997c73407bf7be",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
