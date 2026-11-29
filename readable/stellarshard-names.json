@@ -889,6 +889,91 @@
       "th",
       "LoginHandshakeStage",
       "Represents stages compared by identity during login handshake processing."
+    ],
+    [
+      "cg",
+      "OverlayUiTheme",
+      "Configures shared overlay fonts and frames and is used as an identity for the active highscore overlay."
+    ],
+    [
+      "cl",
+      "TooltipUpdater",
+      "Advances tooltip timing and tracks the pointer positions used to show and dismiss tooltips."
+    ],
+    [
+      "fk",
+      "AchievementUnlockRequest",
+      "Stores the values serialized in the achievement unlock packet and retained until it can be sent."
+    ],
+    [
+      "he",
+      "PendingProgressReply",
+      "Holds the completed progress value array and the flag used by awaiting callers."
+    ],
+    [
+      "hj",
+      "AchievementRecorder",
+      "Updates achievement totals and bitmasks and queues the notification and progress report."
+    ],
+    [
+      "jf",
+      "AchievementNotification",
+      "Retains the achievement number in the notification queue for the on-screen popup."
+    ],
+    [
+      "jj",
+      "MusicTrackDefinition",
+      "Reads track instrument data and resolves the referenced samples through the sound cache."
+    ],
+    [
+      "kl",
+      "PendingProgressSubmission",
+      "Retains the game progress values and identifiers written in the progress submission payload."
+    ],
+    [
+      "nb",
+      "SliderWidget",
+      "Maps pointer positions to a slider value and stores its discrete tick values."
+    ],
+    [
+      "nd",
+      "CheckboxWidget",
+      "Stores the selected state of a checkbox and toggles it upon activation."
+    ],
+    [
+      "nf",
+      "PendingHighscoreSubmission",
+      "Retains the score values and generated request identifier until the server acknowledges them."
+    ],
+    [
+      "pk",
+      "SessionInputState",
+      "Holds the shared keyboard handler and the flags used when refreshing the session UI."
+    ],
+    [
+      "rd",
+      "AccountPasswordRules",
+      "Checks password length, permitted content and whether the password contains the account name."
+    ],
+    [
+      "si",
+      "WidgetStyleProperties",
+      "Holds optional sprite, text and color properties that can be inherited from another style."
+    ],
+    [
+      "ta",
+      "PendingRankingListRequest",
+      "Retains the request key used to match ranking list replies to queued entries."
+    ],
+    [
+      "u",
+      "PendingRankingRequest",
+      "Retains the byte and short fields written when resending a queued ranking request."
+    ],
+    [
+      "wh",
+      "MeshFaceMaterial",
+      "Stores the RGB base color used when shading faces of the startup logo mesh."
     ]
   ],
   "methods": [
@@ -10747,6 +10832,426 @@
       "(B)V",
       "buildStartupLogoGlowSprite",
       "Source-purpose review: Renders the logo into an off-screen sprite and softens its silhouette with successive blur passes."
+    ],
+    [
+      "ai",
+      "a",
+      "(B)V",
+      "showLoginWithRememberedCredentials",
+      "Source-purpose review: Shows the login dialog with the retained password and account name."
+    ],
+    [
+      "ai",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+      "replaceAllLiteral",
+      "Source-purpose review: Replaces each literal occurrence of the given key and rejects the empty key."
+    ],
+    [
+      "ai",
+      "a",
+      "(ZILjava/lang/String;Z)V",
+      "openLoginDialog",
+      "Source-purpose review: Resets the account flow and opens a new login dialog with the supplied flags."
+    ],
+    [
+      "cg",
+      "a",
+      "(B)V",
+      "showAccountOptions",
+      "Source-purpose review: Replaces the current login dialog content with the account options panel."
+    ],
+    [
+      "cg",
+      "a",
+      "(ILqc;IIIIILqc;Lbd;BIIILqc;IIIIILbd;I)V",
+      "configureOverlayTheme",
+      "Source-purpose review: Configures the shared overlay fonts, layout and panel frames."
+    ],
+    [
+      "cg",
+      "a",
+      "(Ljava/awt/Component;ZII)Lvi;",
+      "createComponentRasterBuffer",
+      "Source-purpose review: Creates an AWT raster buffer with a buffered image implementation and a fallback."
+    ],
+    [
+      "cl",
+      "a",
+      "(III)Lpb;",
+      "createSolidSquareSprite",
+      "Source-purpose review: Allocates a square RGB sprite and fills every pixel with the requested color."
+    ],
+    [
+      "cl",
+      "a",
+      "(B)V",
+      "checkCleanupGuard",
+      "Source-purpose review: Evaluates the argument guard invoked in the client cleanup sequence."
+    ],
+    [
+      "cl",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "updateTooltipState",
+      "Source-purpose review: Tracks pointer position and tooltip text changes while advancing the tooltip timer."
+    ],
+    [
+      "fk",
+      "d",
+      "(I)Lhl;",
+      "getStartupAudioMixer",
+      "Source-purpose review: Returns the shared mixer supplied when initializing startup resources."
+    ],
+    [
+      "fk",
+      "a",
+      "(Ljava/applet/Applet;ZLjava/lang/String;B)V",
+      "openExternalUrl",
+      "Source-purpose review: Opens a URL using the platform helper when appropriate or delegates to the applet context."
+    ],
+    [
+      "he",
+      "a",
+      "(BI)[Lpb;",
+      "createSolidCenterFrameSprites",
+      "Source-purpose review: Creates nine frame slots and fills the center slot with a solid color sprite."
+    ],
+    [
+      "hj",
+      "a",
+      "(BLjava/lang/String;)Z",
+      "hasSecondaryContactByName",
+      "Source-purpose review: Checks the secondary contact index for the given name."
+    ],
+    [
+      "hj",
+      "a",
+      "(Lpf;I)V",
+      "decodeStartupLogoSound",
+      "Source-purpose review: Loads the shared Vorbis setup and decodes the startup logo sound to PCM."
+    ],
+    [
+      "hj",
+      "a",
+      "(Lpb;I)V",
+      "pushSpriteRasterTarget",
+      "Source-purpose review: Saves the active raster target before redirecting drawing to the supplied sprite."
+    ],
+    [
+      "hj",
+      "a",
+      "(III)V",
+      "recordAchievementEarned",
+      "Source-purpose review: Updates progress and earned flags, queues the display notification and submits the earned achievement when applicable."
+    ],
+    [
+      "ii",
+      "a",
+      "(Lu;IB)V",
+      "writeRankingRequestPacket",
+      "Source-purpose review: Writes the opcode and the byte and short fields from a queued ranking request."
+    ],
+    [
+      "ii",
+      "g",
+      "(I)V",
+      "snapshotPointerInput",
+      "Source-purpose review: Copies the live pointer state into the current frame’s input variables under the input monitor."
+    ],
+    [
+      "jf",
+      "e",
+      "(I)V",
+      "handleProgressResponsePacket",
+      "Source-purpose review: Completes the corresponding pending progress reply or unlinks the acknowledged submission."
+    ],
+    [
+      "jf",
+      "a",
+      "(I)V",
+      "clearAchievementSupportReferences",
+      "Source-purpose review: Releases static resources held by the achievement notification type."
+    ],
+    [
+      "jf",
+      "d",
+      "(I)V",
+      "resetAccountFlowState",
+      "Source-purpose review: Clears the current account creation and name-validation flags and form stage markers."
+    ],
+    [
+      "jf",
+      "b",
+      "(Ljava/lang/CharSequence;Z)Ljava/lang/String;",
+      "formatBase37DisplayName",
+      "Source-purpose review: Normalizes the display name through base-37 encoding and display decoding."
+    ],
+    [
+      "jj",
+      "a",
+      "(I)V",
+      "clearTrackSupportReferences",
+      "Source-purpose review: Releases the retained static support reference."
+    ],
+    [
+      "jj",
+      "a",
+      "(Z)V",
+      "resolveTrackInstrumentSamples",
+      "Source-purpose review: Loads pending sample references as music samples or sound effects through the sound cache."
+    ],
+    [
+      "jj",
+      "a",
+      "(ZIIIIII[Lpb;[Lpb;IIILbd;Lbd;)V",
+      "requestAccountUiRefresh",
+      "Source-purpose review: Signals an account UI refresh during game initialization."
+    ],
+    [
+      "jj",
+      "b",
+      "(I)[Lbh;",
+      "getLoginMethodPreferences",
+      "Source-purpose review: Returns the retained login-method preference holders in display order."
+    ],
+    [
+      "kl",
+      "c",
+      "(B)V",
+      "clearProgressSubmissionReferences",
+      "Source-purpose review: Releases the retained submission support resources."
+    ],
+    [
+      "kl",
+      "a",
+      "(Z)V",
+      "drawSessionMenuOptions",
+      "Source-purpose review: Draws the session menu labels and selection frames, including timed option changes."
+    ],
+    [
+      "kl",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getAccountIdentifierWithFallback",
+      "Source-purpose review: Returns the login form identifier, then the remembered name or the default label."
+    ],
+    [
+      "la",
+      "a",
+      "(ICI)Ljava/lang/String;",
+      "repeatCharacter",
+      "Source-purpose review: Builds a string of the requested length by repeating one character."
+    ],
+    [
+      "la",
+      "a",
+      "(Ljava/lang/String;B)Ljava/lang/String;",
+      "reverseString",
+      "Source-purpose review: Copies characters in reverse order into a new string."
+    ],
+    [
+      "nb",
+      "a",
+      "(ZFLjava/lang/String;B)V",
+      "showAndDrawProgressDialog",
+      "Source-purpose review: Creates the shared progress dialog as needed, updates the progress and redraws dialog layers."
+    ],
+    [
+      "nb",
+      "g",
+      "(I)I",
+      "getSliderMaximum",
+      "Source-purpose review: Returns the maximum slider value used when mapping the pointer and placing tick marks."
+    ],
+    [
+      "nb",
+      "b",
+      "(BI)I",
+      "getTickValue",
+      "Source-purpose review: Returns the stored value for a tick when the index is in bounds."
+    ],
+    [
+      "nb",
+      "d",
+      "(Z)I",
+      "getTickCount",
+      "Source-purpose review: Returns the number of tick values stored in the slider."
+    ],
+    [
+      "nd",
+      "a",
+      "(IIIIBI)V",
+      "drawRadialColorGlow",
+      "Source-purpose review: Applies a radial color adjustment to pixels inside the clipped radius."
+    ],
+    [
+      "nd",
+      "a",
+      "(IIIIB)V",
+      "drawBeveledBorder",
+      "Source-purpose review: Draws horizontal edges and shades the vertical edges by row."
+    ],
+    [
+      "nd",
+      "a",
+      "(ILjava/awt/Canvas;)V",
+      "detachCanvasInputListeners",
+      "Source-purpose review: Removes keyboard, mouse and wheel handlers from the AWT canvas."
+    ],
+    [
+      "nd",
+      "g",
+      "(I)V",
+      "storeServerRandomSeed",
+      "Source-purpose review: Writes the server’s 24-byte seed into the local seed file and advances the packet cursor."
+    ],
+    [
+      "nf",
+      "a",
+      "(I)V",
+      "clearHighscoreSubmissionReferences",
+      "Source-purpose review: Clears static support text retained by the highscore submission class."
+    ],
+    [
+      "nf",
+      "a",
+      "(B)V",
+      "handleClientRecordAcknowledgement",
+      "Source-purpose review: Verifies and removes a queued client record or matches the acknowledged game response by identifier."
+    ],
+    [
+      "pk",
+      "a",
+      "(II)Z",
+      "isSessionFlagSet",
+      "Source-purpose review: Tests the requested bit in the shared session flags and treats the sentinel as enabled."
+    ],
+    [
+      "pk",
+      "a",
+      "(Ljava/lang/String;[Ljava/lang/String;IB)V",
+      "completeAccountCreationRequest",
+      "Source-purpose review: Records an account creation success, error or set of suggested names from the reply."
+    ],
+    [
+      "pk",
+      "a",
+      "(I)V",
+      "requestAccountUiRefresh",
+      "Source-purpose review: Marks the account UI dirty and enters the reconnect stage when the current client state requires it."
+    ],
+    [
+      "pk",
+      "a",
+      "(B)V",
+      "clearSessionInputReferences",
+      "Source-purpose review: Releases the retained input handler, frame and text arrays at shutdown."
+    ],
+    [
+      "rd",
+      "a",
+      "(BFLjava/lang/String;)V",
+      "setStartupProgress",
+      "Source-purpose review: Saves the startup progress label and fraction for the loading dialog."
+    ],
+    [
+      "rd",
+      "a",
+      "(B)V",
+      "clearPasswordSupportReferences",
+      "Source-purpose review: Releases the static text and sprite references on the password validation class."
+    ],
+    [
+      "rd",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "hasInvalidPasswordLength",
+      "Source-purpose review: Checks null and the lower and upper password length bounds."
+    ],
+    [
+      "rd",
+      "a",
+      "(ZLjava/lang/String;Ljava/lang/String;)Z",
+      "passesPasswordRestrictions",
+      "Source-purpose review: Applies character and length rules and rejects passwords containing the account name."
+    ],
+    [
+      "sd",
+      "a",
+      "(BLjava/lang/String;)Lwb;",
+      "validateEmailDomain",
+      "Source-purpose review: Checks the length and syntax of the dot-separated email domain labels."
+    ],
+    [
+      "sd",
+      "a",
+      "(B)V",
+      "advancePosition",
+      "Source-purpose review: Moves the score popup by its stored horizontal and vertical velocities."
+    ],
+    [
+      "sd",
+      "a",
+      "(Z)V",
+      "drawScoreOrPickupLabel",
+      "Source-purpose review: Draws a score number or pickup label at the popup’s current position."
+    ],
+    [
+      "sd",
+      "a",
+      "(Lpb;BLjava/lang/String;)V",
+      "configureMembershipOfferArtwork",
+      "Source-purpose review: Stores the offer background and the game title used to render the membership panel."
+    ],
+    [
+      "si",
+      "a",
+      "(BLsi;)V",
+      "inheritDefinedStyleProperties",
+      "Source-purpose review: Copies only the color, sprite and text properties explicitly set on the supplied style."
+    ],
+    [
+      "ta",
+      "a",
+      "(B)V",
+      "showAccountCreationForm",
+      "Source-purpose review: Replaces the current dialog contents with a new account creation form."
+    ],
+    [
+      "ta",
+      "a",
+      "(ZI)V",
+      "resetGameTabSelection",
+      "Source-purpose review: Resets the menu scroll and selection state and chooses the initial game tab."
+    ],
+    [
+      "wh",
+      "a",
+      "(ILha;[BB)[B",
+      "readPackedByteArray",
+      "Source-purpose review: Reads a packed length, bit width and base value before decoding the array’s byte deltas."
+    ],
+    [
+      "wh",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getPendingAccountPassword",
+      "Source-purpose review: Selects the password value from the active account form state."
+    ],
+    [
+      "wh",
+      "b",
+      "(I)V",
+      "clearMaterialSupportReferences",
+      "Source-purpose review: Releases the class’s static sprite and text references."
+    ],
+    [
+      "wh",
+      "a",
+      "(I)V",
+      "queueSingleValueProgressQuery",
+      "Source-purpose review: Queues and retains a request for one progress value."
     ]
   ],
   "fields": [
