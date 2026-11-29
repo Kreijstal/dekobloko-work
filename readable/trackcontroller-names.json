@@ -1102,8 +1102,8 @@
     ],
     [
       "qf",
-      "AppletAndFaceSortState",
-      "Retains the applet instance and the growable face-ordering work array."
+      "AppletAndRankingState",
+      "The array holds a ranking score column used by the response provider and ranking comparator, together with the applet reference."
     ],
     [
       "r",
@@ -11932,8 +11932,8 @@
       "ij",
       "a",
       "(BIIIIZI)V",
-      "sortFaceIndicesByDepth",
-      "Source-purpose review: Partitions the face index array by depth and uses a short-range comparison sort."
+      "sortRankingRowIndices",
+      "Source-purpose review: Partitions the ranking row indices by score and uses the ranking comparator for small ranges."
     ],
     [
       "ij",
@@ -12240,8 +12240,8 @@
       "we",
       "a",
       "(ILaj;B)V",
-      "writeLeaderboardQueryPacket",
-      "Source-purpose review: Writes the queued leaderboard query and backpatches its checksummed payload length."
+      "writeScoreSubmissionPacket",
+      "Source-purpose review: Writes the pending score submission retained by the active level’s result dialog."
     ],
     [
       "be",
@@ -12387,8 +12387,8 @@
       "fh",
       "a",
       "(I)Z",
-      "readLoginResponsePayload",
-      "Source-purpose review: Resolves the response length and waits for the full login response payload."
+      "readIncomingPacketPayload",
+      "Source-purpose review: Resolves the current packet length and buffers the full payload for both login and general server packets."
     ],
     [
       "g",
@@ -12837,6 +12837,468 @@
       "(ZI)V",
       "drawAllDialogLayers",
       "Source-purpose review: Delegates rendering to the current layered dialog host."
+    ],
+    [
+      "lj",
+      "a",
+      "(Lfc;Lfc;I)V",
+      "insertNodeBefore",
+      "Source-purpose review: Unlinks the node if necessary and inserts it before the anchor in the doubly linked list."
+    ],
+    [
+      "lj",
+      "a",
+      "(B)V",
+      "closeGameSocket",
+      "Source-purpose review: Closes the game socket and drops the shared connection reference."
+    ],
+    [
+      "mc",
+      "a",
+      "(ZILti;)V",
+      "writeRankingTableQueryPacket",
+      "Source-purpose review: Writes the outbound ranking table query with its table identifier and category selectors."
+    ],
+    [
+      "mi",
+      "a",
+      "(II)I",
+      "sampleFixedPointCosine",
+      "Source-purpose review: Uses the quadrant and quarter-wave table to return a fixed-point cosine."
+    ],
+    [
+      "mi",
+      "k",
+      "(I)V",
+      "closeArchiveNetworkAndCache",
+      "Source-purpose review: Shuts down the archive connection and worker and closes the local cache files."
+    ],
+    [
+      "mk",
+      "a",
+      "(ILkk;Ljava/lang/String;Ljava/lang/String;B)Ljava/lang/String;",
+      "formatArchiveGroupLoadingStatus",
+      "Source-purpose review: Selects a loading label from the readiness of an archive index and group."
+    ],
+    [
+      "nc",
+      "a",
+      "(ZI)V",
+      "drawDimmedDialogOverlay",
+      "Source-purpose review: Draws the shared dialog stack with background dimming enabled."
+    ],
+    [
+      "nd",
+      "a",
+      "(Lkk;III)[Lng;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Decodes the indexed sheet selected by archive identifiers and returns all frames."
+    ],
+    [
+      "nd",
+      "a",
+      "(IIIIIIII)V",
+      "drawHalfBlendedFlatTriangle",
+      "Source-purpose review: Orders the triangle vertices before dispatching the half-blended triangle rasterizer."
+    ],
+    [
+      "nd",
+      "b",
+      "(Z)V",
+      "clearNameSuggestionsPanelReferences",
+      "Source-purpose review: Releases the panel’s static sprites, text and raster resources."
+    ],
+    [
+      "nf",
+      "a",
+      "(ZLjava/lang/String;Ljava/lang/String;B)V",
+      "showLoginDialogWithCredentials",
+      "Source-purpose review: Retains the account identifier and password before opening the login dialog."
+    ],
+    [
+      "nh",
+      "a",
+      "(B)V",
+      "showLoginForAccountCreation",
+      "Source-purpose review: Opens the login dialog in the registration flow with the retained credentials."
+    ],
+    [
+      "ni",
+      "a",
+      "(II)V",
+      "notifyBrowserResizeState",
+      "Source-purpose review: Passes the current resize state to the browser callback."
+    ],
+    [
+      "nl",
+      "a",
+      "(I)V",
+      "drawSessionMenu",
+      "Source-purpose review: Draws the session menu labels, selected row and any active countdown."
+    ],
+    [
+      "nl",
+      "b",
+      "(B)I",
+      "pollArchiveConnection",
+      "Source-purpose review: Polls the archive sources and advances the archive socket connection when needed."
+    ],
+    [
+      "nl",
+      "a",
+      "(IZIIIIII)Lu;",
+      "drawTrackAnimationSprite",
+      "Source-purpose review: Selects and positions an animation sprite along the track connection and returns its coordinates."
+    ],
+    [
+      "ob",
+      "a",
+      "(ILjava/lang/String;)Lve;",
+      "findPrimaryContactByName",
+      "Source-purpose review: Looks up a normalized display name in the primary contact hash table."
+    ],
+    [
+      "oe",
+      "a",
+      "(Ljava/lang/CharSequence;BZ)Ljava/lang/String;",
+      "getAccountNameValidationError",
+      "Source-purpose review: Returns the structural or character validation error for a candidate name."
+    ],
+    [
+      "oe",
+      "a",
+      "(ZLkk;Lkk;Lkk;I)V",
+      "initializeAccountInterface",
+      "Source-purpose review: Initializes account validation, loads interface resources and creates the dialog host."
+    ],
+    [
+      "og",
+      "f",
+      "(B)V",
+      "clearLoginNotificationFlag",
+      "Source-purpose review: Clears the optional login notification flag and consumes the packet byte."
+    ],
+    [
+      "ok",
+      "a",
+      "(Lk;IBLkk;)V",
+      "initializeStartupLogoAnimation",
+      "Source-purpose review: Loads the logo audio, models and final frame and generates the raster resources."
+    ],
+    [
+      "ol",
+      "e",
+      "(I)V",
+      "raiseSoundEffectsVolume",
+      "Source-purpose review: Moves effects volume up to the next step, capped at the maximum."
+    ],
+    [
+      "pj",
+      "a",
+      "(ZI)Lq;",
+      "readChatMessagePacket",
+      "Source-purpose review: Reads incoming chat identity, metadata and message fields and constructs its record."
+    ],
+    [
+      "pj",
+      "a",
+      "(Lkk;III)Lng;",
+      "loadFirstIndexedSpriteById",
+      "Source-purpose review: Decodes an archive sprite sheet and returns its first indexed sprite."
+    ],
+    [
+      "qc",
+      "a",
+      "(IB)V",
+      "updateHoverTooltipTarget",
+      "Source-purpose review: Advances hover timing and updates the current tooltip target and pointer anchor."
+    ],
+    [
+      "qc",
+      "b",
+      "(IB)V",
+      "setPendingAccountAction",
+      "Source-purpose review: Stores the action code consumed by the account dialog poll."
+    ],
+    [
+      "qh",
+      "a",
+      "(Lkk;ILkk;II)Lhg;",
+      "loadCoverageBitmapFontById",
+      "Source-purpose review: Decodes the glyph sheet and combines it with the selected font metadata."
+    ],
+    [
+      "qi",
+      "a",
+      "(IIBIIIILpf;)V",
+      "drawProjectedMeshFaces",
+      "Source-purpose review: Draws projected mesh faces using their visibility, priority and material color information."
+    ],
+    [
+      "qi",
+      "a",
+      "(Ljava/lang/String;I)V",
+      "showLoginWithOptionalExtraText",
+      "Source-purpose review: Stores optional login text and opens the login dialog."
+    ],
+    [
+      "qi",
+      "a",
+      "(IIBII)[Lqj;",
+      "buildBorderedPanelSprites",
+      "Source-purpose review: Delegates creation of the bordered nine-slice panel sprites with fixed border dimensions."
+    ],
+    [
+      "re",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getAccountNameForValidation",
+      "Source-purpose review: Chooses the account name associated with the current validation request."
+    ],
+    [
+      "re",
+      "g",
+      "(I)I",
+      "getSessionMenuWidth",
+      "Source-purpose review: Returns the difference between the measured menu’s right and left edges."
+    ],
+    [
+      "re",
+      "b",
+      "(B)V",
+      "clearGameAppletReferences",
+      "Source-purpose review: Drops the game applet’s retained static UI and client references."
+    ],
+    [
+      "rh",
+      "i",
+      "(I)V",
+      "clearButtonWidgetReferences",
+      "Source-purpose review: Drops the button widget’s retained static labels."
+    ],
+    [
+      "rh",
+      "a",
+      "(Ljava/applet/Applet;B)V",
+      "checkAppletUsernameParameter",
+      "Source-purpose review: Reads the username applet parameter and checks its base-37 representation."
+    ],
+    [
+      "rh",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/String;)Z",
+      "containsTextOrReverseAfterRemovingUnderscores",
+      "Source-purpose review: Removes underscores from the subject and tests whether it contains the search string or its reversal."
+    ],
+    [
+      "rj",
+      "a",
+      "(Ljava/applet/Applet;B)V",
+      "updateBrowserNavigationLinks",
+      "Source-purpose review: Passes the resolved applet navigation links to the browser bridge."
+    ],
+    [
+      "rj",
+      "a",
+      "(CI)Z",
+      "isAsciiLetter",
+      "Source-purpose review: Tests whether the character belongs to either ASCII alphabetic range."
+    ],
+    [
+      "rk",
+      "r",
+      "(I)V",
+      "initializeMenuLevelViews",
+      "Source-purpose review: Constructs animated level views from the menu layouts and seeds their junction choices."
+    ],
+    [
+      "rk",
+      "a",
+      "(IBIZ)Z",
+      "rankingRowPrecedes",
+      "Source-purpose review: Compares ranking rows using score and tie-break columns in the selected result view."
+    ],
+    [
+      "rk",
+      "s",
+      "(I)I",
+      "pollSessionMenuSelection",
+      "Source-purpose review: Consumes keyboard and pointer actions and returns the session menu action."
+    ],
+    [
+      "rl",
+      "a",
+      "(IZLjava/lang/String;Ljava/lang/String;)Lkd;",
+      "createLoginCredentialsFromText",
+      "Source-purpose review: Selects email or base-37 account credentials based on the identifier text."
+    ],
+    [
+      "sa",
+      "j",
+      "(I)V",
+      "compactMeshFaceDepthBuckets",
+      "Source-purpose review: Packs the per-depth face ranges into a contiguous sorted face index array."
+    ],
+    [
+      "sd",
+      "a",
+      "(IIIIZII[II)Laj;",
+      "queueScoreSubmission",
+      "Source-purpose review: Retains the pending score result and writes its outbound submission packet."
+    ],
+    [
+      "sd",
+      "a",
+      "(Ljava/lang/String;B)Z",
+      "containsNonAsciiAlphanumeric",
+      "Source-purpose review: Rejects any character that is neither an ASCII letter nor a digit."
+    ],
+    [
+      "te",
+      "a",
+      "(B)V",
+      "leaveGuestSessionForLogin",
+      "Source-purpose review: Resets guest session state and opens the login panel."
+    ],
+    [
+      "ti",
+      "a",
+      "(B)V",
+      "requestAppletQuit",
+      "Source-purpose review: Queues the account dialog action that requests closing the game page."
+    ],
+    [
+      "tk",
+      "a",
+      "(III)V",
+      "prepareRankingWorkspace",
+      "Source-purpose review: Allocates or grows the arrays used when decoding ranking rows and resets their working state."
+    ],
+    [
+      "ug",
+      "a",
+      "(Ljava/lang/String;Lkk;ILjava/lang/String;)Ljava/lang/String;",
+      "formatArchiveLoadingProgress",
+      "Source-purpose review: Chooses the loading label and formats archive progress when the index is ready."
+    ],
+    [
+      "ug",
+      "g",
+      "(I)V",
+      "clearWidgetStyleReferences",
+      "Source-purpose review: Drops the inherited widget style’s static resources at shutdown."
+    ],
+    [
+      "v",
+      "e",
+      "(I)V",
+      "leaveGuestSessionForRegistration",
+      "Source-purpose review: Resets guest session state and opens the account form in registration mode."
+    ],
+    [
+      "v",
+      "a",
+      "(I[SLla;I)[S",
+      "readPackedShortArray",
+      "Source-purpose review: Reads a packed short array using the stored count, element width and base value."
+    ],
+    [
+      "va",
+      "c",
+      "(I)V",
+      "clearTextMetricsAndSoundReferences",
+      "Source-purpose review: Releases retained string, sound and ordering resources."
+    ],
+    [
+      "va",
+      "a",
+      "(I)I",
+      "getAccountReplyHeaderLength",
+      "Source-purpose review: Returns the single-byte account reply header length used by the socket reader."
+    ],
+    [
+      "vd",
+      "b",
+      "(III)V",
+      "startIndexedSoundEffectLoop",
+      "Source-purpose review: Creates or reuses the indexed stream, rewinds it and registers it with the requested loop count."
+    ],
+    [
+      "vd",
+      "k",
+      "(I)V",
+      "pollGameModalInput",
+      "Source-purpose review: Updates keyboard and pointer input for game modals and handles the fullscreen fallback."
+    ],
+    [
+      "vd",
+      "a",
+      "(Lbe;B)V",
+      "writeClientRandomSeed",
+      "Source-purpose review: Writes the saved client random seed bytes to the packet buffer."
+    ],
+    [
+      "ve",
+      "a",
+      "(IIILpf;Z)V",
+      "bucketVisibleMeshFacesByDepth",
+      "Source-purpose review: Collects projected faces in depth buckets and records visibility for rendering."
+    ],
+    [
+      "ve",
+      "a",
+      "(B[B)V",
+      "decodeSpriteSheet",
+      "Source-purpose review: Decodes packed sprite geometry, palette information and per-frame pixel data."
+    ],
+    [
+      "vk",
+      "a",
+      "(ILkk;)V",
+      "loadLocalizedGameText",
+      "Source-purpose review: Loads named localized strings and installs them throughout the client."
+    ],
+    [
+      "vk",
+      "b",
+      "(Z)Ljava/lang/String;",
+      "getPendingAccountPagePath",
+      "Source-purpose review: Reads the stored path selected by the account information dialog."
+    ],
+    [
+      "vk",
+      "d",
+      "(I)V",
+      "clearGameStringTableReferences",
+      "Source-purpose review: Releases the game string table’s retained static array."
+    ],
+    [
+      "wd",
+      "q",
+      "(I)Lk;",
+      "getSoundEffectsMixer",
+      "Source-purpose review: Returns the shared sound-effects mixer stream."
+    ],
+    [
+      "wg",
+      "b",
+      "(I)V",
+      "stopMidiTrack",
+      "Source-purpose review: Passes an absent score to the shared MIDI player so the current score stops."
+    ],
+    [
+      "wg",
+      "a",
+      "(IZ)V",
+      "openAccountLoginPanel",
+      "Source-purpose review: Opens the shared account panel with the requested registration flag."
+    ],
+    [
+      "wg",
+      "c",
+      "(I)V",
+      "clearArchiveSourceManagerReferences",
+      "Source-purpose review: Drops the archive source manager’s retained static prompt."
     ]
   ],
   "fields": [
