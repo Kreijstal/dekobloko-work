@@ -416,6 +416,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:bf",
+      "originalName": "bf",
+      "to": "LevelActor",
+      "evidence": "Represents the moving and destructible actors with type-specific animation, movement, attacks and health.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:bh",
       "originalName": "bh",
       "to": "ByteStorage",
@@ -427,6 +434,13 @@
       "originalName": "bi",
       "to": "DiskArchiveRequest",
       "evidence": "Source-purpose review: Archive-request subtype with operation int,aliased byte-array payload and sector-store reference. Worker factories and run/readNow paths bind the same key/store/opcode/payload/pending fields. Constructor/getter bodies and incoming contexts reviewed. Preserve empty package constructor,inherited pending/flags,original aliases,all guard-dependent sentinels/helper calls and error behavior.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:bj",
+      "originalName": "bj",
+      "to": "ProgressPacketAndFixedPointSupport",
+      "evidence": "Writes progress request fields and provides the fixed-point multiplication used by the client effects.",
       "confidence": "reviewed"
     },
     {
@@ -710,6 +724,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:gf",
+      "originalName": "gf",
+      "to": "LevelProjectile",
+      "evidence": "Keeps projectile position and trajectory, advances the live projectile and draws its effect.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:gg",
+      "originalName": "gg",
+      "to": "BranchingArcEffect",
+      "evidence": "Draws a seeded branch pattern with lines and tinted glows that shorten on each recursion.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:gh",
       "originalName": "gh",
       "to": "Bzip2Decompressor",
@@ -805,6 +833,13 @@
       "originalName": "ia",
       "to": "FullscreenNoticeType",
       "evidence": "Distinguishes the status messages selected by the fullscreen notice dialog.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ib",
+      "originalName": "ib",
+      "to": "PowerUpPickup",
+      "evidence": "Stores a pickup sprite and type and updates its position, bounce and expiry.",
       "confidence": "reviewed"
     },
     {
@@ -1984,6 +2019,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:DrPhlogistonSavesTheEarth.a(B[Lhe;)[Lhe;",
+      "originalName": "a",
+      "to": "copyHorizontallyFlippedFrames",
+      "evidence": "Source-purpose review: Creates an array of horizontally mirrored copies of the source frames.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:DrPhlogistonSavesTheEarth.a(I)V",
       "originalName": "a",
       "to": "initializeClient",
@@ -1991,10 +2033,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:DrPhlogistonSavesTheEarth.a(III)I",
+      "originalName": "a",
+      "to": "positiveModulo",
+      "evidence": "Source-purpose review: Normalizes signed values into the range of a positive modulus.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.a(IILhe;)[Lhe;",
+      "originalName": "a",
+      "to": "repeatIndexedSpriteFrames",
+      "evidence": "Source-purpose review: Fills the requested frame array with references to the supplied sprite.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:DrPhlogistonSavesTheEarth.a(IILjava/awt/Canvas;I)V",
       "originalName": "a",
       "to": "drawRasterToCanvas",
       "evidence": "Source-purpose review: Gets the canvas graphics, draws the current raster and requests a repaint if drawing fails.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.a(I[Lhe;)V",
+      "originalName": "a",
+      "to": "normalizeSpriteFrameCanvases",
+      "evidence": "Source-purpose review: Normalizes each supplied sprite to its logical canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.a(Lhe;B)[Lhe;",
+      "originalName": "a",
+      "to": "buildMirroredSceneryFrame",
+      "evidence": "Source-purpose review: Mirrors a scenery sprite side by side and normalizes the single frame canvas.",
       "confidence": "reviewed"
     },
     {
@@ -2012,6 +2082,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:DrPhlogistonSavesTheEarth.a([Lhe;I)[Lhe;",
+      "originalName": "a",
+      "to": "copyVerticallyFlippedFrames",
+      "evidence": "Source-purpose review: Copies each indexed sprite frame and flips it vertically.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.a([Lhe;I[Lhe;)V",
+      "originalName": "a",
+      "to": "padFramesAgainstReferenceHeights",
+      "evidence": "Source-purpose review: Pads the target frame crops using the height difference from the reference frames.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.b(ZI)Z",
+      "originalName": "b",
+      "to": "pollGameResourceInitialization",
+      "evidence": "Source-purpose review: Checks the archive readiness and advances the game asset initialization stages.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:DrPhlogistonSavesTheEarth.c(B)V",
       "originalName": "c",
       "to": "updateClient",
@@ -2019,10 +2110,101 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:DrPhlogistonSavesTheEarth.d(Z)V",
+      "originalName": "d",
+      "to": "loadWeaponVisualAssets",
+      "evidence": "Source-purpose review: Loads the weapon sprite sets and prepares the raster effects used to draw them.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.h(B)V",
+      "originalName": "h",
+      "to": "loadGameFonts",
+      "evidence": "Source-purpose review: Loads the main game font and the smaller HUD font from the archives.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:DrPhlogistonSavesTheEarth.h(I)V",
       "originalName": "h",
       "to": "renderClientFrame",
       "evidence": "Source-purpose review: Draws the current client frame after the applet updates the drawing canvas.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.i(B)V",
+      "originalName": "i",
+      "to": "loadAlienAndScenerySpriteSets",
+      "evidence": "Source-purpose review: Loads and transforms the indexed sprite sets used by alien actors and level scenery.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.j(B)V",
+      "originalName": "j",
+      "to": "loadGameSoundEffects",
+      "evidence": "Source-purpose review: Loads and resamples the effects used by the menu and game actors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.k(B)V",
+      "originalName": "k",
+      "to": "loadActIntroAssets",
+      "evidence": "Source-purpose review: Loads the intro artwork and prepares the raster buffers for the story scenes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.o(I)V",
+      "originalName": "o",
+      "to": "loadPickupAndBackgroundAssets",
+      "evidence": "Source-purpose review: Loads pickup sprites and prepares the shared background raster assets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.p(I)V",
+      "originalName": "p",
+      "to": "initializeGameResourceArchives",
+      "evidence": "Source-purpose review: Opens the named archive slots used to load the game resources.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.q(I)V",
+      "originalName": "q",
+      "to": "buildEffectsAndSceneryAssets",
+      "evidence": "Source-purpose review: Generates background and effect sprites and loads the scenery tile frames.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.r(I)V",
+      "originalName": "r",
+      "to": "loadHudAndInterfaceAssets",
+      "evidence": "Source-purpose review: Loads the HUD, interface elements and ready panel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.s(I)V",
+      "originalName": "s",
+      "to": "loadMembershipAndMenuAssets",
+      "evidence": "Source-purpose review: Loads the membership art and screenshots and encodes the menu sprites for drawing.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.t(I)Z",
+      "originalName": "t",
+      "to": "canUseAdaptiveCanvasResize",
+      "evidence": "Source-purpose review: Checks for a display manager and queries whether the current display can adapt its size.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.u(I)V",
+      "originalName": "u",
+      "to": "clearGameStaticResources",
+      "evidence": "Source-purpose review: Drops the shared game resources during shutdown.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:DrPhlogistonSavesTheEarth.v(I)V",
+      "originalName": "v",
+      "to": "advanceGameScreenTransition",
+      "evidence": "Source-purpose review: Advances the fade and changes the active session or screen when the transition reaches its boundary.",
       "confidence": "reviewed"
     },
     {
@@ -2929,6 +3111,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bf.a(B)V",
+      "originalName": "a",
+      "to": "advanceActorMovement",
+      "evidence": "Source-purpose review: Updates velocities and movement behavior for the current actor type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(BI)I",
+      "originalName": "a",
+      "to": "getDifficultyScaledBurstInterval",
+      "evidence": "Source-purpose review: Returns the fixed base attack interval scaled by the difficulty factor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(BLhe;)V",
+      "originalName": "a",
+      "to": "drawActorSpriteLayers",
+      "evidence": "Source-purpose review: Draws the actor sprite and its extra layers, applying the hit tint when active.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(I)V",
+      "originalName": "a",
+      "to": "detachActorAudio",
+      "evidence": "Source-purpose review: Removes the actor audio stream and resets its sample position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(II)Z",
+      "originalName": "a",
+      "to": "applyDamageAndCheckDestruction",
+      "evidence": "Source-purpose review: Applies damage when allowed and triggers destruction behavior when health is exhausted.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bf.a(ILjava/applet/Applet;)V",
       "originalName": "a",
       "to": "reloadAppletPage",
@@ -2940,6 +3157,132 @@
       "originalName": "a",
       "to": "formatCookieExpiryDate",
       "evidence": "Source-purpose review: Formats the timestamp in GMT for a browser cookie expiry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.b(B)Lhe;",
+      "originalName": "b",
+      "to": "getCurrentActorSprite",
+      "evidence": "Source-purpose review: Selects the current animation frame according to actor type and damage state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.b(BI)I",
+      "originalName": "b",
+      "to": "getDifficultyScaledAttackInterval",
+      "evidence": "Source-purpose review: Scales the type-specific attack interval by the difficulty factor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.b(I)V",
+      "originalName": "b",
+      "to": "clearActorReferenceWhenGuarded",
+      "evidence": "Source-purpose review: Drops the retained actor-related reference when the guard requests cleanup.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.c(B)V",
+      "originalName": "c",
+      "to": "clearActorSharedResources",
+      "evidence": "Source-purpose review: Drops the resource references shared by level actors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.c(I)V",
+      "originalName": "c",
+      "to": "chooseActorMovementTarget",
+      "evidence": "Source-purpose review: Chooses the next destination for the actor using its movement type, bounds and player position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.d(B)Z",
+      "originalName": "d",
+      "to": "updateActorAndCheckRemoval",
+      "evidence": "Source-purpose review: Advances the sprite, motion and positional audio and reports when the actor leaves the active area.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.d(I)V",
+      "originalName": "d",
+      "to": "spawnActorReinforcements",
+      "evidence": "Source-purpose review: Spawns actors and plays the associated sound when the actor type and spawn budget allow it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.e(B)I",
+      "originalName": "e",
+      "to": "getProjectedImpactVerticalOffset",
+      "evidence": "Source-purpose review: Computes the projected impact offset from the actor position and animation phase.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.e(I)V",
+      "originalName": "e",
+      "to": "fireActorProjectile",
+      "evidence": "Source-purpose review: Computes the projectile direction and velocity for the actor and creates the projectile.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.f(B)I",
+      "originalName": "f",
+      "to": "nextCyclicSpawnSlot",
+      "evidence": "Source-purpose review: Advances the repeatable spawn lane selection through five slots.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.f(I)V",
+      "originalName": "f",
+      "to": "advanceActorAttackPattern",
+      "evidence": "Source-purpose review: Updates the per-type attack cadence and triggers its firing and spawning routines.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.g(B)Z",
+      "originalName": "g",
+      "to": "allowsAttackAtPlayerDistance",
+      "evidence": "Source-purpose review: Checks player presence and the minimum distance for the actor types with a proximity restriction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.g(I)V",
+      "originalName": "g",
+      "to": "spawnAlternateActorReinforcement",
+      "evidence": "Source-purpose review: Creates the alternate reinforcement for the eligible actor types and plays its sound.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.i(I)D",
+      "originalName": "i",
+      "to": "distanceToPlayer",
+      "evidence": "Source-purpose review: Measures the distance between the actor and the player when a session is active.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.j(I)V",
+      "originalName": "j",
+      "to": "drawActorAndEffects",
+      "evidence": "Source-purpose review: Draws the current actor and its sprite and particle effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.k(I)V",
+      "originalName": "k",
+      "to": "fireRadialProjectilePattern",
+      "evidence": "Source-purpose review: Adds projectiles in the radial attack pattern appropriate for the current actor.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.l(I)V",
+      "originalName": "l",
+      "to": "clampActorAtUpperBoundary",
+      "evidence": "Source-purpose review: Stops vertical movement at the top edge for actors that obey this boundary.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.m(I)Z",
+      "originalName": "m",
+      "to": "canBeHitByProjectileRay",
+      "evidence": "Source-purpose review: Allows ray hits on live actors and on destroyed actor types whose hit geometry persists.",
       "confidence": "reviewed"
     },
     {
@@ -2989,6 +3332,41 @@
       "originalName": "i",
       "to": "getData",
       "evidence": "Source-purpose review: Returns the original disk payload or network buffer array on the original ready path. Preserve pending/incomplete RuntimeException/null behavior,all aliases,guard-triggered mutations/recursion/helper calls and full parameter domains. Rename the complete disk/root/network family together. Owning body/abstract declaration and bound incoming contexts reviewed;preserve modifiers,descriptors,unselected leaves and all literal values.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bj.a(I)Z",
+      "originalName": "a",
+      "to": "isClientAndArchiveStartupReady",
+      "evidence": "Source-purpose review: Checks the client and resource loading startup stages.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bj.a(II)V",
+      "originalName": "a",
+      "to": "writeInitialProgressMarkerPacket",
+      "evidence": "Source-purpose review: Writes the opcode and fixed two-byte progress marker.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bj.a(IILh;)V",
+      "originalName": "a",
+      "to": "writeProgressRequestPacket",
+      "evidence": "Source-purpose review: Writes the ciphered opcode and the progress request selector.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bj.a(Z)V",
+      "originalName": "a",
+      "to": "clearProgressPacketStatics",
+      "evidence": "Source-purpose review: Drops the shared progress and client resource references.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bj.a(ZII)I",
+      "originalName": "a",
+      "to": "multiplyFixedPoint16",
+      "evidence": "Source-purpose review: Multiplies two signed fixed-point values by combining their high and low words.",
       "confidence": "reviewed"
     },
     {
@@ -3416,6 +3794,13 @@
       "originalName": "a",
       "to": "advanceAndEmitTrailParticle",
       "evidence": "Source-purpose review: Ages and jitters the retained particles and installs the latest sample.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ck.a(IIIZ)Lh;",
+      "originalName": "a",
+      "to": "queueProgressLoadRequest",
+      "evidence": "Source-purpose review: Creates the pending progress record and sends its request when enabled.",
       "confidence": "reviewed"
     },
     {
@@ -4511,10 +4896,87 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gf.a(B)Z",
+      "originalName": "a",
+      "to": "tickProjectile",
+      "evidence": "Source-purpose review: Steps the projectile using its retained target coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gf.a(DDDDZ)Z",
+      "originalName": "a",
+      "to": "repositionAndAdvanceProjectile",
+      "evidence": "Source-purpose review: Sets the projectile position before stepping its existing trajectory.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gf.a(IDD)Z",
+      "originalName": "a",
+      "to": "advanceProjectileMotion",
+      "evidence": "Source-purpose review: Advances the projectile trajectory and particles and reports expiry outside the live bounds.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gf.a(Z)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 7 null writes to 7 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 db37bdb6a5e1a1255d82243515ca4f2bdcd8ade6680a38f2dee43c4b479d3b71.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gf.b(B)V",
+      "originalName": "b",
+      "to": "initializeMenuPageLayouts",
+      "evidence": "Source-purpose review: Sets menu page bounds and installs the menu pages for this game.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gf.c(B)V",
+      "originalName": "c",
+      "to": "drawProjectileAndTrail",
+      "evidence": "Source-purpose review: Renders the projectile art and particle trails according to the projectile type.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gf.d(B)V",
+      "originalName": "d",
+      "to": "showAlternateAccountPanel",
+      "evidence": "Source-purpose review: Replaces the dialog contents with the account panel used by the alternate action.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gg.a(I)D",
+      "originalName": "a",
+      "to": "sampleBranchRandomFactor",
+      "evidence": "Source-purpose review: Returns a seeded fractional sample used to spread child branch angles.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gg.a(IIZI)V",
+      "originalName": "a",
+      "to": "drawBranchingArc",
+      "evidence": "Source-purpose review: Initializes the seeded arc colors and renders the configured branch roots.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gg.a(IIZIBIIID)V",
+      "originalName": "a",
+      "to": "drawArcBranch",
+      "evidence": "Source-purpose review: Draws a glowing segment and recurses into shorter child branches with randomized directions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gg.a(I[Lnh;)V",
+      "originalName": "a",
+      "to": "setMembershipSlideshowSprites",
+      "evidence": "Source-purpose review: Installs the slideshow frames and checks that the configured set has enough images.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gg.b(I)V",
+      "originalName": "b",
+      "to": "clearArcEffectStatics",
+      "evidence": "Source-purpose review: Drops the shared references retained by the arc effect class.",
       "confidence": "reviewed"
     },
     {
@@ -5274,10 +5736,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ib.a(B)Z",
+      "originalName": "a",
+      "to": "advancePickupAndCheckExpiry",
+      "evidence": "Source-purpose review: Advances the pickup movement and bounce, returning whether its lifetime or visibility has ended.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ib.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 8af5df634f2f1aba1c61499b639cfe06ca48edadb1f6e0422958980cf96722bb.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ib.a(IIBII)V",
+      "originalName": "a",
+      "to": "setWidgetRasterClip",
+      "evidence": "Source-purpose review: Prepares the widget raster and sets the clip bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ib.b(B)V",
+      "originalName": "b",
+      "to": "drawPowerUpPickup",
+      "evidence": "Source-purpose review: Draws the floating pickup and its transition glow or alpha effect.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ib.c(B)V",
+      "originalName": "c",
+      "to": "refreshSpecialPickupSprite",
+      "evidence": "Source-purpose review: Selects the special pickup art based on the current upgrade level.",
       "confidence": "reviewed"
     },
     {
@@ -11751,7 +12241,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-drphlogistonsavestheearth-rules.mjs": "cdff48475b3699f7d2746754f9b5638184e39f503c7e52e9a27ce61ac7f4e854",
-      "drphlogistonsavestheearth-names.json": "ce542d21dcf9003a9f3bc1a1bdbf5bd802fcb34083fab039cae7e262d8edc029",
+      "drphlogistonsavestheearth-names.json": "47ccc755cdc596a683d8c9e7404a1295eead954508613da3ecdbc8b65f651201",
       "reproduce-drphlogistonsavestheearth.mjs": "4eb61234c8f693a5901143e23655851f6692c61799a49e6912b51d62f66d5dfb",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
