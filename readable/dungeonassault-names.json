@@ -859,6 +859,51 @@
       "pc",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "cl",
+      "DungeonViewport",
+      "Defines the shared dungeon drawing and tile-coordinate operations for the isometric and overhead views."
+    ],
+    [
+      "lj",
+      "IsometricDungeonViewport",
+      "Renders the dungeon using isometric tile coordinates and projects between indices and screen positions."
+    ],
+    [
+      "sf",
+      "OverheadDungeonViewport",
+      "Renders the overhead dungeon grid and converts between rows, columns and screen positions."
+    ],
+    [
+      "ch",
+      "UsernameLoginCredentials",
+      "Writes the encoded username and password used for the standard username login request."
+    ],
+    [
+      "sc",
+      "AlternateUsernameLoginCredentials",
+      "Uses the username and password payload with the alternate login request type selected by the credential factory."
+    ],
+    [
+      "el",
+      "ReverbDelayBuffer",
+      "Owns a circular sample buffer and the cursor used by an audio reverb stage."
+    ],
+    [
+      "hn",
+      "DungeonStatAllocationDialog",
+      "Displays two quantities balanced by a slider and lets the player accept or cancel the allocation."
+    ],
+    [
+      "jf",
+      "IconLabelTooltip",
+      "Renders a tooltip using its supplied icon, label and color."
+    ],
+    [
+      "qf",
+      "TextTooltip",
+      "Renders a titled text tooltip with wrapped body text and a compact layout option."
     ]
   ],
   "methods": [
@@ -11445,6 +11490,279 @@
       "(I)V",
       "initializePunctuationKeyMappings",
       "Source-purpose review: Maps AWT punctuation key codes to the game’s internal key codes."
+    ],
+    [
+      "el",
+      "a",
+      "()V",
+      "clearSamples",
+      "Source-purpose review: Clears the delay buffer samples."
+    ],
+    [
+      "hn",
+      "a",
+      "(BII)I",
+      "hitTestAllocationSlider",
+      "Source-purpose review: Converts a position near the horizontal slider to a quantity within its available range."
+    ],
+    [
+      "hn",
+      "d",
+      "(B)V",
+      "buildStartupLogoGlow",
+      "Source-purpose review: Creates the startup logo glow sprite from offset copies of the logo."
+    ],
+    [
+      "jf",
+      "c",
+      "(B)Lcn;",
+      "renderIconLabelTooltip",
+      "Source-purpose review: Measures the label and renders it beside its icon into a tooltip sprite."
+    ],
+    [
+      "mc",
+      "b",
+      "(II)V",
+      "setScaledAnimationTiming",
+      "Source-purpose review: Sets the shared animation timing values from the supplied scale."
+    ],
+    [
+      "ch",
+      "a",
+      "(BLfn;I)V",
+      "writeProgressUpdatePacket",
+      "Source-purpose review: Serializes the progress update record and its values into the outbound packet."
+    ],
+    [
+      "cl",
+      "b",
+      "(II)Lgg;",
+      "getTileScreenPosition",
+      "Source-purpose review: Maps the tile index to a screen position in the active dungeon view."
+    ],
+    [
+      "lj",
+      "b",
+      "(II)Lgg;",
+      "getTileScreenPosition",
+      "Source-purpose review: Projects the tile index to its screen position in the isometric dungeon view."
+    ],
+    [
+      "sf",
+      "b",
+      "(II)Lgg;",
+      "getTileScreenPosition",
+      "Source-purpose review: Maps the tile index to its center in the overhead grid."
+    ],
+    [
+      "cl",
+      "b",
+      "(III)I",
+      "getTileIndexAtPosition",
+      "Source-purpose review: Finds the tile index at the screen position in the active dungeon view."
+    ],
+    [
+      "lj",
+      "b",
+      "(III)I",
+      "getTileIndexAtPosition",
+      "Source-purpose review: Converts the screen position to an isometric grid cell and returns its index when in bounds."
+    ],
+    [
+      "sf",
+      "b",
+      "(III)I",
+      "getTileIndexAtPosition",
+      "Source-purpose review: Converts the screen position to an overhead grid cell and returns its index when in bounds."
+    ],
+    [
+      "cl",
+      "c",
+      "(I)V",
+      "advanceTileAnimations",
+      "Source-purpose review: Advances animation state for the dungeon view."
+    ],
+    [
+      "lj",
+      "c",
+      "(I)V",
+      "advanceTileAnimations",
+      "Source-purpose review: Advances animation state for the dungeon view."
+    ],
+    [
+      "sf",
+      "c",
+      "(I)V",
+      "advanceTileAnimations",
+      "Source-purpose review: Advances animation state for the dungeon view."
+    ],
+    [
+      "cl",
+      "a",
+      "(B)V",
+      "startRoomTransition",
+      "Source-purpose review: Starts the dungeon view update for a room transition."
+    ],
+    [
+      "lj",
+      "a",
+      "(B)V",
+      "startRoomTransition",
+      "Source-purpose review: Starts the dungeon view update for a room transition."
+    ],
+    [
+      "sf",
+      "a",
+      "(B)V",
+      "startRoomTransition",
+      "Source-purpose review: Starts the dungeon view update for a room transition."
+    ],
+    [
+      "cl",
+      "b",
+      "(B)V",
+      "drawDungeon",
+      "Source-purpose review: Draws the dungeon grid or its projected room sprites."
+    ],
+    [
+      "lj",
+      "b",
+      "(B)V",
+      "drawDungeon",
+      "Source-purpose review: Draws the dungeon grid or its projected room sprites."
+    ],
+    [
+      "sf",
+      "b",
+      "(B)V",
+      "drawDungeon",
+      "Source-purpose review: Draws the dungeon grid or its projected room sprites."
+    ],
+    [
+      "cl",
+      "a",
+      "(III)V",
+      "startTileHighlight",
+      "Source-purpose review: Prepares the highlighted tile and sets the duration of its fade."
+    ],
+    [
+      "lj",
+      "a",
+      "(III)V",
+      "startTileHighlight",
+      "Source-purpose review: Prepares the highlighted tile and sets the duration of its fade."
+    ],
+    [
+      "sf",
+      "a",
+      "(III)V",
+      "startTileHighlight",
+      "Source-purpose review: Prepares the highlighted tile and sets the duration of its fade."
+    ],
+    [
+      "cl",
+      "a",
+      "(Z)V",
+      "drawTileHighlight",
+      "Source-purpose review: Draws the current tile highlight when supported by the view."
+    ],
+    [
+      "lj",
+      "a",
+      "(Z)V",
+      "drawTileHighlight",
+      "Source-purpose review: Draws the current tile highlight when supported by the view."
+    ],
+    [
+      "sf",
+      "a",
+      "(Z)V",
+      "drawTileHighlight",
+      "Source-purpose review: Draws the current tile highlight when supported by the view."
+    ],
+    [
+      "cl",
+      "b",
+      "(I)V",
+      "rebuildDungeonRaster",
+      "Source-purpose review: Rebuilds cached dungeon drawing layers when supported by the view."
+    ],
+    [
+      "lj",
+      "b",
+      "(I)V",
+      "rebuildDungeonRaster",
+      "Source-purpose review: Rebuilds cached dungeon drawing layers when supported by the view."
+    ],
+    [
+      "sf",
+      "b",
+      "(I)V",
+      "rebuildDungeonRaster",
+      "Source-purpose review: Rebuilds cached dungeon drawing layers when supported by the view."
+    ],
+    [
+      "cl",
+      "a",
+      "(ZII)V",
+      "drawDungeonActionOverlay",
+      "Source-purpose review: Draws the overlay marking possible actions in the dungeon."
+    ],
+    [
+      "lj",
+      "a",
+      "(ZII)V",
+      "drawDungeonActionOverlay",
+      "Source-purpose review: Draws the overlay marking possible actions in the dungeon."
+    ],
+    [
+      "sf",
+      "a",
+      "(ZII)V",
+      "drawDungeonActionOverlay",
+      "Source-purpose review: Draws the overlay marking possible actions in the dungeon."
+    ],
+    [
+      "cl",
+      "a",
+      "(II)V",
+      "prepareTileEffectSprites",
+      "Source-purpose review: Prepares the cached visual effects for a dungeon tile."
+    ],
+    [
+      "lj",
+      "a",
+      "(II)V",
+      "prepareTileEffectSprites",
+      "Source-purpose review: Prepares the cached visual effects for a dungeon tile."
+    ],
+    [
+      "sf",
+      "a",
+      "(II)V",
+      "prepareTileEffectSprites",
+      "Source-purpose review: Prepares the cached visual effects for a dungeon tile."
+    ],
+    [
+      "cl",
+      "a",
+      "(I)V",
+      "clearTileHighlight",
+      "Source-purpose review: Cancels the previous tile highlight when supported by the view."
+    ],
+    [
+      "lj",
+      "a",
+      "(I)V",
+      "clearTileHighlight",
+      "Source-purpose review: Cancels the previous tile highlight when supported by the view."
+    ],
+    [
+      "sf",
+      "a",
+      "(I)V",
+      "clearTileHighlight",
+      "Source-purpose review: Cancels the previous tile highlight when supported by the view."
     ]
   ],
   "fields": [
