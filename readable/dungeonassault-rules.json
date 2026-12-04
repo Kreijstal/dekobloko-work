@@ -1179,6 +1179,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:lk",
+      "originalName": "lk",
+      "to": "MasteryOrbWidget",
+      "evidence": "Draws an Orb of Mastery in the overview and uses the selected orb type to obtain the player’s construction and completion counts.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ll",
       "originalName": "ll",
       "to": "DualLinkNode",
@@ -2908,10 +2915,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bg.a(IBLdi;I)V",
+      "originalName": "a",
+      "to": "drawRankingTableRow",
+      "evidence": "Source-purpose review: Draws the ranked player row and highlights the selected rank.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bg.a(II)V",
       "originalName": "a",
       "to": "drawRenownRankingsTable",
       "evidence": "Source-purpose review: Draws the column backgrounds, visible ranking rows, and selected entry.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bg.a(III)V",
+      "originalName": "a",
+      "to": "drawRankingsColumnHeaders",
+      "evidence": "Source-purpose review: Draws centered headings for the ranking table with adjusted placement for columns that have markers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bg.a(IIIBILdi;I)V",
+      "originalName": "a",
+      "to": "drawRankingPlayerNameAndMarkers",
+      "evidence": "Source-purpose review: Draws the player name with a measured width and the markers associated with that ranking entry.",
       "confidence": "reviewed"
     },
     {
@@ -4168,10 +4196,73 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:db.a(B)V",
+      "originalName": "a",
+      "to": "initializeOverviewControls",
+      "evidence": "Source-purpose review: Initializes the overview controls, including the scrollable title list and mastery orb selection.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.a(BI)V",
+      "originalName": "a",
+      "to": "constructMasteryOrb",
+      "evidence": "Source-purpose review: Applies the selected mastery orb construction cost and sends the orb type to the server.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.a(IB)V",
+      "originalName": "a",
+      "to": "cacheHighlightedOverviewLabel",
+      "evidence": "Source-purpose review: Renders a selected overview menu label and caches its two glow sprites.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.a(II)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getOverviewMenuLabel",
+      "evidence": "Source-purpose review: Returns the menu label, choosing the alternate dungeon entry for the current screen state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.a(IIB)I",
+      "originalName": "a",
+      "to": "findOverviewMenuOptionAt",
+      "evidence": "Source-purpose review: Finds the visible option that contains the supplied pointer coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.a(IIZ)V",
+      "originalName": "a",
+      "to": "activateOverviewMenuOption",
+      "evidence": "Source-purpose review: Dispatches an available overview menu option while honoring the current menu selection state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:db.a(Z)V",
       "originalName": "a",
       "to": "renderScreen",
       "evidence": "Source-purpose review: Draws the current game screen through the shared virtual dispatch from the applet frame renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.a(ZII)V",
+      "originalName": "a",
+      "to": "drawOverviewMenuLabel",
+      "evidence": "Source-purpose review: Draws the current menu option label at its configured bounds using the selection state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.b(B)V",
+      "originalName": "b",
+      "to": "processOverviewPointerInput",
+      "evidence": "Source-purpose review: Updates pointer selection and activates overview menu controls and orb construction.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.b(II)V",
+      "originalName": "b",
+      "to": "drawOverviewOptionFrame",
+      "evidence": "Source-purpose review: Draws the recessed frame for an overview menu option at its configured position.",
       "confidence": "reviewed"
     },
     {
@@ -4200,6 +4291,13 @@
       "originalName": "c",
       "to": "updateScreen",
       "evidence": "Source-purpose review: Advances the active screen’s state and processes input during the applet update.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:db.d(Z)V",
+      "originalName": "d",
+      "to": "drawMasteryOrbDetails",
+      "evidence": "Source-purpose review: Draws the selected mastery orb, cost, description, and pending construction status.",
       "confidence": "reviewed"
     },
     {
@@ -12134,6 +12232,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(IIII)V",
+      "originalName": "a",
+      "to": "drawRecessedPanelFrame",
+      "evidence": "Source-purpose review: Draws a bordered recess with an inset shadow and a layered bevel.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIII)V",
+      "originalName": "a",
+      "to": "blendHorizontalLine",
+      "evidence": "Source-purpose review: Blends the supplied RGB color into a clipped horizontal raster line.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIIII)V",
+      "originalName": "a",
+      "to": "blendHorizontalLineWithStoredAlpha",
+      "evidence": "Source-purpose review: Blends the RGB components of a horizontal line and writes the supplied alpha into the pixel high byte.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIIIII)V",
+      "originalName": "a",
+      "to": "blendRectangleOutlineWithStoredAlpha",
+      "evidence": "Source-purpose review: Draws the four blended edges of a rectangle with the supplied stored alpha.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIIIIII)V",
+      "originalName": "a",
+      "to": "drawInsetPanelShadow",
+      "evidence": "Source-purpose review: Draws the dark interior of a recessed panel with strength and stored alpha varying by distance from the edge.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(IIIIILcn;II)V",
+      "originalName": "a",
+      "to": "drawLeftwardStatBar",
+      "evidence": "Source-purpose review: Draws a stat icon and fills its gradient bar toward the left according to the capped stat value.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(IIILhb;I)V",
       "originalName": "a",
       "to": "drawRaiderStatusIndicators",
@@ -12169,6 +12309,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(IILh;)V",
+      "originalName": "a",
+      "to": "drawRaiderTypeStatBars",
+      "evidence": "Source-purpose review: Draws the four base stat bars for a raider type, falling back to zero values when no raider type is supplied.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(IILhb;)V",
       "originalName": "a",
       "to": "drawRaiderPreview",
@@ -12183,10 +12330,38 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(IILjava/lang/String;Lcn;)Lwb;",
+      "originalName": "a",
+      "to": "createStatDifferenceIndicator",
+      "evidence": "Source-purpose review: Returns a red or green stat difference indicator, with no indicator for equal values.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(IILwd;[[I)V",
       "originalName": "a",
       "to": "drawFramedSpriteAnimation",
       "evidence": "Source-purpose review: Fills the preview panel with the supplied gradient colors and draws the animation when present.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(II[Lcn;[[I[I)V",
+      "originalName": "a",
+      "to": "drawLeftwardStatBarStack",
+      "evidence": "Source-purpose review: Draws a vertical stack of left-facing stat bars with their supplied icons and colors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Lai;ZZI)[Lwb;",
+      "originalName": "a",
+      "to": "createRoomStatAndStatusIndicators",
+      "evidence": "Source-purpose review: Collects room stat differences and status icons in an exactly sized array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Lai;ZZI[Lwb;)I",
+      "originalName": "a",
+      "to": "appendRoomStatAndStatusIndicators",
+      "evidence": "Source-purpose review: Adds adjusted room stat differences and encounter status icons to the output array.",
       "confidence": "reviewed"
     },
     {
@@ -12204,6 +12379,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a(Lhb;I[Lwb;)I",
+      "originalName": "a",
+      "to": "appendRaiderStatAndStatusIndicators",
+      "evidence": "Source-purpose review: Adds adjusted stat differences and status icons to the raider indicator array.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Lph;IIII)V",
+      "originalName": "a",
+      "to": "lightDialogBackground",
+      "evidence": "Source-purpose review: Uses the sprite’s normal map and current light position to shade the cached dialog background.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.a(Lph;IIIIII)V",
+      "originalName": "a",
+      "to": "tintPanelWithRadialLight",
+      "evidence": "Source-purpose review: Applies a radial warm light tint centered on the supplied point within the panel region.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.a(Z)V",
       "originalName": "a",
       "to": "renderScreen",
@@ -12211,10 +12407,66 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:qe.a([I[IIIII)V",
+      "originalName": "a",
+      "to": "applyPixelLighting",
+      "evidence": "Source-purpose review: Modulates raster RGB values using the light array and each pixel’s stored alpha.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:qe.b()V",
       "originalName": "b",
       "to": "resetScreenWidgets",
       "evidence": "Source-purpose review: Detaches the existing widgets and creates an empty collection for the screen controls.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(IIIII)V",
+      "originalName": "b",
+      "to": "blendVerticalLine",
+      "evidence": "Source-purpose review: Blends the supplied RGB color into a clipped vertical raster line.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(IIIIII)V",
+      "originalName": "b",
+      "to": "blendVerticalLineWithStoredAlpha",
+      "evidence": "Source-purpose review: Blends the RGB components of a vertical line and writes the supplied alpha into the pixel high byte.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(IIIIIII)V",
+      "originalName": "b",
+      "to": "blendFilledRectangleWithStoredAlpha",
+      "evidence": "Source-purpose review: Fills a clipped rectangle by blending RGB with the destination and setting the supplied alpha byte.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(IIIIIIII)V",
+      "originalName": "b",
+      "to": "drawOuterPanelShadow",
+      "evidence": "Source-purpose review: Draws successively larger shadow outlines around a panel, fading the outer rings.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(IIIIILcn;II)V",
+      "originalName": "b",
+      "to": "drawRightwardStatBar",
+      "evidence": "Source-purpose review: Draws a stat icon and fills its gradient bar toward the right according to the capped stat value.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(II[Lcn;[[I[I)V",
+      "originalName": "b",
+      "to": "drawRightwardStatBarStack",
+      "evidence": "Source-purpose review: Draws a vertical stack of right-facing stat bars with their supplied icons and colors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qe.b(Lph;IIII)V",
+      "originalName": "b",
+      "to": "tintPanelRegionGreen",
+      "evidence": "Source-purpose review: Converts a rectangular panel region to a green tint using the existing pixel intensity.",
       "confidence": "reviewed"
     },
     {
@@ -15573,7 +15825,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-dungeonassault-rules.mjs": "8eb15e13a50fdc4451ed6ef68e53e6f3481c4d7f58d0976003f9ed284e2452de",
-      "dungeonassault-names.json": "a24c1b2f5d95924a6c4d0081e16ceda771e6e383a38aca125563f5c947b75cae",
+      "dungeonassault-names.json": "4b68f5fbafe9525cd53ddf765b9cc8ce12444e9e47f4957aec2bbdb198e3d48d",
       "reproduce-dungeonassault.mjs": "91cc0426bf614cfc9a70de2a232ea4543d6576e41cf2fec5dad4cf428a0fd8c4",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",

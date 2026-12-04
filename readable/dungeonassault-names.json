@@ -1114,6 +1114,11 @@
       "we",
       "ReverbCombFilterState",
       "Holds one feedback comb filter’s delay samples, delay index, and damped sample state."
+    ],
+    [
+      "lk",
+      "MasteryOrbWidget",
+      "Draws an Orb of Mastery in the overview and uses the selected orb type to obtain the player’s construction and completion counts."
     ]
   ],
   "methods": [
@@ -14220,6 +14225,251 @@
       "()V",
       "clearDelaySamples",
       "Source-purpose review: Zeroes the delay samples and the stored damping state."
+    ],
+    [
+      "bg",
+      "a",
+      "(III)V",
+      "drawRankingsColumnHeaders",
+      "Source-purpose review: Draws centered headings for the ranking table with adjusted placement for columns that have markers."
+    ],
+    [
+      "bg",
+      "a",
+      "(IIIBILdi;I)V",
+      "drawRankingPlayerNameAndMarkers",
+      "Source-purpose review: Draws the player name with a measured width and the markers associated with that ranking entry."
+    ],
+    [
+      "bg",
+      "a",
+      "(IBLdi;I)V",
+      "drawRankingTableRow",
+      "Source-purpose review: Draws the ranked player row and highlights the selected rank."
+    ],
+    [
+      "db",
+      "a",
+      "(IB)V",
+      "cacheHighlightedOverviewLabel",
+      "Source-purpose review: Renders a selected overview menu label and caches its two glow sprites."
+    ],
+    [
+      "db",
+      "a",
+      "(ZII)V",
+      "drawOverviewMenuLabel",
+      "Source-purpose review: Draws the current menu option label at its configured bounds using the selection state."
+    ],
+    [
+      "db",
+      "a",
+      "(II)Ljava/lang/String;",
+      "getOverviewMenuLabel",
+      "Source-purpose review: Returns the menu label, choosing the alternate dungeon entry for the current screen state."
+    ],
+    [
+      "db",
+      "b",
+      "(II)V",
+      "drawOverviewOptionFrame",
+      "Source-purpose review: Draws the recessed frame for an overview menu option at its configured position."
+    ],
+    [
+      "db",
+      "a",
+      "(B)V",
+      "initializeOverviewControls",
+      "Source-purpose review: Initializes the overview controls, including the scrollable title list and mastery orb selection."
+    ],
+    [
+      "db",
+      "b",
+      "(B)V",
+      "processOverviewPointerInput",
+      "Source-purpose review: Updates pointer selection and activates overview menu controls and orb construction."
+    ],
+    [
+      "db",
+      "a",
+      "(BI)V",
+      "constructMasteryOrb",
+      "Source-purpose review: Applies the selected mastery orb construction cost and sends the orb type to the server."
+    ],
+    [
+      "db",
+      "d",
+      "(Z)V",
+      "drawMasteryOrbDetails",
+      "Source-purpose review: Draws the selected mastery orb, cost, description, and pending construction status."
+    ],
+    [
+      "db",
+      "a",
+      "(IIZ)V",
+      "activateOverviewMenuOption",
+      "Source-purpose review: Dispatches an available overview menu option while honoring the current menu selection state."
+    ],
+    [
+      "db",
+      "a",
+      "(IIB)I",
+      "findOverviewMenuOptionAt",
+      "Source-purpose review: Finds the visible option that contains the supplied pointer coordinates."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIII)V",
+      "blendHorizontalLine",
+      "Source-purpose review: Blends the supplied RGB color into a clipped horizontal raster line."
+    ],
+    [
+      "qe",
+      "b",
+      "(IIIII)V",
+      "blendVerticalLine",
+      "Source-purpose review: Blends the supplied RGB color into a clipped vertical raster line."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIIII)V",
+      "blendHorizontalLineWithStoredAlpha",
+      "Source-purpose review: Blends the RGB components of a horizontal line and writes the supplied alpha into the pixel high byte."
+    ],
+    [
+      "qe",
+      "b",
+      "(IIIIII)V",
+      "blendVerticalLineWithStoredAlpha",
+      "Source-purpose review: Blends the RGB components of a vertical line and writes the supplied alpha into the pixel high byte."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIIIII)V",
+      "blendRectangleOutlineWithStoredAlpha",
+      "Source-purpose review: Draws the four blended edges of a rectangle with the supplied stored alpha."
+    ],
+    [
+      "qe",
+      "b",
+      "(IIIIIII)V",
+      "blendFilledRectangleWithStoredAlpha",
+      "Source-purpose review: Fills a clipped rectangle by blending RGB with the destination and setting the supplied alpha byte."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIIIIII)V",
+      "drawInsetPanelShadow",
+      "Source-purpose review: Draws the dark interior of a recessed panel with strength and stored alpha varying by distance from the edge."
+    ],
+    [
+      "qe",
+      "b",
+      "(IIIIIIII)V",
+      "drawOuterPanelShadow",
+      "Source-purpose review: Draws successively larger shadow outlines around a panel, fading the outer rings."
+    ],
+    [
+      "qe",
+      "a",
+      "([I[IIIII)V",
+      "applyPixelLighting",
+      "Source-purpose review: Modulates raster RGB values using the light array and each pixel’s stored alpha."
+    ],
+    [
+      "qe",
+      "a",
+      "(IILh;)V",
+      "drawRaiderTypeStatBars",
+      "Source-purpose review: Draws the four base stat bars for a raider type, falling back to zero values when no raider type is supplied."
+    ],
+    [
+      "qe",
+      "b",
+      "(Lph;IIII)V",
+      "tintPanelRegionGreen",
+      "Source-purpose review: Converts a rectangular panel region to a green tint using the existing pixel intensity."
+    ],
+    [
+      "qe",
+      "a",
+      "(Lph;IIIIII)V",
+      "tintPanelWithRadialLight",
+      "Source-purpose review: Applies a radial warm light tint centered on the supplied point within the panel region."
+    ],
+    [
+      "qe",
+      "a",
+      "(IILjava/lang/String;Lcn;)Lwb;",
+      "createStatDifferenceIndicator",
+      "Source-purpose review: Returns a red or green stat difference indicator, with no indicator for equal values."
+    ],
+    [
+      "qe",
+      "a",
+      "(Lhb;I[Lwb;)I",
+      "appendRaiderStatAndStatusIndicators",
+      "Source-purpose review: Adds adjusted stat differences and status icons to the raider indicator array."
+    ],
+    [
+      "qe",
+      "a",
+      "(Lph;IIII)V",
+      "lightDialogBackground",
+      "Source-purpose review: Uses the sprite’s normal map and current light position to shade the cached dialog background."
+    ],
+    [
+      "qe",
+      "a",
+      "(Lai;ZZI)[Lwb;",
+      "createRoomStatAndStatusIndicators",
+      "Source-purpose review: Collects room stat differences and status icons in an exactly sized array."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIII)V",
+      "drawRecessedPanelFrame",
+      "Source-purpose review: Draws a bordered recess with an inset shadow and a layered bevel."
+    ],
+    [
+      "qe",
+      "a",
+      "(Lai;ZZI[Lwb;)I",
+      "appendRoomStatAndStatusIndicators",
+      "Source-purpose review: Adds adjusted room stat differences and encounter status icons to the output array."
+    ],
+    [
+      "qe",
+      "b",
+      "(IIIIILcn;II)V",
+      "drawRightwardStatBar",
+      "Source-purpose review: Draws a stat icon and fills its gradient bar toward the right according to the capped stat value."
+    ],
+    [
+      "qe",
+      "a",
+      "(IIIIILcn;II)V",
+      "drawLeftwardStatBar",
+      "Source-purpose review: Draws a stat icon and fills its gradient bar toward the left according to the capped stat value."
+    ],
+    [
+      "qe",
+      "a",
+      "(II[Lcn;[[I[I)V",
+      "drawLeftwardStatBarStack",
+      "Source-purpose review: Draws a vertical stack of left-facing stat bars with their supplied icons and colors."
+    ],
+    [
+      "qe",
+      "b",
+      "(II[Lcn;[[I[I)V",
+      "drawRightwardStatBarStack",
+      "Source-purpose review: Draws a vertical stack of right-facing stat bars with their supplied icons and colors."
     ]
   ],
   "fields": [
