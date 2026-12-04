@@ -6,6 +6,7 @@ import {workflowRoot} from './game-export.mjs';
 import {verifyAceCore} from './tests/test-aceofskies-core.mjs';
 import {reconstructAceMethods} from './reconstruct-aceofskies.mjs';
 import {verifyAceHud} from './tests/test-aceofskies-hud.mjs';
+import {verifyAceNativeNamespace} from './aceofskies-native-namespace.mjs';
 
 // Every identity below belongs to the pinned Ace export. Similar names in
 // other games are corroborating role evidence, never copied obfuscated IDs.
@@ -866,14 +867,20 @@ export const aceConfig = {
   game: 'aceofskies', version: 16, sourceCommit: 'b168d7edeb104599156b5f908df62dfdc9f3b250', classes, members,
   workflowFiles: ['build-aceofskies-rules.mjs', 'aceofskies-names.json', 'reproduce-aceofskies.mjs', 'reviewed-game.mjs',
     'tests/test-aceofskies-core.mjs', 'tests/test-aceofskies-highscores.mjs', 'tests/test-aceofskies-hud.mjs', 'reconstruct-aceofskies.mjs',
-    'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],
+    'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs',
+    'aceofskies-native-namespace.mjs', 'aceofskies-native-namespace.json', 'native-namespace/dependencies.json',
+    'native-namespace/RestoreNativeNamespace.java', 'native-namespace/VerifyNativeClasses.java', 'native-namespace/verify-namespace.py'],
   prepareInput: reconstructAceMethods,
-  verifyCore: (input, named, mapping, classpath, temporary) => verifyAceCore(input, named, mapping, classpath, temporary,
-    rawClasses => ({hud: verifyAceHud(rawClasses, classpath, temporary)})),
+  verifyCore(input, named, mapping, classpath, temporary) {
+    const core = verifyAceCore(input, named, mapping, classpath, temporary,
+      rawClasses => ({hud: verifyAceHud(rawClasses, classpath, temporary)}));
+    return {...core, nativeNamespace: verifyAceNativeNamespace(named, mapping, classpath, temporary)};
+  },
   readingGuide(rules, mapping) {
     return ['# Reading Ace of Skies', '',
       'This directory is the single published Java tree. The scripts and reviewed rules live in dekobloko-work/readable; the current reverse dictionary is ../../decompilation/aceofskies-naming.json.', '',
       `This pass names ${Object.keys(classes).length} reviewed classes in ${mapping.files.length} source files. Unresolved roles keep their original names; renamed names have no opaque suffix.`, '',
+      'The native namespace check restores original JVM identifiers in a separate JAR, including the reviewed reflective class names. It verifies all 359 native declarations and checks JVM linkage without initializing the game. Run `node readable/aceofskies-native-namespace.mjs --output NEW_DIRECTORY` from the workflow repository to reproduce the JAR. Use the pinned ASM dependencies in `readable/native-namespace/dependencies.json`, with the same Maven cache setup documented in `readable/native-namespace/README.md`.', '',
       'Start at `AceOfSkies.advanceGame` → `FlightSession.advanceSession`. `startGame` creates the player and pools; its flag selects the literal arcade mode. `renderSession` draws through `GraphicsRenderer`. `Aircraft` retains its definition, target, pursuing aircraft, firing request and temporary weapon. `FlightBody` and `Vector2` expose the flight arithmetic. `Bullet`, `Pickup`, `SmokeParticle` and `ScreenParticle` are distinct pools.', '',
       '`GameAppletShell` calls `initializeClient`, `updateClient`, `renderGame`, `shutdownClient` and `releaseClientStatics`. Ace opens its game archives in `initializeGameResources`; `advanceResourceLoading` first waits for archives, builds sound caches, decodes the three music tracks, prepares patches, decodes image/font data, creates renderer resources and finally allocates the session. `initializeAfterDownload` controls whether the archive-ready poll proceeds into initialization. The inter-stage `resetFrameTiming` calls reset the clock/history and pending tick count, rather than requesting garbage collection. `loadingPercent` and `loadingMessage` expose reported progress.', '',
       '`MenuScreen.open`, `advanceMenu`, `handleNavigationKey`, `handleAction`, `findItemAt` and `drawMenu` expose menu flow. `MenuInputState` distinguishes keyboard selection, pointer selection, press edges, held buttons and countdown state. The registered slots are 0 main menu, 1 pause, 2 highscores, 3 instructions, 4 achievements, 5 achievements this game, 6 logged-out result notice, and 7 settings. Menu action codes remain their original integers; action 0 starts classic play, 19 starts arcade play, 1 resumes, 3 opens instructions, 14 opens achievements, 2 opens highscores, 22 opens settings and 7 ends the game.', '',

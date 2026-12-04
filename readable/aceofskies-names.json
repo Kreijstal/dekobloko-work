@@ -739,6 +739,261 @@
       "wk",
       "OpenGlNormalCubeMapEffect",
       "Generates texture coordinates from the surface normal and binds the selected cube-map texture."
+    ],
+    [
+      "ae",
+      "HardwareTextureFallbackEffect",
+      "Provides the hardware renderer fallback effect that binds a texture and its associated combine setting."
+    ],
+    [
+      "cf",
+      "HardwareUnlitEffect",
+      "Suppresses fixed-function lighting while active and provides the default texture bind for the material."
+    ],
+    [
+      "oj",
+      "HardwareNormalCubeMapEffect",
+      "Builds and selects cube-map textures for the hardware material and binds the selected resource on texture unit one."
+    ],
+    [
+      "ta",
+      "HardwareReflectionCubeMapEffect",
+      "Binds the renderer environment cube map and enables the generated coordinates used by the reflection effect."
+    ],
+    [
+      "u",
+      "HardwareAnimatedVolumeEffect",
+      "Selects a volume texture or a time-dependent frame for the material, with a texture transform updated from the active renderer."
+    ],
+    [
+      "gg",
+      "FixedPointNoiseVolumeGenerator",
+      "Generates a repeating three-dimensional gradient-noise volume with a seeded permutation and power-of-two octave frequencies."
+    ],
+    [
+      "ai",
+      "NoisePlaneSampler",
+      "Defines the operation that fills a plane of gradient-noise samples in caller-provided storage."
+    ],
+    [
+      "ol",
+      "SeededGradientNoiseSampler",
+      "Fills a plane of three-dimensional gradient-noise samples using a seeded permutation and interpolation along the three axes."
+    ],
+    [
+      "qd",
+      "TurbulenceNoiseVolume",
+      "Accumulates amplitude-weighted octaves and uses the absolute clamped sum for each output voxel."
+    ],
+    [
+      "ah",
+      "HardwareTurbulenceVolume",
+      "Packs each turbulence sample into two equal bytes for the volume buffers also used by the shared hardware renderer."
+    ],
+    [
+      "aj",
+      "OpenGlTurbulenceVolume",
+      "Supplies the two-channel turbulence texture bytes for the OpenGL-specific effect resources."
+    ],
+    [
+      "lg",
+      "RidgedNoiseVolume",
+      "Accumulates squared ridges from absolute gradient noise and weights subsequent octaves with the previous ridge signal."
+    ],
+    [
+      "lr",
+      "OpaqueRidgedNoiseVolume",
+      "Writes a constant opaque byte and a scaled ridge sample in each voxel."
+    ],
+    [
+      "od",
+      "OpenGlRidgedNoiseVolume",
+      "Replicates each scaled ridge sample into two channels for the OpenGL texture data."
+    ],
+    [
+      "em",
+      "HardwareWaterTextureResources",
+      "Holds the shared hardware water textures as a volume or frame sequence and computes a normal map from noise."
+    ],
+    [
+      "nb",
+      "OpenGlEffectTextureData",
+      "Prepares the packed ridged noise, turbulence and height-map bytes used to initialize the OpenGL effects."
+    ],
+    [
+      "fq",
+      "OpenGlVertexSource",
+      "Exposes the OpenGL buffer object identifier, with zero used for a client-memory vertex source."
+    ],
+    [
+      "fu",
+      "OpenGlVertexBufferObject",
+      "Allocates and releases an OpenGL buffer object and uploads its bytes with the selected usage."
+    ],
+    [
+      "hl",
+      "OpenGlVertexAttributeDescription",
+      "Represents the renderer vertex layout argument constructed from a vertex buffer, component format, component count and byte offset."
+    ],
+    [
+      "lk",
+      "OpenGlVertexArrayBuffer",
+      "Binds the GL_ARRAY_BUFFER object allocated for vertex attributes and returns its OpenGL identifier."
+    ],
+    [
+      "om",
+      "OpenGlClientVertexSource",
+      "Uses the client memory buffer for vertex bytes and returns the zero OpenGL buffer object identifier."
+    ],
+    [
+      "jk",
+      "OpenGlDynamicVertexResources",
+      "Owns the dynamic vertex buffer initialized for texture coordinates, positions, and vertex colors."
+    ],
+    [
+      "lm",
+      "HardwareQuadBuffers",
+      "Prepares the vertex buffers and a six-index pattern per quad for the hardware renderer."
+    ],
+    [
+      "le",
+      "SoftwareRasterScratch",
+      "Allocates the per-context buffer of 4096 integers on software renderer initialization and reset."
+    ],
+    [
+      "ec",
+      "AffineTransform3D",
+      "Stores a three-row affine transform with a translation column and exports it in the layout used by each renderer."
+    ],
+    [
+      "re",
+      "TriangleRasterViewport",
+      "Retains viewport dimensions, center coordinates, and row offsets synchronized from the software rasterizer."
+    ],
+    [
+      "wo",
+      "RasterStateSnapshot",
+      "Retains a raster’s pixel array, dimensions and clip bounds for restoring the previous render target."
+    ],
+    [
+      "ui",
+      "ScrollingSoftwareTexture",
+      "Retains software texture pixels and swaps in a scratch copy after scrolling in both axes with wraparound."
+    ],
+    [
+      "pl",
+      "PackedVertexAttributeLayout",
+      "Packs ordered vertex attribute IDs into a word and retains their count for renderer declaration generation."
+    ],
+    [
+      "it",
+      "SoftwareRendererThreadContext",
+      "Keeps the raster scratch storage and runnable owner associated with one renderer context."
+    ],
+    [
+      "ao",
+      "RendererTransform",
+      "Provides the common transform type accepted by the hardware and native software renderers."
+    ],
+    [
+      "ba",
+      "NativeResourceHandle",
+      "Is the resource handle constructed by the native renderer callback and queued by its finalizer."
+    ],
+    [
+      "d",
+      "TextureProvider",
+      "Declares the texture availability, metadata, integer pixel and floating-point pixel APIs the renderers consume."
+    ],
+    [
+      "i",
+      "NativeToolkitModel",
+      "Allocates a native model for the render context and queues its handle for release during finalization."
+    ],
+    [
+      "ja",
+      "NativeTransform3D",
+      "Implements the renderer transform type with a native transform allocation and a native release handle."
+    ],
+    [
+      "p",
+      "NativeCanvasSurface",
+      "Tracks the canvas, resizes the native canvas surface and presents pixels under the canvas tree lock."
+    ],
+    [
+      "ya",
+      "NativeSoftwareGraphicsHeap",
+      "Owns a native renderer heap and receives update and disposal callbacks through the toolkit."
+    ],
+    [
+      "r",
+      "NativeResourceNodeBase",
+      "Provides the node base used for the native renderer resource handle constructed for the callback."
+    ],
+    [
+      "mn",
+      "Direct3DRendererFactory",
+      "Loads the Direct3D backend and calls its reflective toolkit factory with the canvas, texture provider, archive, and argument."
+    ],
+    [
+      "jaclib.peer.nd",
+      "NativeHeapPeer",
+      "Stores the peer reference that owns the native allocation associated with this Java instance."
+    ],
+    [
+      "jaclib.peer.qt",
+      "PeerReferenceTracker",
+      "Maintains the live peer references and disposes any queued by the reference queue or the renderer at shutdown."
+    ],
+    [
+      "jagdx.gf",
+      "HResult",
+      "Tests whether a Direct3D result code is nonnegative for success or negative for failure."
+    ],
+    [
+      "jagdx.ie",
+      "Direct3DException",
+      "Represents Direct3D failures thrown by the device wrappers."
+    ],
+    [
+      "za",
+      "GraphicsMemoryHeap",
+      "Abstract linkable heap object created by renderers and selected as the current allocation heap."
+    ],
+    [
+      "lp",
+      "FramePresentationException",
+      "Checked exception used when frame presentation repeatedly fails or the renderer must recover."
+    ],
+    [
+      "ia",
+      "PrimitiveTopology",
+      "Identity tokens passed to the renderer’s primitive draw calls to select triangles, lines or strips."
+    ],
+    [
+      "nf",
+      "TextureCoordinateGenerationMode",
+      "Identity tokens for disabling coordinate generation or selecting the backend’s generated texture coordinate modes."
+    ],
+    [
+      "q",
+      "LegacyOpenGlCubeTexture",
+      "Uploads six faces of a cube texture and records framebuffer attachment state."
+    ],
+    [
+      "ju",
+      "LegacyOpenGlTexture1D",
+      "Allocates and uploads a one-dimensional OpenGL texture with configurable coordinate wrapping."
+    ],
+    [
+      "nr",
+      "LegacyOpenGlTexture2D",
+      "Uploads two-dimensional OpenGL texture pixels and can attach or detach the texture from a framebuffer."
+    ],
+    [
+      "sr",
+      "LegacyOpenGlTexture3D",
+      "Allocates a volume texture, copies framebuffer pixels into volume slices and supports layered framebuffer attachments."
     ]
   ],
   "methods": [
@@ -10492,6 +10747,2792 @@
       "(B)Z",
       "isEffectSupported",
       "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "gg",
+      "a",
+      "(B)V",
+      "initializeNoisePermutation",
+      "Source-purpose review: Builds the doubled random permutation table from the volume seed."
+    ],
+    [
+      "gg",
+      "a",
+      "(IIFLai;IIFFFIF)[B",
+      "buildFractalNoiseVolume",
+      "Source-purpose review: Allocates byte output for the full volume and delegates the multi-octave sampling and conversion."
+    ],
+    [
+      "gg",
+      "a",
+      "(ZIII)V",
+      "generateNoiseVolume",
+      "Source-purpose review: Iterates the three-dimensional lattice and evaluates and accumulates each octave before committing a voxel."
+    ],
+    [
+      "gg",
+      "b",
+      "(I)V",
+      "initializeOctaveFrequencies",
+      "Source-purpose review: Fills the octave frequency array with successive powers of two."
+    ],
+    [
+      "gg",
+      "a",
+      "(Z)V",
+      "clearNoiseGeneratorStatics",
+      "Source-purpose review: Clears the class’s shared sound and login message references at client cleanup."
+    ],
+    [
+      "qd",
+      "a",
+      "(Ljava/awt/Component;ZII)Lpj;",
+      "createMouseWheelHandler",
+      "Source-purpose review: Creates and attaches a wheel handler using the Java implementation when available and the fallback otherwise."
+    ],
+    [
+      "qd",
+      "d",
+      "(I)V",
+      "clearTurbulenceVolumeStatics",
+      "Source-purpose review: Drops the client references stored in the turbulence volume class."
+    ],
+    [
+      "ah",
+      "a",
+      "(IIIB)[B",
+      "buildPackedTurbulenceVolume",
+      "Source-purpose review: Allocates two bytes per voxel and generates the packed volume."
+    ],
+    [
+      "aj",
+      "a",
+      "(IIII)[B",
+      "buildPackedTurbulenceVolume",
+      "Source-purpose review: Allocates the OpenGL turbulence byte buffer and fills it before returning it."
+    ],
+    [
+      "lr",
+      "a",
+      "(IIBI)[B",
+      "buildOpaqueRidgedVolume",
+      "Source-purpose review: Allocates and fills the two-byte ridged-noise volume with its opaque first channel."
+    ],
+    [
+      "od",
+      "a",
+      "(IIII)[B",
+      "buildPackedRidgedVolume",
+      "Source-purpose review: Allocates and fills the OpenGL ridged volume with duplicate channels."
+    ],
+    [
+      "em",
+      "a",
+      "(I)Z",
+      "ensureWaterNormalVolume",
+      "Source-purpose review: Builds and caches the normal-and-height volume on first demand, and reports whether it is available."
+    ],
+    [
+      "em",
+      "b",
+      "(Z)Z",
+      "hasWaterNoiseTextures",
+      "Source-purpose review: Reports whether the active backend has the noise volume or its fallback frame sequence."
+    ],
+    [
+      "nb",
+      "a",
+      "(ILwl;)V",
+      "prepareOpenGlEffectTextures",
+      "Source-purpose review: Lazily builds the two packed noise buffers and generates height-map data when the renderer supports normal maps."
+    ],
+    [
+      "ta",
+      "a",
+      "(IIB)Z",
+      "hasMaterialFlag2048",
+      "Source-purpose review: Tests whether bit 2048 is set in the provided material flags."
+    ],
+    [
+      "cf",
+      "a",
+      "([Lll;IBII)V",
+      "drawTiledHorizontalStrip",
+      "Source-purpose review: Draws the two end sprites and fills the clipped area between them by tiling the center sprite."
+    ],
+    [
+      "fu",
+      "a",
+      "(Z)[I",
+      "allocateReplyValues",
+      "Source-purpose review: Allocates the eight-value array used to store integer values decoded from a server reply."
+    ],
+    [
+      "fu",
+      "b",
+      "(I)Lll;",
+      "buildFirstDecodedSprite",
+      "Source-purpose review: Converts the first decoded indexed sprite through the active palette and then clears the decoding buffers."
+    ],
+    [
+      "fu",
+      "b",
+      "(B)V",
+      "clearVertexBufferStatics",
+      "Source-purpose review: Clears the class’s shared client state at shutdown."
+    ],
+    [
+      "it",
+      "a",
+      "(II)I",
+      "smoothNoiseCoordinate",
+      "Source-purpose review: Evaluates the quintic gradient-noise fade curve in twelve-bit fixed-point arithmetic."
+    ],
+    [
+      "it",
+      "a",
+      "(Ljava/lang/Runnable;I)V",
+      "setContextOwner",
+      "Source-purpose review: Associates the supplied runnable with this software rendering context."
+    ],
+    [
+      "it",
+      "a",
+      "(Z)V",
+      "resetContextRasterScratch",
+      "Source-purpose review: Allocates a new raster scratch buffer tied to this renderer context."
+    ],
+    [
+      "bf",
+      "a",
+      "(ZI)V",
+      "setEffectLightingSuppressed",
+      "Source-purpose review: Updates the flag used by the renderer backend to suppress fixed-function lighting while a material effect is active."
+    ],
+    [
+      "jk",
+      "a",
+      "(BLwl;)V",
+      "allocateDynamicVertexBuffer",
+      "Source-purpose review: Creates the dynamic vertex buffer and constructs declarations for the texture, position, and color attributes."
+    ],
+    [
+      "jk",
+      "a",
+      "(I)V",
+      "clearDynamicVertexResourceStatics",
+      "Source-purpose review: Clears the class’s shared archive and text references during client shutdown."
+    ],
+    [
+      "jk",
+      "a",
+      "(CI)Z",
+      "isAllowedPlayerNameCharacter",
+      "Source-purpose review: Rejects ISO controls and accepts permitted alphanumerics or characters in the two allowed title/name sets."
+    ],
+    [
+      "lm",
+      "a",
+      "(Lbf;I)V",
+      "allocateDynamicQuadVertices",
+      "Source-purpose review: Allocates the dynamic vertex buffer with the stride and capacity used by quad drawing."
+    ],
+    [
+      "lm",
+      "a",
+      "(I)V",
+      "releaseDynamicQuadVertices",
+      "Source-purpose review: Releases the dynamic vertex buffer when the renderer resets resources."
+    ],
+    [
+      "om",
+      "a",
+      "(IIB)Ljava/lang/String;",
+      "formatPageCounter",
+      "Source-purpose review: Formats the current and total page indexes separated by a slash for the menu."
+    ],
+    [
+      "ec",
+      "b",
+      "(FFFI)V",
+      "setScale",
+      "Source-purpose review: Writes a diagonal scale transform with zero translation."
+    ],
+    [
+      "ec",
+      "a",
+      "(IFFFFFFFFF)V",
+      "setLinearComponents",
+      "Source-purpose review: Stores the nine supplied linear coefficients and zeros the translation terms."
+    ],
+    [
+      "ec",
+      "c",
+      "([FI)[F",
+      "writeRowMajorMatrix",
+      "Source-purpose review: Writes the affine coefficients and translation as rows followed by the homogeneous fourth row."
+    ],
+    [
+      "ec",
+      "a",
+      "([FI)[F",
+      "writeRowMajorLinearMatrix",
+      "Source-purpose review: Writes the linear transform in row order with zero translation and a zero fourth row."
+    ],
+    [
+      "ec",
+      "b",
+      "([FI)[F",
+      "writeTextureTransformMatrix",
+      "Source-purpose review: Exports the texture transform with translation in the third column as used by the Direct3D texture stage."
+    ],
+    [
+      "ec",
+      "a",
+      "(Lao;Z)V",
+      "copyFrom",
+      "Source-purpose review: Copies all twelve affine components from the supplied transform."
+    ],
+    [
+      "ec",
+      "a",
+      "(Z[F)[F",
+      "writeFirstTwoRows",
+      "Source-purpose review: Writes the eight coefficients for the first two matrix rows, including their translation terms."
+    ],
+    [
+      "ec",
+      "a",
+      "(IBII)V",
+      "setIntegerTranslation",
+      "Source-purpose review: Resets the linear terms to identity and stores three integer translations."
+    ],
+    [
+      "ec",
+      "a",
+      "(Lao;B)V",
+      "copyLinearComponents",
+      "Source-purpose review: Copies only the linear coefficients and clears the translation."
+    ],
+    [
+      "ec",
+      "a",
+      "(FFFI)V",
+      "scale",
+      "Source-purpose review: Scales the affine rows, including their translation terms, by the provided factors."
+    ],
+    [
+      "ec",
+      "a",
+      "(F[FIFF)V",
+      "transformDirection",
+      "Source-purpose review: Transforms a direction through the linear terms and writes the three components to the supplied array."
+    ],
+    [
+      "ec",
+      "a",
+      "([FZ)[F",
+      "writeColumnMajorMatrix",
+      "Source-purpose review: Exports the affine matrix and translation in the column order consumed by OpenGL."
+    ],
+    [
+      "ec",
+      "a",
+      "(Lao;BLao;)V",
+      "setTransformProduct",
+      "Source-purpose review: Computes the linear product and combined translation of the two supplied transforms."
+    ],
+    [
+      "ec",
+      "a",
+      "(II)V",
+      "setXRotationAndScale",
+      "Source-purpose review: Uses the angle lookup to rotate the Y and Z axes and sets the X scale separately."
+    ],
+    [
+      "ec",
+      "b",
+      "(FBFF)V",
+      "translate",
+      "Source-purpose review: Adds floating-point offsets to the current translation."
+    ],
+    [
+      "ec",
+      "a",
+      "(FBFF)V",
+      "setTranslation",
+      "Source-purpose review: Resets the linear terms to identity and stores the supplied translation."
+    ],
+    [
+      "ec",
+      "a",
+      "(B)V",
+      "setIdentity",
+      "Source-purpose review: Sets the diagonal to one and clears every other affine coefficient."
+    ],
+    [
+      "ec",
+      "a",
+      "(IIII)V",
+      "translateByIntegers",
+      "Source-purpose review: Adds integer offsets to the current translation after converting them to floating point."
+    ],
+    [
+      "ec",
+      "a",
+      "(FF[FFFI)V",
+      "transformPlane",
+      "Source-purpose review: Transforms the plane normal and one point on the source plane to calculate the output plane coefficients."
+    ],
+    [
+      "re",
+      "b",
+      "()V",
+      "updateViewportCenter",
+      "Source-purpose review: Computes the viewport center from the current clip width and height."
+    ],
+    [
+      "re",
+      "a",
+      "(IIII)V",
+      "setViewportClip",
+      "Source-purpose review: Stores clip width and height and fills the table of raster offsets for each row."
+    ],
+    [
+      "re",
+      "a",
+      "()V",
+      "syncViewportFromRasterClip",
+      "Source-purpose review: Sets the triangle viewport to the active rasterizer clip bounds."
+    ],
+    [
+      "wo",
+      "a",
+      "(IIIIII[II)V",
+      "captureRasterState",
+      "Source-purpose review: Stores the pixel array and the bounds of the active rasterizer before it is switched to a different target."
+    ],
+    [
+      "cm",
+      "a",
+      "(Lll;I)V",
+      "bindSpriteAsRasterTarget",
+      "Source-purpose review: Saves the current raster state, then binds the sprite pixels and dimensions as the active target."
+    ],
+    [
+      "ui",
+      "a",
+      "(II)V",
+      "scrollTexturePixels",
+      "Source-purpose review: Copies the source pixels through wrapped x and y offsets before swapping the scratch and active buffers."
+    ],
+    [
+      "kj",
+      "a",
+      "(Ljava/lang/Runnable;)Lit;",
+      "findContextForRunnable",
+      "Source-purpose review: Returns the renderer context with the identical runnable owner, or null when none is registered."
+    ],
+    [
+      "pl",
+      "b",
+      "(II)Lrl;",
+      "getVertexAttribute",
+      "Source-purpose review: Resolves the packed attribute at the supplied position to the renderer attribute token."
+    ],
+    [
+      "pl",
+      "a",
+      "(II)I",
+      "getVertexAttributeId",
+      "Source-purpose review: Shifts and masks the packed word to read the attribute ID at the requested position."
+    ],
+    [
+      "pl",
+      "a",
+      "(Lrl;I)V",
+      "appendVertexAttribute",
+      "Source-purpose review: Appends an attribute ID at the next packed position and increments the count."
+    ],
+    [
+      "pl",
+      "a",
+      "(B)I",
+      "getVertexAttributeCount",
+      "Source-purpose review: Returns the count used when the backend walks the packed vertex attributes."
+    ],
+    [
+      "bf",
+      "t",
+      "(I)Lec;",
+      "getViewTransform",
+      "Source-purpose review: Returns the affine view transform used by shader selection and matrix upload."
+    ],
+    [
+      "bf",
+      "J",
+      "(I)Lec;",
+      "getActiveTextureTransform",
+      "Source-purpose review: Returns the affine transform for the current texture unit."
+    ],
+    [
+      "bf",
+      "v",
+      "(B)Lec;",
+      "getModelViewTransform",
+      "Source-purpose review: Computes and caches the view and model transform product on demand."
+    ],
+    [
+      "bf",
+      "b",
+      "(IZ)V",
+      "setTextureCombineMode",
+      "Source-purpose review: Selects the color and alpha combine modes from the renderer mode code."
+    ],
+    [
+      "bf",
+      "a",
+      "(BZIZII)V",
+      "selectMaterialEffect",
+      "Source-purpose review: Resolves the requested material effect, handles the transition and forwards changed material parameters."
+    ],
+    [
+      "bf",
+      "B",
+      "(I)V",
+      "refreshMaterialTextureTransform",
+      "Source-purpose review: Applies the renderer texture transform and notifies the active effect."
+    ],
+    [
+      "bf",
+      "R",
+      "(I)V",
+      "refreshMaterialFog",
+      "Source-purpose review: Updates the active effect’s fog constants and the renderer fog range."
+    ],
+    [
+      "bf",
+      "L",
+      "(I)V",
+      "refreshMaterialModelView",
+      "Source-purpose review: Reapplies the model-view matrix and updates the active effect’s model-view constants."
+    ],
+    [
+      "bf",
+      "b",
+      "(ZI)V",
+      "setLightingEnabled",
+      "Source-purpose review: Updates the caller’s lighting preference and reapplies backend lighting state when it changes."
+    ],
+    [
+      "bf",
+      "a",
+      "(Lst;B)V",
+      "setActiveTextureTransformMode",
+      "Source-purpose review: Stores the transform mode for the active texture unit and refreshes the transform."
+    ],
+    [
+      "bf",
+      "g",
+      "(Z)V",
+      "refreshMaterialProjection",
+      "Source-purpose review: Applies the selected projection matrix and notifies the active effect."
+    ],
+    [
+      "bf",
+      "f",
+      "(I)V",
+      "resetActiveTextureTransform",
+      "Source-purpose review: Resets the current texture transform and mode before refreshing the backend and active effect."
+    ],
+    [
+      "hq",
+      "a",
+      "(FIFF)F",
+      "interpolateNoiseSample",
+      "Source-purpose review: Interpolates between the supplied endpoints with the provided fraction."
+    ],
+    [
+      "sk",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "ae",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "cf",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "fm",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "jh",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "jl",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "kf",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "lo",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "oj",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "qu",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "ta",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "u",
+      "a",
+      "(Z)V",
+      "disableEffect",
+      "Source-purpose review: The hardware renderer calls this before replacing the current material effect."
+    ],
+    [
+      "sk",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "ae",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "cf",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "fm",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "jh",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "jl",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "kf",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "lo",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "oj",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "qu",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "ta",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "u",
+      "a",
+      "(ZZ)V",
+      "refreshEffectState",
+      "Source-purpose review: The hardware renderer calls this for the active effect both on entry and when the same effect remains active."
+    ],
+    [
+      "sk",
+      "d",
+      "(I)V",
+      "updateEffectTextureTransform",
+      "Source-purpose review: The renderer calls this when the texture transform changes, and implementations upload or combine the active transform."
+    ],
+    [
+      "jh",
+      "d",
+      "(I)V",
+      "updateEffectTextureTransform",
+      "Source-purpose review: The renderer calls this when the texture transform changes, and implementations upload or combine the active transform."
+    ],
+    [
+      "jl",
+      "d",
+      "(I)V",
+      "updateEffectTextureTransform",
+      "Source-purpose review: The renderer calls this when the texture transform changes, and implementations upload or combine the active transform."
+    ],
+    [
+      "qu",
+      "d",
+      "(I)V",
+      "updateEffectTextureTransform",
+      "Source-purpose review: The renderer calls this when the texture transform changes, and implementations upload or combine the active transform."
+    ],
+    [
+      "u",
+      "d",
+      "(I)V",
+      "updateEffectTextureTransform",
+      "Source-purpose review: The renderer calls this when the texture transform changes, and implementations upload or combine the active transform."
+    ],
+    [
+      "sk",
+      "b",
+      "(I)V",
+      "updateEffectRenderMode",
+      "Source-purpose review: The renderer calls this after invalidating the active mode state, and implementations resubmit shader transform constants."
+    ],
+    [
+      "jh",
+      "b",
+      "(I)V",
+      "updateEffectRenderMode",
+      "Source-purpose review: The renderer calls this after invalidating the active mode state, and implementations resubmit shader transform constants."
+    ],
+    [
+      "jl",
+      "b",
+      "(I)V",
+      "updateEffectRenderMode",
+      "Source-purpose review: The renderer calls this after invalidating the active mode state, and implementations resubmit shader transform constants."
+    ],
+    [
+      "qu",
+      "b",
+      "(I)V",
+      "updateEffectRenderMode",
+      "Source-purpose review: The renderer calls this after invalidating the active mode state, and implementations resubmit shader transform constants."
+    ],
+    [
+      "sk",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "ae",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "cf",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "fm",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "jh",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "jl",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "kf",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "lo",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "oj",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "qu",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "ta",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "u",
+      "e",
+      "(I)Z",
+      "isEffectSupported",
+      "Source-purpose review: The renderer checks this capability before retaining a backend implementation or substituting a fallback."
+    ],
+    [
+      "sk",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "ae",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "cf",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "fm",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "jh",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "jl",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "kf",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "lo",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "oj",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "qu",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "ta",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "u",
+      "a",
+      "(IILjj;)V",
+      "bindEffectTexture",
+      "Source-purpose review: The hardware renderer calls this to bind a material texture and its associated setting through the active effect."
+    ],
+    [
+      "sk",
+      "c",
+      "(I)V",
+      "updateEffectProjection",
+      "Source-purpose review: The renderer calls this after refreshing its projection state, and shader implementations upload the updated matrix."
+    ],
+    [
+      "jh",
+      "c",
+      "(I)V",
+      "updateEffectProjection",
+      "Source-purpose review: The renderer calls this after refreshing its projection state, and shader implementations upload the updated matrix."
+    ],
+    [
+      "jl",
+      "c",
+      "(I)V",
+      "updateEffectProjection",
+      "Source-purpose review: The renderer calls this after refreshing its projection state, and shader implementations upload the updated matrix."
+    ],
+    [
+      "qu",
+      "c",
+      "(I)V",
+      "updateEffectProjection",
+      "Source-purpose review: The renderer calls this after refreshing its projection state, and shader implementations upload the updated matrix."
+    ],
+    [
+      "sk",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "ae",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "cf",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "fm",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "jh",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "jl",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "kf",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "lo",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "oj",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "qu",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "ta",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "u",
+      "a",
+      "(III)V",
+      "updateEffectParameters",
+      "Source-purpose review: The renderer forwards both effect parameters here on entry and when their cached values change."
+    ],
+    [
+      "sk",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "ae",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "cf",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "fm",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "jh",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "jl",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "kf",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "lo",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "oj",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "qu",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "ta",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "u",
+      "a",
+      "(ZB)V",
+      "enableEffect",
+      "Source-purpose review: The hardware renderer invokes this once when the material effect becomes active, before sending the effect parameters."
+    ],
+    [
+      "sk",
+      "a",
+      "(I)V",
+      "updateEffectFogParameters",
+      "Source-purpose review: The renderer invokes this alongside the fog state refresh, and shader implementations upload fog thresholds and reciprocals."
+    ],
+    [
+      "jh",
+      "a",
+      "(I)V",
+      "updateEffectFogParameters",
+      "Source-purpose review: The renderer invokes this alongside the fog state refresh, and shader implementations upload fog thresholds and reciprocals."
+    ],
+    [
+      "jl",
+      "a",
+      "(I)V",
+      "updateEffectFogParameters",
+      "Source-purpose review: The renderer invokes this alongside the fog state refresh, and shader implementations upload fog thresholds and reciprocals."
+    ],
+    [
+      "kf",
+      "a",
+      "(I)V",
+      "updateEffectFogParameters",
+      "Source-purpose review: The renderer invokes this alongside the fog state refresh, and shader implementations upload fog thresholds and reciprocals."
+    ],
+    [
+      "qu",
+      "a",
+      "(I)V",
+      "updateEffectFogParameters",
+      "Source-purpose review: The renderer invokes this alongside the fog state refresh, and shader implementations upload fog thresholds and reciprocals."
+    ],
+    [
+      "sk",
+      "b",
+      "(B)V",
+      "updateEffectModelView",
+      "Source-purpose review: The renderer calls this after rebuilding the active transform, and implementations submit its model-view constants."
+    ],
+    [
+      "jh",
+      "b",
+      "(B)V",
+      "updateEffectModelView",
+      "Source-purpose review: The renderer calls this after rebuilding the active transform, and implementations submit its model-view constants."
+    ],
+    [
+      "jl",
+      "b",
+      "(B)V",
+      "updateEffectModelView",
+      "Source-purpose review: The renderer calls this after rebuilding the active transform, and implementations submit its model-view constants."
+    ],
+    [
+      "qu",
+      "b",
+      "(B)V",
+      "updateEffectModelView",
+      "Source-purpose review: The renderer calls this after rebuilding the active transform, and implementations submit its model-view constants."
+    ],
+    [
+      "bf",
+      "p",
+      "(I)V",
+      "applyTextureTransform",
+      "Source-purpose review: Loads the active texture unit’s matrix through the backend, or restores its default transform when none is set."
+    ],
+    [
+      "jc",
+      "p",
+      "(I)V",
+      "applyTextureTransform",
+      "Source-purpose review: Loads the active texture unit’s matrix through the backend, or restores its default transform when none is set."
+    ],
+    [
+      "kr",
+      "p",
+      "(I)V",
+      "applyTextureTransform",
+      "Source-purpose review: Loads the active texture unit’s matrix through the backend, or restores its default transform when none is set."
+    ],
+    [
+      "bf",
+      "C",
+      "(I)V",
+      "applyProjectionMatrix",
+      "Source-purpose review: Uploads the selected projection matrix to the OpenGL or Direct3D device."
+    ],
+    [
+      "jc",
+      "C",
+      "(I)V",
+      "applyProjectionMatrix",
+      "Source-purpose review: Uploads the selected projection matrix to the OpenGL or Direct3D device."
+    ],
+    [
+      "kr",
+      "C",
+      "(I)V",
+      "applyProjectionMatrix",
+      "Source-purpose review: Uploads the selected projection matrix to the OpenGL or Direct3D device."
+    ],
+    [
+      "bf",
+      "v",
+      "(I)V",
+      "invalidateViewTransform",
+      "Source-purpose review: Refreshes the view transform and invalidates the corresponding OpenGL matrix cache."
+    ],
+    [
+      "jc",
+      "v",
+      "(I)V",
+      "invalidateViewTransform",
+      "Source-purpose review: Refreshes the view transform and invalidates the corresponding OpenGL matrix cache."
+    ],
+    [
+      "kr",
+      "v",
+      "(I)V",
+      "invalidateViewTransform",
+      "Source-purpose review: Refreshes the view transform and invalidates the corresponding OpenGL matrix cache."
+    ],
+    [
+      "bf",
+      "h",
+      "(B)V",
+      "applyFogRange",
+      "Source-purpose review: Clamps the fog start to the near distance and submits the computed fog range to the backend."
+    ],
+    [
+      "jc",
+      "h",
+      "(B)V",
+      "applyFogRange",
+      "Source-purpose review: Clamps the fog start to the near distance and submits the computed fog range to the backend."
+    ],
+    [
+      "kr",
+      "h",
+      "(B)V",
+      "applyFogRange",
+      "Source-purpose review: Clamps the fog start to the near distance and submits the computed fog range to the backend."
+    ],
+    [
+      "bf",
+      "T",
+      "(I)V",
+      "applyFixedFunctionLighting",
+      "Source-purpose review: Enables fixed-function lighting when requested and not suppressed by the active material effect."
+    ],
+    [
+      "jc",
+      "T",
+      "(I)V",
+      "applyFixedFunctionLighting",
+      "Source-purpose review: Enables fixed-function lighting when requested and not suppressed by the active material effect."
+    ],
+    [
+      "kr",
+      "T",
+      "(I)V",
+      "applyFixedFunctionLighting",
+      "Source-purpose review: Enables fixed-function lighting when requested and not suppressed by the active material effect."
+    ],
+    [
+      "bf",
+      "b",
+      "(IB)Lsk;",
+      "createMaterialEffect",
+      "Source-purpose review: Constructs the material effect corresponding to the requested effect slot for the active graphics backend."
+    ],
+    [
+      "jc",
+      "b",
+      "(IB)Lsk;",
+      "createMaterialEffect",
+      "Source-purpose review: Constructs the material effect corresponding to the requested effect slot for the active graphics backend."
+    ],
+    [
+      "kr",
+      "b",
+      "(IB)Lsk;",
+      "createMaterialEffect",
+      "Source-purpose review: Constructs the material effect corresponding to the requested effect slot for the active graphics backend."
+    ],
+    [
+      "bf",
+      "w",
+      "(B)V",
+      "applyActiveTextureUnit",
+      "Source-purpose review: Updates the active OpenGL texture unit for the shared renderer state; the Direct3D implementation needs no equivalent call."
+    ],
+    [
+      "jc",
+      "w",
+      "(B)V",
+      "applyActiveTextureUnit",
+      "Source-purpose review: Updates the active OpenGL texture unit for the shared renderer state; the Direct3D implementation needs no equivalent call."
+    ],
+    [
+      "kr",
+      "w",
+      "(B)V",
+      "applyActiveTextureUnit",
+      "Source-purpose review: Updates the active OpenGL texture unit for the shared renderer state; the Direct3D implementation needs no equivalent call."
+    ],
+    [
+      "bf",
+      "b",
+      "(B)V",
+      "applyModelViewMatrix",
+      "Source-purpose review: Uploads the currently selected model-view transform, including the identity when the transform is bypassed."
+    ],
+    [
+      "jc",
+      "b",
+      "(B)V",
+      "applyModelViewMatrix",
+      "Source-purpose review: Uploads the currently selected model-view transform, including the identity when the transform is bypassed."
+    ],
+    [
+      "kr",
+      "b",
+      "(B)V",
+      "applyModelViewMatrix",
+      "Source-purpose review: Uploads the currently selected model-view transform, including the identity when the transform is bypassed."
+    ],
+    [
+      "gg",
+      "a",
+      "(IIB)V",
+      "accumulateNoiseOctave",
+      "Source-purpose review: The volume generator passes the octave index and interpolated fixed-point sample to the current noise accumulator."
+    ],
+    [
+      "lg",
+      "a",
+      "(IIB)V",
+      "accumulateNoiseOctave",
+      "Source-purpose review: The volume generator passes the octave index and interpolated fixed-point sample to the current noise accumulator."
+    ],
+    [
+      "qd",
+      "a",
+      "(IIB)V",
+      "accumulateNoiseOctave",
+      "Source-purpose review: The volume generator passes the octave index and interpolated fixed-point sample to the current noise accumulator."
+    ],
+    [
+      "gg",
+      "c",
+      "(I)V",
+      "resetVolumeOutput",
+      "Source-purpose review: Initializes the output index and accumulator before the volume generator visits its first voxel."
+    ],
+    [
+      "lg",
+      "c",
+      "(I)V",
+      "resetVolumeOutput",
+      "Source-purpose review: Initializes the output index and accumulator before the volume generator visits its first voxel."
+    ],
+    [
+      "qd",
+      "c",
+      "(I)V",
+      "resetVolumeOutput",
+      "Source-purpose review: Initializes the output index and accumulator before the volume generator visits its first voxel."
+    ],
+    [
+      "gg",
+      "a",
+      "(I)V",
+      "finishNoiseVoxel",
+      "Source-purpose review: Completes and writes one voxel after all of its octave contributions have been accumulated."
+    ],
+    [
+      "lg",
+      "a",
+      "(I)V",
+      "finishNoiseVoxel",
+      "Source-purpose review: Completes and writes one voxel after all of its octave contributions have been accumulated."
+    ],
+    [
+      "qd",
+      "a",
+      "(I)V",
+      "finishNoiseVoxel",
+      "Source-purpose review: Completes and writes one voxel after all of its octave contributions have been accumulated."
+    ],
+    [
+      "qd",
+      "b",
+      "(IIB)V",
+      "writeTurbulenceSample",
+      "Source-purpose review: Stores a transformed turbulence sample in the output byte layout selected by the generator."
+    ],
+    [
+      "ah",
+      "b",
+      "(IIB)V",
+      "writeTurbulenceSample",
+      "Source-purpose review: Stores a transformed turbulence sample in the output byte layout selected by the generator."
+    ],
+    [
+      "aj",
+      "b",
+      "(IIB)V",
+      "writeTurbulenceSample",
+      "Source-purpose review: Stores a transformed turbulence sample in the output byte layout selected by the generator."
+    ],
+    [
+      "lg",
+      "b",
+      "(IIB)V",
+      "writeRidgedNoiseSample",
+      "Source-purpose review: Stores a finished ridged-noise sample in the byte layout selected by the generator."
+    ],
+    [
+      "lr",
+      "b",
+      "(IIB)V",
+      "writeRidgedNoiseSample",
+      "Source-purpose review: Stores a finished ridged-noise sample in the byte layout selected by the generator."
+    ],
+    [
+      "od",
+      "b",
+      "(IIB)V",
+      "writeRidgedNoiseSample",
+      "Source-purpose review: Stores a finished ridged-noise sample in the byte layout selected by the generator."
+    ],
+    [
+      "ai",
+      "a",
+      "(IFIFIIFFI[FI)V",
+      "sampleNoisePlane",
+      "Source-purpose review: Fills a plane with gradient-noise samples at the requested slice and frequency."
+    ],
+    [
+      "ol",
+      "a",
+      "(IFIFIIFFI[FI)V",
+      "sampleNoisePlane",
+      "Source-purpose review: Fills a plane with gradient-noise samples at the requested slice and frequency."
+    ],
+    [
+      "fq",
+      "a",
+      "(I)I",
+      "getBufferObjectId",
+      "Source-purpose review: Returns the name used by glBindBufferARB, or zero when the source uses client memory."
+    ],
+    [
+      "lk",
+      "a",
+      "(I)I",
+      "getBufferObjectId",
+      "Source-purpose review: Returns the name used by glBindBufferARB, or zero when the source uses client memory."
+    ],
+    [
+      "om",
+      "a",
+      "(I)I",
+      "getBufferObjectId",
+      "Source-purpose review: Returns the name used by glBindBufferARB, or zero when the source uses client memory."
+    ],
+    [
+      "fu",
+      "a",
+      "(B)V",
+      "bindVertexBuffer",
+      "Source-purpose review: Binds the OpenGL buffer object before the vertex-buffer upload."
+    ],
+    [
+      "lk",
+      "a",
+      "(B)V",
+      "bindVertexBuffer",
+      "Source-purpose review: Binds the OpenGL buffer object before the vertex-buffer upload."
+    ],
+    [
+      "i",
+      "oa",
+      "(Loa;)V",
+      "initializeEmptyNativeModel",
+      "Source-purpose review: The constructor passes the owning toolkit to allocate the model peer."
+    ],
+    [
+      "j",
+      "b",
+      "(JFFFFFFIIII)V",
+      "drawAffineNative",
+      "Source-purpose review: The sprite affine draw wrapper supplies the sprite handle, three points, and drawing options."
+    ],
+    [
+      "j",
+      "M",
+      "(J)I",
+      "getNativeWidth",
+      "Source-purpose review: The sprite width accessor delegates here with the native handle."
+    ],
+    [
+      "j",
+      "I",
+      "(J)I",
+      "getNativeHeight",
+      "Source-purpose review: The sprite height accessor delegates here with the native handle."
+    ],
+    [
+      "j",
+      "A",
+      "(JIIII)V",
+      "setNativeInsets",
+      "Source-purpose review: The sprite inset setter delegates its four padding values to the native peer."
+    ],
+    [
+      "j",
+      "R",
+      "(JZ)V",
+      "releaseNativeHandle",
+      "Source-purpose review: The sprite disposal wrapper delegates to the native peer release."
+    ],
+    [
+      "j",
+      "W",
+      "(JIIIII)V",
+      "drawNative",
+      "Source-purpose review: The basic sprite draw wrapper forwards the sprite handle, coordinates, and drawing options."
+    ],
+    [
+      "j",
+      "ma",
+      "(Loa;[I[B[BIIII)V",
+      "initializeFromIndexedPixels",
+      "Source-purpose review: The indexed sprite constructor supplies the color palette, indices, optional alpha, and image geometry."
+    ],
+    [
+      "j",
+      "ua",
+      "(Loa;[IIIIIZ)V",
+      "initializeFromPixels",
+      "Source-purpose review: The direct-color sprite constructor supplies packed pixels and image geometry."
+    ],
+    [
+      "j",
+      "RA",
+      "(JIIIIIIII)V",
+      "drawScaledNative",
+      "Source-purpose review: The sprite scaling wrapper forwards the destination size and drawing options to the native peer."
+    ],
+    [
+      "j",
+      "wa",
+      "(J)I",
+      "getNativePaddedWidth",
+      "Source-purpose review: The padded sprite width accessor delegates to the native peer."
+    ],
+    [
+      "j",
+      "JA",
+      "(J)I",
+      "getNativePaddedHeight",
+      "Source-purpose review: The padded sprite height accessor delegates to the native peer."
+    ],
+    [
+      "ja",
+      "la",
+      "()V",
+      "initializeNativeTransform",
+      "Source-purpose review: The transform constructor allocates its native handle through this method."
+    ],
+    [
+      "ja",
+      "AA",
+      "(JZ)V",
+      "releaseNativeHandle",
+      "Source-purpose review: Disposes the native transform resource using the stored handle."
+    ],
+    [
+      "oa",
+      "P",
+      "(IIIII)V",
+      "drawNativeVerticalLine",
+      "Source-purpose review: The rectangle outline wrapper uses this operation to draw each vertical edge."
+    ],
+    [
+      "oa",
+      "MA",
+      "(Ld;II)V",
+      "initializeNativeToolkit",
+      "Source-purpose review: The renderer constructor invokes this with the texture provider before allocating contexts and a canvas surface."
+    ],
+    [
+      "oa",
+      "CA",
+      "(S[ISIBBIZBBBBZZZZZBZZI)V",
+      "uploadNativeTexturePixels",
+      "Source-purpose review: The texture callback passes packed pixels and the selected texture metadata to native storage."
+    ],
+    [
+      "oa",
+      "AA",
+      "(SSIBBIZBBBBZZZZZBZZI)V",
+      "registerNativeTextureMetadata",
+      "Source-purpose review: The metadata callback passes the texture properties without a pixel array."
+    ],
+    [
+      "oa",
+      "FA",
+      "()V",
+      "disposeNativeToolkit",
+      "Source-purpose review: The toolkit calls this while releasing the native toolkit resources."
+    ],
+    [
+      "oa",
+      "va",
+      "(Lza;)V",
+      "useNativeHeap",
+      "Source-purpose review: Selects the current native heap after the wrapper stores the heap handle."
+    ],
+    [
+      "oa",
+      "d",
+      "(I)V",
+      "updateNativeTime",
+      "Source-purpose review: The toolkit forwards the current time value before notifying its native heaps."
+    ],
+    [
+      "oa",
+      "ma",
+      "(J)V",
+      "setNativeTransform",
+      "Source-purpose review: The toolkit forwards the handle of its selected transform to native code."
+    ],
+    [
+      "oa",
+      "wa",
+      "(IIIIII)V",
+      "drawNativeLine",
+      "Source-purpose review: The public line draw wrapper passes the coordinates and drawing arguments to native code."
+    ],
+    [
+      "oa",
+      "t",
+      "(Lp;)V",
+      "bindNativeCanvasSurface",
+      "Source-purpose review: The toolkit selects a cached canvas surface or passes null to clear the native surface."
+    ],
+    [
+      "p",
+      "sa",
+      "(Loa;Ljava/awt/Canvas;II)V",
+      "initializeNativeCanvasSurface",
+      "Source-purpose review: The constructor initializes the native surface with its toolkit, canvas and dimensions."
+    ],
+    [
+      "p",
+      "H",
+      "(IIII)V",
+      "presentNativeCanvas",
+      "Source-purpose review: The presentation wrapper forwards its offsets and the current canvas size while holding the tree lock."
+    ],
+    [
+      "p",
+      "oa",
+      "(Ljava/awt/Canvas;II)V",
+      "attachNativeCanvas",
+      "Source-purpose review: Updates the native canvas and its dimensions after the wrapper stores the new size."
+    ],
+    [
+      "ya",
+      "aa",
+      "(Loa;I)V",
+      "initializeNativeHeap",
+      "Source-purpose review: Allocates the native heap for the selected toolkit and size."
+    ],
+    [
+      "ya",
+      "r",
+      "()V",
+      "onToolkitTimeUpdate",
+      "Source-purpose review: The toolkit invokes this on each retained native heap after forwarding the update time."
+    ],
+    [
+      "ya",
+      "ga",
+      "()V",
+      "onToolkitDispose",
+      "Source-purpose review: The toolkit invokes this on each retained native heap before releasing the toolkit."
+    ],
+    [
+      "oa",
+      "c",
+      "(S)Z",
+      "uploadTextureMetadata",
+      "Source-purpose review: Looks up the texture metadata and forwards it to the native texture registrar."
+    ],
+    [
+      "oa",
+      "WA",
+      "(S)Z",
+      "loadAndUploadTexture",
+      "Source-purpose review: Loads the texture pixels through the shared provider and forwards the pixels and metadata to native storage."
+    ],
+    [
+      "oa",
+      "OA",
+      "()Ljava/lang/Object;",
+      "createNativeResourceHandle",
+      "Source-purpose review: Constructs the native resource handle returned to the native renderer callback."
+    ],
+    [
+      "oa",
+      "g",
+      "()V",
+      "collectGarbage",
+      "Source-purpose review: Runs Java garbage collection and finalization and drains the native disposal queue."
+    ],
+    [
+      "oa",
+      "f",
+      "(I)V",
+      "bindContextToCurrentThread",
+      "Source-purpose review: Selects a render context slot and binds that context to the current thread."
+    ],
+    [
+      "oa",
+      "g",
+      "(I)V",
+      "createRenderContexts",
+      "Source-purpose review: Constructs the requested number of contexts for this renderer."
+    ],
+    [
+      "oa",
+      "a",
+      "(Lao;)V",
+      "setRendererTransform",
+      "Source-purpose review: Keeps the current transform and supplies its native handle to the renderer."
+    ],
+    [
+      "oa",
+      "a",
+      "(Ljava/awt/Canvas;II)V",
+      "prepareCanvasSurface",
+      "Source-purpose review: Creates and caches the canvas surface or updates the existing dimensions."
+    ],
+    [
+      "oa",
+      "a",
+      "(Ljava/awt/Canvas;)V",
+      "bindCanvasSurface",
+      "Source-purpose review: Looks up the cached canvas surface and binds it for rendering."
+    ],
+    [
+      "p",
+      "a",
+      "(Ljava/awt/Canvas;II)V",
+      "attachCanvas",
+      "Source-purpose review: Records the canvas dimensions and attaches the native surface."
+    ],
+    [
+      "p",
+      "a",
+      "(II)V",
+      "present",
+      "Source-purpose review: Presents the surface on the active canvas under its AWT tree lock."
+    ],
+    [
+      "d",
+      "a",
+      "(IIIZFI)[I",
+      "loadPixels",
+      "Source-purpose review: Returns the packed pixel data for the texture at the requested size and rendering options."
+    ],
+    [
+      "d",
+      "a",
+      "(I)I",
+      "getTextureCount",
+      "Source-purpose review: Returns the number of textures the renderer can cache and traverse."
+    ],
+    [
+      "d",
+      "a",
+      "(ZI)Luh;",
+      "getTextureMetadata",
+      "Source-purpose review: Returns the metadata used to choose the texture format and sampling parameters."
+    ],
+    [
+      "d",
+      "a",
+      "(IIBZIF)[I",
+      "loadPixels",
+      "Source-purpose review: Returns the packed pixel data through the alternate procedural texture path."
+    ],
+    [
+      "d",
+      "a",
+      "(IZIFIZ)[F",
+      "loadFloatPixels",
+      "Source-purpose review: Returns the floating-point pixels used for the 16-bit-float RGBA upload."
+    ],
+    [
+      "d",
+      "a",
+      "(II)Z",
+      "isTextureReady",
+      "Source-purpose review: Reports whether the texture is available to load through the provider."
+    ],
+    [
+      "mn",
+      "a",
+      "(BILjava/awt/Canvas;Lgk;Ld;)Lha;",
+      "createDirect3DRenderer",
+      "Source-purpose review: Loads the backend and invokes its reflective factory method."
+    ],
+    [
+      "jaclib.peer.qt",
+      "a",
+      "(B)V",
+      "drainReleasedPeers",
+      "Source-purpose review: Drains the Java reference queue during the renderer update."
+    ],
+    [
+      "jaclib.peer.qt",
+      "a",
+      "(Ljaclib/peer/PeerReference;I)V",
+      "disposeAndUnlinkPeer",
+      "Source-purpose review: Disposes the peer then removes its reference from the tracked list."
+    ],
+    [
+      "jaclib.peer.qt",
+      "b",
+      "(B)V",
+      "disposeAllPeers",
+      "Source-purpose review: Drains released peers and disposes every remaining tracked reference."
+    ],
+    [
+      "jaclib.peer.qt",
+      "a",
+      "(I)V",
+      "pollReferenceQueue",
+      "Source-purpose review: Polls the reference queue and disposes and unlinks each queued peer."
+    ],
+    [
+      "jaclib.peer.qt",
+      "b",
+      "(Ljaclib/peer/PeerReference;I)V",
+      "trackPeerReference",
+      "Source-purpose review: Adds the new peer reference at the front of the list."
+    ],
+    [
+      "jagdx.gf",
+      "a",
+      "(II)Z",
+      "failed",
+      "Source-purpose review: Checks whether the result code denotes a Direct3D failure."
+    ],
+    [
+      "jagdx.gf",
+      "a",
+      "(BI)Z",
+      "succeeded",
+      "Source-purpose review: Checks whether the result code denotes Direct3D success."
+    ],
+    [
+      "ha",
+      "Y",
+      "()[I",
+      "getProjectionParameters",
+      "Source-purpose review: Returns the four projection values needed to restore renderer state after a backend switch."
+    ],
+    [
+      "bf",
+      "Y",
+      "()[I",
+      "getProjectionParameters",
+      "Source-purpose review: Returns the four projection values needed to restore renderer state after a backend switch."
+    ],
+    [
+      "kj",
+      "Y",
+      "()[I",
+      "getProjectionParameters",
+      "Source-purpose review: Returns the four projection values needed to restore renderer state after a backend switch."
+    ],
+    [
+      "oa",
+      "Y",
+      "()[I",
+      "getProjectionParameters",
+      "Source-purpose review: Returns the four projection values needed to restore renderer state after a backend switch."
+    ],
+    [
+      "wl",
+      "Y",
+      "()[I",
+      "getProjectionParameters",
+      "Source-purpose review: Returns the four projection values needed to restore renderer state after a backend switch."
+    ],
+    [
+      "ha",
+      "i",
+      "()I",
+      "getNearClipDistance",
+      "Source-purpose review: Returns the near clip distance saved with the renderer projection state."
+    ],
+    [
+      "bf",
+      "i",
+      "()I",
+      "getNearClipDistance",
+      "Source-purpose review: Returns the near clip distance saved with the renderer projection state."
+    ],
+    [
+      "kj",
+      "i",
+      "()I",
+      "getNearClipDistance",
+      "Source-purpose review: Returns the near clip distance saved with the renderer projection state."
+    ],
+    [
+      "oa",
+      "i",
+      "()I",
+      "getNearClipDistance",
+      "Source-purpose review: Returns the near clip distance saved with the renderer projection state."
+    ],
+    [
+      "wl",
+      "i",
+      "()I",
+      "getNearClipDistance",
+      "Source-purpose review: Returns the near clip distance saved with the renderer projection state."
+    ],
+    [
+      "ha",
+      "f",
+      "(II)V",
+      "setDepthRange",
+      "Source-purpose review: Restores the near and far depth bounds on the selected renderer."
+    ],
+    [
+      "bf",
+      "f",
+      "(II)V",
+      "setDepthRange",
+      "Source-purpose review: Restores the near and far depth bounds on the selected renderer."
+    ],
+    [
+      "kj",
+      "f",
+      "(II)V",
+      "setDepthRange",
+      "Source-purpose review: Restores the near and far depth bounds on the selected renderer."
+    ],
+    [
+      "oa",
+      "f",
+      "(II)V",
+      "setDepthRange",
+      "Source-purpose review: Restores the near and far depth bounds on the selected renderer."
+    ],
+    [
+      "wl",
+      "f",
+      "(II)V",
+      "setDepthRange",
+      "Source-purpose review: Restores the near and far depth bounds on the selected renderer."
+    ],
+    [
+      "ha",
+      "DA",
+      "(IIII)V",
+      "setProjectionParameters",
+      "Source-purpose review: Updates the four projection values saved across renderer changes."
+    ],
+    [
+      "bf",
+      "DA",
+      "(IIII)V",
+      "setProjectionParameters",
+      "Source-purpose review: Updates the four projection values saved across renderer changes."
+    ],
+    [
+      "kj",
+      "DA",
+      "(IIII)V",
+      "setProjectionParameters",
+      "Source-purpose review: Updates the four projection values saved across renderer changes."
+    ],
+    [
+      "oa",
+      "DA",
+      "(IIII)V",
+      "setProjectionParameters",
+      "Source-purpose review: Updates the four projection values saved across renderer changes."
+    ],
+    [
+      "wl",
+      "DA",
+      "(IIII)V",
+      "setProjectionParameters",
+      "Source-purpose review: Updates the four projection values saved across renderer changes."
+    ],
+    [
+      "ha",
+      "XA",
+      "()I",
+      "getFarClipDistance",
+      "Source-purpose review: Returns the far clip distance saved with the renderer projection state."
+    ],
+    [
+      "bf",
+      "XA",
+      "()I",
+      "getFarClipDistance",
+      "Source-purpose review: Returns the far clip distance saved with the renderer projection state."
+    ],
+    [
+      "kj",
+      "XA",
+      "()I",
+      "getFarClipDistance",
+      "Source-purpose review: Returns the far clip distance saved with the renderer projection state."
+    ],
+    [
+      "oa",
+      "XA",
+      "()I",
+      "getFarClipDistance",
+      "Source-purpose review: Returns the far clip distance saved with the renderer projection state."
+    ],
+    [
+      "wl",
+      "XA",
+      "()I",
+      "getFarClipDistance",
+      "Source-purpose review: Returns the far clip distance saved with the renderer projection state."
+    ],
+    [
+      "ha",
+      "c",
+      "()V",
+      "releaseRendererResources",
+      "Source-purpose review: Releases the rendering resources and native context owned by this renderer."
+    ],
+    [
+      "bf",
+      "c",
+      "()V",
+      "releaseRendererResources",
+      "Source-purpose review: Releases the rendering resources and native context owned by this renderer."
+    ],
+    [
+      "jc",
+      "c",
+      "()V",
+      "releaseRendererResources",
+      "Source-purpose review: Releases the rendering resources and native context owned by this renderer."
+    ],
+    [
+      "kj",
+      "c",
+      "()V",
+      "releaseRendererResources",
+      "Source-purpose review: Releases the rendering resources and native context owned by this renderer."
+    ],
+    [
+      "kr",
+      "c",
+      "()V",
+      "releaseRendererResources",
+      "Source-purpose review: Releases the rendering resources and native context owned by this renderer."
+    ],
+    [
+      "oa",
+      "c",
+      "()V",
+      "releaseRendererResources",
+      "Source-purpose review: Releases the rendering resources and native context owned by this renderer."
+    ],
+    [
+      "wl",
+      "c",
+      "()V",
+      "releaseRendererResources",
+      "Source-purpose review: Releases the rendering resources and native context owned by this renderer."
+    ],
+    [
+      "ha",
+      "e",
+      "()V",
+      "copyFrontBufferToBack",
+      "Source-purpose review: Copies the front color buffer into the back buffer on the applicable OpenGL backends."
+    ],
+    [
+      "jc",
+      "e",
+      "()V",
+      "copyFrontBufferToBack",
+      "Source-purpose review: Copies the front color buffer into the back buffer on the applicable OpenGL backends."
+    ],
+    [
+      "kj",
+      "e",
+      "()V",
+      "copyFrontBufferToBack",
+      "Source-purpose review: Copies the front color buffer into the back buffer on the applicable OpenGL backends."
+    ],
+    [
+      "kr",
+      "e",
+      "()V",
+      "copyFrontBufferToBack",
+      "Source-purpose review: Copies the front color buffer into the back buffer on the applicable OpenGL backends."
+    ],
+    [
+      "oa",
+      "e",
+      "()V",
+      "copyFrontBufferToBack",
+      "Source-purpose review: Copies the front color buffer into the back buffer on the applicable OpenGL backends."
+    ],
+    [
+      "wl",
+      "e",
+      "()V",
+      "copyFrontBufferToBack",
+      "Source-purpose review: Copies the front color buffer into the back buffer on the applicable OpenGL backends."
+    ],
+    [
+      "ha",
+      "b",
+      "(II)V",
+      "presentFrameAt",
+      "Source-purpose review: Presents the current frame to the canvas or swaps the backend buffers."
+    ],
+    [
+      "jc",
+      "b",
+      "(II)V",
+      "presentFrameAt",
+      "Source-purpose review: Presents the current frame to the canvas or swaps the backend buffers."
+    ],
+    [
+      "kj",
+      "b",
+      "(II)V",
+      "presentFrameAt",
+      "Source-purpose review: Presents the current frame to the canvas or swaps the backend buffers."
+    ],
+    [
+      "kr",
+      "b",
+      "(II)V",
+      "presentFrameAt",
+      "Source-purpose review: Presents the current frame to the canvas or swaps the backend buffers."
+    ],
+    [
+      "oa",
+      "b",
+      "(II)V",
+      "presentFrameAt",
+      "Source-purpose review: Presents the current frame to the canvas or swaps the backend buffers."
+    ],
+    [
+      "wl",
+      "b",
+      "(II)V",
+      "presentFrameAt",
+      "Source-purpose review: Presents the current frame to the canvas or swaps the backend buffers."
+    ],
+    [
+      "ha",
+      "b",
+      "(I)V",
+      "advanceRendererTime",
+      "Source-purpose review: Advances shared render time and backend-specific texture animation and resource maintenance."
+    ],
+    [
+      "bf",
+      "b",
+      "(I)V",
+      "advanceRendererTime",
+      "Source-purpose review: Advances shared render time and backend-specific texture animation and resource maintenance."
+    ],
+    [
+      "jc",
+      "b",
+      "(I)V",
+      "advanceRendererTime",
+      "Source-purpose review: Advances shared render time and backend-specific texture animation and resource maintenance."
+    ],
+    [
+      "kj",
+      "b",
+      "(I)V",
+      "advanceRendererTime",
+      "Source-purpose review: Advances shared render time and backend-specific texture animation and resource maintenance."
+    ],
+    [
+      "kr",
+      "b",
+      "(I)V",
+      "advanceRendererTime",
+      "Source-purpose review: Advances shared render time and backend-specific texture animation and resource maintenance."
+    ],
+    [
+      "oa",
+      "b",
+      "(I)V",
+      "advanceRendererTime",
+      "Source-purpose review: Advances shared render time and backend-specific texture animation and resource maintenance."
+    ],
+    [
+      "wl",
+      "b",
+      "(I)V",
+      "advanceRendererTime",
+      "Source-purpose review: Advances shared render time and backend-specific texture animation and resource maintenance."
+    ],
+    [
+      "ha",
+      "c",
+      "(I)Lza;",
+      "createGraphicsHeap",
+      "Source-purpose review: Allocates a tracked renderer heap of the requested capacity."
+    ],
+    [
+      "bf",
+      "c",
+      "(I)Lza;",
+      "createGraphicsHeap",
+      "Source-purpose review: Allocates a tracked renderer heap of the requested capacity."
+    ],
+    [
+      "kj",
+      "c",
+      "(I)Lza;",
+      "createGraphicsHeap",
+      "Source-purpose review: Allocates a tracked renderer heap of the requested capacity."
+    ],
+    [
+      "oa",
+      "c",
+      "(I)Lza;",
+      "createGraphicsHeap",
+      "Source-purpose review: Allocates a tracked renderer heap of the requested capacity."
+    ],
+    [
+      "wl",
+      "c",
+      "(I)Lza;",
+      "createGraphicsHeap",
+      "Source-purpose review: Allocates a tracked renderer heap of the requested capacity."
+    ],
+    [
+      "ha",
+      "a",
+      "(Lza;)V",
+      "selectGraphicsHeap",
+      "Source-purpose review: Selects the current heap context for resource allocation."
+    ],
+    [
+      "bf",
+      "a",
+      "(Lza;)V",
+      "selectGraphicsHeap",
+      "Source-purpose review: Selects the current heap context for resource allocation."
+    ],
+    [
+      "kj",
+      "a",
+      "(Lza;)V",
+      "selectGraphicsHeap",
+      "Source-purpose review: Selects the current heap context for resource allocation."
+    ],
+    [
+      "oa",
+      "a",
+      "(Lza;)V",
+      "selectGraphicsHeap",
+      "Source-purpose review: Selects the current heap context for resource allocation."
+    ],
+    [
+      "wl",
+      "a",
+      "(Lza;)V",
+      "selectGraphicsHeap",
+      "Source-purpose review: Selects the current heap context for resource allocation."
+    ],
+    [
+      "ha",
+      "b",
+      "()Z",
+      "supportsGraphicsHeaps",
+      "Source-purpose review: Reports whether the renderer creates and selects graphics allocation heaps."
+    ],
+    [
+      "bf",
+      "b",
+      "()Z",
+      "supportsGraphicsHeaps",
+      "Source-purpose review: Reports whether the renderer creates and selects graphics allocation heaps."
+    ],
+    [
+      "kj",
+      "b",
+      "()Z",
+      "supportsGraphicsHeaps",
+      "Source-purpose review: Reports whether the renderer creates and selects graphics allocation heaps."
+    ],
+    [
+      "oa",
+      "b",
+      "()Z",
+      "supportsGraphicsHeaps",
+      "Source-purpose review: Reports whether the renderer creates and selects graphics allocation heaps."
+    ],
+    [
+      "wl",
+      "b",
+      "()Z",
+      "supportsGraphicsHeaps",
+      "Source-purpose review: Reports whether the renderer creates and selects graphics allocation heaps."
+    ],
+    [
+      "ha",
+      "d",
+      "()Z",
+      "supportsFloatingPointTextures",
+      "Source-purpose review: Reports whether the active renderer supports the floating-point texture upload path."
+    ],
+    [
+      "jc",
+      "d",
+      "()Z",
+      "supportsFloatingPointTextures",
+      "Source-purpose review: Reports whether the active renderer supports the floating-point texture upload path."
+    ],
+    [
+      "kj",
+      "d",
+      "()Z",
+      "supportsFloatingPointTextures",
+      "Source-purpose review: Reports whether the active renderer supports the floating-point texture upload path."
+    ],
+    [
+      "kr",
+      "d",
+      "()Z",
+      "supportsFloatingPointTextures",
+      "Source-purpose review: Reports whether the active renderer supports the floating-point texture upload path."
+    ],
+    [
+      "oa",
+      "d",
+      "()Z",
+      "supportsFloatingPointTextures",
+      "Source-purpose review: Reports whether the active renderer supports the floating-point texture upload path."
+    ],
+    [
+      "wl",
+      "d",
+      "()Z",
+      "supportsFloatingPointTextures",
+      "Source-purpose review: Reports whether the active renderer supports the floating-point texture upload path."
+    ],
+    [
+      "bf",
+      "N",
+      "(I)V",
+      "applyTextureColorCombineMode",
+      "Source-purpose review: Applies the color operation for the active texture stage."
+    ],
+    [
+      "jc",
+      "N",
+      "(I)V",
+      "applyTextureColorCombineMode",
+      "Source-purpose review: Applies the color operation for the active texture stage."
+    ],
+    [
+      "kr",
+      "N",
+      "(I)V",
+      "applyTextureColorCombineMode",
+      "Source-purpose review: Applies the color operation for the active texture stage."
+    ],
+    [
+      "bf",
+      "m",
+      "(B)V",
+      "applyTextureAlphaCombineMode",
+      "Source-purpose review: Applies the alpha operation for the active texture stage."
+    ],
+    [
+      "jc",
+      "m",
+      "(B)V",
+      "applyTextureAlphaCombineMode",
+      "Source-purpose review: Applies the alpha operation for the active texture stage."
+    ],
+    [
+      "kr",
+      "m",
+      "(B)V",
+      "applyTextureAlphaCombineMode",
+      "Source-purpose review: Applies the alpha operation for the active texture stage."
+    ],
+    [
+      "bf",
+      "V",
+      "(I)V",
+      "applyDirectionalLightPositions",
+      "Source-purpose review: Updates both configured directional light orientations in the backend."
+    ],
+    [
+      "jc",
+      "V",
+      "(I)V",
+      "applyDirectionalLightPositions",
+      "Source-purpose review: Updates both configured directional light orientations in the backend."
+    ],
+    [
+      "kr",
+      "V",
+      "(I)V",
+      "applyDirectionalLightPositions",
+      "Source-purpose review: Updates both configured directional light orientations in the backend."
+    ],
+    [
+      "bf",
+      "m",
+      "(I)V",
+      "applyAmbientLightColor",
+      "Source-purpose review: Applies the renderer’s ambient RGB coefficients and intensity."
+    ],
+    [
+      "jc",
+      "m",
+      "(I)V",
+      "applyAmbientLightColor",
+      "Source-purpose review: Applies the renderer’s ambient RGB coefficients and intensity."
+    ],
+    [
+      "kr",
+      "m",
+      "(I)V",
+      "applyAmbientLightColor",
+      "Source-purpose review: Applies the renderer’s ambient RGB coefficients and intensity."
+    ],
+    [
+      "bf",
+      "j",
+      "(I)V",
+      "unbindActiveTexture",
+      "Source-purpose review: Clears the texture binding on the active texture stage."
+    ],
+    [
+      "jc",
+      "j",
+      "(I)V",
+      "unbindActiveTexture",
+      "Source-purpose review: Clears the texture binding on the active texture stage."
+    ],
+    [
+      "kr",
+      "j",
+      "(I)V",
+      "unbindActiveTexture",
+      "Source-purpose review: Clears the texture binding on the active texture stage."
+    ],
+    [
+      "bf",
+      "a",
+      "(Lnf;Z)V",
+      "setTextureCoordinateGeneration",
+      "Source-purpose review: Applies the selected texture coordinate generation mode to the active stage."
+    ],
+    [
+      "jc",
+      "a",
+      "(Lnf;Z)V",
+      "setTextureCoordinateGeneration",
+      "Source-purpose review: Applies the selected texture coordinate generation mode to the active stage."
+    ],
+    [
+      "kr",
+      "a",
+      "(Lnf;Z)V",
+      "setTextureCoordinateGeneration",
+      "Source-purpose review: Applies the selected texture coordinate generation mode to the active stage."
+    ],
+    [
+      "bf",
+      "a",
+      "(BLla;Lhd;)Z",
+      "supportsTexturePixelFormat",
+      "Source-purpose review: Checks whether the renderer can allocate a texture with the requested component layout and storage format."
+    ],
+    [
+      "jc",
+      "a",
+      "(BLla;Lhd;)Z",
+      "supportsTexturePixelFormat",
+      "Source-purpose review: Checks whether the renderer can allocate a texture with the requested component layout and storage format."
+    ],
+    [
+      "kr",
+      "a",
+      "(BLla;Lhd;)Z",
+      "supportsTexturePixelFormat",
+      "Source-purpose review: Checks whether the renderer can allocate a texture with the requested component layout and storage format."
+    ],
+    [
+      "bf",
+      "l",
+      "(B)V",
+      "applyBlendFactors",
+      "Source-purpose review: Applies source and destination blend factors for the renderer’s current blend mode."
+    ],
+    [
+      "jc",
+      "l",
+      "(B)V",
+      "applyBlendFactors",
+      "Source-purpose review: Applies source and destination blend factors for the renderer’s current blend mode."
+    ],
+    [
+      "kr",
+      "l",
+      "(B)V",
+      "applyBlendFactors",
+      "Source-purpose review: Applies source and destination blend factors for the renderer’s current blend mode."
+    ],
+    [
+      "bf",
+      "a",
+      "(ZLia;II)V",
+      "drawPrimitives",
+      "Source-purpose review: Draws vertices using the supplied primitive topology, count and start index."
+    ],
+    [
+      "jc",
+      "a",
+      "(ZLia;II)V",
+      "drawPrimitives",
+      "Source-purpose review: Draws vertices using the supplied primitive topology, count and start index."
+    ],
+    [
+      "kr",
+      "a",
+      "(ZLia;II)V",
+      "drawPrimitives",
+      "Source-purpose review: Draws vertices using the supplied primitive topology, count and start index."
+    ],
+    [
+      "bf",
+      "a",
+      "(ILjava/awt/Canvas;)Ljava/lang/Object;",
+      "prepareCanvasSurface",
+      "Source-purpose review: Creates a surface handle where the renderer backend requires one for the canvas."
+    ],
+    [
+      "jc",
+      "a",
+      "(ILjava/awt/Canvas;)Ljava/lang/Object;",
+      "prepareCanvasSurface",
+      "Source-purpose review: Creates a surface handle where the renderer backend requires one for the canvas."
+    ],
+    [
+      "kr",
+      "a",
+      "(ILjava/awt/Canvas;)Ljava/lang/Object;",
+      "prepareCanvasSurface",
+      "Source-purpose review: Creates a surface handle where the renderer backend requires one for the canvas."
+    ],
+    [
+      "bf",
+      "a",
+      "(IIILhd;I[B)Lbp;",
+      "createVolumeTextureFromBytes",
+      "Source-purpose review: Creates a volume texture in the requested format from packed voxel bytes."
+    ],
+    [
+      "jc",
+      "a",
+      "(IIILhd;I[B)Lbp;",
+      "createVolumeTextureFromBytes",
+      "Source-purpose review: Creates a volume texture in the requested format from packed voxel bytes."
+    ],
+    [
+      "kr",
+      "a",
+      "(IIILhd;I[B)Lbp;",
+      "createVolumeTextureFromBytes",
+      "Source-purpose review: Creates a volume texture in the requested format from packed voxel bytes."
+    ],
+    [
+      "bf",
+      "a",
+      "(IZLhd;IBII[B)Lqi;",
+      "createTextureFromBytes",
+      "Source-purpose review: Creates a two-dimensional texture from raw bytes using the supplied dimensions, layout and row geometry."
+    ],
+    [
+      "jc",
+      "a",
+      "(IZLhd;IBII[B)Lqi;",
+      "createTextureFromBytes",
+      "Source-purpose review: Creates a two-dimensional texture from raw bytes using the supplied dimensions, layout and row geometry."
+    ],
+    [
+      "kr",
+      "a",
+      "(IZLhd;IBII[B)Lqi;",
+      "createTextureFromBytes",
+      "Source-purpose review: Creates a two-dimensional texture from raw bytes using the supplied dimensions, layout and row geometry."
+    ],
+    [
+      "ua",
+      "a",
+      "(I)V",
+      "releaseBuffer",
+      "Source-purpose review: Disposes the native buffer allocation and clears its handle."
+    ],
+    [
+      "cg",
+      "a",
+      "(I)V",
+      "releaseBuffer",
+      "Source-purpose review: Disposes the native buffer allocation and clears its handle."
+    ],
+    [
+      "ro",
+      "a",
+      "(I)V",
+      "releaseBuffer",
+      "Source-purpose review: Disposes the native buffer allocation and clears its handle."
+    ],
+    [
+      "tl",
+      "a",
+      "(I)V",
+      "releaseBuffer",
+      "Source-purpose review: Disposes the native buffer allocation and clears its handle."
+    ],
+    [
+      "ti",
+      "a",
+      "(I)V",
+      "releaseBuffer",
+      "Source-purpose review: Disposes the native buffer allocation and clears its handle."
+    ],
+    [
+      "cj",
+      "a",
+      "(I)V",
+      "releaseBuffer",
+      "Source-purpose review: Disposes the native buffer allocation and clears its handle."
+    ],
+    [
+      "dm",
+      "a",
+      "(I)V",
+      "releaseBuffer",
+      "Source-purpose review: Disposes the native buffer allocation and clears its handle."
+    ],
+    [
+      "ws",
+      "a",
+      "(B)V",
+      "detachFramebufferAttachment",
+      "Source-purpose review: Detaches the texture or renderbuffer from the framebuffer attachment point."
+    ],
+    [
+      "cu",
+      "a",
+      "(B)V",
+      "detachFramebufferAttachment",
+      "Source-purpose review: Detaches the texture or renderbuffer from the framebuffer attachment point."
+    ],
+    [
+      "ju",
+      "a",
+      "(B)V",
+      "detachFramebufferAttachment",
+      "Source-purpose review: Detaches the texture or renderbuffer from the framebuffer attachment point."
+    ],
+    [
+      "nr",
+      "a",
+      "(B)V",
+      "detachFramebufferAttachment",
+      "Source-purpose review: Detaches the texture or renderbuffer from the framebuffer attachment point."
+    ],
+    [
+      "q",
+      "a",
+      "(B)V",
+      "detachFramebufferAttachment",
+      "Source-purpose review: Detaches the texture or renderbuffer from the framebuffer attachment point."
+    ],
+    [
+      "sr",
+      "a",
+      "(B)V",
+      "detachFramebufferAttachment",
+      "Source-purpose review: Detaches the texture or renderbuffer from the framebuffer attachment point."
+    ],
+    [
+      "jaclib.memory.Buffer",
+      "a",
+      "([BIII)V",
+      "putBytes",
+      "Source-purpose review: Copies bytes from the supplied source array into the buffer at the designated destination offset."
+    ],
+    [
+      "jaclib.memory.NativeBuffer",
+      "a",
+      "([BIII)V",
+      "putBytes",
+      "Source-purpose review: Copies bytes from the supplied source array into the buffer at the designated destination offset."
+    ],
+    [
+      "jaclib.memory.heap.NativeHeapBuffer",
+      "a",
+      "([BIII)V",
+      "putBytes",
+      "Source-purpose review: Copies bytes from the supplied source array into the buffer at the designated destination offset."
+    ],
+    [
+      "jagdx.GeometryBuffer",
+      "a",
+      "([BIII)V",
+      "putBytes",
+      "Source-purpose review: Copies bytes from the supplied source array into the buffer at the designated destination offset."
+    ],
+    [
+      "jagdx.PixelBuffer",
+      "a",
+      "([BIII)V",
+      "putBytes",
+      "Source-purpose review: Copies bytes from the supplied source array into the buffer at the designated destination offset."
+    ],
+    [
+      "jaggl.MapBuffer",
+      "a",
+      "([BIII)V",
+      "putBytes",
+      "Source-purpose review: Copies bytes from the supplied source array into the buffer at the designated destination offset."
+    ],
+    [
+      "ib",
+      "b",
+      "(I)Ljagdx/IDirect3DBaseTexture;",
+      "getDirect3DTextureHandle",
+      "Source-purpose review: Returns the native Direct3D base texture object bound by the renderer."
+    ],
+    [
+      "nt",
+      "b",
+      "(I)Ljagdx/IDirect3DBaseTexture;",
+      "getDirect3DTextureHandle",
+      "Source-purpose review: Returns the native Direct3D base texture object bound by the renderer."
+    ],
+    [
+      "og",
+      "b",
+      "(I)Ljagdx/IDirect3DBaseTexture;",
+      "getDirect3DTextureHandle",
+      "Source-purpose review: Returns the native Direct3D base texture object bound by the renderer."
+    ],
+    [
+      "tc",
+      "b",
+      "(I)Ljagdx/IDirect3DBaseTexture;",
+      "getDirect3DTextureHandle",
+      "Source-purpose review: Returns the native Direct3D base texture object bound by the renderer."
     ]
   ],
   "fields": [
