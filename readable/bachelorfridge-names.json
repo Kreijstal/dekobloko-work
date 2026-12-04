@@ -1314,6 +1314,101 @@
       "du",
       "QuickChatParameterType",
       "Identifies a dynamic phrase parameter and supplies its required number of configuration values."
+    ],
+    [
+      "aa",
+      "SpectatorListState",
+      "Holds the shared spectator node list and its empty-state text."
+    ],
+    [
+      "dfa",
+      "BattleScreenBase",
+      "Retains shared lobby collections and the battle-screen flag, and handles leaving the battle view."
+    ],
+    [
+      "dna",
+      "TabbedWidgetContainer",
+      "Holds the tab buttons and content panes, lays out the tabs, and makes the chosen content pane visible."
+    ],
+    [
+      "dq",
+      "MoveIconNames",
+      "Lists the internal names of the move icons. Their indices are registered in a case-insensitive lookup table."
+    ],
+    [
+      "ega",
+      "FrameTimeHistoryCursor",
+      "Holds the write cursor for the applet’s 32-entry frame time history ring."
+    ],
+    [
+      "dga",
+      "TileClipScratch",
+      "Holds the raster clip scratch array used to preserve clip bounds while drawing a clipped tile animation."
+    ],
+    [
+      "dda",
+      "MissileLaunchTileReveal",
+      "Reveals or hides the missile launch tile by varying a vertical clip around its sprite over 150 ticks."
+    ],
+    [
+      "dma",
+      "GameSocketState",
+      "Holds the active buffered socket and the shared connection flag that gates game traffic."
+    ],
+    [
+      "nfa",
+      "PointerXState",
+      "Holds the current pointer X coordinate used by the hit-testing and dragging code."
+    ],
+    [
+      "f",
+      "MonotonicClientClock",
+      "Provides synchronized platform milliseconds with a correction offset when the system clock goes backwards."
+    ],
+    [
+      "ff",
+      "ThreePieceButtonRenderer",
+      "Draws the button’s three-piece frame using normal, active or disabled colors before delegated text painting."
+    ],
+    [
+      "ft",
+      "ManifestFileEntry",
+      "Reads an archive manifest file ID and a flag and exposes both for loading each listed resource."
+    ],
+    [
+      "es",
+      "FridgeStainPlacement",
+      "Stores a stain sprite variant and position and draws it at the provided opacity after a creature spawns."
+    ],
+    [
+      "fka",
+      "ReflectionCheckRequest",
+      "Holds the request ID, operation kinds, reflection lookups, argument bytes and per-operation response statuses."
+    ],
+    [
+      "fo",
+      "QuickChatMenuRoot",
+      "Holds the root widget container used to attach open quick-chat menus."
+    ],
+    [
+      "dt",
+      "FisticuffsModeAssets",
+      "Holds the fisticuffs mode sprite and its associated interface widget."
+    ],
+    [
+      "fg",
+      "MeshFacePriorityScratch",
+      "Holds the temporary offsets used to group mesh faces by render priority."
+    ],
+    [
+      "dja",
+      "FridgeFontState",
+      "Holds the dedicated paletted fridge font used by the fridge screen."
+    ],
+    [
+      "ei",
+      "LobbyInterfaceBootstrap",
+      "Loads shared lobby themes, widgets and chat resources in the order required by their dependencies."
     ]
   ],
   "methods": [
@@ -16870,6 +16965,216 @@
       "(ZLlu;)Lrj;",
       "decodeTextureCubicCurve",
       "Source-purpose review: Reads the four control points and stroke data used by the texture rasterizer."
+    ],
+    [
+      "dfa",
+      "a",
+      "(IIII[BILsna;Lsna;ILsna;)V",
+      "initializeLobbyCollections",
+      "Source-purpose review: Resets lobby and room state, attaches node collections to their widgets, and initializes client option storage."
+    ],
+    [
+      "dfa",
+      "a",
+      "(IZ)V",
+      "leaveBattleView",
+      "Source-purpose review: Leaves the current battle view and resumes the appropriate client screen."
+    ],
+    [
+      "dna",
+      "f",
+      "(I)V",
+      "updateSelectedTab",
+      "Source-purpose review: Changes the selected tab on a click and shifts the old and new content panes out of or into view."
+    ],
+    [
+      "dna",
+      "a",
+      "(IIIIIII)V",
+      "layoutTabbedContainer",
+      "Source-purpose review: Assigns the outer bounds and refits the tab and viewport geometry."
+    ],
+    [
+      "dna",
+      "a",
+      "(ZII)V",
+      "layoutTabsAndContentPanes",
+      "Source-purpose review: Divides the available width among tabs and positions the viewport and each content pane below them."
+    ],
+    [
+      "dda",
+      "c",
+      "(B)V",
+      "startMissileTileFadeOut",
+      "Source-purpose review: Switches the tile animation from revealing its sprite to fading it out."
+    ],
+    [
+      "dda",
+      "c",
+      "(I)V",
+      "initializeChatComposerWidgets",
+      "Source-purpose review: Installs the shared chat input, button and container widgets."
+    ],
+    [
+      "eea",
+      "a",
+      "(BLjava/lang/String;Ljava/applet/Applet;)V",
+      "openAppletRelativePage",
+      "Source-purpose review: Resolves a relative page against the applet codebase and opens its rewritten browser URL."
+    ],
+    [
+      "eea",
+      "a",
+      "(Ljava/lang/String;JI)Z",
+      "isAvailableChatContact",
+      "Source-purpose review: Accepts a known friend or a member of the current game room for chat contact actions."
+    ],
+    [
+      "f",
+      "a",
+      "(B)V",
+      "queueAccountBackAction",
+      "Source-purpose review: Queues account action four, the action registered for the Go Back control."
+    ],
+    [
+      "f",
+      "a",
+      "(Z)V",
+      "releaseClockStatics",
+      "Source-purpose review: Releases static references held by the timing utility."
+    ],
+    [
+      "ep",
+      "a",
+      "(II)V",
+      "queueAccountUiAction",
+      "Source-purpose review: Stores the action selected in the account screen for its next dispatch tick."
+    ],
+    [
+      "ft",
+      "a",
+      "(Llu;I)V",
+      "decodeManifestEntry",
+      "Source-purpose review: Reads a manifest record’s archive file ID and activity flag."
+    ],
+    [
+      "ft",
+      "a",
+      "(IB)I",
+      "lookupFixedPointCosine",
+      "Source-purpose review: Returns the signed, symmetric cosine-table sample for the supplied angular position."
+    ],
+    [
+      "es",
+      "a",
+      "(II)V",
+      "drawFridgeStain",
+      "Source-purpose review: Draws the stain sprite at its recorded screen position with the requested opacity."
+    ],
+    [
+      "ej",
+      "a",
+      "(I)V",
+      "clearMeshFacePriorityScratch",
+      "Source-purpose review: Clears every entry in the shared mesh face priority scratch array."
+    ],
+    [
+      "ej",
+      "a",
+      "(Lvr;Ljava/lang/String;BLjava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "formatArchiveGroupProgress",
+      "Source-purpose review: Reports archive or named-group progress using the supplied messages."
+    ],
+    [
+      "fba",
+      "a",
+      "(ZB)V",
+      "resetPointerInteraction",
+      "Source-purpose review: Clears cursor interaction counters and replaces the current click position tracker."
+    ],
+    [
+      "bm",
+      "a",
+      "(IIIII)V",
+      "setTextureShapeClipBounds",
+      "Source-purpose review: Stores the inclusive drawing bounds shared by the vector shape rasterizers."
+    ],
+    [
+      "cm",
+      "a",
+      "(IIII)V",
+      "setMenuItemTextColors",
+      "Source-purpose review: Stores the normal, highlighted and disabled colors used for the menu items."
+    ],
+    [
+      "cda",
+      "a",
+      "(ILlu;Lht;Z)V",
+      "decodeAndQueueReflectionCheck",
+      "Source-purpose review: Decodes verifier request operations and stores their asynchronous lookup results for the queued response."
+    ],
+    [
+      "tg",
+      "c",
+      "(I)Z",
+      "isPendingReflectionCheckReady",
+      "Source-purpose review: Reports whether the first pending reflection request has resolved its asynchronous lookups."
+    ],
+    [
+      "sia",
+      "a",
+      "(Lpf;I)V",
+      "writeReflectionCheckReply",
+      "Source-purpose review: Serializes reflection operation results and status codes into the outgoing reply."
+    ],
+    [
+      "fg",
+      "a",
+      "(IZI)V",
+      "setMenuAnchorCoordinates",
+      "Source-purpose review: Updates the stored menu anchor coordinates used to center its panel and navigation labels."
+    ],
+    [
+      "ft",
+      "a",
+      "(I)V",
+      "initializeLobbyTabContents",
+      "Source-purpose review: Constructs the room list and lobby tab content wrappers after the widgets have loaded."
+    ],
+    [
+      "ft",
+      "c",
+      "(B)V",
+      "reopenLoginAfterBackAction",
+      "Source-purpose review: Reopens the login dialog after the applet’s back action and resets the login tick counter."
+    ],
+    [
+      "ei",
+      "a",
+      "([Lee;ILvr;[[Ljava/lang/String;[Ljava/lang/String;[[Ljava/lang/String;Z[[Lkv;[Ljava/lang/String;ZLvr;[II[B[I[Ljava/lang/String;Lvr;[[Lkv;[BI)V",
+      "initializeLobbyInterface",
+      "Source-purpose review: Sets up lobby themes and widgets, Quick Chat resources, tabs and the initial view."
+    ],
+    [
+      "dna",
+      "b",
+      "(IZ)I",
+      "lookupCreatureFamilyId",
+      "Source-purpose review: Reads the creature table’s family label and resolves it through the family-name hash table."
+    ],
+    [
+      "rna",
+      "b",
+      "(I)Z",
+      "allowRateLimitedChatAction",
+      "Source-purpose review: Tracks recent action frequency and permits the next chat action after the corresponding delay has elapsed."
+    ],
+    [
+      "w",
+      "a",
+      "(Z)V",
+      "drawCenteredMenuEntries",
+      "Source-purpose review: Repositions the menu about its anchor and draws entries with the current or alternate item font and color."
     ]
   ],
   "fields": [
