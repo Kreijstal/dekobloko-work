@@ -1589,6 +1589,136 @@
       "ha",
       "LoadingProgressBar",
       "Stores progress and renders the filled and empty parts of a rounded loading bar."
+    ],
+    [
+      "aq",
+      "MonochromeImageRowCache",
+      "Caches generated texture rows with one integer plane per row."
+    ],
+    [
+      "kk",
+      "ColorImageRowCache",
+      "Caches generated texture rows with separate red, green and blue planes."
+    ],
+    [
+      "mn",
+      "ColorImageRowEntry",
+      "Associates a requested texture row with its storage slot in the color image cache."
+    ],
+    [
+      "bl",
+      "LevelSelectionList",
+      "Renders level rows, medal times and pointer and keyboard selection for the level picker."
+    ],
+    [
+      "go",
+      "CharacterAnimationSequence",
+      "Reads an animation sequence’s frame identifiers and durations from the archive."
+    ],
+    [
+      "dm",
+      "SocialListPane",
+      "Wraps a scrollable social list and its bottom row actions."
+    ],
+    [
+      "kl",
+      "TabbedWidgetPane",
+      "Holds the tab widgets and their content panes and switches between them."
+    ],
+    [
+      "lb",
+      "LobbyTabLayout",
+      "Hosts the lobby tabs and lays out their social list and game widgets."
+    ],
+    [
+      "un",
+      "ContactNamePrompt",
+      "Captures a contact name in the shared prompt and updates the visible text as keys are handled."
+    ],
+    [
+      "nf",
+      "CampaignProgressUpdate",
+      "Records the campaign progress values queued after a level is completed."
+    ],
+    [
+      "uq",
+      "MeshMaterial",
+      "Stores the material data read from a packed mesh definition."
+    ],
+    [
+      "mp",
+      "NineSliceFrame",
+      "Wraps the nine sprite tiles for a reusable widget frame."
+    ],
+    [
+      "jf",
+      "TickMarkSlider",
+      "Stores the slider range and explicit tick positions used to constrain dragging."
+    ],
+    [
+      "jo",
+      "TickMarkSliderStyle",
+      "Draws the slider track, tick marks and label."
+    ],
+    [
+      "jc",
+      "UnderlinedLinkStyle",
+      "Renders a widget caption as an underlined link with hover and focus styling."
+    ],
+    [
+      "kn",
+      "CheckboxLabelStyle",
+      "Renders the checkbox state and its text label beside the box."
+    ],
+    [
+      "kb",
+      "CheckboxSpriteStyle",
+      "Renders the checked sprite and focus border for a checkbox control."
+    ],
+    [
+      "om",
+      "PasswordFieldStyle",
+      "Renders typed text using asterisks so the password stays obscured on screen."
+    ],
+    [
+      "oc",
+      "ReflectionCheckRequest",
+      "Holds the operation kinds, handled fields and methods, and collected results of a queued reflection check."
+    ],
+    [
+      "mr",
+      "MouseSnapshotSupport",
+      "Copies mouse listener state into the frame and supplies shared pointer-related client functions."
+    ],
+    [
+      "kf",
+      "MouseClickAndLobbyFrameState",
+      "Holds the current mouse button state and supports rendering the lobby frame."
+    ],
+    [
+      "sm",
+      "ToggleOptionWidget",
+      "Represents an option with a selection state, label, and paired indicator sprites."
+    ],
+    [
+      "ip",
+      "StartupProgressAndChatButton",
+      "Holds the shared chat button and updates startup progress state."
+    ],
+    [
+      "gm",
+      "AccountNameAndModeSupport",
+      "Supplies the account name validation wrapper and shared login method list and game mode captions."
+    ],
+    [
+      "hj",
+      "AudioAndDisplayState",
+      "Holds shared client state used by volume controls, chat availability and display updates."
+    ],
+    [
+      "op",
+      "ControlGuideIconResources",
+      "Holds the inline control icons used by the game help display."
     ]
   ],
   "methods": [
@@ -17747,6 +17877,587 @@
       "(ILjava/util/Random;I)I",
       "nextBoundedRandomInt",
       "Source-purpose review: Returns a random integer within the bound, using rejection sampling for non-power-of-two bounds."
+    ],
+    [
+      "aq",
+      "a",
+      "(Z)V",
+      "clearImageCache",
+      "Source-purpose review: Releases the row arrays and clears their recency list."
+    ],
+    [
+      "aq",
+      "a",
+      "(IB)[I",
+      "getMonochromeRow",
+      "Source-purpose review: Returns the cached row or assigns a cache slot and marks the row for regeneration."
+    ],
+    [
+      "aq",
+      "a",
+      "(I)[[I",
+      "getFullMonochromeImage",
+      "Source-purpose review: Returns cached rows as an image when the cache covers the whole image."
+    ],
+    [
+      "kk",
+      "a",
+      "(II)[[I",
+      "getColorRow",
+      "Source-purpose review: Returns the color planes for the row and updates the row’s cache slot and recency."
+    ],
+    [
+      "kk",
+      "a",
+      "(IB)[B",
+      "getSeededNoisePermutation",
+      "Source-purpose review: Builds or reuses the shuffled noise table associated with a seed."
+    ],
+    [
+      "kk",
+      "a",
+      "(B)V",
+      "resetChatSendWindow",
+      "Source-purpose review: Starts a new chat rate limit interval and clears its send counter."
+    ],
+    [
+      "kk",
+      "a",
+      "(I)[[[I",
+      "getFullColorImage",
+      "Source-purpose review: Returns the complete three-plane cached image when every requested row fits."
+    ],
+    [
+      "kk",
+      "b",
+      "(B)V",
+      "closeChatComposerAndRestoreHeader",
+      "Source-purpose review: Releases the chat input overlay and restores the saved header widgets."
+    ],
+    [
+      "kk",
+      "b",
+      "(I)V",
+      "clearImageCache",
+      "Source-purpose review: Releases cached row planes and clears the row recency list."
+    ],
+    [
+      "bl",
+      "b",
+      "(I)V",
+      "drawLevelSelectionRows",
+      "Source-purpose review: Draws the visible level selection rows and their earned medal icons."
+    ],
+    [
+      "bl",
+      "c",
+      "(I)Z",
+      "pollLevelActivation",
+      "Source-purpose review: Returns and consumes the pending flag for an activated level."
+    ],
+    [
+      "bl",
+      "b",
+      "(Z)V",
+      "updateLevelSelectionInput",
+      "Source-purpose review: Applies scrolling, enabled-level keyboard navigation and pointer selection to the level list."
+    ],
+    [
+      "go",
+      "a",
+      "(BZ)I",
+      "getPlaybackDuration",
+      "Source-purpose review: Totals the frame durations for one playthrough or the configured series of repeats."
+    ],
+    [
+      "go",
+      "a",
+      "(ILed;)V",
+      "decodeAnimationSequence",
+      "Source-purpose review: Reads successive fields until the animation sequence terminator."
+    ],
+    [
+      "go",
+      "a",
+      "(ILed;B)V",
+      "decodeAnimationOpcode",
+      "Source-purpose review: Decodes an animation field such as frame durations, frame IDs or repeat data."
+    ],
+    [
+      "dm",
+      "a",
+      "(IIIIIIII)V",
+      "setSocialListBounds",
+      "Source-purpose review: Updates the dimensions and position before laying out the social list controls."
+    ],
+    [
+      "dm",
+      "a",
+      "(IZII)V",
+      "layoutSocialListControls",
+      "Source-purpose review: Positions the scrollable list and the two bottom row actions."
+    ],
+    [
+      "dm",
+      "k",
+      "(I)V",
+      "decodeLeaderboardResponse",
+      "Source-purpose review: Reads the leaderboard response and assigns the resulting player and score arrays to the pending query."
+    ],
+    [
+      "dm",
+      "a",
+      "(IIIIII)V",
+      "drawClippedRectangleOutline",
+      "Source-purpose review: Draws the rectangle edges that intersect the raster clip bounds."
+    ],
+    [
+      "dm",
+      "a",
+      "(IIII)I",
+      "fitPopupVerticalPosition",
+      "Source-purpose review: Chooses the popup vertical position so it fits around the source anchor and inside the raster."
+    ],
+    [
+      "kl",
+      "a",
+      "(III)V",
+      "layoutTabsAndContent",
+      "Source-purpose review: Sizes tabs to their share of the available width and updates the child pane geometry."
+    ],
+    [
+      "kl",
+      "a",
+      "(IIIIIII)V",
+      "setTabbedPaneBounds",
+      "Source-purpose review: Sets tabbed pane dimensions and invokes the tab layout."
+    ],
+    [
+      "kl",
+      "k",
+      "(I)V",
+      "updateTabSelection",
+      "Source-purpose review: Activates the pressed tab and changes the visible content pane."
+    ],
+    [
+      "lb",
+      "a",
+      "(IIIII)V",
+      "layoutLobbyTabsAndLists",
+      "Source-purpose review: Resizes the lobby tab container and adjusts the social list and toolbar widgets."
+    ],
+    [
+      "un",
+      "c",
+      "(ZI)I",
+      "pollContactNamePrompt",
+      "Source-purpose review: Consumes key events and updates the contact name prompt with its current input."
+    ],
+    [
+      "un",
+      "a",
+      "(B)Z",
+      "handleContactNamePromptInput",
+      "Source-purpose review: Forwards input to the active contact name prompt when one is present."
+    ],
+    [
+      "ha",
+      "a",
+      "(IZIII)V",
+      "drawLoadingProgressBar",
+      "Source-purpose review: Paints the rounded bar and clips the fill using the current progress fraction."
+    ],
+    [
+      "ha",
+      "a",
+      "(B)V",
+      "advanceLobbyPanelClosingTransitions",
+      "Source-purpose review: Ticks the active lobby panel closing animation and updates its layout."
+    ],
+    [
+      "cb",
+      "k",
+      "(I)Z",
+      "isReportMuteSelected",
+      "Source-purpose review: Reports whether the report dialog’s optional mute checkbox is selected."
+    ],
+    [
+      "cb",
+      "a",
+      "(IILcr;ILcr;)I",
+      "appendWrappedReportWidget",
+      "Source-purpose review: Measures the wrapped report widget, adds it to the panel, and returns the next vertical position."
+    ],
+    [
+      "cb",
+      "b",
+      "(IZ)I",
+      "updateAndPollReportAction",
+      "Source-purpose review: Updates the displayed player name, optional checkbox and available reasons, and returns the selected action."
+    ],
+    [
+      "cb",
+      "l",
+      "(I)Ljava/lang/String;",
+      "getReportedPlayerName",
+      "Source-purpose review: Returns the report dialog’s current target player name."
+    ],
+    [
+      "cb",
+      "c",
+      "(Z)Z",
+      "handleReportDialogDismissal",
+      "Source-purpose review: Checks for pending report status and records a dismissal on the cancel key."
+    ],
+    [
+      "jf",
+      "a",
+      "(IB)I",
+      "getSliderTickValue",
+      "Source-purpose review: Returns the value of the indexed tick mark."
+    ],
+    [
+      "jf",
+      "a",
+      "(B)I",
+      "getSliderTickCount",
+      "Source-purpose review: Returns the number of registered slider ticks."
+    ],
+    [
+      "jf",
+      "a",
+      "(IIII)I",
+      "fitPopupHorizontalPosition",
+      "Source-purpose review: Chooses a horizontal popup position that fits inside the raster."
+    ],
+    [
+      "jf",
+      "c",
+      "(Z)I",
+      "getSliderMaximum",
+      "Source-purpose review: Returns the maximum used to place the tick marks proportionally."
+    ],
+    [
+      "oc",
+      "a",
+      "(CB)Z",
+      "isAsciiLetter",
+      "Source-purpose review: Checks both ranges of upper- and lowercase ASCII letters."
+    ],
+    [
+      "oc",
+      "a",
+      "(IIILjj;II)Ljava/awt/Frame;",
+      "enterFullscreenFrame",
+      "Source-purpose review: Chooses a supported display mode and waits for the fullscreen frame request to finish."
+    ],
+    [
+      "tn",
+      "a",
+      "(III)V",
+      "setMenuTextAnchor",
+      "Source-purpose review: Stores the shared location used to center menu text."
+    ],
+    [
+      "td",
+      "a",
+      "(ZZB)V",
+      "drawAccountOverlayBackdrop",
+      "Source-purpose review: Clears or dims the software raster and applies the active account overlay layout."
+    ],
+    [
+      "mi",
+      "a",
+      "(BI[BI)V",
+      "readCipheredBytes",
+      "Source-purpose review: Copies bytes from the packet buffer while subtracting the stream cipher output."
+    ],
+    [
+      "oe",
+      "a",
+      "(I[BILmi;)[B",
+      "readPackedByteArray",
+      "Source-purpose review: Reads a bit-packed byte array and reuses the supplied storage when its length matches."
+    ],
+    [
+      "ee",
+      "a",
+      "(Lmi;II[S)[S",
+      "readPackedShortArray",
+      "Source-purpose review: Reads the packed short array and reuses a correctly sized destination."
+    ],
+    [
+      "ej",
+      "a",
+      "(BII)Ljava/lang/String;",
+      "formatProgressCount",
+      "Source-purpose review: Formats the current and total counters using the shared progress label."
+    ],
+    [
+      "va",
+      "b",
+      "(B)Z",
+      "canAttemptLogin",
+      "Source-purpose review: Checks startup and session state before the client tries to connect."
+    ],
+    [
+      "un",
+      "b",
+      "(B)Lcr;",
+      "getCurrentRoomPlayerRows",
+      "Source-purpose review: Returns the widget holding the player rows for the currently joined room."
+    ],
+    [
+      "tf",
+      "b",
+      "(B)Lcr;",
+      "getLobbyRoomListContent",
+      "Source-purpose review: Returns the scrollable content used for the lobby room entries."
+    ],
+    [
+      "pp",
+      "a",
+      "(B)Lcr;",
+      "getLobbyPlayerListContent",
+      "Source-purpose review: Returns the scrollable content for the general lobby player entries."
+    ],
+    [
+      "pp",
+      "f",
+      "(I)Lcr;",
+      "getFriendsListRowsWidget",
+      "Source-purpose review: Returns the content widget holding the friends list rows."
+    ],
+    [
+      "pp",
+      "a",
+      "(I)Lcr;",
+      "getIgnoreListRowsWidget",
+      "Source-purpose review: Returns the content widget holding the ignore list rows."
+    ],
+    [
+      "hr",
+      "a",
+      "(ZZ)V",
+      "drawAccountOverlay",
+      "Source-purpose review: Draws the account overlay for the current fullscreen and background state."
+    ],
+    [
+      "qk",
+      "a",
+      "(ZZ)V",
+      "setValidationResultFromFlag",
+      "Source-purpose review: Passes the supplied success flag to the current validation request when requested."
+    ],
+    [
+      "ag",
+      "b",
+      "(I)Z",
+      "isGuestMode",
+      "Source-purpose review: Reports whether the game continued without signing in to an account."
+    ],
+    [
+      "el",
+      "a",
+      "(B)I",
+      "getAccountNoticeWidth",
+      "Source-purpose review: Returns the measured width used by the current account notice panel."
+    ],
+    [
+      "lf",
+      "g",
+      "(I)I",
+      "getAccountCreationDateValue",
+      "Source-purpose review: Returns the stored date-related value passed into the account creation request."
+    ],
+    [
+      "rh",
+      "b",
+      "(II)V",
+      "setPendingAccountAction",
+      "Source-purpose review: Stores the next account workflow action code."
+    ],
+    [
+      "ng",
+      "a",
+      "(I)V",
+      "selectStartupGraphicsPreset",
+      "Source-purpose review: Selects the default graphics quality preset during client startup."
+    ],
+    [
+      "th",
+      "a",
+      "(Z)Lcr;",
+      "getLobbyPlayerListContent",
+      "Source-purpose review: Returns the lobby player list content for the requested initialization path."
+    ],
+    [
+      "cf",
+      "a",
+      "(Z)Lcr;",
+      "getFriendsListRowsWidget",
+      "Source-purpose review: Returns the friends list rows container when it is available to the caller."
+    ],
+    [
+      "pm",
+      "a",
+      "(BZ)V",
+      "showLoginPanelForSession",
+      "Source-purpose review: Passes the session mode flag to the login dialog opener."
+    ],
+    [
+      "rh",
+      "e",
+      "(B)Z",
+      "isAccountNoticeVisible",
+      "Source-purpose review: Returns the flag used to draw the account notice overlay."
+    ],
+    [
+      "qh",
+      "d",
+      "(I)Ljava/lang/String;",
+      "getPendingAppletUrl",
+      "Source-purpose review: Returns the URL queued for browser navigation."
+    ],
+    [
+      "rq",
+      "a",
+      "(B)Z",
+      "getAccountCreationCheckboxValue",
+      "Source-purpose review: Returns the checkbox state included in the account creation request."
+    ],
+    [
+      "pk",
+      "e",
+      "(I)Lcr;",
+      "getCurrentRoomPlayerRows",
+      "Source-purpose review: Returns the scrollable container for the joined room’s player rows."
+    ],
+    [
+      "re",
+      "c",
+      "(I)Lcr;",
+      "getLobbyRoomListContent",
+      "Source-purpose review: Returns the lobby room list widget used during lobby setup."
+    ],
+    [
+      "uh",
+      "a",
+      "(B)I",
+      "getLobbyRoomId",
+      "Source-purpose review: Returns the room’s numeric identifier stored in the underlying widget key."
+    ],
+    [
+      "ee",
+      "a",
+      "(III)V",
+      "playClientSoundEffect",
+      "Source-purpose review: Plays the sound selected from the shared effect table."
+    ],
+    [
+      "be",
+      "a",
+      "(IB)I",
+      "nextClientRandomInt",
+      "Source-purpose review: Uses the shared random generator to choose a value below the supplied bound."
+    ],
+    [
+      "f",
+      "b",
+      "(Z)I",
+      "getAccountNoticeHeight",
+      "Source-purpose review: Returns the measured height for the account notice panel."
+    ],
+    [
+      "kh",
+      "a",
+      "(IB)V",
+      "selectLevelHintText",
+      "Source-purpose review: Selects the current level’s hint text from the indexed array."
+    ],
+    [
+      "af",
+      "a",
+      "(IIB)V",
+      "configureMenuAnchor",
+      "Source-purpose review: Updates the two shared coordinates used to place the interface around its anchor."
+    ],
+    [
+      "fb",
+      "a",
+      "(IZ)V",
+      "drawLobbyAndQuickChatOverlays",
+      "Source-purpose review: Draws the lobby overlays while applying the current Quick Chat input state."
+    ],
+    [
+      "mi",
+      "q",
+      "(I)V",
+      "finishBitWrite",
+      "Source-purpose review: Advances to the next byte when ending a partially filled packed field."
+    ],
+    [
+      "mi",
+      "d",
+      "(Z)V",
+      "beginBitWrite",
+      "Source-purpose review: Clears the current byte and initializes the available bits counter."
+    ],
+    [
+      "hr",
+      "i",
+      "(I)I",
+      "packChatVisibilityPreferences",
+      "Source-purpose review: Combines the channel visibility modes into one preferences value."
+    ],
+    [
+      "ff",
+      "a",
+      "(ZI)V",
+      "drawLobbyInterface",
+      "Source-purpose review: Renders shared lobby panels and the accompanying interaction views."
+    ],
+    [
+      "ec",
+      "a",
+      "(IIIIB)V",
+      "setTextureRasterBounds",
+      "Source-purpose review: Updates the four clip boundaries used by the texture raster routines."
+    ],
+    [
+      "mp",
+      "a",
+      "(IIIII)V",
+      "drawFrame",
+      "Source-purpose review: Draws the contained nine-slice tiles over the requested rectangle."
+    ],
+    [
+      "gm",
+      "a",
+      "(I)[Lej;",
+      "getSupportedLoginMethods",
+      "Source-purpose review: Returns the supported login method constants used to resolve the saved login method setting."
+    ],
+    [
+      "li",
+      "a",
+      "(ZI)V",
+      "selectLocalizedLoadingMessages",
+      "Source-purpose review: Loads the language-specific captions into the shared loading state."
+    ],
+    [
+      "bm",
+      "g",
+      "(I)V",
+      "closeQuickChatMenu",
+      "Source-purpose review: Closes the Quick Chat menu, clears its selected option, and resets its input state."
+    ],
+    [
+      "nl",
+      "a",
+      "(B)Z",
+      "isStartupLogoAnimationFinished",
+      "Source-purpose review: Reports whether the startup animation has passed its last frame."
     ]
   ],
   "fields": [
