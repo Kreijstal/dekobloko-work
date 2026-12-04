@@ -1499,6 +1499,56 @@
       "ul",
       "ChatHistory",
       "Maintains the bounded array of received chat messages."
+    ],
+    [
+      "am",
+      "MenuFrameState",
+      "Holds the shared chain frame artwork and related menu geometry."
+    ],
+    [
+      "fb",
+      "WidgetTransitionPhase",
+      "Provides identity tokens for the current phase of a widget transition."
+    ],
+    [
+      "fo",
+      "DungeonGridAndButtonResources",
+      "Holds shared dungeon selection artwork and provides the grid region merge operation."
+    ],
+    [
+      "hi",
+      "DungeonSelectionWidgets",
+      "Holds the dungeon attack selector and scroll control used by the game’s dungeon screens."
+    ],
+    [
+      "ik",
+      "CurrentRaidView",
+      "Holds the raid view created for local simulation and live game updates."
+    ],
+    [
+      "jc",
+      "DecodedSpriteMetrics",
+      "Holds the per-frame width table consulted when allocating and constructing decoded sprites."
+    ],
+    [
+      "mo",
+      "RaidActionResult",
+      "Wraps a packet buffer containing an action result, including results produced by the local dungeon simulation."
+    ],
+    [
+      "od",
+      "FieldValidationState",
+      "Provides identity tokens used by text validation widgets to display resolved and pending input states."
+    ],
+    [
+      "om",
+      "MembershipBenefitsResources",
+      "Loads and holds the artwork required by the membership benefits screen."
+    ],
+    [
+      "rc",
+      "HostedAppletResources",
+      "Holds the loader applet and supplies resource drawing and image loading methods used by the hosted client."
     ]
   ],
   "methods": [
@@ -17349,6 +17399,468 @@
       "(Lla;I)V",
       "appendBoundedChatHistory",
       "Source-purpose review: Adds an incoming message and trims existing messages using channel and group limits."
+    ],
+    [
+      "ab",
+      "a",
+      "(B)I",
+      "getEffectAudioBufferSize",
+      "Source-purpose review: Returns the buffer size supplied when initializing the sound effect PCM output."
+    ],
+    [
+      "bk",
+      "a",
+      "(II)V",
+      "updateStartupLogoPieceTransform",
+      "Source-purpose review: Computes the piece’s rotation from the startup logo animation tick and its directional signs."
+    ],
+    [
+      "bk",
+      "a",
+      "(Lqk;BIIILqk;)V",
+      "configureMenuChoiceFrames",
+      "Source-purpose review: Stores the menu choice frames and their surrounding spacing."
+    ],
+    [
+      "bo",
+      "a",
+      "(ILgn;II)V",
+      "drawTutorialMessagePage",
+      "Source-purpose review: Draws the text and body of the active tutorial page in the tutorial panel."
+    ],
+    [
+      "bo",
+      "h",
+      "(I)V",
+      "initializeStartupResourceArchives",
+      "Source-purpose review: Opens the resource archives and registers the initial groups with the loading queue."
+    ],
+    [
+      "dh",
+      "a",
+      "(IIII)V",
+      "drawTutorialPanelBackdrop",
+      "Source-purpose review: Draws the repeated background and header sprite of the tutorial message panel."
+    ],
+    [
+      "dh",
+      "a",
+      "(B)Z",
+      "hasAuthenticatedGameSocket",
+      "Source-purpose review: Checks for an open game socket in the authenticated connection stage."
+    ],
+    [
+      "ea",
+      "b",
+      "(I)Llh;",
+      "getDefaultClientWidgetTheme",
+      "Source-purpose review: Creates and configures the shared widget theme on its first access."
+    ],
+    [
+      "fb",
+      "a",
+      "(B)Ljava/lang/Boolean;",
+      "takeAccountEmailValidationResult",
+      "Source-purpose review: Returns and clears the pending boolean result of the account email validation check."
+    ],
+    [
+      "fo",
+      "a",
+      "(II)V",
+      "connectAdjacentDungeonRegions",
+      "Source-purpose review: Connects an edge between cells in different regions and merges their region labels."
+    ],
+    [
+      "g",
+      "a",
+      "(Ljava/awt/Canvas;I)V",
+      "drawStartupLoadingScreen",
+      "Source-purpose review: Updates the loading display and draws the startup frame to the canvas."
+    ],
+    [
+      "go",
+      "f",
+      "(B)V",
+      "refreshRaidMusic",
+      "Source-purpose review: Selects the current stealth or battle music based on the active encounter."
+    ],
+    [
+      "jm",
+      "a",
+      "(I)V",
+      "sendRaidTargetSearchQuery",
+      "Source-purpose review: Sends the search mode and selected ranking or name to the game service."
+    ],
+    [
+      "ke",
+      "a",
+      "(IBLcn;I)Lpp;",
+      "createRaidActionSpriteButton",
+      "Source-purpose review: Builds raid action button artwork from the base image for its different interaction states."
+    ],
+    [
+      "kp",
+      "a",
+      "(I)V",
+      "shutdownClientServices",
+      "Source-purpose review: Stops client services, releases canvas resources and closes the archive cache."
+    ],
+    [
+      "ln",
+      "a",
+      "(B)Lcd;",
+      "getRememberedAccountIdentifier",
+      "Source-purpose review: Wraps the current stored identifier and its remember setting for account validation."
+    ],
+    [
+      "ng",
+      "f",
+      "(B)V",
+      "clearLocalizationLoaderStatics",
+      "Source-purpose review: Clears shared localization loader references during shutdown."
+    ],
+    [
+      "ob",
+      "a",
+      "(BLnh;)V",
+      "loadStartupLogoFinalFrame",
+      "Source-purpose review: Loads and prepares the top and bottom image slices of the final startup logo frame."
+    ],
+    [
+      "oj",
+      "a",
+      "(Ljava/lang/String;I[ILse;)I",
+      "countWrappedTextLines",
+      "Source-purpose review: Wraps the text at the supplied widths and returns the line count, expanding the temporary array when required."
+    ],
+    [
+      "om",
+      "a",
+      "(Z)Lcd;",
+      "getAccountEmailIdentifier",
+      "Source-purpose review: Wraps the email input and its remember flag as a login identifier."
+    ],
+    [
+      "om",
+      "b",
+      "(I)Z",
+      "loadMembershipBenefitsArtwork",
+      "Source-purpose review: Loads benefit backgrounds, border artwork and thumbnail sprites once the archive group becomes available."
+    ],
+    [
+      "rp",
+      "a",
+      "(CB)Z",
+      "isAllowedAsciiDisplayNameCharacter",
+      "Source-purpose review: Checks whether a character is permitted in a display name, including common spacing and separator characters."
+    ],
+    [
+      "sf",
+      "c",
+      "(II)I",
+      "getRoomDoorMask",
+      "Source-purpose review: Builds a bit mask from the four open connecting edges of a dungeon room."
+    ],
+    [
+      "sf",
+      "d",
+      "(II)V",
+      "setGlobalSoundEffectVolume",
+      "Source-purpose review: Stores the global effect volume and updates registered playback streams."
+    ],
+    [
+      "tc",
+      "b",
+      "(B)V",
+      "stopMusicPlayback",
+      "Source-purpose review: Stops the current music playback streams and drops the pending track references."
+    ],
+    [
+      "ui",
+      "a",
+      "(II)Ljava/lang/String;",
+      "getMenuChoiceLabel",
+      "Source-purpose review: Returns the label for a menu choice, including the state-dependent variants for special choices."
+    ],
+    [
+      "um",
+      "a",
+      "(IZ)V",
+      "setMusicVolume",
+      "Source-purpose review: Updates the global music volume and propagates it to the active music controllers."
+    ],
+    [
+      "ck",
+      "b",
+      "(Z)V",
+      "clearInteractiveWidgetStatics",
+      "Source-purpose review: Clears the shared references held by interactive widgets during client shutdown."
+    ],
+    [
+      "jf",
+      "a",
+      "(Z)V",
+      "clearSpriteLoadingStatics",
+      "Source-purpose review: Clears the shared sprite-loading support references."
+    ],
+    [
+      "kg",
+      "a",
+      "(Z)V",
+      "clearGameShellStatics",
+      "Source-purpose review: Clears applet shell resources during shutdown."
+    ],
+    [
+      "lf",
+      "d",
+      "(I)V",
+      "clearSocialListStatics",
+      "Source-purpose review: Clears social list and other shared resources held by the client packet handler."
+    ],
+    [
+      "pb",
+      "e",
+      "(B)V",
+      "clearStrongCacheEntryStatics",
+      "Source-purpose review: Clears the shared references associated with strong cache entries during shutdown."
+    ],
+    [
+      "sf",
+      "c",
+      "(B)V",
+      "clearDungeonMapRendererStatics",
+      "Source-purpose review: Clears shared dungeon map renderer resources during shutdown."
+    ],
+    [
+      "cm",
+      "a",
+      "(ZILjava/lang/CharSequence;)Ljava/lang/String;",
+      "getDisplayNameFormatError",
+      "Source-purpose review: Checks normalized name length and spacing and returns the appropriate format error."
+    ],
+    [
+      "ug",
+      "a",
+      "(ZILjava/lang/CharSequence;)Ljava/lang/String;",
+      "getDisplayNameValidationError",
+      "Source-purpose review: Checks both the display name format and whether all characters are permitted."
+    ],
+    [
+      "cp",
+      "a",
+      "(ILjava/applet/Applet;BI[Ljava/lang/String;I)V",
+      "initializeMembershipOffer",
+      "Source-purpose review: Reads membership offer counts and currency parameters and allocates price label sprites."
+    ],
+    [
+      "r",
+      "a",
+      "(IZII)Z",
+      "rankingEntryPrecedes",
+      "Source-purpose review: Compares the rank values and tie-break statistics of two entries."
+    ],
+    [
+      "da",
+      "a",
+      "(Ljava/lang/String;[IIIILse;)V",
+      "drawCenteredTexturedTitle",
+      "Source-purpose review: Builds textured title artwork and draws it centered at the supplied position."
+    ],
+    [
+      "kk",
+      "a",
+      "(Lnh;III)Z",
+      "decodeSpriteSheetFromArchive",
+      "Source-purpose review: Reads the sprite sheet bytes and decodes them into the shared sprite buffers."
+    ],
+    [
+      "mo",
+      "b",
+      "(I)Z",
+      "isReflectionCheckReadyToReply",
+      "Source-purpose review: Checks whether all operations for the first pending reflection request have finished."
+    ],
+    [
+      "ep",
+      "a",
+      "(IILec;)Lhb;",
+      "decodeRaiderState",
+      "Source-purpose review: Reads the raider type identifier and its state values from the packet buffer."
+    ],
+    [
+      "ah",
+      "a",
+      "(Lnh;ILjava/lang/String;Ljava/lang/String;Lnh;)Lgp;",
+      "loadAlphaMaskFontByName",
+      "Source-purpose review: Finds the font metrics and glyph resources by name and loads the corresponding alpha-mask font."
+    ],
+    [
+      "il",
+      "a",
+      "(ZC)Z",
+      "isPermittedDisplayNameCharacter",
+      "Source-purpose review: Rejects control characters, then checks the alphanumeric test and lists of permitted extra characters."
+    ],
+    [
+      "t",
+      "a",
+      "(ZI)V",
+      "requestLoginScreen",
+      "Source-purpose review: Uses the configured login flow to open the login screen."
+    ],
+    [
+      "ch",
+      "a",
+      "(B)V",
+      "checkStartupGuard",
+      "Source-purpose review: Evaluates the original arithmetic guard during client initialization."
+    ],
+    [
+      "af",
+      "a",
+      "(ZLtc;IILjava/awt/Component;IILqg;)V",
+      "initializeGameAudioOutputs",
+      "Source-purpose review: Creates separate PCM outputs for music and sound effects and attaches their audio streams."
+    ],
+    [
+      "ah",
+      "a",
+      "(ZII)V",
+      "drawAnimatedStartupLogo",
+      "Source-purpose review: Renders the startup logo model and blends in the final bitmap layers as the animation progresses."
+    ],
+    [
+      "ah",
+      "a",
+      "(ZI)V",
+      "buildAchievementNotificationSprite",
+      "Source-purpose review: Combines the achievement icon and title into the notification sprite."
+    ],
+    [
+      "bl",
+      "c",
+      "(B)V",
+      "loadMainMenuGraphicsAndFonts",
+      "Source-purpose review: Loads shared fonts, menu background slices and graphics used across the game screens."
+    ],
+    [
+      "bl",
+      "a",
+      "(I)V",
+      "updateTutorialPanelPositionAndButtons",
+      "Source-purpose review: Advances tutorial panel movement and updates which navigation buttons are available."
+    ],
+    [
+      "bl",
+      "a",
+      "(B)V",
+      "clearDungeonAnimationFrameCaches",
+      "Source-purpose review: Clears the cached animation frames of raider and room definitions."
+    ],
+    [
+      "bl",
+      "a",
+      "(ZLec;Z)Lai;",
+      "decodeDungeonRoomState",
+      "Source-purpose review: Reads a room type and its optional extended state into a dungeon room record."
+    ],
+    [
+      "dm",
+      "a",
+      "(I)Ljava/lang/String;",
+      "getLoginStatusMessage",
+      "Source-purpose review: Chooses available login status text from the current login dialog or client fallback text."
+    ],
+    [
+      "g",
+      "a",
+      "(Lcn;B)Lcn;",
+      "projectIsometricSprite",
+      "Source-purpose review: Samples a flat sprite with a rotated and scaled transform to produce the dungeon’s isometric artwork."
+    ],
+    [
+      "ho",
+      "b",
+      "(B)V",
+      "recalculateRaiderRecruitmentCost",
+      "Source-purpose review: Totals the recruitment cost of staged stable slots that differ from the committed stable."
+    ],
+    [
+      "ib",
+      "c",
+      "(I)V",
+      "stopActiveMusicPlayback",
+      "Source-purpose review: Stops the current track on the shared music controller."
+    ],
+    [
+      "in",
+      "d",
+      "(I)V",
+      "handleOpenUrlPacket",
+      "Source-purpose review: Reads the URL and its options from a server packet and passes them to the host browser."
+    ],
+    [
+      "lc",
+      "a",
+      "(I[[Ljava/lang/String;)[Lgn;",
+      "buildTutorialMessagePages",
+      "Source-purpose review: Constructs tutorial pages from the supplied title and body pairs."
+    ],
+    [
+      "lm",
+      "a",
+      "(IBI)V",
+      "replaceDungeonRegionLabel",
+      "Source-purpose review: Replaces every matching region label in the dungeon grid."
+    ],
+    [
+      "nf",
+      "a",
+      "(Lwm;IB)[I",
+      "getConnectedNeighbourRooms",
+      "Source-purpose review: Returns the adjacent rooms reached through the cell’s enabled door connections."
+    ],
+    [
+      "qd",
+      "a",
+      "(ZZIBI)Lnh;",
+      "openStartupResourceArchive",
+      "Source-purpose review: Creates a cached archive for startup resources with the supplied index, file policy and prefetch flag."
+    ],
+    [
+      "qd",
+      "a",
+      "(III)I",
+      "getMenuChoiceWidth",
+      "Source-purpose review: Returns the width boundary for the selected menu choice."
+    ],
+    [
+      "ug",
+      "a",
+      "(ZI)I",
+      "approximateIntegerSquareRoot",
+      "Source-purpose review: Uses a scaled lookup table to approximate the square root of the supplied integer."
+    ],
+    [
+      "wh",
+      "a",
+      "(I)V",
+      "closeGameAudioOutputs",
+      "Source-purpose review: Closes the music and sound effect PCM outputs when present."
+    ],
+    [
+      "wk",
+      "a",
+      "(ILjava/lang/String;Lse;I[II)V",
+      "drawRightAlignedTexturedTitle",
+      "Source-purpose review: Renders textured title artwork right-aligned to the supplied coordinate."
+    ],
+    [
+      "wk",
+      "a",
+      "([Lcn;I)[Lcn;",
+      "projectIsometricSpriteFrames",
+      "Source-purpose review: Applies the isometric sprite transform to the supplied frames."
     ]
   ],
   "fields": [
