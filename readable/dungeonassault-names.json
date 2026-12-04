@@ -949,6 +949,81 @@
       "sa",
       "AnimatedTooltipDisplay",
       "Tracks the current and previous tooltip images and animates their appearance."
+    ],
+    [
+      "bg",
+      "RenownRankingsScreen",
+      "Displays the Dragons of Renown rankings and allows selecting a dungeon from the visible ranking rows."
+    ],
+    [
+      "db",
+      "DungeonOverviewScreen",
+      "Displays the dungeon overview, unlockable titles, and Orb of Mastery controls."
+    ],
+    [
+      "dd",
+      "HorizontalScrollbar",
+      "Draws a horizontal track and handle and clamps its position to the scroll range."
+    ],
+    [
+      "di",
+      "RenownRankingEntry",
+      "Holds a ranked dungeon entry and decodes its player text, rank data, and scores from a packet."
+    ],
+    [
+      "fk",
+      "DungeonLoginDialog",
+      "Collects login credentials and shows login status inside the game UI."
+    ],
+    [
+      "gb",
+      "QuickChatPhraseRepository",
+      "Loads and caches Quick Chat phrase definitions from the two data archives."
+    ],
+    [
+      "gd",
+      "DungeonImageButton",
+      "Maintains button artwork for its visual states and handles interactions with the image button."
+    ],
+    [
+      "gg",
+      "ScreenPoint",
+      "Stores a pair of screen coordinates shared by the dungeon view implementations."
+    ],
+    [
+      "hj",
+      "RaiderSelectionWidget",
+      "Renders the raider selector with alternate highlight colors and a raider tooltip."
+    ],
+    [
+      "nf",
+      "QuickChatPhraseDefinition",
+      "Stores the text and dynamic data for a Quick Chat phrase."
+    ],
+    [
+      "np",
+      "DungeonWidgetContainer",
+      "Owns dungeon widget children and clips rendering to the container bounds."
+    ],
+    [
+      "oc",
+      "RaidEncounterDialog",
+      "Displays the raider and room involved in an encounter and reports its result."
+    ],
+    [
+      "pk",
+      "DungeonConfirmationDialog",
+      "Displays a confirmation message and records whether the affirmative control was selected."
+    ],
+    [
+      "te",
+      "ProceduralTextureGenerator",
+      "Produces procedural sprite textures and normal maps from octave-based noise."
+    ],
+    [
+      "ro",
+      "RaidSetupAndResultsDialog",
+      "Manages the raid setup slider and reports the resulting raid outcome."
     ]
   ],
   "methods": [
@@ -11941,6 +12016,391 @@
       "(Z)V",
       "advanceTooltipAnimation",
       "Source-purpose review: Advances the previous and current tooltip image timing and opacity."
+    ],
+    [
+      "bg",
+      "a",
+      "(IIILdi;)V",
+      "drawHoveredRankingRow",
+      "Source-purpose review: Draws the cached row and fades its highlighted artwork while the pointer is over it."
+    ],
+    [
+      "bg",
+      "a",
+      "(IZI)I",
+      "hitTestVisibleRankingRow",
+      "Source-purpose review: Maps the pointer to one of the ten displayed ranking rows."
+    ],
+    [
+      "bg",
+      "a",
+      "(IIILdi;II)V",
+      "drawRankedPlayerNameWithIndicators",
+      "Source-purpose review: Draws the player name and its ranking indicators at the chosen width."
+    ],
+    [
+      "bg",
+      "b",
+      "(III)I",
+      "getRankingIndexAtPointer",
+      "Source-purpose review: Converts the visible row under the pointer into its full ranking index."
+    ],
+    [
+      "bg",
+      "a",
+      "(B)V",
+      "createRankingScreenControls",
+      "Source-purpose review: Creates the ranking screen buttons and the vertical scroll control."
+    ],
+    [
+      "bg",
+      "a",
+      "(II)V",
+      "drawRenownRankingsTable",
+      "Source-purpose review: Draws the column backgrounds, visible ranking rows, and selected entry."
+    ],
+    [
+      "bg",
+      "a",
+      "(Ldi;B)I",
+      "getRankingIndicatorCount",
+      "Source-purpose review: Returns the number of ranking indicators to render for the entry."
+    ],
+    [
+      "bg",
+      "c",
+      "(I)V",
+      "drawRaidTargetRiskSummary",
+      "Source-purpose review: Draws the selected target’s raid risk and renown figures."
+    ],
+    [
+      "bg",
+      "a",
+      "(Ldi;I)V",
+      "buildHoveredRankingRowArtwork",
+      "Source-purpose review: Builds the cached artwork for a highlighted ranking row."
+    ],
+    [
+      "bg",
+      "a",
+      "(BI)V",
+      "setRankingScrollOffset",
+      "Source-purpose review: Moves the visible ranking window while retaining rows common to the old and new window."
+    ],
+    [
+      "bg",
+      "a",
+      "(I)V",
+      "handleRankingsScreenInput",
+      "Source-purpose review: Processes ranking selection, hover, scroll, and action-button input."
+    ],
+    [
+      "dd",
+      "a",
+      "(IZ)I",
+      "integerSquareRoot",
+      "Source-purpose review: Returns the integer square root using a lookup estimate and refinement."
+    ],
+    [
+      "di",
+      "a",
+      "(Lec;I)V",
+      "readRenownRankingEntry",
+      "Source-purpose review: Reads player labels, flags, and scores from the ranking reply."
+    ],
+    [
+      "gb",
+      "a",
+      "(II)Lnf;",
+      "getQuickChatPhrase",
+      "Source-purpose review: Loads the requested Quick Chat phrase from its archive and caches the result."
+    ],
+    [
+      "gd",
+      "a",
+      "(ILcf;)Lo;",
+      "playDungeonSoundEffect",
+      "Source-purpose review: Starts playback of a dungeon sound effect and returns its playback handle."
+    ],
+    [
+      "gd",
+      "a",
+      "(Lcn;Lcn;Lcn;Lcn;BLcn;)V",
+      "setButtonStateSprites",
+      "Source-purpose review: Sets the images used by the button for its visual states."
+    ],
+    [
+      "go",
+      "b",
+      "(B)V",
+      "serviceAudioAndPruneFinishedSounds",
+      "Source-purpose review: Updates the audio players and periodically releases completed sound streams."
+    ],
+    [
+      "go",
+      "i",
+      "(I)V",
+      "revealRaidEntranceAndShowSetup",
+      "Source-purpose review: Reveals the starting room and opens the raid setup dialog."
+    ],
+    [
+      "go",
+      "a",
+      "(Lhb;Z)V",
+      "playRaiderActionSound",
+      "Source-purpose review: Plays the configured sound for the selected raider action."
+    ],
+    [
+      "go",
+      "b",
+      "(BLhb;)V",
+      "selectActiveRaider",
+      "Source-purpose review: Sets the selected raider and refreshes the name, status, and tooltip."
+    ],
+    [
+      "go",
+      "a",
+      "(III)V",
+      "revealRoomConnections",
+      "Source-purpose review: Marks the room’s available wall connections in the dungeon connection data."
+    ],
+    [
+      "hj",
+      "a",
+      "(BIII)I",
+      "blendRgbColors",
+      "Source-purpose review: Blends the two RGB colors using the supplied alpha weight."
+    ],
+    [
+      "hj",
+      "a",
+      "(IILcn;B)V",
+      "drawNoiseModulatedAdditiveSprite",
+      "Source-purpose review: Draws a sprite clipped to the canvas with additive blending and a noise-modulated intensity."
+    ],
+    [
+      "nf",
+      "c",
+      "(B)Ljava/lang/String;",
+      "getQuickChatPhrasePreview",
+      "Source-purpose review: Joins the phrase’s text components with ellipses for display before arguments are filled in."
+    ],
+    [
+      "np",
+      "b",
+      "(II)Ljava/lang/String;",
+      "formatDungeonTimestamp",
+      "Source-purpose review: Formats the encoded dungeon timestamp using the default short date and time styles."
+    ],
+    [
+      "pk",
+      "e",
+      "(I)V",
+      "clearConfirmationDialogReferences",
+      "Source-purpose review: Clears retained imagery and shared text used by the confirmation dialog."
+    ],
+    [
+      "ro",
+      "e",
+      "(I)I",
+      "getAnimatedStolenGold",
+      "Source-purpose review: Eases the amount of stolen gold displayed during the raid result animation."
+    ],
+    [
+      "gg",
+      "a",
+      "(B)V",
+      "updateSelectedRaidTarget",
+      "Source-purpose review: Updates the selected target and enables its action button when selection is valid."
+    ],
+    [
+      "gg",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)V",
+      "replaceLoginPanel",
+      "Source-purpose review: Disposes the old login panel and attaches a fresh panel with the requested input values."
+    ],
+    [
+      "gg",
+      "b",
+      "(I)V",
+      "returnToLoginForm",
+      "Source-purpose review: Restores the login form with the saved name."
+    ],
+    [
+      "ig",
+      "a",
+      "([Ljava/lang/String;B)V",
+      "carryTextColorAcrossLines",
+      "Source-purpose review: Applies the color active at the end of one wrapped line to the beginning of the next."
+    ],
+    [
+      "ig",
+      "c",
+      "(I)V",
+      "lowerSoundVolumeOneStep",
+      "Source-purpose review: Decreases the sound volume to its previous step, stopping at zero."
+    ],
+    [
+      "nf",
+      "d",
+      "(I)V",
+      "resetFrameTimingHistory",
+      "Source-purpose review: Clears the two timestamp histories and resets the frame timing index."
+    ],
+    [
+      "nf",
+      "a",
+      "(Lec;I)V",
+      "decodeQuickChatPhrase",
+      "Source-purpose review: Reads the phrase fields until it reaches the terminating opcode."
+    ],
+    [
+      "nf",
+      "a",
+      "(Lec;II)V",
+      "decodeQuickChatPhraseField",
+      "Source-purpose review: Decodes the phrase text or parameter data selected by the field opcode."
+    ],
+    [
+      "nf",
+      "d",
+      "(B)V",
+      "markLinkedQuickChatPhrasesGlobal",
+      "Source-purpose review: Sets the high bit on the IDs of linked phrases in the global archive."
+    ],
+    [
+      "nf",
+      "a",
+      "([Ljava/lang/CharSequence;B)Ljava/lang/String;",
+      "joinCharSequences",
+      "Source-purpose review: Concatenates every element of the supplied text array."
+    ],
+    [
+      "ro",
+      "a",
+      "(Ljava/lang/String;II)V",
+      "setRaidResultBanner",
+      "Source-purpose review: Renders the result message and prepares its glow."
+    ],
+    [
+      "ro",
+      "e",
+      "(B)V",
+      "refreshRaidRiskFeedback",
+      "Source-purpose review: Updates the risk text color and raid button availability based on the chosen stake."
+    ],
+    [
+      "te",
+      "a",
+      "(III[I)V",
+      "drawHorizontalNoiseLine",
+      "Source-purpose review: Draws a clipped horizontal line using noise to select colors from the palette."
+    ],
+    [
+      "te",
+      "b",
+      "(III[I)V",
+      "drawVerticalNoiseLine",
+      "Source-purpose review: Draws a clipped vertical line using noise to select colors from the palette."
+    ],
+    [
+      "te",
+      "b",
+      "(IID)[I",
+      "buildNoiseNormalMap",
+      "Source-purpose review: Builds a normal map from adjacent samples in the generated noise field."
+    ],
+    [
+      "te",
+      "c",
+      "(IID)D",
+      "sampleOctaveNoise2D",
+      "Source-purpose review: Sums eight two-dimensional noise octaves with increasing frequency and decreasing amplitude."
+    ],
+    [
+      "te",
+      "a",
+      "(I)D",
+      "sampleOctaveNoise1D",
+      "Source-purpose review: Sums eight one-dimensional noise octaves for the supplied sample index."
+    ],
+    [
+      "te",
+      "a",
+      "(IIID)D",
+      "sampleOctaveNoise3D",
+      "Source-purpose review: Sums eight noise octaves at the supplied three-dimensional position."
+    ],
+    [
+      "te",
+      "a",
+      "(D)D",
+      "interpolateNoise1D",
+      "Source-purpose review: Interpolates between the two adjacent lattice values."
+    ],
+    [
+      "te",
+      "a",
+      "(DD)D",
+      "interpolateNoise2D",
+      "Source-purpose review: Interpolates between the four neighboring lattice values."
+    ],
+    [
+      "te",
+      "a",
+      "(DDD)D",
+      "interpolateNoise3D",
+      "Source-purpose review: Interpolates between the eight lattice values surrounding the sample."
+    ],
+    [
+      "te",
+      "a",
+      "(II)D",
+      "getNoiseLatticeValue2D",
+      "Source-purpose review: Looks up the noise sample for an integer lattice point in two dimensions."
+    ],
+    [
+      "te",
+      "a",
+      "(III)D",
+      "getNoiseLatticeValue3D",
+      "Source-purpose review: Looks up the noise sample for an integer lattice point in three dimensions."
+    ],
+    [
+      "te",
+      "b",
+      "(I)D",
+      "getNoiseLatticeValue1D",
+      "Source-purpose review: Looks up an integer lattice point in the repeating one-dimensional table."
+    ],
+    [
+      "te",
+      "b",
+      "()V",
+      "initializeNoiseLattice",
+      "Source-purpose review: Populates the lattice with random noise values in the range from minus one to one."
+    ],
+    [
+      "te",
+      "a",
+      "(IID)[[D",
+      "sampleNoiseGrid",
+      "Source-purpose review: Samples a rectangular grid from the two-dimensional octave noise."
+    ],
+    [
+      "te",
+      "a",
+      "(II[IIID)Lcn;",
+      "buildNoiseTexture",
+      "Source-purpose review: Creates a sprite by mapping octave noise samples to the supplied palette."
+    ],
+    [
+      "te",
+      "a",
+      "(III[IIID)Lcn;",
+      "buildNoiseTextureSlice",
+      "Source-purpose review: Creates a sprite from a planar slice of three-dimensional noise."
     ]
   ],
   "fields": [
