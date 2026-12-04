@@ -2084,6 +2084,141 @@
       "kf",
       "ParticleRandomAndLobbyLayoutState",
       "Owns the random stream used by sprite particles and updates the lobby layout."
+    ],
+    [
+      "ai",
+      "BattleSoundAndArtworkState",
+      "Holds the battle sound archive loader and the shared subscription artwork."
+    ],
+    [
+      "bia",
+      "LobbyListAndActionState",
+      "Holds the active lobby list and encodes a player-targeted lobby action."
+    ],
+    [
+      "cla",
+      "ParticleLaunchAndGameOptions",
+      "Sets the sprite particle launch velocities and holds the default bytes used in the create-game request."
+    ],
+    [
+      "co",
+      "LobbyOptionAndEffectSprites",
+      "Stores lobby option label rows and the indexed display sprites used for board effects."
+    ],
+    [
+      "cp",
+      "BattleStatisticsColumnLabels",
+      "Holds the column captions for the battle results table."
+    ],
+    [
+      "ec",
+      "LobbyInvitationMessages",
+      "Stores the message suggesting inviting more players or changing the game setting."
+    ],
+    [
+      "eu",
+      "PasswordConfirmationAndNameIndex",
+      "Holds the repeated-password instructions and the shared name index."
+    ],
+    [
+      "fba",
+      "FridgeControlIconState",
+      "Holds the shared indexed sprite drawn at the fridge interface control."
+    ],
+    [
+      "fma",
+      "ClientScreenRegistration",
+      "Registers the screen settings and constructs the corresponding screen controller."
+    ],
+    [
+      "ga",
+      "ArchiveDiskCacheWorkerState",
+      "Holds the shared archive disk cache worker used by the resource initialization and polling paths."
+    ],
+    [
+      "gea",
+      "QuickChatLobbyMessages",
+      "Holds the Quick Chat lobby caption and the empty player-list text."
+    ],
+    [
+      "iha",
+      "BoardActionSequence",
+      "Provides shared board-action helpers and the base type used by the queued tile sequence."
+    ],
+    [
+      "ip",
+      "RisingBeamAnimation",
+      "Draws the animated beam with offset and width derived from its current buildup."
+    ],
+    [
+      "iw",
+      "LobbyEntryStyleAndIconState",
+      "Holds the style used by the lobby entry controls and a shared set of indexed icons."
+    ],
+    [
+      "kga",
+      "GameOptionValueList",
+      "Retains the array of permitted values used to construct the lobby game option buttons."
+    ],
+    [
+      "kha",
+      "PendingFoodItemCount",
+      "Tracks the pending inventory change for one food identifier."
+    ],
+    [
+      "kja",
+      "InterfaceSpriteBounds",
+      "Stores the position and dimensions of a placed sprite in the interface."
+    ],
+    [
+      "kka",
+      "ClientSurfaceAndLobbyLabels",
+      "Holds the root client surface and the captions used by the lobby option buttons."
+    ],
+    [
+      "kna",
+      "CreatureStatusEffectEntry",
+      "Stores a numbered creature status entry and the labels displayed for the status effects."
+    ],
+    [
+      "kp",
+      "DiagonalTransitionRenderer",
+      "Draws the screen transition in opposite diagonal directions using progress-dependent dot sizes."
+    ],
+    [
+      "kw",
+      "LobbyChatHistoryState",
+      "Holds the shared queue of lobby chat entries and the active chat state."
+    ],
+    [
+      "ld",
+      "CreatureActionPanelState",
+      "Stores the instruction for reopening creature actions and the shared action panel artwork."
+    ],
+    [
+      "lf",
+      "FoodListSelectionState",
+      "Holds the current food list selection mode and assets shared by the food list interface."
+    ],
+    [
+      "lg",
+      "FramedMessageDialog",
+      "Base panel with a prompt, content widget, and rectangle used by the creature confirmation dialog."
+    ],
+    [
+      "lh",
+      "DirectionalBattleParticle",
+      "Stores the particle heading used to launch it with decomposed motion along the board axes."
+    ],
+    [
+      "ll",
+      "InstructionsCaptionState",
+      "Stores the Instructions label and constructs the associated shared interface appearance."
+    ],
+    [
+      "lv",
+      "BoardTileChangeSequence",
+      "Queues updates for each included board position and marks the corresponding tiles."
     ]
   ],
   "methods": [
@@ -20167,6 +20302,342 @@
       "(Z)V",
       "requestLobbyLoginScreen",
       "Source-purpose review: Records the pending transition into the login flow and resets its state."
+    ],
+    [
+      "aha",
+      "b",
+      "(Z)V",
+      "clearLinkWidgetSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_A, field_H, field_F, field_D during BachelorFridge shutdown."
+    ],
+    [
+      "bla",
+      "b",
+      "(I)V",
+      "clearRageEffectSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_p, field_q during BachelorFridge shutdown."
+    ],
+    [
+      "dk",
+      "b",
+      "(I)V",
+      "clearIncomingEffectSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_q, field_p during BachelorFridge shutdown."
+    ],
+    [
+      "eka",
+      "a",
+      "(I)V",
+      "clearMusicPatchSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_g, field_o during BachelorFridge shutdown."
+    ],
+    [
+      "fd",
+      "d",
+      "(I)V",
+      "clearAirstrikeSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_z, field_E, field_D during BachelorFridge shutdown."
+    ],
+    [
+      "fn",
+      "f",
+      "(B)V",
+      "clearEmbossOperatorSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_k, field_n, field_m during BachelorFridge shutdown."
+    ],
+    [
+      "gla",
+      "a",
+      "(B)V",
+      "clearFridgeViewBackdrop",
+      "Source-purpose review: Releases the static resources referenced by field_j during BachelorFridge shutdown."
+    ],
+    [
+      "gp",
+      "d",
+      "(I)V",
+      "clearDreamsAnimationSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_y, field_z, field_B, field_v during BachelorFridge shutdown."
+    ],
+    [
+      "gw",
+      "a",
+      "(I)V",
+      "clearBezierCurveSharedReference",
+      "Source-purpose review: Releases the static resources referenced by field_c during BachelorFridge shutdown."
+    ],
+    [
+      "hka",
+      "d",
+      "(I)V",
+      "clearAgeValidatorSharedText",
+      "Source-purpose review: Releases the static resources referenced by field_g during BachelorFridge shutdown."
+    ],
+    [
+      "hl",
+      "h",
+      "(I)V",
+      "clearAlphaWidgetSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_H, field_E, field_C, field_G, field_D during BachelorFridge shutdown."
+    ],
+    [
+      "iq",
+      "d",
+      "(B)V",
+      "clearArenaTutorialSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_m, field_l during BachelorFridge shutdown."
+    ],
+    [
+      "kg",
+      "a",
+      "(B)V",
+      "clearFullscreenCanvasSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_d, field_c, field_a, field_e during BachelorFridge shutdown."
+    ],
+    [
+      "kk",
+      "d",
+      "(I)V",
+      "clearAttackBuffSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_t, field_q, field_r during BachelorFridge shutdown."
+    ],
+    [
+      "kna",
+      "a",
+      "(I)V",
+      "clearStatusEffectLabels",
+      "Source-purpose review: Releases the static resources referenced by field_h, field_g during BachelorFridge shutdown."
+    ],
+    [
+      "ko",
+      "a",
+      "(B)V",
+      "clearIsaacClassSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_h, field_g, field_f during BachelorFridge shutdown."
+    ],
+    [
+      "la",
+      "d",
+      "(I)V",
+      "clearBomberEventSharedReference",
+      "Source-purpose review: Releases the static resources referenced by field_s during BachelorFridge shutdown."
+    ],
+    [
+      "lga",
+      "b",
+      "(I)V",
+      "clearRoutePlannerSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_i, field_n, field_k during BachelorFridge shutdown."
+    ],
+    [
+      "ll",
+      "d",
+      "(B)V",
+      "clearInstructionsCaption",
+      "Source-purpose review: Releases the static resources referenced by field_l during BachelorFridge shutdown."
+    ],
+    [
+      "m",
+      "a",
+      "(B)V",
+      "clearClientRandomAndAssets",
+      "Source-purpose review: Releases the static resources referenced by field_a, field_c, field_b during BachelorFridge shutdown."
+    ],
+    [
+      "mea",
+      "f",
+      "(I)V",
+      "clearCranberryAnimationSprites",
+      "Source-purpose review: Releases the static resources referenced by field_v during BachelorFridge shutdown."
+    ],
+    [
+      "mh",
+      "a",
+      "(I)V",
+      "clearCreaturePoseSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_j, field_l, field_k during BachelorFridge shutdown."
+    ],
+    [
+      "mv",
+      "e",
+      "(B)V",
+      "clearCreatureAttackSharedText",
+      "Source-purpose review: Releases the static resources referenced by field_m during BachelorFridge shutdown."
+    ],
+    [
+      "nga",
+      "a",
+      "(I)V",
+      "clearTextureLineSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_i, field_j, field_g during BachelorFridge shutdown."
+    ],
+    [
+      "nma",
+      "d",
+      "(I)V",
+      "clearRefreshingAnimationSharedReference",
+      "Source-purpose review: Releases the static resources referenced by field_v during BachelorFridge shutdown."
+    ],
+    [
+      "nr",
+      "e",
+      "(I)V",
+      "clearRageAnimationSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_w, field_v, field_y during BachelorFridge shutdown."
+    ],
+    [
+      "nw",
+      "c",
+      "(Z)V",
+      "clearFlySpecialSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_t, field_s, field_p, field_r, field_q during BachelorFridge shutdown."
+    ],
+    [
+      "oda",
+      "b",
+      "(I)V",
+      "clearLobbySettingLabels",
+      "Source-purpose review: Releases the static resources referenced by field_a, field_b during BachelorFridge shutdown."
+    ],
+    [
+      "oja",
+      "a",
+      "(I)V",
+      "clearLocalizationSharedReferences",
+      "Source-purpose review: Releases the static resources referenced by field_e, field_d, field_b, field_g, field_f, field_a during BachelorFridge shutdown."
+    ],
+    [
+      "pp",
+      "c",
+      "(B)V",
+      "clearEventEffectSharedReference",
+      "Source-purpose review: Releases the static resources referenced by field_g during BachelorFridge shutdown."
+    ],
+    [
+      "pt",
+      "a",
+      "(I)V",
+      "clearSoftwareMeshSharedData",
+      "Source-purpose review: Releases the static resources referenced by field_a, field_b during BachelorFridge shutdown."
+    ],
+    [
+      "ql",
+      "c",
+      "(B)V",
+      "clearHailSpecialSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_q, field_p, field_t, field_r during BachelorFridge shutdown."
+    ],
+    [
+      "qq",
+      "a",
+      "(I)V",
+      "clearCreatureChangeEffectSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_l, field_i, field_k during BachelorFridge shutdown."
+    ],
+    [
+      "r",
+      "b",
+      "(I)V",
+      "clearFridgeInstructionSharedImages",
+      "Source-purpose review: Releases the static resources referenced by field_m, field_n, field_l during BachelorFridge shutdown."
+    ],
+    [
+      "rea",
+      "c",
+      "(B)V",
+      "clearBattleEffectParticleSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_g, field_k, field_f during BachelorFridge shutdown."
+    ],
+    [
+      "rg",
+      "a",
+      "(I)V",
+      "clearLeaderboardQueueAndAssets",
+      "Source-purpose review: Releases the static resources referenced by field_f, field_j during BachelorFridge shutdown."
+    ],
+    [
+      "sa",
+      "b",
+      "(I)V",
+      "clearEntryMismatchMessage",
+      "Source-purpose review: Releases the static resources referenced by field_l during BachelorFridge shutdown."
+    ],
+    [
+      "ta",
+      "a",
+      "(I)V",
+      "clearSectorCacheSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_b, field_d during BachelorFridge shutdown."
+    ],
+    [
+      "td",
+      "b",
+      "(Z)V",
+      "clearSpecialOrderSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_l, field_o during BachelorFridge shutdown."
+    ],
+    [
+      "te",
+      "c",
+      "(I)V",
+      "clearBomberTileDropSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_f during BachelorFridge shutdown."
+    ],
+    [
+      "vn",
+      "k",
+      "(I)V",
+      "clearValidatedTextFieldSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_M during BachelorFridge shutdown."
+    ],
+    [
+      "vo",
+      "a",
+      "(B)V",
+      "clearTextureShapeSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_d, field_b, field_c during BachelorFridge shutdown."
+    ],
+    [
+      "vq",
+      "e",
+      "(B)V",
+      "clearSlowAllSharedReference",
+      "Source-purpose review: Releases the static resources referenced by field_v during BachelorFridge shutdown."
+    ],
+    [
+      "wd",
+      "c",
+      "(I)V",
+      "clearWidgetStyleSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_w, field_x, field_v, field_t during BachelorFridge shutdown."
+    ],
+    [
+      "wfa",
+      "c",
+      "(Z)V",
+      "clearFullHealSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_q, field_r during BachelorFridge shutdown."
+    ],
+    [
+      "wj",
+      "c",
+      "(I)V",
+      "clearWidgetSharedAssets",
+      "Source-purpose review: Releases the static resources referenced by field_n, field_l, field_r, field_x, field_i during BachelorFridge shutdown."
+    ],
+    [
+      "kp",
+      "a",
+      "(II)V",
+      "drawDotsFromBottomRight",
+      "Source-purpose review: Draws progress-dependent dots advancing from the lower-right corner."
+    ],
+    [
+      "kp",
+      "b",
+      "(II)V",
+      "drawDotsFromTopLeft",
+      "Source-purpose review: Draws progress-dependent dots advancing from the upper-left corner."
     ]
   ],
   "fields": [
