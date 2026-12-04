@@ -1169,6 +1169,151 @@
       "jc",
       "QuickChatCategoryDefinition",
       "Decodes a category label, nested category IDs, phrase IDs and keyboard shortcuts, and marks identifiers in the global namespace."
+    ],
+    [
+      "bf",
+      "MatchResultCreatureEntry",
+      "Base node for a creature listed in the winning or defeated part of the end-of-match update."
+    ],
+    [
+      "qja",
+      "WinningCreatureEntry",
+      "Retains the reference used to find the winning creature and play its victory pose."
+    ],
+    [
+      "dla",
+      "DefeatedCreatureEntry",
+      "Retains a reference to a creature on a non-winning team for the end-of-match animation."
+    ],
+    [
+      "vg",
+      "MatchResultBattleUpdate",
+      "Records the winning and defeated creatures at match completion and constructs their result animation."
+    ],
+    [
+      "wea",
+      "MatchResultAnimation",
+      "Uses the result entries to play distinct victory and defeat poses for creatures still on the field."
+    ],
+    [
+      "gca",
+      "CreatureStatusVisual",
+      "Base visual linked to a status code, with update and separate drawing hooks for body and overhead effects."
+    ],
+    [
+      "c",
+      "HoveringStatusVisual",
+      "Builds up the hovering animation blend for status 32 and draws its particles around the creature base."
+    ],
+    [
+      "ria",
+      "SleepingStatusVisual",
+      "Emits and draws sprite particles while the creature has the sleeping status."
+    ],
+    [
+      "mv",
+      "CreatureAttackAnimation",
+      "Base visual for a creature attack. Processes event effects, animates the actor and highlights affected board tiles."
+    ],
+    [
+      "ba",
+      "TargetedAttackAnimation",
+      "Animates the attack variant whose acting creature can move to a chosen target location."
+    ],
+    [
+      "rja",
+      "ChargeAttackAnimation",
+      "Starts the charge pose and queues the movement animation for the computed distance along the attack direction."
+    ],
+    [
+      "vla",
+      "TimedAreaAttackAnimation",
+      "Uses a separate 64-tick phase schedule for type 4 attacks and applies the attack area at the configured tick."
+    ],
+    [
+      "ce",
+      "ChargeAttackEvent",
+      "Resolves the distance the acting creature can move in the selected direction and records the charge event."
+    ],
+    [
+      "hba",
+      "TargetedAttackEvent",
+      "Carries a target distance and the flag marking an unavailable destination for the targeted attack variant."
+    ],
+    [
+      "cb",
+      "TimedCreaturePoseAnimation",
+      "Applies a selected actor pose at the first tick and keeps the animation active for its fixed duration."
+    ],
+    [
+      "bn",
+      "GreenTileParticleEffect",
+      "Emits green particles at a board tile when an actor heals or an attack highlights that tile."
+    ],
+    [
+      "jv",
+      "DirectionalCreatureParticleBurst",
+      "Emits green particles at angles selected by the attack direction around the projected creature location."
+    ],
+    [
+      "ut",
+      "DirectionalCreatureParticleSweep",
+      "Initializes a particle line along the attack direction and draws the animated sweep over the creature."
+    ],
+    [
+      "bq",
+      "BoardEdgeTile",
+      "Extends tile metadata with an alternating flag used when drawing border tiles around the board."
+    ],
+    [
+      "cfa",
+      "CircleSectorRasterizer",
+      "Builds a circular-sector fill polygon by sampling arc vertices and sending the center and arc outline to the rasterizer."
+    ],
+    [
+      "gw",
+      "CubicBezierCurve",
+      "Stores four control points, evaluates their cubic interpolation, and supports a wrapped rotation coordinate mode."
+    ],
+    [
+      "dha",
+      "CurvePoint",
+      "Holds the two integer coordinates used to build and sample animation curves."
+    ],
+    [
+      "hca",
+      "BoardMessagePanel",
+      "Measures the message text, builds its clickable frame and draws the text over the battle interface."
+    ],
+    [
+      "pda",
+      "QuickChatPhraseDefinition",
+      "Decodes phrase text segments, response IDs and typed dynamic placeholders."
+    ],
+    [
+      "wk",
+      "QuickChatPhraseArchive",
+      "Caches phrase definitions loaded from the local or global asset archive by phrase ID."
+    ],
+    [
+      "pka",
+      "LinkWidgetRenderer",
+      "Paints centered or aligned underlined link text with per-state colors and an outline around the active link."
+    ],
+    [
+      "jr",
+      "NamedPalettedFontLoader",
+      "Looks up named group and file IDs before loading a paletted font from aligned glyph and metrics archives."
+    ],
+    [
+      "pd",
+      "CreatureTableEntry",
+      "Stores the metadata parsed from CreatureTable.csv and used to construct creature types and unlock collections."
+    ],
+    [
+      "du",
+      "QuickChatParameterType",
+      "Identifies a dynamic phrase parameter and supplies its required number of configuration values."
     ]
   ],
   "methods": [
@@ -16074,6 +16219,657 @@
       "(Llu;Z)V",
       "writeCredentials",
       "Source-purpose review: Writes the login credentials to the packet payload using the subtype’s identifier format."
+    ],
+    [
+      "vg",
+      "a",
+      "(BLbf;)V",
+      "appendMatchResultCreature",
+      "Source-purpose review: Adds the winning or defeated creature entry to the match result update."
+    ],
+    [
+      "wea",
+      "b",
+      "(Z)I",
+      "getAccountAssetsLoadingPercent",
+      "Source-purpose review: Reports the progress of the applet’s title and shared account UI archive loading stages."
+    ],
+    [
+      "c",
+      "e",
+      "(B)V",
+      "spawnHoverParticle",
+      "Source-purpose review: Spawns a particle at a random angle and radius beneath the hovering creature."
+    ],
+    [
+      "c",
+      "a",
+      "(IIZ)I",
+      "multiplyFixedPoint16",
+      "Source-purpose review: Multiplies two signed fixed-point values with 16 fractional bits."
+    ],
+    [
+      "ria",
+      "e",
+      "(B)V",
+      "spawnSleepParticle",
+      "Source-purpose review: Creates an overhead particle at a randomized offset for the sleeping creature."
+    ],
+    [
+      "ad",
+      "e",
+      "(B)F",
+      "getHoverBlend",
+      "Source-purpose review: Finds the hovering visual and returns its current transition factor."
+    ],
+    [
+      "ad",
+      "b",
+      "(Z)V",
+      "restoreCreatureRestingPose",
+      "Source-purpose review: Resets pose state and selects the idle, sleeping, disabled or death pose from the current status and health."
+    ],
+    [
+      "mv",
+      "d",
+      "(B)V",
+      "applyAttackVisualEffects",
+      "Source-purpose review: Applies each consequence of the attack to the visible actor state and queues related messages and particle effects."
+    ],
+    [
+      "mv",
+      "f",
+      "(I)V",
+      "highlightAttackArea",
+      "Source-purpose review: Projects the attack footprint onto the board and creates effects on valid affected tiles."
+    ],
+    [
+      "cb",
+      "d",
+      "(I)V",
+      "finishTimedPose",
+      "Source-purpose review: Marks the timed pose wrapper’s completion hook and preserves the original guard behavior."
+    ],
+    [
+      "cb",
+      "e",
+      "(B)I",
+      "getPoseDurationTicks",
+      "Source-purpose review: Returns the number of ticks for which the single pose remains active."
+    ],
+    [
+      "om",
+      "a",
+      "(IBIZILaga;ILop;)I",
+      "findValidChargeDistance",
+      "Source-purpose review: Scans tiles along the attack direction until the first impassable tile or optional occupied tile limit."
+    ],
+    [
+      "cfa",
+      "a",
+      "(IIFIII)V",
+      "fillCircularSector",
+      "Source-purpose review: Samples a fractional arc into a polygon and fills it using the configured radius and color."
+    ],
+    [
+      "qf",
+      "a",
+      "(ILaga;IZI)V",
+      "initializeMovementAnimation",
+      "Source-purpose review: Sets the actor direction and the move distance before calculating interpolation timing."
+    ],
+    [
+      "qf",
+      "a",
+      "(Laga;ZI)V",
+      "calculateMovementDuration",
+      "Source-purpose review: Derives the movement duration from actor status, speed and distance with optional final-step time."
+    ],
+    [
+      "qf",
+      "c",
+      "(Z)V",
+      "finishMovementAnimation",
+      "Source-purpose review: Restores resting pose, clears actor offsets, releases the movement sound and applies the final tile position."
+    ],
+    [
+      "ba",
+      "a",
+      "(IIIIIIIIIIIIIIBI)V",
+      "drawGouraudRgbTriangle",
+      "Source-purpose review: Orders the vertex data by vertical coordinate and calls the RGB-interpolated triangle rasterizer."
+    ],
+    [
+      "qja",
+      "b",
+      "(ILlu;)V",
+      "appendRandomSeedFileBytes",
+      "Source-purpose review: Reads 24 bytes from the cached seed file and appends them to the outgoing packet, with the original error fallback."
+    ],
+    [
+      "dla",
+      "a",
+      "(I[II[BI)V",
+      "groupMeshFacesByRenderPriority",
+      "Source-purpose review: Walks the populated depth buckets and puts visible face indices into their priority queues."
+    ],
+    [
+      "bf",
+      "a",
+      "(Lop;I)V",
+      "applyMatchResultEntry",
+      "Source-purpose review: Applies the entry’s battle-state callback. The winning and defeated entries currently preserve the model while the animation consumes their creature references."
+    ],
+    [
+      "dla",
+      "a",
+      "(Lop;I)V",
+      "applyMatchResultEntry",
+      "Source-purpose review: Applies the entry’s battle-state callback. The winning and defeated entries currently preserve the model while the animation consumes their creature references."
+    ],
+    [
+      "qja",
+      "a",
+      "(Lop;I)V",
+      "applyMatchResultEntry",
+      "Source-purpose review: Applies the entry’s battle-state callback. The winning and defeated entries currently preserve the model while the animation consumes their creature references."
+    ],
+    [
+      "bf",
+      "a",
+      "(ILlu;)V",
+      "writeMatchResultCreature",
+      "Source-purpose review: Writes the creature reference to the match-result update after its entry-type tag."
+    ],
+    [
+      "dla",
+      "a",
+      "(ILlu;)V",
+      "writeMatchResultCreature",
+      "Source-purpose review: Writes the creature reference to the match-result update after its entry-type tag."
+    ],
+    [
+      "qja",
+      "a",
+      "(ILlu;)V",
+      "writeMatchResultCreature",
+      "Source-purpose review: Writes the creature reference to the match-result update after its entry-type tag."
+    ],
+    [
+      "gca",
+      "a",
+      "(ZZ)Z",
+      "advanceStatusVisual",
+      "Source-purpose review: Advances particles and transitions for the creature’s status and reports whether visual state remains."
+    ],
+    [
+      "c",
+      "a",
+      "(ZZ)Z",
+      "advanceStatusVisual",
+      "Source-purpose review: Advances particles and transitions for the creature’s status and reports whether visual state remains."
+    ],
+    [
+      "ria",
+      "a",
+      "(ZZ)Z",
+      "advanceStatusVisual",
+      "Source-purpose review: Advances particles and transitions for the creature’s status and reports whether visual state remains."
+    ],
+    [
+      "gca",
+      "a",
+      "(IIB)V",
+      "drawStatusGroundLayer",
+      "Source-purpose review: Draws status particles around the base of the creature at its projected position during the board ground pass."
+    ],
+    [
+      "c",
+      "a",
+      "(IIB)V",
+      "drawStatusGroundLayer",
+      "Source-purpose review: Draws status particles around the base of the creature at its projected position during the board ground pass."
+    ],
+    [
+      "gca",
+      "a",
+      "(IBI)V",
+      "drawStatusOverheadLayer",
+      "Source-purpose review: Draws status sprite particles above the creature during the board actor pass."
+    ],
+    [
+      "ria",
+      "a",
+      "(IBI)V",
+      "drawStatusOverheadLayer",
+      "Source-purpose review: Draws status sprite particles above the creature during the board actor pass."
+    ],
+    [
+      "mv",
+      "d",
+      "(I)V",
+      "finishAttackAnimation",
+      "Source-purpose review: Runs the animation subclass completion hook after its attack countdown. The base variant restores the actor’s resting pose."
+    ],
+    [
+      "ba",
+      "d",
+      "(I)V",
+      "finishAttackAnimation",
+      "Source-purpose review: Runs the animation subclass completion hook after its attack countdown. The base variant restores the actor’s resting pose."
+    ],
+    [
+      "rja",
+      "d",
+      "(I)V",
+      "finishAttackAnimation",
+      "Source-purpose review: Runs the animation subclass completion hook after its attack countdown. The base variant restores the actor’s resting pose."
+    ],
+    [
+      "mv",
+      "e",
+      "(I)V",
+      "restoreTargetRestingPoses",
+      "Source-purpose review: Restores the neutral actor pose for affected targets once their animated hit sequence allows it."
+    ],
+    [
+      "vla",
+      "e",
+      "(I)V",
+      "restoreTargetRestingPoses",
+      "Source-purpose review: Restores the neutral actor pose for affected targets once their animated hit sequence allows it."
+    ],
+    [
+      "sfa",
+      "a",
+      "(ILlu;)V",
+      "writeOrderPayload",
+      "Source-purpose review: Serializes order-specific movement, attack, or special ability fields after the common order information."
+    ],
+    [
+      "gm",
+      "a",
+      "(ILlu;)V",
+      "writeOrderPayload",
+      "Source-purpose review: Serializes order-specific movement, attack, or special ability fields after the common order information."
+    ],
+    [
+      "hia",
+      "a",
+      "(ILlu;)V",
+      "writeOrderPayload",
+      "Source-purpose review: Serializes order-specific movement, attack, or special ability fields after the common order information."
+    ],
+    [
+      "td",
+      "a",
+      "(ILlu;)V",
+      "writeOrderPayload",
+      "Source-purpose review: Serializes order-specific movement, attack, or special ability fields after the common order information."
+    ],
+    [
+      "hia",
+      "a",
+      "(I[B)V",
+      "decodeSpriteSheetBuffers",
+      "Source-purpose review: Unpacks frame dimensions, palette indices and optional alpha into the shared sprite decode buffers."
+    ],
+    [
+      "g",
+      "a",
+      "(IIILvr;)Z",
+      "decodeArchivedSpriteSheet",
+      "Source-purpose review: Loads the addressed archive file and decodes its sprite sheet when present."
+    ],
+    [
+      "hca",
+      "b",
+      "(I)[Lee;",
+      "buildDecodedIndexedSprites",
+      "Source-purpose review: Constructs indexed sprites with shared palette and per-frame bounds from the decode buffers."
+    ],
+    [
+      "mfa",
+      "a",
+      "(I)[Lkv;",
+      "buildDecodedRgbOrArgbSprites",
+      "Source-purpose review: Expands the palette indices into RGB or ARGB sprites according to each frame’s alpha flag."
+    ],
+    [
+      "vma",
+      "c",
+      "(I)[Lkv;",
+      "buildDecodedRgbSprites",
+      "Source-purpose review: Constructs RGB sprites for all decoded frames using the palette colors."
+    ],
+    [
+      "nja",
+      "a",
+      "(Z)Lkv;",
+      "buildFirstDecodedColorSprite",
+      "Source-purpose review: Builds the first decoded frame as an RGB or ARGB sprite and releases the temporary decode buffers."
+    ],
+    [
+      "uka",
+      "a",
+      "(IILvr;I)[Lkv;",
+      "loadColorSpriteGroup",
+      "Source-purpose review: Decodes the sprite sheet addressed by group and file IDs and preserves each frame’s alpha representation."
+    ],
+    [
+      "bna",
+      "a",
+      "(ILvr;II)[Lkv;",
+      "loadRgbSpriteGroup",
+      "Source-purpose review: Decodes the addressed sprite sheet and returns its RGB frames."
+    ],
+    [
+      "jha",
+      "a",
+      "(Lvr;BII)Lkv;",
+      "loadFirstRgbSprite",
+      "Source-purpose review: Decodes a sprite sheet and constructs its first RGB frame."
+    ],
+    [
+      "bn",
+      "a",
+      "(Lvr;BII)Lkv;",
+      "loadFirstColorSprite",
+      "Source-purpose review: Decodes a sprite sheet and constructs its first frame, preserving alpha when present."
+    ],
+    [
+      "pi",
+      "a",
+      "(Lvr;ILjava/lang/String;Ljava/lang/String;)[Lkv;",
+      "loadColorSpriteFramesByName",
+      "Source-purpose review: Resolves named archive IDs and loads the corresponding frames with per-frame alpha support."
+    ],
+    [
+      "gw",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Lvr;I)[Lkv;",
+      "loadRgbSpriteFramesByName",
+      "Source-purpose review: Resolves the named group and file and loads the corresponding decoded RGB sprite frames."
+    ],
+    [
+      "hca",
+      "a",
+      "(Ljava/lang/String;Lvr;ILjava/lang/String;)Lkv;",
+      "loadFirstRgbSpriteByName",
+      "Source-purpose review: Resolves the named archive file and returns the first RGB sprite from the sheet."
+    ],
+    [
+      "wfa",
+      "a",
+      "(Ljava/lang/String;Lvr;Ljava/lang/String;B)Lkv;",
+      "loadFirstColorSpriteByName",
+      "Source-purpose review: Resolves the named archive file and returns the first color sprite with optional alpha."
+    ],
+    [
+      "bla",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/String;Lvr;)[Lee;",
+      "loadIndexedSpriteFramesByName",
+      "Source-purpose review: Looks up named archive IDs and loads the indexed sprite sheet."
+    ],
+    [
+      "ch",
+      "a",
+      "(Lvr;ILjava/lang/String;Ljava/lang/String;)Lee;",
+      "loadFirstIndexedSpriteByName",
+      "Source-purpose review: Looks up named archive IDs and loads the first indexed sprite."
+    ],
+    [
+      "hea",
+      "a",
+      "(Lee;[IB)Lee;",
+      "copyIndexedSpriteWithPalette",
+      "Source-purpose review: Copies the indexed sprite geometry and indices while assigning the supplied palette."
+    ],
+    [
+      "fh",
+      "a",
+      "(Ljava/lang/String;Lvr;Ljava/lang/String;I)[Lkv;",
+      "loadNineSliceSpritesByName",
+      "Source-purpose review: Loads frame tiles and fills the relevant edge dimensions from their source sprites."
+    ],
+    [
+      "tj",
+      "a",
+      "([Lkv;B)[Lkv;",
+      "resetSpriteOffsetsAndCanvasSizes",
+      "Source-purpose review: Clears each frame’s left and top offsets and uses its stored width and height as the full canvas."
+    ],
+    [
+      "fd",
+      "a",
+      "(BIILvr;Lvr;)Lpia;",
+      "loadPalettedFontById",
+      "Source-purpose review: Decodes indexed glyphs then reads font metrics at matching archive IDs for the paletted font."
+    ],
+    [
+      "jr",
+      "a",
+      "(Ljava/lang/String;BLvr;Ljava/lang/String;Lvr;)Lpia;",
+      "loadNamedPalettedBitmapFont",
+      "Source-purpose review: Resolves the named glyph group and file then loads the paletted glyph and metric data."
+    ],
+    [
+      "ev",
+      "a",
+      "(IILvr;Lvr;I)Lsba;",
+      "loadAntialiasedBitmapFontById",
+      "Source-purpose review: Decodes glyph sprite geometry and reads the metrics file to construct its bitmap font variant."
+    ],
+    [
+      "rc",
+      "a",
+      "(Lvr;BLvr;Ljava/lang/String;Ljava/lang/String;)Lsba;",
+      "loadNamedAntialiasedBitmapFont",
+      "Source-purpose review: Resolves the supplied font names and loads the requested font variant from the paired archives."
+    ],
+    [
+      "jc",
+      "a",
+      "(Lvr;IZLvr;I)Lfea;",
+      "loadCoverageBitmapFontById",
+      "Source-purpose review: Decodes glyph sprites from one archive and builds a coverage font using the corresponding metric bytes."
+    ],
+    [
+      "kea",
+      "a",
+      "(B[B)Lfea;",
+      "buildCoverageFontFromDecodedGlyphs",
+      "Source-purpose review: Constructs a coverage bitmap font from font metrics and the shared decoded glyph buffers."
+    ],
+    [
+      "wa",
+      "a",
+      "(I[B)Lsba;",
+      "buildAntialiasedFontFromDecodedGlyphs",
+      "Source-purpose review: Creates the antialiased bitmap font from separate font metrics and the decoded glyph geometry and palette."
+    ],
+    [
+      "qm",
+      "a",
+      "([Lee;[BI)Lfea;",
+      "buildCoverageFontFromIndexedGlyphs",
+      "Source-purpose review: Builds the coverage bitmap font directly from the 256 indexed glyph sprites and metric bytes."
+    ],
+    [
+      "hla",
+      "a",
+      "(I[Lee;[B)Lsba;",
+      "buildAntialiasedFontFromIndexedGlyphs",
+      "Source-purpose review: Builds the antialiased bitmap font directly from the 256 indexed glyph sprites and its palette and metrics."
+    ],
+    [
+      "ll",
+      "a",
+      "([BI[Lee;)Lfea;",
+      "buildOutlinedCoverageFont",
+      "Source-purpose review: Adds an outline around the indexed glyph mask pixels and adjusts bounds of the coverage font."
+    ],
+    [
+      "hl",
+      "a",
+      "(IB[Lee;I[B)Lpia;",
+      "buildOutlinedPalettedFont",
+      "Source-purpose review: Adds border pixels and constructs a paletted font with expanded glyph bounds."
+    ],
+    [
+      "qca",
+      "a",
+      "([BIZ[Lee;II)Lpia;",
+      "buildRoundedOutlinePalettedFont",
+      "Source-purpose review: Draws a rounded outline for each glyph and builds a font with the resulting palette and pixel arrays."
+    ],
+    [
+      "gw",
+      "a",
+      "(DI)Ldha;",
+      "sampleCurvePoint",
+      "Source-purpose review: Evaluates the cubic polynomial for both coordinates and applies the optional wrapped rotation transform."
+    ],
+    [
+      "hca",
+      "a",
+      "(B)V",
+      "drawBoardMessagePanel",
+      "Source-purpose review: Draws the message panel frame and its text at the configured position."
+    ],
+    [
+      "hca",
+      "a",
+      "(I)V",
+      "updateBoardMessageInput",
+      "Source-purpose review: Updates the panel input node and forwards a click as the message-dismiss action."
+    ],
+    [
+      "pda",
+      "a",
+      "(Llu;II)V",
+      "decodePhraseField",
+      "Source-purpose review: Decodes one tagged phrase field, including split text, responses, or dynamic parameter definitions."
+    ],
+    [
+      "pda",
+      "a",
+      "(Llu;B)V",
+      "decodeQuickChatPhrase",
+      "Source-purpose review: Reads nonzero phrase tags and delegates their payload decoding."
+    ],
+    [
+      "pda",
+      "b",
+      "(Z)V",
+      "markGlobalResponseIds",
+      "Source-purpose review: Sets the high bit on each linked response phrase ID for the global archive namespace."
+    ],
+    [
+      "pda",
+      "d",
+      "(B)Ljava/lang/String;",
+      "getPhrasePreviewText",
+      "Source-purpose review: Joins the phrase template pieces with ellipses in place of dynamic values."
+    ],
+    [
+      "wk",
+      "a",
+      "(II)Lpda;",
+      "getQuickChatPhrase",
+      "Source-purpose review: Obtains the phrase definition from its cache or the correct local or global archive."
+    ],
+    [
+      "en",
+      "a",
+      "(ILjava/lang/CharSequence;I)I",
+      "parseSignedIntInRadix",
+      "Source-purpose review: Parses an integer using the caller-supplied radix and the sign-aware parser."
+    ],
+    [
+      "pd",
+      "a",
+      "(BLjava/lang/CharSequence;)I",
+      "parseDecimalInt",
+      "Source-purpose review: Parses signed input using radix 10."
+    ],
+    [
+      "vn",
+      "a",
+      "(BLjava/lang/CharSequence;)Z",
+      "canParseDecimalInt",
+      "Source-purpose review: Checks whether the given text can be read as a signed base-ten integer."
+    ],
+    [
+      "fda",
+      "a",
+      "(ICLjava/lang/String;)[Ljava/lang/String;",
+      "splitOnCharacter",
+      "Source-purpose review: Splits the text at each occurrence of a supplied character and retains empty parts."
+    ],
+    [
+      "qm",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+      "replaceAllLiteral",
+      "Source-purpose review: Replaces each literal substring occurrence and rejects an empty search key."
+    ],
+    [
+      "qla",
+      "a",
+      "(BLlu;)Z",
+      "readBooleanByte",
+      "Source-purpose review: Reads a byte and reports whether the encoded boolean is nonzero."
+    ],
+    [
+      "hd",
+      "a",
+      "([BLpf;BI)[B",
+      "readPackedByteArray",
+      "Source-purpose review: Decodes the packed array length, base and per-element bit width, reusing an existing array when sized correctly."
+    ],
+    [
+      "as",
+      "a",
+      "([SILpf;I)[S",
+      "readPackedShortArray",
+      "Source-purpose review: Decodes the packed array of shorts with the encoded base and bit width."
+    ],
+    [
+      "oo",
+      "a",
+      "(IB[BI)Lhs;",
+      "decodeCreatureAnimationSequence",
+      "Source-purpose review: Reads the sequence duration and every part transform for each keyframe from the encoded bytes."
+    ],
+    [
+      "afa",
+      "a",
+      "(Llu;I)Lfe;",
+      "decodeTextureEllipse",
+      "Source-purpose review: Reads the ellipse geometry and colors used by the texture rasterizer."
+    ],
+    [
+      "pka",
+      "a",
+      "(Llu;Z)Lnga;",
+      "decodeTextureLine",
+      "Source-purpose review: Reads the line endpoints and stroke data used by the texture rasterizer."
+    ],
+    [
+      "ig",
+      "a",
+      "(ILlu;)Lvb;",
+      "decodeTextureRectangle",
+      "Source-purpose review: Reads the rectangle geometry, two colors and outline width used by the texture rasterizer."
+    ],
+    [
+      "ch",
+      "a",
+      "(ZLlu;)Lrj;",
+      "decodeTextureCubicCurve",
+      "Source-purpose review: Reads the four control points and stroke data used by the texture rasterizer."
     ]
   ],
   "fields": [
