@@ -2349,6 +2349,131 @@
       "vj",
       "ReportRulesAndMenuArtworkState",
       "Stores the Report rules explanation and shared interface sprite resources."
+    ],
+    [
+      "kda",
+      "RetryMessageAndSearchFilterState",
+      "Holds the retry message and the current text filter used by the search check."
+    ],
+    [
+      "lt",
+      "ClanLabelAndArtworkState",
+      "Holds the localized RuneScape clan label and the associated shared sprite reference."
+    ],
+    [
+      "nha",
+      "MenuAndFriendRemovalState",
+      "Holds the menu label and the message shown when a friend removal request cannot proceed."
+    ],
+    [
+      "nl",
+      "PrivateMessagePreviewExplanation",
+      "Holds the explanation of the sender and recipient line widths in a private message preview."
+    ],
+    [
+      "oda",
+      "LobbyRatingAndInvitePrompts",
+      "Holds the average rating label and the suggestion to invite players or change lobby settings."
+    ],
+    [
+      "oia",
+      "GameFullNoticeState",
+      "Holds the Game full message used by the lobby capacity warning."
+    ],
+    [
+      "or",
+      "LobbyMessageActionState",
+      "Holds the label for opening the lobby message action from the chat menu."
+    ],
+    [
+      "paa",
+      "MatchStatisticsAccumulator",
+      "Accumulates each player’s match statistics in indexed arrays and creates the result record for a player."
+    ],
+    [
+      "pja",
+      "BattleVictoryWarningAndAssets",
+      "Holds the countdown warning for a team about to win the battle and shared battle artwork references."
+    ],
+    [
+      "qea",
+      "DamageAmountLabelState",
+      "Holds the damage amount template inserted into the move summary."
+    ],
+    [
+      "qi",
+      "CreatureReferenceAndRemovalState",
+      "Reads packed creature references and holds the creature removal confirmation message."
+    ],
+    [
+      "rh",
+      "CreatureReadyMessageState",
+      "Holds the ready announcement formatted with the creature name during battle setup."
+    ],
+    [
+      "rm",
+      "ConfirmEmailLabelState",
+      "Holds the confirmation email label in the account form."
+    ],
+    [
+      "rt",
+      "DuplicateFriendMessageState",
+      "Holds the notice returned when the requested player is already on the friend list."
+    ],
+    [
+      "rw",
+      "LoginLabelAndSoundState",
+      "Holds the login label used in the login form and a shared audio reference."
+    ],
+    [
+      "si",
+      "RatedGameAndNextLabels",
+      "Holds the rated game activation and Next labels used by the game and UI."
+    ],
+    [
+      "sv",
+      "ReportAbuseLabelAndAssets",
+      "Holds the Report abuse label and adjacent shared resources."
+    ],
+    [
+      "tw",
+      "RatedGameAndSuddenDeathLabels",
+      "Holds the labels displayed for rated lobby games and the sudden death battle state."
+    ],
+    [
+      "ua",
+      "EmailLoginLabelState",
+      "Holds the label for the login email in the account form."
+    ],
+    [
+      "uf",
+      "UnratedGameLabelState",
+      "Holds the fallback game label for unrated lobby games."
+    ],
+    [
+      "um",
+      "PasswordEmailWarningState",
+      "Holds the warning emitted when a proposed password contains the user email address."
+    ],
+    [
+      "vc",
+      "GameStartedAndIgnoreListState",
+      "Holds notices for a game already in progress and an absent ignore-list entry."
+    ],
+    [
+      "we",
+      "PitHazardTutorialState",
+      "Holds the warning that falling into a pit immediately defeats the creature."
+    ],
+    [
+      "wja",
+      "EquipmentRequirementAndFriendIndexState",
+      "Holds the warning requiring a move and an attack action, plus the shared friend-list index."
+    ],
+    [
+      "wm",
+      "DeclinedJoinRequestState",
+      "Holds the notice shown when a player’s request to join a game is declined."
     ]
   ],
   "methods": [
@@ -21587,6 +21712,468 @@
       "(I)V",
       "handleCommonPacketFive",
       "Source-purpose review: Handles the queued common packet 5 replies, validating the data checksum or matching the acknowledgment to its request ID."
+    ],
+    [
+      "nha",
+      "a",
+      "(ILbga;B)V",
+      "writeQueuedPayloadRequest",
+      "Source-purpose review: Writes the queued payload request subtype and optional byte array, then backfills the packet length."
+    ],
+    [
+      "oda",
+      "a",
+      "(ILlu;)Lpp;",
+      "decodeStopFloodEffect",
+      "Source-purpose review: Constructs the stop-flood effect whose packet has no additional fields."
+    ],
+    [
+      "oda",
+      "a",
+      "(I)V",
+      "clearSharedKeyboardListener",
+      "Source-purpose review: Acquires the keyboard listener monitor and clears the shared instance."
+    ],
+    [
+      "paa",
+      "a",
+      "(BI)Ltk;",
+      "createPlayerMatchStats",
+      "Source-purpose review: Builds a player statistics result using the score for the active battle mode."
+    ],
+    [
+      "paa",
+      "a",
+      "(I)Z",
+      "scheduleSessionReconnect",
+      "Source-purpose review: Sets the retry flag and deadline and reports whether the session is in state 11."
+    ],
+    [
+      "qea",
+      "a",
+      "(IIIBI)V",
+      "blendPixelWithinRaster",
+      "Source-purpose review: Checks the pixel bounds and blends the color against the supplied raster pixel."
+    ],
+    [
+      "qea",
+      "a",
+      "(Z)I",
+      "packChatFilterSettings",
+      "Source-purpose review: Packs the three chat filter values into their two-bit fields."
+    ],
+    [
+      "qi",
+      "a",
+      "(Llu;B)Lnq;",
+      "readPackedCreatureReference",
+      "Source-purpose review: Decodes a creature team and slot from one byte, with 255 representing a null reference."
+    ],
+    [
+      "qi",
+      "b",
+      "(I)V",
+      "clearSharedMouseListener",
+      "Source-purpose review: Acquires the mouse listener monitor and clears the shared instance."
+    ],
+    [
+      "rh",
+      "a",
+      "(IIZI)V",
+      "updateBottomChatPanel",
+      "Source-purpose review: Advances the shared transition and adjusts the panel when the canvas size changes."
+    ],
+    [
+      "rt",
+      "a",
+      "(Ljava/awt/Canvas;BLht;)V",
+      "initializeCanvasAudioOutput",
+      "Source-purpose review: Creates the audio state and attaches the output to the canvas at 22,050 Hz."
+    ],
+    [
+      "tw",
+      "a",
+      "(ILjfa;I)V",
+      "sendFridgeCreatureMove",
+      "Source-purpose review: Writes the destination slot and creature information after the local fridge placement is accepted."
+    ],
+    [
+      "ua",
+      "a",
+      "(BIILlda;)V",
+      "configureMenuFrame",
+      "Source-purpose review: Stores the menu frame style and the shared dimensions supplied by the menu setup."
+    ],
+    [
+      "vc",
+      "a",
+      "(III)I",
+      "readCatalogIntegerOrMissing",
+      "Source-purpose review: Parses the numbered catalog cell and returns the missing marker if the text is invalid."
+    ],
+    [
+      "aw",
+      "g",
+      "(B)V",
+      "queueSauceOfFlameImpactAnimations",
+      "Source-purpose review: Queues the impact and tile animations for each affected creature when the source creature is active."
+    ],
+    [
+      "bk",
+      "b",
+      "(Z)V",
+      "applySpiltMilkEffects",
+      "Source-purpose review: Applies each Spilt Milk effect and selects the corresponding target pose."
+    ],
+    [
+      "bla",
+      "a",
+      "(I[Lkv;BI)V",
+      "configureMembershipChoiceFrames",
+      "Source-purpose review: Creates the choice frame from the supplied sprites and installs the shared interface measurements."
+    ],
+    [
+      "bla",
+      "c",
+      "(B)V",
+      "initializeReportReasonLabels",
+      "Source-purpose review: Fills the indexed report reason captions used by the report abuse controls."
+    ],
+    [
+      "bp",
+      "f",
+      "(I)V",
+      "applyAttackUpAllEffects",
+      "Source-purpose review: Applies the team attack boosts and queues an animation at each affected creature."
+    ],
+    [
+      "bp",
+      "d",
+      "(I)V",
+      "refreshDialogAndFridgeProgress",
+      "Source-purpose review: Refreshes the active dialog layers and the panel tracking the fridge view’s progress."
+    ],
+    [
+      "ch",
+      "a",
+      "(BI)I",
+      "lookupCatalogColumnFourteenIndex",
+      "Source-purpose review: Resolves the normalized value in catalog column fourteen through its hashed index."
+    ],
+    [
+      "ch",
+      "b",
+      "(I)Z",
+      "getAccountCreationCheckboxValue",
+      "Source-purpose review: Returns the account form flag read when the login screen updates the shared checkbox."
+    ],
+    [
+      "eia",
+      "a",
+      "(IIBIIIII)V",
+      "fillClippedBorderedEllipse",
+      "Source-purpose review: Rasterizes the interior and border of an ellipse while clipping its scanlines to the destination bounds."
+    ],
+    [
+      "fha",
+      "d",
+      "(I)I",
+      "getTileEffectLayer",
+      "Source-purpose review: Returns the layer value used by the parent animation when drawing the tile effect."
+    ],
+    [
+      "fha",
+      "a",
+      "(IIIIIIII)V",
+      "fillClippedBorderedRectangle",
+      "Source-purpose review: Clips the outer and inner rectangle bounds and draws their spans in the destination raster."
+    ],
+    [
+      "fu",
+      "e",
+      "(B)V",
+      "checkCameraPanCompletionGuard",
+      "Source-purpose review: Retains the argument guard invoked at the end of the camera pan."
+    ],
+    [
+      "fu",
+      "a",
+      "(Lvr;Z)V",
+      "loadCreaturePartAndUiSprites",
+      "Source-purpose review: Loads the creature part sprite banks, their transformed counterparts and the shared interface sprites."
+    ],
+    [
+      "gla",
+      "a",
+      "(Llu;B)Lcj;",
+      "decodeMatchResultBattleUpdate",
+      "Source-purpose review: Constructs the match result update from the supplied packet buffer."
+    ],
+    [
+      "gla",
+      "a",
+      "(III[Lkv;)V",
+      "configureSpriteMenuFrame",
+      "Source-purpose review: Builds the menu frame style from its sprite set and installs the supplied sizing values."
+    ],
+    [
+      "gp",
+      "e",
+      "(I)V",
+      "applyDreamsEffects",
+      "Source-purpose review: Applies Dreams effects and schedules the status presentation on each affected target."
+    ],
+    [
+      "gp",
+      "b",
+      "(ILjava/lang/String;)V",
+      "drawPointerTooltip",
+      "Source-purpose review: Measures the wrapped tooltip, constrains its position relative to the pointer and draws its background and text."
+    ],
+    [
+      "hj",
+      "a",
+      "(BLlu;)Lcj;",
+      "decodeBoardChangeBatch",
+      "Source-purpose review: Constructs the board change batch from the input packet."
+    ],
+    [
+      "ih",
+      "a",
+      "(Llu;I)Lcj;",
+      "decodeMoveEvent",
+      "Source-purpose review: Constructs the move event from the input packet."
+    ],
+    [
+      "ih",
+      "e",
+      "(I)V",
+      "beginSessionRecovery",
+      "Source-purpose review: Moves the client into the recovery state and marks the pending reconnect action."
+    ],
+    [
+      "it",
+      "a",
+      "(II)V",
+      "sortAndLimitRankingRows",
+      "Source-purpose review: Sorts the ranking row indexes by the active metrics and caps the result at the requested row count."
+    ],
+    [
+      "jga",
+      "c",
+      "(Z)V",
+      "drawPizzaPartyTileHighlights",
+      "Source-purpose review: Draws a tile highlight for each Pizza Party target and marks the selected target."
+    ],
+    [
+      "jp",
+      "a",
+      "(IIBI)Z",
+      "isValidCalendarDate",
+      "Source-purpose review: Checks the zero-based month and requires the day to fall within the selected month of the given year."
+    ],
+    [
+      "jp",
+      "a",
+      "(III)V",
+      "initializeTextureSamplingDimensions",
+      "Source-purpose review: Updates the dimensions, index masks and fixed-point coordinate tables used by the procedural texture sampler."
+    ],
+    [
+      "ki",
+      "g",
+      "(I)V",
+      "closeQuickChatMenu",
+      "Source-purpose review: Closes the quick chat menu and resets the composer state when it is open."
+    ],
+    [
+      "kl",
+      "a",
+      "(II)V",
+      "writeNumberedGameServiceRequest",
+      "Source-purpose review: Writes the service packet ID and payload byte, with the original optional trailing byte."
+    ],
+    [
+      "kl",
+      "a",
+      "(BLkv;)V",
+      "setOptionalLoginArtwork",
+      "Source-purpose review: Stores the optional sprite supplied to the login interface."
+    ],
+    [
+      "lma",
+      "d",
+      "(I)V",
+      "applyClamsEffects",
+      "Source-purpose review: Applies the queued Clams effects and changes the affected creatures to the reaction pose."
+    ],
+    [
+      "nma",
+      "e",
+      "(I)Z",
+      "scheduleDefaultReconnect",
+      "Source-purpose review: Invokes session reconnect scheduling with the standard fifteen-second timeout."
+    ],
+    [
+      "nma",
+      "e",
+      "(B)V",
+      "applyRefreshingEffects",
+      "Source-purpose review: Applies the Refreshing effects and displays the feedback caption at each affected target."
+    ],
+    [
+      "nna",
+      "a",
+      "(Llda;Llda;IIIB)V",
+      "configureOverlayFrames",
+      "Source-purpose review: Sets both overlay frame styles and the associated shared layout measurements."
+    ],
+    [
+      "nna",
+      "e",
+      "(B)V",
+      "queueShieldTargetAnimations",
+      "Source-purpose review: Queues the target and tile effects for each creature affected by Shield."
+    ],
+    [
+      "nr",
+      "a",
+      "(ILcfa;B)V",
+      "writeQueuedResultSubmission",
+      "Source-purpose review: Writes the request subtype and result fields and appends the checksum to the queued result submission."
+    ],
+    [
+      "nr",
+      "f",
+      "(I)V",
+      "applyRageEffects",
+      "Source-purpose review: Queues the opening rage animation and applies each effect to the eligible targets."
+    ],
+    [
+      "nt",
+      "d",
+      "(I)V",
+      "applySuperSpeedAllEffects",
+      "Source-purpose review: Applies the team speed effects and queues a status icon and caption on each affected target."
+    ],
+    [
+      "oha",
+      "a",
+      "([Ljava/lang/String;IILjava/lang/String;)V",
+      "applyAccountDetailsValidationReply",
+      "Source-purpose review: Updates the active account panel, validation result and name suggestions from the account details reply."
+    ],
+    [
+      "ok",
+      "a",
+      "(Ljava/lang/CharSequence;CB)Z",
+      "canAppendDisplayNameCharacter",
+      "Source-purpose review: Checks the allowed character set, length limit and separator placement before appending to a display name."
+    ],
+    [
+      "ok",
+      "a",
+      "(BIII)V",
+      "layoutPanelContentAndFooter",
+      "Source-purpose review: Sizes the panel body and places the two footer widgets on opposite sides."
+    ],
+    [
+      "ok",
+      "a",
+      "(IIIIIIII)V",
+      "setPanelBoundsAndLayout",
+      "Source-purpose review: Stores the panel position and extent before recalculating the internal layout."
+    ],
+    [
+      "pw",
+      "a",
+      "(ZIIIIIII)V",
+      "fillInBoundsBorderedEllipse",
+      "Source-purpose review: Draws the ellipse and its inner fill for the path whose bounds lie within the raster."
+    ],
+    [
+      "pw",
+      "e",
+      "(I)V",
+      "applySnowEffects",
+      "Source-purpose review: Applies each Snow effect when the source creature can act."
+    ],
+    [
+      "rfa",
+      "a",
+      "(ILlu;)Lcj;",
+      "decodeEffectBatch",
+      "Source-purpose review: Constructs the queued batch of battle effects from its packet payload."
+    ],
+    [
+      "tma",
+      "a",
+      "(Llu;B)Lcj;",
+      "decodeBattleUpdateByType",
+      "Source-purpose review: Reads the update tag and delegates to the corresponding battle update decoder."
+    ],
+    [
+      "tma",
+      "d",
+      "(I)V",
+      "applySplitEffects",
+      "Source-purpose review: Allocates the split creature presentation and applies its queued battle effects."
+    ],
+    [
+      "uc",
+      "d",
+      "(I)V",
+      "pushRasterState",
+      "Source-purpose review: Captures the active raster, bounds, and dimensions on the stack, reusing a previously released state when available."
+    ],
+    [
+      "ug",
+      "c",
+      "(I)I",
+      "getBacteriumSlideProgressPercent",
+      "Source-purpose review: Expresses the absolute horizontal slide as a percentage of the full two-tile span."
+    ],
+    [
+      "ug",
+      "d",
+      "(I)I",
+      "getInterpolatedBacteriumX",
+      "Source-purpose review: Returns the current horizontal position by adding the interpolated distance to the starting position."
+    ],
+    [
+      "uga",
+      "e",
+      "(B)V",
+      "applyFullHealEffects",
+      "Source-purpose review: Applies the pending healing effects and queues the corresponding visible reaction."
+    ],
+    [
+      "vh",
+      "e",
+      "(I)V",
+      "applyBagpipeEffects",
+      "Source-purpose review: Queues a Bagpipe animation on its source and applies the associated effects to the selected targets."
+    ],
+    [
+      "vq",
+      "a",
+      "(BLjava/lang/CharSequence;)Z",
+      "isValidDisplayName",
+      "Source-purpose review: Returns the display name validation result used by the text field."
+    ],
+    [
+      "vu",
+      "a",
+      "(BC)Z",
+      "isAllowedDisplayNameCharacter",
+      "Source-purpose review: Admits supported letters, digits and separators while rejecting ISO control characters."
+    ],
+    [
+      "vu",
+      "d",
+      "(B)V",
+      "restoreBacteriumSpritePosition",
+      "Source-purpose review: Recalculates the bacterium sprite position when the bubble animation ends."
     ]
   ],
   "fields": [
