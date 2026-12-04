@@ -1434,6 +1434,71 @@
       "an",
       "AnimatedMenuBackdrop",
       "Renders the rotating 3D backdrop and its projected sprite decorations behind the menu screen."
+    ],
+    [
+      "qc",
+      "WeightedCacheEntry",
+      "Defines the value and reference type interface for cache entries and stores their capacity weight."
+    ],
+    [
+      "oq",
+      "StrongCacheEntry",
+      "Stores the value in an ordinary object field and identifies the entry as a strong reference."
+    ],
+    [
+      "lo",
+      "WeightedObjectCache",
+      "Maintains weighted entries in both a lookup table and a recency list, evicting entries when capacity is exhausted."
+    ],
+    [
+      "or",
+      "RotationQuaternion",
+      "Stores a quaternion, composes it with another rotation and exports a fixed-point matrix."
+    ],
+    [
+      "hd",
+      "OutgoingPlayerInputQueue",
+      "Groups local input into queued batches, writes them to the connection and handles acknowledged sequences."
+    ],
+    [
+      "pp",
+      "IncomingPlayerInputBatch",
+      "Stores ten input samples for each player, the simulation checksum and per-player timing metadata from the packet."
+    ],
+    [
+      "aa",
+      "QuickChatMenu",
+      "Shows Quick Chat options and submenus and handles choosing a phrase by mouse or keyboard."
+    ],
+    [
+      "bs",
+      "LobbyPlayerRow",
+      "Represents the player entry with its current lobby status and both name variants."
+    ],
+    [
+      "kq",
+      "ContextMenuWidget",
+      "Stores context menu rows with their action identifiers and handles placement and selection."
+    ],
+    [
+      "ak",
+      "DualLinkNodeDeque",
+      "Maintains a deque of primary links for dual-linked nodes, with tail removal and a traversal cursor."
+    ],
+    [
+      "np",
+      "QuickChatHelpPanel",
+      "Shows Quick Chat shortcut names and descriptions and handles dismissing the panel."
+    ],
+    [
+      "bk",
+      "AccountTextValidationRequest",
+      "Retains the current validation text and whether the service has accepted it."
+    ],
+    [
+      "mm",
+      "HighscoreAndChatSupport",
+      "Builds outgoing highscore requests and chooses colors for chat messages."
     ]
   ],
   "methods": [
@@ -16479,6 +16544,545 @@
       "([IIIIIIIII)V",
       "growOverlayTextOutline",
       "Source-purpose review: Marks clear neighbors around text pixels in the raster to create an outline."
+    ],
+    [
+      "qc",
+      "a",
+      "(B)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Returns the cached value through the entry’s reference representation."
+    ],
+    [
+      "oq",
+      "a",
+      "(B)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Returns the value stored in the strong cache entry."
+    ],
+    [
+      "qc",
+      "i",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Reports whether the entry represents its value through a soft reference."
+    ],
+    [
+      "oq",
+      "i",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Identifies this entry as holding a strong reference."
+    ],
+    [
+      "lo",
+      "b",
+      "(JB)Ljava/lang/Object;",
+      "getAndRefreshRecency",
+      "Source-purpose review: Looks up the value, removes cleared entries and refreshes the surviving entry’s recency."
+    ],
+    [
+      "lo",
+      "a",
+      "(Lqc;I)V",
+      "removeCacheEntry",
+      "Source-purpose review: Unlinks the specified cache node and returns its weight to the capacity counter."
+    ],
+    [
+      "lo",
+      "a",
+      "(JB)V",
+      "removeEntryByKey",
+      "Source-purpose review: Finds the keyed entry and removes it if present."
+    ],
+    [
+      "lo",
+      "a",
+      "(BILjava/lang/Object;J)V",
+      "putWeightedValue",
+      "Source-purpose review: Replaces the keyed entry and evicts old entries as needed to fit the new value’s weight."
+    ],
+    [
+      "lo",
+      "a",
+      "(JLjava/lang/Object;B)V",
+      "putValue",
+      "Source-purpose review: Inserts the supplied key and value with a weight of one."
+    ],
+    [
+      "lo",
+      "a",
+      "(I)V",
+      "clearAccountFeatureFlags",
+      "Source-purpose review: Clears the shared bit mask used by the account feature checks."
+    ],
+    [
+      "or",
+      "a",
+      "(BDDDD)V",
+      "setFromAxisAngle",
+      "Source-purpose review: Stores the quaternion components derived from the supplied axis and half-angle sine and cosine."
+    ],
+    [
+      "or",
+      "b",
+      "(B)V",
+      "openQuickChatHelp",
+      "Source-purpose review: Creates and installs the Quick Chat shortcut reference panel."
+    ],
+    [
+      "or",
+      "b",
+      "(I)V",
+      "showConnectionRecoveryNotice",
+      "Source-purpose review: Updates login state and displays the reconnecting notice."
+    ],
+    [
+      "or",
+      "a",
+      "(I)Ljava/lang/String;",
+      "formatIncomingPacketDiagnostics",
+      "Source-purpose review: Formats the details of the current incoming packet for the client’s error log."
+    ],
+    [
+      "or",
+      "a",
+      "([II)V",
+      "writeFixedPointRotationMatrix",
+      "Source-purpose review: Writes the quaternion rotation matrix into the fixed-point transform array."
+    ],
+    [
+      "or",
+      "a",
+      "(Ljava/lang/String;ZIZ)V",
+      "openLoginDialog",
+      "Source-purpose review: Builds and inserts the login dialog with the selected account and mode settings."
+    ],
+    [
+      "or",
+      "c",
+      "(B)V",
+      "normalizeQuaternion",
+      "Source-purpose review: Rescales the quaternion when its squared length differs from one beyond the precision tolerance."
+    ],
+    [
+      "or",
+      "a",
+      "(Lor;I)V",
+      "multiplyAndNormalizeQuaternion",
+      "Source-purpose review: Multiplies by the supplied rotation and normalizes the resulting quaternion."
+    ],
+    [
+      "or",
+      "a",
+      "(ILjava/lang/String;)Ltp;",
+      "findIgnoredPlayerByName",
+      "Source-purpose review: Finds the ignore list entry matching the normalized supplied name."
+    ],
+    [
+      "hd",
+      "a",
+      "(BI)I",
+      "acknowledgeInputSequence",
+      "Source-purpose review: Retires batches through the acknowledged sequence and returns the matching batch’s starting tick."
+    ],
+    [
+      "hd",
+      "a",
+      "(ZI)I",
+      "getInputBitsForTick",
+      "Source-purpose review: Finds the queued batch covering the requested tick and returns its packed input."
+    ],
+    [
+      "hd",
+      "a",
+      "(I)I",
+      "getPendingInputBatchCount",
+      "Source-purpose review: Counts the input records still in the outgoing queue."
+    ],
+    [
+      "hd",
+      "a",
+      "(Z)V",
+      "writeQueuedInputBatches",
+      "Source-purpose review: Writes eligible input batches while the packet buffer has room."
+    ],
+    [
+      "hd",
+      "a",
+      "(III)V",
+      "recordTickInput",
+      "Source-purpose review: Appends packed player input to the current batch or allocates a new batch."
+    ],
+    [
+      "hd",
+      "b",
+      "(Z)I",
+      "getCurrentYear",
+      "Source-purpose review: Returns the local calendar year used by the date validation form."
+    ],
+    [
+      "hd",
+      "a",
+      "(IIBII)I",
+      "drawInputQueueDiagnostics",
+      "Source-purpose review: Draws the pending input batches in the diagnostics overlay."
+    ],
+    [
+      "hd",
+      "a",
+      "(B)V",
+      "resetAccountPromptState",
+      "Source-purpose review: Clears the current account prompt flag, suggestions and cached labels."
+    ],
+    [
+      "pp",
+      "a",
+      "([Z[II)Z",
+      "readNextPlayerInputs",
+      "Source-purpose review: Advances through the batch and decodes each player’s next input and absence flag."
+    ],
+    [
+      "pp",
+      "a",
+      "(BI)I",
+      "getPlayerInputTickAdjustment",
+      "Source-purpose review: Returns the encoded scheduling adjustment for the supplied player slot."
+    ],
+    [
+      "pp",
+      "b",
+      "(ZI)Z",
+      "hasPlayerInputAcknowledgment",
+      "Source-purpose review: Reports whether the packet included an acknowledgment for the selected player."
+    ],
+    [
+      "pp",
+      "b",
+      "(II)I",
+      "getPlayerAcknowledgedSequence",
+      "Source-purpose review: Returns the input sequence acknowledged for the selected player."
+    ],
+    [
+      "pp",
+      "a",
+      "(BILmi;)V",
+      "decodePlayerInputBatch",
+      "Source-purpose review: Reads packed input entries, the checksum and the optional acknowledgment and adjustment."
+    ],
+    [
+      "pp",
+      "a",
+      "(IBIIIIII)V",
+      "drawRoundedDialogFrame",
+      "Source-purpose review: Creates the bordered frame in a temporary sprite and composites it at the requested position."
+    ],
+    [
+      "pp",
+      "a",
+      "(IZI)V",
+      "processAbuseReportDialogResult",
+      "Source-purpose review: Reads the completed abuse report dialog action and clears the active panel."
+    ],
+    [
+      "aa",
+      "a",
+      "(IZI)Z",
+      "handleQuickChatMenuKey",
+      "Source-purpose review: Routes the key to the active submenu and handles closing or selecting a menu option."
+    ],
+    [
+      "aa",
+      "a",
+      "(IIIIII)V",
+      "layoutQuickChatMenu",
+      "Source-purpose review: Lays out the menu and positions any active submenu relative to its selected row."
+    ],
+    [
+      "aa",
+      "c",
+      "(II)V",
+      "setExpansionTicks",
+      "Source-purpose review: Updates the animated expansion value and interpolates each Quick Chat row’s position."
+    ],
+    [
+      "aa",
+      "a",
+      "(B)V",
+      "resetMenuSelection",
+      "Source-purpose review: Clears row activation state and recursively closes the selected submenu."
+    ],
+    [
+      "aa",
+      "k",
+      "(I)I",
+      "getExpandedMenuWidth",
+      "Source-purpose review: Returns the combined width of this menu and the active submenu chain."
+    ],
+    [
+      "aa",
+      "a",
+      "(IIII)V",
+      "activateQuickChatOption",
+      "Source-purpose review: Opens the selected submenu or activates its terminal phrase action."
+    ],
+    [
+      "aa",
+      "a",
+      "(III)V",
+      "processPickedMenuOptions",
+      "Source-purpose review: Activates pressed rows and propagates the click through the open submenu."
+    ],
+    [
+      "aa",
+      "l",
+      "(I)Z",
+      "hasPressedMenuOption",
+      "Source-purpose review: Checks for a pressed row in this Quick Chat menu or its active submenu."
+    ],
+    [
+      "bs",
+      "a",
+      "(IIIIIII)V",
+      "fillClippedBorderedRectangle",
+      "Source-purpose review: Clips the outer and inner rectangle edges before filling the border and interior spans."
+    ],
+    [
+      "bs",
+      "a",
+      "(Lbs;Z)Z",
+      "comesBeforeLobbyPlayer",
+      "Source-purpose review: Compares lobby status flags and the numeric sort key to establish player row order."
+    ],
+    [
+      "bs",
+      "a",
+      "(B)V",
+      "renderStartupLogoGlow",
+      "Source-purpose review: Renders the game logo into an off-screen sprite and draws the repeated glow passes."
+    ],
+    [
+      "bs",
+      "a",
+      "(Lr;I)V",
+      "initializeSocialListPanels",
+      "Source-purpose review: Builds the friend and ignore list panels and loads their associated assets."
+    ],
+    [
+      "bs",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/String;)V",
+      "setLobbyPlayerNames",
+      "Source-purpose review: Sets both lobby player name forms and normalizes the comparison name."
+    ],
+    [
+      "kq",
+      "c",
+      "(IIIII)V",
+      "layoutPopupAtAnchor",
+      "Source-purpose review: Sizes the menu rows and positions the popup within its bounds relative to the anchor."
+    ],
+    [
+      "kq",
+      "a",
+      "(ZZ)I",
+      "updateAndPollMenuAction",
+      "Source-purpose review: Updates widget layout and returns the pressed row’s action identifier or the menu status."
+    ],
+    [
+      "kq",
+      "a",
+      "(Ljava/lang/String;Ler;II)V",
+      "addMenuActionWithIcon",
+      "Source-purpose review: Appends a row with text and a sprite and stores its action identifier."
+    ],
+    [
+      "kq",
+      "b",
+      "(B)Z",
+      "handleMenuDismissal",
+      "Source-purpose review: Checks whether the menu is still pending and marks it dismissed on the cancel key."
+    ],
+    [
+      "kq",
+      "a",
+      "(Ljava/lang/String;II)V",
+      "addTextMenuAction",
+      "Source-purpose review: Appends a text-only action row to the context menu."
+    ],
+    [
+      "ak",
+      "a",
+      "(ZZI)V",
+      "showLoginPanel",
+      "Source-purpose review: Opens the shared login dialog with the selected mode flags."
+    ],
+    [
+      "ak",
+      "b",
+      "(B)Lgp;",
+      "beginBackward",
+      "Source-purpose review: Returns the tail and prepares traversal toward the previous node."
+    ],
+    [
+      "ak",
+      "a",
+      "(B)I",
+      "size",
+      "Source-purpose review: Counts nodes by following the deque links to the sentinel."
+    ],
+    [
+      "ak",
+      "a",
+      "(ZLgp;)V",
+      "addLast",
+      "Source-purpose review: Unlinks the node from its current list and inserts it before the deque sentinel."
+    ],
+    [
+      "ak",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "isActivePrivateChatRecipient",
+      "Source-purpose review: Compares the normalized supplied name to the current private chat recipient."
+    ],
+    [
+      "ak",
+      "a",
+      "(I)Lgp;",
+      "removeLast",
+      "Source-purpose review: Unlinks and returns the last node or returns null for an empty deque."
+    ],
+    [
+      "ak",
+      "a",
+      "(Z)Lgp;",
+      "nextBackward",
+      "Source-purpose review: Returns the cursor node and advances toward the preceding node."
+    ],
+    [
+      "vp",
+      "a",
+      "(ILli;)Lli;",
+      "beginForwardAt",
+      "Source-purpose review: Starts forward traversal at the supplied node or at the head of the deque."
+    ],
+    [
+      "vp",
+      "c",
+      "(I)Lli;",
+      "nextForward",
+      "Source-purpose review: Returns the current node and advances forward to the next link."
+    ],
+    [
+      "vp",
+      "b",
+      "(I)Lli;",
+      "beginBackward",
+      "Source-purpose review: Starts traversal at the tail and prepares the preceding link."
+    ],
+    [
+      "vp",
+      "a",
+      "(Lli;I)Lli;",
+      "beginBackwardAt",
+      "Source-purpose review: Starts backward traversal from the supplied node or the tail."
+    ],
+    [
+      "vp",
+      "d",
+      "(I)Lli;",
+      "beginForward",
+      "Source-purpose review: Starts traversal at the head and prepares its next link."
+    ],
+    [
+      "vp",
+      "a",
+      "(BI)I",
+      "getMenuOptionCount",
+      "Source-purpose review: Returns the number of registered options on the selected game menu."
+    ],
+    [
+      "vp",
+      "a",
+      "(B)Lli;",
+      "nextBackward",
+      "Source-purpose review: Returns the current deque node and moves the cursor toward the head."
+    ],
+    [
+      "np",
+      "a",
+      "(BZ)Z",
+      "updateAndPollHelpDismissal",
+      "Source-purpose review: Updates the panel and detects a click on the dismiss button or outside its bounds."
+    ],
+    [
+      "qc",
+      "a",
+      "(ILjava/lang/String;)Lbk;",
+      "createAccountTextValidation",
+      "Source-purpose review: Constructs a new account validation request for the supplied text."
+    ],
+    [
+      "qc",
+      "a",
+      "(Ljava/lang/String;I)V",
+      "updateTooltipState",
+      "Source-purpose review: Tracks the current tooltip caption and pointer position to determine when the tooltip should be shown."
+    ],
+    [
+      "bk",
+      "a",
+      "(IZ)V",
+      "setValidationResult",
+      "Source-purpose review: Stores whether the service accepted the text and marks the request complete."
+    ],
+    [
+      "bk",
+      "a",
+      "(B)Z",
+      "isValidationComplete",
+      "Source-purpose review: Reports whether the validation service has provided a result."
+    ],
+    [
+      "bk",
+      "c",
+      "(B)Z",
+      "isValidationAccepted",
+      "Source-purpose review: Reports whether the service accepted the supplied validation text."
+    ],
+    [
+      "bk",
+      "d",
+      "(B)Ljava/lang/String;",
+      "getValidationText",
+      "Source-purpose review: Returns the text associated with the pending validation."
+    ],
+    [
+      "cp",
+      "a",
+      "(B)V",
+      "leaveAlternateDisplayFrame",
+      "Source-purpose review: Detaches the alternate display frame and restores focus to the game canvas."
+    ],
+    [
+      "mm",
+      "a",
+      "(ILs;B)V",
+      "writeHighscoreQuery",
+      "Source-purpose review: Writes the outgoing request identifier and category fields for a highscore query."
+    ],
+    [
+      "mm",
+      "a",
+      "(Ltn;I)I",
+      "getChatMessageColor",
+      "Source-purpose review: Chooses the message color using the chat channel, message flags and sender."
+    ],
+    [
+      "mm",
+      "a",
+      "(I)[I",
+      "allocateEightValueBuffer",
+      "Source-purpose review: Returns a new eight-element work buffer when called with the expected size."
     ]
   ],
   "fields": [
