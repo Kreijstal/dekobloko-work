@@ -1109,6 +1109,66 @@
       "nla",
       "CreaturePartAnimationPose",
       "Contains the sampled transforms for eleven creature parts and can copy their values from a keyframe."
+    ],
+    [
+      "iga",
+      "LoginCredentials",
+      "Defines the login packet kind and credential serialization contract for each identifier variant."
+    ],
+    [
+      "ot",
+      "EncodedUsernameCredentials",
+      "Stores and serializes the packed numeric username followed by the password."
+    ],
+    [
+      "jda",
+      "EmailLoginCredentials",
+      "Serializes the email and password strings used when the account identifier contains an at sign."
+    ],
+    [
+      "bd",
+      "AlternateUsernameCredentials",
+      "Uses the same packed-username credential serialization with the alternate login packet kind."
+    ],
+    [
+      "wba",
+      "LoginPacketKind",
+      "Value object carrying the protocol byte emitted for the corresponding credential type in the handshake."
+    ],
+    [
+      "hk",
+      "LoginIdentifierType",
+      "Carries the string token for the applet’s remembered email, username or unset login preference."
+    ],
+    [
+      "n",
+      "AccountNameValidation",
+      "Retains the account name and tracks arrival of an asynchronous availability result separately from its boolean value."
+    ],
+    [
+      "hh",
+      "AccountRequestField",
+      "Holds the captured text and the flag that controls whether it is included in the verification payload."
+    ],
+    [
+      "qia",
+      "GameConnectionPhase",
+      "Identity token for the socket handshake phases, with a predicate recognizing an issued login packet and later states."
+    ],
+    [
+      "rga",
+      "EmailValidationError",
+      "Identity token returned for invalid email syntax or lengths. Validation returns null on success."
+    ],
+    [
+      "qba",
+      "LocalizedTextResources",
+      "Fetches text resource bytes by name from the current client text archive group."
+    ],
+    [
+      "jc",
+      "QuickChatCategoryDefinition",
+      "Decodes a category label, nested category IDs, phrase IDs and keyboard shortcuts, and marks identifiers in the global namespace."
     ]
   ],
   "methods": [
@@ -15601,6 +15661,419 @@
       "(II)Lon;",
       "loadTextureGraph",
       "Source-purpose review: Obtains the procedural operation graph for the requested texture from its cache or archive."
+    ],
+    [
+      "gh",
+      "c",
+      "(B)[Lhk;",
+      "listLoginIdentifierTypes",
+      "Source-purpose review: Returns the email, username and unset preference tokens used when decoding the last-login-method applet attribute."
+    ],
+    [
+      "hk",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "matchesLoginIdentifierType",
+      "Source-purpose review: Compares the supplied preference string to the stored token."
+    ],
+    [
+      "hk",
+      "a",
+      "(Ljava/lang/String;Lvr;ILjava/lang/String;)[Lkv;",
+      "loadNineSliceTilesWithFullEdges",
+      "Source-purpose review: Loads widget frame tiles and expands the dimensions of each non-corner edge to its original image dimensions."
+    ],
+    [
+      "hh",
+      "a",
+      "(Z)Z",
+      "isIncludedInAccountRequest",
+      "Source-purpose review: Returns the field inclusion flag consumed when writing the validation request."
+    ],
+    [
+      "hh",
+      "a",
+      "(I)Ljava/lang/String;",
+      "getFieldText",
+      "Source-purpose review: Returns the captured text sent with an account operation."
+    ],
+    [
+      "n",
+      "a",
+      "(ZI)V",
+      "setValidationResponse",
+      "Source-purpose review: Records the availability response and marks the result ready."
+    ],
+    [
+      "n",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getAccountName",
+      "Source-purpose review: Returns the requested identifier that this validation result describes."
+    ],
+    [
+      "n",
+      "a",
+      "(Z)Z",
+      "hasValidationResponse",
+      "Source-purpose review: Reports whether the asynchronous result has arrived."
+    ],
+    [
+      "n",
+      "a",
+      "(I)Z",
+      "isAccountNameAvailable",
+      "Source-purpose review: Exposes the boolean validation result stored by the network response callback."
+    ],
+    [
+      "ida",
+      "a",
+      "(Ljava/lang/String;I)Ln;",
+      "createAccountNameValidation",
+      "Source-purpose review: Creates a validation result holder for the supplied account name."
+    ],
+    [
+      "qia",
+      "a",
+      "(I)Z",
+      "hasSentLoginPacket",
+      "Source-purpose review: Recognizes the login reply, follow-up, and logged-in phases reached after sending the credential packet."
+    ],
+    [
+      "lt",
+      "a",
+      "(B)Z",
+      "hasActiveLoginSocket",
+      "Source-purpose review: Checks for an open game socket whose handshake has reached the login reply phase or later."
+    ],
+    [
+      "li",
+      "a",
+      "(IZLjava/lang/String;Ljava/lang/String;)Liga;",
+      "createCredentialsFromLoginText",
+      "Source-purpose review: Detects an email identifier or encodes a username and chooses the corresponding credential serializer."
+    ],
+    [
+      "ov",
+      "a",
+      "(JZLjava/lang/String;Ljava/lang/String;B)Liga;",
+      "createLoginCredentials",
+      "Source-purpose review: Selects the email, standard encoded-username or alternate encoded-username credential variant."
+    ],
+    [
+      "rh",
+      "a",
+      "(ILjava/applet/Applet;)V",
+      "checkAppletUsernameParameter",
+      "Source-purpose review: Reads the username applet parameter and checks its packed representation."
+    ],
+    [
+      "qba",
+      "a",
+      "(ILjava/lang/String;)[B",
+      "readNamedClientText",
+      "Source-purpose review: Reads a named client text resource from the current text archive."
+    ],
+    [
+      "qq",
+      "a",
+      "(ILjava/lang/String;)Lrga;",
+      "validateEmailAddress",
+      "Source-purpose review: Separates the local and domain portions of an email and returns the first validation error."
+    ],
+    [
+      "ol",
+      "a",
+      "(Ljava/lang/String;I)Lrga;",
+      "validateEmailDomainLabel",
+      "Source-purpose review: Checks domain label length, allowed characters and the positions of hyphens."
+    ],
+    [
+      "jq",
+      "a",
+      "(BLjava/lang/String;)Lrga;",
+      "validateEmailDomain",
+      "Source-purpose review: Validates the length and component labels of an email domain and rejects numeric final labels."
+    ],
+    [
+      "ona",
+      "a",
+      "(Ljava/lang/String;I)Lrga;",
+      "validateEmailLocalPart",
+      "Source-purpose review: Checks the local address portion for length, supported characters and valid dot placement."
+    ],
+    [
+      "lia",
+      "a",
+      "(ILjava/lang/String;)Lrga;",
+      "rejectNumericEmailDomainSuffix",
+      "Source-purpose review: Returns a validation error when the final domain component consists entirely of digits."
+    ],
+    [
+      "nma",
+      "b",
+      "(Z)Ljava/lang/Boolean;",
+      "takeAccountNameCheckResult",
+      "Source-purpose review: Returns and clears the pending boolean response to an account name check."
+    ],
+    [
+      "jc",
+      "f",
+      "(I)Z",
+      "getAccountCreationCheckboxValue",
+      "Source-purpose review: Returns the checkbox state supplied as a flag to the account creation request."
+    ],
+    [
+      "mg",
+      "d",
+      "(I)Ljava/lang/String;",
+      "getPendingAccountPagePath",
+      "Source-purpose review: Returns the path that a pending account page action will open."
+    ],
+    [
+      "ffa",
+      "a",
+      "(Ljava/lang/String;I)V",
+      "queueAccountPageAction",
+      "Source-purpose review: Stores the account page path for the UI action dispatcher."
+    ],
+    [
+      "rma",
+      "b",
+      "(I)I",
+      "getEffectsBufferDurationMillis",
+      "Source-purpose review: Returns the effects audio buffer length in milliseconds, used to initialize sound timing."
+    ],
+    [
+      "jc",
+      "a",
+      "(Llu;II)V",
+      "decodeCategoryField",
+      "Source-purpose review: Decodes one tagged quick-chat category field, including its label and child IDs and shortcuts."
+    ],
+    [
+      "jc",
+      "a",
+      "(Llu;Z)V",
+      "decodeQuickChatCategory",
+      "Source-purpose review: Reads nonzero category tags from the buffer and dispatches each field decoder."
+    ],
+    [
+      "jc",
+      "d",
+      "(B)V",
+      "markGlobalCategoryEntries",
+      "Source-purpose review: Sets the high bit on nested category and phrase IDs for a globally indexed category."
+    ],
+    [
+      "ad",
+      "a",
+      "(Lsna;Ljc;Lsna;Lsna;Z)Lnv;",
+      "buildQuickChatCategoryMenu",
+      "Source-purpose review: Recursively builds menu entries from a category’s nested categories, phrases and shortcut keys."
+    ],
+    [
+      "lma",
+      "a",
+      "(Lsna;[ILsna;ILsna;)Lnv;",
+      "buildQuickChatPhraseMenu",
+      "Source-purpose review: Builds a menu from the labels and shortcuts associated with the supplied quick-chat phrase IDs."
+    ],
+    [
+      "js",
+      "a",
+      "(I)V",
+      "openQuickChatHelpOverlay",
+      "Source-purpose review: Creates and attaches the quick-chat help overlay in response to its menu action."
+    ],
+    [
+      "nh",
+      "a",
+      "(ILjc;)V",
+      "makeQuickChatPlaceholder",
+      "Source-purpose review: Initializes a category’s fallback entry with a question-mark shortcut and no phrase ID."
+    ],
+    [
+      "ob",
+      "a",
+      "(JBIILjava/lang/String;)V",
+      "recordPendingQuickChatSelection",
+      "Source-purpose review: Stores the pending message ID, destination channel and recipient metadata used to compose a quick-chat message."
+    ],
+    [
+      "ija",
+      "a",
+      "(BLgs;)V",
+      "appendChatHistory",
+      "Source-purpose review: Appends a chat message to the bounded history and updates per-channel counts and scroll state."
+    ],
+    [
+      "kba",
+      "a",
+      "(ILjava/lang/String;)Ljava/lang/String;",
+      "prefixChatRankIcon",
+      "Source-purpose review: Prepends the markup for the client rank icon when the chat sender has that rank."
+    ],
+    [
+      "sha",
+      "a",
+      "(BLjava/lang/String;)Z",
+      "isActivePrivateChatRecipient",
+      "Source-purpose review: Checks that text chat is open on a private channel and applies the normalized recipient name comparison."
+    ],
+    [
+      "pp",
+      "a",
+      "(IILjava/lang/String;ILjava/lang/String;)V",
+      "setChatHeaderText",
+      "Source-purpose review: Lays out the chat header widgets and updates their text and style."
+    ],
+    [
+      "fu",
+      "d",
+      "(I)V",
+      "clearChatHistory",
+      "Source-purpose review: Clears the history slots and resets their counts."
+    ],
+    [
+      "via",
+      "a",
+      "(ILjava/lang/String;I)Ljava/lang/String;",
+      "removeFriendByName",
+      "Source-purpose review: Checks the social state and resolves the friend before sending a removal request."
+    ],
+    [
+      "bp",
+      "e",
+      "(I)Z",
+      "isAccountBackActionPending",
+      "Source-purpose review: Returns the flag set when the applet processes the account Go Back action."
+    ],
+    [
+      "sp",
+      "a",
+      "(Lhh;ZLhh;)I",
+      "pollAccountIdentifierValidation",
+      "Source-purpose review: Polls the account request with captured identifier fields and returns its response status."
+    ],
+    [
+      "dha",
+      "a",
+      "(IBLjava/lang/String;ZLjava/lang/String;ILjava/lang/String;)I",
+      "pollAccountCreation",
+      "Source-purpose review: Wraps the two account identifier fields and passes the account creation details to the packet and response handler."
+    ],
+    [
+      "ti",
+      "a",
+      "(I)Lhh;",
+      "captureEmailValidationField",
+      "Source-purpose review: Reads the email identifier and inclusion toggle into the account validation request value."
+    ],
+    [
+      "er",
+      "d",
+      "(I)Z",
+      "canPollAccountLoginFlow",
+      "Source-purpose review: Checks startup timing and whether a conflicting account dialog or action blocks the login poll."
+    ],
+    [
+      "tt",
+      "e",
+      "(I)Ljava/lang/String;",
+      "getLoginIdentifierForCurrentFlow",
+      "Source-purpose review: Selects the account identifier field for the active account UI phase and pending validation result."
+    ],
+    [
+      "rh",
+      "a",
+      "(IBI)I",
+      "findMenuItemAtPoint",
+      "Source-purpose review: Returns the item ID for the menu row whose centered bounds contain the supplied point."
+    ],
+    [
+      "rt",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;I)V",
+      "replaceLoginPanel",
+      "Source-purpose review: Dismisses the previous account dialog, creates the login form, and installs it in the account screen."
+    ],
+    [
+      "ns",
+      "a",
+      "(Ljava/lang/String;II)V",
+      "showAccountDialogResult",
+      "Source-purpose review: Selects the account message for the status code and refreshes the current account dialog."
+    ],
+    [
+      "gma",
+      "a",
+      "(Z)V",
+      "openAccountLoginDialog",
+      "Source-purpose review: Closes active overlays, updates the login form mode flags and creates the new account dialog."
+    ],
+    [
+      "qca",
+      "a",
+      "(ILsna;B)V",
+      "openChatFilterMenu",
+      "Source-purpose review: Opens the selected chat filter menu next to its originating widget."
+    ],
+    [
+      "lb",
+      "g",
+      "(B)Z",
+      "hasActiveChatOverlay",
+      "Source-purpose review: Checks whether one of the chat interaction and message overlays is currently active."
+    ],
+    [
+      "iga",
+      "a",
+      "(B)Lwba;",
+      "getLoginPacketKind",
+      "Source-purpose review: Returns the handshake packet kind for the credential implementation."
+    ],
+    [
+      "bd",
+      "a",
+      "(B)Lwba;",
+      "getLoginPacketKind",
+      "Source-purpose review: Returns the handshake packet kind for the credential implementation."
+    ],
+    [
+      "jda",
+      "a",
+      "(B)Lwba;",
+      "getLoginPacketKind",
+      "Source-purpose review: Returns the handshake packet kind for the credential implementation."
+    ],
+    [
+      "ot",
+      "a",
+      "(B)Lwba;",
+      "getLoginPacketKind",
+      "Source-purpose review: Returns the handshake packet kind for the credential implementation."
+    ],
+    [
+      "iga",
+      "a",
+      "(Llu;Z)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the login credentials to the packet payload using the subtype’s identifier format."
+    ],
+    [
+      "jda",
+      "a",
+      "(Llu;Z)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the login credentials to the packet payload using the subtype’s identifier format."
+    ],
+    [
+      "ot",
+      "a",
+      "(Llu;Z)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the login credentials to the packet payload using the subtype’s identifier format."
     ]
   ],
   "fields": [
