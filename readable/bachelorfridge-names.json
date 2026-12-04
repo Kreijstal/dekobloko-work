@@ -924,6 +924,91 @@
       "qla",
       "RisingStatusIconEffect",
       "Draws a selected status icon above the tile and moves it upward until the effect expires."
+    ],
+    [
+      "cw",
+      "VerticalScrollbar",
+      "Lays out a vertical thumb, top and bottom buttons, and the two clickable portions of the track."
+    ],
+    [
+      "sga",
+      "VerticalScrollPane",
+      "Holds the content inside a viewport and drives the vertical scrollbar from its height and scroll offset."
+    ],
+    [
+      "gba",
+      "AxisScrollbar",
+      "Shares the scroll arrow, track, and thumb widgets between horizontal and vertical configurations."
+    ],
+    [
+      "wl",
+      "TwoAxisScrollPane",
+      "Adds horizontal and vertical scrollbars as needed around the same clipped content viewport."
+    ],
+    [
+      "nv",
+      "QuickChatMenu",
+      "Contains nested quick-chat menu entries with keyboard shortcuts and sends a selected leaf message ID."
+    ],
+    [
+      "pv",
+      "BacteriumAnimation",
+      "Base node for queued bacterium animations. Concrete callbacks advance motion and appearance, then signal completion to the owner."
+    ],
+    [
+      "tia",
+      "CreatureOverlayEffect",
+      "Base node for creature-attached visual effects. The board projects its creature to screen coordinates before the effect draws."
+    ],
+    [
+      "aja",
+      "BacteriumHorizontalStepAnimation",
+      "Changes the bacterium’s lane index by one and interpolates its screen X coordinate during idle movement."
+    ],
+    [
+      "laa",
+      "BacteriumVerticalStepAnimation",
+      "Changes the bacterium’s row and interpolates its screen Y coordinate for a single step."
+    ],
+    [
+      "qd",
+      "BacteriumVerticalSlideAnimation",
+      "Updates the bacterium’s row for a signed distance and delays screen Y movement until the animation starts."
+    ],
+    [
+      "ug",
+      "BacteriumHorizontalSlideAnimation",
+      "Updates the bacterium’s lane by a signed distance and interpolates its screen X position."
+    ],
+    [
+      "vu",
+      "BacteriumBubbleAnimation",
+      "Spawns expanding bubbles and offsets the bacterium sprite while the owner renders the particle array."
+    ],
+    [
+      "vma",
+      "BacteriumFoodContactAnimation",
+      "Starts the food contact pose before the mutation bubble animation, then waits for the pose interval to end."
+    ],
+    [
+      "ha",
+      "GreenCreatureParticleBurst",
+      "Emits particles that expand around the creature and draws them in green until its timer expires."
+    ],
+    [
+      "ah",
+      "DirectionalCreatureParticleTrail",
+      "Moves the emitter away from the creature along an offset vector and adds green particles along that path."
+    ],
+    [
+      "gja",
+      "DirectionalCreatureSpriteReveal",
+      "Draws a directional sprite through a moving clip rectangle with alpha derived from the remaining effect time."
+    ],
+    [
+      "vt",
+      "CreatureSpriteParticleEmitter",
+      "Spawns sprite particles at fixed intervals around a creature and draws each with its own offset and opacity."
     ]
   ],
   "methods": [
@@ -14478,6 +14563,517 @@
       "(I)V",
       "attachTileEffect",
       "Source-purpose review: Attaches the effect to the tile’s effect list, allowing a subtype to extend initialization."
+    ],
+    [
+      "cw",
+      "f",
+      "(I)Z",
+      "isThumbHeld",
+      "Source-purpose review: Reports whether the vertical thumb has an active mouse press."
+    ],
+    [
+      "cw",
+      "f",
+      "(B)Z",
+      "pollDownArrow",
+      "Source-purpose review: Returns a scroll step on the bottom arrow press and at the configured repeat interval while held."
+    ],
+    [
+      "cw",
+      "a",
+      "(IZII)I",
+      "getContentOffsetFromThumb",
+      "Source-purpose review: Scales the thumb position by the scrollable range and clamps it to the viewport limits."
+    ],
+    [
+      "cw",
+      "b",
+      "(Z)Z",
+      "pollUpArrow",
+      "Source-purpose review: Returns a scroll step on the top arrow press and at the configured repeat interval while held."
+    ],
+    [
+      "cw",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Z)Z",
+      "containsNameVariant",
+      "Source-purpose review: Strips underscores from the candidate and checks for either spelling of the supplied name."
+    ],
+    [
+      "cw",
+      "a",
+      "(IIIIIZII)V",
+      "layoutVerticalScrollbar",
+      "Source-purpose review: Assigns the scroll widget bounds and computes the component layout using the content and viewport sizes."
+    ],
+    [
+      "cw",
+      "i",
+      "(I)Z",
+      "pollPageDownTrack",
+      "Source-purpose review: Reports a click below the thumb and repeats while the pointer remains below it."
+    ],
+    [
+      "cw",
+      "g",
+      "(I)Z",
+      "pollPageUpTrack",
+      "Source-purpose review: Reports a click above the thumb and repeats while the pointer remains above it."
+    ],
+    [
+      "cw",
+      "a",
+      "(BIII)V",
+      "layoutVerticalTrack",
+      "Source-purpose review: Sizes and positions the arrows, track and thumb from the control bounds and scroll offset."
+    ],
+    [
+      "gba",
+      "f",
+      "(I)Z",
+      "pollPageBackwardTrack",
+      "Source-purpose review: Polls the leading side of the scrollbar track using the same click and hold cadence as its arrow buttons."
+    ],
+    [
+      "gba",
+      "a",
+      "(IZII)I",
+      "getHorizontalContentOffset",
+      "Source-purpose review: Converts horizontal thumb displacement into a clamped content offset."
+    ],
+    [
+      "gba",
+      "a",
+      "(IIIB)V",
+      "layoutHorizontalTrack",
+      "Source-purpose review: Sizes the horizontal scrollbar components, then positions the thumb across the available width."
+    ],
+    [
+      "gba",
+      "f",
+      "(B)Z",
+      "isThumbHeld",
+      "Source-purpose review: Reports whether the scrollbar thumb has an active mouse press for either axis."
+    ],
+    [
+      "gba",
+      "b",
+      "(IIIB)V",
+      "layoutTrackForOrientation",
+      "Source-purpose review: Dispatches the supplied content span, viewport span and offset to the horizontal or vertical component layout."
+    ],
+    [
+      "gba",
+      "h",
+      "(I)Z",
+      "pollPageForwardTrack",
+      "Source-purpose review: Polls the trailing side of the scrollbar track and applies delayed repeat on a held press."
+    ],
+    [
+      "gba",
+      "g",
+      "(I)Z",
+      "pollBackwardArrow",
+      "Source-purpose review: Polls the arrow at the start of the scroll range with click and repeat timing."
+    ],
+    [
+      "gba",
+      "b",
+      "(Z)Z",
+      "pollForwardArrow",
+      "Source-purpose review: Polls the arrow at the end of the scroll range with click and repeat timing."
+    ],
+    [
+      "gba",
+      "b",
+      "(IIZI)V",
+      "layoutVerticalTrack",
+      "Source-purpose review: Sizes the vertical scrollbar components, then positions the thumb across the available height."
+    ],
+    [
+      "gba",
+      "a",
+      "(ZBII)I",
+      "getVerticalContentOffset",
+      "Source-purpose review: Converts vertical thumb displacement into a clamped content offset."
+    ],
+    [
+      "sga",
+      "a",
+      "(III)V",
+      "layoutViewportAndScrollbar",
+      "Source-purpose review: Assigns the viewport width and height and positions the vertical scrollbar beside it."
+    ],
+    [
+      "sga",
+      "a",
+      "(BIIZI)V",
+      "applyVerticalScrollInput",
+      "Source-purpose review: Applies arrow, page, wheel and thumb input, clamps the content displacement, then refreshes the thumb geometry."
+    ],
+    [
+      "sga",
+      "a",
+      "(BIIIIII)V",
+      "layoutVerticalScrollPane",
+      "Source-purpose review: Assigns the scroll pane bounds before laying out its viewport and scrollbar."
+    ],
+    [
+      "sga",
+      "a",
+      "(IIIBIZZ)Z",
+      "processVerticalScrollInput",
+      "Source-purpose review: Processes content input and scrolling and reports whether the pane consumes input."
+    ],
+    [
+      "sga",
+      "a",
+      "(IIIZZZ)Z",
+      "handleVerticalScrollInput",
+      "Source-purpose review: Dispatches a permitted input update using the viewport height as the page size."
+    ],
+    [
+      "sga",
+      "a",
+      "(ZIII)V",
+      "updateVerticalScrollPosition",
+      "Source-purpose review: Applies scrolling using the current viewport height and caller-supplied step sizes."
+    ],
+    [
+      "wl",
+      "a",
+      "(III)V",
+      "layoutViewportAndScrollbars",
+      "Source-purpose review: Attaches just the required scrollbars and subtracts their thickness and margins from the content viewport."
+    ],
+    [
+      "wl",
+      "a",
+      "(IIZIIII)V",
+      "layoutTwoAxisScrollPane",
+      "Source-purpose review: Sets the two-axis pane bounds before arranging its viewport and scroll controls."
+    ],
+    [
+      "wl",
+      "a",
+      "(IZII)V",
+      "updateTwoAxisScrollPosition",
+      "Source-purpose review: Handles scrolling with the current viewport widths and heights as the two page sizes."
+    ],
+    [
+      "wl",
+      "a",
+      "(ZIIIIZ)V",
+      "applyTwoAxisScrollInput",
+      "Source-purpose review: Applies arrow, track, thumb, and wheel input to the horizontal and vertical content offsets."
+    ],
+    [
+      "nv",
+      "b",
+      "(Z)I",
+      "getOpenMenuWidth",
+      "Source-purpose review: Returns this menu’s width plus the width of every open submenu."
+    ],
+    [
+      "nv",
+      "a",
+      "(BIIIII)V",
+      "layoutQuickChatMenu",
+      "Source-purpose review: Positions the menu and rows relative to the anchor, then lays out the open submenu."
+    ],
+    [
+      "nv",
+      "a",
+      "(IIIZ)V",
+      "activateQuickChatEntry",
+      "Source-purpose review: Toggles a submenu or sends the selected quick-chat message."
+    ],
+    [
+      "nv",
+      "b",
+      "(IZ)V",
+      "positionAnimatedMenuRows",
+      "Source-purpose review: Uses the squared animation step to interpolate row positions from the menu anchor."
+    ],
+    [
+      "nv",
+      "f",
+      "(B)V",
+      "closeQuickChatSubmenus",
+      "Source-purpose review: Clears row activation, closes the open descendant, and resets the current submenu selection."
+    ],
+    [
+      "nv",
+      "b",
+      "(III)Z",
+      "handleQuickChatShortcut",
+      "Source-purpose review: Routes the current hotkey into the deepest active menu, opening or selecting its mapped entry when found."
+    ],
+    [
+      "nv",
+      "g",
+      "(I)Z",
+      "hasPressedMenuEntry",
+      "Source-purpose review: Reports whether a row was pressed in this menu or its currently active submenu."
+    ],
+    [
+      "nv",
+      "a",
+      "(III)V",
+      "updateQuickChatMenu",
+      "Source-purpose review: Activates clicked rows, advances the submenu state and progresses the row animation."
+    ],
+    [
+      "ad",
+      "a",
+      "(II)Z",
+      "isLeapYear",
+      "Source-purpose review: Uses Julian divisibility before 1582 and Gregorian century rules thereafter, including the original negative-year convention."
+    ],
+    [
+      "ad",
+      "a",
+      "(IILjava/lang/String;)V",
+      "queueFloatingCreatureText",
+      "Source-purpose review: Adds a positioned and timed text effect to the creature’s overlay message queue."
+    ],
+    [
+      "ad",
+      "c",
+      "(B)V",
+      "initializeCreatureVisualState",
+      "Source-purpose review: Creates the visual state and animation lists from the current creature snapshot."
+    ],
+    [
+      "ad",
+      "a",
+      "(I)V",
+      "advanceCreatureVisualState",
+      "Source-purpose review: Expires completed overlay messages, eases displayed health and advances effects for the current creature status."
+    ],
+    [
+      "ss",
+      "a",
+      "([I[I)V",
+      "projectAndDrawWithTransforms",
+      "Source-purpose review: Composes the world-to-view and model transforms, projects vertices and sends visible faces to the software rasterizer."
+    ],
+    [
+      "pv",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "aja",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "ia",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "laa",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "ni",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "qd",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "uc",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "ug",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "vma",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "vu",
+      "b",
+      "(Z)Z",
+      "advanceBacteriumAnimation",
+      "Source-purpose review: Advances the queued bacterium animation and returns true when its owner should remove it."
+    ],
+    [
+      "tia",
+      "a",
+      "(III)V",
+      "drawCreatureOverlay",
+      "Source-purpose review: Draws the creature-bound overlay at the coordinates projected by the arena render pass."
+    ],
+    [
+      "ah",
+      "a",
+      "(III)V",
+      "drawCreatureOverlay",
+      "Source-purpose review: Draws the creature-bound overlay at the coordinates projected by the arena render pass."
+    ],
+    [
+      "gja",
+      "a",
+      "(III)V",
+      "drawCreatureOverlay",
+      "Source-purpose review: Draws the creature-bound overlay at the coordinates projected by the arena render pass."
+    ],
+    [
+      "ha",
+      "a",
+      "(III)V",
+      "drawCreatureOverlay",
+      "Source-purpose review: Draws the creature-bound overlay at the coordinates projected by the arena render pass."
+    ],
+    [
+      "jv",
+      "a",
+      "(III)V",
+      "drawCreatureOverlay",
+      "Source-purpose review: Draws the creature-bound overlay at the coordinates projected by the arena render pass."
+    ],
+    [
+      "ut",
+      "a",
+      "(III)V",
+      "drawCreatureOverlay",
+      "Source-purpose review: Draws the creature-bound overlay at the coordinates projected by the arena render pass."
+    ],
+    [
+      "vt",
+      "a",
+      "(III)V",
+      "drawCreatureOverlay",
+      "Source-purpose review: Draws the creature-bound overlay at the coordinates projected by the arena render pass."
+    ],
+    [
+      "tia",
+      "a",
+      "(I)Z",
+      "advanceCreatureOverlay",
+      "Source-purpose review: Advances the effect and returns true while the battle update should retain it in the active overlay list."
+    ],
+    [
+      "ah",
+      "a",
+      "(I)Z",
+      "advanceCreatureOverlay",
+      "Source-purpose review: Advances the effect and returns true while the battle update should retain it in the active overlay list."
+    ],
+    [
+      "gja",
+      "a",
+      "(I)Z",
+      "advanceCreatureOverlay",
+      "Source-purpose review: Advances the effect and returns true while the battle update should retain it in the active overlay list."
+    ],
+    [
+      "ha",
+      "a",
+      "(I)Z",
+      "advanceCreatureOverlay",
+      "Source-purpose review: Advances the effect and returns true while the battle update should retain it in the active overlay list."
+    ],
+    [
+      "jv",
+      "a",
+      "(I)Z",
+      "advanceCreatureOverlay",
+      "Source-purpose review: Advances the effect and returns true while the battle update should retain it in the active overlay list."
+    ],
+    [
+      "ut",
+      "a",
+      "(I)Z",
+      "advanceCreatureOverlay",
+      "Source-purpose review: Advances the effect and returns true while the battle update should retain it in the active overlay list."
+    ],
+    [
+      "vt",
+      "a",
+      "(I)Z",
+      "advanceCreatureOverlay",
+      "Source-purpose review: Advances the effect and returns true while the battle update should retain it in the active overlay list."
+    ],
+    [
+      "at",
+      "c",
+      "(I)V",
+      "drawBattleAnimation",
+      "Source-purpose review: Draws an active battle animation in the final board pass after the creature overlays."
+    ],
+    [
+      "aka",
+      "c",
+      "(I)V",
+      "drawBattleAnimation",
+      "Source-purpose review: Draws an active battle animation in the final board pass after the creature overlays."
+    ],
+    [
+      "baa",
+      "c",
+      "(I)V",
+      "drawBattleAnimation",
+      "Source-purpose review: Draws an active battle animation in the final board pass after the creature overlays."
+    ],
+    [
+      "fd",
+      "c",
+      "(I)V",
+      "drawBattleAnimation",
+      "Source-purpose review: Draws an active battle animation in the final board pass after the creature overlays."
+    ],
+    [
+      "mm",
+      "c",
+      "(I)V",
+      "drawBattleAnimation",
+      "Source-purpose review: Draws an active battle animation in the final board pass after the creature overlays."
+    ],
+    [
+      "pm",
+      "c",
+      "(I)V",
+      "drawBattleAnimation",
+      "Source-purpose review: Draws an active battle animation in the final board pass after the creature overlays."
+    ],
+    [
+      "rr",
+      "c",
+      "(I)V",
+      "drawBattleAnimation",
+      "Source-purpose review: Draws an active battle animation in the final board pass after the creature overlays."
     ]
   ],
   "fields": [
