@@ -1699,6 +1699,81 @@
       "ul",
       "WeightedCacheEntry",
       "Provides the value and reference type accessors and records the cache entry’s capacity cost."
+    ],
+    [
+      "gn",
+      "MessageMenuActionCodes",
+      "Holds the shared action codes for the current text message menu rows."
+    ],
+    [
+      "ula",
+      "MiniCreatureStatsPanel",
+      "Retains the creature and anchor position for the small floating statistics panel."
+    ],
+    [
+      "uw",
+      "NoisePermutationCacheEntry",
+      "Stores a cached permutation byte array for a procedural noise seed."
+    ],
+    [
+      "ve",
+      "AppletPopupFrameState",
+      "Holds the shared AWT frame for the applet’s popup layout and its accompanying sprite resources."
+    ],
+    [
+      "vi",
+      "FixedCapacityNodeCache",
+      "Associates keys with intrusive nodes and reuses capacity by evicting the oldest entry."
+    ],
+    [
+      "vl",
+      "IceTrayTopSpriteState",
+      "Holds the top ice tray graphic loaded from the basic archive."
+    ],
+    [
+      "wda",
+      "FridgeGridCell",
+      "Stores the fridge cell’s direction flags, terrain code and optional food item."
+    ],
+    [
+      "wn",
+      "CreatureStatusCallout",
+      "Shows the chosen status label over a creature and keeps the animation active for its short duration."
+    ],
+    [
+      "wp",
+      "DetonateTimedTileChange",
+      "Applies an explosion to the center tile and its four neighbors and schedules the cartoon explosion during playback."
+    ],
+    [
+      "gna",
+      "LobbyOptionWidget",
+      "Displays an option label and optional icon with the parent lobby widget’s style and sizing behavior."
+    ],
+    [
+      "it",
+      "FridgeFoodItem",
+      "Tracks the food type, grid position and mould progression and draws the corresponding icon."
+    ],
+    [
+      "lga",
+      "FridgeRoutePlanner",
+      "Searches the fridge grid for a route and converts the path into the creature’s queued movement steps."
+    ],
+    [
+      "lr",
+      "ArenaBoardLayout",
+      "Stores the arena dimensions, tile map and coordinate sets read from the selected board definition."
+    ],
+    [
+      "pna",
+      "LobbyActionMenu",
+      "Builds the lobby action menu from icon or text options and tracks their action codes and row layout."
+    ],
+    [
+      "uq",
+      "ReportReasonDialog",
+      "Builds a report dialog with a message, headings and selectable reason buttons."
     ]
   ],
   "methods": [
@@ -18200,6 +18275,363 @@
       "(IIII)V",
       "convertHslToRgb",
       "Source-purpose review: Converts a fixed-point hue, saturation and lightness into the three output color channels."
+    ],
+    [
+      "vi",
+      "a",
+      "(Leo;JI)V",
+      "cacheNode",
+      "Source-purpose review: Evicts an old node if the cache is full, then indexes the new node and puts it at the recent end."
+    ],
+    [
+      "vi",
+      "a",
+      "(IJ)Leo;",
+      "getCachedNode",
+      "Source-purpose review: Looks up the node by key and moves a hit to the recent end of the cache."
+    ],
+    [
+      "wn",
+      "e",
+      "(I)I",
+      "getCalloutDuration",
+      "Source-purpose review: Returns the number of animation ticks for a status callout."
+    ],
+    [
+      "gna",
+      "f",
+      "(B)V",
+      "refreshFridgeSurfaceSprites",
+      "Source-purpose review: Rebuilds the fridge sprite and dirt layers from the current image and dirt state."
+    ],
+    [
+      "gna",
+      "a",
+      "(ZII)V",
+      "layoutRowContents",
+      "Source-purpose review: Positions the icon and label child widgets using the available row dimensions and spacing."
+    ],
+    [
+      "gna",
+      "a",
+      "(III)I",
+      "measureRowWidth",
+      "Source-purpose review: Returns the combined width of the row’s child widgets and configured padding."
+    ],
+    [
+      "gna",
+      "a",
+      "(IIIIIBI)V",
+      "layoutOptionRow",
+      "Source-purpose review: Sets the row bounds and then positions its content widgets within those bounds."
+    ],
+    [
+      "pna",
+      "a",
+      "(IZIII)V",
+      "layoutActionMenu",
+      "Source-purpose review: Measures the available menu rows, chooses a position within the requested bounds and lays out each row."
+    ],
+    [
+      "pna",
+      "b",
+      "(ZI)I",
+      "pollSelectedAction",
+      "Source-purpose review: Updates the menu input state and returns the first selected action or the default action code."
+    ],
+    [
+      "pna",
+      "g",
+      "(I)Z",
+      "cancelOnEscape",
+      "Source-purpose review: Cancels an open menu when the Escape key is recorded."
+    ],
+    [
+      "uq",
+      "h",
+      "(B)Ljava/lang/String;",
+      "getReportedPlayerName",
+      "Source-purpose review: Returns the name currently entered in the report dialog."
+    ],
+    [
+      "uq",
+      "f",
+      "(B)Z",
+      "cancelOnEscape",
+      "Source-purpose review: Cancels the report reason dialog when Escape is recorded before a reason is selected."
+    ],
+    [
+      "in",
+      "a",
+      "(Z)Leo;",
+      "removeFirst",
+      "Source-purpose review: Detaches and returns the first node using the secondary list links, returning null when empty."
+    ],
+    [
+      "in",
+      "b",
+      "(Z)I",
+      "size",
+      "Source-purpose review: Counts nodes in the secondary linked deque by walking from the sentinel."
+    ],
+    [
+      "in",
+      "a",
+      "(I)Leo;",
+      "beginForward",
+      "Source-purpose review: Returns the first node and saves the next node for forward traversal."
+    ],
+    [
+      "in",
+      "a",
+      "(B)Leo;",
+      "nextForward",
+      "Source-purpose review: Returns the current secondary-link cursor node and advances it forward."
+    ],
+    [
+      "in",
+      "a",
+      "(Leo;B)V",
+      "addLast",
+      "Source-purpose review: Appends a node before the sentinel using its secondary links, first unlinking any previous membership."
+    ],
+    [
+      "it",
+      "a",
+      "(B)V",
+      "randomizeMouldPattern",
+      "Source-purpose review: Chooses random offsets for the current food item’s mould overlay."
+    ],
+    [
+      "it",
+      "a",
+      "(ZI)V",
+      "drawFoodItem",
+      "Source-purpose review: Draws the food icon and progress graphics, compositing the mould overlay while spoilage progresses."
+    ],
+    [
+      "it",
+      "c",
+      "(I)I",
+      "getGridPixelY",
+      "Source-purpose review: Converts the food row index to its vertical pixel position in the fridge."
+    ],
+    [
+      "it",
+      "b",
+      "(I)V",
+      "advanceFoodSpoilage",
+      "Source-purpose review: Updates the spoilage countdown and triggers the food’s configured milestones."
+    ],
+    [
+      "it",
+      "a",
+      "(I)I",
+      "getGridPixelX",
+      "Source-purpose review: Converts the food column index to its horizontal pixel position in the fridge."
+    ],
+    [
+      "lga",
+      "a",
+      "(Lmka;III)V",
+      "visitFridgeRouteNeighbor",
+      "Source-purpose review: Checks bounds, visit state and tile constraints before queuing a neighboring coordinate in the route search."
+    ],
+    [
+      "lga",
+      "b",
+      "(B)V",
+      "queueNextRouteMovement",
+      "Source-purpose review: Removes the next route segment and turns it into a horizontal or vertical creature movement."
+    ],
+    [
+      "lga",
+      "a",
+      "(I)V",
+      "buildRouteMovementSteps",
+      "Source-purpose review: Walks the selected path’s predecessor nodes, grouping adjacent steps in the same direction into one movement."
+    ],
+    [
+      "lga",
+      "a",
+      "(B)V",
+      "searchFridgeRoutes",
+      "Source-purpose review: Starts a breadth-first search, visiting neighbors permitted by each tile’s direction flags."
+    ],
+    [
+      "lga",
+      "c",
+      "(B)V",
+      "leaveFullscreen",
+      "Source-purpose review: Detaches fullscreen canvas input, closes the fullscreen view and restores focus to the windowed canvas."
+    ],
+    [
+      "lr",
+      "b",
+      "(II)[[I",
+      "getBoardCoordinateSet",
+      "Source-purpose review: Returns one of the stored coordinate lists from the board layout."
+    ],
+    [
+      "mw",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "containsCurrentPasswordIgnoringCase",
+      "Source-purpose review: Tests whether the supplied text contains the stored password under case-insensitive comparison."
+    ],
+    [
+      "pna",
+      "a",
+      "(Ljava/lang/String;ZI)V",
+      "addTextAction",
+      "Source-purpose review: Appends a text-only action row using the configured menu style and requested action code."
+    ],
+    [
+      "pna",
+      "a",
+      "(BLjava/lang/String;Lkv;I)V",
+      "addIconAction",
+      "Source-purpose review: Appends a menu action row with an icon, label and action code."
+    ],
+    [
+      "rha",
+      "a",
+      "(I)V",
+      "appendNewline",
+      "Source-purpose review: Appends a newline and marks the following line as needing leading indentation."
+    ],
+    [
+      "rha",
+      "b",
+      "(I)V",
+      "appendIndentation",
+      "Source-purpose review: Appends the current number of leading spaces and clears the pending indent flag."
+    ],
+    [
+      "rha",
+      "a",
+      "(II)V",
+      "adjustIndentation",
+      "Source-purpose review: Changes the leading indentation and starts a fresh line if the current one already has text."
+    ],
+    [
+      "rha",
+      "a",
+      "(Ljava/lang/Object;I)V",
+      "appendLine",
+      "Source-purpose review: Appends an object’s text followed by a line break."
+    ],
+    [
+      "rha",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getText",
+      "Source-purpose review: Returns the completed text from the underlying builder."
+    ],
+    [
+      "rha",
+      "a",
+      "(ZLjava/lang/Object;)V",
+      "appendText",
+      "Source-purpose review: Applies pending indentation then appends the provided object’s text."
+    ],
+    [
+      "rha",
+      "a",
+      "(Lrk;Llu;B)V",
+      "writeGameOptionEntry",
+      "Source-purpose review: Writes the option entry to the packet buffer or writes the absent sentinel."
+    ],
+    [
+      "rna",
+      "c",
+      "(B)Lbw;",
+      "beginBackward",
+      "Source-purpose review: Returns the tail node and positions the cursor to continue toward the head."
+    ],
+    [
+      "rna",
+      "a",
+      "(B)Lbw;",
+      "nextForward",
+      "Source-purpose review: Returns the cursor node and advances to the following node toward the tail."
+    ],
+    [
+      "rna",
+      "b",
+      "(B)Lbw;",
+      "beginForward",
+      "Source-purpose review: Returns the head node and positions the cursor to continue toward the tail."
+    ],
+    [
+      "rna",
+      "d",
+      "(B)Lbw;",
+      "nextBackward",
+      "Source-purpose review: Returns the cursor node and advances to the preceding node toward the head."
+    ],
+    [
+      "rna",
+      "a",
+      "(Lbw;B)Lbw;",
+      "beginBackwardFrom",
+      "Source-purpose review: Starts reverse traversal at the supplied node, defaulting to the tail if none is supplied."
+    ],
+    [
+      "rna",
+      "a",
+      "(ILbw;)Lbw;",
+      "beginForwardFrom",
+      "Source-purpose review: Starts forward traversal at the supplied node, defaulting to the head if none is supplied."
+    ],
+    [
+      "uq",
+      "a",
+      "(ILsna;BLjava/lang/String;Lsna;I)I",
+      "appendReasonHeading",
+      "Source-purpose review: Adds a heading row to the report reason list and returns the next vertical layout position."
+    ],
+    [
+      "uq",
+      "a",
+      "(IILsna;ILsna;)I",
+      "appendReasonButton",
+      "Source-purpose review: Adds a selectable report reason row and returns the next vertical layout position."
+    ],
+    [
+      "wma",
+      "a",
+      "(JB)Leo;",
+      "findFirstByKey",
+      "Source-purpose review: Selects the matching hash bucket and returns its first node with the requested key."
+    ],
+    [
+      "wma",
+      "a",
+      "(Leo;IJ)V",
+      "put",
+      "Source-purpose review: Inserts the node into the selected bucket using its secondary links and stores the key."
+    ],
+    [
+      "wma",
+      "b",
+      "(B)Leo;",
+      "beginIteration",
+      "Source-purpose review: Resets the hash table iterator to its first bucket and returns the first node."
+    ],
+    [
+      "wma",
+      "a",
+      "(I)Leo;",
+      "next",
+      "Source-purpose review: Returns the next node in the hash table, continuing into later buckets if needed."
+    ],
+    [
+      "wma",
+      "a",
+      "(B)Leo;",
+      "findNextWithSameKey",
+      "Source-purpose review: Continues the lookup in the current bucket until the next node with the previously searched key is found."
     ]
   ],
   "fields": [
