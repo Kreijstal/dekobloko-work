@@ -1424,6 +1424,81 @@
       "sp",
       "GameSocketState",
       "Holds the active game socket and connection-related state."
+    ],
+    [
+      "ak",
+      "AchievementSubmission",
+      "Intrusive queued submission for the achievement service, with numeric result fields serialized by the outbound packet writer."
+    ],
+    [
+      "al",
+      "HighscoreLookupRequest",
+      "Tracks the request key, requested row limit and number of columns for a highscore lookup."
+    ],
+    [
+      "cb",
+      "HighscoreSubmissionQueue",
+      "Holds the pending highscore submissions used to pair service acknowledgments with queued requests."
+    ],
+    [
+      "d",
+      "DungeonLocalizationResources",
+      "Holds the resource archive from which localization loads named text, along with shared overlay and chat resources."
+    ],
+    [
+      "fn",
+      "HighscoreSubmission",
+      "Stores the request key of a queued highscore submission and its result payload fields."
+    ],
+    [
+      "kj",
+      "ProgressLookupRequest",
+      "Stores the queued progress lookup selector and destination array for the returned values."
+    ],
+    [
+      "mi",
+      "DungeonMusicAndMenuResources",
+      "Loads the game music tracks and builds menu button artwork and layout."
+    ],
+    [
+      "mj",
+      "HighscorePlayerNameRecord",
+      "Holds the display name, alternate name and deduplication flag for a player referenced by highscore results."
+    ],
+    [
+      "mm",
+      "ProgressUpdateRequest",
+      "Stores the progress update key and its numeric data while awaiting acknowledgment."
+    ],
+    [
+      "qd",
+      "RaidPartySelectionState",
+      "Holds the slot flags used while selecting the raid party from the stable."
+    ],
+    [
+      "qj",
+      "DungeonRoomPreviewState",
+      "Holds the room array used by the dungeon builder preview, with display text and rendering helpers."
+    ],
+    [
+      "sn",
+      "DungeonFrameDrawing",
+      "Draws nine-slice frames used by widgets and holds additional game UI resources."
+    ],
+    [
+      "td",
+      "AccountCreationFlow",
+      "Starts account creation and saves the pending user input while the service advances."
+    ],
+    [
+      "ui",
+      "HighscoreServiceReplies",
+      "Reads highscore lookup rows or submission acknowledgments and matches them with queued requests."
+    ],
+    [
+      "ul",
+      "ChatHistory",
+      "Maintains the bounded array of received chat messages."
     ]
   ],
   "methods": [
@@ -16777,6 +16852,503 @@
       "(ILwh;ZZ)V",
       "transitionMusicWithVolume",
       "Source-purpose review: Transitions to the selected music track with its configured volume, or clears playback when no track is supplied."
+    ],
+    [
+      "ib",
+      "b",
+      "(B)I",
+      "getKeyboardIdleTicks",
+      "Source-purpose review: Returns the keyboard idle counter incremented while draining the input queue."
+    ],
+    [
+      "tp",
+      "c",
+      "(B)Z",
+      "hasOptedInToAccountEmails",
+      "Source-purpose review: Reads the registration form’s email updates checkbox value."
+    ],
+    [
+      "vk",
+      "a",
+      "(B)V",
+      "closeClientMessageDialog",
+      "Source-purpose review: Clears the shared client message dialog visibility flag."
+    ],
+    [
+      "wa",
+      "b",
+      "(I)[I",
+      "createEightSlotWorkArray",
+      "Source-purpose review: Creates an eight-element integer working array."
+    ],
+    [
+      "bp",
+      "a",
+      "(IBLjava/lang/String;)Lum;",
+      "createProxySocketConnector",
+      "Source-purpose review: Creates and initializes a socket connector with the supplied host and port."
+    ],
+    [
+      "g",
+      "a",
+      "(ZZBZ)Ljava/lang/String;",
+      "getSaveResultsPrompt",
+      "Source-purpose review: Chooses the save-results prompt variant using the three boolean options."
+    ],
+    [
+      "rm",
+      "a",
+      "(BLjava/lang/CharSequence;C)I",
+      "countCharacterOccurrences",
+      "Source-purpose review: Counts occurrences of the requested character in the given text."
+    ],
+    [
+      "ea",
+      "c",
+      "(I)V",
+      "clearMeshDepthBucketCounts",
+      "Source-purpose review: Zeros mesh depth bucket counts from the supplied start index."
+    ],
+    [
+      "sm",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "hasInvalidPasswordLength",
+      "Source-purpose review: Checks for a missing password or a length outside the configured bounds."
+    ],
+    [
+      "lk",
+      "a",
+      "(Ljava/lang/String;Lnh;Ljava/lang/String;B)Ljava/lang/String;",
+      "formatArchiveLoadingStatus",
+      "Source-purpose review: Formats the archive’s loading percentage when available and otherwise returns the fallback text."
+    ],
+    [
+      "sj",
+      "a",
+      "(Ljava/lang/CharSequence;I)Z",
+      "isSignedDecimalInteger",
+      "Source-purpose review: Checks whether the given text represents a signed base-ten integer."
+    ],
+    [
+      "jf",
+      "a",
+      "(ILnh;IB)Lcn;",
+      "loadFirstOpaqueSpriteById",
+      "Source-purpose review: Decodes a sprite group by numeric IDs and builds its first RGB sprite."
+    ],
+    [
+      "b",
+      "a",
+      "(Ljava/lang/String;I)Ljava/lang/String;",
+      "colorTextRed",
+      "Source-purpose review: Wraps text in a red color tag."
+    ],
+    [
+      "fl",
+      "a",
+      "(ILnh;)Z",
+      "tryLoadAllArchiveGroups",
+      "Source-purpose review: Polls the resource archive for availability of every group."
+    ],
+    [
+      "uo",
+      "a",
+      "(ZIZIIZ)Lnh;",
+      "createCachedResourceArchive",
+      "Source-purpose review: Opens or reuses the archive cache stores and constructs the resource archive for the requested index."
+    ],
+    [
+      "gl",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)Z",
+      "nameContainsPasswordOrReverse",
+      "Source-purpose review: Removes underscores from the account name and checks whether it contains the candidate password or its reversal."
+    ],
+    [
+      "lp",
+      "a",
+      "(IIIII[Lcn;ILse;IIII[Lcn;III[Lcn;ILse;II)V",
+      "configureAccountThemeFromSprites",
+      "Source-purpose review: Wraps sprite arrays as frame sets and installs the account interface theme."
+    ],
+    [
+      "oi",
+      "a",
+      "(IIILnh;)[Lcn;",
+      "loadOpaqueSpriteFramesById",
+      "Source-purpose review: Decodes the sprite sheet by numeric archive indices and constructs its opaque sprites."
+    ],
+    [
+      "qm",
+      "a",
+      "(IIZLjava/lang/String;Ljava/lang/String;ILjava/lang/String;)I",
+      "pollAccountCreationRequest",
+      "Source-purpose review: Wraps account identifiers and polls the account registration service."
+    ],
+    [
+      "da",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;ILnh;)[Lcn;",
+      "loadRgbSpriteFramesByName",
+      "Source-purpose review: Resolves the named archive group and file then loads the image frames."
+    ],
+    [
+      "fo",
+      "a",
+      "(I)[Lcn;",
+      "buildDecodedOpaqueSprites",
+      "Source-purpose review: Expands palette indices into RGB pixels and creates one sprite per decoded frame."
+    ],
+    [
+      "kk",
+      "a",
+      "(Lnh;Lnh;Ljava/lang/String;ILjava/lang/String;)Ltj;",
+      "loadBitmapFontByName",
+      "Source-purpose review: Resolves font and glyph data from the group and file names and loads the bitmap font."
+    ],
+    [
+      "ib",
+      "a",
+      "(I[Lcn;)V",
+      "setMembershipSlideshowSprites",
+      "Source-purpose review: Stores the membership slides and checks that a supplied slide array has at least three frames."
+    ],
+    [
+      "qa",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/String;Lnh;)[Lq;",
+      "loadIndexedSpriteFramesByName",
+      "Source-purpose review: Resolves the archive indices from the names and loads indexed sprite frames."
+    ],
+    [
+      "dj",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "containsNonAsciiAlphanumeric",
+      "Source-purpose review: Checks for any character outside the ASCII letter and digit predicates."
+    ],
+    [
+      "fl",
+      "a",
+      "(ILnh;II)Lq;",
+      "loadFirstIndexedSpriteById",
+      "Source-purpose review: Loads a sprite sheet by archive IDs and constructs its first indexed sprite."
+    ],
+    [
+      "bk",
+      "b",
+      "(I)Ljava/lang/String;",
+      "getVisibleTooltipText",
+      "Source-purpose review: Returns the tooltip text during the allowed display interval."
+    ],
+    [
+      "ff",
+      "a",
+      "(B)Lcn;",
+      "buildFirstDecodedOpaqueSprite",
+      "Source-purpose review: Expands the first decoded frame into an RGB sprite and clears the sprite decoding state."
+    ],
+    [
+      "j",
+      "a",
+      "(Ljava/lang/String;B)Z",
+      "hasUniformCharacters",
+      "Source-purpose review: Checks whether all characters match the first character."
+    ],
+    [
+      "td",
+      "a",
+      "(Ljava/lang/String;ZZLjava/lang/String;Lrg;ILjava/lang/String;)Z",
+      "beginAccountCreation",
+      "Source-purpose review: Opens the account creation dialog and stores the form state for the next service step."
+    ],
+    [
+      "j",
+      "a",
+      "(BLjava/net/URL;Ljava/applet/Applet;)Ljava/net/URL;",
+      "applyAppletContextToNavigationUrl",
+      "Source-purpose review: Adds the active applet settings and session context to the requested navigation URL when they differ from the original parameters."
+    ],
+    [
+      "kk",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;B)Ljava/lang/String;",
+      "replaceAllLiteral",
+      "Source-purpose review: Replaces every non-overlapping occurrence of a literal string."
+    ],
+    [
+      "uo",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;)Z",
+      "containsNameOrReverseWithoutUnderscores",
+      "Source-purpose review: Removes underscores from the name and checks whether the other string contains that name or its reversal."
+    ],
+    [
+      "rf",
+      "a",
+      "(IBLnh;I)[Lq;",
+      "loadIndexedSpriteFramesById",
+      "Source-purpose review: Decodes the sprite sheet by archive IDs and builds its indexed sprites."
+    ],
+    [
+      "mj",
+      "a",
+      "(Ljava/lang/String;B)Z",
+      "isFriendByName",
+      "Source-purpose review: Reports whether the name resolves to a friend record."
+    ],
+    [
+      "bp",
+      "b",
+      "(I)V",
+      "consumeKeyboardQueue",
+      "Source-purpose review: Applies queued key-down and key-up state changes and advances the idle counter."
+    ],
+    [
+      "uc",
+      "a",
+      "(IC)Z",
+      "isAsciiLetter",
+      "Source-purpose review: Tests whether the character is in the uppercase or lowercase ASCII letter ranges."
+    ],
+    [
+      "oe",
+      "a",
+      "(BZLjava/applet/Applet;Ljava/lang/String;)V",
+      "openExternalUrl",
+      "Source-purpose review: Opens a URL through the platform browser or the applet context."
+    ],
+    [
+      "ed",
+      "a",
+      "(ZLwj;)V",
+      "writeReflectionCheckReplies",
+      "Source-purpose review: Processes ready reflection requests and writes their results into the reply buffer."
+    ],
+    [
+      "kg",
+      "d",
+      "(B)V",
+      "recreateGameCanvas",
+      "Source-purpose review: Detaches the old game canvas and creates a replacement in the current host container."
+    ],
+    [
+      "hh",
+      "a",
+      "(Lnh;Lnh;IBI)Lgp;",
+      "loadAlphaMaskFontById",
+      "Source-purpose review: Loads glyph masks and font metrics by archive IDs and constructs the alpha-mask font."
+    ],
+    [
+      "sn",
+      "a",
+      "(II[Lcn;III)V",
+      "drawNineSliceFrame",
+      "Source-purpose review: Paints the corners, edges, and center of a rectangular frame from its sprite pieces."
+    ],
+    [
+      "qh",
+      "a",
+      "(ZLcd;Lcd;)I",
+      "pollAccountIdentifierValidation",
+      "Source-purpose review: Polls account validation using the supplied identifier records."
+    ],
+    [
+      "je",
+      "a",
+      "(I[Lcf;)Lo;",
+      "playRandomSoundEffect",
+      "Source-purpose review: Chooses a random sound effect from the supplied set and starts playback."
+    ],
+    [
+      "pa",
+      "a",
+      "(BLnh;Ljava/lang/String;Ljava/lang/String;)Lq;",
+      "loadFirstIndexedSpriteByName",
+      "Source-purpose review: Resolves the sprite group and file names and loads the first indexed frame."
+    ],
+    [
+      "uf",
+      "c",
+      "(I)V",
+      "clearMeshPriorityCounts",
+      "Source-purpose review: Zeros all of the mesh face-priority bucket counters."
+    ],
+    [
+      "uj",
+      "a",
+      "(Ljava/util/Random;II)I",
+      "nextBoundedRandomInt",
+      "Source-purpose review: Uses bit scaling or rejection sampling to draw a random integer within the given positive bound."
+    ],
+    [
+      "sm",
+      "a",
+      "(Ljava/lang/Throwable;ILjava/lang/String;)V",
+      "reportClientError",
+      "Source-purpose review: Formats client errors, logs them locally, and forwards a report through the applet host when available."
+    ],
+    [
+      "sf",
+      "d",
+      "(I)V",
+      "compactMeshDepthBuckets",
+      "Source-purpose review: Moves mesh face indices from individually allocated depth buckets into a contiguous sequence."
+    ],
+    [
+      "gh",
+      "a",
+      "(ILjava/lang/String;Z)V",
+      "showLoginProgressDialog",
+      "Source-purpose review: Creates and attaches the account login progress widget with the supplied status text."
+    ],
+    [
+      "ef",
+      "a",
+      "(IILnh;ILnh;)Ltj;",
+      "loadBitmapFontById",
+      "Source-purpose review: Decodes glyph data from the sprite archive and loads the matching font metrics by numeric IDs."
+    ],
+    [
+      "oe",
+      "a",
+      "(Ljava/lang/String;Ljava/applet/Applet;B)V",
+      "openAppletRelativeUrl",
+      "Source-purpose review: Expands a relative URL against the applet code base and opens it with the current applet context."
+    ],
+    [
+      "g",
+      "a",
+      "(ILak;B)V",
+      "writeAchievementSubmissionPacket",
+      "Source-purpose review: Writes the queued achievement result values into the outbound packet."
+    ],
+    [
+      "vb",
+      "a",
+      "(IBLak;)V",
+      "enqueueAndSendAchievementSubmission",
+      "Source-purpose review: Registers the pending achievement submission and sends the corresponding packet."
+    ],
+    [
+      "hl",
+      "a",
+      "(IILal;)V",
+      "writeHighscoreLookupPacket",
+      "Source-purpose review: Writes the highscore lookup request key, row limit and requested number of columns."
+    ],
+    [
+      "hd",
+      "a",
+      "(Z)V",
+      "handleProgressServiceReply",
+      "Source-purpose review: Processes progress lookup values or a matching update acknowledgment."
+    ],
+    [
+      "ta",
+      "a",
+      "(BILkj;)V",
+      "writeProgressLookupPacket",
+      "Source-purpose review: Writes the request type and selector for a pending progress lookup."
+    ],
+    [
+      "oj",
+      "a",
+      "(ILmm;Z)V",
+      "writeProgressUpdatePacket",
+      "Source-purpose review: Writes the progress update key and numeric payload, then finalizes the packet size."
+    ],
+    [
+      "ko",
+      "a",
+      "(ZI)V",
+      "resendPendingProgressRequests",
+      "Source-purpose review: Resends progress updates and lookups still pending in the client queues."
+    ],
+    [
+      "ui",
+      "a",
+      "(I)V",
+      "handleHighscoreServiceReply",
+      "Source-purpose review: Reads a highscore lookup response or discards a pending submission after acknowledgment."
+    ],
+    [
+      "di",
+      "a",
+      "([II)Z",
+      "pollIncomingGamePacket",
+      "Source-purpose review: Polls the game connection for the next packet, including packets deliberately held in the local delay queue."
+    ],
+    [
+      "kn",
+      "a",
+      "(Lnh;Ljava/lang/String;Ljava/lang/String;I)[Lcn;",
+      "loadOpaqueSpriteFramesByName",
+      "Source-purpose review: Resolves named archive resources into numeric indices and loads their RGB sprite frames."
+    ],
+    [
+      "pi",
+      "a",
+      "([IIIIIII)V",
+      "defineMenuPageLayout",
+      "Source-purpose review: Stores the action positions and dimensions for the selected menu page."
+    ],
+    [
+      "fc",
+      "a",
+      "(Lqk;IIIIIIIIIILqk;IIIILse;Lqk;ILse;I)V",
+      "configureMenuTheme",
+      "Source-purpose review: Applies frame sprites, fonts and geometry to the themed menus."
+    ],
+    [
+      "qf",
+      "a",
+      "(IZLjava/lang/String;Ljava/lang/String;)Lhl;",
+      "createLoginCredentialsFromText",
+      "Source-purpose review: Creates a login payload with an email address or an encoded legacy account name."
+    ],
+    [
+      "qf",
+      "a",
+      "(Ljava/lang/CharSequence;I)Ljava/lang/String;",
+      "normalizeRegistrationPassword",
+      "Source-purpose review: Lowercases ASCII letters, converts other characters outside letters and digits to underscores, and caps the result at 20 characters."
+    ],
+    [
+      "ua",
+      "a",
+      "(BZLjava/lang/CharSequence;)Z",
+      "isValidDisplayName",
+      "Source-purpose review: Checks the structure of a proposed display name and validates its individual characters."
+    ],
+    [
+      "pe",
+      "a",
+      "(Ljava/lang/CharSequence;CB)Z",
+      "canAppendDisplayNameCharacter",
+      "Source-purpose review: Checks character validity, length and spacing before adding a character to a display name."
+    ],
+    [
+      "pe",
+      "a",
+      "(IIIII)[Lcn;",
+      "createSolidNineSliceSprites",
+      "Source-purpose review: Creates the colored sprite pieces used to paint a simple panel border and center."
+    ],
+    [
+      "b",
+      "a",
+      "(IIBZLqh;)V",
+      "bucketVisibleMeshFacesByDepth",
+      "Source-purpose review: Resets the rasterizer’s bucket counters and groups visible mesh faces by depth."
+    ],
+    [
+      "ul",
+      "a",
+      "(Lla;I)V",
+      "appendBoundedChatHistory",
+      "Source-purpose review: Adds an incoming message and trims existing messages using channel and group limits."
     ]
   ],
   "fields": [
