@@ -1054,6 +1054,21 @@
       "o",
       "DungeonSoundEffectPlayback",
       "Holds the registered audio playback stream and its sound effect identifier."
+    ],
+    [
+      "bf",
+      "GlowingOrbAnimation",
+      "Maintains the particles and color gradients for the rendered glowing orb."
+    ],
+    [
+      "jh",
+      "NormalMappedRenderTargetStack",
+      "Saves and restores the color raster, normal-map raster, and clipping bounds for nested draws."
+    ],
+    [
+      "pi",
+      "WidgetStyle",
+      "Stores and draws widget frame sprites, content image, offsets, and text color and opacity."
     ]
   ],
   "methods": [
@@ -13397,6 +13412,377 @@
       "(I)V",
       "initializeDungeonBuilderControls",
       "Source-purpose review: Constructs and registers the dungeon builder controls and room sidebar."
+    ],
+    [
+      "bf",
+      "a",
+      "(II)V",
+      "initializeOrbParticlesAndPalettes",
+      "Source-purpose review: Allocates particle state and precomputes base and halo color gradients."
+    ],
+    [
+      "bf",
+      "a",
+      "(Ljava/lang/String;Ltg;ILse;I)V",
+      "computeJustifiedCaretPositions",
+      "Source-purpose review: Stores the x position of each caret, accounting for extra space width and markup tags."
+    ],
+    [
+      "bf",
+      "a",
+      "(ZI)V",
+      "drawDecoratedInterfaceFrame",
+      "Source-purpose review: Draws the standard interface frame and optional randomized decoration at its top edge."
+    ],
+    [
+      "bf",
+      "a",
+      "(IIZI)V",
+      "drawGlowingOrb",
+      "Source-purpose review: Draws the orb, projected particles, and halo using the prepared palettes."
+    ],
+    [
+      "bf",
+      "a",
+      "(I)V",
+      "advanceOrbParticles",
+      "Source-purpose review: Moves particles toward their targets and assigns a new random target to the next recycled particle."
+    ],
+    [
+      "bf",
+      "a",
+      "(IIIILjava/lang/String;)V",
+      "loadRoomAnimationSet",
+      "Source-purpose review: Loads the defeat, special, and reveal animation variants with a shared archive name prefix."
+    ],
+    [
+      "jh",
+      "b",
+      "()V",
+      "restoreRenderTarget",
+      "Source-purpose review: Pops the target and restores the previous color raster, clip, and normal map."
+    ],
+    [
+      "jh",
+      "a",
+      "(Lph;)V",
+      "pushNormalMappedRenderTarget",
+      "Source-purpose review: Saves the current target and binds both raster layers from the requested sprite."
+    ],
+    [
+      "jh",
+      "b",
+      "(Lph;)V",
+      "bindNormalMappedSprite",
+      "Source-purpose review: Binds the paired color sprite and normals array from a normal-mapped sprite."
+    ],
+    [
+      "jh",
+      "c",
+      "()V",
+      "saveRenderTarget",
+      "Source-purpose review: Pushes the current color raster, clip, and normal map onto the render-target stack."
+    ],
+    [
+      "jh",
+      "a",
+      "(Lcn;)V",
+      "pushColorRenderTarget",
+      "Source-purpose review: Saves the current target and binds the supplied RGB sprite for color rendering."
+    ],
+    [
+      "jh",
+      "a",
+      "(Lcn;[I)V",
+      "bindColorAndNormalRasters",
+      "Source-purpose review: Binds an RGB sprite and the matching normal-map array as the current raster layers."
+    ],
+    [
+      "lj",
+      "a",
+      "(IIIILph;)V",
+      "drawLitSpriteAndNormals",
+      "Source-purpose review: Applies dungeon lighting to a sprite and draws its associated surface normals at the same position."
+    ],
+    [
+      "lj",
+      "a",
+      "(ZI)I",
+      "getRoomDoorMask",
+      "Source-purpose review: Returns four direction bits when the corresponding adjacent room door exists."
+    ],
+    [
+      "lj",
+      "d",
+      "(I)V",
+      "clearViewportStaticReferences",
+      "Source-purpose review: Clears the shared references held by the isometric viewport class."
+    ],
+    [
+      "lj",
+      "a",
+      "(IIIIII)V",
+      "drawDungeonEntitySprite",
+      "Source-purpose review: Draws the entity sprite centered on its bottom edge, with optional scaling and opacity."
+    ],
+    [
+      "lj",
+      "b",
+      "(IIIII)V",
+      "drawDungeonRoomSilhouette",
+      "Source-purpose review: Draws the room silhouette with the supplied color, using an empty tile for unrevealed rooms other than the hoard."
+    ],
+    [
+      "lj",
+      "a",
+      "(Lcn;IIII)V",
+      "drawRoomSpriteWithLighting",
+      "Source-purpose review: Blits a room sprite modulated by a combination of local, neighboring, and temporary colored light."
+    ],
+    [
+      "lj",
+      "a",
+      "(BIII)V",
+      "drawRaidPartyInRoom",
+      "Source-purpose review: Draws the active raiders in a position and scale layout chosen by party size."
+    ],
+    [
+      "lj",
+      "a",
+      "(IIII)V",
+      "drawIsometricDungeonRoom",
+      "Source-purpose review: Draws the room floor, visibility overlays, connections, and visible occupants."
+    ],
+    [
+      "lj",
+      "a",
+      "(IIIII)V",
+      "createRoomLight",
+      "Source-purpose review: Creates a colored room light at the isometric position of the selected light slot."
+    ],
+    [
+      "lj",
+      "c",
+      "(B)V",
+      "refreshRevealedRoomLights",
+      "Source-purpose review: Refreshes lighting for revealed rooms outside the four entrance corners."
+    ],
+    [
+      "lj",
+      "a",
+      "(BI)I",
+      "getFlickeringRoomLightIntensity",
+      "Source-purpose review: Computes room light strength using its fade-in, time-varying noise, and a minimum intensity."
+    ],
+    [
+      "ph",
+      "e",
+      "(II)V",
+      "drawOpaqueNormalMap",
+      "Source-purpose review: Copies every normal-map pixel within the clipped sprite bounds."
+    ],
+    [
+      "ph",
+      "g",
+      "(II)V",
+      "drawNormalMapFlippedVertically",
+      "Source-purpose review: Copies nonzero normals with the destination rows flipped and the Y normal sign toggled."
+    ],
+    [
+      "ph",
+      "h",
+      "(II)V",
+      "draw",
+      "Source-purpose review: Draws the sprite color and nontransparent surface normals."
+    ],
+    [
+      "ph",
+      "a",
+      "(Lnh;Ljava/lang/String;Ljava/lang/String;)Lph;",
+      "loadNormalMappedSprite",
+      "Source-purpose review: Loads artwork and its companion normals or derives normals from the color silhouette."
+    ],
+    [
+      "ph",
+      "f",
+      "(II)V",
+      "drawFlippedBothAxes",
+      "Source-purpose review: Draws the color sprite and normals flipped horizontally and vertically."
+    ],
+    [
+      "ph",
+      "a",
+      "([I[IIIIIII)V",
+      "copyNormalMapPixels",
+      "Source-purpose review: Copies the source normals directly into the destination with row strides."
+    ],
+    [
+      "ph",
+      "i",
+      "(II)V",
+      "drawFlippedVertical",
+      "Source-purpose review: Draws the color sprite and vertically flipped normals."
+    ],
+    [
+      "ph",
+      "c",
+      "(II)V",
+      "drawNormalMapFlippedBothAxes",
+      "Source-purpose review: Copies nonzero normals with both axes mirrored and both normal components toggled."
+    ],
+    [
+      "ph",
+      "d",
+      "(II)V",
+      "drawNormalMap",
+      "Source-purpose review: Draws the nonzero normal-map pixels inside the raster clip bounds."
+    ],
+    [
+      "ph",
+      "a",
+      "(II)V",
+      "drawNormalMapFlippedHorizontally",
+      "Source-purpose review: Copies nonzero normals from reversed source columns and toggles the X normal component."
+    ],
+    [
+      "ph",
+      "b",
+      "(II)V",
+      "drawOpaque",
+      "Source-purpose review: Draws the full color and normal rasters over the clipped destination."
+    ],
+    [
+      "ph",
+      "a",
+      "(Lcn;)[I",
+      "generateNormalsFromSilhouette",
+      "Source-purpose review: Derives horizontal and vertical normal components from contiguous opaque runs in the source image."
+    ],
+    [
+      "ph",
+      "a",
+      "([I[IIIIIIIII)V",
+      "blitNonzeroNormals",
+      "Source-purpose review: Copies nonzero normals in forward column order with the optional component mask."
+    ],
+    [
+      "ph",
+      "j",
+      "(II)V",
+      "drawFlippedHorizontal",
+      "Source-purpose review: Draws the color sprite and horizontally flipped normals."
+    ],
+    [
+      "ph",
+      "b",
+      "([I[IIIIIIIII)V",
+      "blitNonzeroNormalsReversed",
+      "Source-purpose review: Copies nonzero normals in reverse source column order with the selected component mask."
+    ],
+    [
+      "pi",
+      "a",
+      "(ILlm;IILan;)V",
+      "drawWidgetAppearance",
+      "Source-purpose review: Paints the widget frame, sprite, and label with its alignment and style settings."
+    ],
+    [
+      "pi",
+      "a",
+      "(II)Lpi;",
+      "setTextColor",
+      "Source-purpose review: Sets the color passed to the widget text renderer."
+    ],
+    [
+      "pi",
+      "d",
+      "(II)Lpi;",
+      "setTextShadowColor",
+      "Source-purpose review: Sets the shadow color passed alongside the widget text color."
+    ],
+    [
+      "pi",
+      "a",
+      "([Lcn;Z)Lpi;",
+      "setFrameSprites",
+      "Source-purpose review: Sets the sprites used to draw the widget frame."
+    ],
+    [
+      "pi",
+      "a",
+      "(ZLpi;)V",
+      "copyStyleTo",
+      "Source-purpose review: Copies the current style properties into another widget style."
+    ],
+    [
+      "pi",
+      "a",
+      "(ILjava/lang/String;[IILse;I)V",
+      "drawStyledHeading",
+      "Source-purpose review: Builds a styled heading and draws it at the supplied position."
+    ],
+    [
+      "pi",
+      "c",
+      "(II)Lpi;",
+      "setVerticalContentOffset",
+      "Source-purpose review: Sets the offset added to the vertical placement of this style’s content."
+    ],
+    [
+      "pi",
+      "a",
+      "(ILq;[I)Lq;",
+      "copyIndexedSpriteWithPalette",
+      "Source-purpose review: Constructs an indexed sprite with the supplied palette and inherited pixel data and dimensions."
+    ],
+    [
+      "pi",
+      "b",
+      "(I)V",
+      "resetAppearance",
+      "Source-purpose review: Restores the default widget appearance, including its raster, content, offsets and text colors."
+    ],
+    [
+      "pi",
+      "b",
+      "(II)Lpi;",
+      "setHorizontalContentOffset",
+      "Source-purpose review: Sets the offset added to the horizontal placement of this style’s content."
+    ],
+    [
+      "pi",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;IILnh;)[B",
+      "assembleArchivedJpeg",
+      "Source-purpose review: Combines the archived scan, quantization tables and Huffman tables into a complete JPEG with the supplied dimensions."
+    ],
+    [
+      "pi",
+      "a",
+      "(Llm;BLpi;ILan;I)V",
+      "applyStyleOverrides",
+      "Source-purpose review: Draws and resets the base style when requested, then copies the defined overrides to it."
+    ],
+    [
+      "pi",
+      "a",
+      "(BZ)Lpi;",
+      "setDrawBaseBeforeOverrides",
+      "Source-purpose review: Controls whether the base style is drawn and reset before applying this style."
+    ],
+    [
+      "rp",
+      "a",
+      "(IIBII[[II)V",
+      "drawBeveledPanelBorder",
+      "Source-purpose review: Draws the highlight and shadow edges of a recessed panel from a shade palette."
+    ],
+    [
+      "rp",
+      "a",
+      "(Ljava/lang/String;I)[B",
+      "readNamedGameTextBytes",
+      "Source-purpose review: Reads an encoded game text resource by name from the text archive."
     ]
   ],
   "fields": [

@@ -374,6 +374,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:bf",
+      "originalName": "bf",
+      "to": "GlowingOrbAnimation",
+      "evidence": "Maintains the particles and color gradients for the rendered glowing orb.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:bg",
       "originalName": "bg",
       "to": "RenownRankingsScreen",
@@ -990,6 +997,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:jh",
+      "originalName": "jh",
+      "to": "NormalMappedRenderTargetStack",
+      "evidence": "Saves and restores the color raster, normal-map raster, and clipping bounds for nested draws.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ji",
       "originalName": "ji",
       "to": "ModalDialogHost",
@@ -1379,6 +1393,13 @@
       "originalName": "ph",
       "to": "NormalMappedSprite",
       "evidence": "Draws a sprite with per-pixel lighting from the supplied normal map.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:pi",
+      "originalName": "pi",
+      "to": "WidgetStyle",
+      "evidence": "Stores and draws widget frame sprites, content image, offsets, and text color and opacity.",
       "confidence": "reviewed"
     },
     {
@@ -2677,10 +2698,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bf.a(I)V",
+      "originalName": "a",
+      "to": "advanceOrbParticles",
+      "evidence": "Source-purpose review: Moves particles toward their targets and assigns a new random target to the next recycled particle.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(II)V",
+      "originalName": "a",
+      "to": "initializeOrbParticlesAndPalettes",
+      "evidence": "Source-purpose review: Allocates particle state and precomputes base and halo color gradients.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bf.a(IIB)I",
       "originalName": "a",
       "to": "integerPower",
       "evidence": "Exponentiation-by-squaring helper with signed32-bit multiplication and right shifts. Preserve each actual base/exponent/seed-or-terminal/guard parameter arrangement,global control reads,side effects,early returns and exception wrapper;do not substitute Math.pow. Pre-rename body SHA256 7ac36d2d3dba866d9c10fd1ee60421bfbea235700471281ec2fd13b77122c165. Complete method bodies and their variants reviewed with exact original descriptors,own-field accesses and bound audio caller contexts. Identifier-only naming;preserve argument widths,guards,signed overflow,FP evaluation,shared aliases,all partial writes,call/allocation/exception order,modifiers and override/native bindings. Existing meaningful names remain unchanged;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(IIIILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "loadRoomAnimationSet",
+      "evidence": "Source-purpose review: Loads the defeat, special, and reveal animation variants with a shared archive name prefix.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(IIZI)V",
+      "originalName": "a",
+      "to": "drawGlowingOrb",
+      "evidence": "Source-purpose review: Draws the orb, projected particles, and halo using the prepared palettes.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(Ljava/lang/String;Ltg;ILse;I)V",
+      "originalName": "a",
+      "to": "computeJustifiedCaretPositions",
+      "evidence": "Source-purpose review: Stores the x position of each caret, accounting for extra space width and markup tags.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(ZI)V",
+      "originalName": "a",
+      "to": "drawDecoratedInterfaceFrame",
+      "evidence": "Source-purpose review: Draws the standard interface frame and optional randomized decoration at its top edge.",
       "confidence": "reviewed"
     },
     {
@@ -7710,6 +7773,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jh.a(Lcn;)V",
+      "originalName": "a",
+      "to": "pushColorRenderTarget",
+      "evidence": "Source-purpose review: Saves the current target and binds the supplied RGB sprite for color rendering.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jh.a(Lcn;[I)V",
+      "originalName": "a",
+      "to": "bindColorAndNormalRasters",
+      "evidence": "Source-purpose review: Binds an RGB sprite and the matching normal-map array as the current raster layers.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jh.a(Lph;)V",
+      "originalName": "a",
+      "to": "pushNormalMappedRenderTarget",
+      "evidence": "Source-purpose review: Saves the current target and binds both raster layers from the requested sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jh.b()V",
+      "originalName": "b",
+      "to": "restoreRenderTarget",
+      "evidence": "Source-purpose review: Pops the target and restores the previous color raster, clip, and normal map.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jh.b(Lph;)V",
+      "originalName": "b",
+      "to": "bindNormalMappedSprite",
+      "evidence": "Source-purpose review: Binds the paired color sprite and normals array from a normal-mapped sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jh.c()V",
+      "originalName": "c",
+      "to": "saveRenderTarget",
+      "evidence": "Source-purpose review: Pushes the current color raster, clip, and normal map onto the render-target stack.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ji.a(IIII)V",
       "originalName": "a",
       "to": "drawWidget",
@@ -8599,6 +8704,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lj.a(BI)I",
+      "originalName": "a",
+      "to": "getFlickeringRoomLightIntensity",
+      "evidence": "Source-purpose review: Computes room light strength using its fade-in, time-varying noise, and a minimum intensity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lj.a(BIII)V",
+      "originalName": "a",
+      "to": "drawRaidPartyInRoom",
+      "evidence": "Source-purpose review: Draws the active raiders in a position and scale layout chosen by party size.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lj.a(I)V",
       "originalName": "a",
       "to": "clearTileHighlight",
@@ -8620,6 +8739,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lj.a(IIII)V",
+      "originalName": "a",
+      "to": "drawIsometricDungeonRoom",
+      "evidence": "Source-purpose review: Draws the room floor, visibility overlays, connections, and visible occupants.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lj.a(IIIII)V",
+      "originalName": "a",
+      "to": "createRoomLight",
+      "evidence": "Source-purpose review: Creates a colored room light at the isometric position of the selected light slot.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lj.a(IIIIII)V",
+      "originalName": "a",
+      "to": "drawDungeonEntitySprite",
+      "evidence": "Source-purpose review: Draws the entity sprite centered on its bottom edge, with optional scaling and opacity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lj.a(IIIILph;)V",
+      "originalName": "a",
+      "to": "drawLitSpriteAndNormals",
+      "evidence": "Source-purpose review: Applies dungeon lighting to a sprite and draws its associated surface normals at the same position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lj.a(Lcn;IIII)V",
+      "originalName": "a",
+      "to": "drawRoomSpriteWithLighting",
+      "evidence": "Source-purpose review: Blits a room sprite modulated by a combination of local, neighboring, and temporary colored light.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lj.a(Ljava/awt/Component;B)V",
       "originalName": "a",
       "to": "attachKeyboardListeners",
@@ -8631,6 +8785,13 @@
       "originalName": "a",
       "to": "drawTileHighlight",
       "evidence": "Source-purpose review: Draws the current tile highlight when supported by the view.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lj.a(ZI)I",
+      "originalName": "a",
+      "to": "getRoomDoorMask",
+      "evidence": "Source-purpose review: Returns four direction bits when the corresponding adjacent room door exists.",
       "confidence": "reviewed"
     },
     {
@@ -8669,10 +8830,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lj.b(IIIII)V",
+      "originalName": "b",
+      "to": "drawDungeonRoomSilhouette",
+      "evidence": "Source-purpose review: Draws the room silhouette with the supplied color, using an empty tile for unrevealed rooms other than the hoard.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lj.c(B)V",
+      "originalName": "c",
+      "to": "refreshRevealedRoomLights",
+      "evidence": "Source-purpose review: Refreshes lighting for revealed rooms outside the four entrance corners.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lj.c(I)V",
       "originalName": "c",
       "to": "advanceTileAnimations",
       "evidence": "Source-purpose review: Advances animation state for the dungeon view.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lj.d(I)V",
+      "originalName": "d",
+      "to": "clearViewportStaticReferences",
+      "evidence": "Source-purpose review: Clears the shared references held by the isometric viewport class.",
       "confidence": "reviewed"
     },
     {
@@ -10755,6 +10937,111 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ph.a(II)V",
+      "originalName": "a",
+      "to": "drawNormalMapFlippedHorizontally",
+      "evidence": "Source-purpose review: Copies nonzero normals from reversed source columns and toggles the X normal component.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.a(Lcn;)[I",
+      "originalName": "a",
+      "to": "generateNormalsFromSilhouette",
+      "evidence": "Source-purpose review: Derives horizontal and vertical normal components from contiguous opaque runs in the source image.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.a(Lnh;Ljava/lang/String;Ljava/lang/String;)Lph;",
+      "originalName": "a",
+      "to": "loadNormalMappedSprite",
+      "evidence": "Source-purpose review: Loads artwork and its companion normals or derives normals from the color silhouette.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.a([I[IIIIIII)V",
+      "originalName": "a",
+      "to": "copyNormalMapPixels",
+      "evidence": "Source-purpose review: Copies the source normals directly into the destination with row strides.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.a([I[IIIIIIIII)V",
+      "originalName": "a",
+      "to": "blitNonzeroNormals",
+      "evidence": "Source-purpose review: Copies nonzero normals in forward column order with the optional component mask.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.b(II)V",
+      "originalName": "b",
+      "to": "drawOpaque",
+      "evidence": "Source-purpose review: Draws the full color and normal rasters over the clipped destination.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.b([I[IIIIIIIII)V",
+      "originalName": "b",
+      "to": "blitNonzeroNormalsReversed",
+      "evidence": "Source-purpose review: Copies nonzero normals in reverse source column order with the selected component mask.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.c(II)V",
+      "originalName": "c",
+      "to": "drawNormalMapFlippedBothAxes",
+      "evidence": "Source-purpose review: Copies nonzero normals with both axes mirrored and both normal components toggled.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.d(II)V",
+      "originalName": "d",
+      "to": "drawNormalMap",
+      "evidence": "Source-purpose review: Draws the nonzero normal-map pixels inside the raster clip bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.e(II)V",
+      "originalName": "e",
+      "to": "drawOpaqueNormalMap",
+      "evidence": "Source-purpose review: Copies every normal-map pixel within the clipped sprite bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.f(II)V",
+      "originalName": "f",
+      "to": "drawFlippedBothAxes",
+      "evidence": "Source-purpose review: Draws the color sprite and normals flipped horizontally and vertically.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.g(II)V",
+      "originalName": "g",
+      "to": "drawNormalMapFlippedVertically",
+      "evidence": "Source-purpose review: Copies nonzero normals with the destination rows flipped and the Y normal sign toggled.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.h(II)V",
+      "originalName": "h",
+      "to": "draw",
+      "evidence": "Source-purpose review: Draws the sprite color and nontransparent surface normals.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.i(II)V",
+      "originalName": "i",
+      "to": "drawFlippedVertical",
+      "evidence": "Source-purpose review: Draws the color sprite and vertically flipped normals.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ph.j(II)V",
+      "originalName": "j",
+      "to": "drawFlippedHorizontal",
+      "evidence": "Source-purpose review: Draws the color sprite and horizontally flipped normals.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pi.a(B)Lvk;",
       "originalName": "a",
       "to": "pollAccountCreationResult",
@@ -10762,10 +11049,101 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pi.a(BZ)Lpi;",
+      "originalName": "a",
+      "to": "setDrawBaseBeforeOverrides",
+      "evidence": "Source-purpose review: Controls whether the base style is drawn and reset before applying this style.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pi.a(I)V",
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 4 null writes to 3 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 591244762b7ae74a100b8d713507617823d9a5879f8fbe469b1f3cc1fbdadc01.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.a(II)Lpi;",
+      "originalName": "a",
+      "to": "setTextColor",
+      "evidence": "Source-purpose review: Sets the color passed to the widget text renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.a(ILjava/lang/String;[IILse;I)V",
+      "originalName": "a",
+      "to": "drawStyledHeading",
+      "evidence": "Source-purpose review: Builds a styled heading and draws it at the supplied position.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.a(ILlm;IILan;)V",
+      "originalName": "a",
+      "to": "drawWidgetAppearance",
+      "evidence": "Source-purpose review: Paints the widget frame, sprite, and label with its alignment and style settings.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.a(ILq;[I)Lq;",
+      "originalName": "a",
+      "to": "copyIndexedSpriteWithPalette",
+      "evidence": "Source-purpose review: Constructs an indexed sprite with the supplied palette and inherited pixel data and dimensions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.a(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;IILnh;)[B",
+      "originalName": "a",
+      "to": "assembleArchivedJpeg",
+      "evidence": "Source-purpose review: Combines the archived scan, quantization tables and Huffman tables into a complete JPEG with the supplied dimensions.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.a(Llm;BLpi;ILan;I)V",
+      "originalName": "a",
+      "to": "applyStyleOverrides",
+      "evidence": "Source-purpose review: Draws and resets the base style when requested, then copies the defined overrides to it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.a(ZLpi;)V",
+      "originalName": "a",
+      "to": "copyStyleTo",
+      "evidence": "Source-purpose review: Copies the current style properties into another widget style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.a([Lcn;Z)Lpi;",
+      "originalName": "a",
+      "to": "setFrameSprites",
+      "evidence": "Source-purpose review: Sets the sprites used to draw the widget frame.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.b(I)V",
+      "originalName": "b",
+      "to": "resetAppearance",
+      "evidence": "Source-purpose review: Restores the default widget appearance, including its raster, content, offsets and text colors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.b(II)Lpi;",
+      "originalName": "b",
+      "to": "setHorizontalContentOffset",
+      "evidence": "Source-purpose review: Sets the offset added to the horizontal placement of this style’s content.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.c(II)Lpi;",
+      "originalName": "c",
+      "to": "setVerticalContentOffset",
+      "evidence": "Source-purpose review: Sets the offset added to the vertical placement of this style’s content.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pi.d(II)Lpi;",
+      "originalName": "d",
+      "to": "setTextShadowColor",
+      "evidence": "Source-purpose review: Sets the shadow color passed alongside the widget text color.",
       "confidence": "reviewed"
     },
     {
@@ -12362,6 +12740,20 @@
       "originalName": "f",
       "to": "getTreasureAnimationDuration",
       "evidence": "Source-purpose review: Computes the treasure animation time on a logarithmic scale from the amount of treasure.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rp.a(IIBII[[II)V",
+      "originalName": "a",
+      "to": "drawBeveledPanelBorder",
+      "evidence": "Source-purpose review: Draws the highlight and shadow edges of a recessed panel from a shade palette.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rp.a(Ljava/lang/String;I)[B",
+      "originalName": "a",
+      "to": "readNamedGameTextBytes",
+      "evidence": "Source-purpose review: Reads an encoded game text resource by name from the text archive.",
       "confidence": "reviewed"
     },
     {
@@ -14726,7 +15118,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-dungeonassault-rules.mjs": "8eb15e13a50fdc4451ed6ef68e53e6f3481c4d7f58d0976003f9ed284e2452de",
-      "dungeonassault-names.json": "da6c1a0f494c28c311b63934234fb1cabbc98ed5348e6419c621f44e70ed7307",
+      "dungeonassault-names.json": "6c733a17ed15f88437d7f90b8f97edc53df4dd55130ba158fad28037af42dc0d",
       "reproduce-dungeonassault.mjs": "91cc0426bf614cfc9a70de2a232ea4543d6576e41cf2fec5dad4cf428a0fd8c4",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
