@@ -1589,6 +1589,116 @@
       "vda",
       "GameConnectionBootstrap",
       "Allocates the game packet buffers and initializes the endpoint, timing and related startup options."
+    ],
+    [
+      "ap",
+      "ArchiveLoadingStep",
+      "Stores an archive, the optional group selectors and the two messages used to report that step’s progress."
+    ],
+    [
+      "lm",
+      "LobbyTabPanel",
+      "Builds the tab panel for the lobby and positions its shared list and header widgets."
+    ],
+    [
+      "qg",
+      "FoodBasketWidgetState",
+      "Holds the shared basket container and its visible food item widgets."
+    ],
+    [
+      "qha",
+      "ArchiveLoadingProgress",
+      "Tracks sequential archive loading steps, the displayed percentage and the current loading caption."
+    ],
+    [
+      "qt",
+      "CloseButtonSpriteState",
+      "Holds the close button cross sprite loaded from the basic archive."
+    ],
+    [
+      "qw",
+      "ClientCanvasLayoutState",
+      "Holds the horizontal offset used to position the applet’s AWT canvas."
+    ],
+    [
+      "rea",
+      "BattleEffectParticle",
+      "Stores particle position, age and variant for the sprite and disk effects used in creature animations."
+    ],
+    [
+      "rfa",
+      "MagnifierHoverSpriteState",
+      "Holds the magnifier hover sprite and the associated shared widget."
+    ],
+    [
+      "rha",
+      "IndentedTextBuilder",
+      "Builds multiline diagnostic text with line breaks and configurable leading indentation."
+    ],
+    [
+      "ri",
+      "IncomingGamePacketState",
+      "Holds the opcode of the last received game packet consumed by the client packet dispatcher."
+    ],
+    [
+      "rr",
+      "AirstrikeProjectileAnimation",
+      "Animates one airstrike projectile and applies its impact when the countdown reaches zero."
+    ],
+    [
+      "sha",
+      "MembershipBenefitsArchiveState",
+      "Holds the archive from which the membership benefits menu loads its text and images."
+    ],
+    [
+      "st",
+      "MembershipBenefitsPriceSpriteState",
+      "Holds the membership benefits price sprite referenced by the pricing overlay."
+    ],
+    [
+      "tb",
+      "StartupTextFontState",
+      "Holds the cached AWT Helvetica font used to draw the early startup screen."
+    ],
+    [
+      "te",
+      "BomberTileDropAnimation",
+      "Draws the falling tile projectile and changes the destination board tile once the countdown finishes."
+    ],
+    [
+      "faa",
+      "ClippedThickRectangleRasterizer",
+      "Draws a thick rectangle border into raster rows while clamping spans to the shared clipping bounds."
+    ],
+    [
+      "fj",
+      "SavedRasterState",
+      "Records the raster pixel destination, dimensions and clip bounds for a later restore."
+    ],
+    [
+      "jka",
+      "EllipseOutlineRasterizer",
+      "Routes an ellipse outline to the unclipped or clipped scan-conversion routine using the current raster bounds."
+    ],
+    [
+      "oea",
+      "StrongWeightedCacheEntry",
+      "Holds the cache value directly and reports that it uses a strong reference."
+    ],
+    [
+      "pha",
+      "WeightedObjectCache",
+      "Associates keys with cached values, tracks their capacity cost and evicts entries in least-recently-used order."
+    ],
+    [
+      "tj",
+      "ShapeRasterState",
+      "Holds the shared shape raster rows and plot coordinate tables used during texture rendering."
+    ],
+    [
+      "ul",
+      "WeightedCacheEntry",
+      "Provides the value and reference type accessors and records the cache entry’s capacity cost."
     ]
   ],
   "methods": [
@@ -17810,6 +17920,286 @@
       "(ZLjava/lang/String;Ljava/lang/String;B)V",
       "startLoginAttempt",
       "Source-purpose review: Stores the supplied account credentials and opens the client’s login flow."
+    ],
+    [
+      "lm",
+      "a",
+      "(IIIIB)V",
+      "layoutLobbyTabPanel",
+      "Source-purpose review: Positions the tab pane and updates the shared widget positions and scroll dimensions."
+    ],
+    [
+      "qha",
+      "a",
+      "(Lap;II)V",
+      "updateDisplayedLoadProgress",
+      "Source-purpose review: Combines the completed steps and current step percentage and selects the corresponding caption."
+    ],
+    [
+      "qha",
+      "a",
+      "(ILvr;)V",
+      "loadMinimalStartupSprites",
+      "Source-purpose review: Loads the logo, loading message and fridge door graphics available during client startup."
+    ],
+    [
+      "qha",
+      "a",
+      "(B)Z",
+      "pollArchiveLoadingSteps",
+      "Source-purpose review: Advances through ready archives or groups and updates the displayed progress while the next step loads."
+    ],
+    [
+      "rea",
+      "a",
+      "(Leaa;IIBII)V",
+      "drawHealingParticles",
+      "Source-purpose review: Draws each active healing particle using the selected heal particle sprite at its animated position."
+    ],
+    [
+      "aea",
+      "a",
+      "(III)V",
+      "mapKaleidoscopeCoordinates",
+      "Source-purpose review: Reflects or swaps source coordinates according to the point’s angular sector and wraps them to the texture dimensions."
+    ],
+    [
+      "afa",
+      "e",
+      "(I)V",
+      "buildCurveLookupTable",
+      "Source-purpose review: Builds the sampled transfer curve using the configured interpolation and adjacent control points."
+    ],
+    [
+      "afa",
+      "a",
+      "(IB)[I",
+      "getCurveControlPoint",
+      "Source-purpose review: Returns the selected control point or the extrapolated endpoint if the index is outside the stored range."
+    ],
+    [
+      "afa",
+      "b",
+      "(Z)V",
+      "extrapolateCurveEndpoints",
+      "Source-purpose review: Creates two extra points by extending the first and last control-point segments."
+    ],
+    [
+      "cma",
+      "a",
+      "(IIIIIII)V",
+      "drawThickRectangleBorder",
+      "Source-purpose review: Draws a multi-row rectangle outline using full-color top and bottom spans and narrower side spans."
+    ],
+    [
+      "cv",
+      "a",
+      "(IIIIII)V",
+      "drawSinglePixelRectangleBorder",
+      "Source-purpose review: Fills one span along the top and bottom and writes one pixel per side on the interior rows."
+    ],
+    [
+      "dc",
+      "d",
+      "(I)V",
+      "initializeNoiseOctaves",
+      "Source-purpose review: Computes the configured amplitudes and powers of two for the Perlin noise octaves."
+    ],
+    [
+      "dc",
+      "a",
+      "(IIIIIII)I",
+      "interpolateNoiseCell",
+      "Source-purpose review: Uses the permutation table and scaled cell coordinates to interpolate the Perlin gradients between grid corners."
+    ],
+    [
+      "dc",
+      "a",
+      "(I[II)V",
+      "fillPerlinNoiseRow",
+      "Source-purpose review: Evaluates the configured octaves across a procedural texture row and writes the combined values to the destination."
+    ],
+    [
+      "faa",
+      "a",
+      "(IIIIIII)V",
+      "drawClippedThickRectangleBorder",
+      "Source-purpose review: Clamps the outer and inner spans and draws the thick rectangular border within the shape clip."
+    ],
+    [
+      "fc",
+      "a",
+      "(IILkv;IBI)V",
+      "copyRasterPixelsToSprite",
+      "Source-purpose review: Copies raster pixels from the current drawing buffer to the destination sprite’s pixel array."
+    ],
+    [
+      "fj",
+      "a",
+      "(IIIII[IBI)V",
+      "captureRasterState",
+      "Source-purpose review: Copies the current raster pixel buffer and clip coordinates into this saved state record."
+    ],
+    [
+      "hba",
+      "a",
+      "(II[III)V",
+      "fillRasterSpan",
+      "Source-purpose review: Fills the interval between the supplied bounds with the requested value, writing four pixels per loop iteration where possible."
+    ],
+    [
+      "hka",
+      "a",
+      "(IIIIII)V",
+      "fillRasterRectangle",
+      "Source-purpose review: Fills the horizontal span for every row of the requested rectangle."
+    ],
+    [
+      "hka",
+      "a",
+      "(ZZLjava/lang/String;)I",
+      "measureOverlayText",
+      "Source-purpose review: Measures the label using the requested overlay typeface."
+    ],
+    [
+      "jka",
+      "a",
+      "(IIIIIBII)V",
+      "drawEllipseOutline",
+      "Source-purpose review: Uses the unclipped ellipse scan converter when its bounds fit inside the clip and the clipped converter otherwise."
+    ],
+    [
+      "nha",
+      "a",
+      "(IIIZII)V",
+      "drawClippedSinglePixelRectangleBorder",
+      "Source-purpose review: Clips the rectangle edges by the shared shape raster bounds before drawing the one-pixel border."
+    ],
+    [
+      "oea",
+      "e",
+      "(I)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Returns the object referenced by the cache entry."
+    ],
+    [
+      "ul",
+      "e",
+      "(I)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Returns the object referenced by the cache entry."
+    ],
+    [
+      "oea",
+      "f",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Reports whether the cache entry holds a soft reference. Strong entries always report false."
+    ],
+    [
+      "ul",
+      "f",
+      "(I)Z",
+      "isSoftReference",
+      "Source-purpose review: Reports whether the cache entry holds a soft reference."
+    ],
+    [
+      "pha",
+      "a",
+      "(ILul;)V",
+      "unlinkEntryAndRestoreCapacity",
+      "Source-purpose review: Removes the given entry from the lookup and recency lists and restores its weight to the capacity budget."
+    ],
+    [
+      "pha",
+      "a",
+      "(I)Ljava/awt/Canvas;",
+      "getActiveGameCanvas",
+      "Source-purpose review: Returns the fullscreen canvas when present and the windowed canvas otherwise."
+    ],
+    [
+      "pha",
+      "a",
+      "(BJ)V",
+      "removeCachedValue",
+      "Source-purpose review: Looks up the entry by key and unlinks it if it is present."
+    ],
+    [
+      "pha",
+      "a",
+      "(JILjava/lang/Object;)V",
+      "putCachedValue",
+      "Source-purpose review: Stores a value with the given key and weight through the cache’s capacity-aware insertion path."
+    ],
+    [
+      "pha",
+      "a",
+      "(IJ)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Finds the value by key, updates recency, promotes live soft entries and removes cleared entries."
+    ],
+    [
+      "pha",
+      "a",
+      "(IIJLjava/lang/Object;)V",
+      "insertWeightedEntry",
+      "Source-purpose review: Removes the previous entry, evicts older entries until there is capacity and inserts the new value."
+    ],
+    [
+      "pt",
+      "a",
+      "(IIIZIIIBI)V",
+      "drawBeveledRectangleOutline",
+      "Source-purpose review: Draws the two horizontal edges and the vertical sides using the specified edge colors and endpoint treatment."
+    ],
+    [
+      "rba",
+      "a",
+      "(IIIII)V",
+      "blendPixelIntoRaster",
+      "Source-purpose review: Applies per-pixel alpha and the caller’s opacity when blending a color into the destination raster."
+    ],
+    [
+      "rba",
+      "a",
+      "(II)[B",
+      "getNoisePermutationTable",
+      "Source-purpose review: Returns the speckle and Perlin noise permutation table generated for the given seed, caching it for reuse."
+    ],
+    [
+      "vda",
+      "a",
+      "(IIIIBI)V",
+      "fillClippedEllipseInRasterRows",
+      "Source-purpose review: Uses squared radii and incremental offsets to fill ellipse spans while applying the shape raster clip."
+    ],
+    [
+      "vm",
+      "a",
+      "(Ljava/lang/String;B)Ljava/lang/String;",
+      "reverseString",
+      "Source-purpose review: Copies the input characters in reverse order into the result."
+    ],
+    [
+      "wt",
+      "a",
+      "(IIIIIII)V",
+      "drawRectangleBorder",
+      "Source-purpose review: Chooses the rectangle border rasterizer according to the border width and whether the bounds require clipping."
+    ],
+    [
+      "wt",
+      "a",
+      "(IIBI)V",
+      "convertRgbToHsl",
+      "Source-purpose review: Finds the extreme RGB channels, calculates lightness and saturation and selects the hue sector."
+    ],
+    [
+      "wt",
+      "a",
+      "(IIII)V",
+      "convertHslToRgb",
+      "Source-purpose review: Converts a fixed-point hue, saturation and lightness into the three output color channels."
     ]
   ],
   "fields": [
