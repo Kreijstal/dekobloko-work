@@ -6086,6 +6086,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:go.a(BLai;)V",
+      "originalName": "a",
+      "to": "playRoomActivation",
+      "evidence": "Source-purpose review: Changes the room animation and plays its associated sound when defined.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(BLec;Z)V",
+      "originalName": "a",
+      "to": "applyRaiderMovementResponse",
+      "evidence": "Source-purpose review: Reads raider movement data and refreshes the destination room and raid state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(BLhb;)V",
+      "originalName": "a",
+      "to": "beginRaiderAbility",
+      "evidence": "Source-purpose review: Selects a raider ability, clears prior targets, then either submits it or prompts the player to choose a target.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:go.a(I)V",
       "originalName": "a",
       "to": "refreshRaidPhaseMessage",
@@ -6093,10 +6114,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:go.a(II)I",
+      "originalName": "a",
+      "to": "applyHoardRaidCasualties",
+      "evidence": "Source-purpose review: Processes affected raiders from the result mask and returns the mask of raiders whose death state is set.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:go.a(III)V",
       "originalName": "a",
       "to": "revealRoomConnections",
       "evidence": "Source-purpose review: Marks the room’s available wall connections in the dungeon connection data.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(IIZI)V",
+      "originalName": "a",
+      "to": "applyRoomEncounterOutcome",
+      "evidence": "Source-purpose review: Applies room encounter outcome flags to the current dungeon room and raider party.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(ILec;Z)V",
+      "originalName": "a",
+      "to": "applyRaiderAbilityResponse",
+      "evidence": "Source-purpose review: Reads an ability response, updates room and raider state, and refreshes their visual presentation.",
       "confidence": "reviewed"
     },
     {
@@ -6111,6 +6153,34 @@
       "originalName": "a",
       "to": "formatTimestamp",
       "evidence": "Source-purpose review: Formats a timestamp with the localized weekday and month and the clock time.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(Lai;I)V",
+      "originalName": "a",
+      "to": "playRoomEntryFeedback",
+      "evidence": "Source-purpose review: Plays the room sound and updates the on-screen room warning.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(Lec;I)V",
+      "originalName": "a",
+      "to": "submitRaiderAbility",
+      "evidence": "Source-purpose review: Sends an encoded raider ability request, or resolves the same payload locally.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(Lhb;IB)V",
+      "originalName": "a",
+      "to": "requestRaiderMovement",
+      "evidence": "Source-purpose review: Sends the selected room and raider in the movement request, or applies a local movement response.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(Lhb;Lhb;IB)V",
+      "originalName": "a",
+      "to": "targetRaiderAbility",
+      "evidence": "Source-purpose review: Validates target rooms or target raiders and submits the completed ability selection.",
       "confidence": "reviewed"
     },
     {
@@ -6135,6 +6205,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:go.a(ZI)V",
+      "originalName": "a",
+      "to": "updateRaidAmbientAudio",
+      "evidence": "Source-purpose review: Fades ambient tracks according to the dungeon region and updates intermittent effects.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(ZLec;I)V",
+      "originalName": "a",
+      "to": "applyHoardRaidResponse",
+      "evidence": "Source-purpose review: Reads the treasure and casualty result and updates the hoard raid dialog.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.a(ZLec;II)V",
+      "originalName": "a",
+      "to": "showRoomEncounterResult",
+      "evidence": "Source-purpose review: Decodes a room encounter result and opens the dialog with its outcome and narrative.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:go.b(B)V",
       "originalName": "b",
       "to": "serviceAudioAndPruneFinishedSounds",
@@ -6146,6 +6237,13 @@
       "originalName": "b",
       "to": "selectActiveRaider",
       "evidence": "Source-purpose review: Sets the selected raider and refreshes the name, status, and tooltip.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.b(II)V",
+      "originalName": "b",
+      "to": "requestHoardTreasureTheft",
+      "evidence": "Source-purpose review: Requests the selected amount of treasure from the hoard, or resolves the attempt in the local simulation.",
       "confidence": "reviewed"
     },
     {
@@ -6177,6 +6275,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:go.c(B)V",
+      "originalName": "c",
+      "to": "announceStolenTreasure",
+      "evidence": "Source-purpose review: Displays the stolen treasure amount, plays its cue, and updates the raid-end state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:go.c(I)V",
       "originalName": "c",
       "to": "initializeRaidEffects",
@@ -6205,6 +6310,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:go.e(B)V",
+      "originalName": "e",
+      "to": "updateRaidEndState",
+      "evidence": "Source-purpose review: Updates raid-end cues and opens the results dialog when the raid state records defeat.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:go.e(Z)V",
       "originalName": "e",
       "to": "clearRaidActionCooldown",
@@ -6223,6 +6335,13 @@
       "originalName": "f",
       "to": "clearRaidScreenGlobals",
       "evidence": "Source-purpose review: Clears the raid screen’s static sprites and text references during resource release.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.f(Z)Z",
+      "originalName": "f",
+      "to": "drawRaidAbilityTargetCursor",
+      "evidence": "Source-purpose review: Draws the appropriate targeting cursor for the hovered room or raider and reports whether it handled the cursor.",
       "confidence": "reviewed"
     },
     {
@@ -6261,10 +6380,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:go.k(I)V",
+      "originalName": "k",
+      "to": "processRaidPointerInput",
+      "evidence": "Source-purpose review: Handles raid control clicks, selections, room movement requests, and pointer tooltips.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:go.l(I)V",
       "originalName": "l",
       "to": "buildRaidControls",
       "evidence": "Source-purpose review: Builds and registers the raider selectors, control buttons, and message panel for the raid.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:go.m(I)V",
+      "originalName": "m",
+      "to": "refreshRaidPresentation",
+      "evidence": "Source-purpose review: Refreshes the raid viewport and status, including tutorial progress and raid-end cues.",
       "confidence": "reviewed"
     },
     {
@@ -10377,10 +10510,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:p.a(B)V",
+      "originalName": "a",
+      "to": "refreshDungeonViewToggles",
+      "evidence": "Source-purpose review: Refreshes the room tile and 3D view toggles and applies a changed view mode.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:p.a(I)V",
       "originalName": "a",
       "to": "initializeDungeonBoardArtwork",
       "evidence": "Source-purpose review: Prepares the four selection overlay graphics and creates the board view for the current renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:p.a(IIBI)V",
+      "originalName": "a",
+      "to": "drawBuilderDungeonRoom",
+      "evidence": "Source-purpose review: Draws a dungeon room from its pending replacement if present, with a special overlay for applicable rooms.",
       "confidence": "reviewed"
     },
     {
@@ -10391,10 +10538,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:p.a(Lgd;Ljava/lang/String;BLjava/lang/String;Ljava/lang/String;)V",
+      "originalName": "a",
+      "to": "refreshDungeonViewToggleSprites",
+      "evidence": "Source-purpose review: Renders replacement on, off, hover, and default sprites for an existing dungeon view toggle.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:p.a(Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)Lgd;",
+      "originalName": "a",
+      "to": "createDungeonViewToggle",
+      "evidence": "Source-purpose review: Creates a textual view toggle with separately rendered button states.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:p.a(Lnh;ILnh;Lnh;)V",
+      "originalName": "a",
+      "to": "loadCommonUiSprites",
+      "evidence": "Source-purpose review: Loads shared frame, button, and interface artwork from the supplied archives.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:p.a(Z)V",
       "originalName": "a",
       "to": "renderScreen",
       "evidence": "Source-purpose review: Draws the current game screen through the shared virtual dispatch from the applet frame renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:p.a(ZII)V",
+      "originalName": "a",
+      "to": "drawDungeonConstructionCosts",
+      "evidence": "Source-purpose review: Draws available treasure and net construction cost, using red when the player cannot afford it.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:p.b(B)V",
+      "originalName": "b",
+      "to": "populateAvailableRoomWidgets",
+      "evidence": "Source-purpose review: Builds the room list by filtering available room types on visibility and the player progression threshold.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:p.b(I)V",
+      "originalName": "b",
+      "to": "buildDungeonBuilderSprites",
+      "evidence": "Source-purpose review: Prepares the room sprites and the cached dungeon builder background.",
       "confidence": "reviewed"
     },
     {
@@ -10416,6 +10605,13 @@
       "originalName": "c",
       "to": "releaseScreenResources",
       "evidence": "Source-purpose review: Drops widgets, cached assets, or other screen resources when leaving that screen.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:p.c(B)V",
+      "originalName": "c",
+      "to": "updateSaveAffordability",
+      "evidence": "Source-purpose review: Updates the save control according to whether the player has enough treasure for the pending changes.",
       "confidence": "reviewed"
     },
     {
@@ -10444,6 +10640,13 @@
       "originalName": "d",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 6 null writes to 5 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 09b0f828c02a00039e528202dcb56024aae9d5f787d82f9daa78dd449b69c9e4.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:p.e(I)V",
+      "originalName": "e",
+      "to": "initializeDungeonBuilderControls",
+      "evidence": "Source-purpose review: Constructs and registers the dungeon builder controls and room sidebar.",
       "confidence": "reviewed"
     },
     {
@@ -12057,6 +12260,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ro.a(BI)V",
+      "originalName": "a",
+      "to": "startTreasureAnimationWithoutCasualties",
+      "evidence": "Source-purpose review: Starts animating the raid treasure result with the casualty mask cleared and no casualty event scheduled.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.a(IIB)V",
+      "originalName": "a",
+      "to": "startTreasureAnimationWithCasualties",
+      "evidence": "Source-purpose review: Starts animating the raid treasure result and schedules the casualty event within the animation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.a(IIIBI)V",
+      "originalName": "a",
+      "to": "drawRaidTreasureAndRiskSummary",
+      "evidence": "Source-purpose review: Draws the selected or animated treasure total and the risk estimate where applicable.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ro.a(Ljava/lang/String;II)V",
       "originalName": "a",
       "to": "setRaidResultBanner",
@@ -12064,10 +12288,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ro.a(Lq;IBII)V",
+      "originalName": "a",
+      "to": "drawAnimatedTreasureSprite",
+      "evidence": "Source-purpose review: Draws an individual treasure animation sprite with time-based movement and fade-in.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ro.a(Z)V",
       "originalName": "a",
       "to": "processDialogPointerInput",
       "evidence": "Source-purpose review: Processes widget pointer input and applies dialog-specific control handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.a(ZILjava/lang/String;)V",
+      "originalName": "a",
+      "to": "showRaidResultMessage",
+      "evidence": "Source-purpose review: Initializes the result message area if needed and displays the supplied outcome text and color.",
       "confidence": "reviewed"
     },
     {
@@ -12099,6 +12337,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ro.d(I)V",
+      "originalName": "d",
+      "to": "showRaidDefeat",
+      "evidence": "Source-purpose review: Switches to the defeat state, replaces the slider with the dismissal control, and displays the defeat message.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ro.e(B)V",
       "originalName": "e",
       "to": "refreshRaidRiskFeedback",
@@ -12110,6 +12355,13 @@
       "originalName": "e",
       "to": "getAnimatedStolenGold",
       "evidence": "Source-purpose review: Eases the amount of stolen gold displayed during the raid result animation.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.f(I)I",
+      "originalName": "f",
+      "to": "getTreasureAnimationDuration",
+      "evidence": "Source-purpose review: Computes the treasure animation time on a logarithmic scale from the amount of treasure.",
       "confidence": "reviewed"
     },
     {
@@ -14474,7 +14726,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-dungeonassault-rules.mjs": "8eb15e13a50fdc4451ed6ef68e53e6f3481c4d7f58d0976003f9ed284e2452de",
-      "dungeonassault-names.json": "5a2b90d1a9efc7b86412acb0fb65062b621ce0c53721410c392f8c9be9e53f9e",
+      "dungeonassault-names.json": "da6c1a0f494c28c311b63934234fb1cabbc98ed5348e6419c621f44e70ed7307",
       "reproduce-dungeonassault.mjs": "91cc0426bf614cfc9a70de2a232ea4543d6576e41cf2fec5dad4cf428a0fd8c4",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
