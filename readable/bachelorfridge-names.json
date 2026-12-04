@@ -819,6 +819,71 @@
       "pr",
       "MonochromeRowCache",
       "Retains up to the configured count of monochrome scanlines with one intensity array per row."
+    ],
+    [
+      "wa",
+      "WelcomeTutorialLesson",
+      "Opens the tutorial introduction and advances after the player acknowledges it."
+    ],
+    [
+      "wb",
+      "FridgeControlsTutorialLesson",
+      "Tracks the fridge controls the player has inspected and highlights the remaining controls."
+    ],
+    [
+      "li",
+      "FridgeFoodTutorialLesson",
+      "Introduces the food already in the fridge and the mould and creature stages."
+    ],
+    [
+      "dp",
+      "ShoppingBagTutorialLesson",
+      "Guides the player to the shopping bag and highlights where to drag food."
+    ],
+    [
+      "nia",
+      "CreatureFeedingTutorialLesson",
+      "Introduces feeding a creature by dropping food into the fridge and tracks the relevant actions."
+    ],
+    [
+      "cha",
+      "CreatureViewerTutorialLesson",
+      "Guides the player through examining a creature in the creature viewer."
+    ],
+    [
+      "bda",
+      "ArenaIntroductionTutorialLesson",
+      "Introduces the arena and tracks the early interaction and continuation steps."
+    ],
+    [
+      "dea",
+      "ArenaBasicsTutorialLesson",
+      "Guides the player through arena controls and selecting a creature or its portrait."
+    ],
+    [
+      "iq",
+      "ArenaCombatTutorialLesson",
+      "Guides walk and combat actions in the arena, including highlighting an intended target."
+    ],
+    [
+      "ih",
+      "FirstBattleTutorialLesson",
+      "Introduces the first battle and tracks the tutorial events needed to finish or skip it."
+    ],
+    [
+      "sc",
+      "BattleResultsTutorialLesson",
+      "Highlights the battle results and consumes the final tutorial action."
+    ],
+    [
+      "lw",
+      "TutorialLesson",
+      "Retains the lesson title and tips, tracks progression, and defines event and highlight hooks for each tutorial lesson."
+    ],
+    [
+      "wd",
+      "WidgetStyle",
+      "Stores and copies per-state widget colors and sprites; the theme constructs one for each of its widget styles."
     ]
   ],
   "methods": [
@@ -12616,6 +12681,454 @@
       "(IBI)V",
       "createRowCache",
       "Source-purpose review: Allocates the row-cache representation selected by monochrome versus color output."
+    ],
+    [
+      "lw",
+      "c",
+      "(I)V",
+      "showTutorialTip",
+      "Source-purpose review: Marks the active lesson tip as visible while processing a tutorial step."
+    ],
+    [
+      "lw",
+      "b",
+      "(B)V",
+      "hideTutorialTip",
+      "Source-purpose review: Clears the flag used by the tutorial panel render path."
+    ],
+    [
+      "lw",
+      "c",
+      "(B)Z",
+      "isLessonComplete",
+      "Source-purpose review: Tests the sequential count or bit mask against the required number of tutorial steps."
+    ],
+    [
+      "lw",
+      "b",
+      "(I)V",
+      "recordTutorialStep",
+      "Source-purpose review: Increments the step count or marks the current action bit before refreshing the tutorial panel."
+    ],
+    [
+      "lw",
+      "a",
+      "(IIIIIIIII)I",
+      "drawDashedLine",
+      "Source-purpose review: Draws a dashed segment using a fixed-point raster step and returns the advanced dash phase."
+    ],
+    [
+      "sna",
+      "a",
+      "(ZLsna;Lsna;I)V",
+      "positionComponentBelow",
+      "Source-purpose review: Positions a component below the given sibling using its height and animated height offset."
+    ],
+    [
+      "sna",
+      "a",
+      "(ILsna;)V",
+      "addChildComponent",
+      "Source-purpose review: Creates the child deque on demand and appends the specified component."
+    ],
+    [
+      "sna",
+      "a",
+      "(Lsna;I)V",
+      "inheritComponentStyle",
+      "Source-purpose review: Copies the set visual style properties from the supplied component."
+    ],
+    [
+      "sna",
+      "a",
+      "(IIIII)V",
+      "setBounds",
+      "Source-purpose review: Updates widget coordinates and size and clears the pending position and size offsets."
+    ],
+    [
+      "sna",
+      "a",
+      "(IIZI)V",
+      "layoutScrollableChildren",
+      "Source-purpose review: Lays out the child components in vertical sequence when requested and clamps the scroll offset to the supplied viewport."
+    ],
+    [
+      "sna",
+      "a",
+      "(ZI)V",
+      "drawComponentTree",
+      "Source-purpose review: Draws the component tree over the active raster viewport with the requested draw option."
+    ],
+    [
+      "sna",
+      "a",
+      "(IZ)V",
+      "updateComponentTreeInput",
+      "Source-purpose review: Resets shared input flags and invokes recursive update for the tree over the active viewport."
+    ],
+    [
+      "sna",
+      "e",
+      "(I)I",
+      "measurePreferredWidth",
+      "Source-purpose review: Measures the component content at the largest permitted text width."
+    ],
+    [
+      "sna",
+      "d",
+      "(B)V",
+      "markChildComponentsDirty",
+      "Source-purpose review: Marks each child and all of its descendants as needing refresh."
+    ],
+    [
+      "sna",
+      "a",
+      "(ZZIZIIIZIZZ)V",
+      "drawComponent",
+      "Source-purpose review: Draws one component under its clip bounds and visits its child components in tree order."
+    ],
+    [
+      "sna",
+      "b",
+      "(II)I",
+      "measureContentWidth",
+      "Source-purpose review: Returns the widest text, sprite, or child extent in the component."
+    ],
+    [
+      "sna",
+      "a",
+      "(ZIZIII)V",
+      "updateComponentInput",
+      "Source-purpose review: Advances component layout offsets, updates pointer state under the active clip, and recurses into children."
+    ],
+    [
+      "wd",
+      "a",
+      "(II[Lkv;)V",
+      "setStateNineSliceSprites",
+      "Source-purpose review: Creates the state style on demand and installs its nine-slice sprites."
+    ],
+    [
+      "wd",
+      "a",
+      "(IB)Ltc;",
+      "createStateStyle",
+      "Source-purpose review: Allocates and stores a new style for the requested widget state."
+    ],
+    [
+      "wd",
+      "a",
+      "(Lwd;BZ)V",
+      "copyStylesTo",
+      "Source-purpose review: Copies the base style and either copies each state into its own style or shares the existing state styles."
+    ],
+    [
+      "wd",
+      "a",
+      "(Lkv;I)V",
+      "setSpriteForAllStates",
+      "Source-purpose review: Assigns the same sprite to every state style already present."
+    ],
+    [
+      "wd",
+      "a",
+      "(B[Lkv;)V",
+      "setNineSliceSpritesForAllStates",
+      "Source-purpose review: Installs the same nine-slice sprite array on every state style already present."
+    ],
+    [
+      "qh",
+      "a",
+      "(Lpo;Z)V",
+      "initializeWidgetStyles",
+      "Source-purpose review: Constructs the shared widget backgrounds, borders, and interaction styles with the supplied font."
+    ],
+    [
+      "qh",
+      "a",
+      "(B)V",
+      "buildCaseInsensitiveNameIndex",
+      "Source-purpose review: Builds the hash table used to look up entries by lowercased name."
+    ],
+    [
+      "qh",
+      "a",
+      "(ILjava/lang/String;II)V",
+      "drawWrappedTooltip",
+      "Source-purpose review: Wraps and measures tooltip text, fits it inside the viewport, and draws its bordered background."
+    ],
+    [
+      "qh",
+      "a",
+      "(Ljava/lang/String;III)V",
+      "drawSingleLineTooltip",
+      "Source-purpose review: Measures and draws the compact single-line tooltip within screen bounds."
+    ],
+    [
+      "qh",
+      "a",
+      "(IIIIIII)V",
+      "fillThemeRectangleAlpha",
+      "Source-purpose review: Delegates an alpha-blended rectangle fill to the software raster with the supplied interior color and opacity."
+    ],
+    [
+      "qh",
+      "a",
+      "(IIIIIIII)V",
+      "drawConnectorBrackets",
+      "Source-purpose review: Draws horizontal and vertical connector segments from two endpoints through the midpoint to a third anchor."
+    ],
+    [
+      "qh",
+      "c",
+      "(B)V",
+      "clearSharedRasterBuffer",
+      "Source-purpose review: Zeroes the shared raster buffer in blocks of eight elements."
+    ],
+    [
+      "qh",
+      "a",
+      "(IIIIII)V",
+      "drawThemeLine",
+      "Source-purpose review: Draws a raster line between the supplied endpoints with the supplied color."
+    ],
+    [
+      "qh",
+      "a",
+      "(BIILjava/lang/String;)V",
+      "drawTooltip",
+      "Source-purpose review: Routes tooltip drawing to the single-line or wrapped renderer configured on the theme."
+    ],
+    [
+      "qh",
+      "b",
+      "(B)V",
+      "snapshotPointerInput",
+      "Source-purpose review: Copies input state under the input lock, resets the click and wheel accumulators, and advances the frame counter."
+    ],
+    [
+      "lw",
+      "a",
+      "(I)V",
+      "resetLessonProgress",
+      "Source-purpose review: Resets the step counter when the active tutorial changes and lets the lesson clear its own state."
+    ],
+    [
+      "bda",
+      "a",
+      "(I)V",
+      "resetLessonProgress",
+      "Source-purpose review: Resets the step counter when the active tutorial changes and lets the lesson clear its own state."
+    ],
+    [
+      "cha",
+      "a",
+      "(I)V",
+      "resetLessonProgress",
+      "Source-purpose review: Resets the step counter when the active tutorial changes and lets the lesson clear its own state."
+    ],
+    [
+      "dp",
+      "a",
+      "(I)V",
+      "resetLessonProgress",
+      "Source-purpose review: Resets the step counter when the active tutorial changes and lets the lesson clear its own state."
+    ],
+    [
+      "ih",
+      "a",
+      "(I)V",
+      "resetLessonProgress",
+      "Source-purpose review: Resets the step counter when the active tutorial changes and lets the lesson clear its own state."
+    ],
+    [
+      "li",
+      "a",
+      "(I)V",
+      "resetLessonProgress",
+      "Source-purpose review: Resets the step counter when the active tutorial changes and lets the lesson clear its own state."
+    ],
+    [
+      "nia",
+      "a",
+      "(I)V",
+      "resetLessonProgress",
+      "Source-purpose review: Resets the step counter when the active tutorial changes and lets the lesson clear its own state."
+    ],
+    [
+      "sc",
+      "a",
+      "(I)V",
+      "resetLessonProgress",
+      "Source-purpose review: Resets the step counter when the active tutorial changes and lets the lesson clear its own state."
+    ],
+    [
+      "lw",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "bda",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "cha",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "dea",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "dp",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "ih",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "iq",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "li",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "nia",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "sc",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "wa",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "wb",
+      "a",
+      "(IB)V",
+      "handleTutorialEvent",
+      "Source-purpose review: Receives an action code and advances or updates the active lesson when the relevant action is completed."
+    ],
+    [
+      "lw",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "bda",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "cha",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "dea",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "dp",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "ih",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "iq",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "li",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "nia",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "sc",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "wa",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
+    ],
+    [
+      "wb",
+      "a",
+      "(B)V",
+      "drawTutorialHighlights",
+      "Source-purpose review: Draws the lesson-specific highlight during the tutorial overlay pass. Lessons with no highlight leave the pass empty."
     ]
   ],
   "fields": [
