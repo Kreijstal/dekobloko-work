@@ -261,7 +261,7 @@
     ["ll","SocialPromptAndQuickChatSupport","Handles the friend and ignore prompts and constructs nested Quick Chat menus, with shared date and panel helpers."],
     ["o","PopupAndWidgetState","Stores shared popup and widget state and positions a popup on the vertical axis."],
     ["p","AppletResizeAndConnectionState","Notifies the browser of resize state and retains the connection timestamp, a shared widget and lobby labels."],
-    ["pm","PointerAndDialogLayoutState","Retains the horizontal pointer coordinate and hit-tests the button area of a dialog."],
+    ["pm","PointerAndDialogHitTestState","Retains the vertical pointer coordinate and finds the active dialog button at the pointer position."],
     ["rm","ChatInputAndFrameSupport","Routes chat input, stores an optional login-packet string and draws a frame from three horizontal sprites."],
     ["tm","ClientNoticeAndTextTables","Processes notice-screen inputs and populates the stage and membership-benefit text tables."],
     ["ub","ClientNoticeAndOverlaySupport","Hit-tests buttons on the client notice screen, draws the Quick Chat overlay and registers pending progress requests."],
@@ -2255,7 +2255,7 @@
     ["pg","a","(I)Ljava/lang/Boolean;","consumePendingLoginResponseFlag","Source-purpose review: Returns the one-shot nullable login flag and clears it."],
     ["sb","c","(B)V","advanceLobbyNotificationCountdowns","Source-purpose review: Decrements temporary notification countdowns for player and game entries and removes expired transient rows."],
     ["tg","a","(ZI)Lck;","getThemedSpecialTileSprite","Source-purpose review: Selects the special-tile sprite for the requested type and the current theme selector bits."],
-    ["th","a","(Lui;I)V","queueMatchMusicTrack","Source-purpose review: Queues the match music track with the supplied fade value and stores its reference."],
+    ["th","a","(Lui;I)V","queueMatchMusicAtOrder","Source-purpose review: Queues the selected match track at the supplied tracker order and retains the track reference."],
     ["th","a","(IZ)V","sendMatchmakingPreferences","Source-purpose review: Writes the selected match modes and option flags to the outgoing matchmaking request."],
     ["uc","a","(IZIIIILve;Z)V","checkLobbyOptionCombinations","Source-purpose review: Traverses selected or allowed option values and records combinations that affect match setup availability."],
     ["uc","a","(ZZI)V","drawAccountOverlayWithBackdrop","Source-purpose review: Draws the account interface after resetting the clip or dimming the underlying image."],
@@ -2293,7 +2293,19 @@
     ["ua","a","(Ljava/lang/CharSequence;Z)Ljava/lang/String;","normalizeBase37DisplayName","Source-purpose review: Round-trips the supplied name through the base-37 encoding to produce its display form."],
     ["wg","a","(ZLjava/lang/CharSequence;C)I","countCharacterOccurrences","Source-purpose review: Counts occurrences of the character in the supplied text."],
     ["wk","b","(I)I","getDialogContentWidth","Source-purpose review: Returns the width between the configured left and right dialog content bounds."],
-    ["wm","f","(B)Ljava/awt/Container;","getActiveCanvasContainer","Source-purpose review: Returns the external frame if one is active or the applet container otherwise."]
+    ["wm","f","(B)Ljava/awt/Container;","getActiveCanvasContainer","Source-purpose review: Returns the external frame if one is active or the applet container otherwise."],
+    ["c","a","(IIIIBI)V","drawThemeLine","Source-purpose review: Draws a themed line between the supplied endpoints."],
+    ["c","a","(BIIIIII)V","fillThemeRectangleWithOpacity","Source-purpose review: Fills the themed rectangle through the raster opacity routine."],
+    ["ce","a","(IIIII)[Lck;","buildSolidNineSliceFrame","Source-purpose review: Builds the nine-sprite frame using solid edge and corner sprites and the optional center fill."],
+    ["ek","a","(Ljava/lang/String;Ljava/lang/String;ILji;)[Lck;","loadTrimmedNineSliceFramesByName","Source-purpose review: Loads the named nine-slice frames and normalizes the heights of the top and bottom edge sprites."],
+    ["em","a","(I)V","showClientProgressPanel","Source-purpose review: Clears the current interface and adds the shared client progress panel."],
+    ["fn","a","(Lji;Lji;Lji;I)V","loadCommonInterfaceAssets","Source-purpose review: Loads the shared interface frames, buttons, graphics and fonts."],
+    ["gg","a","(IIIII)V","pushAndIntersectRasterClip","Source-purpose review: Saves the current raster state and intersects its clip with the supplied bounds."],
+    ["ib","l","(I)I","pollArchiveNetwork","Source-purpose review: Advances archive requests and returns the status of the archive connection."],
+    ["mk","a","(B)V","popRasterState","Source-purpose review: Restores the preceding raster target and clip, then recycles the saved state record."],
+    ["qm","a","(II)[Lck;","createCenterOnlyFrame","Source-purpose review: Creates a frame sprite array with a solid center tile and empty edge entries."],
+    ["sh","a","(IIIIIIILck;I)V","drawClippedSpriteEdgeGlow","Source-purpose review: Draws the sprite at four diagonal offsets with separate clip regions for the glow."],
+    ["uh","a","(I)V","pushRasterState","Source-purpose review: Stores the current raster target, dimensions and clip bounds for later restoration."]
   ],
   "fields": [
     ["fn","field_h","Ljava/nio/ByteBuffer;","buffer","Sole instance ByteBuffer allocated directly and read/written by bytes operations; preserve nullable/guard states."]
