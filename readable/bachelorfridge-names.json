@@ -1874,6 +1874,96 @@
       "tr",
       "FoodMouldRenderer",
       "Composites the mould mask over a food icon by drawing the selected source pixels with the current fade."
+    ],
+    [
+      "ao",
+      "BirthMonthSelector",
+      "Holds the Month caption and the date selector drawn in the birth date form."
+    ],
+    [
+      "aq",
+      "RatedQueueAndKeyboardState",
+      "Holds the keyboard event ring and implements entry into the rated game queue."
+    ],
+    [
+      "au",
+      "LeaderboardAndTutorialState",
+      "Caches leaderboard data requests and holds the welcome tutorial caption."
+    ],
+    [
+      "bb",
+      "DiscreteSliderWidget",
+      "Maps widget coordinates to slider values and finds the closest stored stop for the secondary action."
+    ],
+    [
+      "bga",
+      "QuickChatAndRetryState",
+      "Holds the Quick Chat category index and opens the retry panel after a login failure."
+    ],
+    [
+      "bha",
+      "MembershipAccentColorState",
+      "Holds the accent color used to draw the membership benefits artwork and labels."
+    ],
+    [
+      "bka",
+      "SliderTickRenderer",
+      "Draws the slider track, stored tick positions, and widget caption."
+    ],
+    [
+      "cm",
+      "PasswordMaskedTextRenderer",
+      "Replaces every input character with an asterisk when formatting the current text."
+    ],
+    [
+      "da",
+      "UpdateConnectionMessages",
+      "Stores the localized Connecting to update server status text."
+    ],
+    [
+      "di",
+      "MembershipBenefitsAssets",
+      "Loads and styles the membership graphics when the archive group becomes available."
+    ],
+    [
+      "ffa",
+      "RatedMatchSetupPanel",
+      "Provides the player preferences panel shown before entering the rated matchmaking queue."
+    ],
+    [
+      "fr",
+      "LobbyConnectionMessages",
+      "Holds the connection restored and lobby join failure messages."
+    ],
+    [
+      "gs",
+      "LobbyChatEntry",
+      "Stores the presentation and sender data for a lobby chat entry and classifies its display priority."
+    ],
+    [
+      "gu",
+      "LoginBufferAndProfileNoticeState",
+      "Holds the login packet scratch buffer and configures the multiplayer sign-in notice shown from the player profile."
+    ],
+    [
+      "hi",
+      "KeyboardSnapshotUpdater",
+      "Applies queued press and release transitions and marks the keyboard event snapshot for the game tick."
+    ],
+    [
+      "ika",
+      "FridgeLevelManifest",
+      "Parses the level manifest and stores its ordered list of file entries."
+    ],
+    [
+      "ne",
+      "LeaderboardQueryResult",
+      "Stores the status, names, and per-player statistics of the leaderboard query."
+    ],
+    [
+      "mu",
+      "FridgePlayerProfile",
+      "Stores the player balance, inventory, and saved fridge layout and decodes the versioned profile."
     ]
   ],
   "methods": [
@@ -19131,6 +19221,503 @@
       "(I)[Ldu;",
       "getQuickChatParameterTypes",
       "Source-purpose review: Returns the registered Quick Chat parameter kinds."
+    ],
+    [
+      "ala",
+      "a",
+      "(ILkia;)V",
+      "playClientMusicTrack",
+      "Source-purpose review: Starts the supplied music track through the shared music controller."
+    ],
+    [
+      "aq",
+      "a",
+      "(IB)V",
+      "sendJoinRatedQueue",
+      "Source-purpose review: Writes the matchmaking command triggered by the rated game button."
+    ],
+    [
+      "aq",
+      "a",
+      "(II)V",
+      "switchBattleMusic",
+      "Source-purpose review: Selects the current battle music streams and changes their playback state."
+    ],
+    [
+      "au",
+      "a",
+      "(IIII)Lne;",
+      "getOrRequestLeaderboard",
+      "Source-purpose review: Returns the cached query for the requested board or sends a new request for the requested number of rows."
+    ],
+    [
+      "au",
+      "a",
+      "(ILjava/lang/String;Z)V",
+      "setClientTransitionTarget",
+      "Source-purpose review: Stores the destination state and initializes the shared transition counter."
+    ],
+    [
+      "bb",
+      "a",
+      "(I)I",
+      "getSliderStopCount",
+      "Source-purpose review: Returns the number of stored slider positions."
+    ],
+    [
+      "bb",
+      "a",
+      "(II)I",
+      "getSliderStopValue",
+      "Source-purpose review: Returns the value for the requested slider position when the index is in range."
+    ],
+    [
+      "bb",
+      "g",
+      "(I)I",
+      "getSliderMaximum",
+      "Source-purpose review: Returns the upper bound used to map values to track coordinates."
+    ],
+    [
+      "bb",
+      "h",
+      "(I)V",
+      "restoreChatInputFocus",
+      "Source-purpose review: Selects the shared chat input when resetting the composer."
+    ],
+    [
+      "bga",
+      "c",
+      "(B)V",
+      "showLoginRetryPanel",
+      "Source-purpose review: Dismisses the current login message and attaches a fresh retry panel."
+    ],
+    [
+      "bga",
+      "a",
+      "(IZ)V",
+      "updatePendingDialog",
+      "Source-purpose review: Forwards the panel state flag to the currently attached pending dialog."
+    ],
+    [
+      "bia",
+      "a",
+      "(BJI)V",
+      "sendLobbyActionForPlayer",
+      "Source-purpose review: Writes an identifier-based lobby action in a variable-length packet."
+    ],
+    [
+      "bka",
+      "b",
+      "(II)V",
+      "sendEditedGameOptions",
+      "Source-purpose review: Writes the current lobby options data and bit-packed option values back to the server."
+    ],
+    [
+      "bka",
+      "a",
+      "(II)V",
+      "updateStartupPanelLayout",
+      "Source-purpose review: Forwards the current layout coordinate used by the startup panel transition."
+    ],
+    [
+      "bka",
+      "a",
+      "(Lvr;Z)V",
+      "loadFridgeInstructionArtwork",
+      "Source-purpose review: Loads the dirty floor and fridge view image files from the startup resource archive."
+    ],
+    [
+      "cba",
+      "a",
+      "(IIIII)V",
+      "drawFoodDefinitionIcon",
+      "Source-purpose review: Selects and draws the icon associated with the requested board definition."
+    ],
+    [
+      "cla",
+      "a",
+      "(BLeaa;ILjava/util/Random;)V",
+      "launchActiveParticles",
+      "Source-purpose review: Assigns vertical and directional velocities to active particles using the animation phase and random offset."
+    ],
+    [
+      "cm",
+      "a",
+      "(IB)V",
+      "positionStartupPanel",
+      "Source-purpose review: Positions the shared startup panel and applies the current easing progress."
+    ],
+    [
+      "da",
+      "a",
+      "(IIILkv;)V",
+      "drawClippedSprite",
+      "Source-purpose review: Offsets the sprite by its origin, clips the rectangle, and copies pixels into the current raster."
+    ],
+    [
+      "db",
+      "a",
+      "(Llu;I)Lpp;",
+      "decodeCreatureStatOrHealthEffect",
+      "Source-purpose review: Reads a creature selector and the two effect values and constructs the corresponding effect."
+    ],
+    [
+      "di",
+      "b",
+      "(I)Z",
+      "ensureMembershipBenefitsAssetsLoaded",
+      "Source-purpose review: Loads the benefit borders, price, logo, and screenshots once the resource archive is ready."
+    ],
+    [
+      "di",
+      "a",
+      "(ZI)V",
+      "setSoundEffectsVolume",
+      "Source-purpose review: Stores the volume and rescales the pending sound effect streams."
+    ],
+    [
+      "di",
+      "a",
+      "(Ljava/lang/String;I)Lnea;",
+      "findChatContact",
+      "Source-purpose review: Finds the contact record by normalized name and checks that the hashed entry matches."
+    ],
+    [
+      "dj",
+      "a",
+      "(IZ)V",
+      "assembleLobbyChatWidgets",
+      "Source-purpose review: Creates the chat wrappers and assigns their history and control widgets."
+    ],
+    [
+      "dj",
+      "a",
+      "(ZILjava/lang/CharSequence;)Z",
+      "hasAllowedDisplayNameCharacters",
+      "Source-purpose review: Checks the permitted name length and each character used in a display name."
+    ],
+    [
+      "dn",
+      "a",
+      "(IIIIZ[B)V",
+      "sendLobbyGameCreationOptions",
+      "Source-purpose review: Writes the create-game command, game identifier, and supplied packed options."
+    ],
+    [
+      "ec",
+      "a",
+      "(IIIIIIIII)[Lkv;",
+      "createBeveledFrameSprites",
+      "Source-purpose review: Generates the nine edge, corner, and center sprites for the beveled box."
+    ],
+    [
+      "ep",
+      "a",
+      "(BLjfa;ZI[I)V",
+      "sendFridgeConfiguration",
+      "Source-purpose review: Serializes the current fridge layout and selected fridge options."
+    ],
+    [
+      "ffa",
+      "c",
+      "(I)V",
+      "clearRatedMatchSetupCaptions",
+      "Source-purpose review: Releases the shared rated match setup labels."
+    ],
+    [
+      "fma",
+      "a",
+      "(IZ[I)V",
+      "registerClientScreen",
+      "Source-purpose review: Registers the screen settings and constructs its controller from the supplied index."
+    ],
+    [
+      "fw",
+      "a",
+      "(BLkv;Lkv;Lkv;)[Lkv;",
+      "createHorizontalThreeSliceFrame",
+      "Source-purpose review: Places the three sprites in the middle row of a nine-slice frame."
+    ],
+    [
+      "fw",
+      "a",
+      "(IB)[Lkv;",
+      "buildFoodIconPaletteVariant",
+      "Source-purpose review: Creates each of the 50 food icons using the selected palette bank."
+    ],
+    [
+      "gaa",
+      "a",
+      "(Lpo;Lvr;I)V",
+      "initializeQuickChatWidgets",
+      "Source-purpose review: Creates the Quick Chat category and phrase indexes and prepares the shared root widgets."
+    ],
+    [
+      "gaa",
+      "d",
+      "(I)V",
+      "clearCreatureDialogResources",
+      "Source-purpose review: Releases the shared resources used by the creature dialog."
+    ],
+    [
+      "gea",
+      "a",
+      "(I)V",
+      "initializeTextureSineAndCosineTables",
+      "Source-purpose review: Builds the 256-element fixed-point trigonometric tables used by the texture operators."
+    ],
+    [
+      "gf",
+      "c",
+      "(B)V",
+      "spawnRandomSpriteParticle",
+      "Source-purpose review: Creates a particle with a randomized starting position, frame, and lifetime."
+    ],
+    [
+      "gka",
+      "a",
+      "(II)V",
+      "setSharedAudioVolume",
+      "Source-purpose review: Stores the shared setting and forwards it to the active audio controllers."
+    ],
+    [
+      "gka",
+      "d",
+      "(I)V",
+      "clearCaptureAnimationWidgetIfRequested",
+      "Source-purpose review: Clears the stored capture widget when the caller-supplied guard is below the threshold."
+    ],
+    [
+      "gs",
+      "a",
+      "(B)I",
+      "getChatDisplayPriority",
+      "Source-purpose review: Assigns chat display priority using the message state and sender identity."
+    ],
+    [
+      "gs",
+      "a",
+      "(ZLlu;)Lpp;",
+      "decodeAllCreatureHealthEffect",
+      "Source-purpose review: Reads the health adjustment applied to all creatures."
+    ],
+    [
+      "gu",
+      "a",
+      "(Z)V",
+      "clearLoginPacketScratchBuffer",
+      "Source-purpose review: Releases the shared temporary buffer used to write the login packet header."
+    ],
+    [
+      "gu",
+      "a",
+      "(IZILpo;ILjava/lang/String;IZ[Lkv;III[Lkv;II)V",
+      "configureProfileSignInNotice",
+      "Source-purpose review: Builds the dialog frame and installs the supplied multiplayer sign-in notice."
+    ],
+    [
+      "hi",
+      "a",
+      "(I)V",
+      "updateKeyboardSnapshot",
+      "Source-purpose review: Consumes queued keyboard transitions and publishes the new read boundary for the tick."
+    ],
+    [
+      "hi",
+      "a",
+      "(Z[I)V",
+      "calculateRightAlignedColumnBounds",
+      "Source-purpose review: Computes column boundaries from the right edge using the supplied column widths."
+    ],
+    [
+      "hp",
+      "a",
+      "(IB[I)Z",
+      "isPackedBitSet",
+      "Source-purpose review: Tests the specified bit in an array of 32-bit words."
+    ],
+    [
+      "hp",
+      "a",
+      "(IIBI[Lkv;I)V",
+      "drawNineSliceFrame",
+      "Source-purpose review: Draws the corners, center, and tiled edges of a frame over the given rectangle."
+    ],
+    [
+      "ida",
+      "d",
+      "(B)Z",
+      "hasMovementAnimationFinished",
+      "Source-purpose review: Reports whether the animation has passed its current step duration."
+    ],
+    [
+      "ida",
+      "a",
+      "(III)V",
+      "beginMovementSegment",
+      "Source-purpose review: Starts the next movement segment and resets its progress counter."
+    ],
+    [
+      "iea",
+      "a",
+      "(IIB)V",
+      "setTooltipAnchor",
+      "Source-purpose review: Stores the requested x and y position for the shared tooltip."
+    ],
+    [
+      "ika",
+      "a",
+      "(BLlu;)Ltk;",
+      "decodePlayerMatchStats",
+      "Source-purpose review: Reads the player match statistics fields from the incoming packet."
+    ],
+    [
+      "ika",
+      "a",
+      "(IIIIIIII)V",
+      "drawMinutesAndSeconds",
+      "Source-purpose review: Formats the selected components of an elapsed time and draws the digits and separator."
+    ],
+    [
+      "ika",
+      "a",
+      "(BLil;)V",
+      "setChatHuffmanCodec",
+      "Source-purpose review: Stores the Huffman codec for the shared chat packet routines."
+    ],
+    [
+      "ika",
+      "a",
+      "(Llu;I)V",
+      "readLevelManifestEntries",
+      "Source-purpose review: Reads the count and appends the manifest’s entries in packet order."
+    ],
+    [
+      "im",
+      "a",
+      "(ILlu;)Lpp;",
+      "decodeTileDamageEffect",
+      "Source-purpose review: Reads the tile and damage fields and constructs the tile damage effect."
+    ],
+    [
+      "ip",
+      "a",
+      "(Ljava/lang/String;BI)Ljava/lang/String;",
+      "requestAddIgnoredPlayer",
+      "Source-purpose review: Returns a validation error or writes the add-to-ignore-list command for the supplied name."
+    ],
+    [
+      "ip",
+      "a",
+      "(BI)V",
+      "selectMusicForClientState",
+      "Source-purpose review: Selects the configured music track for the given client state."
+    ],
+    [
+      "iw",
+      "a",
+      "(III)V",
+      "ensureParallelLayoutArrays",
+      "Source-purpose review: Allocates the shared layout arrays when the requested capacity exceeds the existing arrays."
+    ],
+    [
+      "iw",
+      "a",
+      "(IB)V",
+      "initializeLobbyChatHistory",
+      "Source-purpose review: Allocates the chat history and resets the associated counters."
+    ],
+    [
+      "kaa",
+      "b",
+      "(I)Z",
+      "pollKeyboardSnapshotEvent",
+      "Source-purpose review: Reads the next key code and character until the snapshot boundary is reached."
+    ],
+    [
+      "kaa",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getLoginNamePrefill",
+      "Source-purpose review: Returns the current login name, saved name, or configured fallback in precedence order."
+    ],
+    [
+      "kma",
+      "d",
+      "(I)V",
+      "indexFoodCatalogLabels",
+      "Source-purpose review: Builds the name-to-index table used to look up labeled food catalog values."
+    ],
+    [
+      "ku",
+      "d",
+      "(I)V",
+      "generateStackedTileBand",
+      "Source-purpose review: Draws adjacent horizontal bands using the configured source row heights."
+    ],
+    [
+      "ku",
+      "a",
+      "(II[IIIII)V",
+      "registerTutorialInstructionLayout",
+      "Source-purpose review: Stores the instruction entries and placement data indexed by the tutorial step."
+    ],
+    [
+      "lfa",
+      "b",
+      "(III)Z",
+      "isNearNegativeDiagonalSineBand",
+      "Source-purpose review: Tests whether the point lies inside the varying band about the negative diagonal."
+    ],
+    [
+      "lfa",
+      "a",
+      "(III)Z",
+      "isNearPositiveDiagonalSineBand",
+      "Source-purpose review: Tests whether the point lies inside the varying band about the positive diagonal."
+    ],
+    [
+      "mg",
+      "a",
+      "(BI)Lbe;",
+      "getCreatureSoundSample",
+      "Source-purpose review: Looks up the creature sample by index and maps the missing index to null."
+    ],
+    [
+      "mu",
+      "a",
+      "(I)V",
+      "clearPlayerProfileResources",
+      "Source-purpose review: Releases the static profile labels and scratch data."
+    ],
+    [
+      "mu",
+      "a",
+      "(IIIIIB)[Lkv;",
+      "createRoundedPanelBorderSprites",
+      "Source-purpose review: Renders a border’s edge and corner sprites from the given color and dimensions."
+    ],
+    [
+      "mu",
+      "b",
+      "(I)V",
+      "resetToDefaultProfile",
+      "Source-purpose review: Installs the default fridge layout, balance, and starter food inventory."
+    ],
+    [
+      "mu",
+      "a",
+      "(Llu;Z)I",
+      "readVersionedProfile",
+      "Source-purpose review: Reads the saved fridge profile and handles the supported version range."
+    ],
+    [
+      "mu",
+      "a",
+      "(B)Z",
+      "hasCompletedFridgeTutorial",
+      "Source-purpose review: Tests whether the saved tutorial progress has reached step ten."
     ]
   ],
   "fields": [
