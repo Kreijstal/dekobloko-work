@@ -764,6 +764,161 @@
       "vn",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "ka",
+      "TextureSource",
+      "Material texture interface for availability, pixel generation and material metadata."
+    ],
+    [
+      "ci",
+      "ChatPanelTransitionState",
+      "Holds the unread message caption and the animation step used when the chat panel opens or closes."
+    ],
+    [
+      "n",
+      "SpectatorOverlayResources",
+      "Holds the overlay container used in spectator transitions and the spectating availability caption."
+    ],
+    [
+      "v",
+      "LoginCredentialRequest",
+      "Abstract login credential serialization and request-kind contract shared by the login request variants."
+    ],
+    [
+      "no",
+      "MultiplayerLobbyState",
+      "Stores shared lobby entry text and the lobby interaction state used by its panel drawing and input handlers."
+    ],
+    [
+      "me",
+      "GameOptionsAndLoadingMessages",
+      "Stores the game options, loading graphics, and rematch status captions."
+    ],
+    [
+      "tm",
+      "PlayerListAndMusicLoadingResources",
+      "Holds player list row resources and the waiting-for-music loading caption."
+    ],
+    [
+      "sj",
+      "MultiplayerRejectionOverlayState",
+      "Holds the active multiplayer overlay and the label for rejecting a player from a game."
+    ],
+    [
+      "fr",
+      "LoopingGameSoundController",
+      "Starts looping samples on demand and records each loop’s activation."
+    ],
+    [
+      "kc",
+      "LevelCompletionAndScoreResources",
+      "Holds the level-complete jingle and score table caption along with the reusable checksum."
+    ],
+    [
+      "gn",
+      "LobbyAndLoginResources",
+      "Stores the active login and lobby captions and resolves the canvas used for display."
+    ],
+    [
+      "fd",
+      "PixelCacheSlot",
+      "Tracks the requested row index and the allocated slot in the pixel cache’s linked eviction list."
+    ],
+    [
+      "eo",
+      "RetryAndFullscreenState",
+      "Stores the retry prompt and shared fullscreen frame and sets the software raster target."
+    ],
+    [
+      "sc",
+      "YawTransformConfiguration",
+      "Sets the terms for the fixed-point yaw rotation using the sine and cosine tables."
+    ],
+    [
+      "ad",
+      "MultiplayerStatusMessages",
+      "Holds shared labels and text resources for withdrawn invitations, abuse reporting, and losing a game."
+    ],
+    [
+      "tl",
+      "RulesHelpResources",
+      "Stores the rules help message and the initialized lookup table beside the shared rules resource archive."
+    ],
+    [
+      "jd",
+      "RegistrationAndRespawnUi",
+      "Hosts the current registration value accessor together with registration and respawn messages."
+    ],
+    [
+      "sq",
+      "LobbyRosterAndAchievementLabels",
+      "Stores lobby roster counters and populates the shared achievement names."
+    ],
+    [
+      "po",
+      "PauseMenuResources",
+      "Holds pause menu labels and renders its layout against the current panel width."
+    ],
+    [
+      "wi",
+      "EmailAndPasswordLoginRequest",
+      "Serializes the address and password for the corresponding credential request variant."
+    ],
+    [
+      "rb",
+      "EllipsePrimitiveDecoder",
+      "Decodes an ellipse primitive from the loaded drawing data."
+    ],
+    [
+      "ck",
+      "ToggleButton",
+      "A button that toggles its selected state before dispatching the inherited activation."
+    ],
+    [
+      "qj",
+      "AccountFormValue",
+      "Stores text supplied to the account flow along with the flag that controls whether it is submitted."
+    ],
+    [
+      "tp",
+      "SocialListPlayerRow",
+      "Represents the player identity and associated UI row in the friend and ignore lists."
+    ],
+    [
+      "ub",
+      "LevelScoreSubmission",
+      "Carries the level identifier and accumulated score values queued for server submission."
+    ],
+    [
+      "ri",
+      "MatchResultsRequest",
+      "Tracks the match results request and the returned player names and results columns."
+    ],
+    [
+      "ld",
+      "GameOptionUnlockResources",
+      "Holds the locked-option and quit labels and the shared input movement threshold."
+    ],
+    [
+      "as",
+      "PlayerContextMenuResources",
+      "Holds the player context menu labels and mediates pending client confirmation results."
+    ],
+    [
+      "mo",
+      "LobbyAndChatMessages",
+      "Stores shared lobby, chat and opponent-search messages with their related event list."
+    ],
+    [
+      "vm",
+      "CanvasInputAndViewportState",
+      "Holds shared viewport coordinates and attaches the client keyboard input handlers."
+    ],
+    [
+      "cd",
+      "ResignationAndConnectionState",
+      "Holds the resignation message and checks whether the shared connection context is ready."
     ]
   ],
   "methods": [
@@ -12120,6 +12275,587 @@
       "(Ljava/applet/Applet;I)V",
       "openQuitPage",
       "Source-purpose review: Navigates the applet’s top frame to the quit page relative to its codebase."
+    ],
+    [
+      "fr",
+      "a",
+      "(II)V",
+      "startLoopingSampleIfInactive",
+      "Source-purpose review: Starts the selected looping sample once and marks the loop active."
+    ],
+    [
+      "as",
+      "b",
+      "(I)Ljava/lang/Boolean;",
+      "takePendingAccountCheckResult",
+      "Source-purpose review: Returns the pending account check result and clears the shared value."
+    ],
+    [
+      "gn",
+      "a",
+      "(I)Ljava/awt/Canvas;",
+      "getActiveGameCanvas",
+      "Source-purpose review: Returns the fullscreen canvas when present or the standard game canvas otherwise."
+    ],
+    [
+      "eo",
+      "a",
+      "(I[[I)V",
+      "setSoftwareRasterTarget",
+      "Source-purpose review: Assigns the pixel rows used by the software raster drawing helpers."
+    ],
+    [
+      "sc",
+      "a",
+      "(ZI)V",
+      "setYawTransform",
+      "Source-purpose review: Initializes the relevant entries in the fixed-point yaw transform from the angle tables."
+    ],
+    [
+      "jd",
+      "a",
+      "(Z)Lqj;",
+      "getAccountFieldSubmission",
+      "Source-purpose review: Wraps the current account form text and its submission flag."
+    ],
+    [
+      "po",
+      "b",
+      "(B)V",
+      "layoutPauseMenuPanels",
+      "Source-purpose review: Lays out the pause menu panels around the current game view."
+    ],
+    [
+      "qj",
+      "a",
+      "(I)Z",
+      "shouldSubmitText",
+      "Source-purpose review: Returns the flag used to include or omit text during account submission."
+    ],
+    [
+      "qj",
+      "a",
+      "(Z)Ljava/lang/String;",
+      "getSubmittedText",
+      "Source-purpose review: Returns the stored text with the original optional clearing behavior."
+    ],
+    [
+      "rb",
+      "a",
+      "(BLed;)Lpl;",
+      "decodeEllipsePrimitive",
+      "Source-purpose review: Reads the ellipse coordinates and colors in packet order."
+    ],
+    [
+      "bj",
+      "a",
+      "(IC)Ljava/lang/String;",
+      "characterToString",
+      "Source-purpose review: Converts the supplied character to a one-character string."
+    ],
+    [
+      "ed",
+      "a",
+      "(IIZ)Ler;",
+      "createSolidSquareSprite",
+      "Source-purpose review: Allocates the square software sprite and fills its pixels with the specified color."
+    ],
+    [
+      "fg",
+      "a",
+      "(Lr;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+      "formatArchiveLoadingProgress",
+      "Source-purpose review: Formats the archive percentage or returns the message for an archive whose index is still pending."
+    ],
+    [
+      "gr",
+      "a",
+      "(Ljava/lang/String;BLr;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "formatArchiveGroupLoadingProgress",
+      "Source-purpose review: Formats loading progress for the named archive group once its index is ready."
+    ],
+    [
+      "ke",
+      "a",
+      "(Ljava/lang/Throwable;Ljava/lang/String;I)V",
+      "reportClientError",
+      "Source-purpose review: Formats the exception and message and submits the encoded report through the client’s error service."
+    ],
+    [
+      "ll",
+      "a",
+      "(BI)V",
+      "initializeLobbyPlayerSlots",
+      "Source-purpose review: Allocates the lobby player slots and clears the active slot count."
+    ],
+    [
+      "nj",
+      "a",
+      "(Ljava/lang/String;ILed;)I",
+      "writeHuffmanCompressedString",
+      "Source-purpose review: Encodes the text, writes its original byte length and appends the Huffman-compressed bytes."
+    ],
+    [
+      "rl",
+      "a",
+      "(Lr;ILr;Ljava/lang/String;Ljava/lang/String;)Lge;",
+      "loadBitmapFontByName",
+      "Source-purpose review: Resolves the font by archive group and file names and loads the corresponding sprite and metrics resources."
+    ],
+    [
+      "sl",
+      "b",
+      "(I)Z",
+      "isFullscreenOrDisplayFlagSet",
+      "Source-purpose review: Reports whether the fullscreen canvas is active or the fallback display flag is set."
+    ],
+    [
+      "um",
+      "h",
+      "(I)V",
+      "serviceClientAudio",
+      "Source-purpose review: Services both sound outputs and prunes the finished audio streams."
+    ],
+    [
+      "af",
+      "a",
+      "(ZLjava/lang/CharSequence;B)Z",
+      "isValidDisplayName",
+      "Source-purpose review: Checks the base name format and verifies that each character is allowed."
+    ],
+    [
+      "ao",
+      "a",
+      "(ILjava/lang/String;Z)I",
+      "measureSelectedFontTextWidth",
+      "Source-purpose review: Measures the text using the designated font variant."
+    ],
+    [
+      "ao",
+      "a",
+      "(ILr;)V",
+      "loadFinalFrameLayers",
+      "Source-purpose review: Loads the final frame artwork and separates it into top and bottom sprite layers."
+    ],
+    [
+      "ch",
+      "a",
+      "(Lke;B)V",
+      "setChatHuffmanCodec",
+      "Source-purpose review: Installs the shared Huffman codec for the compressed chat packets."
+    ],
+    [
+      "eg",
+      "a",
+      "(ILra;)V",
+      "stopLoopingSample",
+      "Source-purpose review: Removes the looping sample stream from the active sound mixer."
+    ],
+    [
+      "ff",
+      "b",
+      "(B)V",
+      "showRegistrationPanel",
+      "Source-purpose review: Creates the account registration panel and shows it in the current dialog."
+    ],
+    [
+      "fi",
+      "a",
+      "(IZLjava/lang/String;)V",
+      "showLoginProgressDialog",
+      "Source-purpose review: Creates and opens the login dialog with the supplied status message."
+    ],
+    [
+      "ga",
+      "m",
+      "(I)V",
+      "clearDialogResourceReferences",
+      "Source-purpose review: Drops the cached dialog resources owned by this class."
+    ],
+    [
+      "jl",
+      "a",
+      "(Lr;B)V",
+      "loadAnimatedLogoScene",
+      "Source-purpose review: Decodes the bundled logo scene and initializes its animation arrays."
+    ],
+    [
+      "jr",
+      "a",
+      "(I)V",
+      "layoutLobbyAndGamePanels",
+      "Source-purpose review: Positions the multiplayer and game panels in the current viewport."
+    ],
+    [
+      "k",
+      "a",
+      "(Z)V",
+      "clearMultiplayerSessionUi",
+      "Source-purpose review: Clears the active multiplayer overlays and releases the cached lists for the session."
+    ],
+    [
+      "k",
+      "a",
+      "(I)[Lve;",
+      "getRegisteredGameModes",
+      "Source-purpose review: Returns the descriptors used for looking up supported game modes."
+    ],
+    [
+      "li",
+      "a",
+      "(II)Lve;",
+      "findGameModeById",
+      "Source-purpose review: Finds the registered descriptor with the requested identifier."
+    ],
+    [
+      "lq",
+      "a",
+      "(Z)V",
+      "clearTextLayoutResources",
+      "Source-purpose review: Releases the static resources held by the text layout helper."
+    ],
+    [
+      "lq",
+      "a",
+      "(Ler;B)V",
+      "bindSpriteAsRasterTarget",
+      "Source-purpose review: Saves the raster state and binds the supplied sprite’s pixel buffer as the drawing target."
+    ],
+    [
+      "nl",
+      "a",
+      "(IILr;I)[Ler;",
+      "loadSpriteGroup",
+      "Source-purpose review: Decodes a sprite group after its archive data becomes available."
+    ],
+    [
+      "nm",
+      "k",
+      "(I)V",
+      "disposeAudioOutputs",
+      "Source-purpose review: Disposes the primary and secondary audio output lines if present."
+    ],
+    [
+      "nm",
+      "b",
+      "(ZI)V",
+      "notifyAppletResize",
+      "Source-purpose review: Calls the hosted applet resizing callback with the requested display state."
+    ],
+    [
+      "ob",
+      "e",
+      "(B)Ljava/applet/Applet;",
+      "getActiveApplet",
+      "Source-purpose review: Returns the hosted applet when available and falls back to the game shell applet."
+    ],
+    [
+      "ob",
+      "a",
+      "(B)V",
+      "clearLoginPanelResources",
+      "Source-purpose review: Releases the login panel’s shared references."
+    ],
+    [
+      "oe",
+      "q",
+      "(I)Z",
+      "isGameConnectionInActiveState",
+      "Source-purpose review: Checks that the game socket exists and the connection is in its active state."
+    ],
+    [
+      "pm",
+      "a",
+      "(II)Lr;",
+      "openClientResourceArchive",
+      "Source-purpose review: Opens the indexed resource archive with the default client loading options."
+    ],
+    [
+      "qi",
+      "a",
+      "(Ljj;I)V",
+      "leaveFullscreen",
+      "Source-purpose review: Exits fullscreen through the display service and releases the retained frame."
+    ],
+    [
+      "ro",
+      "a",
+      "(B)V",
+      "initializeMenuActionLabels",
+      "Source-purpose review: Builds the indexed menu action labels on first use."
+    ],
+    [
+      "ro",
+      "c",
+      "(B)V",
+      "clearMenuLabelResources",
+      "Source-purpose review: Drops the cached text and menu layout resources."
+    ],
+    [
+      "sp",
+      "a",
+      "(Lra;I)Lgg;",
+      "addSampleToSoundMixer",
+      "Source-purpose review: Adds the sample stream to the sound mixer and retains its playback entry."
+    ],
+    [
+      "uk",
+      "d",
+      "(B)V",
+      "initializeRasterTrigTables",
+      "Source-purpose review: Initializes the sine and cosine tables with a 4096 fixed-point scale."
+    ],
+    [
+      "va",
+      "b",
+      "(I)V",
+      "drawKeyboardHelpOverlay",
+      "Source-purpose review: Draws the help overlay and its key bindings when the overlay is enabled."
+    ],
+    [
+      "vb",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getCurrentPlayerNameOrEmpty",
+      "Source-purpose review: Returns the player name and substitutes an empty string when it is absent."
+    ],
+    [
+      "vb",
+      "d",
+      "(I)V",
+      "closeClientServices",
+      "Source-purpose review: Shuts down the active client service and releases its open cache files."
+    ],
+    [
+      "wa",
+      "c",
+      "(I)[Ler;",
+      "createSpritesFromDecodedPixels",
+      "Source-purpose review: Converts decoded palette-indexed sprite pixels into individual raster sprites."
+    ],
+    [
+      "aj",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;B)V",
+      "replaceLoginPanel",
+      "Source-purpose review: Closes the active dialog and replaces it with a new login panel for the supplied text values."
+    ],
+    [
+      "aj",
+      "a",
+      "(ZFLjava/lang/String;)V",
+      "setClientLoadingProgress",
+      "Source-purpose review: Stores the displayed client loading percentage and status message."
+    ],
+    [
+      "al",
+      "a",
+      "(IB)Z",
+      "hasSelectedMenuIndex",
+      "Source-purpose review: Checks whether the given menu index represents a selection."
+    ],
+    [
+      "d",
+      "a",
+      "(CI)Z",
+      "isAsciiAlphanumeric",
+      "Source-purpose review: Checks the character against the ASCII digit and letter ranges when the guard is active."
+    ],
+    [
+      "d",
+      "a",
+      "(I)V",
+      "readSocialListUpdate",
+      "Source-purpose review: Reads an update to the friend or ignore list and applies it to the cached player rows."
+    ],
+    [
+      "el",
+      "b",
+      "(Z)I",
+      "getTargetFrameRate",
+      "Source-purpose review: Converts the configured nanoseconds per frame to its integer frame rate."
+    ],
+    [
+      "fj",
+      "g",
+      "(B)V",
+      "openInitialLoginProgress",
+      "Source-purpose review: Opens login with the current startup text and sets the startup flag."
+    ],
+    [
+      "gl",
+      "a",
+      "(IJLjava/applet/Applet;Ljava/lang/String;Ljava/lang/String;)V",
+      "writeAppletCookie",
+      "Source-purpose review: Builds the cookie value and scope from applet settings and writes it through the browser bridge."
+    ],
+    [
+      "gl",
+      "a",
+      "(IZZI)Ljava/lang/String;",
+      "formatElapsedGameTime",
+      "Source-purpose review: Converts fifty ticks per second into elapsed time with optional finer fields."
+    ],
+    [
+      "ko",
+      "e",
+      "(B)Z",
+      "hasAppletStartupMarker",
+      "Source-purpose review: Checks the startup marker using the active applet."
+    ],
+    [
+      "ko",
+      "b",
+      "(BI)Z",
+      "isZeroOrSingleBitSet",
+      "Source-purpose review: Checks whether the supplied value equals its isolated lowest set bit."
+    ],
+    [
+      "lk",
+      "a",
+      "([IB)V",
+      "checkOptionArrayGuard",
+      "Source-purpose review: Evaluates the original guard for the option array callback."
+    ],
+    [
+      "mg",
+      "a",
+      "(IZFLjava/lang/String;)V",
+      "showClientLoadingProgress",
+      "Source-purpose review: Creates the loading dialog if needed and updates its percentage and status text."
+    ],
+    [
+      "mg",
+      "h",
+      "(I)V",
+      "clearLobbySettingsWidgets",
+      "Source-purpose review: Releases the static references to the lobby settings controls and button matrix."
+    ],
+    [
+      "ne",
+      "c",
+      "(Z)V",
+      "initializeGameViewPanels",
+      "Source-purpose review: Creates the main game view panel tree and lays out its child panels."
+    ],
+    [
+      "ne",
+      "a",
+      "(B)V",
+      "clearDisplayNamePanelResources",
+      "Source-purpose review: Releases the shared resources held by the display name form."
+    ],
+    [
+      "nq",
+      "a",
+      "(IIIIIIILcc;IIIII)Lcr;",
+      "createWidgetColorTheme",
+      "Source-purpose review: Builds a widget template with paired colors for each interaction state and its text renderer."
+    ],
+    [
+      "nq",
+      "j",
+      "(I)V",
+      "clearRenderScratchReferences",
+      "Source-purpose review: Drops retained rendering arrays used by the shared scratch state."
+    ],
+    [
+      "oh",
+      "a",
+      "(Ljava/lang/String;Z)V",
+      "drawPointerTooltip",
+      "Source-purpose review: Measures the tooltip and draws it near the pointer in a bordered yellow panel."
+    ],
+    [
+      "oh",
+      "a",
+      "(BLjava/lang/String;Ljava/lang/String;Lr;)[Lu;",
+      "loadIndexedSpriteGroupByName",
+      "Source-purpose review: Resolves the named archive group and file before decoding the indexed sprite group."
+    ],
+    [
+      "oh",
+      "e",
+      "(B)V",
+      "clearWidgetWrapperResources",
+      "Source-purpose review: Releases static references to the widget wrapper resources."
+    ],
+    [
+      "pe",
+      "a",
+      "(Ljava/lang/String;Z)Lwp;",
+      "validateDomainLabel",
+      "Source-purpose review: Validates the size, character set, and hyphen placement of the domain label."
+    ],
+    [
+      "pe",
+      "a",
+      "(IIIIBII)Z",
+      "containsPointInRectangle",
+      "Source-purpose review: Tests whether the point is inside the rectangle using exclusive upper bounds."
+    ],
+    [
+      "pn",
+      "a",
+      "(B)V",
+      "clearRichTextWidgetResources",
+      "Source-purpose review: Clears the shared font and resource references of the rich text widget."
+    ],
+    [
+      "pq",
+      "b",
+      "(I)Z",
+      "scheduleLoginRetry",
+      "Source-purpose review: Records a retry deadline and returns whether the client is in the reconnect state."
+    ],
+    [
+      "qg",
+      "a",
+      "(IIII)V",
+      "playIndexedGameSample",
+      "Source-purpose review: Plays the sample selected by its group and variation indices."
+    ],
+    [
+      "qg",
+      "b",
+      "(Z)J",
+      "getElapsedConnectionMillis",
+      "Source-purpose review: Computes the elapsed time since the recorded connection timestamp."
+    ],
+    [
+      "qh",
+      "b",
+      "(I)I",
+      "pollClientStartupServices",
+      "Source-purpose review: Polls the archive and connection services for the next startup status."
+    ],
+    [
+      "rg",
+      "a",
+      "(III)I",
+      "floorMod",
+      "Source-purpose review: Returns the nonnegative remainder for a positive modulus."
+    ],
+    [
+      "wc",
+      "a",
+      "(Ljava/lang/String;Z)Z",
+      "isCurrentPlayerName",
+      "Source-purpose review: Normalizes the supplied name and compares it with the local player name."
+    ],
+    [
+      "wc",
+      "g",
+      "(I)V",
+      "clearPasswordValidatorResources",
+      "Source-purpose review: Releases the static UI resource references held by the password validator."
+    ],
+    [
+      "cf",
+      "a",
+      "(ILjava/lang/CharSequence;B)I",
+      "parseIntegerInRadix",
+      "Source-purpose review: Parses the supplied text using the requested integer radix."
     ]
   ],
   "fields": [
