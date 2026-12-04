@@ -2219,6 +2219,101 @@
       "lv",
       "BoardTileChangeSequence",
       "Queues updates for each included board position and marks the corresponding tiles."
+    ],
+    [
+      "db",
+      "StartupArchiveState",
+      "Holds the resource archive installed during the startup sequence."
+    ],
+    [
+      "dn",
+      "LobbyGameCreationState",
+      "Encodes lobby game creation options and holds the shared request state."
+    ],
+    [
+      "fw",
+      "FoodDefinitionTableState",
+      "Holds the indexed food definition table and shared food-icon assets."
+    ],
+    [
+      "hp",
+      "FridgeViewProgressState",
+      "Holds the interface loading and action progress state polled by the fridge client."
+    ],
+    [
+      "hv",
+      "PrivateChatRecipientState",
+      "Holds private chat recipients and checks whether the active message can be sent."
+    ],
+    [
+      "m",
+      "BattleSoundAndDisarmState",
+      "Holds the battle random stream, shared sound and disarmed notification."
+    ],
+    [
+      "mc",
+      "LobbyAcceptActionState",
+      "Holds the Accept caption and the lobby button acted on by the main options layout."
+    ],
+    [
+      "md",
+      "FridgeFoodInstructionText",
+      "Holds the tutorial explanation about creatures eating different food and the Fish label."
+    ],
+    [
+      "mda",
+      "FridgeFoodListState",
+      "Holds the shared food-list row container and the style state used to build the list."
+    ],
+    [
+      "mg",
+      "CreatureBounceAnimation",
+      "Animates a temporary parabolic offset on the creature’s actor and clears it after 50 ticks."
+    ],
+    [
+      "mi",
+      "SequentialTileHighlight",
+      "Queues a highlight for each board location with a per-tile delay."
+    ],
+    [
+      "mia",
+      "TimedSpriteParticle",
+      "Stores the sprite used by a board particle and its lifetime."
+    ],
+    [
+      "mj",
+      "SingleButtonNoticeDialog",
+      "Shows a message in a framed dialog with one acknowledgement control."
+    ],
+    [
+      "mn",
+      "GameChatAndStarterMenuState",
+      "Holds the game-chat friends-only caption and the current startup tutorial menu."
+    ],
+    [
+      "mr",
+      "FlyCaptureFollowupAnimation",
+      "Advances the follow-up animation, plays the scheduled sound and updates the captured tile."
+    ],
+    [
+      "rg",
+      "LeaderboardRequestAndNoticeState",
+      "Holds the pending leaderboard request queue and the temporary raster used by client notices."
+    ],
+    [
+      "tv",
+      "CreatureMovementDefinition",
+      "Represents the type-two catalog move used to create a movement order and preview the reachable board tiles."
+    ],
+    [
+      "lha",
+      "SlidingFoodIcon",
+      "Tracks the food icon’s current and target positions and interpolates its movement."
+    ],
+    [
+      "mw",
+      "TileFlameBorderAnimation",
+      "Draws the changing flame height along the borders of the animated tile."
     ]
   ],
   "methods": [
@@ -20638,6 +20733,573 @@
       "(II)V",
       "drawDotsFromTopLeft",
       "Source-purpose review: Draws progress-dependent dots advancing from the upper-left corner."
+    ],
+    [
+      "ada",
+      "a",
+      "(ZIIZ)V",
+      "updateLobbyPrimaryControls",
+      "Source-purpose review: Updates the main lobby buttons and writes the start and create requests when they are activated."
+    ],
+    [
+      "ada",
+      "a",
+      "(IIIII)V",
+      "drawVerticalRasterSpan",
+      "Source-purpose review: Fills one raster column between the supplied row coordinates."
+    ],
+    [
+      "ada",
+      "a",
+      "(IB)V",
+      "loadColorGradientPreset",
+      "Source-purpose review: Sets the gradient keyframes for the supplied preset index."
+    ],
+    [
+      "aja",
+      "d",
+      "(I)I",
+      "getHorizontalStepProgressPercent",
+      "Source-purpose review: Expresses the absolute horizontal step offset as a percentage of its full extent."
+    ],
+    [
+      "aja",
+      "c",
+      "(B)I",
+      "getInterpolatedStepHeight",
+      "Source-purpose review: Returns the current step height derived from its baseline and step progress."
+    ],
+    [
+      "baa",
+      "e",
+      "(I)V",
+      "releaseBattleSpriteBanks",
+      "Source-purpose review: Releases battle sprites and animation assets when changing battle context."
+    ],
+    [
+      "baa",
+      "f",
+      "(I)V",
+      "verifyBananarangEffectsDrained",
+      "Source-purpose review: Asserts that the completed animation has no pending queued effects."
+    ],
+    [
+      "baa",
+      "a",
+      "(Leaa;ZIIII)V",
+      "drawBattleEffectParticleTrails",
+      "Source-purpose review: Renders the colored particle trail and fades the particle glow with age."
+    ],
+    [
+      "bea",
+      "a",
+      "(ILlu;)Lpp;",
+      "decodeClearPendingPetAttackEffect",
+      "Source-purpose review: Constructs the pending pet attack clear effect with an empty packet payload."
+    ],
+    [
+      "bea",
+      "e",
+      "(I)V",
+      "drawFridgeBackdropAndControls",
+      "Source-purpose review: Draws the fridge backdrop and overlays the centered control panel."
+    ],
+    [
+      "bea",
+      "a",
+      "(IIIIIIIIIIILjava/lang/String;Ljava/lang/String;)V",
+      "registerExtendedMoveDefinition",
+      "Source-purpose review: Adds an extended move decoded from the food and move catalog to its ordered lookup."
+    ],
+    [
+      "bna",
+      "e",
+      "(B)V",
+      "prepareDisableAnimationEffects",
+      "Source-purpose review: Prepares the pending effect applications for the target creature tile."
+    ],
+    [
+      "bna",
+      "f",
+      "(B)V",
+      "checkDisableCompletionGuard",
+      "Source-purpose review: Evaluates the original arithmetic guard when the disable animation completes."
+    ],
+    [
+      "bna",
+      "a",
+      "(BLjava/lang/String;)Z",
+      "isPlayerIgnored",
+      "Source-purpose review: Reports whether the supplied player name has an entry in the ignore list."
+    ],
+    [
+      "er",
+      "e",
+      "(I)V",
+      "showRemovedFromLobbyNotice",
+      "Source-purpose review: Shows the queued notice that the player was removed from a lobby game and clears it after delivery."
+    ],
+    [
+      "er",
+      "a",
+      "(Lnq;ILlu;)V",
+      "writePackedCreatureReference",
+      "Source-purpose review: Packs the team and slot indexes into a creature reference byte or writes the null sentinel."
+    ],
+    [
+      "gaa",
+      "a",
+      "(B)V",
+      "addCreatureRemovalButtons",
+      "Source-purpose review: Builds the confirmation and dismissal controls for the creature removal dialog."
+    ],
+    [
+      "gaa",
+      "e",
+      "(I)V",
+      "drawCreatureRemovalConfirmation",
+      "Source-purpose review: Draws the dialog background, creature preview, warning message and choices."
+    ],
+    [
+      "ih",
+      "d",
+      "(B)V",
+      "clearOpenClientDialogs",
+      "Source-purpose review: Closes transient client dialogs and drops the shared pending dialog reference."
+    ],
+    [
+      "ih",
+      "d",
+      "(I)V",
+      "checkTutorialPacketGuard",
+      "Source-purpose review: Retains the argument guard called by the client packet dispatcher."
+    ],
+    [
+      "jba",
+      "a",
+      "(Lit;Ljfa;I)V",
+      "sendPlaceFoodAction",
+      "Source-purpose review: Writes the fridge creature layout and serialized food placement data."
+    ],
+    [
+      "jja",
+      "d",
+      "(B)V",
+      "openReportAbusePanel",
+      "Source-purpose review: Creates and attaches a fresh report abuse panel."
+    ],
+    [
+      "jja",
+      "b",
+      "(I)V",
+      "readLocalDisplayName",
+      "Source-purpose review: Reads the local display name and stores its normalized form."
+    ],
+    [
+      "jja",
+      "a",
+      "(III)V",
+      "playBattleSampleWithGain",
+      "Source-purpose review: Plays the indexed battle sample with the supplied gain scale."
+    ],
+    [
+      "kla",
+      "a",
+      "([Lkv;I)[Lkv;",
+      "expandSpriteFramesToFullSize",
+      "Source-purpose review: Draws each trimmed source frame into a sprite at its full logical size."
+    ],
+    [
+      "kla",
+      "e",
+      "(B)V",
+      "spawnDoughnutDrop",
+      "Source-purpose review: Updates the effect state and starts the bomber impact animation at the target coordinates."
+    ],
+    [
+      "kla",
+      "e",
+      "(I)Lhh;",
+      "createLoginNameAndPasswordPair",
+      "Source-purpose review: Creates the credentials pair from the active name and password fields."
+    ],
+    [
+      "kla",
+      "g",
+      "(B)V",
+      "clearDiveBomberActionOnGuard",
+      "Source-purpose review: Clears the stored action when the argument guard requests the reset."
+    ],
+    [
+      "kla",
+      "f",
+      "(I)Ljava/lang/String;",
+      "getStartupLoadingMessage",
+      "Source-purpose review: Returns the progress message from the first incomplete startup load stage."
+    ],
+    [
+      "kla",
+      "f",
+      "(B)V",
+      "applyDiveBomberImpactEffects",
+      "Source-purpose review: Applies each pending effect to the bomber’s target tile and queues the effect appearance."
+    ],
+    [
+      "laa",
+      "c",
+      "(Z)I",
+      "getInterpolatedVerticalStepOffset",
+      "Source-purpose review: Returns the current vertical step offset from its initial position and travel fraction."
+    ],
+    [
+      "laa",
+      "c",
+      "(I)V",
+      "snapBacteriumToTilePosition",
+      "Source-purpose review: Updates the bacterium’s stored position from the current tile coordinates."
+    ],
+    [
+      "laa",
+      "a",
+      "(IBIILjava/lang/String;I)V",
+      "drawCenteredShadowedCaption",
+      "Source-purpose review: Draws the two font layers at the centered position with the specified colors."
+    ],
+    [
+      "laa",
+      "c",
+      "(B)I",
+      "getBacteriumStepWaveAmount",
+      "Source-purpose review: Scales the absolute step wave amplitude for rendering."
+    ],
+    [
+      "lg",
+      "a",
+      "(Ljava/lang/String;IIIII)V",
+      "addDialogButton",
+      "Source-purpose review: Creates a button with the label and bounds and appends it to the dialog."
+    ],
+    [
+      "lg",
+      "b",
+      "(I)I",
+      "pollDialogButtonIndex",
+      "Source-purpose review: Updates each dialog button and returns the index of the first activated button."
+    ],
+    [
+      "lha",
+      "b",
+      "(I)Z",
+      "loadStartupMusicTracks",
+      "Source-purpose review: Loads the named title and other startup tracks and advances its indexed loading stage."
+    ],
+    [
+      "lha",
+      "a",
+      "(Z)V",
+      "drawSlidingFoodIcon",
+      "Source-purpose review: Draws the selected food icon at its current interpolated coordinates."
+    ],
+    [
+      "lha",
+      "a",
+      "(FFB)Z",
+      "isWithinTwoPixels",
+      "Source-purpose review: Tests whether the current and target axes differ by less than two pixels."
+    ],
+    [
+      "lha",
+      "c",
+      "(B)V",
+      "advanceFoodIconSlide",
+      "Source-purpose review: Eases the icon towards its destination and ends the movement when both axes reach the threshold."
+    ],
+    [
+      "lr",
+      "a",
+      "(IIILeaa;II)V",
+      "drawDirectionalParticleSprites",
+      "Source-purpose review: Draws the queued particles using alternating sprites and an age-based opacity value."
+    ],
+    [
+      "mw",
+      "d",
+      "(I)I",
+      "advanceFlameHeight",
+      "Source-purpose review: Advances the noise phase and calculates the current flame height."
+    ],
+    [
+      "mw",
+      "b",
+      "(IIII)V",
+      "drawHorizontalFlameEdge",
+      "Source-purpose review: Draws the flame profile across consecutive x coordinates."
+    ],
+    [
+      "mw",
+      "a",
+      "(IIII)V",
+      "drawVerticalFlameEdge",
+      "Source-purpose review: Draws the flame profile across consecutive y coordinates."
+    ],
+    [
+      "mw",
+      "a",
+      "(BIIILjava/lang/String;Ljava/lang/String;II)V",
+      "registerSimpleMoveDefinition",
+      "Source-purpose review: Adds the decoded simple move to the ordered move lookup."
+    ],
+    [
+      "nia",
+      "a",
+      "(IZ)I",
+      "countSignificantBits",
+      "Source-purpose review: Counts the number of bits spanned by the input using successive size tests."
+    ],
+    [
+      "nia",
+      "d",
+      "(I)Ljava/applet/Applet;",
+      "getActiveClientApplet",
+      "Source-purpose review: Returns the configured hosting applet or the client applet fallback."
+    ],
+    [
+      "nia",
+      "e",
+      "(B)V",
+      "initializeFlameColorRamp",
+      "Source-purpose review: Creates the red-to-yellow color ramp for the flame border renderer."
+    ],
+    [
+      "nia",
+      "d",
+      "(B)Ljava/lang/String;",
+      "formatIncomingPacketDiagnostics",
+      "Source-purpose review: Formats the recent packet opcodes and a hexadecimal excerpt of the current incoming payload."
+    ],
+    [
+      "nm",
+      "a",
+      "(Lvr;Lvr;ILvr;)V",
+      "loadCommonInterfaceArtwork",
+      "Source-purpose review: Loads the common widget sprite, validation glyph and font resources."
+    ],
+    [
+      "nm",
+      "a",
+      "(III)V",
+      "queueStampedeTile",
+      "Source-purpose review: Adds a valid occupied tile to the stampede path and applies its effect."
+    ],
+    [
+      "nma",
+      "a",
+      "(Lvr;ZZLvr;)V",
+      "initializeLobbyChatResources",
+      "Source-purpose review: Applies the shared chat styling, loads the chat filter sprites and initializes Quick Chat."
+    ],
+    [
+      "oha",
+      "a",
+      "(B)Ljava/lang/String;",
+      "getMoveName",
+      "Source-purpose review: Returns the stored display name for the move definition."
+    ],
+    [
+      "oha",
+      "b",
+      "(B)V",
+      "buildFridgeFoodList",
+      "Source-purpose review: Builds the visible food list and places one row per item in the selected fridge inventory."
+    ],
+    [
+      "oi",
+      "a",
+      "(I[Lkv;)V",
+      "setMembershipScreenshotFrames",
+      "Source-purpose review: Stores the membership screenshot frames and validates the expected minimum count."
+    ],
+    [
+      "oi",
+      "e",
+      "(I)V",
+      "resetMarkedBattleTiles",
+      "Source-purpose review: Walks each board cell and resets tiles flagged by the tile predicate."
+    ],
+    [
+      "ok",
+      "f",
+      "(B)Lsna;",
+      "getContactListRowsWidget",
+      "Source-purpose review: Returns the row container used by the shared contact list."
+    ],
+    [
+      "om",
+      "a",
+      "(Lgs;B)V",
+      "openChatMessageContextMenu",
+      "Source-purpose review: Opens the context actions appropriate for the selected chat message."
+    ],
+    [
+      "om",
+      "b",
+      "(Z)Lgha;",
+      "getOrCreateChatComposerRenderer",
+      "Source-purpose review: Creates or retrieves the default renderer used by the shared composer."
+    ],
+    [
+      "pj",
+      "a",
+      "(ZLvr;)V",
+      "allocateFridgeModelCache",
+      "Source-purpose review: Associates the archive and allocates empty model cache entries for all food and appearance slots."
+    ],
+    [
+      "pj",
+      "a",
+      "(Ljava/lang/String;BJ)V",
+      "openPrivateMessageComposer",
+      "Source-purpose review: Sets the private chat mode and stores the recipient’s name and identifier."
+    ],
+    [
+      "pj",
+      "a",
+      "(IIIII[Lkv;)V",
+      "drawHorizontalThreeSliceStrip",
+      "Source-purpose review: Draws the fixed ends and clips the repeated middle sprite to the supplied width."
+    ],
+    [
+      "pm",
+      "a",
+      "(IIIIIILjava/lang/String;Ljava/lang/String;I)V",
+      "registerThirdCategoryMoveDefinition",
+      "Source-purpose review: Adds the third category of move definition to the ordered catalog."
+    ],
+    [
+      "pm",
+      "f",
+      "(I)V",
+      "layoutSlidingLobbyControls",
+      "Source-purpose review: Positions the main lobby controls according to the current eased transition."
+    ],
+    [
+      "qq",
+      "a",
+      "([BZ)Ljava/lang/String;",
+      "decodeArchiveTextBytes",
+      "Source-purpose review: Decodes a complete archive byte array into its text representation."
+    ],
+    [
+      "rr",
+      "d",
+      "(I)V",
+      "updateAirstrikeProjectileScreenOffset",
+      "Source-purpose review: Computes the projected projectile point and updates its display offset."
+    ],
+    [
+      "rr",
+      "a",
+      "(ILeaa;ILjava/util/Random;)V",
+      "randomizeProjectileParticleVelocities",
+      "Source-purpose review: Assigns radial velocity to each active particle in the effect."
+    ],
+    [
+      "rr",
+      "e",
+      "(B)Ltaa;",
+      "createAirstrikeActorAtProjectedPosition",
+      "Source-purpose review: Builds the actor animation at the computed projectile origin."
+    ],
+    [
+      "sma",
+      "a",
+      "(BII)[Lkv;",
+      "createStatusIconFrameSprites",
+      "Source-purpose review: Creates the repeated frame sprite array used for status icons."
+    ],
+    [
+      "sma",
+      "e",
+      "(I)I",
+      "getClientInputTick",
+      "Source-purpose review: Returns the tick counter advanced by the input snapshot updater."
+    ],
+    [
+      "sr",
+      "a",
+      "(B)V",
+      "decreaseMusicVolume",
+      "Source-purpose review: Steps the current music volume down to the next lower multiple of 32."
+    ],
+    [
+      "sr",
+      "a",
+      "(IB)V",
+      "selectLocalizedStartupStatusMessages",
+      "Source-purpose review: Loads the startup status strings for the selected language index."
+    ],
+    [
+      "taa",
+      "b",
+      "(Z)V",
+      "initializeActorMotionPath",
+      "Source-purpose review: Computes the actor’s displacement and optionally builds a cubic curve for its movement."
+    ],
+    [
+      "tma",
+      "a",
+      "([[II)V",
+      "setSoftwareRasterRows",
+      "Source-purpose review: Installs the supplied row arrays for the software raster operations."
+    ],
+    [
+      "uha",
+      "b",
+      "(Llu;I)Lpp;",
+      "decodeCreaturePoseEffect",
+      "Source-purpose review: Reads the affected creature and the Boolean pose flag."
+    ],
+    [
+      "ula",
+      "a",
+      "(B)V",
+      "advanceCreaturePreviewSlide",
+      "Source-purpose review: Eases the preview position towards its target and invalidates the visual while moving."
+    ],
+    [
+      "ula",
+      "a",
+      "(FFB)Z",
+      "isWithinTwoPixels",
+      "Source-purpose review: Tests whether the current and target coordinates differ by less than two pixels."
+    ],
+    [
+      "ula",
+      "b",
+      "(I)V",
+      "drawSlidingCreaturePreview",
+      "Source-purpose review: Draws the creature model around the current preview position."
+    ],
+    [
+      "ula",
+      "a",
+      "(IBLjava/lang/String;IZJ)V",
+      "sendPlayerReport",
+      "Source-purpose review: Writes the player id, name, reason, and selected report flag in the abuse report packet."
+    ],
+    [
+      "uq",
+      "g",
+      "(I)Z",
+      "isReportDetailsPanelExpanded",
+      "Source-purpose review: Returns the current expanded flag of the optional report details panel."
+    ],
+    [
+      "vh",
+      "a",
+      "(I[Ljava/lang/String;IIILjava/applet/Applet;)V",
+      "initializeMembershipOffer",
+      "Source-purpose review: Reads the membership limits and currency provided in the applet parameters."
     ]
   ],
   "fields": [
