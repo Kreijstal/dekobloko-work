@@ -521,6 +521,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:e",
+      "originalName": "e",
+      "to": "NameAvailabilityCheck",
+      "evidence": "Stores the entered name and tracks whether its availability has been checked and what the result was.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:ea",
       "originalName": "ea",
       "to": "PositionedTileEntity",
@@ -675,6 +682,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:fk",
+      "originalName": "fk",
+      "to": "StyledWidgetRenderer",
+      "evidence": "Manages six widget styles and a working style used to render the selected widget state.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:fo",
       "originalName": "fo",
       "to": "TextHotspotBounds",
@@ -784,6 +798,13 @@
       "originalName": "hi",
       "to": "JavaScriptBridge",
       "evidence": "JavaScriptBridge source-purpose review:all3static JSObject.getWindow/call/eval wrapper bodies and380incoming method refs in238human-read windows;preserve all primitive guard domains,null versus supplied Object[] arguments,array/cast/sentinel/arithmetic/exception paths,script literals,static/throws declarations and operation order. Preserve eval BEFORE83%((guard+7)/52);no-arguments call arithmetic54/((guard+38)/54) BEFOREgetWindow.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:hj",
+      "originalName": "hj",
+      "to": "NineSliceFrame",
+      "evidence": "Stores a set of frame sprites and renders it at the supplied rectangle through the nine-slice renderer.",
       "confidence": "reviewed"
     },
     {
@@ -1214,10 +1235,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:nb",
+      "originalName": "nb",
+      "to": "RasterViewport",
+      "evidence": "Stores the clipped raster width, height, center and per-row pixel offsets.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:nc",
       "originalName": "nc",
       "to": "ResumeLoginMenu",
       "evidence": "Displays the logged-out puzzle-resume prompt and handles login or account creation before returning to the appropriate menu.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:nd",
+      "originalName": "nd",
+      "to": "TooltipRenderer",
+      "evidence": "Configures tooltip fonts and appearance and draws single-line or wrapped tooltip text within the raster.",
       "confidence": "reviewed"
     },
     {
@@ -1281,6 +1316,13 @@
       "originalName": "ob",
       "to": "ArchiveNetworkClient",
       "evidence": "Owns pending and in-flight archive requests and defines connection lifecycle operations.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:oc",
+      "originalName": "oc",
+      "to": "NineSliceRenderer",
+      "evidence": "Draws the nine sprite regions of a resizable frame using the current raster clip.",
       "confidence": "reviewed"
     },
     {
@@ -1407,6 +1449,13 @@
       "originalName": "pl",
       "to": "MusicPatchNode",
       "evidence": "Carries the sample, envelope, playback stream and timing state of an active MIDI note.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:pm",
+      "originalName": "pm",
+      "to": "WidgetStateStyle",
+      "evidence": "Stores the frame, content sprite and text styles for one widget state and applies those values when drawing.",
       "confidence": "reviewed"
     },
     {
@@ -2674,6 +2723,13 @@
       "originalName": "a",
       "to": "removeFirst",
       "evidence": "Read field_j head;empty null. Int!=30244 calls addLast(byte94,null) before unlink(1);valid guard removes directly. Complete owning constructor,all collection instance operations and iterator/node-link contexts reviewed. Preserve exact argument widths/domains,guards,overflow,partial reads/writes,aliasing,allocation/call/exception order,modifiers and override relationships. Naming only;no whole-runtime equivalence claim.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bf.a(ILjava/lang/String;Ljava/lang/String;Ldb;)[Ldl;",
+      "originalName": "a",
+      "to": "loadNamedRgbSprites",
+      "evidence": "Source-purpose review: Resolves the named archive group and file and loads their expanded RGB sprites.",
       "confidence": "reviewed"
     },
     {
@@ -4476,10 +4532,45 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dq.a(I[B)Ldh;",
+      "originalName": "a",
+      "to": "createDecodedCoverageFont",
+      "evidence": "Source-purpose review: Combines the font metrics with decoded palette and glyph byte arrays, then releases the sprite decode buffers.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dq.f(B)V",
       "originalName": "f",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 8 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 3ae9790a727b8a60934a6eee15786e845957d3efc214e618b00b189b8ca1d6ac.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:e.a(B)Z",
+      "originalName": "a",
+      "to": "isNameAvailable",
+      "evidence": "Source-purpose review: Returns the recorded name availability result.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:e.a(I)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getCheckedName",
+      "evidence": "Source-purpose review: Returns the account name stored when the availability check was created.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:e.a(IZ)V",
+      "originalName": "a",
+      "to": "completeNameAvailabilityCheck",
+      "evidence": "Source-purpose review: Marks the check as finished and records the result.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:e.b(I)Z",
+      "originalName": "b",
+      "to": "isComplete",
+      "evidence": "Source-purpose review: Returns whether the check has finished.",
       "confidence": "reviewed"
     },
     {
@@ -5862,10 +5953,52 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fk.a(BI)Lpm;",
+      "originalName": "a",
+      "to": "createStateStyle",
+      "evidence": "Source-purpose review: Creates and installs a new mutable appearance for the selected widget state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fk.a(II[Ldl;)V",
+      "originalName": "a",
+      "to": "setStateFrameSprites",
+      "evidence": "Source-purpose review: Creates a style for the selected state if necessary and assigns its frame sprites.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fk.a(IZILqm;Z)V",
       "originalName": "a",
       "to": "paintWidget",
       "evidence": "Source-purpose review: Paints the supplied widget at its origin. The base widget chooses when to call the painter and supplies the render flag.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fk.a(Ldl;I)V",
+      "originalName": "a",
+      "to": "setContentSpriteForStates",
+      "evidence": "Source-purpose review: Assigns a shared content sprite to every configured widget state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fk.a(Lfk;IZ)V",
+      "originalName": "a",
+      "to": "copyStateStylesTo",
+      "evidence": "Source-purpose review: Copies the styles and renderer settings into the supplied renderer, honoring the style copy option.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fk.a(ZLjava/lang/String;)Lce;",
+      "originalName": "a",
+      "to": "findContactByDisplayName",
+      "evidence": "Source-purpose review: Normalizes the requested display name and finds the matching entry in the contact lookup.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fk.a([Ldl;I)V",
+      "originalName": "a",
+      "to": "setFrameSpritesForStates",
+      "evidence": "Source-purpose review: Assigns a shared frame to every configured widget state.",
       "confidence": "reviewed"
     },
     {
@@ -6667,6 +6800,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gm.a(Ldb;IZI)Z",
+      "originalName": "a",
+      "to": "decodeArchivedSpriteSheet",
+      "evidence": "Source-purpose review: Retrieves an archived sheet and decodes its indexed sprite data when available.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gm.a(Ljava/applet/Applet;I)V",
       "originalName": "a",
       "to": "openServerListPage",
@@ -6849,6 +6989,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hj.a(IIIII)V",
+      "originalName": "a",
+      "to": "drawFrame",
+      "evidence": "Source-purpose review: Draws this frame’s sprite set at the provided rectangle.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hj.a(ZIZZ)Ljava/lang/String;",
+      "originalName": "a",
+      "to": "getLoginRequiredPromptLine",
+      "evidence": "Source-purpose review: Chooses a localized line of the login-required menu text using the supplied scenario flags.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hk.a(BZ)I",
       "originalName": "a",
       "to": "getTallyStepDelay",
@@ -6965,6 +7119,13 @@
       "originalName": "a",
       "to": "onWidgetPointerReleased",
       "evidence": "Source-purpose review: Receives a pointer release from the interactive widget’s release handler.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ia.a(BLjava/lang/String;)V",
+      "originalName": "a",
+      "to": "updateTooltipState",
+      "evidence": "Source-purpose review: Tracks the pointer and hover timer and updates the text and coordinates used for the tooltip.",
       "confidence": "reviewed"
     },
     {
@@ -8242,6 +8403,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ke.a(Ljava/lang/String;I)Le;",
+      "originalName": "a",
+      "to": "getOrReplaceNameAvailabilityCheck",
+      "evidence": "Source-purpose review: Reuses the pending check or creates a new one when the previous check has finished and the name has changed.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ke.a(Z)J",
       "originalName": "a",
       "to": "getDelayMillis",
@@ -9194,6 +9362,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lc.a(Ljava/lang/String;B)Le;",
+      "originalName": "a",
+      "to": "createNameAvailabilityCheck",
+      "evidence": "Source-purpose review: Creates a new pending availability check for the name.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lc.b(I)V",
       "originalName": "b",
       "to": "recordMaximumHeapMegabytes",
@@ -9964,6 +10139,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:mn.c(I)[Ldl;",
+      "originalName": "c",
+      "to": "createDecodedRgbOrArgbSprites",
+      "evidence": "Source-purpose review: Expands the decoded indices and optional alpha channel into the corresponding RGB or ARGB sprites.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:mo.a(I)V",
       "originalName": "a",
       "to": "clearDeclaredStaticReferences",
@@ -10041,6 +10223,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:nb.a()V",
+      "originalName": "a",
+      "to": "updateViewportCenter",
+      "evidence": "Source-purpose review: Sets the projection center to half the viewport width and height.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nb.a(IIII)V",
+      "originalName": "a",
+      "to": "setViewportBounds",
+      "evidence": "Source-purpose review: Stores clip dimensions, updates the projection center, and fills the per-row raster offsets.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nb.b()V",
+      "originalName": "b",
+      "to": "syncRasterClip",
+      "evidence": "Source-purpose review: Updates the viewport and scanline offsets from the active raster clip.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:nb.c()V",
       "originalName": "c",
       "to": "clearStaticReferences",
@@ -10080,6 +10283,48 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nd.a(IIIIIIB)V",
+      "originalName": "a",
+      "to": "fillAlphaRectangle",
+      "evidence": "Source-purpose review: Fills a clipped rectangle using the supplied color and alpha value.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nd.a(IILjava/lang/String;I)V",
+      "originalName": "a",
+      "to": "drawSingleLineTooltip",
+      "evidence": "Source-purpose review: Measures the label and positions its frame and text within the current raster.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nd.a(IZIIII)V",
+      "originalName": "a",
+      "to": "drawLine",
+      "evidence": "Source-purpose review: Draws a clipped line through the shared raster helper.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nd.a(Ljava/lang/String;III)V",
+      "originalName": "a",
+      "to": "drawTooltip",
+      "evidence": "Source-purpose review: Selects the wrapped or single-line tooltip renderer based on the configured style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nd.a(Lvc;Z)V",
+      "originalName": "a",
+      "to": "initializeTooltipAndWidgetStyles",
+      "evidence": "Source-purpose review: Initializes the renderer’s font and installs the shared widget style templates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:nd.b(Ljava/lang/String;III)V",
+      "originalName": "b",
+      "to": "drawWrappedTooltip",
+      "evidence": "Source-purpose review: Wraps long or explicitly broken text, then draws a sized tooltip frame and text.",
       "confidence": "reviewed"
     },
     {
@@ -10741,6 +10986,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:oc.a([Ldl;IIIII)V",
+      "originalName": "a",
+      "to": "drawNineSlice",
+      "evidence": "Source-purpose review: Draws the clipped corner, edge and center sprites of a resizable frame.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:od.a()Lod;",
       "originalName": "a",
       "to": "nextChildStream",
@@ -11053,6 +11305,13 @@
       "originalName": "a",
       "to": "drawWidget",
       "evidence": "Source-purpose review: Draws a single layer of the widget, using the caller’s origin and the widget’s renderer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ol.a([IILwj;)Lwj;",
+      "originalName": "a",
+      "to": "copyIndexedSpriteWithPalette",
+      "evidence": "Source-purpose review: Copies the sprite dimensions and pixel indices while substituting the supplied palette.",
       "confidence": "reviewed"
     },
     {
@@ -11777,6 +12036,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pl.a(IIILdb;Ldb;)Lef;",
+      "originalName": "a",
+      "to": "loadBinaryBitmapFontById",
+      "evidence": "Source-purpose review: Decodes the glyph sheet and loads the matching font metrics from the other archive.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pl.d(I)V",
       "originalName": "d",
       "to": "releaseReferences",
@@ -11788,6 +12054,76 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.a(I)V",
+      "originalName": "a",
+      "to": "resetAppearance",
+      "evidence": "Source-purpose review: Restores the default widget appearance, including opacity, offsets, and frame and content sprites.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.a(II)Lpm;",
+      "originalName": "a",
+      "to": "setTextShadowColor",
+      "evidence": "Source-purpose review: Stores the font shadow color for the state’s text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.a(I[Ldl;)Lpm;",
+      "originalName": "a",
+      "to": "setFrameSprites",
+      "evidence": "Source-purpose review: Stores the nine-slice frame sprites and returns this style for further configuration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.a(Lfk;IILqm;ILpm;)V",
+      "originalName": "a",
+      "to": "applyStyleOverrides",
+      "evidence": "Source-purpose review: Applies the fields set by this style to the working style and processes its reset option.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.a(Lfk;ILqm;II)V",
+      "originalName": "a",
+      "to": "drawWidgetAppearance",
+      "evidence": "Source-purpose review: Draws the styled widget frame, positioned content sprite and formatted text.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.a(Lpm;I)V",
+      "originalName": "a",
+      "to": "copyStyleTo",
+      "evidence": "Source-purpose review: Copies the frame sprites, content sprite, text colors and offsets to the target style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.a(ZZ)Lpm;",
+      "originalName": "a",
+      "to": "setResetBeforeApplying",
+      "evidence": "Source-purpose review: Configures whether applying this style resets the working style before merging the overrides.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.b(II)Lpm;",
+      "originalName": "b",
+      "to": "setTextColor",
+      "evidence": "Source-purpose review: Stores the text color for the widget state and returns the style.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.c(II)Lpm;",
+      "originalName": "c",
+      "to": "setHorizontalContentOffset",
+      "evidence": "Source-purpose review: Stores the horizontal sprite and text offset in the widget state.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pm.d(II)Lpm;",
+      "originalName": "d",
+      "to": "setVerticalContentOffset",
+      "evidence": "Source-purpose review: Stores the vertical sprite and text offset in the widget state.",
       "confidence": "reviewed"
     },
     {
@@ -12411,6 +12747,13 @@
       "originalName": "a",
       "to": "addLabeledFieldWithDefaultValidationMessage",
       "evidence": "Source-purpose review: Adds the display name field with the form’s default validation message height.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qk.a(ZILdb;I)[Lwj;",
+      "originalName": "a",
+      "to": "loadIndexedSpriteFramesById",
+      "evidence": "Source-purpose review: Decodes the sprite sheet by group and file id and creates its indexed sprite frames.",
       "confidence": "reviewed"
     },
     {
@@ -13286,6 +13629,13 @@
       "originalName": "c",
       "to": "releaseDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sj.a(IILdb;I)Ldl;",
+      "originalName": "a",
+      "to": "loadFirstRgbSpriteById",
+      "evidence": "Source-purpose review: Decodes the supplied sheet and expands the first frame into an RGB sprite.",
       "confidence": "reviewed"
     },
     {
@@ -15445,6 +15795,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:wi.a(I[Ldl;IIBI)V",
+      "originalName": "a",
+      "to": "drawTranslucentMenuBackdrop",
+      "evidence": "Source-purpose review: Draws the menu backdrop in the supplied rectangle using the shared alpha-blended frame helper.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wi.a(I[Lwj;[B)Lef;",
+      "originalName": "a",
+      "to": "createBitmapFontFromGlyphSprites",
+      "evidence": "Source-purpose review: Builds the 256-glyph bitmap font using per-sprite glyph geometry and pixel indices and the provided metric bytes.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:wj.a(II)V",
       "originalName": "a",
       "to": "draw",
@@ -15470,6 +15834,20 @@
       "originalName": "b",
       "to": "blitIndexed",
       "evidence": "Source-purpose review: Copy nonzero byte indices through the palette into the destination;index0 leaves destination untouched,including when a nonzero index selects RGB0. Preserve the four-pixel unroll,tail,source/destination offsets and row skips. Original body SHA256 7cfc82afa4257c33681de2809015031780098243424c072e87501204ed53dbae. Preserve full JVM integer domains,byte signedness,unsigned palette index masking,parameter slots,array aliases,partial writes and all index/null/overflow behavior. Naming only.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(IILdb;I)[Ldl;",
+      "originalName": "a",
+      "to": "loadRgbSpriteFramesById",
+      "evidence": "Source-purpose review: Decodes the sprite sheet by group and file id and creates RGB sprite frames.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:wl.a(Ljava/lang/String;Ldb;ILjava/lang/String;)Ldl;",
+      "originalName": "a",
+      "to": "loadNamedRgbSprite",
+      "evidence": "Source-purpose review: Resolves the resource’s named group and file and loads the first sprite.",
       "confidence": "reviewed"
     },
     {
@@ -15531,7 +15909,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-crazycrystals-rules.mjs": "53fc8845bc15628f5f09948271dc7c15e829375009e924a68e220f175e8a3a65",
-      "crazycrystals-names.json": "5e1340558717f6e1d219d4b4a59e887d3c0529f09bd2292ab76ebdad7c909885",
+      "crazycrystals-names.json": "5a1c618e0549b6f21945b46d8ed628e375aa9c0067909744999846544961d251",
       "reproduce-crazycrystals.mjs": "c436bdc5e8146e9c16d3dfc08e0152874a520d245840468c38a313fe58094a1c",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "game-export.mjs": "1878ebe8e0a08f4571439a303871ce38714994ea4cef817184aafb0ce78894c7",
