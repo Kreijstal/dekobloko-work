@@ -1209,6 +1209,51 @@
       "ve",
       "FixedPointVector3",
       "Holds three fixed-point vector components and computes and normalizes their Euclidean length."
+    ],
+    [
+      "rh",
+      "FlickeringFlameEffect",
+      "Seeds and propagates flame colors, then additively draws the resulting animated sprite."
+    ],
+    [
+      "lg",
+      "IndexedParticleEmitter",
+      "Spawns and advances fixed-point particles and accumulates their intensity in an indexed sprite."
+    ],
+    [
+      "tb",
+      "DualLinkHashTable",
+      "Indexes dual-link nodes by key using their secondary link pointers and supports repeated lookup of duplicate keys."
+    ],
+    [
+      "vj",
+      "ScreenWipeTransition",
+      "Captures the previous screen and reveals the replacement using a computed per-pixel threshold and colored edge."
+    ],
+    [
+      "il",
+      "CachedSpriteReference",
+      "Holds a sprite directly or in a soft reference when supported by the runtime. Animation frame caches recreate a cleared sprite."
+    ],
+    [
+      "ie",
+      "ButtonGroupLink",
+      "Wraps an image button in an intrusive node for membership in a button selection group."
+    ],
+    [
+      "fa",
+      "SoundEffectHandle",
+      "Tracks the source node, playback stream and volume of a sound effect registered with the audio mixer."
+    ],
+    [
+      "sm",
+      "LogoMeshMaterial",
+      "Stores the packed RGB color decoded for a startup logo mesh material."
+    ],
+    [
+      "oh",
+      "InsetIconLabelRenderer",
+      "Paints the widget background and inset status box, with label text laid out beside the box."
     ]
   ],
   "methods": [
@@ -15820,6 +15865,510 @@
       "(Z)I",
       "getLength",
       "Source-purpose review: Computes the vector length from the sum of squared components."
+    ],
+    [
+      "rh",
+      "b",
+      "()V",
+      "advanceWithoutFuel",
+      "Source-purpose review: Advances and draws the current flame raster without seeding additional pixels."
+    ],
+    [
+      "rh",
+      "a",
+      "(Lcn;II)V",
+      "igniteSpriteSilhouette",
+      "Source-purpose review: Seeds flame colors at opaque pixels of the clipped sprite, then advances the flames."
+    ],
+    [
+      "rh",
+      "e",
+      "()V",
+      "advanceRoomFlame",
+      "Source-purpose review: Seeds a two-pixel section in each of the two bottom rows before advancing the flames."
+    ],
+    [
+      "rh",
+      "c",
+      "()V",
+      "propagateAndDrawFlames",
+      "Source-purpose review: Moves averaged heat colors upward, decays the raster, and draws it additively."
+    ],
+    [
+      "rh",
+      "d",
+      "()V",
+      "advanceTorchFlame",
+      "Source-purpose review: Seeds a three-pixel section near the bottom of the torch before advancing the flames."
+    ],
+    [
+      "rh",
+      "a",
+      "()V",
+      "drawFlames",
+      "Source-purpose review: Draws the existing flame sprite without advancing the simulation."
+    ],
+    [
+      "lg",
+      "a",
+      "(IZ)V",
+      "advanceParticles",
+      "Source-purpose review: Spawns particles into available slots and applies velocity, acceleration, and lifetime updates to existing particles."
+    ],
+    [
+      "lg",
+      "b",
+      "(I)V",
+      "rasterizeParticles",
+      "Source-purpose review: Clears the indexed sprite and accumulates the visible particles’ remaining intensities into it."
+    ],
+    [
+      "lg",
+      "a",
+      "(IILjava/lang/String;I)V",
+      "loadTrapRoomSound",
+      "Source-purpose review: Loads a named trap room effect and assigns it to the room’s two sound slots."
+    ],
+    [
+      "tb",
+      "a",
+      "(BJ)Lll;",
+      "findByKey",
+      "Source-purpose review: Finds the first entry with the supplied key and sets up the matching-key cursor."
+    ],
+    [
+      "tb",
+      "a",
+      "(Lll;JI)V",
+      "put",
+      "Source-purpose review: Detaches the node from its previous secondary list and inserts it in the bucket for the supplied key."
+    ],
+    [
+      "tb",
+      "c",
+      "(B)Lll;",
+      "nextEntryWithMatchingKey",
+      "Source-purpose review: Finds the next entry that matches the key of the previous lookup."
+    ],
+    [
+      "vj",
+      "a",
+      "(ZI)V",
+      "drawScreenWipe",
+      "Source-purpose review: Draws the visible part of the previous frame and a colored edge at the wipe threshold."
+    ],
+    [
+      "vj",
+      "a",
+      "(Ljava/lang/String;I)Lbo;",
+      "findSocialContactByName",
+      "Source-purpose review: Looks up a normalized contact name in the secondary node hash table and confirms the full string match."
+    ],
+    [
+      "tk",
+      "a",
+      "(Z)V",
+      "advanceSlideshowTick",
+      "Source-purpose review: Advances the slideshow elapsed frame count."
+    ],
+    [
+      "tk",
+      "a",
+      "([Lcn;[Lcn;[ILse;I[Ljava/lang/String;I)I",
+      "initializeSlideshowTimeline",
+      "Source-purpose review: Allocates per-scene image and transition data and computes the slideshow duration."
+    ],
+    [
+      "tk",
+      "a",
+      "(I)V",
+      "drawSlideshowAtTick",
+      "Source-purpose review: Draws the active scene and interpolates its image geometry and transition layers using the elapsed time."
+    ],
+    [
+      "to",
+      "a",
+      "(IIDI)D",
+      "interpolateLinearly",
+      "Source-purpose review: Interpolates between the integer endpoints using the supplied fractional position."
+    ],
+    [
+      "to",
+      "a",
+      "(ILjava/lang/CharSequence;)I",
+      "hashCp1252Text",
+      "Source-purpose review: Computes the archive name hash from CP1252 bytes by multiplying the previous hash by 31."
+    ],
+    [
+      "to",
+      "a",
+      "(IIIILjava/lang/String;I)V",
+      "loadRaiderActionAnimationSet",
+      "Source-purpose review: Loads the defeat, special and reveal animations for a raider under its configured archive prefix."
+    ],
+    [
+      "to",
+      "a",
+      "(IILmd;I)Lrj;",
+      "findTopLevelWidgetAt",
+      "Source-purpose review: Walks the widget list and returns the first matching widget under the pointer."
+    ],
+    [
+      "ri",
+      "a",
+      "(B)Lhh;",
+      "getDefaultLabelRenderer",
+      "Source-purpose review: Creates or returns the shared renderer for default account labels."
+    ],
+    [
+      "ri",
+      "a",
+      "(Ljava/lang/String;[Ljava/lang/String;II)V",
+      "handleAccountNameResponse",
+      "Source-purpose review: Processes the account-name service response and supplies validation errors or name suggestions to the dialog."
+    ],
+    [
+      "ri",
+      "a",
+      "(Ljava/lang/String;I)V",
+      "requestDragonSearch",
+      "Source-purpose review: Stores and submits the trimmed name for a Dragons of Renown search."
+    ],
+    [
+      "ri",
+      "a",
+      "(BLjava/lang/CharSequence;)I",
+      "parseSignedDecimalInt",
+      "Source-purpose review: Parses a signed integer with radix ten using the shared parser."
+    ],
+    [
+      "rc",
+      "a",
+      "(Ljava/lang/String;Lnh;Ljava/lang/String;B)Lcn;",
+      "loadArchiveImageAsRgbSprite",
+      "Source-purpose review: Decodes an archived image by group and file name, trying the JPEG suffix if the original name is absent."
+    ],
+    [
+      "li",
+      "a",
+      "(IILnh;I)[Lcn;",
+      "loadRgbSpriteFramesById",
+      "Source-purpose review: Decodes a sprite sheet from indexed archive locations and creates the RGB or ARGB sprites."
+    ],
+    [
+      "kd",
+      "a",
+      "(IIIIIIII)V",
+      "drawHalfBlendedTriangle",
+      "Source-purpose review: Sorts triangle vertices by vertical coordinate and calls the half-blended triangle rasterizer."
+    ],
+    [
+      "kd",
+      "a",
+      "(ILnh;)V",
+      "loadStartupLogoMeshesAndMaterials",
+      "Source-purpose review: Reads the startup logo model archive and initializes its materials and mesh objects."
+    ],
+    [
+      "go",
+      "c",
+      "(II)V",
+      "submitCombatStrategy",
+      "Source-purpose review: Selects the combat strategy in the network or local simulation and applies its room encounter response."
+    ],
+    [
+      "go",
+      "d",
+      "(Z)V",
+      "refreshRaiderAndRoomIndicators",
+      "Source-purpose review: Rebuilds status indicators for every raider and dungeon room using current raid state."
+    ],
+    [
+      "o",
+      "a",
+      "(ILjava/lang/String;I)V",
+      "loadRoomEncounterAnimations",
+      "Source-purpose review: Loads the idle, victory, and defeat animations for the selected room type."
+    ],
+    [
+      "o",
+      "a",
+      "(BLjava/lang/CharSequence;)Z",
+      "hasValidDisplayName",
+      "Source-purpose review: Checks the permitted characters and format for a proposed display name."
+    ],
+    [
+      "o",
+      "a",
+      "(IBI)I",
+      "getMenuOptionTop",
+      "Source-purpose review: Returns the top coordinate of the configured option, including the fixed bottom control placement."
+    ],
+    [
+      "o",
+      "a",
+      "(II[II[IIIIIII)V",
+      "blitSpriteWithOpacity",
+      "Source-purpose review: Blends a source rectangle into the destination pixels using the given RGB opacity and row strides."
+    ],
+    [
+      "il",
+      "a",
+      "(I)Lcn;",
+      "getSprite",
+      "Source-purpose review: Returns the cached sprite if the stored reference still resolves."
+    ],
+    [
+      "fa",
+      "a",
+      "(II)V",
+      "setEffectVolume",
+      "Source-purpose review: Stores the local volume and applies the global volume scaling to the playback stream."
+    ],
+    [
+      "ab",
+      "a",
+      "(III)I",
+      "findMenuActionAt",
+      "Source-purpose review: Tests the pointer against each enabled action in the overlay menu."
+    ],
+    [
+      "al",
+      "a",
+      "(IIZLac;I)V",
+      "drawRoomStatIconsAndValues",
+      "Source-purpose review: Draws the four room statistics with their respective sprites in a two-by-two arrangement."
+    ],
+    [
+      "bl",
+      "a",
+      "(ZII)Lcn;",
+      "createSolidSquareSprite",
+      "Source-purpose review: Allocates a square sprite and fills its pixels using the supplied color."
+    ],
+    [
+      "ck",
+      "e",
+      "(B)V",
+      "initializeLogoSpecularLookup",
+      "Source-purpose review: Populates the startup logo shading lookup with a power ramp and saturated tail."
+    ],
+    [
+      "ck",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)V",
+      "submitLoginFields",
+      "Source-purpose review: Passes the account dialog credentials to the login request routine."
+    ],
+    [
+      "dh",
+      "b",
+      "(I)V",
+      "advanceStartupLogoFrame",
+      "Source-purpose review: Increments the startup logo time counter between its two boundary checks."
+    ],
+    [
+      "ec",
+      "a",
+      "(IIBLcn;II)V",
+      "drawClippedTintedMask",
+      "Source-purpose review: Clips a sprite mask to the active raster and applies the supplied tint and opacity."
+    ],
+    [
+      "ec",
+      "a",
+      "(IIIIIII)Z",
+      "containsPointInRectangle",
+      "Source-purpose review: Tests the point against the half-open bounds of the supplied rectangle."
+    ],
+    [
+      "ec",
+      "h",
+      "(II)[I",
+      "findDungeonRoomDistances",
+      "Source-purpose review: Traverses adjacent rooms through doors in breadth-first order and returns each distance from the start."
+    ],
+    [
+      "fb",
+      "b",
+      "(B)Lmb;",
+      "getGlobalAudioMixer",
+      "Source-purpose review: Returns the shared PCM mixer."
+    ],
+    [
+      "hd",
+      "a",
+      "(IZLjava/lang/String;Z)V",
+      "openAccountLoginDialog",
+      "Source-purpose review: Creates the login dialog and installs it in the active widget tree."
+    ],
+    [
+      "hd",
+      "a",
+      "(ZILjava/lang/String;)Lcf;",
+      "loadNamedSoundEffect",
+      "Source-purpose review: Resolves sound data by archive name and wraps it with the requested playback setting."
+    ],
+    [
+      "ia",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;IILjava/lang/String;Lnh;)Lcn;",
+      "loadAnimationFrameSprite",
+      "Source-purpose review: Loads the sprite bytes for an animation frame and clears the alpha component of each pixel."
+    ],
+    [
+      "ia",
+      "a",
+      "(ILse;Ljava/lang/String;I)Ljava/lang/String;",
+      "truncateTextWithEllipsis",
+      "Source-purpose review: Shortens the given text until it and the ellipsis fit within the requested width."
+    ],
+    [
+      "id",
+      "a",
+      "(ILjava/lang/String;)Lab;",
+      "rejectNumericEmailDomainSuffix",
+      "Source-purpose review: Returns the email validation error if the final domain component consists entirely of ASCII digits."
+    ],
+    [
+      "ll",
+      "a",
+      "(I[BZI[I)V",
+      "groupMeshFacesByPriority",
+      "Source-purpose review: Moves mesh faces out of projected depth buckets and groups them by face priority for drawing."
+    ],
+    [
+      "ll",
+      "a",
+      "(I)V",
+      "initializeTutorialMessagePages",
+      "Source-purpose review: Builds the tutorial page arrays and selects the current chapter and page."
+    ],
+    [
+      "ll",
+      "a",
+      "(IIIII)V",
+      "drawBeveledFrame",
+      "Source-purpose review: Draws a rectangular frame with horizontal edge colors and vertically graduated side pixels."
+    ],
+    [
+      "ll",
+      "a",
+      "(Ljava/lang/String;B)Lbo;",
+      "findFriendByName",
+      "Source-purpose review: Finds the friend record whose normalized name matches the supplied name."
+    ],
+    [
+      "lm",
+      "b",
+      "(B)V",
+      "closeArchiveAndCacheServices",
+      "Source-purpose review: Shuts down archive and cache services and closes their backing files if initialized."
+    ],
+    [
+      "lm",
+      "a",
+      "(BLjava/applet/Applet;)V",
+      "updateBrowserNavigationLinks",
+      "Source-purpose review: Updates the navigation links in the host page relative to the applet code base."
+    ],
+    [
+      "lm",
+      "a",
+      "(ZLjava/lang/String;JLjava/applet/Applet;Ljava/lang/String;)V",
+      "writeBrowserCookie",
+      "Source-purpose review: Builds the cookie value, optional expiration and host scope, then writes it through the browser bridge."
+    ],
+    [
+      "lm",
+      "a",
+      "(Lcn;B)V",
+      "pushSpriteRasterTarget",
+      "Source-purpose review: Saves the active raster state and redirects rendering to the sprite pixels."
+    ],
+    [
+      "ln",
+      "a",
+      "(Lni;I)V",
+      "detachSoundEffectStream",
+      "Source-purpose review: Removes the supplied PCM stream from the shared mixer."
+    ],
+    [
+      "ln",
+      "a",
+      "(I)Z",
+      "pollStartupArchiveLoads",
+      "Source-purpose review: Delegates loading progress to the startup archive queue and returns whether its steps are ready."
+    ],
+    [
+      "lo",
+      "a",
+      "(Lwj;B)[Lsm;",
+      "decodeStartupLogoMaterials",
+      "Source-purpose review: Reads a material table from the logo bitstream and stores each material’s RGB color."
+    ],
+    [
+      "lo",
+      "a",
+      "(IIIIII[IIII)V",
+      "drawHalfBlendedGouraudSpan",
+      "Source-purpose review: Halves the destination pixel and blends in interpolated RGB channels for a horizontal span."
+    ],
+    [
+      "lo",
+      "a",
+      "(IZLvh;II)V",
+      "transitionToMusicTrack",
+      "Source-purpose review: Passes the requested MIDI track, volume and transition settings to the music controller."
+    ],
+    [
+      "mi",
+      "a",
+      "(Lpp;Ljava/lang/String;Lse;ILcn;)V",
+      "updateTextButtonArtwork",
+      "Source-purpose review: Renders a textured text label and applies normal, highlighted, pressed and disabled artwork to the button."
+    ],
+    [
+      "mi",
+      "a",
+      "(I)V",
+      "loadDungeonMusicTracks",
+      "Source-purpose review: Loads title, intro and highscores music along with raid themes and outcome tracks."
+    ],
+    [
+      "og",
+      "a",
+      "(ZLjava/lang/String;I)I",
+      "measureMenuTextWidth",
+      "Source-purpose review: Measures the menu label using the active or inactive font according to the given flag."
+    ],
+    [
+      "og",
+      "a",
+      "(IBILq;IB)V",
+      "drawIndexedVerticalSpan",
+      "Source-purpose review: Writes a palette index down a vertical run of pixels."
+    ],
+    [
+      "og",
+      "a",
+      "(Lse;B[Ljava/lang/String;ILjava/lang/String;)I",
+      "wrapBalancedText",
+      "Source-purpose review: Wraps by font width and tries progressively tighter widths while preserving the number of lines."
+    ],
+    [
+      "tp",
+      "a",
+      "(IFLjava/lang/String;)V",
+      "setLoadingStatus",
+      "Source-purpose review: Sets both the loading message and its numeric progress."
+    ],
+    [
+      "tp",
+      "a",
+      "(Lnh;Ljava/lang/String;Ljava/lang/String;I)Leh;",
+      "loadSpriteAnimationConfig",
+      "Source-purpose review: Loads an animation configuration from the archive and initializes the sprite frame mapping."
     ]
   ],
   "fields": [
