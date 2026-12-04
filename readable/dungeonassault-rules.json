@@ -360,6 +360,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:bd",
+      "originalName": "bd",
+      "to": "RoomDetailsTooltip",
+      "evidence": "Renders a dungeon room description and adds encounter-related stats when a placed room is present.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:be",
       "originalName": "be",
       "to": "MatchingFieldValidator",
@@ -441,6 +448,13 @@
       "originalName": "cc",
       "to": "DiskCacheWorker",
       "evidence": "Source-purpose review: Runnable disk-cache worker owns ordinary queue/thread/stop/count state,starts a platform-service thread task,and services opcode2 writes/opcode3 reads outside the queue monitor. Source bodies,queue/stop/thread/counter/pending-field links and all bound incoming method contexts/construction sites reviewed. Keep run ABI,constructor visibility,nonvolatile fields,queue and IO order,ignored write bool,completion-on-error paths,all primitive domains/guards/partial effects and diagnostic wrapping.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:ce",
+      "originalName": "ce",
+      "to": "FindDragonDialog",
+      "evidence": "Accepts a player name to search the Dragons of Renown rankings.",
       "confidence": "reviewed"
     },
     {
@@ -570,6 +584,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:e",
+      "originalName": "e",
+      "to": "PlainTextTooltip",
+      "evidence": "Provides short textual hover help and sends plain text to the extended tooltip display.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:eb",
       "originalName": "eb",
       "to": "MarkerSliderWidget",
@@ -658,6 +679,13 @@
       "originalName": "ep",
       "to": "DirectByteStorage",
       "evidence": "Complete instance field shape, empty constructor and both concrete byte-array bodies reviewed. Sole instance field is direct ByteBuffer; setter allocateDirect/position/put, getter capacity-length array/position/get establish byte-storage role. Unrelated statics unselected.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:fc",
+      "originalName": "fc",
+      "to": "RaiderDetailsTooltip",
+      "evidence": "Renders tooltip details for a raider instance or a raider type.",
       "confidence": "reviewed"
     },
     {
@@ -1081,6 +1109,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "C:lf",
+      "originalName": "lf",
+      "to": "SaveChangesDialog",
+      "evidence": "Asks whether to save pending changes and records the user selection.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "C:lj",
       "originalName": "lj",
       "to": "IsometricDungeonViewport",
@@ -1253,6 +1288,13 @@
       "originalName": "np",
       "to": "DungeonWidgetContainer",
       "evidence": "Owns dungeon widget children and clips rendering to the container bounds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "C:o",
+      "originalName": "o",
+      "to": "DungeonSoundEffectPlayback",
+      "evidence": "Holds the registered audio playback stream and its sound effect identifier.",
       "confidence": "reviewed"
     },
     {
@@ -2579,6 +2621,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:bd.a(ILsa;)V",
+      "originalName": "a",
+      "to": "showTooltipInDisplay",
+      "evidence": "Source-purpose review: Sends this tooltip content and placement to the dedicated animated display.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.a(ZI)Lcn;",
+      "originalName": "a",
+      "to": "renderRoomDetailsSprite",
+      "evidence": "Source-purpose review: Draws the detailed room description and associated statistics into a sprite at the requested width.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:bd.b(B)Lcn;",
+      "originalName": "b",
+      "to": "renderTooltipSprite",
+      "evidence": "Source-purpose review: Returns the compact tooltip as a sprite for the hover overlay.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:bd.b(I)V",
       "originalName": "b",
       "to": "clearDeclaredStaticReferences",
@@ -3083,6 +3146,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ce.a(Z)V",
+      "originalName": "a",
+      "to": "processDialogPointerInput",
+      "evidence": "Source-purpose review: Processes widget pointer input and applies dialog-specific control handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ce.b(I)V",
+      "originalName": "b",
+      "to": "drawDialog",
+      "evidence": "Source-purpose review: Draws the dialog and its subclass-specific content to the screen.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ce.b(Z)V",
+      "originalName": "b",
+      "to": "handleDialogKey",
+      "evidence": "Source-purpose review: Handles the current key event for keyboard-aware dialogs.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ce.d(B)V",
       "originalName": "d",
       "to": "resetStaticState",
@@ -3108,6 +3192,20 @@
       "originalName": "a",
       "to": "writeProgressUpdatePacket",
       "evidence": "Source-purpose review: Serializes the progress update record and its values into the outbound packet.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ch.a(Lec;B)V",
+      "originalName": "a",
+      "to": "writeLoginCredentials",
+      "evidence": "Source-purpose review: Serializes account credentials into the login packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ch.b(I)Lfd;",
+      "originalName": "b",
+      "to": "getLoginRequestType",
+      "evidence": "Source-purpose review: Returns the request type whose numeric ID is written into the login packet.",
       "confidence": "reviewed"
     },
     {
@@ -3699,6 +3797,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:cp.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:cp.c(B)V",
       "originalName": "c",
       "to": "resetStaticState",
@@ -3902,6 +4007,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dd.a(IBI)V",
+      "originalName": "a",
+      "to": "handleWidgetClick",
+      "evidence": "Source-purpose review: Handles a completed click at widget-relative coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dd.a(II)V",
+      "originalName": "a",
+      "to": "handleWidgetMouseWheel",
+      "evidence": "Source-purpose review: Applies mouse-wheel movement or delegates it to the widget scrollbar.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dd.a(IZ)I",
       "originalName": "a",
       "to": "integerSquareRoot",
@@ -3909,10 +4028,31 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:dd.a(ZII)V",
+      "originalName": "a",
+      "to": "resizeWidget",
+      "evidence": "Source-purpose review: Changes widget dimensions and updates anchored child positions or scrollbar tracks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dd.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:dd.c(B)V",
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 6 null writes to 5 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 f06380d09d14e26672464b37cc83c01609ddbe8ff68267a047387d096da86164.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:dd.d(III)V",
+      "originalName": "d",
+      "to": "handleWidgetDrag",
+      "evidence": "Source-purpose review: Handles dragging at a widget-relative pointer position, updating scroll position on scrollbar implementations.",
       "confidence": "reviewed"
     },
     {
@@ -4116,6 +4256,20 @@
       "originalName": "b",
       "to": "recordInputChange",
       "evidence": "Source-purpose review: Stores the current time on input changes so the validation delay can restart.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:e.a(ILsa;)V",
+      "originalName": "a",
+      "to": "showTooltipInDisplay",
+      "evidence": "Source-purpose review: Sends this tooltip content and placement to the dedicated animated display.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:e.b(B)Lcn;",
+      "originalName": "b",
+      "to": "renderTooltipSprite",
+      "evidence": "Source-purpose review: Returns the compact tooltip as a sprite for the hover overlay.",
       "confidence": "reviewed"
     },
     {
@@ -4476,6 +4630,55 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ed.a(II)V",
+      "originalName": "a",
+      "to": "handleWidgetMouseWheel",
+      "evidence": "Source-purpose review: Applies mouse-wheel movement or delegates it to the widget scrollbar.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(IIB)V",
+      "originalName": "a",
+      "to": "drawWidgetBackground",
+      "evidence": "Source-purpose review: Draws a widget background into the active target with the supplied coordinate offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(III)Lrj;",
+      "originalName": "a",
+      "to": "findWidgetAt",
+      "evidence": "Source-purpose review: Finds the widget or its eligible nested control at the supplied pointer coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.a(ZII)V",
+      "originalName": "a",
+      "to": "resizeWidget",
+      "evidence": "Source-purpose review: Changes widget dimensions and updates anchored child positions or scrollbar tracks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.b(B)V",
+      "originalName": "b",
+      "to": "detachWidget",
+      "evidence": "Source-purpose review: Unlinks the widget and detaches its nested controls when present.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ed.e(III)V",
+      "originalName": "e",
+      "to": "translateWidget",
+      "evidence": "Source-purpose review: Moves a widget and its nested controls by the given deltas.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ed.f(B)V",
       "originalName": "f",
       "to": "clearDeclaredStaticReferences",
@@ -4529,6 +4732,13 @@
       "originalName": "a",
       "to": "bitwiseAnd",
       "evidence": "Source-purpose review: Returns the bitwise conjunction of the two primitive operands.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:eg.a(Lmd;Z)V",
+      "originalName": "a",
+      "to": "processWidgetPointerInput",
+      "evidence": "Source-purpose review: Updates widget hover, click, drag, and wheel input from sampled mouse state.",
       "confidence": "reviewed"
     },
     {
@@ -4847,6 +5057,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:en.a(ILsa;)V",
+      "originalName": "a",
+      "to": "showTooltipInDisplay",
+      "evidence": "Source-purpose review: Sends this tooltip content and placement to the dedicated animated display.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:en.a(I[I)Z",
       "originalName": "a",
       "to": "hasNonzeroOption",
@@ -4865,6 +5082,13 @@
       "originalName": "a",
       "to": "findLastSubstringIndex",
       "evidence": "Source-purpose review: Returns the last index of the substring by scanning successive matches.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:en.b(B)Lcn;",
+      "originalName": "b",
+      "to": "renderTooltipSprite",
+      "evidence": "Source-purpose review: Returns the compact tooltip as a sprite for the hover overlay.",
       "confidence": "reviewed"
     },
     {
@@ -4914,6 +5138,27 @@
       "originalName": "a",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 6 null writes to 6 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 fd3246705214b4d944903974261f7358e04f759425524b342d0da581d58a6d47.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a(II)Lcn;",
+      "originalName": "a",
+      "to": "renderRaiderDetailsSprite",
+      "evidence": "Source-purpose review: Draws the detailed raider description and associated statistics into a sprite.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.a(ILsa;)V",
+      "originalName": "a",
+      "to": "showTooltipInDisplay",
+      "evidence": "Source-purpose review: Sends this tooltip content and placement to the dedicated animated display.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fc.b(B)Lcn;",
+      "originalName": "b",
+      "to": "renderTooltipSprite",
+      "evidence": "Source-purpose review: Returns the compact tooltip as a sprite for the hover overlay.",
       "confidence": "reviewed"
     },
     {
@@ -5134,6 +5379,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:fk.a(Z)V",
+      "originalName": "a",
+      "to": "processDialogPointerInput",
+      "evidence": "Source-purpose review: Processes widget pointer input and applies dialog-specific control handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fk.b(B)V",
+      "originalName": "b",
+      "to": "buildDialogBackground",
+      "evidence": "Source-purpose review: Builds the cached dialog background and draws the static frame decoration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fk.b(I)V",
+      "originalName": "b",
+      "to": "drawDialog",
+      "evidence": "Source-purpose review: Draws the dialog and its subclass-specific content to the screen.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fk.b(Z)V",
+      "originalName": "b",
+      "to": "handleDialogKey",
+      "evidence": "Source-purpose review: Handles the current key event for keyboard-aware dialogs.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:fk.c(B)V",
+      "originalName": "c",
+      "to": "advanceDialogAnimation",
+      "evidence": "Source-purpose review: Advances dialog animation by one tick when the dialog has animated content.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:fk.d(I)V",
       "originalName": "d",
       "to": "clearStaticReferences",
@@ -5232,6 +5512,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:gd.a(IBI)V",
+      "originalName": "a",
+      "to": "handleWidgetClick",
+      "evidence": "Source-purpose review: Handles a completed click at widget-relative coordinates.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:gd.a(ILcf;)Lo;",
       "originalName": "a",
       "to": "playDungeonSoundEffect",
@@ -5243,6 +5530,20 @@
       "originalName": "a",
       "to": "setButtonStateSprites",
       "evidence": "Source-purpose review: Sets the images used by the button for its visual states.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gd.a(ZII)V",
+      "originalName": "a",
+      "to": "resizeWidget",
+      "evidence": "Source-purpose review: Changes widget dimensions and updates anchored child positions or scrollbar tracks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:gd.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
       "confidence": "reviewed"
     },
     {
@@ -6478,10 +6779,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hj.a(IIB)V",
+      "originalName": "a",
+      "to": "drawWidgetBackground",
+      "evidence": "Source-purpose review: Draws a widget background into the active target with the supplied coordinate offset.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hj.a(IILcn;B)V",
       "originalName": "a",
       "to": "drawNoiseModulatedAdditiveSprite",
       "evidence": "Source-purpose review: Draws a sprite clipped to the canvas with additive blending and a noise-modulated intensity.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hj.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
       "confidence": "reviewed"
     },
     {
@@ -6513,6 +6828,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:hl.a(Lec;B)V",
+      "originalName": "a",
+      "to": "writeLoginCredentials",
+      "evidence": "Source-purpose review: Serializes account credentials into the login packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hl.b(I)Lfd;",
+      "originalName": "b",
+      "to": "getLoginRequestType",
+      "evidence": "Source-purpose review: Returns the request type whose numeric ID is written into the login packet.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:hm.a(ZB)I",
       "originalName": "a",
       "to": "updateMembershipSlides",
@@ -6524,6 +6853,20 @@
       "originalName": "a",
       "to": "hitTestAllocationSlider",
       "evidence": "Source-purpose review: Converts a position near the horizontal slider to a quantity within its available range.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hn.a(Z)V",
+      "originalName": "a",
+      "to": "processDialogPointerInput",
+      "evidence": "Source-purpose review: Processes widget pointer input and applies dialog-specific control handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:hn.b(I)V",
+      "originalName": "b",
+      "to": "drawDialog",
+      "evidence": "Source-purpose review: Draws the dialog and its subclass-specific content to the screen.",
       "confidence": "reviewed"
     },
     {
@@ -7206,6 +7549,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:jf.a(ILsa;)V",
+      "originalName": "a",
+      "to": "showTooltipInDisplay",
+      "evidence": "Source-purpose review: Sends this tooltip content and placement to the dedicated animated display.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:jf.b(B)Lcn;",
+      "originalName": "b",
+      "to": "renderTooltipSprite",
+      "evidence": "Source-purpose review: Returns the compact tooltip as a sprite for the hover overlay.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:jf.c(B)Lcn;",
       "originalName": "c",
       "to": "renderIconLabelTooltip",
@@ -7738,6 +8095,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:kl.a(B)V",
+      "originalName": "a",
+      "to": "renderDialogBackgroundBuffer",
+      "evidence": "Source-purpose review: Renders the background and background portions of the widgets to the offscreen buffer.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:kl.a(I)V",
       "originalName": "a",
       "to": "clearModalDialogReferences",
@@ -7763,6 +8127,48 @@
       "originalName": "a",
       "to": "formatCanonicalDisplayName",
       "evidence": "Source-purpose review: Normalizes and formats the encoded display name, using an empty string when unavailable.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kl.a(Z)V",
+      "originalName": "a",
+      "to": "processDialogPointerInput",
+      "evidence": "Source-purpose review: Processes widget pointer input and applies dialog-specific control handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kl.b(B)V",
+      "originalName": "b",
+      "to": "buildDialogBackground",
+      "evidence": "Source-purpose review: Builds the cached dialog background and draws the static frame decoration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kl.b(I)V",
+      "originalName": "b",
+      "to": "drawDialog",
+      "evidence": "Source-purpose review: Draws the dialog and its subclass-specific content to the screen.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kl.b(Z)V",
+      "originalName": "b",
+      "to": "handleDialogKey",
+      "evidence": "Source-purpose review: Handles the current key event for keyboard-aware dialogs.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kl.c(B)V",
+      "originalName": "c",
+      "to": "advanceDialogAnimation",
+      "evidence": "Source-purpose review: Advances dialog animation by one tick when the dialog has animated content.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:kl.c(I)V",
+      "originalName": "c",
+      "to": "disposeDialogWidgets",
+      "evidence": "Source-purpose review: Detaches dialog widgets on close and disposes additional render resources when present.",
       "confidence": "reviewed"
     },
     {
@@ -8011,6 +8417,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:lf.a(Z)V",
+      "originalName": "a",
+      "to": "processDialogPointerInput",
+      "evidence": "Source-purpose review: Processes widget pointer input and applies dialog-specific control handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lf.b(I)V",
+      "originalName": "b",
+      "to": "drawDialog",
+      "evidence": "Source-purpose review: Draws the dialog and its subclass-specific content to the screen.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:lg.a(BI)C",
       "originalName": "a",
       "to": "decodeCp1252Byte",
@@ -8120,6 +8540,20 @@
       "originalName": "c",
       "to": "advanceTileAnimations",
       "evidence": "Source-purpose review: Advances animation state for the dungeon view.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.a(IIB)V",
+      "originalName": "a",
+      "to": "drawWidgetBackground",
+      "evidence": "Source-purpose review: Draws a widget background into the active target with the supplied coordinate offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:lk.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
       "confidence": "reviewed"
     },
     {
@@ -9621,6 +10055,34 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:np.a(IIB)V",
+      "originalName": "a",
+      "to": "drawWidgetBackground",
+      "evidence": "Source-purpose review: Draws a widget background into the active target with the supplied coordinate offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:np.a(III)Lrj;",
+      "originalName": "a",
+      "to": "findWidgetAt",
+      "evidence": "Source-purpose review: Finds the widget or its eligible nested control at the supplied pointer coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:np.a(ZII)V",
+      "originalName": "a",
+      "to": "resizeWidget",
+      "evidence": "Source-purpose review: Changes widget dimensions and updates anchored child positions or scrollbar tracks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:np.b(B)V",
+      "originalName": "b",
+      "to": "detachWidget",
+      "evidence": "Source-purpose review: Unlinks the widget and detaches its nested controls when present.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:np.b(II)Ljava/lang/String;",
       "originalName": "b",
       "to": "formatDungeonTimestamp",
@@ -9628,10 +10090,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:np.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:np.c(B)V",
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 8 null writes to 8 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 16e177a73bd2d984be5cc129717ce8e658bbac3654575a0e7ea34d634d955a14.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:np.e(III)V",
+      "originalName": "e",
+      "to": "translateWidget",
+      "evidence": "Source-purpose review: Moves a widget and its nested controls by the given deltas.",
       "confidence": "reviewed"
     },
     {
@@ -9667,6 +10143,34 @@
       "originalName": "g",
       "to": "discardDeclaredStaticReferences",
       "evidence": "Source-purpose review: Clears 5 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (0 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oc.a(Z)V",
+      "originalName": "a",
+      "to": "processDialogPointerInput",
+      "evidence": "Source-purpose review: Processes widget pointer input and applies dialog-specific control handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oc.b(B)V",
+      "originalName": "b",
+      "to": "buildDialogBackground",
+      "evidence": "Source-purpose review: Builds the cached dialog background and draws the static frame decoration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oc.b(I)V",
+      "originalName": "b",
+      "to": "drawDialog",
+      "evidence": "Source-purpose review: Draws the dialog and its subclass-specific content to the screen.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:oc.c(B)V",
+      "originalName": "c",
+      "to": "advanceDialogAnimation",
+      "evidence": "Source-purpose review: Advances dialog animation by one tick when the dialog has animated content.",
       "confidence": "reviewed"
     },
     {
@@ -9957,6 +10461,20 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pd.a(IBI)V",
+      "originalName": "a",
+      "to": "handleWidgetClick",
+      "evidence": "Source-purpose review: Handles a completed click at widget-relative coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pd.a(II)V",
+      "originalName": "a",
+      "to": "handleWidgetMouseWheel",
+      "evidence": "Source-purpose review: Applies mouse-wheel movement or delegates it to the widget scrollbar.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pd.a(IIII)V",
       "originalName": "a",
       "to": "configureScrollbarSteps",
@@ -9985,6 +10503,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pd.a(ZII)V",
+      "originalName": "a",
+      "to": "resizeWidget",
+      "evidence": "Source-purpose review: Changes widget dimensions and updates anchored child positions or scrollbar tracks.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pd.b(II)V",
       "originalName": "b",
       "to": "setScrollbarRange",
@@ -9992,10 +10517,24 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pd.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pd.c(B)V",
       "originalName": "c",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 5 null writes to 5 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 c3503ab2ad86c0869b90b3b4d4033a167c6c9c312d1de10c906bb3775e21c182.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pd.d(III)V",
+      "originalName": "d",
+      "to": "handleWidgetDrag",
+      "evidence": "Source-purpose review: Handles dragging at a widget-relative pointer position, updating scroll position on scrollbar implementations.",
       "confidence": "reviewed"
     },
     {
@@ -10321,6 +10860,27 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:pk.a(Z)V",
+      "originalName": "a",
+      "to": "processDialogPointerInput",
+      "evidence": "Source-purpose review: Processes widget pointer input and applies dialog-specific control handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pk.b(B)V",
+      "originalName": "b",
+      "to": "buildDialogBackground",
+      "evidence": "Source-purpose review: Builds the cached dialog background and draws the static frame decoration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pk.b(I)V",
+      "originalName": "b",
+      "to": "drawDialog",
+      "evidence": "Source-purpose review: Draws the dialog and its subclass-specific content to the screen.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:pk.e(I)V",
       "originalName": "e",
       "to": "clearConfirmationDialogReferences",
@@ -10353,6 +10913,20 @@
       "originalName": "a",
       "to": "isAsciiLetterOrDigit",
       "evidence": "Source-purpose review: Checks whether the character is an ASCII letter or decimal digit.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pp.a(ZII)V",
+      "originalName": "a",
+      "to": "resizeWidget",
+      "evidence": "Source-purpose review: Changes widget dimensions and updates anchored child positions or scrollbar tracks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:pp.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
       "confidence": "reviewed"
     },
     {
@@ -10675,6 +11249,27 @@
       "originalName": "f",
       "to": "handleScreenKeyPress",
       "evidence": "Source-purpose review: Handles the current key event or forwards it to the active dialog or screen widget.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qf.a(BI)Lcn;",
+      "originalName": "a",
+      "to": "renderWrappedTooltipText",
+      "evidence": "Source-purpose review: Draws the wrapped text for the expanded tooltip at the supplied width.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qf.a(ILsa;)V",
+      "originalName": "a",
+      "to": "showTooltipInDisplay",
+      "evidence": "Source-purpose review: Sends this tooltip content and placement to the dedicated animated display.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:qf.b(B)Lcn;",
+      "originalName": "b",
+      "to": "renderTooltipSprite",
+      "evidence": "Source-purpose review: Returns the compact tooltip as a sprite for the hover overlay.",
       "confidence": "reviewed"
     },
     {
@@ -11154,6 +11749,48 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rj.a(BZ)Z",
+      "originalName": "a",
+      "to": "pollLoginSocketConnection",
+      "evidence": "Source-purpose review: Starts or polls the asynchronous login socket request and initializes the protocol buffers when it succeeds.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.a(I)V",
+      "originalName": "a",
+      "to": "drawWidgetBackgroundAtOrigin",
+      "evidence": "Source-purpose review: Draws the background without any coordinate offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.a(IBI)V",
+      "originalName": "a",
+      "to": "handleWidgetClick",
+      "evidence": "Source-purpose review: Handles a completed click at widget-relative coordinates.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.a(II)V",
+      "originalName": "a",
+      "to": "handleWidgetMouseWheel",
+      "evidence": "Source-purpose review: Applies mouse-wheel movement or delegates it to the widget scrollbar.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.a(IIB)V",
+      "originalName": "a",
+      "to": "drawWidgetBackground",
+      "evidence": "Source-purpose review: Draws a widget background into the active target with the supplied coordinate offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.a(III)Lrj;",
+      "originalName": "a",
+      "to": "findWidgetAt",
+      "evidence": "Source-purpose review: Finds the widget or its eligible nested control at the supplied pointer coordinates.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rj.a(Lwj;ZI[B)[B",
       "originalName": "a",
       "to": "readPackedByteArray",
@@ -11161,10 +11798,66 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:rj.a(ZII)V",
+      "originalName": "a",
+      "to": "resizeWidget",
+      "evidence": "Source-purpose review: Changes widget dimensions and updates anchored child positions or scrollbar tracks.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.b(B)V",
+      "originalName": "b",
+      "to": "detachWidget",
+      "evidence": "Source-purpose review: Unlinks the widget and detaches its nested controls when present.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.b(IIB)V",
+      "originalName": "b",
+      "to": "moveWidgetTo",
+      "evidence": "Source-purpose review: Positions the widget and its controls at absolute coordinates accounting for edge anchors.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:rj.b(Z)V",
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 5 null writes to 4 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 13443678544b5a14c977d3aa1193f8efd7da07b72e7a4d5ccdb3e518c1bb8821.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.c(III)V",
+      "originalName": "c",
+      "to": "setAnchoredWidgetSize",
+      "evidence": "Source-purpose review: Sets both dimensions and preserves the anchored edge when required.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.d(I)V",
+      "originalName": "d",
+      "to": "drawWidgetAtHorizontalOffset",
+      "evidence": "Source-purpose review: Draws a widget with the supplied horizontal offset and zero vertical offset.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.d(III)V",
+      "originalName": "d",
+      "to": "handleWidgetDrag",
+      "evidence": "Source-purpose review: Handles dragging at a widget-relative pointer position, updating scroll position on scrollbar implementations.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:rj.e(III)V",
+      "originalName": "e",
+      "to": "translateWidget",
+      "evidence": "Source-purpose review: Moves a widget and its nested controls by the given deltas.",
       "confidence": "reviewed"
     },
     {
@@ -11371,6 +12064,41 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:ro.a(Z)V",
+      "originalName": "a",
+      "to": "processDialogPointerInput",
+      "evidence": "Source-purpose review: Processes widget pointer input and applies dialog-specific control handling.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.b(B)V",
+      "originalName": "b",
+      "to": "buildDialogBackground",
+      "evidence": "Source-purpose review: Builds the cached dialog background and draws the static frame decoration.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.b(I)V",
+      "originalName": "b",
+      "to": "drawDialog",
+      "evidence": "Source-purpose review: Draws the dialog and its subclass-specific content to the screen.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.c(B)V",
+      "originalName": "c",
+      "to": "advanceDialogAnimation",
+      "evidence": "Source-purpose review: Advances dialog animation by one tick when the dialog has animated content.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:ro.c(I)V",
+      "originalName": "c",
+      "to": "disposeDialogWidgets",
+      "evidence": "Source-purpose review: Detaches dialog widgets on close and disposes additional render resources when present.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:ro.e(B)V",
       "originalName": "e",
       "to": "refreshRaidRiskFeedback",
@@ -11431,6 +12159,13 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Source-purpose review: Clears 2 owned static reference fields by null assignment. Full source-bound restricted-effect parse permits only these null stores, primitive guard/local expressions, conditional returns, and direct self calls (1 sites). No external calls or foreign field/array effects. Preserve modifiers,full primitive domains,casts,sentinel control flow,self recursion/overflow,division exceptions and original write/evaluation order. Effect parser passed7positive/14hostile fixtures;representative bodies/callers separately reviewed;all original caller bindings retained. Cleanup synonym selected to avoid inherited or same-signature name collisions;all unselected meaningful names preserved.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:sc.b(I)Lfd;",
+      "originalName": "b",
+      "to": "getLoginRequestType",
+      "evidence": "Source-purpose review: Returns the request type whose numeric ID is written into the login packet.",
       "confidence": "reviewed"
     },
     {
@@ -12379,6 +13114,13 @@
       "confidence": "reviewed"
     },
     {
+      "symbol": "M:u.b(III)V",
+      "originalName": "b",
+      "to": "drawWidget",
+      "evidence": "Source-purpose review: Renders the widget at its position plus the supplied drawing offset.",
+      "confidence": "reviewed"
+    },
+    {
       "symbol": "M:u.c(B)V",
       "originalName": "c",
       "to": "clearStaticReferences",
@@ -13020,6 +13762,20 @@
       "originalName": "b",
       "to": "clearStaticReferences",
       "evidence": "Complete cleanup statement proof reviewed: 2 null writes to 2 declared own static reference fields; only parameter guards, returns and braces otherwise. Own-field qualification and absent parameter/default-local shadow establish every target. Preserve partial/duplicate cleanup and order. Published pre-rename body SHA256 86669f53011b81a078c5267368807cf6917f24956aa0f300337291a1a3b8dd9e.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vl.a(Lec;B)V",
+      "originalName": "a",
+      "to": "writeLoginCredentials",
+      "evidence": "Source-purpose review: Serializes account credentials into the login packet buffer.",
+      "confidence": "reviewed"
+    },
+    {
+      "symbol": "M:vl.b(I)Lfd;",
+      "originalName": "b",
+      "to": "getLoginRequestType",
+      "evidence": "Source-purpose review: Returns the request type whose numeric ID is written into the login packet.",
       "confidence": "reviewed"
     },
     {
@@ -13718,7 +14474,7 @@
     "repository": "Kreijstal/dekobloko-work",
     "files": {
       "build-dungeonassault-rules.mjs": "8eb15e13a50fdc4451ed6ef68e53e6f3481c4d7f58d0976003f9ed284e2452de",
-      "dungeonassault-names.json": "ecf7c0b85d9dbcbd4fe1818aeca71a0e0bc36aa56849dee485f76578b94526ef",
+      "dungeonassault-names.json": "5a2b90d1a9efc7b86412acb0fb65062b621ce0c53721410c392f8c9be9e53f9e",
       "reproduce-dungeonassault.mjs": "91cc0426bf614cfc9a70de2a232ea4543d6576e41cf2fec5dad4cf428a0fd8c4",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",
       "pinned-compiler.mjs": "8d6fc363135ac476de06d36d254484d645367237d55a6186153f4d777ebcb7cb",
