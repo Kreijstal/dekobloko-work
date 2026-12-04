@@ -19148,8 +19148,8 @@
       "bs",
       "k",
       "(I)Z",
-      "isLobbyActionUnavailable",
-      "Source-purpose review: Negates the existing enabled-state query when the lobby panel checks whether this item can be used."
+      "isUnlinkedLobbyPlayer",
+      "Source-purpose review: Checks whether the player entry belongs to a list. The inherited predicate tests whether its previous link is null."
     ],
     [
       "c",
@@ -20702,8 +20702,8 @@
       "tg",
       "a",
       "(I)V",
-      "switchActiveNoticeToPauseMenu",
-      "Source-purpose review: Changes the notice to the game pause menu when the notice is active."
+      "showFullscreenFocusProblemNotice",
+      "Source-purpose review: Switches the active notice to the fullscreen failure text selected by notice type 4."
     ],
     [
       "tg",
@@ -21054,6 +21054,552 @@
       "(I)V",
       "showConnectingAccountDialog",
       "Source-purpose review: Shows the login loading widget and switches to the pending connection action."
+    ],
+    [
+      "br",
+      "a",
+      "(Ljava/lang/String;II)Ljava/lang/String;",
+      "addPlayerToIgnoreList",
+      "Source-purpose review: Validates the player and ignore list capacity before sending the add-ignore command."
+    ],
+    [
+      "bs",
+      "a",
+      "(IBI)V",
+      "sendSpectateGameRequest",
+      "Source-purpose review: Sends the spectate action and the target room identifier."
+    ],
+    [
+      "d",
+      "a",
+      "(IZ)V",
+      "drawLobbyPanelOverlays",
+      "Source-purpose review: Draws the active lobby overlay and the secondary player panel when their visibility conditions are met."
+    ],
+    [
+      "e",
+      "a",
+      "(ZI)Le;",
+      "setApplyWidgetBounds",
+      "Source-purpose review: Enables or disables the bounds update performed when this style is applied."
+    ],
+    [
+      "ee",
+      "a",
+      "(I)V",
+      "stopAllLoopingGameSounds",
+      "Source-purpose review: Stops each active looping game sound and clears its active flag."
+    ],
+    [
+      "en",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/String;I)Ljava/lang/String;",
+      "removePlayerFromIgnoreList",
+      "Source-purpose review: Finds the ignored player, removes its entry locally and writes the remove-ignore command."
+    ],
+    [
+      "eq",
+      "a",
+      "([Ljava/lang/String;Ljava/lang/String;II)V",
+      "applyAccountNameValidationReply",
+      "Source-purpose review: Routes the account name validation response to the appropriate error or alternative-name suggestions."
+    ],
+    [
+      "fa",
+      "a",
+      "(IIZ)V",
+      "setExpandedLobbyRoomPlayers",
+      "Source-purpose review: Updates which room has its player list expanded and sends the selected room identifier."
+    ],
+    [
+      "he",
+      "a",
+      "(BI)Z",
+      "hasDynamiteAction",
+      "Source-purpose review: Tests the dynamite action bit used by the game simulation."
+    ],
+    [
+      "hj",
+      "a",
+      "(IZ)V",
+      "updateInGameLobbyAndPlayerMenus",
+      "Source-purpose review: Updates lobby entries and refreshes the player and room menus shown with the current game."
+    ],
+    [
+      "hk",
+      "a",
+      "(IBI)V",
+      "sendJoinRoomRequest",
+      "Source-purpose review: Writes the request to join a room and its room identifier."
+    ],
+    [
+      "hm",
+      "g",
+      "(I)V",
+      "showPendingRoomRemovalNotice",
+      "Source-purpose review: Shows the queued room removal message and clears it after display."
+    ],
+    [
+      "hm",
+      "d",
+      "(II)V",
+      "sendCampaignProgressRequest",
+      "Source-purpose review: Writes the command that requests the locally pending campaign progress data."
+    ],
+    [
+      "hm",
+      "a",
+      "(IZ)Lhq;",
+      "queueCampaignProgressRequest",
+      "Source-purpose review: Creates and queues a campaign progress request before contacting the server."
+    ],
+    [
+      "ia",
+      "a",
+      "(IILjava/lang/String;)Ljava/lang/String;",
+      "addPlayerToFriendList",
+      "Source-purpose review: Checks for invalid names, duplicates and a full list before writing the add-friend request."
+    ],
+    [
+      "ie",
+      "b",
+      "(IZ)V",
+      "drawChatWithMessageTooltip",
+      "Source-purpose review: Draws the current chat presentation and the selected chat message tooltip."
+    ],
+    [
+      "ip",
+      "a",
+      "(IIIBIIII)V",
+      "fillInBoundsBorderedEllipse",
+      "Source-purpose review: Draws the inner and outer ellipse spans for an outline and fill entirely within the clip."
+    ],
+    [
+      "jm",
+      "g",
+      "(I)V",
+      "buildGradientColorLookupTable",
+      "Source-purpose review: Interpolates the color stops into a 257-entry fixed-point gradient palette."
+    ],
+    [
+      "jn",
+      "a",
+      "(I)V",
+      "initializeLobbyActionShortcuts",
+      "Source-purpose review: Registers the shared lobby controls by their labels and action indices."
+    ],
+    [
+      "kh",
+      "a",
+      "(II)Z",
+      "isTwoPlayerRoom",
+      "Source-purpose review: Checks whether the supplied room player count is exactly two."
+    ],
+    [
+      "kj",
+      "g",
+      "(I)V",
+      "checkStartupFlagGuard",
+      "Source-purpose review: The startup caller reaches this compatibility guard. It sets the flag only if called with an unexpected argument."
+    ],
+    [
+      "kr",
+      "a",
+      "(I)V",
+      "measureAudioOptionLabels",
+      "Source-purpose review: Stores the greater measured width of the configured sound and music option labels."
+    ],
+    [
+      "lk",
+      "a",
+      "(BILjava/lang/String;)Ljava/lang/String;",
+      "removePlayerFromFriendList",
+      "Source-purpose review: Finds the friend entry, closes its local row and writes the remove-friend request."
+    ],
+    [
+      "mj",
+      "a",
+      "(B)V",
+      "openPublicChatComposer",
+      "Source-purpose review: Selects the public chat channel and opens its composer."
+    ],
+    [
+      "mk",
+      "b",
+      "(II)V",
+      "sendRatedMatchSearchOptions",
+      "Source-purpose review: Writes the selected matchmaking criteria and option arrays."
+    ],
+    [
+      "mn",
+      "b",
+      "(II)V",
+      "stopLoopingGameSound",
+      "Source-purpose review: Stops and clears the active looping sound at the specified index."
+    ],
+    [
+      "mo",
+      "a",
+      "(Z)V",
+      "drawNamedGameOverlayStrips",
+      "Source-purpose review: Draws the named strips down the right side of the game overlay."
+    ],
+    [
+      "mq",
+      "a",
+      "(ZIIIII)V",
+      "rasterizeClippedSolidEllipse",
+      "Source-purpose review: Calculates the ellipse spans and clips them to the drawing bounds."
+    ],
+    [
+      "mq",
+      "b",
+      "(Z)V",
+      "updateRematchActionLabel",
+      "Source-purpose review: Selects the current rematch action label from the match and player acceptance flags."
+    ],
+    [
+      "mq",
+      "a",
+      "(Ljava/math/BigInteger;Led;Ljava/math/BigInteger;ILed;)V",
+      "appendEncryptedPacketPayload",
+      "Source-purpose review: Calls the account packet encryption routine for the source buffer’s written bytes."
+    ],
+    [
+      "nb",
+      "a",
+      "(ILcc;Lcc;B)V",
+      "configureClientNoticeFonts",
+      "Source-purpose review: Stores the menu fonts and updates the center and line layout metrics using their heights."
+    ],
+    [
+      "on",
+      "a",
+      "(I)V",
+      "dismissQuickChatMenu",
+      "Source-purpose review: Closes the current Quick Chat menu when it is open."
+    ],
+    [
+      "oq",
+      "a",
+      "(Z)V",
+      "showConnectingAccountAction",
+      "Source-purpose review: Selects the account dialog’s connecting action."
+    ],
+    [
+      "pq",
+      "a",
+      "(IIIIIIIIIIIII[IZII)V",
+      "rasterizeClippedGouraudTriangle",
+      "Source-purpose review: Rasterizes vertex color spans only within the clipped vertical and horizontal range."
+    ],
+    [
+      "pc",
+      "a",
+      "(B)V",
+      "showAccountNameDialog",
+      "Source-purpose review: Closes the previous status panel and opens the account name dialog."
+    ],
+    [
+      "ql",
+      "a",
+      "(ZII)V",
+      "updateIgnoreListRows",
+      "Source-purpose review: Updates the ignore list panel’s rows and pointer state."
+    ],
+    [
+      "sm",
+      "k",
+      "(I)V",
+      "showLoginForAccountCreation",
+      "Source-purpose review: Opens the account creation flow’s login form using the suggested identifier."
+    ],
+    [
+      "t",
+      "a",
+      "(Lfp;IILr;)V",
+      "initializeStartupLogoResources",
+      "Source-purpose review: Prepares the startup logo assets and converts its animation duration to the current tick rate."
+    ],
+    [
+      "tk",
+      "a",
+      "(IIIDD)V",
+      "configureDirectionalPacketDelays",
+      "Source-purpose review: Configures the two packet delay queues and their timing parameters for the debug simulation."
+    ],
+    [
+      "vq",
+      "a",
+      "(I)V",
+      "clearMeshDepthBucketCounts",
+      "Source-purpose review: Zeros the array that counts the faces assigned to each mesh depth bucket."
+    ],
+    [
+      "wn",
+      "a",
+      "(ZILqj;ILjava/lang/String;ZLqj;)I",
+      "pollAccountCreationProtocol",
+      "Source-purpose review: Advances the account form request and waits for the server’s response over the account connection."
+    ],
+    [
+      "gf",
+      "a",
+      "(III)Z",
+      "handleChatComposerTextKey",
+      "Source-purpose review: Edits the active channel’s chat text and checks the rendered input width."
+    ],
+    [
+      "ia",
+      "a",
+      "(Lfc;BLfc;IIIIIILfc;)V",
+      "splitModelMeshesAcrossPlane",
+      "Source-purpose review: Sets both output mesh workspaces, splits the input mesh along the plane and finalizes each output."
+    ],
+    [
+      "kq",
+      "a",
+      "(B)V",
+      "resetDebugAnimationOverride",
+      "Source-purpose review: Returns the game’s animation override to its neutral state or disables it when already neutral."
+    ],
+    [
+      "lb",
+      "a",
+      "(Ljava/applet/Applet;B)V",
+      "clearSessionCookieAndReload",
+      "Source-purpose review: Writes an empty session cookie and reloads the applet’s page."
+    ],
+    [
+      "lm",
+      "a",
+      "(IBLjava/util/Random;I[[III)V",
+      "drawRandomizedTextureBlock",
+      "Source-purpose review: Fills a texture block with randomized intensity and optional tapered edges, wrapping at the texture boundary."
+    ],
+    [
+      "m",
+      "h",
+      "(I)Z",
+      "shouldUpdateFocusedLobbyInput",
+      "Source-purpose review: Allows lobby input when the client has focus and the periodic input suppression bit is clear."
+    ],
+    [
+      "ma",
+      "a",
+      "(ZI)V",
+      "drawChatPanelAndAgePrompt",
+      "Source-purpose review: Draws the chat panel and positions its age verification prompt using the panel bounds."
+    ],
+    [
+      "mg",
+      "a",
+      "(ZIZLuh;)V",
+      "updateLobbyGameOptionControls",
+      "Source-purpose review: Populates the game options for a selected room and applies the current lobby constraints."
+    ],
+    [
+      "mh",
+      "a",
+      "(ZZ)V",
+      "resetLoginPanelInputBounds",
+      "Source-purpose review: Updates the common login widget’s interaction bounds using its default origin."
+    ],
+    [
+      "ml",
+      "a",
+      "(IIIIII)V",
+      "fillClippedSolidRectangle",
+      "Source-purpose review: Dispatches to the direct or clipped fill path for the requested rectangle."
+    ],
+    [
+      "mm",
+      "b",
+      "(I)Z",
+      "usesGuestOrFreeAccountMode",
+      "Source-purpose review: Checks whether the session is a guest session or lacks member status."
+    ],
+    [
+      "mn",
+      "b",
+      "(ZI)V",
+      "advanceLobbyPanelTransitions",
+      "Source-purpose review: Steps the current lobby, matchmaking or room panel toward its active transition position."
+    ],
+    [
+      "mn",
+      "a",
+      "(Z)V",
+      "buildRendererBrightnessPalettes",
+      "Source-purpose review: Builds brightness-adjusted RGB palette tables from hue, saturation and lightness values."
+    ],
+    [
+      "mp",
+      "a",
+      "(III)Z",
+      "handleChatComposerCommandKey",
+      "Source-purpose review: Handles the public chat reset, Quick Chat reply and recent-message shortcuts."
+    ],
+    [
+      "mp",
+      "a",
+      "(II)V",
+      "sendEmptyClientRequest",
+      "Source-purpose review: Writes a one-byte zero payload for the pending client command."
+    ],
+    [
+      "mr",
+      "a",
+      "(B)V",
+      "toggleDebugAnimationOverride",
+      "Source-purpose review: Toggles the game’s debug animation override flag."
+    ],
+    [
+      "mr",
+      "a",
+      "(Z)V",
+      "markAccountAppletRestart",
+      "Source-purpose review: Sets the applet startup marker when the account flow needs to restart."
+    ],
+    [
+      "nq",
+      "a",
+      "(I[II[I[I[B[I[I[I[I[II[IIIII[I[IILlg;II[I)V",
+      "splitMeshGeometryAcrossPlane",
+      "Source-purpose review: Partitions source mesh geometry across the selected plane and fills the two output mesh workspaces."
+    ],
+    [
+      "on",
+      "a",
+      "(BI)Z",
+      "isGameOptionEnabled",
+      "Source-purpose review: Checks the given game option bit, with the sentinel accepting any option."
+    ],
+    [
+      "pb",
+      "a",
+      "(IIILjp;IIII)V",
+      "drawLitStartupMeshFaces",
+      "Source-purpose review: Draws the startup logo mesh faces with the calculated lighting and projected vertex positions."
+    ],
+    [
+      "pf",
+      "a",
+      "(ZZI)Ltp;",
+      "updateFriendListRows",
+      "Source-purpose review: Updates the friend list and returns the row selected by the current pointer."
+    ],
+    [
+      "qg",
+      "a",
+      "(IIIZLjava/lang/String;J)V",
+      "sendPlayerReportPacket",
+      "Source-purpose review: Writes the player’s identifier and name, selected reason and report option."
+    ],
+    [
+      "rk",
+      "h",
+      "(I)V",
+      "requestQuitToWebsite",
+      "Source-purpose review: Selects the quit-to-website action from the account dialog."
+    ],
+    [
+      "sf",
+      "a",
+      "(I)Z",
+      "pollMasterArchiveIndex",
+      "Source-purpose review: Advances the master archive data load during the first startup stage."
+    ],
+    [
+      "sg",
+      "b",
+      "(B)V",
+      "showGuestPlayConfirmation",
+      "Source-purpose review: Opens the shared guest-play confirmation form."
+    ],
+    [
+      "t",
+      "a",
+      "(IIIIB)V",
+      "setLobbyThemeLayoutMetrics",
+      "Source-purpose review: Stores layout metrics and spacing from the lobby theme configuration."
+    ],
+    [
+      "tr",
+      "b",
+      "(II)V",
+      "sendTimeAttackCompletion",
+      "Source-purpose review: Writes the level identifier and the local player’s time attack result."
+    ],
+    [
+      "tr",
+      "b",
+      "(I)V",
+      "sendRematchRequest",
+      "Source-purpose review: Writes the rematch command from the multiplayer menu."
+    ],
+    [
+      "tr",
+      "b",
+      "(Z)V",
+      "sendResignRequest",
+      "Source-purpose review: Writes the resign command for the active multiplayer match."
+    ],
+    [
+      "tr",
+      "a",
+      "(ZZ)V",
+      "updateGameplayInputAndSimulation",
+      "Source-purpose review: Collects gameplay input flags, updates the game camera and advances the local or network-driven simulation."
+    ],
+    [
+      "tr",
+      "a",
+      "(I)V",
+      "sendDrawOfferAction",
+      "Source-purpose review: Writes the multiplayer command associated with the offer, accept or cancel draw menu action."
+    ],
+    [
+      "tr",
+      "a",
+      "(IZ)V",
+      "leaveGameAndSelectResultsScreen",
+      "Source-purpose review: Exits local gameplay and selects the result, achievement or main menu screen based on accumulated progress."
+    ],
+    [
+      "tr",
+      "a",
+      "(B)V",
+      "handleGameplayKeyEvent",
+      "Source-purpose review: Applies game controls and debug shortcuts from the current input key."
+    ],
+    [
+      "uh",
+      "k",
+      "(I)Z",
+      "isUnlinkedLobbyRoom",
+      "Source-purpose review: Checks whether the room record has been detached from its list."
+    ],
+    [
+      "un",
+      "l",
+      "(I)Z",
+      "handleContactNameKey",
+      "Source-purpose review: Edits the contact name buffer and records its submitted name or cancelled state."
+    ],
+    [
+      "vp",
+      "a",
+      "(II)Z",
+      "usesGameplayScreenRenderer",
+      "Source-purpose review: Selects the gameplay renderer for the relevant game and overlay screen indices."
+    ],
+    [
+      "wa",
+      "b",
+      "(B)Z",
+      "isAccountNameValidationPending",
+      "Source-purpose review: Checks whether the account name is in the entered state awaiting the server response."
     ]
   ],
   "fields": [
