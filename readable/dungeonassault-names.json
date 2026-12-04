@@ -1069,6 +1069,51 @@
       "pi",
       "WidgetStyle",
       "Stores and draws widget frame sprites, content image, offsets, and text color and opacity."
+    ],
+    [
+      "ad",
+      "QuickChatParameterType",
+      "Identifies a Quick Chat parameter and records the number of fixed definition arguments to read for that type."
+    ],
+    [
+      "an",
+      "StateStyledWidget",
+      "Manages the base style and per-state appearance overrides for a widget."
+    ],
+    [
+      "ba",
+      "RememberedLoginMethod",
+      "Holds the token stored in the client’s last-login-method preference."
+    ],
+    [
+      "dj",
+      "IntrusiveDequeCursor",
+      "Maintains its own traversal position for an intrusive deque and can iterate in either direction."
+    ],
+    [
+      "eg",
+      "WeightedLruCache",
+      "Manages weighted cached values through a keyed lookup and recency queue, freeing capacity by evicting older entries."
+    ],
+    [
+      "fd",
+      "LoginRequestType",
+      "Identifies a login request by the protocol value returned by the credentials object."
+    ],
+    [
+      "me",
+      "DisplayNameAvailabilityCheck",
+      "Tracks the name checked, whether the check has finished, and whether the name was available."
+    ],
+    [
+      "re",
+      "RasterProjectionViewport",
+      "Stores raster projection bounds, center, and scanline offsets."
+    ],
+    [
+      "we",
+      "ReverbCombFilterState",
+      "Holds one feedback comb filter’s delay samples, delay index, and damped sample state."
     ]
   ],
   "methods": [
@@ -13783,6 +13828,398 @@
       "(Ljava/lang/String;I)[B",
       "readNamedGameTextBytes",
       "Source-purpose review: Reads an encoded game text resource by name from the text archive."
+    ],
+    [
+      "ad",
+      "b",
+      "(I)[Lad;",
+      "listQuickChatParameterTypes",
+      "Source-purpose review: Returns the known Quick Chat parameter descriptors used for lookup by numeric ID."
+    ],
+    [
+      "qd",
+      "a",
+      "(II)Lad;",
+      "findQuickChatParameterType",
+      "Source-purpose review: Finds the Quick Chat parameter descriptor for the supplied numeric ID."
+    ],
+    [
+      "ad",
+      "a",
+      "(IIIBI[Lcn;)V",
+      "drawTintedHorizontalThreeSlice",
+      "Source-purpose review: Draws the tinted end sprites and tiles the middle sprite inside the clipped area."
+    ],
+    [
+      "an",
+      "a",
+      "(IB)Lpi;",
+      "createStateStyle",
+      "Source-purpose review: Creates and stores a style object for the requested widget state."
+    ],
+    [
+      "an",
+      "a",
+      "(BLcn;)V",
+      "setContentSpriteForAllStates",
+      "Source-purpose review: Updates the common content sprite on all existing state styles."
+    ],
+    [
+      "an",
+      "a",
+      "(IIIILjava/lang/String;IIILqg;)V",
+      "initializeArchiveServices",
+      "Source-purpose review: Configures the archive network and disk workers and registers the archive request manager."
+    ],
+    [
+      "an",
+      "a",
+      "(I[Lcn;I)V",
+      "setFrameSpritesForState",
+      "Source-purpose review: Sets the frame sprites on the selected state, creating its style when necessary."
+    ],
+    [
+      "an",
+      "a",
+      "([Lcn;I)V",
+      "setSharedFrameSprites",
+      "Source-purpose review: Updates the frame sprites of the existing state styles in the supplied index range."
+    ],
+    [
+      "an",
+      "a",
+      "(ILan;Z)V",
+      "copyWidgetStylesTo",
+      "Source-purpose review: Copies inherited widget properties and selected per-state styles into another appearance object."
+    ],
+    [
+      "ba",
+      "a",
+      "(Lrj;BI)V",
+      "selectTutorialStep",
+      "Source-purpose review: Resets the step text index and selects the tutorial messages and widget for the requested step."
+    ],
+    [
+      "ba",
+      "a",
+      "(Ljava/lang/String;I)Z",
+      "matchesStoredLoginMethod",
+      "Source-purpose review: Compares the persisted token with this login method identifier."
+    ],
+    [
+      "ba",
+      "a",
+      "(IIIIIIIII)[Lcn;",
+      "buildColoredNineSliceSprites",
+      "Source-purpose review: Builds nine sprites for a panel with colored border layers and fill."
+    ],
+    [
+      "dj",
+      "c",
+      "(I)Lne;",
+      "nextBackward",
+      "Source-purpose review: Returns the current node and advances toward the preceding node, stopping at the sentinel."
+    ],
+    [
+      "dj",
+      "a",
+      "(IIJILjava/lang/String;IIIIZIZBLqg;)V",
+      "initializeClientConnectionState",
+      "Source-purpose review: Initializes incoming and outgoing buffers, world and connection configuration, and the optional seed file wrapper."
+    ],
+    [
+      "dj",
+      "a",
+      "(Lne;Z)Lne;",
+      "beginForwardFrom",
+      "Source-purpose review: Starts forward traversal at the supplied node and advances the cursor to its next link."
+    ],
+    [
+      "dj",
+      "b",
+      "(I)Lne;",
+      "beginForward",
+      "Source-purpose review: Starts forward traversal from the sentinel’s forward link."
+    ],
+    [
+      "dj",
+      "a",
+      "(ZLne;)Lne;",
+      "beginBackwardFrom",
+      "Source-purpose review: Starts backward traversal at the supplied node and advances the cursor to its preceding link."
+    ],
+    [
+      "dj",
+      "d",
+      "(I)Lne;",
+      "nextForward",
+      "Source-purpose review: Returns the current node and advances toward the next node, stopping at the sentinel."
+    ],
+    [
+      "dj",
+      "a",
+      "(I)Lne;",
+      "beginBackward",
+      "Source-purpose review: Starts backward traversal from the sentinel’s backward link."
+    ],
+    [
+      "dj",
+      "a",
+      "(B)V",
+      "clearSharedDefenceLabel",
+      "Source-purpose review: Releases the shared text label for the defence stat during client cleanup."
+    ],
+    [
+      "dj",
+      "a",
+      "([BZ)Ljava/lang/String;",
+      "decodeCp1252Bytes",
+      "Source-purpose review: Decodes all the bytes of a resource using the client’s CP1252 decoder."
+    ],
+    [
+      "eg",
+      "a",
+      "(IJ)Ljava/lang/Object;",
+      "getCachedValue",
+      "Source-purpose review: Looks up a cached value, refreshes its recency, or removes it if its reference was cleared."
+    ],
+    [
+      "eg",
+      "a",
+      "(I)Ljava/lang/String;",
+      "readIncomingString",
+      "Source-purpose review: Reads a string from the active incoming network buffer."
+    ],
+    [
+      "eg",
+      "c",
+      "(I)I",
+      "getClientTicksPerSecond",
+      "Source-purpose review: Converts the configured nanoseconds per tick to ticks per second."
+    ],
+    [
+      "eg",
+      "a",
+      "(JB)V",
+      "removeCachedValue",
+      "Source-purpose review: Finds and removes the cache entry for a key when present."
+    ],
+    [
+      "eg",
+      "a",
+      "(Lwf;B)V",
+      "removeCacheEntry",
+      "Source-purpose review: Unlinks a cache entry and restores its weight to the remaining capacity."
+    ],
+    [
+      "eg",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+      "replaceLiteralText",
+      "Source-purpose review: Replaces every literal occurrence of the search text, skipping over each inserted replacement."
+    ],
+    [
+      "eg",
+      "a",
+      "(ZLjava/lang/Object;J)V",
+      "putCachedValue",
+      "Source-purpose review: Stores a cache value with the default weight of one."
+    ],
+    [
+      "eg",
+      "a",
+      "(Ljava/lang/Object;IBJ)V",
+      "putWeightedCachedValue",
+      "Source-purpose review: Stores a weighted cache entry and evicts old entries as needed to stay within capacity."
+    ],
+    [
+      "fd",
+      "b",
+      "(B)Lgj;",
+      "createFrameTimer",
+      "Source-purpose review: Constructs the client frame timer implementation."
+    ],
+    [
+      "fd",
+      "a",
+      "(I)V",
+      "clearGlobalPointerInputListener",
+      "Source-purpose review: Clears the shared pointer input listener while holding its monitor."
+    ],
+    [
+      "fd",
+      "a",
+      "(B)V",
+      "clearLoginRequestTypeStatics",
+      "Source-purpose review: Releases shared references held by the login request type class."
+    ],
+    [
+      "ge",
+      "d",
+      "(F)V",
+      "setDampingTimeMicros",
+      "Source-purpose review: Updates the reverb damping coefficient from its time constant and the output sample rate."
+    ],
+    [
+      "ge",
+      "b",
+      "(F)V",
+      "setDryGain",
+      "Source-purpose review: Sets the gain applied to the unprocessed samples in the reverb output mix."
+    ],
+    [
+      "ge",
+      "e",
+      "(F)V",
+      "setCombFeedbackGain",
+      "Source-purpose review: Sets the feedback gain used when reinserting damped comb-filter output."
+    ],
+    [
+      "ge",
+      "f",
+      "(F)V",
+      "setReverbInputGain",
+      "Source-purpose review: Sets the input gain applied to samples entering the reverb delay loops."
+    ],
+    [
+      "ib",
+      "a",
+      "(Ljava/lang/String;ZI)V",
+      "loadRaiderAnimationSet",
+      "Source-purpose review: Loads the named raider’s idle, selection, victory, defeat, and death animations."
+    ],
+    [
+      "ib",
+      "a",
+      "(I)V",
+      "exitFullscreen",
+      "Source-purpose review: Closes the full-screen frame, restores the normal window, and transfers focus back to its canvas."
+    ],
+    [
+      "ke",
+      "b",
+      "(I)V",
+      "snapshotPointerInput",
+      "Source-purpose review: Copies the current pointer input state for the next client update."
+    ],
+    [
+      "l",
+      "a",
+      "(Lni;I)Lfa;",
+      "registerSoundEffectStream",
+      "Source-purpose review: Constructs the playback stream and registers it with the sound effect mixer."
+    ],
+    [
+      "l",
+      "a",
+      "(Ljava/lang/String;ZJZLjava/lang/String;)Lhl;",
+      "createLoginCredentials",
+      "Source-purpose review: Selects the email, alternate, or numeric account credentials representation."
+    ],
+    [
+      "md",
+      "a",
+      "(FFFFFIF)V",
+      "configureReverbStream",
+      "Source-purpose review: Installs the reverb stream if needed and applies its gain and damping settings."
+    ],
+    [
+      "me",
+      "a",
+      "(B)Z",
+      "isNameAvailable",
+      "Source-purpose review: Returns the availability value produced by the name check."
+    ],
+    [
+      "me",
+      "b",
+      "(I)Z",
+      "hasCompleted",
+      "Source-purpose review: Reports whether the name checking service has supplied a result."
+    ],
+    [
+      "me",
+      "a",
+      "(ZZ)V",
+      "finishAvailabilityCheck",
+      "Source-purpose review: Records the availability result and marks the check complete."
+    ],
+    [
+      "me",
+      "c",
+      "(I)Ljava/lang/String;",
+      "getCheckedName",
+      "Source-purpose review: Returns the username or display name submitted to the availability check."
+    ],
+    [
+      "oh",
+      "a",
+      "(Ljava/lang/String;I)Lme;",
+      "createDisplayNameAvailabilityCheck",
+      "Source-purpose review: Constructs a new pending name check for the supplied text."
+    ],
+    [
+      "oh",
+      "a",
+      "(B)V",
+      "drawHoveredTooltipOverlay",
+      "Source-purpose review: Draws the delayed tooltip near the pointer, fitting the sprite within the screen bounds."
+    ],
+    [
+      "oh",
+      "a",
+      "(Lnh;Ljava/lang/String;ILjava/lang/String;)Lcn;",
+      "loadRgbSpriteByName",
+      "Source-purpose review: Looks up a named archive group and file then decodes that file into an RGB sprite."
+    ],
+    [
+      "q",
+      "a",
+      "(IIII)V",
+      "drawScaled",
+      "Source-purpose review: Draws an indexed sprite with fixed-point scaling in both dimensions."
+    ],
+    [
+      "q",
+      "b",
+      "(II)V",
+      "drawFlippedHorizontal",
+      "Source-purpose review: Draws the indexed sprite with reversed source columns and mirrored canvas placement."
+    ],
+    [
+      "q",
+      "b",
+      "()V",
+      "clearPixels",
+      "Source-purpose review: Resets the palette indices in the sprite pixel array to zero."
+    ],
+    [
+      "re",
+      "b",
+      "()V",
+      "syncRasterClip",
+      "Source-purpose review: Updates projection bounds using the current raster clip rectangle."
+    ],
+    [
+      "re",
+      "a",
+      "()V",
+      "updateViewportCenter",
+      "Source-purpose review: Computes the raster projection center from the current clip width and height."
+    ],
+    [
+      "re",
+      "a",
+      "(IIII)V",
+      "setViewportBounds",
+      "Source-purpose review: Updates the viewport bounds, center, and starting raster offset of each scanline."
+    ],
+    [
+      "we",
+      "a",
+      "()V",
+      "clearDelaySamples",
+      "Source-purpose review: Zeroes the delay samples and the stored damping state."
     ]
   ],
   "fields": [
