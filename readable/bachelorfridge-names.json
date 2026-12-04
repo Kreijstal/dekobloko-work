@@ -1009,6 +1009,106 @@
       "vt",
       "CreatureSpriteParticleEmitter",
       "Spawns sprite particles at fixed intervals around a creature and draws each with its own offset and opacity."
+    ],
+    [
+      "uh",
+      "IndexedSpriteSheetFrame",
+      "Decodes a sprite sheet frame’s palette, color indices, optional alpha bytes, and left/right/top/bottom padding."
+    ],
+    [
+      "ma",
+      "PackedCreatureMesh",
+      "Stores short creature mesh positions and face indices read from the compact bit-packed model."
+    ],
+    [
+      "cg",
+      "CachedProceduralTexture",
+      "Retains the procedural graph and caches brightness keyed texture pixels with optional wraparound box blur."
+    ],
+    [
+      "cc",
+      "QuickChatCategoryArchive",
+      "Caches decoded quick-chat categories and switches archive when the global category bit is set."
+    ],
+    [
+      "cea",
+      "WrappedAngleInterpolator",
+      "Selects the shorter signed rotation step around a 16-bit turn and computes the angle for a supplied tick."
+    ],
+    [
+      "cda",
+      "CreaturePartKeyframe",
+      "Holds a frame time and transforms for all 11 animation parts, which adjacent-frame interpolation consumes."
+    ],
+    [
+      "gfa",
+      "CreaturePartTransform",
+      "Holds the position, size, and wrapped angle for one animated part in a keyframe."
+    ],
+    [
+      "q",
+      "ProceduralTextureLookup",
+      "Interface used by procedural texture graphs and operators to request metadata, readiness and rendered pixels."
+    ],
+    [
+      "w",
+      "ArchiveProceduralTextureProvider",
+      "Reads per-texture metadata and caches archived procedural graphs for rendering and dependency checks."
+    ],
+    [
+      "wi",
+      "CachedRasterTextureProvider",
+      "Supplies the software rasterizer’s texture interface and caches decoded graphs with their rendered pixels."
+    ],
+    [
+      "gma",
+      "ProceduralTextureMetadata",
+      "Stores per-texture flags and color IDs loaded by the archive texture provider."
+    ],
+    [
+      "vo",
+      "TextureShape",
+      "Base shape with fill and outline colors and a stroke width. The texture operator selects its render callback from the two color values."
+    ],
+    [
+      "fe",
+      "TextureEllipse",
+      "Scales the two radii and center by the texture dimensions before drawing a filled or outlined ellipse."
+    ],
+    [
+      "nga",
+      "TextureLine",
+      "Scales the two endpoints and renders the clipped segment with a single stroke color."
+    ],
+    [
+      "rj",
+      "TextureCubicCurve",
+      "Scales all four control points and sends them to the cubic curve rasterizer."
+    ],
+    [
+      "vb",
+      "TextureRectangle",
+      "Scales its opposite corners and rasterizes filled, outlined, or combined rectangles."
+    ],
+    [
+      "su",
+      "CreaturePoseInterpolator",
+      "Precomputes curves for two pairs of position coordinates and shortest-path angle interpolation between each pair of keyframes."
+    ],
+    [
+      "hs",
+      "CreaturePartAnimationSequence",
+      "Retains timed keyframes, playback mode and duration, and samples each animated part using precomputed interpolators."
+    ],
+    [
+      "bba",
+      "CreaturePartAnimationPlayback",
+      "Tracks the sequence tick, playback direction and step, and samples the pose at the current tick."
+    ],
+    [
+      "nla",
+      "CreaturePartAnimationPose",
+      "Contains the sampled transforms for eleven creature parts and can copy their values from a keyframe."
     ]
   ],
   "methods": [
@@ -15074,6 +15174,433 @@
       "(I)V",
       "drawBattleAnimation",
       "Source-purpose review: Draws an active battle animation in the final board pass after the creature overlays."
+    ],
+    [
+      "uh",
+      "a",
+      "(Lvr;II)Luh;",
+      "loadFrameByGroupAndFile",
+      "Source-purpose review: Reads the addressed archive file and returns the first decoded indexed sprite frame."
+    ],
+    [
+      "uh",
+      "a",
+      "()[I",
+      "toArgbPixels",
+      "Source-purpose review: Expands palette indices and alpha into full-canvas ARGB pixels, preserving transparent padding."
+    ],
+    [
+      "uh",
+      "a",
+      "([B)[Luh;",
+      "decodeSpriteSheet",
+      "Source-purpose review: Reads the sprite count and dimensions from the footer and decodes the palette, index bytes and optional per-pixel alpha."
+    ],
+    [
+      "uh",
+      "d",
+      "()I",
+      "getCanvasWidth",
+      "Source-purpose review: Returns the stored image width plus its leading and trailing horizontal padding."
+    ],
+    [
+      "uh",
+      "c",
+      "()V",
+      "expandToCanvas",
+      "Source-purpose review: Copies pixels into arrays sized for the full canvas and resets the stored padding."
+    ],
+    [
+      "uh",
+      "b",
+      "()I",
+      "getCanvasHeight",
+      "Source-purpose review: Returns the stored image height plus its top and bottom padding."
+    ],
+    [
+      "uh",
+      "a",
+      "(Lvr;I)Luh;",
+      "loadFrameByGroup",
+      "Source-purpose review: Reads the group archive entry and returns the first decoded indexed sprite frame."
+    ],
+    [
+      "ma",
+      "a",
+      "(IIII)V",
+      "translateVerticesFromIndex",
+      "Source-purpose review: Adds an offset to each of the three coordinate arrays starting from the supplied vertex index."
+    ],
+    [
+      "ma",
+      "b",
+      "(I)V",
+      "computeBoundsIfNeeded",
+      "Source-purpose review: Scans all vertices for the minimum and maximum of each coordinate, then caches the bounds."
+    ],
+    [
+      "ma",
+      "a",
+      "(IIIII)V",
+      "scaleVerticesFromIndex",
+      "Source-purpose review: Scales coordinates from the requested vertex index by independent numerators and a shared denominator."
+    ],
+    [
+      "ma",
+      "c",
+      "(I)V",
+      "invalidateMeshBounds",
+      "Source-purpose review: Clears the cached bounds flag after an in-place position transform."
+    ],
+    [
+      "cg",
+      "a",
+      "(Lq;Lvr;FZ)[I",
+      "getOrRenderPixels",
+      "Source-purpose review: Reuses texture pixels for the requested brightness and regenerates them at 64 or 128 pixels per side with optional box blur."
+    ],
+    [
+      "cc",
+      "a",
+      "(BI)Ljc;",
+      "getQuickChatCategory",
+      "Source-purpose review: Retrieves a decoded category from the cache or its archive and marks global categories."
+    ],
+    [
+      "cc",
+      "a",
+      "(B)V",
+      "clearQuickChatArchiveStatics",
+      "Source-purpose review: Clears the shared label, caller configuration and widget references held by this helper class."
+    ],
+    [
+      "cc",
+      "a",
+      "(IIIILma;BII)V",
+      "drawLitCreatureMeshFaces",
+      "Source-purpose review: Combines shading and fog terms for each normal and draws the ordered faces of a packed creature mesh."
+    ],
+    [
+      "cc",
+      "a",
+      "(ILjava/lang/String;IIILht;III)V",
+      "initializeArchiveNetwork",
+      "Source-purpose review: Stores the archive network settings and starts the archive request and disk cache helpers."
+    ],
+    [
+      "cea",
+      "a",
+      "([BI)Lpia;",
+      "buildFontFromDecodedGlyphs",
+      "Source-purpose review: Combines packed font metrics with decoded glyph geometry and palettes and releases the temporary glyph buffers."
+    ],
+    [
+      "cea",
+      "a",
+      "(IB)I",
+      "sampleAngle",
+      "Source-purpose review: Applies the signed per-tick angular step and wraps the result to a 16-bit turn before rounding."
+    ],
+    [
+      "wi",
+      "d",
+      "(BI)Lcg;",
+      "loadCachedTextureDefinition",
+      "Source-purpose review: Reads or retrieves the renderable procedural texture definition for the requested texture ID."
+    ],
+    [
+      "sa",
+      "a",
+      "(ZLpf;)Lma;",
+      "decodePackedCreatureMesh",
+      "Source-purpose review: Reads a compact creature model with 16-bit vertex and face arrays and optional model attributes."
+    ],
+    [
+      "ss",
+      "d",
+      "(I)V",
+      "drawNearClippedFace",
+      "Source-purpose review: Clips one face against the near plane and sends the resulting triangles to the textured or shaded rasterizer."
+    ],
+    [
+      "ss",
+      "a",
+      "(ZZJII)V",
+      "drawVisibleFaces",
+      "Source-purpose review: Culls and buckets visible faces, respects render priorities and dispatches draw calls in depth order."
+    ],
+    [
+      "ap",
+      "a",
+      "(IIIII)V",
+      "drawClippedHorizontalLine",
+      "Source-purpose review: Clamps the two endpoints to the raster’s horizontal bounds and draws across one row within the vertical clip."
+    ],
+    [
+      "pna",
+      "a",
+      "(IIIIII)V",
+      "drawClippedLine",
+      "Source-purpose review: Handles axis-aligned cases and otherwise clips the segment against the raster bounds before drawing it."
+    ],
+    [
+      "fc",
+      "a",
+      "(IIBIII)V",
+      "fillClippedEllipse",
+      "Source-purpose review: Selects a filled circle or ellipse rasterizer according to the radii and checks whether clipping is required."
+    ],
+    [
+      "rv",
+      "a",
+      "(IIIIIIII)V",
+      "fillAndOutlineClippedEllipse",
+      "Source-purpose review: Chooses the circle or ellipse rasterizer and draws the configured fill and border colors."
+    ],
+    [
+      "ok",
+      "a",
+      "(IZIIIIIIII)V",
+      "drawClippedCubicCurve",
+      "Source-purpose review: Dispatches a cubic curve to a clipped implementation when any control point lies outside the raster bounds."
+    ],
+    [
+      "bba",
+      "a",
+      "(B)V",
+      "seekNearSequenceEnd",
+      "Source-purpose review: Sets the playback tick two ticks before the sequence duration for reverse playback."
+    ],
+    [
+      "bba",
+      "b",
+      "(I)V",
+      "advancePlayback",
+      "Source-purpose review: Advances or reverses the sequence tick according to the active playback mode."
+    ],
+    [
+      "bba",
+      "a",
+      "(I)Lnla;",
+      "sampleCurrentPose",
+      "Source-purpose review: Delegates pose interpolation to the animation sequence at the current playback tick."
+    ],
+    [
+      "fa",
+      "a",
+      "(BLpf;)Z",
+      "readBooleanBit",
+      "Source-purpose review: Reads one bit from the bit buffer and interprets it as a boolean."
+    ],
+    [
+      "su",
+      "b",
+      "(I)V",
+      "buildAngleInterpolators",
+      "Source-purpose review: Builds shortest-path angle interpolators for each pair of successive keyframes and each animated part."
+    ],
+    [
+      "su",
+      "b",
+      "(Z)V",
+      "buildPartSizeCurves",
+      "Source-purpose review: Builds cubic sizing curves from the part width and height in each pair of keyframes."
+    ],
+    [
+      "su",
+      "a",
+      "(I)V",
+      "buildPartPositionCurves",
+      "Source-purpose review: Builds cubic position curves from the part X and Y coordinates in each pair of keyframes."
+    ],
+    [
+      "hs",
+      "a",
+      "(IB)Lnla;",
+      "samplePoseAtTick",
+      "Source-purpose review: Copies keyframe transforms at an exact key time or interpolates all eleven part transforms between keys."
+    ],
+    [
+      "hs",
+      "a",
+      "(BI)I",
+      "getKeyframeIntervalDuration",
+      "Source-purpose review: Finds the surrounding keyframe interval and returns the difference in its tick values."
+    ],
+    [
+      "hs",
+      "a",
+      "(II)I",
+      "findKeyframeBeforeOrAtTick",
+      "Source-purpose review: Finds the keyframe immediately before the first keyframe beyond the requested tick."
+    ],
+    [
+      "nla",
+      "a",
+      "(Lcda;Z)V",
+      "copyKeyframePose",
+      "Source-purpose review: Copies each position and angle component from the source keyframe into this reusable pose."
+    ],
+    [
+      "vo",
+      "a",
+      "(III)V",
+      "drawStrokeOnly",
+      "Source-purpose review: Renders the shape with the stroke color when the fill color is absent."
+    ],
+    [
+      "fe",
+      "a",
+      "(III)V",
+      "drawStrokeOnly",
+      "Source-purpose review: Renders the shape with the stroke color when the fill color is absent."
+    ],
+    [
+      "nga",
+      "a",
+      "(III)V",
+      "drawStrokeOnly",
+      "Source-purpose review: Renders the shape with the stroke color when the fill color is absent."
+    ],
+    [
+      "rj",
+      "a",
+      "(III)V",
+      "drawStrokeOnly",
+      "Source-purpose review: Renders the shape with the stroke color when the fill color is absent."
+    ],
+    [
+      "vb",
+      "a",
+      "(III)V",
+      "drawStrokeOnly",
+      "Source-purpose review: Renders the shape with the stroke color when the fill color is absent."
+    ],
+    [
+      "vo",
+      "a",
+      "(BII)V",
+      "drawFillAndStroke",
+      "Source-purpose review: Renders the shape with both configured colors."
+    ],
+    [
+      "fe",
+      "a",
+      "(BII)V",
+      "drawFillAndStroke",
+      "Source-purpose review: Renders the shape with both configured colors."
+    ],
+    [
+      "nga",
+      "a",
+      "(BII)V",
+      "drawFillAndStroke",
+      "Source-purpose review: Renders the shape with both configured colors."
+    ],
+    [
+      "rj",
+      "a",
+      "(BII)V",
+      "drawFillAndStroke",
+      "Source-purpose review: Renders the shape with both configured colors."
+    ],
+    [
+      "vb",
+      "a",
+      "(BII)V",
+      "drawFillAndStroke",
+      "Source-purpose review: Renders the shape with both configured colors."
+    ],
+    [
+      "vo",
+      "b",
+      "(III)V",
+      "drawFillOnly",
+      "Source-purpose review: Renders the shape with its fill color when the stroke color is absent."
+    ],
+    [
+      "fe",
+      "b",
+      "(III)V",
+      "drawFillOnly",
+      "Source-purpose review: Renders the shape with its fill color when the stroke color is absent."
+    ],
+    [
+      "nga",
+      "b",
+      "(III)V",
+      "drawFillOnly",
+      "Source-purpose review: Renders the shape with its fill color when the stroke color is absent."
+    ],
+    [
+      "rj",
+      "b",
+      "(III)V",
+      "drawFillOnly",
+      "Source-purpose review: Renders the shape with its fill color when the stroke color is absent."
+    ],
+    [
+      "vb",
+      "b",
+      "(III)V",
+      "drawFillOnly",
+      "Source-purpose review: Renders the shape with its fill color when the stroke color is absent."
+    ],
+    [
+      "q",
+      "c",
+      "(II)Lgma;",
+      "getTextureMetadata",
+      "Source-purpose review: Returns the metadata record assigned to the requested texture ID."
+    ],
+    [
+      "w",
+      "c",
+      "(II)Lgma;",
+      "getTextureMetadata",
+      "Source-purpose review: Returns the metadata record assigned to the requested texture ID."
+    ],
+    [
+      "q",
+      "c",
+      "(BI)Z",
+      "isTextureReady",
+      "Source-purpose review: Loads the requested graph if present and checks the availability of its dependent texture and sprite data."
+    ],
+    [
+      "w",
+      "c",
+      "(BI)Z",
+      "isTextureReady",
+      "Source-purpose review: Loads the requested graph if present and checks the availability of its dependent texture and sprite data."
+    ],
+    [
+      "q",
+      "a",
+      "(IZIFII)[I",
+      "renderTexturePixels",
+      "Source-purpose review: Renders the requested graphic at the supplied dimensions and brightness through its procedural graph."
+    ],
+    [
+      "w",
+      "a",
+      "(IZIFII)[I",
+      "renderTexturePixels",
+      "Source-purpose review: Renders the requested graphic at the supplied dimensions and brightness through its procedural graph."
+    ],
+    [
+      "w",
+      "d",
+      "(II)Lon;",
+      "loadTextureGraph",
+      "Source-purpose review: Obtains the procedural operation graph for the requested texture from its cache or archive."
+    ],
+    [
+      "wi",
+      "d",
+      "(II)Lon;",
+      "loadTextureGraph",
+      "Source-purpose review: Obtains the procedural operation graph for the requested texture from its cache or archive."
     ]
   ],
   "fields": [
