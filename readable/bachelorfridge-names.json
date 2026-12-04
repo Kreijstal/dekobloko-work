@@ -1409,6 +1409,111 @@
       "ei",
       "LobbyInterfaceBootstrap",
       "Loads shared lobby themes, widgets and chat resources in the order required by their dependencies."
+    ],
+    [
+      "ca",
+      "MouldyFoodIconState",
+      "Holds the food icon variants used for mouldy food and their shared display resources."
+    ],
+    [
+      "ena",
+      "FreezerAssetLoader",
+      "Loads the freezer artwork, food icons, menu frames and padlock from the basic asset group."
+    ],
+    [
+      "fa",
+      "CreatureHitFlashAnimation",
+      "Renders a red silhouette of the hit creature and fades it and the tile flash over a short timer."
+    ],
+    [
+      "gka",
+      "FlyCaptureAnimation",
+      "Stages the arrival at the board edge and then pans to the creature receiving the captured fly."
+    ],
+    [
+      "gr",
+      "HighlightedFoodIcons",
+      "Holds highlighted food icons precomposited onto the colored backgrounds used by the food selector."
+    ],
+    [
+      "gv",
+      "DoughnutDropAnimation",
+      "Draws the doughnut sprite descending onto the selected tile, then flashing until the animation exits."
+    ],
+    [
+      "haa",
+      "BoardTileDropAnimation",
+      "Draws a tile sprite falling toward the designated board coordinate and updates the tile once the drop completes."
+    ],
+    [
+      "aca",
+      "TileParticleBurst",
+      "Emits and renders sprite particles at a board tile. The variant flag controls the emission cadence and duration."
+    ],
+    [
+      "al",
+      "CreaturePartAnimationReference",
+      "Wraps a creature part animation sequence in a soft reference when that reference API is available."
+    ],
+    [
+      "bg",
+      "ResetTileSweepTimer",
+      "Clears the tile sweep age and sets whether the sweep stays active when this change is applied."
+    ],
+    [
+      "bja",
+      "RestoreBaseTileFlags",
+      "Sets the board timer flag and restores the per-tile flag where the original board has tiles of type 1."
+    ],
+    [
+      "bma",
+      "BattleSpriteParticle",
+      "Stores a battle particle’s sprite index, age and period alongside its inherited position and velocity."
+    ],
+    [
+      "cq",
+      "ActiveSoundEffect",
+      "Tracks the active sample stream, its base volume and associated sound node, and applies the current sound-effect volume."
+    ],
+    [
+      "dw",
+      "CartoonExplosionAnimation",
+      "Draws successive frames of the toonsplosion sprite set while its tile-local timer runs down."
+    ],
+    [
+      "ej",
+      "EliminatePlayerChange",
+      "Marks one player eliminated and removes their creatures, with pose cleanup in the displayed battle."
+    ],
+    [
+      "fi",
+      "AdvanceTimedTileStage",
+      "Increments the stored stage of a timed tile and starts a tile particle burst during playback."
+    ],
+    [
+      "fl",
+      "MartyrDefeatAnimation",
+      "Handles the delayed pose change and Martyr callout for a defeated creature with status 31."
+    ],
+    [
+      "gg",
+      "FreezerPadlockSprite",
+      "Holds the freezer padlock sprite drawn over locked cells."
+    ],
+    [
+      "hja",
+      "BoardTileType",
+      "Stores the index, terrain properties and metadata of a board tile type."
+    ],
+    [
+      "tga",
+      "RestoreOriginalTileChange",
+      "Restores a particular coordinate to its original tile type or its original food variant."
+    ],
+    [
+      "uaa",
+      "TileDamageParticleCloud",
+      "Animates a particle cloud before completing the deferred damage effect against a board tile."
     ]
   ],
   "methods": [
@@ -17175,6 +17280,181 @@
       "(Z)V",
       "drawCenteredMenuEntries",
       "Source-purpose review: Repositions the menu about its anchor and draws entries with the current or alternate item font and color."
+    ],
+    [
+      "ena",
+      "a",
+      "(BLvr;)V",
+      "loadFreezerAssets",
+      "Source-purpose review: Loads freezer frames, icons, UI sprites and derived food icon graphics from the archive."
+    ],
+    [
+      "gka",
+      "a",
+      "(Llu;I)Lrk;",
+      "decodeGameOptionEntry",
+      "Source-purpose review: Reads an option kind index, treats the sentinel as absent, and decodes the entry using the selected definition."
+    ],
+    [
+      "ho",
+      "a",
+      "(II)I",
+      "highestSetBitMask",
+      "Source-purpose review: Spreads the highest set bit to lower positions, then isolates that bit in the original integer."
+    ],
+    [
+      "ho",
+      "c",
+      "(B)Lho;",
+      "copyOptionSelection",
+      "Source-purpose review: Copies the selected option and its choice index to a new node."
+    ],
+    [
+      "a",
+      "a",
+      "(IIII)[I",
+      "interpolateRgbGradient",
+      "Source-purpose review: Builds a requested number of RGB samples by interpolating the separate channels between the two supplied colors."
+    ],
+    [
+      "aca",
+      "c",
+      "(B)V",
+      "emitBurstParticle",
+      "Source-purpose review: Creates one particle with a random starting velocity and a sprite selected from the burst particle set."
+    ],
+    [
+      "aca",
+      "a",
+      "(BII)Lhs;",
+      "getOrLoadCreaturePartAnimation",
+      "Source-purpose review: Looks up the cached creature part animation for a food and part combination and loads it if the reference has been cleared."
+    ],
+    [
+      "al",
+      "a",
+      "(I)Lhs;",
+      "getAnimationSequence",
+      "Source-purpose review: Reads the animation sequence directly or through the optional soft-reference getter."
+    ],
+    [
+      "al",
+      "a",
+      "(II)Loha;",
+      "findMoveDefinitionById",
+      "Source-purpose review: Looks up the move definition whose stored identifier matches the argument."
+    ],
+    [
+      "ao",
+      "a",
+      "(I[Lkv;IBI)V",
+      "drawHorizontalThreeSlice",
+      "Source-purpose review: Draws the two end caps and tiles the middle sprite inside the clipped horizontal span."
+    ],
+    [
+      "bja",
+      "a",
+      "(Lkv;II)V",
+      "rebuildFridgeDirtSprites",
+      "Source-purpose review: Rebuilds fridge rust, drips and muck and selects or blends freezer sprites according to the dirt level."
+    ],
+    [
+      "dw",
+      "a",
+      "(IIIIII)V",
+      "fillEllipseInRasterRows",
+      "Source-purpose review: Uses incremental ellipse coordinates to fill symmetric raster spans around the supplied center."
+    ],
+    [
+      "ej",
+      "a",
+      "(IILjava/lang/String;ZII)V",
+      "drawCenteredBattleLabel",
+      "Source-purpose review: Centers the battle label by its measured width and delegates drawing to the shared label renderer."
+    ],
+    [
+      "fl",
+      "d",
+      "(B)V",
+      "showMartyrCallout",
+      "Source-purpose review: Displays the Martyr status callout and plays its sound when the creature has status 31."
+    ],
+    [
+      "fv",
+      "a",
+      "(IIILeaa;IB)V",
+      "drawFadingAttackParticles",
+      "Source-purpose review: Draws the particle nodes as alpha-blended disks sized from their age and positioned relative to the effect origin."
+    ],
+    [
+      "gg",
+      "a",
+      "(ZILjava/lang/String;)I",
+      "measureMenuTextWidth",
+      "Source-purpose review: Returns the label width using the small or large menu typeface selected by the flag."
+    ],
+    [
+      "haa",
+      "b",
+      "(III)[[I",
+      "buildMoveAreaMask",
+      "Source-purpose review: Builds the 17-by-17 tile mask used for previewing a move’s directional area."
+    ],
+    [
+      "ic",
+      "a",
+      "(ILbe;I)Lcq;",
+      "playSoundEffectAtVolume",
+      "Source-purpose review: Creates and registers a sample stream at the default playback rate and caller-provided base volume."
+    ],
+    [
+      "kla",
+      "a",
+      "(ILjava/util/Random;I)I",
+      "nextIntBelowBound",
+      "Source-purpose review: Samples a nonnegative integer below the bound, using a fast path for powers of two and rejection sampling otherwise."
+    ],
+    [
+      "ol",
+      "a",
+      "(Lbe;Z)Lcq;",
+      "playSoundEffect",
+      "Source-purpose review: Plays the sample using the standard rate and volume if sound is enabled for this call."
+    ],
+    [
+      "qga",
+      "a",
+      "(Lop;ILaga;Lct;BII)Z",
+      "trySpawnOnManhattanRing",
+      "Source-purpose review: Scans the four edges of the Manhattan ring at the given distance until a legal spawn tile is found."
+    ],
+    [
+      "qga",
+      "a",
+      "(Lop;IILaga;I)Z",
+      "canSpawnCreatureAt",
+      "Source-purpose review: Verifies the destination bounds, creature-specific terrain restrictions and absence of an occupant."
+    ],
+    [
+      "qga",
+      "a",
+      "(IILaga;ZLct;Lop;)Z",
+      "tryQueueCreatureSpawn",
+      "Source-purpose review: Tests the candidate spawn tile and adds a creature-placement outcome if it is valid."
+    ],
+    [
+      "tw",
+      "a",
+      "(Lje;B)Lcq;",
+      "registerSoundEffectStream",
+      "Source-purpose review: Adds the active sound effect to the managed effects and schedules its PCM stream in the mixer."
+    ],
+    [
+      "uaa",
+      "c",
+      "(I)V",
+      "emitDamageParticle",
+      "Source-purpose review: Creates one randomly placed particle and sets its initial lateral movement and fall rate."
     ]
   ],
   "fields": [
