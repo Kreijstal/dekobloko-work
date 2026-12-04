@@ -1694,6 +1694,166 @@
       "ue",
       "QueuedBinaryServiceSubmission",
       "Holds a queued service submission’s binary payload and response correlation key."
+    ],
+    [
+      "dm",
+      "ClientSceneResources",
+      "Holds shared menu background artwork and the startup logo frame used by the scene renderers."
+    ],
+    [
+      "ig",
+      "ColoredTextLineSupport",
+      "Carries active color tags across wrapped lines and holds the text used to display the current encounter."
+    ],
+    [
+      "ld",
+      "DungeonPreviewSelection",
+      "Holds the selected raider and shared builder preview options."
+    ],
+    [
+      "li",
+      "RaidRankingsQueue",
+      "Holds the pending raid ranking lookups, which the response handler searches by request selector."
+    ],
+    [
+      "mf",
+      "DungeonMaskArtwork",
+      "Holds the door sprites used to mask the dungeon map and provides highlight sprite generation."
+    ],
+    [
+      "ml",
+      "RotatedInterfaceArtwork",
+      "Holds a ninety-degree rotation of a shared interface sprite."
+    ],
+    [
+      "mp",
+      "ClientSoundAndTextSupport",
+      "Provides named sound effect loading and holds the shared font used by client widgets."
+    ],
+    [
+      "ob",
+      "LayeredWidgetTreeNode",
+      "Constructs a widget tree node with optional child layers, and provides shared rendering routines for the client."
+    ],
+    [
+      "oj",
+      "MenuTextAndBackdropSupport",
+      "Measures wrapped menu text and holds one of the moss backdrop sprites used by the menu renderer."
+    ],
+    [
+      "op",
+      "AccountCreationService",
+      "Dispatches account registration and validation requests and handles the service reply."
+    ],
+    [
+      "pa",
+      "AppletSessionContext",
+      "Holds the session string passed from the applet to its browser navigation links."
+    ],
+    [
+      "ri",
+      "AccountNameResponses",
+      "Handles responses for name validation and the suggested account names returned by the service."
+    ],
+    [
+      "rl",
+      "StableScreenAssets",
+      "Holds the localized Stable label and the enlarged sprite frames shared by the dungeon interface."
+    ],
+    [
+      "rn",
+      "TutorialScrollResources",
+      "Holds the bottom artwork for the tutorial scroll and related tutorial presentation resources."
+    ],
+    [
+      "rp",
+      "ClientSecureRandomState",
+      "Holds the shared secure random generator used to prepare account packets."
+    ],
+    [
+      "s",
+      "StartupArchiveIndex",
+      "Holds one of the archive indices passed to the client during startup."
+    ],
+    [
+      "sb",
+      "SpriteDecodeBufferCleanup",
+      "Clears the transient palette, dimensions and pixel buffers used by the sprite decoder."
+    ],
+    [
+      "sg",
+      "GouraudTriangleDrawing",
+      "Provides interpolated triangle drawing for the software renderer and holds its related scene resources."
+    ],
+    [
+      "sh",
+      "DungeonTraversalAndSoundSupport",
+      "Supplies a dungeon edge distance helper and loads sound effect sets used during a raid."
+    ],
+    [
+      "sl",
+      "MembershipStartupResources",
+      "Loads the fonts and shared membership assets needed at startup."
+    ],
+    [
+      "t",
+      "RaidMusicPlayback",
+      "Provides the raid music transition wrapper that applies a track’s configured volume."
+    ],
+    [
+      "ta",
+      "GameRequestBuffers",
+      "Holds the shared game request buffer and provides writers for queued service requests and replies."
+    ],
+    [
+      "to",
+      "ClientOverlayActionSupport",
+      "Holds action definitions for the client overlay and provides pointer hit testing for widgets."
+    ],
+    [
+      "ua",
+      "DisplayNameValidationSupport",
+      "Validates display name structure and allowed characters."
+    ],
+    [
+      "ub",
+      "DecodedSpritePixelBuffers",
+      "Holds the decoded per-frame pixel index arrays used by the sprite builders."
+    ],
+    [
+      "uf",
+      "MeshPriorityBucketSupport",
+      "Clears mesh priority bucket counters before projected faces are added to them."
+    ],
+    [
+      "uj",
+      "BoundedRandomSupport",
+      "Implements uniform bounded random selection using bit scaling or rejection sampling."
+    ],
+    [
+      "uo",
+      "CachedResourceArchiveFactory",
+      "Creates resource archives and initializes the local sector data stores when available."
+    ],
+    [
+      "vb",
+      "AchievementSubmissionSupport",
+      "Queues achievement submissions and dispatches their outbound game service packets."
+    ],
+    [
+      "vc",
+      "RaiderStatChangeText",
+      "Holds localized messages describing reductions in raider stats and the Toughness ability."
+    ],
+    [
+      "vd",
+      "RaidTargetSelectionState",
+      "Holds the selected value restored to the raid target scroll control."
+    ],
+    [
+      "wo",
+      "LoginDialogState",
+      "Holds the active login dialog reference used for status text and submission controls."
     ]
   ],
   "methods": [
@@ -18230,6 +18390,594 @@
       "(B)Z",
       "isClientMessageDialogOpen",
       "Source-purpose review: Returns the display flag for the client message dialog."
+    ],
+    [
+      "a",
+      "a",
+      "(IILse;ZZIIIII[Lcn;[Lcn;)V",
+      "configureStartupInterface",
+      "Source-purpose review: Passes the startup menu graphics, fonts and geometry into its theme initializer when enabled."
+    ],
+    [
+      "ab",
+      "a",
+      "(I)V",
+      "drawTutorialOverlay",
+      "Source-purpose review: Draws the tutorial backdrop, page contents, and animated highlight around the current target."
+    ],
+    [
+      "ac",
+      "a",
+      "(Ljava/lang/String;I)V",
+      "requestNamedRaidTarget",
+      "Source-purpose review: Writes the named raid target request after checking that the current player profile and connection can use it."
+    ],
+    [
+      "ad",
+      "a",
+      "(IIIIIIILqh;)V",
+      "drawLitStartupMeshFaces",
+      "Source-purpose review: Draws mesh faces in rendering order using the startup logo material colors and lighting."
+    ],
+    [
+      "af",
+      "a",
+      "(B)V",
+      "clearScreenWipeTransition",
+      "Source-purpose review: Releases the screen wipe and clears any temporary raid or achievement state flagged for the transition."
+    ],
+    [
+      "aj",
+      "a",
+      "(Lwj;[SBI)[S",
+      "readPackedShortArray",
+      "Source-purpose review: Reads a bit-packed array length and component width and reconstructs the short values."
+    ],
+    [
+      "am",
+      "b",
+      "(I)V",
+      "checkMenuInitializationGuard",
+      "Source-purpose review: Evaluates the original menu initialization guard."
+    ],
+    [
+      "ao",
+      "a",
+      "(I)Ljava/lang/String;",
+      "getRequestedPolicyPage",
+      "Source-purpose review: Returns the pending policy page path used by the applet navigation handler."
+    ],
+    [
+      "ao",
+      "a",
+      "(B)Z",
+      "shouldDrawStartupScreen",
+      "Source-purpose review: Checks client and archive startup state before choosing whether to draw the startup screen."
+    ],
+    [
+      "b",
+      "a",
+      "(I)J",
+      "getElapsedClientMillis",
+      "Source-purpose review: Returns the number of milliseconds elapsed since the recorded start timestamp."
+    ],
+    [
+      "b",
+      "a",
+      "(Lhl;ZBIZ)V",
+      "writeLoginHandshakePacket",
+      "Source-purpose review: Writes the existing login handshake data, including its seed and credential payload."
+    ],
+    [
+      "bb",
+      "a",
+      "(IZII)[Lcn;",
+      "createOnePixelBorderFrame",
+      "Source-purpose review: Builds the sprite pieces for a solid frame with one-pixel borders."
+    ],
+    [
+      "bd",
+      "a",
+      "(IB)V",
+      "requestAchievementState",
+      "Source-purpose review: Writes the message for an achievement state query."
+    ],
+    [
+      "bg",
+      "a",
+      "(IILdi;I)V",
+      "drawRenownRankingsRow",
+      "Source-purpose review: Paints the rankings row background and draws a player’s record into the row."
+    ],
+    [
+      "bg",
+      "a",
+      "(ZIIIILjava/lang/String;)V",
+      "handleRaidTargetSelectionReply",
+      "Source-purpose review: Opens the relevant raid setup dialog or displays the lookup result based on the received status."
+    ],
+    [
+      "bg",
+      "a",
+      "(ZIZZZ)Lnh;",
+      "openGameResourceArchive",
+      "Source-purpose review: Opens a game resource archive using the requested index and caching options."
+    ],
+    [
+      "bh",
+      "b",
+      "(IIZ)I",
+      "getMenuOptionLeft",
+      "Source-purpose review: Returns the left edge of an option with the menu page’s special-case layout applied."
+    ],
+    [
+      "bh",
+      "a",
+      "(II)Ljava/lang/String;",
+      "getIndexedMenuChoiceText",
+      "Source-purpose review: Gets the display text for a menu choice index."
+    ],
+    [
+      "bh",
+      "a",
+      "(ZLjava/lang/String;IIZLjava/lang/String;)I",
+      "pollGameLoginHandshake",
+      "Source-purpose review: Advances the login connection and processes the current handshake stage."
+    ],
+    [
+      "bj",
+      "a",
+      "(II)Ljava/lang/String;",
+      "formatMembershipSlideNumber",
+      "Source-purpose review: Formats the current membership slideshow position as the one-based slide number and total."
+    ],
+    [
+      "bj",
+      "i",
+      "(I)V",
+      "restartOfflineLoginPanel",
+      "Source-purpose review: Reopens the login panel from offline mode and resets the client’s startup state."
+    ],
+    [
+      "bk",
+      "a",
+      "(I)I",
+      "pollArchiveNetworkConnection",
+      "Source-purpose review: Polls the archive socket handshake and updates the state used for retries."
+    ],
+    [
+      "bl",
+      "b",
+      "(B)V",
+      "finishLoginProgressDialog",
+      "Source-purpose review: Clears the login pending flag and closes or updates the progress dialog for the current login mode."
+    ],
+    [
+      "bp",
+      "a",
+      "(ILcn;IB)V",
+      "drawClippedDarkeningMask",
+      "Source-purpose review: Clips a sprite mask then uses it to darken pixels in the raster."
+    ],
+    [
+      "bp",
+      "a",
+      "(Lcn;BLjava/lang/String;)V",
+      "setMembershipFrameAndTitle",
+      "Source-purpose review: Stores the membership panel frame sprite and its title text."
+    ],
+    [
+      "c",
+      "a",
+      "(IIIB)V",
+      "drawHorizontalFrameTrim",
+      "Source-purpose review: Draws the repeating horizontal frame trim without decorative end caps."
+    ],
+    [
+      "cb",
+      "a",
+      "(Ljava/math/BigInteger;I[BLec;ILjava/math/BigInteger;I)V",
+      "writeHybridEncryptedPayload",
+      "Source-purpose review: Writes the existing encrypted account payload and its wrapped session key."
+    ],
+    [
+      "cc",
+      "a",
+      "(IIB)I",
+      "positiveModulo",
+      "Source-purpose review: Reduces a signed integer to its nonnegative remainder for a positive modulus."
+    ],
+    [
+      "cf",
+      "a",
+      "(ZIII)V",
+      "drawMembershipButton",
+      "Source-purpose review: Draws the membership button with its animated highlight when highlighted."
+    ],
+    [
+      "ci",
+      "a",
+      "(Ljava/lang/String;I)Lva;",
+      "findSoundSampleByName",
+      "Source-purpose review: Loads a named sound sample from the first audio archive that contains it."
+    ],
+    [
+      "ci",
+      "a",
+      "(B)V",
+      "drawGameOverlayChoices",
+      "Source-purpose review: Paints active menu overlay choices and includes the countdown when configured."
+    ],
+    [
+      "cp",
+      "f",
+      "(I)V",
+      "processLoadingDialogInput",
+      "Source-purpose review: Passes input to the currently active startup dialog and can queue the next login dialog state."
+    ],
+    [
+      "da",
+      "a",
+      "(Lwm;BLjava/util/Random;)[Lai;",
+      "generateLocalDungeonRooms",
+      "Source-purpose review: Builds the rooms of a local dungeon and assigns room types using its generated connectivity."
+    ],
+    [
+      "dc",
+      "a",
+      "(I)Ljava/lang/String;",
+      "getCurrentDisplayNameOrEmpty",
+      "Source-purpose review: Returns the active user’s display name or an empty string while it is unavailable."
+    ],
+    [
+      "dd",
+      "a",
+      "(BILcn;)Lcn;",
+      "createSpriteOutlineMask",
+      "Source-purpose review: Builds an expanded sprite mask around the original image, preserving its adjusted drawing offset."
+    ],
+    [
+      "df",
+      "a",
+      "(B)I",
+      "getMinutesSinceGameEpoch",
+      "Source-purpose review: Converts the client’s monotonic-corrected clock to whole minutes using the game’s configured epoch offset."
+    ],
+    [
+      "dl",
+      "a",
+      "(II)I",
+      "recordArchiveConnectionFailure",
+      "Source-purpose review: Records the archive socket failure and switches the next connection to the alternate port."
+    ],
+    [
+      "dm",
+      "c",
+      "(I)Z",
+      "canAttemptAutomaticReconnect",
+      "Source-purpose review: Checks local mode and game connection conditions before allowing automatic reconnection."
+    ],
+    [
+      "dn",
+      "b",
+      "(Z)V",
+      "showLoginAndResetClientStage",
+      "Source-purpose review: Opens the login screen and resets the current startup stage."
+    ],
+    [
+      "ec",
+      "g",
+      "(I)Lq;",
+      "buildFirstDecodedIndexedSprite",
+      "Source-purpose review: Constructs an indexed sprite using the first decoded pixel buffer and its palette."
+    ],
+    [
+      "ef",
+      "a",
+      "(I)Z",
+      "isEstablishedConnectionStage",
+      "Source-purpose review: Checks whether this connection state belongs to the group that can use the existing game socket."
+    ],
+    [
+      "ef",
+      "b",
+      "(I)Z",
+      "canSendGamePackets",
+      "Source-purpose review: Checks that the socket is initialized and the current connection stage allows game packets."
+    ],
+    [
+      "eg",
+      "a",
+      "(IIIIILcn;IIILse;I)V",
+      "configureMembershipChoiceFrames",
+      "Source-purpose review: Configures the membership menu’s choice frames, geometry, and fonts."
+    ],
+    [
+      "eg",
+      "a",
+      "(Lbo;ILbo;)Z",
+      "sortsAfterSocialContact",
+      "Source-purpose review: Compares contacts by presence and insertion order for the social list."
+    ],
+    [
+      "eh",
+      "b",
+      "(I)Z",
+      "hasUsableGameConnection",
+      "Source-purpose review: Checks that the configured connection reports it is usable."
+    ],
+    [
+      "ek",
+      "a",
+      "(BI)[Lcn;",
+      "createCenterOnlyFrame",
+      "Source-purpose review: Creates a nine-sprite frame specification with a single solid center tile."
+    ],
+    [
+      "em",
+      "e",
+      "(I)Ljava/lang/String;",
+      "getActiveAccountPassword",
+      "Source-purpose review: Reads the password field for the current registration or login flow."
+    ],
+    [
+      "ep",
+      "a",
+      "(BI)V",
+      "resendPendingAchievementRequests",
+      "Source-purpose review: Replays queued achievement submissions and lookup requests after reconnecting."
+    ],
+    [
+      "f",
+      "a",
+      "(B)Z",
+      "shouldIncludeAccountEmailForValidation",
+      "Source-purpose review: Indicates that the email validation request still needs to include the entered email address."
+    ],
+    [
+      "f",
+      "a",
+      "(III)I",
+      "findMembershipButtonAt",
+      "Source-purpose review: Tests pointer coordinates against the membership option buttons and returns which option was hit."
+    ],
+    [
+      "fa",
+      "a",
+      "(BII)I",
+      "interpolateTutorialPanelPosition",
+      "Source-purpose review: Interpolates between the start and end values using the tutorial transition’s eased timing."
+    ],
+    [
+      "fa",
+      "a",
+      "(IBIIILcn;)Lcn;",
+      "captureRasterRegion",
+      "Source-purpose review: Copies a clipped rectangle from the active raster into a reusable sprite when it fits."
+    ],
+    [
+      "fg",
+      "a",
+      "(IIIIIIIIIIIIBIII)V",
+      "drawHalfBlendedGouraudTriangle",
+      "Source-purpose review: Sorts triangle vertices and forwards their interpolated colors to the half-blended software rasterizer."
+    ],
+    [
+      "fk",
+      "a",
+      "(BLwh;)V",
+      "transitionMenuMusic",
+      "Source-purpose review: Starts or clears the supplied menu track with its configured volume."
+    ],
+    [
+      "fl",
+      "a",
+      "(BI)V",
+      "resendPendingHighscoreRequests",
+      "Source-purpose review: Resends queued highscore submissions and lookups."
+    ],
+    [
+      "fm",
+      "a",
+      "(B)Z",
+      "hasActiveStartupDialog",
+      "Source-purpose review: Checks whether the startup dialog manager has an active dialog."
+    ],
+    [
+      "fn",
+      "a",
+      "(I)Lcn;",
+      "createLeftArrowSprite",
+      "Source-purpose review: Draws the arrowhead and horizontal shaft of the left-hand tutorial navigation arrow."
+    ],
+    [
+      "fp",
+      "a",
+      "(B)I",
+      "pollStartupArchiveNetwork",
+      "Source-purpose review: Polls the archive manager and advances the archive socket connection when needed."
+    ],
+    [
+      "gh",
+      "a",
+      "(II)V",
+      "setClientOverlayMode",
+      "Source-purpose review: Changes the overlay mode without assigning a source widget."
+    ],
+    [
+      "ha",
+      "d",
+      "(I)V",
+      "resetTutorialPanel",
+      "Source-purpose review: Resets the tutorial display location, transition and navigation buttons."
+    ],
+    [
+      "ha",
+      "b",
+      "(B)Z",
+      "pollKeyboardEvent",
+      "Source-purpose review: Reads the next key code and character from the keyboard event queue."
+    ],
+    [
+      "ha",
+      "a",
+      "(B)D",
+      "nextDungeonRandomDouble",
+      "Source-purpose review: Samples a uniform random value from the dungeon simulation generator."
+    ],
+    [
+      "he",
+      "a",
+      "(IIIIIII[Lcn;II[Lcn;Lse;Lse;IZ)V",
+      "configureAndOpenStartupOverlay",
+      "Source-purpose review: Configures the startup theme and opens the appropriate startup interface overlay."
+    ],
+    [
+      "hf",
+      "i",
+      "(B)V",
+      "clearKeyboardInputHandler",
+      "Source-purpose review: Drops the global keyboard handler while synchronized on its event monitor."
+    ],
+    [
+      "hg",
+      "a",
+      "(III)V",
+      "allocateRankingsRowBuffers",
+      "Source-purpose review: Allocates or grows arrays for the expected ranking row count."
+    ],
+    [
+      "hh",
+      "a",
+      "(II)I",
+      "signedBitLength",
+      "Source-purpose review: Returns the number of bits the signed integer occupies under the packed integer format."
+    ],
+    [
+      "hi",
+      "b",
+      "(I)V",
+      "refreshMasteryOrbWidgets",
+      "Source-purpose review: Refreshes the mastery orb widgets in the active dungeon overview."
+    ],
+    [
+      "hl",
+      "a",
+      "(Z)V",
+      "showLoginProgressNotice",
+      "Source-purpose review: Shows the current login progress text in the shared notification dialog."
+    ],
+    [
+      "ie",
+      "a",
+      "(I)V",
+      "pushRasterState",
+      "Source-purpose review: Captures the active raster and clipping bounds and pushes the saved state onto the raster stack."
+    ],
+    [
+      "ig",
+      "a",
+      "(IZ)V",
+      "applyAccountEmailValidationResult",
+      "Source-purpose review: Passes the received validation result to the pending account email validator."
+    ],
+    [
+      "ig",
+      "b",
+      "(I)I",
+      "getAchievementListScrollOffset",
+      "Source-purpose review: Computes the relationship between the achievement list scroll control and its current content offset."
+    ],
+    [
+      "ih",
+      "f",
+      "(I)V",
+      "updateHoveredStableSlot",
+      "Source-purpose review: Resolves the stable slot under the pointer and updates the hovered raider selection."
+    ],
+    [
+      "ih",
+      "a",
+      "(B)V",
+      "readLocalDisplayNamePacket",
+      "Source-purpose review: Reads the local player display name and its normalized form from the pending packet."
+    ],
+    [
+      "ih",
+      "a",
+      "(BI)V",
+      "selectStableSlot",
+      "Source-purpose review: Selects the stable slot and updates the recruitment button and eligibility display for that slot."
+    ],
+    [
+      "ii",
+      "a",
+      "(IBIIIIZ)V",
+      "sortRankingsRowRange",
+      "Source-purpose review: Sorts the supplied rankings row interval using the configured ordering."
+    ],
+    [
+      "ik",
+      "a",
+      "(Ljava/lang/String;II)V",
+      "setLoadingPhase",
+      "Source-purpose review: Updates the progress phase used while loading client assets."
+    ],
+    [
+      "j",
+      "f",
+      "(B)V",
+      "registerDefaultRaiderTypes",
+      "Source-purpose review: Registers the built-in raider definitions and their statistics."
+    ],
+    [
+      "jb",
+      "k",
+      "(B)V",
+      "closeLoginAndProgressDialogs",
+      "Source-purpose review: Closes the active login and progress dialogs when present."
+    ],
+    [
+      "jb",
+      "a",
+      "(BI)Lcn;",
+      "getDungeonPieceSprite",
+      "Source-purpose review: Selects the matching dungeon piece artwork for the supplied type number."
+    ],
+    [
+      "jc",
+      "a",
+      "(IIIIII)V",
+      "drawVerticalFrameTrim",
+      "Source-purpose review: Tiles the vertical decorative trim and draws the requested end caps."
+    ],
+    [
+      "jd",
+      "b",
+      "(Z)V",
+      "decreaseMusicVolumeStep",
+      "Source-purpose review: Lowers music volume to the previous control increment, reaching zero at the last step."
+    ],
+    [
+      "je",
+      "a",
+      "(BIILcn;II)V",
+      "tileSpriteInClippedRectangle",
+      "Source-purpose review: Clips to the supplied rectangle and tiles the sprite across it."
+    ],
+    [
+      "ji",
+      "a",
+      "(IZI)I",
+      "nextDungeonRandomIntInRange",
+      "Source-purpose review: Returns a random integer in the inclusive range using the dungeon simulation generator."
+    ],
+    [
+      "jk",
+      "j",
+      "(B)V",
+      "initializeDungeonRoomAnimations",
+      "Source-purpose review: Creates the animation controller for each room in the current dungeon."
     ]
   ],
   "fields": [
