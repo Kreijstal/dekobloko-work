@@ -2314,6 +2314,41 @@
       "mw",
       "TileFlameBorderAnimation",
       "Draws the changing flame height along the borders of the animated tile."
+    ],
+    [
+      "jg",
+      "InputValidationResult",
+      "Represents the identity-based validation outcomes used by text entry checks and their status indicators."
+    ],
+    [
+      "qo",
+      "ChatPasswordWarningState",
+      "Holds the input warning shown when a message appears to disclose the player password."
+    ],
+    [
+      "sa",
+      "LobbyRosterPacketHandler",
+      "Decodes updates to the lobby player and game roster."
+    ],
+    [
+      "sb",
+      "StartupStatusTranslations",
+      "Holds the translated text for the current archive loading state."
+    ],
+    [
+      "sn",
+      "LoginRetryGate",
+      "Holds the login widgets and checks the current state before allowing the retry flow."
+    ],
+    [
+      "sp",
+      "LoginPanelAndFoodTableLoader",
+      "Opens the login form and builds the cached numeric food table from the archive bytes."
+    ],
+    [
+      "vj",
+      "ReportRulesAndMenuArtworkState",
+      "Stores the Report rules explanation and shared interface sprite resources."
     ]
   ],
   "methods": [
@@ -19730,8 +19765,8 @@
       "di",
       "a",
       "(Ljava/lang/String;I)Lnea;",
-      "findChatContact",
-      "Source-purpose review: Finds the contact record by normalized name and checks that the hashed entry matches."
+      "findIgnoredPlayerByName",
+      "Source-purpose review: Looks up the normalized name in the ignore list index. The membership check in bna calls this before the add-to-ignore request rejects a duplicate."
     ],
     [
       "dj",
@@ -21300,6 +21335,258 @@
       "(I[Ljava/lang/String;IIILjava/applet/Applet;)V",
       "initializeMembershipOffer",
       "Source-purpose review: Reads the membership limits and currency provided in the applet parameters."
+    ],
+    [
+      "af",
+      "a",
+      "(II)I",
+      "getChatFilterForChannel",
+      "Source-purpose review: Returns the stored visibility filter for the requested chat channel."
+    ],
+    [
+      "bq",
+      "a",
+      "(Ljava/lang/String;ILjava/lang/String;)Z",
+      "isAllowedPasswordText",
+      "Source-purpose review: Checks the permitted characters and rejects prohibited patterns before password submission."
+    ],
+    [
+      "bu",
+      "a",
+      "(ILkv;)V",
+      "pushSpriteRasterTarget",
+      "Source-purpose review: Saves the current raster bounds and activates the supplied sprite as the target."
+    ],
+    [
+      "di",
+      "c",
+      "(I)V",
+      "dismissActiveChatContextMenu",
+      "Source-purpose review: Clears the context menu and switches off its currently linked control."
+    ],
+    [
+      "eaa",
+      "f",
+      "(I)V",
+      "initializeChatChannelColors",
+      "Source-purpose review: Registers the preset text colors used by the lobby message channels."
+    ],
+    [
+      "em",
+      "a",
+      "(II)V",
+      "unpackChatFilterSettings",
+      "Source-purpose review: Unpacks the three two-bit filter values and applies the supported maximum."
+    ],
+    [
+      "em",
+      "d",
+      "(B)Z",
+      "hasPendingChatInputPrompt",
+      "Source-purpose review: Returns whether the client has a pending prompt attached to the chat input."
+    ],
+    [
+      "fq",
+      "a",
+      "(ILjava/lang/CharSequence;)Ljava/lang/String;",
+      "normalizePlayerName",
+      "Source-purpose review: Trims separators, checks the length and converts accepted characters into their normalized forms."
+    ],
+    [
+      "gl",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "isPlayerOnFriendList",
+      "Source-purpose review: Returns whether the normalized name resolves to a friend-list entry."
+    ],
+    [
+      "hda",
+      "a",
+      "(BZ)V",
+      "updateTransientLobbyWidgets",
+      "Source-purpose review: Propagates the current input state into menus and pending lobby panels."
+    ],
+    [
+      "hda",
+      "d",
+      "(I)V",
+      "initializeStripeBandBoundaries",
+      "Source-purpose review: Computes the alternating start and end positions for each stripe."
+    ],
+    [
+      "jm",
+      "a",
+      "(ZZ)V",
+      "refreshLobbyAndBattleOverlays",
+      "Source-purpose review: Updates both the active lobby overlay and the current battle overlay."
+    ],
+    [
+      "jm",
+      "a",
+      "(BI)Ljava/lang/String;",
+      "formatSixStepProgress",
+      "Source-purpose review: Formats the one-based progress text for the six-step interface."
+    ],
+    [
+      "kg",
+      "a",
+      "(Lvr;I)V",
+      "loadClientLogoModel",
+      "Source-purpose review: Reads the logo mesh and its associated data from the resource archive."
+    ],
+    [
+      "qca",
+      "e",
+      "(I)Lsna;",
+      "getLobbyContentWidget",
+      "Source-purpose review: Returns the container for the current lobby content."
+    ],
+    [
+      "qq",
+      "a",
+      "(ZLjava/lang/String;Ljava/lang/String;IIIII)V",
+      "registerFoodDefinition",
+      "Source-purpose review: Creates and stores a food definition at the supplied catalog index."
+    ],
+    [
+      "rd",
+      "a",
+      "(ZLlu;)[I",
+      "readFoodInventoryCounts",
+      "Source-purpose review: Decodes the packed food quantities into the 50-slot inventory count array."
+    ],
+    [
+      "rd",
+      "c",
+      "(B)V",
+      "readFriendListUpdate",
+      "Source-purpose review: Applies additions, removals and state updates received for the friend list."
+    ],
+    [
+      "sa",
+      "d",
+      "(I)V",
+      "readLobbyRosterPacket",
+      "Source-purpose review: Dispatches roster updates to the player and game records in the lobby data structures."
+    ],
+    [
+      "sn",
+      "c",
+      "(I)Z",
+      "isLoginRetryDeferred",
+      "Source-purpose review: Checks the progress state, retry request and connection flags that delay the retry flow."
+    ],
+    [
+      "sp",
+      "b",
+      "(I)V",
+      "openStandardLoginPanel",
+      "Source-purpose review: Dismisses the current status panel and opens the login form with the saved name."
+    ],
+    [
+      "sp",
+      "a",
+      "([BI)V",
+      "decodeFoodCatalogTable",
+      "Source-purpose review: Parses the food catalog data and fills its indexed numeric fields."
+    ],
+    [
+      "wb",
+      "a",
+      "(Llu;I)Lpp;",
+      "decodeStartFloodEffect",
+      "Source-purpose review: Constructs the effect used by FloodSpecial to activate flooding and reset its turn counter. This effect has an empty payload."
+    ],
+    [
+      "wb",
+      "a",
+      "(BLjava/lang/String;)Z",
+      "matchesLocalPlayerName",
+      "Source-purpose review: Compares the normalized name with the active local player’s name."
+    ],
+    [
+      "wj",
+      "a",
+      "(I[I)[Lkv;",
+      "selectFoodAppearanceSprites",
+      "Source-purpose review: Selects each appearance sprite from its corresponding palette-indexed sprite bank."
+    ],
+    [
+      "wr",
+      "a",
+      "([Ljava/lang/String;B)V",
+      "setAccountNameSuggestions",
+      "Source-purpose review: Supplies the candidate names to the currently attached account or retry panel."
+    ],
+    [
+      "qq",
+      "a",
+      "(Lsna;Lsna;Lcw;Lsna;Lpo;Lsna;Lsna;Lsna;Lsna;ILsna;Z)V",
+      "configureLobbyChatAppearance",
+      "Source-purpose review: Stores the chat styles and initializes the shared color table."
+    ],
+    [
+      "hba",
+      "a",
+      "(ILlu;)Lpp;",
+      "decodeMoveCreatureToTileEffect",
+      "Source-purpose review: Reads a packed creature selector and the two destination coordinates before constructing the movement effect."
+    ],
+    [
+      "hba",
+      "c",
+      "(I)V",
+      "initializeMoveTypeNameIndex",
+      "Source-purpose review: Indexes the lowercased move type names such as attack, jump, charge and buff."
+    ],
+    [
+      "qfa",
+      "a",
+      "(ILjava/lang/CharSequence;)Ljava/lang/String;",
+      "normalizeRegistrationPassword",
+      "Source-purpose review: Normalizes the password field of the registration request to lower-case ASCII letters, digits and underscores with a twenty-character limit."
+    ],
+    [
+      "rv",
+      "a",
+      "(ZLpp;)V",
+      "appendBattleEffect",
+      "Source-purpose review: Appends a creature effect to the effects held by the current effect batch."
+    ],
+    [
+      "un",
+      "a",
+      "(III)I",
+      "getDirectionCodeForOffset",
+      "Source-purpose review: Classifies an offset by the larger absolute component and uses the signs to resolve ties."
+    ],
+    [
+      "un",
+      "a",
+      "(ZIII)Z",
+      "shouldRankStatisticsRowFirst",
+      "Source-purpose review: Compares the two statistics rows by the selected metric and uses the other metric and combined totals to break ties."
+    ],
+    [
+      "vf",
+      "a",
+      "(Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;I)V",
+      "appendLobbyChatEntry",
+      "Source-purpose review: Constructs a lobby chat entry from its message data and submits it to the common chat queue."
+    ],
+    [
+      "eha",
+      "c",
+      "(I)V",
+      "handleCommonPacketFour",
+      "Source-purpose review: Handles common packet 4 by applying a leaderboard result or acknowledging the matching queued request."
+    ],
+    [
+      "qfa",
+      "h",
+      "(I)V",
+      "handleCommonPacketFive",
+      "Source-purpose review: Handles the queued common packet 5 replies, validating the data checksum or matching the acknowledgment to its request ID."
     ]
   ],
   "fields": [
