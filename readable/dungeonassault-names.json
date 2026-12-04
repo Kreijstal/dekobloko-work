@@ -1549,6 +1549,151 @@
       "rc",
       "HostedAppletResources",
       "Holds the loader applet and supplies resource drawing and image loading methods used by the hosted client."
+    ],
+    [
+      "ah",
+      "StartupRenderingSupport",
+      "Draws the animated startup logo and loads bitmap fonts used to render the interface."
+    ],
+    [
+      "aj",
+      "MeshCoordinateDecoding",
+      "Decodes bit-packed coordinate arrays for the startup model and holds shared viewport coordinate state."
+    ],
+    [
+      "bc",
+      "ClientFrameRateCounter",
+      "Holds the displayed client frame rate calculated from the frame interval."
+    ],
+    [
+      "cg",
+      "AchievementTitleArtwork",
+      "Holds the textured Achievements title prepared with the other main menu artwork."
+    ],
+    [
+      "dl",
+      "KeyboardQueueState",
+      "Holds the consumer cursor used by the keyboard input ring buffer."
+    ],
+    [
+      "ea",
+      "DefaultWidgetThemeAccess",
+      "Creates and returns the shared default widget theme."
+    ],
+    [
+      "f",
+      "DungeonBuilderInterfaceSupport",
+      "Holds the shared Dungeon Builder title and helpers for related interface state."
+    ],
+    [
+      "fj",
+      "AchievementScreenEffects",
+      "Holds the flame effect used to highlight achievement icons and references for related client assets."
+    ],
+    [
+      "fp",
+      "MainMenuTitleArtwork",
+      "Holds the textured Dungeon Assault title shown on the main menu and other shared game sprites."
+    ],
+    [
+      "g",
+      "RaidPresentationResources",
+      "Supplies the isometric sprite transform, raid music and artwork used by the raid and menu screens."
+    ],
+    [
+      "gl",
+      "DungeonViewSettings",
+      "Holds the view mode flag used to choose dungeon rendering and layout."
+    ],
+    [
+      "hc",
+      "IncomingGamePacketState",
+      "Holds the opcode of the last decoded game packet along with other game client globals."
+    ],
+    [
+      "jd",
+      "QueuedGameServiceRequest",
+      "Holds the request fields for queued game service packets awaiting their response."
+    ],
+    [
+      "jg",
+      "FixedPointCosineLookup",
+      "Looks up fixed-point cosine values by folding an angle into the appropriate sine-table quadrant."
+    ],
+    [
+      "jj",
+      "DungeonConstructionBudget",
+      "Holds the proposed dungeon edit cost used by the builder’s purchase controls."
+    ],
+    [
+      "jl",
+      "ArchiveChecksumSupport",
+      "Holds a reusable CRC32 instance for archive integrity checks and other archive helpers."
+    ],
+    [
+      "jm",
+      "ClientSocialListSupport",
+      "Manages shared social-list resources and provides the chat message insertion path."
+    ],
+    [
+      "ka",
+      "KeyboardEventState",
+      "Holds the latest direct key code read by the keyboard listeners."
+    ],
+    [
+      "ke",
+      "SocialListConnectionState",
+      "Holds the client’s social-list connection status and current search setting."
+    ],
+    [
+      "ko",
+      "ProgressRequestSupport",
+      "Supplies the progress service operation that resends pending updates and lookups."
+    ],
+    [
+      "kp",
+      "ClientShutdownSupport",
+      "Holds decoded chat packet metadata and provides client shutdown handling."
+    ],
+    [
+      "mn",
+      "ClientScreenTransitionState",
+      "Holds the game screen transition target used during pending navigation and network replies."
+    ],
+    [
+      "n",
+      "OverlayActionState",
+      "Holds the list of enabled overlay choice IDs and shared resources used to render their labels."
+    ],
+    [
+      "nb",
+      "ChatMessageBuffer",
+      "Holds the bounded array of received chat messages."
+    ],
+    [
+      "nj",
+      "AchievementDisplayState",
+      "Holds the list of achievement icons created and positioned by the achievement screen."
+    ],
+    [
+      "no",
+      "ClientTooltipState",
+      "Holds the elapsed ticks counter for the tooltip shown by menu and widget renderers."
+    ],
+    [
+      "pe",
+      "QueuedAchievementQuery",
+      "Represents the pending achievement query removed when its service response is received."
+    ],
+    [
+      "pm",
+      "RaidRankingsRequest",
+      "Holds the request selector and result count for a queued raid rankings lookup."
+    ],
+    [
+      "ue",
+      "QueuedBinaryServiceSubmission",
+      "Holds a queued service submission’s binary payload and response correlation key."
     ]
   ],
   "methods": [
@@ -17861,6 +18006,230 @@
       "([Lcn;I)[Lcn;",
       "projectIsometricSpriteFrames",
       "Source-purpose review: Applies the isometric sprite transform to the supplied frames."
+    ],
+    [
+      "f",
+      "a",
+      "(IB)V",
+      "resendQueuedGameServiceRequests",
+      "Source-purpose review: Resends each pending request using its original service message fields."
+    ],
+    [
+      "lg",
+      "a",
+      "(I)V",
+      "consumeGameServiceReply",
+      "Source-purpose review: Reads the response fields and removes the oldest queued request."
+    ],
+    [
+      "o",
+      "a",
+      "(IILjd;)V",
+      "writeGameServiceRequestPacket",
+      "Source-purpose review: Writes the service opcode and two request fields into the outbound game buffer."
+    ],
+    [
+      "ro",
+      "a",
+      "(Lpm;II)V",
+      "writeRaidRankingsLookupPacket",
+      "Source-purpose review: Writes the raid rankings service opcode, lookup selector, and requested number of rows."
+    ],
+    [
+      "bf",
+      "b",
+      "(I)V",
+      "handleRaidRankingsLookupReply",
+      "Source-purpose review: Matches an incoming raid rankings reply to the pending request and decodes the result rows."
+    ],
+    [
+      "tc",
+      "a",
+      "(IB)V",
+      "resendRaidRankingsLookups",
+      "Source-purpose review: Resends the outstanding raid rankings lookups held in the service queue."
+    ],
+    [
+      "co",
+      "e",
+      "(B)Ljava/lang/String;",
+      "getAccountEmailInput",
+      "Source-purpose review: Returns the email address from the active account flow or the current email validation request."
+    ],
+    [
+      "en",
+      "a",
+      "(B)V",
+      "resetArchiveConnectionCounters",
+      "Source-purpose review: Resets the failure and reconnect counters used by archive loading."
+    ],
+    [
+      "gj",
+      "a",
+      "(II)I",
+      "lookupFixedPointArctangent",
+      "Source-purpose review: Returns the arctangent table value with sign and reciprocal scaling applied as needed."
+    ],
+    [
+      "gj",
+      "a",
+      "(II[Ljava/lang/String;Ljava/lang/String;)V",
+      "handleAccountCreationResponse",
+      "Source-purpose review: Processes the registration status and updates the form message or suggested account names."
+    ],
+    [
+      "gj",
+      "a",
+      "(ILh;)I",
+      "getRaiderRecruitmentCost",
+      "Source-purpose review: Returns the recruitment cost derived from the raider type’s configured value."
+    ],
+    [
+      "gj",
+      "a",
+      "([IIIBIIIIIII)V",
+      "registerRaiderType",
+      "Source-purpose review: Constructs a raider type from its configuration values and installs it at the matching index."
+    ],
+    [
+      "he",
+      "e",
+      "(I)V",
+      "initializeMenuChoiceLabels",
+      "Source-purpose review: Initializes the menu choice label array using the currently loaded localized strings."
+    ],
+    [
+      "he",
+      "e",
+      "(B)V",
+      "loadMembershipInterfaceAssets",
+      "Source-purpose review: Reads the membership pane artwork once the required graphic and text archives are available."
+    ],
+    [
+      "he",
+      "a",
+      "([IIZIIIIIIIIIII[I)V",
+      "drawAdditivelyTintedSpriteMask",
+      "Source-purpose review: Uses the mask intensity to scale the tint and add it to the destination RGB channels."
+    ],
+    [
+      "hj",
+      "g",
+      "(I)V",
+      "initializeReflectionRequestQueue",
+      "Source-purpose review: Creates the queue of incoming reflection check requests."
+    ],
+    [
+      "hj",
+      "a",
+      "(IIIII)Lcn;",
+      "createRadialGlowSprite",
+      "Source-purpose review: Builds a colored sprite whose opacity falls off with distance from its center."
+    ],
+    [
+      "hm",
+      "a",
+      "(Lsa;I)V",
+      "updateHoveredWidgetTooltip",
+      "Source-purpose review: Updates and positions the tooltip for the hovered widget when its delay has elapsed."
+    ],
+    [
+      "l",
+      "b",
+      "(Z)V",
+      "copyCachedRandomSeed",
+      "Source-purpose review: Copies the cached random seed bytes into the pending packet buffer at the current write offset."
+    ],
+    [
+      "l",
+      "a",
+      "(ZIIIIIIII[[IIZI)V",
+      "registerDungeonRoomType",
+      "Source-purpose review: Constructs a dungeon room type and registers it under its numeric identifier."
+    ],
+    [
+      "l",
+      "a",
+      "(Z)Z",
+      "hasStartupLogoAnimationFinished",
+      "Source-purpose review: Reports whether the logo animation has advanced past its last frame."
+    ],
+    [
+      "oc",
+      "a",
+      "(IBIIII)V",
+      "recordRankingsRow",
+      "Source-purpose review: Stores a player ranking row and its aggregate score values in the rankings arrays."
+    ],
+    [
+      "p",
+      "a",
+      "([Lcn;I)[Lcn;",
+      "scaleDungeonArtworkFrames",
+      "Source-purpose review: Scales each available dungeon sprite and translates its offsets to match the expanded view."
+    ],
+    [
+      "p",
+      "d",
+      "(I)V",
+      "updateHoveredDungeonRoom",
+      "Source-purpose review: Finds the room under the pointer and resolves the displayed room from preview edits and the saved dungeon."
+    ],
+    [
+      "qc",
+      "b",
+      "(ZI)V",
+      "drawAchievementScreenFrame",
+      "Source-purpose review: Paints the achievement panel frames and the textured title."
+    ],
+    [
+      "qc",
+      "a",
+      "(II[I)I",
+      "getMinimumAdjacentRoomDistance",
+      "Source-purpose review: Finds the endpoints of a dungeon edge and returns the smaller of their distances."
+    ],
+    [
+      "qc",
+      "c",
+      "(ZI)V",
+      "drawAchievementList",
+      "Source-purpose review: Renders the scrollable achievement icons and their availability styling."
+    ],
+    [
+      "qc",
+      "b",
+      "(B)V",
+      "drawGuestSaveResultsNotice",
+      "Source-purpose review: Draws the text prompting guest players to log in before saving their results."
+    ],
+    [
+      "ro",
+      "a",
+      "(BIIIZ)V",
+      "drawGoldIngotStack",
+      "Source-purpose review: Draws gold ingots arranged in a stack, including its initial offsets and repeated sprites."
+    ],
+    [
+      "sb",
+      "a",
+      "(I)V",
+      "clearDecodedSpriteBuffers",
+      "Source-purpose review: Releases decoded sprite metadata, palette and pixel arrays after sprites have been built."
+    ],
+    [
+      "ta",
+      "b",
+      "(I)V",
+      "sendReadyReflectionCheckReplies",
+      "Source-purpose review: Writes packets for ready reflection checks and finalizes each reply’s encoded length."
+    ],
+    [
+      "ue",
+      "b",
+      "(B)Z",
+      "isClientMessageDialogOpen",
+      "Source-purpose review: Returns the display flag for the client message dialog."
     ]
   ],
   "fields": [
