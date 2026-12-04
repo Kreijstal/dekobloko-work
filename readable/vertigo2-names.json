@@ -919,6 +919,66 @@
       "cd",
       "ResignationAndConnectionState",
       "Holds the resignation message and checks whether the shared connection context is ready."
+    ],
+    [
+      "ve",
+      "QuickChatParameterType",
+      "Identifies a Quick Chat dynamic parameter and the number of definition values it takes."
+    ],
+    [
+      "jq",
+      "TextureDrawingPrimitive",
+      "Base of the texture drawing primitives, retaining fill and outline color state and their scaled drawing contracts."
+    ],
+    [
+      "pl",
+      "EllipseTexturePrimitive",
+      "Scales the ellipse center and radii before dispatching the filled or bordered ellipse rasterization."
+    ],
+    [
+      "qr",
+      "RectangleTexturePrimitive",
+      "Scales the four rectangle sides and draws the requested fill and outline."
+    ],
+    [
+      "nh",
+      "LineTexturePrimitive",
+      "Scales the two endpoints and renders a line in the selected color."
+    ],
+    [
+      "gd",
+      "BezierTexturePrimitive",
+      "Scales the four control points and dispatches cubic Bezier stroke rendering."
+    ],
+    [
+      "qo",
+      "ShapeDrawingTextureFilter",
+      "Decodes a list of vector shapes and renders them into its grayscale or colored texture output."
+    ],
+    [
+      "tb",
+      "ArchiveTextureSource",
+      "Loads texture definitions and returns their pixels and metadata using a bounded cache."
+    ],
+    [
+      "nr",
+      "CachedMaterialTextureSource",
+      "Extends the texture source with a material cache and material pixel production."
+    ],
+    [
+      "ui",
+      "TextureMaterialProperties",
+      "Stores texture material properties indexed by the archive texture source."
+    ],
+    [
+      "c",
+      "AccountNameLoginRequest",
+      "Serializes a numeric username identity together with its password and selects the corresponding login type."
+    ],
+    [
+      "nd",
+      "AlternateAccountNameLoginRequest",
+      "Uses the shared account-name credential packet and selects the alternate login type."
     ]
   ],
   "methods": [
@@ -12385,8 +12445,8 @@
       "ll",
       "a",
       "(BI)V",
-      "initializeLobbyPlayerSlots",
-      "Source-purpose review: Allocates the lobby player slots and clears the active slot count."
+      "initializeChatHistory",
+      "Source-purpose review: Allocates the shared chat history buffer and resets the stored message count."
     ],
     [
       "nj",
@@ -12497,15 +12557,15 @@
       "k",
       "a",
       "(I)[Lve;",
-      "getRegisteredGameModes",
-      "Source-purpose review: Returns the descriptors used for looking up supported game modes."
+      "getQuickChatParameterTypes",
+      "Source-purpose review: Returns the supported dynamic parameter types used to decode Quick Chat phrase definitions."
     ],
     [
       "li",
       "a",
       "(II)Lve;",
-      "findGameModeById",
-      "Source-purpose review: Finds the registered descriptor with the requested identifier."
+      "findQuickChatParameterType",
+      "Source-purpose review: Finds the Quick Chat parameter definition for the identifier encoded in the phrase."
     ],
     [
       "lq",
@@ -12856,6 +12916,230 @@
       "(ILjava/lang/CharSequence;B)I",
       "parseIntegerInRadix",
       "Source-purpose review: Parses the supplied text using the requested integer radix."
+    ],
+    [
+      "jq",
+      "a",
+      "(III)V",
+      "drawScaledOutline",
+      "Source-purpose review: Declares the scaled drawing path used when the shape has an outline color only."
+    ],
+    [
+      "gd",
+      "a",
+      "(III)V",
+      "drawScaledOutline",
+      "Source-purpose review: Scales four Bezier control points and draws the outline."
+    ],
+    [
+      "nh",
+      "a",
+      "(III)V",
+      "drawScaledOutline",
+      "Source-purpose review: Scales both line endpoints and draws the line."
+    ],
+    [
+      "pl",
+      "a",
+      "(III)V",
+      "drawScaledOutline",
+      "Source-purpose review: Handles the outline-only dispatch using the original no-drawing guard path."
+    ],
+    [
+      "qr",
+      "a",
+      "(III)V",
+      "drawScaledOutline",
+      "Source-purpose review: Draws the scaled rectangle outline with the configured border thickness."
+    ],
+    [
+      "jq",
+      "a",
+      "(IBI)V",
+      "drawScaledFill",
+      "Source-purpose review: Declares the scaled drawing path used for a fill without an outline."
+    ],
+    [
+      "gd",
+      "a",
+      "(IBI)V",
+      "drawScaledFill",
+      "Source-purpose review: Handles fill-only dispatch for a stroke-only curve and retains the original guard."
+    ],
+    [
+      "nh",
+      "a",
+      "(IBI)V",
+      "drawScaledFill",
+      "Source-purpose review: Handles fill-only dispatch for a stroke-only line and retains the original guard."
+    ],
+    [
+      "pl",
+      "a",
+      "(IBI)V",
+      "drawScaledFill",
+      "Source-purpose review: Draws the filled ellipse at the scaled center and radii."
+    ],
+    [
+      "qr",
+      "a",
+      "(IBI)V",
+      "drawScaledFill",
+      "Source-purpose review: Draws the scaled rectangle fill using the stored fill color."
+    ],
+    [
+      "jq",
+      "b",
+      "(IBI)V",
+      "drawScaledFillAndOutline",
+      "Source-purpose review: Declares the scaled drawing path used when both fill and outline colors are present."
+    ],
+    [
+      "gd",
+      "b",
+      "(IBI)V",
+      "drawScaledFillAndOutline",
+      "Source-purpose review: Handles fill and outline dispatch for a stroke-only curve and retains the original guard."
+    ],
+    [
+      "nh",
+      "b",
+      "(IBI)V",
+      "drawScaledFillAndOutline",
+      "Source-purpose review: Handles fill and outline dispatch for a stroke-only line and retains the original guard."
+    ],
+    [
+      "pl",
+      "b",
+      "(IBI)V",
+      "drawScaledFillAndOutline",
+      "Source-purpose review: Draws the ellipse fill and outline with the supplied dimensions and configured border width."
+    ],
+    [
+      "qr",
+      "b",
+      "(IBI)V",
+      "drawScaledFillAndOutline",
+      "Source-purpose review: Draws the rectangle fill and outline with the supplied dimensions and configured border width."
+    ],
+    [
+      "qo",
+      "a",
+      "(I[[I)V",
+      "renderTexturePrimitives",
+      "Source-purpose review: Binds the output raster and draws the vector primitives using their fill and outline settings."
+    ],
+    [
+      "ka",
+      "e",
+      "(II)Lui;",
+      "getTextureMaterialProperties",
+      "Source-purpose review: Declares access to the metadata for the supplied texture identifier."
+    ],
+    [
+      "tb",
+      "e",
+      "(II)Lui;",
+      "getTextureMaterialProperties",
+      "Source-purpose review: Returns the material metadata for the supplied texture identifier."
+    ],
+    [
+      "ka",
+      "f",
+      "(II)Z",
+      "isTextureReady",
+      "Source-purpose review: Declares the check for available texture source data."
+    ],
+    [
+      "tb",
+      "f",
+      "(II)Z",
+      "isTextureReady",
+      "Source-purpose review: Checks that the texture definition exists and all resources needed to render it are available."
+    ],
+    [
+      "ka",
+      "a",
+      "(IFIZII)[I",
+      "renderTexturePixels",
+      "Source-purpose review: Declares generation of the requested texture pixel buffer."
+    ],
+    [
+      "tb",
+      "a",
+      "(IFIZII)[I",
+      "renderTexturePixels",
+      "Source-purpose review: Resolves the texture definition and renders its pixels with the requested dimensions and brightness."
+    ],
+    [
+      "tb",
+      "g",
+      "(II)Lhe;",
+      "getTextureDefinition",
+      "Source-purpose review: Returns the cached definition or decodes and caches it from its archive bytes."
+    ],
+    [
+      "nr",
+      "g",
+      "(II)Lhe;",
+      "getTextureDefinition",
+      "Source-purpose review: Returns the texture definition from its cached material wrapper."
+    ],
+    [
+      "nr",
+      "a",
+      "(IB)Lta;",
+      "getCachedMaterial",
+      "Source-purpose review: Loads and caches the material associated with a texture identifier."
+    ],
+    [
+      "v",
+      "a",
+      "(Led;I)V",
+      "writeCredentials",
+      "Source-purpose review: Declares serialization of the login credential payload."
+    ],
+    [
+      "c",
+      "a",
+      "(Led;I)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the encoded account name and password to the credential packet."
+    ],
+    [
+      "wi",
+      "a",
+      "(Led;I)V",
+      "writeCredentials",
+      "Source-purpose review: Writes the email address and password to the credential packet."
+    ],
+    [
+      "v",
+      "a",
+      "(B)Ltq;",
+      "getLoginRequestType",
+      "Source-purpose review: Declares access to the packet type of the chosen login credential variant."
+    ],
+    [
+      "c",
+      "a",
+      "(B)Ltq;",
+      "getLoginRequestType",
+      "Source-purpose review: Returns the standard account-name login packet type."
+    ],
+    [
+      "nd",
+      "a",
+      "(B)Ltq;",
+      "getLoginRequestType",
+      "Source-purpose review: Returns the alternate account-name login packet type."
+    ],
+    [
+      "wi",
+      "a",
+      "(B)Ltq;",
+      "getLoginRequestType",
+      "Source-purpose review: Returns the email login packet type."
     ]
   ],
   "fields": [
