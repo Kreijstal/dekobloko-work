@@ -1499,6 +1499,96 @@
       "mm",
       "HighscoreAndChatSupport",
       "Builds outgoing highscore requests and chooses colors for chat messages."
+    ],
+    [
+      "bc",
+      "NineSliceRenderer",
+      "Draws the corners, side tiles and center of a resizable sprite frame."
+    ],
+    [
+      "lc",
+      "SpriteSheetDecoder",
+      "Decodes an indexed sprite sheet into sprite rectangles, palette indices and optional alpha planes."
+    ],
+    [
+      "la",
+      "FixedCapacityNodeCache",
+      "Keeps keyed dual-link nodes and evicts the oldest entry when its capacity is exhausted."
+    ],
+    [
+      "nn",
+      "RasterStateSnapshot",
+      "Records a raster target, its dimensions and clip bounds for later restoration."
+    ],
+    [
+      "mc",
+      "ClientWidgetTheme",
+      "Builds the default control styles and draws their tooltip and frame treatments."
+    ],
+    [
+      "jp",
+      "SoftwareMesh",
+      "Stores mesh vertices and faces and supports scaling and translating vertex coordinates."
+    ],
+    [
+      "tn",
+      "ChatMessage",
+      "Represents a chat message with sender, channel, text and optional Quick Chat data."
+    ],
+    [
+      "gk",
+      "SpriteArchiveAndClientClock",
+      "Provides named sprite loading and the client clock that compensates for backwards system time changes."
+    ],
+    [
+      "ml",
+      "TextFieldStyle",
+      "Draws the text field highlight and delegates the contents to the base widget painter."
+    ],
+    [
+      "mf",
+      "SpriteLookupAndChatRateLimit",
+      "Loads the requested sprite by archive ID and keeps the local chat sending interval."
+    ],
+    [
+      "cb",
+      "AbuseReportDialog",
+      "Builds the report dialog, including the target player and the selectable report reasons."
+    ],
+    [
+      "tj",
+      "ConnectionPhase",
+      "Provides the identity markers used to track client connection and login phases."
+    ],
+    [
+      "uh",
+      "LobbyRoom",
+      "Represents the live lobby room, its configuration and child controls."
+    ],
+    [
+      "j",
+      "IncomingGamePacketReader",
+      "Polls the active connection and queues packets whose simulated delivery time is still in the future."
+    ],
+    [
+      "qn",
+      "EmailLocalPartValidation",
+      "Validates the length, characters and quoting of the local part of an email address."
+    ],
+    [
+      "sk",
+      "AccountCreationSupport",
+      "Builds account creation inputs and polls the account service for the result."
+    ],
+    [
+      "fm",
+      "ChatPanelSetup",
+      "Initializes the lobby chat composer, message list and header widgets."
+    ],
+    [
+      "ha",
+      "LoadingProgressBar",
+      "Stores progress and renders the filled and empty parts of a rounded loading bar."
     ]
   ],
   "methods": [
@@ -17083,6 +17173,580 @@
       "(I)[I",
       "allocateEightValueBuffer",
       "Source-purpose review: Returns a new eight-element work buffer when called with the expected size."
+    ],
+    [
+      "bc",
+      "a",
+      "(IIB[Ler;II)V",
+      "drawNineSliceFrame",
+      "Source-purpose review: Draws a nine-slice frame from the supplied sprites and destination rectangle."
+    ],
+    [
+      "lc",
+      "a",
+      "(I[B)V",
+      "decodeIndexedSpriteSheet",
+      "Source-purpose review: Reads the sprite metadata, palette, pixel indices and optional alpha from the sprite sheet."
+    ],
+    [
+      "la",
+      "a",
+      "(JZ)Lgp;",
+      "findAndTouchNode",
+      "Source-purpose review: Looks up the keyed cached node and moves it to the most recently used end."
+    ],
+    [
+      "la",
+      "a",
+      "(ILgp;J)V",
+      "cacheNode",
+      "Source-purpose review: Stores the new node and removes the oldest cached node if required to free capacity."
+    ],
+    [
+      "la",
+      "a",
+      "(B)V",
+      "clearDecodedSpriteScratch",
+      "Source-purpose review: Releases the temporary shared palette, dimensions and decoded pixel storage."
+    ],
+    [
+      "la",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;I)V",
+      "configureLoginEndpointFromText",
+      "Source-purpose review: Passes the supplied endpoint strings to the login configuration."
+    ],
+    [
+      "nn",
+      "a",
+      "(IIII[IIII)V",
+      "captureRasterState",
+      "Source-purpose review: Stores the raster target, dimensions, and clipping values for restoration."
+    ],
+    [
+      "nn",
+      "a",
+      "(IIIIII)V",
+      "layoutChatPanelWidgets",
+      "Source-purpose review: Positions the main chat panel, its header, and the adjoining controls."
+    ],
+    [
+      "mc",
+      "a",
+      "(Ljava/lang/String;IBI)V",
+      "drawWrappedTooltip",
+      "Source-purpose review: Wraps tooltip text to fit the available viewport and draws its background and lines."
+    ],
+    [
+      "mc",
+      "a",
+      "(ILjava/lang/String;IB)V",
+      "drawSingleLineTooltip",
+      "Source-purpose review: Measures the single line and draws its tooltip panel and text."
+    ],
+    [
+      "mc",
+      "a",
+      "(Lcc;I)V",
+      "initializeDefaultWidgetTheme",
+      "Source-purpose review: Creates the fonts, frames and styles for the client controls."
+    ],
+    [
+      "mc",
+      "a",
+      "(IBIIIII)V",
+      "fillTranslucentRectangle",
+      "Source-purpose review: Fills the supplied raster rectangle with a color and alpha value."
+    ],
+    [
+      "mc",
+      "a",
+      "(IIIIII)V",
+      "drawSolidLine",
+      "Source-purpose review: Draws the requested solid line in the active raster."
+    ],
+    [
+      "mc",
+      "a",
+      "(B)Lu;",
+      "createFirstDecodedIndexedSprite",
+      "Source-purpose review: Builds an indexed sprite from the first decoded frame with its palette."
+    ],
+    [
+      "mc",
+      "a",
+      "(Ljava/lang/String;III)V",
+      "drawTooltip",
+      "Source-purpose review: Chooses the single-line or wrapped tooltip renderer using the configured theme preference."
+    ],
+    [
+      "jp",
+      "b",
+      "(Z)V",
+      "invalidateVertexBounds",
+      "Source-purpose review: Flags the cached vertex bounds as stale."
+    ],
+    [
+      "jp",
+      "a",
+      "(IBIII)V",
+      "scaleVertices",
+      "Source-purpose review: Scales each vertex by the supplied per-axis numerators and shared denominator."
+    ],
+    [
+      "jp",
+      "a",
+      "(IIII)V",
+      "translateVertices",
+      "Source-purpose review: Adds the supplied offsets to each vertex and marks its bounds stale."
+    ],
+    [
+      "jp",
+      "a",
+      "(ZC)C",
+      "toTitleCasePreservingSpecialLetters",
+      "Source-purpose review: Uses title casing while preserving the micro sign and the lowercase f with hook."
+    ],
+    [
+      "gk",
+      "a",
+      "(Lr;Ljava/lang/String;Ljava/lang/String;Z)[Ler;",
+      "loadRgbSpriteFramesByName",
+      "Source-purpose review: Looks up the group and file names and decodes all RGB sprite frames."
+    ],
+    [
+      "mf",
+      "a",
+      "(Lr;IBI)Ler;",
+      "loadFirstRgbOrArgbSpriteById",
+      "Source-purpose review: Decodes the sprite sheet at the requested archive coordinates and constructs its first sprite."
+    ],
+    [
+      "mf",
+      "b",
+      "(I)Z",
+      "tryAcquireChatSendSlot",
+      "Source-purpose review: Checks and updates the rate limit window for outgoing chat."
+    ],
+    [
+      "ml",
+      "a",
+      "(BIZIIZ)[Ler;",
+      "createGradientPanelSprites",
+      "Source-purpose review: Renders a gradient and produces the tiles used by a panel frame."
+    ],
+    [
+      "vl",
+      "a",
+      "(IIIIII)[Ler;",
+      "createGradientNineSliceFrame",
+      "Source-purpose review: Builds the edges and center of a nine-slice frame with the configured gradient colors."
+    ],
+    [
+      "vl",
+      "a",
+      "(ILjava/lang/String;Lr;Ljava/lang/String;)Lu;",
+      "loadIndexedSpriteByName",
+      "Source-purpose review: Resolves named archive coordinates and loads the first indexed sprite."
+    ],
+    [
+      "wh",
+      "a",
+      "(Lr;III)Lu;",
+      "loadFirstIndexedSpriteById",
+      "Source-purpose review: Loads a sprite sheet and returns the first frame with its indexed palette."
+    ],
+    [
+      "td",
+      "a",
+      "(I)Ler;",
+      "createFirstDecodedRgbOrArgbSprite",
+      "Source-purpose review: Expands pixel indices for the first frame and uses the alpha plane when available."
+    ],
+    [
+      "ej",
+      "a",
+      "(B)Ler;",
+      "createFirstDecodedRgbSprite",
+      "Source-purpose review: Expands the palette indices and builds the first frame as an RGB sprite."
+    ],
+    [
+      "tn",
+      "a",
+      "(Ljava/lang/String;Lr;ILjava/lang/String;)Ler;",
+      "loadFirstRgbSpriteByName",
+      "Source-purpose review: Resolves the named archive group and file and loads their first RGB sprite."
+    ],
+    [
+      "tn",
+      "a",
+      "(B)I",
+      "getChatRetentionPriority",
+      "Source-purpose review: Assigns the message an eviction priority based on its source and visible channel attributes."
+    ],
+    [
+      "fi",
+      "a",
+      "(ILr;Lr;IB)Lco;",
+      "loadCoverageBitmapFontById",
+      "Source-purpose review: Combines decoded coverage sprites and font metrics fetched from the supplied archives."
+    ],
+    [
+      "w",
+      "a",
+      "(Lr;Lr;Ljava/lang/String;Ljava/lang/String;I)Lco;",
+      "loadCoverageBitmapFontByName",
+      "Source-purpose review: Looks up the named font archives and builds the coverage bitmap font."
+    ],
+    [
+      "be",
+      "a",
+      "(I[Ler;IIIIII[Ler;I[Ler;ILcc;II)V",
+      "configureThemeFromFontMetrics",
+      "Source-purpose review: Uses the font ascent and descent when configuring the shared interface styles."
+    ],
+    [
+      "vo",
+      "a",
+      "(ZIIIZZ)Lr;",
+      "createCachedResourceArchive",
+      "Source-purpose review: Opens the resource archive using the shared disk cache when it is available."
+    ],
+    [
+      "uc",
+      "a",
+      "(B)V",
+      "initializeLogoSpecularLookup",
+      "Source-purpose review: Builds the exponent-based specular shading lookup used when rendering the startup logo."
+    ],
+    [
+      "ng",
+      "a",
+      "(BLmi;)[Luq;",
+      "decodePackedMeshMaterials",
+      "Source-purpose review: Reads bit-packed mesh materials, including their color and optional properties."
+    ],
+    [
+      "hh",
+      "a",
+      "(IIZ)[I",
+      "buildFixedPointRotationMatrix",
+      "Source-purpose review: Computes the fixed-point rotation matrix from the two input angles."
+    ],
+    [
+      "kj",
+      "a",
+      "(III[Ler;I)V",
+      "drawHorizontalThreeSlice",
+      "Source-purpose review: Draws the left and right caps and tiles their center sprite within the clipped span."
+    ],
+    [
+      "f",
+      "a",
+      "(JIILjj;IIIIZIZLjava/lang/String;II)V",
+      "configureClientNetwork",
+      "Source-purpose review: Initializes client packet buffers and captures the supplied network and session settings."
+    ],
+    [
+      "tj",
+      "a",
+      "(B)Z",
+      "isLoginOrSessionPhase",
+      "Source-purpose review: Checks for the connection phases that permit the login or active session path."
+    ],
+    [
+      "tj",
+      "a",
+      "([IIIIBII)V",
+      "defineStandardMenuLayout",
+      "Source-purpose review: Stores option codes and fixed layout coordinates for a standard menu page."
+    ],
+    [
+      "tk",
+      "c",
+      "(B)Z",
+      "isClientStartupReady",
+      "Source-purpose review: Checks the required game and streaming initialization stages."
+    ],
+    [
+      "kg",
+      "h",
+      "(I)Z",
+      "isAccountCreationPromptActive",
+      "Source-purpose review: Reads the flag that controls the account creation prompt."
+    ],
+    [
+      "dp",
+      "a",
+      "(Ljava/lang/CharSequence;ZZ)Ljava/lang/String;",
+      "getDisplayNameFormatError",
+      "Source-purpose review: Validates the display name length, normalized form and accepted characters."
+    ],
+    [
+      "ce",
+      "a",
+      "(BZLjava/lang/CharSequence;)Ljava/lang/String;",
+      "getDisplayNameCharacterError",
+      "Source-purpose review: Validates display name form and checks that every character is permitted."
+    ],
+    [
+      "gm",
+      "a",
+      "(BLjava/lang/CharSequence;)Ljava/lang/String;",
+      "getAccountNameValidationError",
+      "Source-purpose review: Applies the shared character validation to the account name input."
+    ],
+    [
+      "jm",
+      "a",
+      "(Ljava/lang/CharSequence;IZ)Z",
+      "isValidAccountName",
+      "Source-purpose review: Checks account name length, normalized edges and allowed characters."
+    ],
+    [
+      "vj",
+      "a",
+      "(Ljava/lang/CharSequence;B)Ljava/lang/String;",
+      "canonicalizeDisplayName",
+      "Source-purpose review: Converts a display name to base 37 and formats the canonical equivalent."
+    ],
+    [
+      "rr",
+      "a",
+      "(ILjava/lang/CharSequence;)Ljava/lang/String;",
+      "normalizeAsciiAccountName",
+      "Source-purpose review: Lowercases ASCII letters and applies the legacy account name character and length rules."
+    ],
+    [
+      "ol",
+      "a",
+      "(Ljava/lang/String;I)Lwp;",
+      "validateEmailAddress",
+      "Source-purpose review: Separates the local and domain portions of an email address and validates each."
+    ],
+    [
+      "ug",
+      "a",
+      "(Ljava/lang/String;B)Lwp;",
+      "validateEmailDomain",
+      "Source-purpose review: Checks domain length, label count and label syntax."
+    ],
+    [
+      "ig",
+      "a",
+      "(Ljava/lang/String;Z)Lbk;",
+      "getOrRefreshAccountValidation",
+      "Source-purpose review: Returns the account text validation and starts a new request when completed text has changed."
+    ],
+    [
+      "sk",
+      "a",
+      "(Ljava/lang/String;IIILjava/lang/String;Ljava/lang/String;Z)I",
+      "pollAccountCreationWithTextInputs",
+      "Source-purpose review: Converts the account fields to credential inputs and advances the account creation request."
+    ],
+    [
+      "dl",
+      "a",
+      "(I[Ljava/lang/String;Ljava/lang/String;I)V",
+      "setAccountCreationResponse",
+      "Source-purpose review: Records the account creation response and supplies the appropriate result text."
+    ],
+    [
+      "ln",
+      "c",
+      "(I)Z",
+      "isAccountTextValidationPending",
+      "Source-purpose review: Checks the completion flag of the current text validation request."
+    ],
+    [
+      "ie",
+      "q",
+      "(I)Lqj;",
+      "createCurrentLoginIdentifier",
+      "Source-purpose review: Wraps the current login identifier and its pending validation flag as a credential input."
+    ],
+    [
+      "iq",
+      "b",
+      "(Ljava/lang/String;I)Z",
+      "hasIgnoredPlayerWithName",
+      "Source-purpose review: Checks whether the supplied name resolves to a player on the ignore list."
+    ],
+    [
+      "c",
+      "a",
+      "(Ljava/lang/String;B)Z",
+      "hasFriendWithName",
+      "Source-purpose review: Checks whether the supplied name resolves to a friend list entry."
+    ],
+    [
+      "vo",
+      "a",
+      "(Ljava/lang/String;I)Ltp;",
+      "findFriendByName",
+      "Source-purpose review: Looks up the friend list entry for the normalized player name."
+    ],
+    [
+      "rm",
+      "a",
+      "(BJLjava/lang/String;)Z",
+      "isOnlineFriendOrRoomPlayer",
+      "Source-purpose review: Checks whether the name belongs to an online friend or the identifier belongs to the current room."
+    ],
+    [
+      "md",
+      "a",
+      "(ILtp;Ltp;)Z",
+      "sortsAfterSocialListPlayer",
+      "Source-purpose review: Compares social list position with adjustments for the current lobby and offline entries."
+    ],
+    [
+      "uh",
+      "a",
+      "(ZLuh;)Z",
+      "sortsBeforeLobbyRoom",
+      "Source-purpose review: Compares room flags and sort fields to determine the order in the lobby room list."
+    ],
+    [
+      "uh",
+      "a",
+      "(ZLer;)V",
+      "alignSpriteCanvasToFourPixels",
+      "Source-purpose review: Pads the sprite to four-pixel-aligned dimensions while maintaining its stored offsets."
+    ],
+    [
+      "j",
+      "a",
+      "(I[I)Z",
+      "pollIncomingGamePacket",
+      "Source-purpose review: Reads the next packet and releases any delayed inbound packet when its delivery time arrives."
+    ],
+    [
+      "so",
+      "a",
+      "(Lcr;IIILcr;[BLcr;III)V",
+      "initializeLobbyCollections",
+      "Source-purpose review: Resets the shared lobby views and creates the storage sized from the supplied capabilities."
+    ],
+    [
+      "fm",
+      "a",
+      "(Lcr;Lcr;Lcr;Lie;ILcc;Lcr;ZLcr;Lcr;Lcr;Lcr;)V",
+      "initializeChatWidgets",
+      "Source-purpose review: Creates the chat body, scroll pane, header and per-channel widgets."
+    ],
+    [
+      "ha",
+      "a",
+      "(I[[Ler;I[[Ljava/lang/String;[[Ler;[Ljava/lang/String;[Ljava/lang/String;I[[Ljava/lang/String;I[I[Ljava/lang/String;[B[BLr;)V",
+      "initializeLobbyGamePanels",
+      "Source-purpose review: Loads shared lobby icons and initializes the room tabs, player list and action controls."
+    ],
+    [
+      "cb",
+      "a",
+      "(ILcr;Ljava/lang/String;IILcr;)I",
+      "appendReportTextRow",
+      "Source-purpose review: Appends a text row to the report panel and returns the next vertical position."
+    ],
+    [
+      "lk",
+      "a",
+      "(IJLjava/lang/String;I[I)Z",
+      "canOpenQuickChatOptions",
+      "Source-purpose review: Requires shortcut entries and checks the recipient for private Quick Chat."
+    ],
+    [
+      "hh",
+      "a",
+      "(ILaa;)V",
+      "showQuickChatMenu",
+      "Source-purpose review: Adds the supplied Quick Chat menu to the active chat overlay."
+    ],
+    [
+      "ug",
+      "a",
+      "(IIIJLjava/lang/String;)V",
+      "recordPendingQuickChatSelection",
+      "Source-purpose review: Stores the chosen phrase, channel and recipient for the shared Quick Chat action."
+    ],
+    [
+      "pe",
+      "a",
+      "(Lud;I)V",
+      "initializeQuickChatHelpShortcut",
+      "Source-purpose review: Installs the help action and its question mark shortcut in the current category."
+    ],
+    [
+      "fb",
+      "h",
+      "(I)V",
+      "resetChatTextInput",
+      "Source-purpose review: Truncates the active chat text input and resets the channel state."
+    ],
+    [
+      "gf",
+      "a",
+      "(Z)Z",
+      "pollKeyEvent",
+      "Source-purpose review: Reads the next queued keyboard code and character and advances the ring buffer."
+    ],
+    [
+      "dp",
+      "b",
+      "(B)V",
+      "snapshotKeyboardInput",
+      "Source-purpose review: Applies queued keyboard transitions to the per-frame pressed key state."
+    ],
+    [
+      "mr",
+      "b",
+      "(Z)V",
+      "snapshotMouseInput",
+      "Source-purpose review: Copies pointer coordinates and click state from the desktop listener for the current frame."
+    ],
+    [
+      "rh",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "hasUniformCharacters",
+      "Source-purpose review: Checks whether every character in the supplied text equals its first character."
+    ],
+    [
+      "rh",
+      "a",
+      "(BIC)Ljava/lang/String;",
+      "repeatCharacter",
+      "Source-purpose review: Returns a string containing the supplied character repeated the requested number of times."
+    ],
+    [
+      "mr",
+      "a",
+      "(Ljava/lang/String;BLjava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "replaceAllOccurrences",
+      "Source-purpose review: Substitutes every occurrence of the search text and advances past each replacement."
+    ],
+    [
+      "dc",
+      "a",
+      "(ILjava/lang/String;B[Ljava/lang/String;Lcc;)I",
+      "wrapBalancedText",
+      "Source-purpose review: Measures the text and adds wrapped lines using a target width that balances the result."
+    ],
+    [
+      "gb",
+      "a",
+      "(BCLjava/lang/CharSequence;)I",
+      "countCharacterOccurrences",
+      "Source-purpose review: Counts occurrences of the supplied character in the text."
+    ],
+    [
+      "mj",
+      "a",
+      "(ILjava/util/Random;I)I",
+      "nextBoundedRandomInt",
+      "Source-purpose review: Returns a random integer within the bound, using rejection sampling for non-power-of-two bounds."
     ]
   ],
   "fields": [
