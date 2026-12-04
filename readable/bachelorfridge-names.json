@@ -1514,6 +1514,81 @@
       "uaa",
       "TileDamageParticleCloud",
       "Animates a particle cloud before completing the deferred damage effect against a board tile."
+    ],
+    [
+      "iea",
+      "FoodBasketItemList",
+      "Holds the shared list used to recycle item widgets in the food basket."
+    ],
+    [
+      "kr",
+      "FoodBasketIconWidget",
+      "Displays a food item sprite in a 39-pixel basket cell and retains the associated entry."
+    ],
+    [
+      "lla",
+      "FoodBasketInterface",
+      "Builds the food list and basket scroll panes and configures their shared widget styles."
+    ],
+    [
+      "ls",
+      "FoodCategoryAndSoundBarAssets",
+      "Holds the food category names, panel shadow frames and empty sound bar sprite."
+    ],
+    [
+      "mba",
+      "CartoonExplosionSprites",
+      "Holds the cartoon explosion sprite sequence used by the tile explosion animation."
+    ],
+    [
+      "mq",
+      "SmallFoodCategoryIcons",
+      "Holds the small category icon frames loaded from the basic archive."
+    ],
+    [
+      "nca",
+      "BoardTileShadowSprites",
+      "Holds the shadow textures used by the board tile renderer."
+    ],
+    [
+      "nda",
+      "LobbyGameLogoState",
+      "Holds the lobby game logo and configures the themed menu resources around it."
+    ],
+    [
+      "bs",
+      "DelayedGamePacket",
+      "Queues a received game packet with its due time, packet opcode and payload bytes."
+    ],
+    [
+      "ds",
+      "ArchiveSocketHandshakeState",
+      "Holds the phase of the archive service connection handshake and an associated shared UI font reference."
+    ],
+    [
+      "lda",
+      "InterfaceFrameSprites",
+      "Stores the sprites used to draw a nine-slice interface frame."
+    ],
+    [
+      "oc",
+      "LoginBrowserState",
+      "Keeps the shared login caption and font and writes the browser cookies used by the login flow."
+    ],
+    [
+      "ow",
+      "SetBoardTileTimers",
+      "Carries a list of tile coordinates and assigns the tile timer value at each destination."
+    ],
+    [
+      "qma",
+      "CachedResourceArchiveFactory",
+      "Builds resource archives backed by their local cache file and the shared archive data file where available."
+    ],
+    [
+      "vda",
+      "GameConnectionBootstrap",
+      "Allocates the game packet buffers and initializes the endpoint, timing and related startup options."
     ]
   ],
   "methods": [
@@ -17455,6 +17530,286 @@
       "(I)V",
       "emitDamageParticle",
       "Source-purpose review: Creates one randomly placed particle and sets its initial lateral movement and fall rate."
+    ],
+    [
+      "daa",
+      "c",
+      "(II)Lvr;",
+      "createStartupResourceArchive",
+      "Source-purpose review: Creates an archive for the supplied archive index using the startup cache settings."
+    ],
+    [
+      "lla",
+      "a",
+      "(ZBI)V",
+      "initializeFoodBasketInterface",
+      "Source-purpose review: Constructs scrollbars, the food list and the basket widgets using the selected interface mode."
+    ],
+    [
+      "ana",
+      "a",
+      "(ILjava/lang/String;)V",
+      "discardCountryListResponse",
+      "Source-purpose review: Receives the country-list service response without processing its text."
+    ],
+    [
+      "bs",
+      "a",
+      "(Lkv;B)Lkv;",
+      "copySpriteWithTransparentMask",
+      "Source-purpose review: Draws a masked copy of a sprite onto a newly allocated raster and restores the original raster destination."
+    ],
+    [
+      "cv",
+      "a",
+      "(ILjava/lang/String;Ljava/lang/Throwable;)V",
+      "reportClientError",
+      "Source-purpose review: Logs a client error and submits its encoded exception summary to the applet’s client error endpoint."
+    ],
+    [
+      "cv",
+      "d",
+      "(I)V",
+      "refreshLobbyInterface",
+      "Source-purpose review: Updates the active client interface and dispatches input to the lobby, or closes the fullscreen view and opens a dialog when the lobby is unavailable."
+    ],
+    [
+      "db",
+      "b",
+      "(I)V",
+      "restoreRasterState",
+      "Source-purpose review: Pops the previous raster target and clip from the stack and returns the saved state record to the pool."
+    ],
+    [
+      "db",
+      "a",
+      "(Ljava/lang/String;Ljava/lang/String;Z)Z",
+      "containsTextOrItsReverseIgnoringUnderscores",
+      "Source-purpose review: Removes underscores from the search term and tests whether it or its reversal occurs in the other string."
+    ],
+    [
+      "dea",
+      "a",
+      "(Ljava/lang/String;FI)V",
+      "setLoadingStatus",
+      "Source-purpose review: Stores the displayed loading status message and progress value."
+    ],
+    [
+      "eha",
+      "a",
+      "(ILjava/applet/Applet;)V",
+      "updateBrowserNavigationLinks",
+      "Source-purpose review: Updates browser navigation links through the applet bridge using the rewritten applet codebase."
+    ],
+    [
+      "eha",
+      "a",
+      "(ILjava/lang/String;)Z",
+      "hasInvalidPasswordLength",
+      "Source-purpose review: Returns whether the password is absent or outside the configured size range."
+    ],
+    [
+      "eu",
+      "a",
+      "(Ljava/lang/String;BJI[I)Z",
+      "canOpenQuickChatOptions",
+      "Source-purpose review: Checks whether there are Quick Chat options available and tests recipient eligibility when required."
+    ],
+    [
+      "fba",
+      "a",
+      "(I)V",
+      "clearOverlaySprite",
+      "Source-purpose review: Clears the shared overlay sprite."
+    ],
+    [
+      "fha",
+      "a",
+      "(IILiga;ZZ)V",
+      "writeLoginPacket",
+      "Source-purpose review: Writes the login payload, including the newly chosen stream cipher seeds and the stored server challenge."
+    ],
+    [
+      "fn",
+      "a",
+      "(BILjava/math/BigInteger;Ljava/math/BigInteger;Llu;[BI)V",
+      "writeEncryptedAccountPayload",
+      "Source-purpose review: Encodes the existing account submission payload with its fresh symmetric key and RSA-wrapped key data."
+    ],
+    [
+      "ge",
+      "a",
+      "(IZ)Z",
+      "pollLoginSocketConnection",
+      "Source-purpose review: Polls the pending connection to the configured endpoint and advances login once the socket task completes."
+    ],
+    [
+      "gja",
+      "a",
+      "(Ljava/lang/String;B)V",
+      "setPendingDisplayName",
+      "Source-purpose review: Stores the chosen display name for the pending login or profile operation."
+    ],
+    [
+      "gja",
+      "b",
+      "(I)Z",
+      "isGameCanvasFocusedOrFullscreen",
+      "Source-purpose review: Reports whether the game canvas has focus or a fullscreen frame is active."
+    ],
+    [
+      "gja",
+      "a",
+      "(ZLjava/applet/Applet;Ljava/lang/String;I)V",
+      "openExternalUrl",
+      "Source-purpose review: Uses the configured desktop or applet navigation path to open a URL in a separate browser window."
+    ],
+    [
+      "gma",
+      "b",
+      "(I)V",
+      "storeLoginRandomData",
+      "Source-purpose review: Writes 24 bytes from the login response to the client’s random data cache and then advances the response cursor."
+    ],
+    [
+      "lda",
+      "a",
+      "(IIIII)V",
+      "drawFrame",
+      "Source-purpose review: Draws the nine-slice frame from this object’s sprites inside the supplied rectangle."
+    ],
+    [
+      "lda",
+      "a",
+      "(Ljava/lang/String;IB)Lrma;",
+      "createProxySocketConnector",
+      "Source-purpose review: Constructs a proxy-aware socket connector and supplies its host and port."
+    ],
+    [
+      "lda",
+      "a",
+      "(IB)I",
+      "toUnsignedByte",
+      "Source-purpose review: Returns the low eight bits as an unsigned integer."
+    ],
+    [
+      "mfa",
+      "a",
+      "(ZIIILht;I)Lkg;",
+      "createFullscreenCanvas",
+      "Source-purpose review: Obtains a fullscreen frame and wraps the new canvas with the frame state."
+    ],
+    [
+      "nl",
+      "a",
+      "(Ljava/awt/Canvas;B)V",
+      "attachCanvasInputListeners",
+      "Source-purpose review: Attaches keyboard, mouse and supported wheel listeners to the current game canvas."
+    ],
+    [
+      "nl",
+      "a",
+      "(FLjava/lang/String;ZI)V",
+      "showClientProgressOverlay",
+      "Source-purpose review: Creates the loading overlay on demand, updates its status and asks for an immediate draw."
+    ],
+    [
+      "oc",
+      "a",
+      "(Ljava/applet/Applet;Ljava/lang/String;JILjava/lang/String;)V",
+      "writeBrowserCookie",
+      "Source-purpose review: Builds the cookie value and expiration for the configured domain and passes it through the applet browser bridge."
+    ],
+    [
+      "od",
+      "a",
+      "(Ljava/lang/String;B)[B",
+      "readNamedClientTextResource",
+      "Source-purpose review: Reads a named client text blob from its resource archive."
+    ],
+    [
+      "ow",
+      "a",
+      "(Ljava/net/URL;BLjava/applet/Applet;)Ljava/net/URL;",
+      "applyAppletSessionOverrides",
+      "Source-purpose review: Rewrites a navigation URL with the current settings and session values when they differ from applet startup parameters."
+    ],
+    [
+      "pq",
+      "a",
+      "(Ljava/awt/Component;BZ)V",
+      "setCursorVisible",
+      "Source-purpose review: Chooses whether a Windows AWT component uses a visible cursor and notifies its window procedure to apply the choice."
+    ],
+    [
+      "pq",
+      "a",
+      "(III)V",
+      "setCursorScreenPosition",
+      "Source-purpose review: Moves the cursor to screen coordinates using the Windows system cursor API."
+    ],
+    [
+      "qfa",
+      "i",
+      "(I)V",
+      "queueReflectionCheckReplies",
+      "Source-purpose review: Writes completed reflection check results into the pending output packet stream."
+    ],
+    [
+      "qma",
+      "a",
+      "(ZIZIZI)Lvr;",
+      "createCachedResourceArchive",
+      "Source-purpose review: Opens or reuses the appropriate cache storage and constructs the archive using the requested settings."
+    ],
+    [
+      "te",
+      "c",
+      "(B)V",
+      "closeArchiveAndCacheServices",
+      "Source-purpose review: Closes the archive connection, resource manager and associated cache files."
+    ],
+    [
+      "ts",
+      "a",
+      "(ILht;IIII)Ljava/awt/Frame;",
+      "openFullscreenFrame",
+      "Source-purpose review: Checks for supported fullscreen mode, chooses its display parameters and obtains the fullscreen frame."
+    ],
+    [
+      "uv",
+      "a",
+      "(B[I)Z",
+      "pollIncomingGamePacket",
+      "Source-purpose review: Reads an incoming packet when the bytes are available and delivers any delayed packet that is ready to run."
+    ],
+    [
+      "vda",
+      "a",
+      "(JIIIZZIILht;IILjava/lang/String;II)V",
+      "initializeGameConnectionState",
+      "Source-purpose review: Creates the game packet buffers and stores the configured game server and startup options."
+    ],
+    [
+      "wd",
+      "a",
+      "(Ljava/math/BigInteger;BLlu;Llu;Ljava/math/BigInteger;)V",
+      "writeEncryptedAccountRequest",
+      "Source-purpose review: Passes the current account request’s bytes and key parameters to the encrypted payload writer."
+    ],
+    [
+      "wd",
+      "a",
+      "(BLjava/awt/Canvas;)V",
+      "detachCanvasInputListeners",
+      "Source-purpose review: Detaches input event handlers and resets the optional mouse wheel handler for the old canvas."
+    ],
+    [
+      "wi",
+      "a",
+      "(ZLjava/lang/String;Ljava/lang/String;B)V",
+      "startLoginAttempt",
+      "Source-purpose review: Stores the supplied account credentials and opens the client’s login flow."
     ]
   ],
   "fields": [
