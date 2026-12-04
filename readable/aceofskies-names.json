@@ -574,6 +574,171 @@
       "ck",
       "AudioBackendMarker",
       "Empty marker interface implemented by the legacy DirectSound audio backend."
+    ],
+    [
+      "an",
+      "IntrusiveDequeCursor",
+      "Holds independent traversal state for a deque while the container iterates over its widgets."
+    ],
+    [
+      "aq",
+      "OpenGlRendererShader",
+      "Retains an OpenGL shader object ID and schedules its destruction through its owning renderer."
+    ],
+    [
+      "at",
+      "RenderbufferIdScratch",
+      "Holds the scratch slot OpenGL writes when allocating a renderbuffer ID."
+    ],
+    [
+      "av",
+      "ReflectionCheckQueueAndPalette",
+      "Holds the reflection check queue and builds a companion shared color palette."
+    ],
+    [
+      "bb",
+      "ReflectionCheckRequest",
+      "Carries the queued reflection operations, arguments, member lookups and status codes."
+    ],
+    [
+      "bg",
+      "MenuTransitionAndNameHash",
+      "Keeps the shared menu transition state and computes the archive name hash from encoded characters."
+    ],
+    [
+      "bi",
+      "CachedArchiveBytes",
+      "Wraps a cached byte array in a node with independent cache links."
+    ],
+    [
+      "bn",
+      "OpenGlClientMemoryBuffer",
+      "Owns client-side native buffer storage and copies the supplied bytes into it at construction."
+    ],
+    [
+      "cb",
+      "Direct3DSwapChainTarget",
+      "Owns a swap chain and its surfaces and manages presentation and release."
+    ],
+    [
+      "ch",
+      "KeyboardEventReadIndex",
+      "Holds the current consumer index for the keyboard event ring buffer."
+    ],
+    [
+      "cs",
+      "OpenGlNormalMapGenerator",
+      "Uses a height map shader and a framebuffer to generate normal map texture slices."
+    ],
+    [
+      "eb",
+      "OpenGlTextureCache",
+      "Looks up cached OpenGL textures and creates them from texture definitions and provider pixels."
+    ],
+    [
+      "el",
+      "OpenGlSpriteTexture",
+      "Represents the texture for a sprite while tracking its image extents and normalized texture coordinates."
+    ],
+    [
+      "fd",
+      "OpenGlVolumeTextureData",
+      "Prepares the packed voxel data used by the OpenGL volume textures."
+    ],
+    [
+      "gi",
+      "HardwareRendererNativeHeap",
+      "Owns the native heap allocated by the shared hardware renderer."
+    ],
+    [
+      "gu",
+      "LoginIdentifierKind",
+      "Provides distinct identity tokens for email, username and combined account input modes."
+    ],
+    [
+      "hb",
+      "ReflectionAndCountryListState",
+      "Writes queued reflection checks and holds the asynchronous country-list request handle."
+    ],
+    [
+      "hd",
+      "TextureComponentLayout",
+      "Stores the component count of a pixel channel layout used by the renderer and texture storage."
+    ],
+    [
+      "hh",
+      "OpenGlMaterialEffect",
+      "Defines the renderer-specific activation, update and teardown contract for OpenGL material effects."
+    ],
+    [
+      "hu",
+      "CurrentAppletReference",
+      "Stores the applet selected for client and browser interaction."
+    ],
+    [
+      "im",
+      "OpenGlRendererNativeHeap",
+      "Owns the native heap allocated for the OpenGL renderer."
+    ],
+    [
+      "in",
+      "OpenGlRendererShaderProgram",
+      "Retains the linked program ID and keeps its shader objects associated with the owning OpenGL renderer."
+    ],
+    [
+      "as",
+      "OpenGlTextureCombineMode",
+      "Provides identity tokens for the texture combine modes selected by the renderer."
+    ],
+    [
+      "bk",
+      "OpenGlAnimatedTextureProgramEffect",
+      "Animates the active texture program using its local parameters and a time-dependent texture frame or volume."
+    ],
+    [
+      "ci",
+      "OpenGlFoamWaterReflectionEffect",
+      "Renders reflective water with wave intensity, a normal texture and an environment cube map."
+    ],
+    [
+      "g",
+      "OpenGlWaterFogVertexEffect",
+      "Selects an ARB vertex program for water-plane and fog calculations and binds it for rendering."
+    ],
+    [
+      "ij",
+      "OpenGlAnimatedDepthTextureEffect",
+      "Configures depth-based texture coordinates and selects animated texture frames or a volume texture."
+    ],
+    [
+      "ne",
+      "OpenGlReflectionCubeMapEffect",
+      "Configures reflection-vector texture coordinate generation for a cube map."
+    ],
+    [
+      "np",
+      "OpenGlUnlitMaterialEffect",
+      "Toggles the renderer state that suppresses fixed-function lighting for the active material."
+    ],
+    [
+      "rc",
+      "OpenGlScrollingTextureEffect",
+      "Updates texture-generation planes with animation time and configured scrolling rates."
+    ],
+    [
+      "sd",
+      "OpenGlWaterReflectionEffect",
+      "Combines environment reflections, normal-map waves, fog, and specular light for the water surface."
+    ],
+    [
+      "vr",
+      "OpenGlMaterialEffectManager",
+      "Owns the installed material effects and manages activation, parameter updates, and texture binding."
+    ],
+    [
+      "wk",
+      "OpenGlNormalCubeMapEffect",
+      "Generates texture coordinates from the surface normal and binds the selected cube-map texture."
     ]
   ],
   "methods": [
@@ -9753,6 +9918,580 @@
       "(BLjava/applet/Applet;)V",
       "openQuitPage",
       "Source-purpose review: Navigates the applet’s top frame to the quit page relative to its codebase."
+    ],
+    [
+      "bg",
+      "a",
+      "(Ljava/lang/CharSequence;B)I",
+      "hashEncodedArchiveName",
+      "Source-purpose review: Hashes the archive name using the game’s byte character encoding."
+    ],
+    [
+      "cb",
+      "a",
+      "(Z)Z",
+      "hasSwapChain",
+      "Source-purpose review: Checks whether the target still owns a swap chain."
+    ],
+    [
+      "cb",
+      "a",
+      "(B)V",
+      "releaseSwapChainAndSurfaces",
+      "Source-purpose review: Releases the two Direct3D surfaces and swap chain held by the target."
+    ],
+    [
+      "cb",
+      "a",
+      "(Ljagdx/IDirect3DSurface;Ljagdx/IDirect3DSwapChain;I)V",
+      "attachSwapChainAndSurface",
+      "Source-purpose review: Stores the swap chain and supplied surface and obtains the associated back buffer."
+    ],
+    [
+      "cb",
+      "a",
+      "(II)I",
+      "presentSwapChain",
+      "Source-purpose review: Presents the swap chain with the requested flags."
+    ],
+    [
+      "an",
+      "a",
+      "(B)Lwf;",
+      "nextForward",
+      "Source-purpose review: Returns the current node then steps to the next link in forward traversal."
+    ],
+    [
+      "an",
+      "a",
+      "(I)Lwf;",
+      "nextBackward",
+      "Source-purpose review: Returns the current node then steps to the previous link in reverse traversal."
+    ],
+    [
+      "an",
+      "a",
+      "(Lwf;I)Lwf;",
+      "beginForwardAt",
+      "Source-purpose review: Starts forward traversal at the supplied node or the first node when none was given."
+    ],
+    [
+      "an",
+      "c",
+      "(I)Lwf;",
+      "beginBackward",
+      "Source-purpose review: Returns the last node and positions the cursor for reverse traversal."
+    ],
+    [
+      "an",
+      "a",
+      "(ILwf;)Lwf;",
+      "beginBackwardAt",
+      "Source-purpose review: Starts reverse traversal at the supplied node or the last node when none was given."
+    ],
+    [
+      "an",
+      "b",
+      "(Z)Lwf;",
+      "beginForward",
+      "Source-purpose review: Returns the first node and advances the cursor for forward traversal."
+    ],
+    [
+      "cs",
+      "a",
+      "(BLsr;Lsr;F)Z",
+      "generateNormalMapSlices",
+      "Source-purpose review: Renders each height map slice through the normal-map shader and copies the result into the output volume texture."
+    ],
+    [
+      "cs",
+      "b",
+      "(Z)Z",
+      "prepareNormalMapShader",
+      "Source-purpose review: Compiles and links the normal-map shader when renderer capabilities and current state permit it."
+    ],
+    [
+      "cs",
+      "a",
+      "(ZIILjava/lang/Object;)[B",
+      "copyTextureDataSlice",
+      "Source-purpose review: Copies a byte range from an existing array or native storage wrapper."
+    ],
+    [
+      "eb",
+      "a",
+      "(IB)Lnr;",
+      "getOrCreateOpenGlTexture",
+      "Source-purpose review: Returns the cached OpenGL texture or uploads a new texture in the required format."
+    ],
+    [
+      "eb",
+      "a",
+      "(I)V",
+      "ageTextureCache",
+      "Source-purpose review: Ages the texture cache with the standard idle limit."
+    ],
+    [
+      "fd",
+      "a",
+      "(I)V",
+      "initializeOpenGlVolumeTextureData",
+      "Source-purpose review: Generates and stores both volume texture data sets if absent."
+    ],
+    [
+      "gi",
+      "d",
+      "(I)V",
+      "closeHardwareRendererHeap",
+      "Source-purpose review: Closes the native heap owned by the hardware renderer."
+    ],
+    [
+      "hb",
+      "a",
+      "(Ldl;I)V",
+      "writeReflectionCheckResults",
+      "Source-purpose review: Processes finished reflection checks and writes their result values and failure codes to the reply buffer."
+    ],
+    [
+      "hh",
+      "a",
+      "(ILjava/lang/String;IIBLrk;III)V",
+      "initializeArchiveNetwork",
+      "Source-purpose review: Initializes the archive network and client-side I/O from the launcher configuration."
+    ],
+    [
+      "im",
+      "a",
+      "(I)V",
+      "closeOpenGlRendererHeap",
+      "Source-purpose review: Closes the native heap owned by the OpenGL renderer."
+    ],
+    [
+      "vr",
+      "a",
+      "(IZIIZI)V",
+      "selectMaterialEffect",
+      "Source-purpose review: Applies the selected effect and refreshes its state or parameters when they change."
+    ],
+    [
+      "hh",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "bk",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "ci",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "g",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "ij",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "ne",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "np",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "rc",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "sd",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "wk",
+      "a",
+      "(IZ)V",
+      "refreshEffectState",
+      "Source-purpose review: Called by the material manager immediately after activation and on subsequent refreshes of the active effect."
+    ],
+    [
+      "hh",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "bk",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "ci",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "g",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "ij",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "ne",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "np",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "rc",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "sd",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "wk",
+      "a",
+      "(BII)V",
+      "updateEffectParameters",
+      "Source-purpose review: Applies the two material parameters after the manager detects a change."
+    ],
+    [
+      "hh",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "bk",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "ci",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "g",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "ij",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "ne",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "np",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "rc",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "sd",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "wk",
+      "b",
+      "(B)V",
+      "disableEffect",
+      "Source-purpose review: Releases state from the active material effect before the manager changes to another effect."
+    ],
+    [
+      "hh",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "bk",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "ci",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "g",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "ij",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "ne",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "np",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "rc",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "sd",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "wk",
+      "a",
+      "(IILrt;)V",
+      "bindEffectTexture",
+      "Source-purpose review: Handles the material texture binding and resource selection for the active effect."
+    ],
+    [
+      "hh",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "bk",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "ci",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "g",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "ij",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "ne",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "np",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "rc",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "sd",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "wk",
+      "a",
+      "(ZZ)V",
+      "enableEffect",
+      "Source-purpose review: Configures the effect when it becomes the renderer’s active material."
+    ],
+    [
+      "hh",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "bk",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "ci",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "g",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "ij",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "ne",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "np",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "rc",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "sd",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
+    ],
+    [
+      "wk",
+      "a",
+      "(B)Z",
+      "isEffectSupported",
+      "Source-purpose review: Reports whether this material effect can be used by the current renderer."
     ]
   ],
   "fields": [
