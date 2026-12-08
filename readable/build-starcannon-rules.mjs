@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {buildCompilationStubs} from './compilation-stubs.mjs';
 import {buildReviewedManifest} from './reviewed-game.mjs';
-import {workflowRoot} from './game-export.mjs';
+import {funorbRepository, workflowRoot} from './game-export.mjs';
+import {captureProcess} from './tools/lib/capture-process.mjs';
 
 // Identities below belong to the pinned Star Cannon export. Similar names in
 // GeoBlox/Escape Vector/Brick-A-Brac are corroborating role evidence only.
@@ -67,15 +69,38 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
   members[symbol] = {to, evidence};
 }
 
+function prepareStarCannon(input, temporary) {
+  const toolCommit = '3b5273705f70e0422090a2a58b97e7d9008b00b3';
+  const toolRoot = path.resolve(process.env.JAVA_TOOLS_DIR || path.join(workflowRoot, '../../java-tools'));
+  const script = 'scripts/remove-checked-catch-anchors.js';
+  const tool = path.join(temporary, 'anchor-cleanup');
+  for (const file of [script, 'src/java-frontend/lexer.js']) {
+    const target = path.join(tool, file);
+    fs.mkdirSync(path.dirname(target), {recursive: true});
+    fs.writeFileSync(target, captureProcess('git', ['-C', toolRoot, 'show', `${toolCommit}:${file}`]).stdout);
+  }
+  const stubs = buildCompilationStubs(funorbRepository, temporary);
+  const cleaned = path.join(temporary, 'without-redundant-catch-anchors');
+  const {stdout} = captureProcess(process.execPath,
+    [path.join(tool, script), input, cleaned, '--release', '8', '--classpath', stubs.jar]);
+  const proof = JSON.parse(stdout);
+  for (const file of new Set(proof.removed.map(site => site.file))) {
+    fs.copyFileSync(path.join(cleaned, file), path.join(input, file));
+  }
+  return {kind: 'javac-identical-class-files', tool: {repository: 'Kreijstal/java-tools', commit: toolCommit, script}, ...proof};
+}
+
 export const config = {
-  game: 'starcannon', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'starcannon', version: 2, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  prepareInput: prepareStarCannon,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-starcannon-rules.mjs', 'starcannon-names.json', 'reproduce-starcannon.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],
   readingGuide(rules, mapping) {
     return ['# Reading Star Cannon', '',
       `This pass names ${Object.keys(classes).length} reviewed classes in ${mapping.files.length} source files. Unresolved roles keep their original names.`, '',
-      'Start at `StarCannon`; the shared engine (nodes, hash table, packet buffer, sockets, sprites) uses the same role names as other FunOrb games.', ''].join('\n');
+      'Start at `StarCannon`; the shared engine (nodes, hash table, packet buffer, sockets, sprites) uses the same role names as other FunOrb games.', '',
+      `The export removes ${rules.inputPreparation.removed.length} dead checked-catch placeholders after javac produces byte-identical class files for the complete game. Run \`node readable/reproduce-starcannon.mjs --check\` from dekobloko-work to replay the proof.`, ''].join('\n');
   },
 };
 
