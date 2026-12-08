@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "game": "starcannon",
-  "version": 3,
+  "version": 4,
   "source": {
     "repository": "Kreijstal/funorb-decompiled",
     "commit": "32e4691aae4850122db80d30c2db96a06b6b4029",
     "subdirectory": "games/starcannon"
   },
-  "inputTreeSha256": "202c7444df69bc53af8b8586c2512b3dc7cbfce71297e8ea77b0c62d85d3c3c6",
+  "inputTreeSha256": "d36209d13bd2d3b48c701c77ead7cafea5c6a18fd33f7bc4ca54fc67b9e9d29c",
   "baseInputTreeSha256": "62d58dee4b5bd30b4448218ec4c4d9343522e4b4bdf5dd76d9dedff97892ea7c",
   "inputPreparation": {
     "kind": "javac-identical-class-files",
@@ -64,7 +64,49 @@
         "type": "le"
       }
     ],
-    "retained": []
+    "retained": [],
+    "catchRemoval": {
+      "kind": "original-exception-table-reachability",
+      "file": "mg.java",
+      "classSha256": "002f5df1fcff965ed2e137229671aa0006682592185d23cc482301ce142cdb1d",
+      "compiler": {
+        "commit": "8977c237c0f4e470b2ea29ebfd96985f1fc4dbf2",
+        "sourceArchiveSha256": "b869493f81391d2d7aa1ec5f2ff464671f11e48e55148bcb0e0fcb205b1f16e2"
+      },
+      "proof": {
+        "owner": "mg",
+        "name": "imageUpdate",
+        "descriptor": "(Ljava/awt/Image;IIIII)Z",
+        "removableRows": [
+          {
+            "index": 0,
+            "startPc": 0,
+            "endPc": 1,
+            "handlerPc": 2,
+            "catchType": "java/lang/RuntimeException",
+            "reason": "exception-types-disjoint",
+            "possibleExceptionRoots": [
+              "java/lang/Error"
+            ],
+            "protectedInstructionCount": 1
+          },
+          {
+            "index": 1,
+            "startPc": 4,
+            "endPc": 27,
+            "handlerPc": 27,
+            "catchType": "java/lang/RuntimeException",
+            "reason": "unreachable-protected-range"
+          }
+        ],
+        "unreachableHandlerPcs": [
+          2,
+          27
+        ]
+      },
+      "inputMethodSha256": "80da3742acc29d3367014b2c16d31447fd72f97bc92c4f847b17b3a937645da3",
+      "outputMethodSha256": "ed17e54398c09f0e8f783dcdc153b3064159ab688fd53c576910d5f03149e6e2"
+    }
   },
   "renames": [
     {
@@ -14818,7 +14860,7 @@
   "readabilityWorkflow": {
     "repository": "Kreijstal/dekobloko-work",
     "files": {
-      "build-starcannon-rules.mjs": "c0701797a7bb086c9f3f30fa6d08dbb2dc10ea4f09bc36ee41df56a1ba3daba1",
+      "build-starcannon-rules.mjs": "becdd79d5d6eaadac8f069bab7e596b6276325bf8989b81c1cdeccfa844c657f",
       "starcannon-names.json": "4119e7908cdc814adeedc50938a4431d9d80d8784a5437f2bfc4d6b8c8e28861",
       "reproduce-starcannon.mjs": "40be1291a6c20246ea0c655d9031dd6642e444715cec6140e7c4b80ad449743e",
       "reviewed-game.mjs": "564fd02e2b3e3260088e33d10279839fd557ebb789a29885692e499b89853a7f",

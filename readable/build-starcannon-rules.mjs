@@ -3,7 +3,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {buildCompilationStubs} from './compilation-stubs.mjs';
 import {buildReviewedManifest} from './reviewed-game.mjs';
-import {funorbRepository, workflowRoot} from './game-export.mjs';
+import {digest, funorbRepository, workflowRoot} from './game-export.mjs';
+import {withPinnedCompiler} from './pinned-compiler.mjs';
 import {captureProcess} from './tools/lib/capture-process.mjs';
 
 // Identities below belong to the pinned Star Cannon export. Similar names in
@@ -69,6 +70,46 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
   members[symbol] = {to, evidence};
 }
 
+const catchCompiler = {
+  commit: '8977c237c0f4e470b2ea29ebfd96985f1fc4dbf2',
+  sourceArchiveSha256: 'b869493f81391d2d7aa1ec5f2ff464671f11e48e55148bcb0e0fcb205b1f16e2',
+};
+
+function recoverImageUpdate(input) {
+  const gamepack = path.join(process.env.FUNORB_GAMEPACK_DIR || path.join(workflowRoot, '../.work/gamepacks'), 'starcannon.jar');
+  const original = captureProcess('unzip', ['-p', gamepack, 'mg.class']).stdout;
+  const classSha256 = digest(original);
+  if (classSha256 !== '002f5df1fcff965ed2e137229671aa0006682592185d23cc482301ce142cdb1d')
+    throw new Error('Original Star Cannon raster buffer has changed');
+  return withPinnedCompiler(catchCompiler.commit, catchCompiler.sourceArchiveSha256, require => {
+    const {parseClassBytes} = require('./src/utils/jasminAssembly');
+    const {collectCatchRemovalProofs} = require('./src/passes/catchRemovalProof');
+    const {decompileAstRoot} = require('./src/decompiler/cfr');
+    const {astRoot} = parseClassBytes(original);
+    const [cls] = astRoot.classes;
+    const descriptor = '(Ljava/awt/Image;IIIII)Z';
+    const target = ({name, descriptor: type}) => name === 'imageUpdate' && type === descriptor;
+    const items = cls.items.filter(item => item.type === 'method' && target(item.method));
+    const proof = collectCatchRemovalProofs(astRoot).find(target);
+    if (items.length !== 1 || !proof || proof.removableRows.length !== 2 ||
+        proof.unreachableHandlerPcs.length !== 2)
+      throw new Error('Both original imageUpdate exception rows must be proved dead');
+
+    const file = 'mg.java', source = path.join(input, file);
+    const text = fs.readFileSync(source, 'utf8');
+    const declaration = /^(    public final boolean imageUpdate\([^\n]*\) \{)\n[\s\S]*?^    \}/m;
+    const before = declaration.exec(text);
+    const recovered = decompileAstRoot({classes: [{...cls, items}]});
+    const after = declaration.exec(recovered);
+    if (!before || digest(before[0]) !== '80da3742acc29d3367014b2c16d31447fd72f97bc92c4f847b17b3a937645da3' ||
+        !after || after[0] !== `${before[1]}\n        return true;\n    }`)
+      throw new Error('Star Cannon imageUpdate body differs from the reviewed inputs');
+    fs.writeFileSync(source, text.slice(0, before.index) + after[0] + text.slice(before.index + before[0].length));
+    return {kind: 'original-exception-table-reachability', file, classSha256, compiler: catchCompiler, proof, inputMethodSha256: digest(before[0]),
+      outputMethodSha256: digest(after[0])};
+  });
+}
+
 function prepareStarCannon(input, temporary) {
   const toolCommit = '917c73856cb87ef4bda206e89548468833abf42a';
   const toolRoot = path.resolve(process.env.JAVA_TOOLS_DIR || path.join(workflowRoot, '../../java-tools'));
@@ -87,13 +128,15 @@ function prepareStarCannon(input, temporary) {
   for (const file of new Set(proof.removed.map(site => site.file))) {
     fs.copyFileSync(path.join(cleaned, file), path.join(input, file));
   }
-  return {kind: 'javac-identical-class-files', tool: {repository: 'Kreijstal/java-tools', commit: toolCommit, script}, ...proof};
+  const catchRemoval = recoverImageUpdate(input);
+  return {kind: 'javac-identical-class-files', tool: {repository: 'Kreijstal/java-tools', commit: toolCommit, script}, ...proof,
+    catchRemoval};
 }
 
 export const config = {
-  game: 'starcannon', version: 3, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'starcannon', version: 4, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
   prepareInput: prepareStarCannon,
-  verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
+  verifyCore: async () => ({status: 'not-run', note: 'No gameplay core fixtures.'}),
   workflowFiles: ['build-starcannon-rules.mjs', 'starcannon-names.json', 'reproduce-starcannon.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],
   readingGuide(rules, mapping) {
@@ -102,7 +145,8 @@ export const config = {
     return ['# Reading Star Cannon', '',
       `This pass names ${Object.keys(classes).length} reviewed classes in ${mapping.files.length} source files. Unresolved roles keep their original names.`, '',
       'Start at `StarCannon`; the shared engine (nodes, hash table, packet buffer, sockets, sprites) uses the same role names as other FunOrb games.', '',
-      `The export removes ${anchors} dead checked-catch placeholders and ${branches} dead literal branches after javac produces byte-identical class files for the complete game. Run \`node readable/reproduce-starcannon.mjs --check\` from dekobloko-work to replay the proof.`, ''].join('\n');
+      `The export removes ${anchors} dead checked-catch placeholders and ${branches} dead literal branches after javac produces byte-identical class files for the complete game.`, '',
+      'The original bytecode proves both exception-table entries in `ImageProducerRasterBuffer.imageUpdate` unreachable. The export decompiles that method again from the original class and emits `return true;`. Run `node readable/reproduce-starcannon.mjs --check` from dekobloko-work to replay the export with the original `starcannon.jar` in `.work/gamepacks` or `FUNORB_GAMEPACK_DIR`.', ''].join('\n');
   },
 };
 
