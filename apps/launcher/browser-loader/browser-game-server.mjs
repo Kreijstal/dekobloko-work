@@ -1,6 +1,7 @@
 // Browser-local FunOrb JS5 and account server. Wire layouts follow
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
 import {accountRecordCrc, createEscapeAccountService} from './escape-account-service.mjs';
+import {createArmiesAccountService} from './armies-account-service.mjs';
 const GEOBLOX_LOGIN_MODULUS =
   "11973412243201758229960950560686127507773492912549650743509000901608172722598946199955197779881834924802077886527584849063419486935491686535661281977348827";
 const GEOBLOX_LOGIN_PRIVATE_EXPONENT =
@@ -13,17 +14,31 @@ const GEOBLOX_LOGIN_PRIVATE_EXPONENT =
 const ENCRYPTED_MEMBER_DATA = new Set(["escapevector", "holdtheline", "torquing"]);
 
 export { GEOBLOX_LOGIN_MODULUS as LOGIN_MODULUS, ENCRYPTED_MEMBER_DATA };
-export function createBrowserGameServer({ game, storage = globalThis.localStorage, fetchAsset = globalThis.fetch, diagnostics = {} }) {
+export function createBrowserGameServer({ game, storage = globalThis.localStorage, fetchAsset = globalThis.fetch,
+  diagnostics = {}, authenticate, maxPendingJs5Requests = Infinity, connectRemote, createAccountService }) {
 if (game.internalName === 'escapevector') diagnostics.accountProtocol = 'escapevector-local-v1';
 const escape = game.internalName === 'escapevector' ? createEscapeAccountService({
-  storage, send: frameAccountPacket, close(state) {
-    state.closed = true;
-    clearInterval(state.keepalive);
-    wakeSocketReaders(state);
-  },
+  storage, send: frameAccountPacket, close,
 }) : null;
+const accountService = createAccountService?.({send: frameAccountPacket, close}) ??
+  (game.internalName === 'armiesofgielinor' ? createArmiesAccountService({storage, send: frameAccountPacket}) : null);
 function wakeSocketReaders(state) {
   for (const wake of state.waiters.splice(0)) wake();
+  state.onReadable?.();
+}
+
+function close(state) {
+  if (state.closed) return;
+  state.closed = true;
+  clearInterval(state.keepalive);
+  accountService?.disconnect?.(state);
+  state.remote?.close();
+  wakeSocketReaders(state);
+}
+
+function takeSocketChunks(state) {
+  state.size = 0;
+  return state.chunks.splice(0);
 }
 
 function queueSocketBytes(state, bytes) {
@@ -230,8 +245,7 @@ class GeobloxIsaac {
 
 function frameAccountPacket(state, opcode, payload) {
   const lengths = { 0: 0, 1: 16, 2: -2, 3: -1, 4: -1, 5: -1, 6: -2, 7: -1, 8: -2, 9: -1, 10: -1, 11: -1, 12: -1, 13: -1, 14: 0, 15: 0, 16: -1, 17: -1, 18: 1 };
-  if (game.internalName === 'armiesofgielinor') Object.assign(lengths, {75: 12, 80: -2, 81: -1});
-  const framing = lengths[opcode] ?? (payload.length ? -1 : 0);
+  const framing = accountService?.serverLengths?.[opcode] ?? lengths[opcode] ?? (payload.length ? -1 : 0);
   const bytes = [(opcode + state.outboundIsaac.next()) & 255];
   if (framing === -1) bytes.push(payload.length & 255);
   if (framing === -2) bytes.push(payload.length >>> 8, payload.length & 255);
@@ -260,7 +274,9 @@ function saveEmbeddedAccountData(state, data) {
 function handleEmbeddedAccountPacket(state, opcode, payload) {
   if (escape) return escape.handle(state, opcode, payload);
   if (opcode === 0) { frameAccountPacket(state, 0, []); return; }
+  if (authenticate && (opcode === 1 || opcode === 17)) { close(state); return; }
   if (opcode === 2 && payload.length === 3) { answerArchiveKeyRequest(state, payload[0], readU16(payload, 1)); return; }
+  if (accountService?.handle(state, opcode, payload)) return;
   const data = embeddedAccountData(state);
   data.achievements ??= [];
   data.scores ??= [];
@@ -281,34 +297,6 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
       frameAccountPacket(state, 5, [1, ...payload.subarray(-4)]);
     }
     return;
-  }
-  if (game.internalName === 'armiesofgielinor') {
-    if (opcode === 69) {
-      // Six (part, colour) pairs; 255 represents a missing decoration.
-      frameAccountPacket(state, 75, data.coat || [0, 0, 255, 0, 255, 0, 0, 0, 255, 0, 0, 0]);
-      return;
-    }
-    if (opcode === 71) {
-      data.coat = Array.from(payload);
-      saveEmbeddedAccountData(state, data);
-      return;
-    }
-    if (opcode === 75) {
-      // PlayerProfile.decode(version 9, includeSpellQuantities=true): 135
-      // quantities, five u16 slots, credit, seven u16 unlock masks, debit,
-      // progression credit and an empty CampaignProgress campaign mask.
-      const profile = [9, ...Array(135).fill(0), ...Array(10).fill(255), ...Array(28).fill(0)];
-      if (data.equippedSpells) profile.splice(136, 10, ...data.equippedSpells);
-      frameAccountPacket(state, 80, profile);
-      // AOG gates its logged-in menu on receiving quicksave metadata too.
-      frameAccountPacket(state, 81, [0]);
-      return;
-    }
-    if (opcode === 76) {
-      data.equippedSpells = Array.from(payload);
-      saveEmbeddedAccountData(state, data);
-      return;
-    }
   }
   if (opcode === 4) {
     if (payload.length === 23 && payload[0] === 1) {
@@ -412,12 +400,9 @@ function plainJs5Container(container) {
 
 function processEmbeddedAccountPackets(state) {
   const fixedLengths = new Map([[0, 0], [1, 0], [7, 2], [9, 0], [10, 0], [17, 0], [58, 0], [59, 1], [61, 0], [62, 0], [63, 0]]);
-  if (game.internalName === 'armiesofgielinor') {
-    for (const [opcode, length] of [[69, 0], [71, 12], [75, 0], [76, 10], [81, 0]]) fixedLengths.set(opcode, length);
-  }
   // Opcode 2 is the archive key request: archive byte, group short.
   fixedLengths.set(2, 3);
-  while (state.outgoing.length > 0) {
+  while (state.outgoing.length > 0 && !state.closed) {
     const pending = state.pendingAccountPacket;
     const decodedOpcode = pending?.decodedOpcode ??
       ((state.outgoing[0] - (state.inboundIsaac.next() & 255)) & 255);
@@ -437,23 +422,23 @@ function processEmbeddedAccountPackets(state) {
       }
       length = state.outgoing[1] === 2 ? 3 : state.outgoing[1];
       header = state.outgoing[1] === 2 ? 1 : 2;
-    } else if (fixedLengths.has(decodedOpcode)) {
-      length = fixedLengths.get(decodedOpcode);
     } else {
-      if (state.outgoing.length < 2) {
-        state.pendingAccountPacket = { decodedOpcode };
-        return;
+      length = accountService?.clientLengths?.[decodedOpcode] ?? fixedLengths.get(decodedOpcode) ?? -1;
+      if (length < 0) {
+        header = 1 - length;
+        if (state.outgoing.length < header) {
+          state.pendingAccountPacket = { decodedOpcode };
+          return;
+        }
+        length = header === 2 ? state.outgoing[1] : readU16(state.outgoing, 1);
       }
-      length = state.outgoing[1];
-      header = 2;
     }
     if (state.outgoing.length < header + length) {
       state.pendingAccountPacket = { decodedOpcode, header, length };
       return;
     }
     state.pendingAccountPacket = null;
-    state.outgoing.shift();
-    if (header === 2) state.outgoing.shift();
+    state.outgoing.splice(0, header);
     const payload = Uint8Array.from(state.outgoing.splice(0, length));
     handleEmbeddedAccountPacket(state, decodedOpcode, payload);
   }
@@ -503,7 +488,7 @@ function parseEmbeddedLogin(body) {
   return { keys, clientSeed, inner, username, usernameRaw };
 }
 
-function createBrowserJs5Socket() {
+function createBrowserJs5Socket({challenge = 0x47454f424c4f5801n, onReadable} = {}) {
   const state = {
     chunks: [],
     size: 0,
@@ -514,11 +499,15 @@ function createBrowserJs5Socket() {
     outgoing: [],
     requestChain: Promise.resolve(),
     protocol: null,
-    challenge: 0x47454f424c4f5801n,
+    challenge,
+    onReadable,
+    pendingJs5Requests: 0,
     login: null,
   };
-  diagnostics.sockets ??= [];
-  diagnostics.sockets.push(state);
+  if (!onReadable) {
+    diagnostics.sockets ??= [];
+    diagnostics.sockets.push(state);
+  }
   return state;
 }
 
@@ -550,7 +539,9 @@ function processBrowserJs5Writes(state) {
       state.protocol = "account";
       state.handshakeComplete = true;
       const challenge = bigIntToBytes(state.challenge);
-      queueSocketBytes(state, Uint8Array.from([0, ...challenge]));
+      const reply = new Uint8Array(9);
+      reply.set(challenge, reply.length - challenge.length);
+      queueSocketBytes(state, reply);
     } else {
       throw new Error(`Unexpected embedded server handshake opcode ${opcode}`);
     }
@@ -565,8 +556,7 @@ function processBrowserJs5Writes(state) {
     // Offline profiles have no country routing or server announcements. EOF
     // is a valid empty document, and avoids a background native exception.
     state.outgoing.length = 0;
-    state.closed = true;
-    wakeSocketReaders(state);
+    close(state);
     return;
   }
 
@@ -580,31 +570,41 @@ function processBrowserJs5Writes(state) {
       if (state.outgoing.length < length + 3) return;
       state.outgoing.splice(0, 3);
       const body = Uint8Array.from(state.outgoing.splice(0, length));
-      state.login = parseEmbeddedLogin(body);
+      const authenticated = authenticate?.(body, state.challenge, opcode);
+      if (authenticate && !authenticated) {
+        const message = encodeCp1252('Invalid username or password.');
+        queueSocketBytes(state, Uint8Array.from([3, message.length + 1, ...message, 0]));
+        close(state);
+        return;
+      }
+      state.login = authenticated?.login ?? parseEmbeddedLogin(body);
       state.inboundIsaac = new GeobloxIsaac(state.login.clientSeed);
       state.outboundIsaac = new GeobloxIsaac(
         state.login.clientSeed.map((value) => (value + 50) >>> 0),
       );
-      const previousName = storage.getItem("funorb.account.name") || storage.getItem("geoblox.account.name");
+      const previousName = authenticate ? null : storage.getItem("funorb.account.name") || storage.getItem("geoblox.account.name");
       const reconnectId = state.login.usernameRaw;
-      const identity = escape?.login(state.login, previousName, opcode);
+      if (authenticated) escape?.registerProfile(authenticated.name);
+      const identity = authenticated ?? escape?.login(state.login, previousName, opcode);
       const name = identity?.name || (opcode === 18 && previousName && reconnectId !== null && reconnectId <= 0xffffn
         ? previousName
         : state.login.username || previousName || "Browser Player");
       state.accountName = name;
-      storage.setItem("funorb.account.name", name);
+      state.playerId = identity?.playerId ?? 1n;
+      if (!authenticate) storage.setItem("funorb.account.name", name);
       const nameBytes = encodeCp1252(name);
       // Membership days (365, the u16 after two flag bytes). A member of an
       // ENCRYPTED_MEMBER_DATA game would wait forever for the unknown key.
-      const memberDays = ENCRYPTED_MEMBER_DATA.has(game.internalName) ? 0 : 365;
+      const memberDays = authenticated?.memberDays ?? (ENCRYPTED_MEMBER_DATA.has(game.internalName) ? 0 : 365);
       const payload = Uint8Array.from([
-        ...Array.from({length: 8}, (_, index) => Number((identity?.playerId ?? 1n) >> BigInt(56 - index * 8) & 255n)),
+        ...Array.from({length: 8}, (_, index) => Number(state.playerId >> BigInt(56 - index * 8) & 255n)),
         0, 0, memberDays >>> 8, memberDays & 255,
         0, 0,
         ...nameBytes, 0,
         0,
       ]);
       queueSocketBytes(state, Uint8Array.from([0, payload.length, ...payload]));
+      accountService?.onLogin?.(state);
       diagnostics.account = { name, connected: true, game: game.internalName };
       state.keepalive = setInterval(() => {
         if (!state.closed && !state.error) frameAccountPacket(state, 0, []);
@@ -626,6 +626,8 @@ function processBrowserJs5Writes(state) {
     if (opcode !== 0 && opcode !== 1) {
       throw new Error(`Unexpected JS5 request opcode ${opcode}`);
     }
+    if (state.pendingJs5Requests >= maxPendingJs5Requests) throw new Error('Too many queued JS5 requests');
+    state.pendingJs5Requests += 1;
     const archive = request[1];
     const group = (
       request[2] * 0x1000000 +
@@ -662,10 +664,11 @@ function processBrowserJs5Writes(state) {
         state,
         frameJs5Response(archive, group, container, opcode === 0).map(byte => byte ^ (state.xorKey || 0)),
       );
-    });
-    state.requestChain.catch((error) => {
+    }).catch((error) => {
       state.error = error;
       wakeSocketReaders(state);
+    }).finally(() => {
+      state.pendingJs5Requests -= 1;
     });
   }
 }
@@ -703,23 +706,30 @@ function install(jvm) {
       address,
     };
   };
+  const createGuestSocket = () => {
+    const state = createBrowserJs5Socket();
+    if (connectRemote) state.remote = connectRemote({
+      receive: bytes => queueSocketBytes(state, bytes),
+      end: () => close(state),
+      fail(error) { state.error = error; close(state); },
+    });
+    return state;
+  };
   const initializeSocket = (_jvm, object) => {
-    object.browserSocket = createBrowserJs5Socket();
+    object.browserSocket = createGuestSocket();
     object.isClosed = false;
   };
   socketMethods["<init>(Ljava/net/InetAddress;I)V"] = initializeSocket;
   socketMethods["<init>(Ljava/lang/String;I)V"] = initializeSocket;
   socketMethods["connect(Ljava/net/SocketAddress;)V"] = (_jvm, object) => {
-    object.browserSocket ??= createBrowserJs5Socket();
+    object.browserSocket ??= createGuestSocket();
   };
   socketMethods["setSoTimeout(I)V"] = () => {};
   socketMethods["setTcpNoDelay(Z)V"] = () => {};
   socketMethods["close()V"] = (_jvm, object) => {
     object.isClosed = true;
     if (!object.browserSocket) return;
-    object.browserSocket.closed = true;
-    clearInterval(object.browserSocket.keepalive);
-    wakeSocketReaders(object.browserSocket);
+    close(object.browserSocket);
   };
   socketMethods["getOutputStream()Ljava/io/OutputStream;"] = (_jvm, object) => {
     return {
@@ -770,8 +780,9 @@ function install(jvm) {
 
   const writeArray = (object, bytes) => {
     const state = object.browserSocket;
-    for (const byte of bytes) state.outgoing.push(byte & 0xff);
     try {
+      if (state.remote) return state.remote.write(Uint8Array.from(bytes));
+      for (const byte of bytes) state.outgoing.push(byte & 0xff);
       processBrowserJs5Writes(state);
     } catch (error) {
       state.error = error;
@@ -794,7 +805,9 @@ function install(jvm) {
 }
 
 
-return { install, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac, handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
+return { install, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
+  takeSocketChunks, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac,
+  handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
 }
 
 function encodeCp1252(text) {

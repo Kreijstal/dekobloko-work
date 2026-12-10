@@ -31,8 +31,9 @@
 // DEKOBLOKO_ROSTER are sampled per call exactly where Python reads os.environ.
 
 const { ValueError } = require("./crypto.js");
-const { PacketBuilder, build_add_room, build_chat_broadcast, build_create_room_reply, build_host_invitation_added, build_host_invitation_removed, build_kicked_room_reply, build_player_joined_room, build_player_left_room, build_quickchat_broadcast, build_remove_room, build_room_invitation, decode_control_batch, pack_5bit } = require("./packets.js");
+const { PacketBuilder, build_add_room, build_chat_broadcast, build_create_room_reply, build_host_invitation_added, build_host_invitation_removed, build_kicked_room_reply, build_lobby_player_left, build_player_joined_room, build_player_left_room, build_quickchat_broadcast, build_remove_room, build_room_invitation, decode_control_batch, pack_5bit } = require("./packets.js");
 const { PyRandom } = require("./py-random.js");
+const path = require("node:path");
 
 let _engineModule = null;
 function engineMod() {
@@ -1666,21 +1667,22 @@ function _same_controls(a, b) {
 const MAX_SCORES_PER_BOARD = 10;
 
 class Lobby {
-  constructor() {
+  constructor(stateDirectory = ".", {announceLobby = true} = {}) {
     this.sessions = new Set();
+    this.announceLobby = announceLobby;
     this.games = new Map();
     this._game_ids_next = 1;
     // board -> {player_name: best_score}; persisted best-per-player.
-    this.scores = {};
-    this.scores_path = "hiscores.json";
+    this.scores = Object.create(null);
+    this.scores_path = path.join(stateDirectory, "hiscores.json");
     this._load_scores();
     // player -> sorted earned achievement indices (0..30).
-    this.achievements = {};
-    this.achievements_path = "achievements.json";
+    this.achievements = Object.create(null);
+    this.achievements_path = path.join(stateDirectory, "achievements.json");
     this._load_achievements();
     // player -> highest stamina stage COUNTER reported (stage + 1).
-    this.progress = {};
-    this.progress_path = "progress.json";
+    this.progress = Object.create(null);
+    this.progress_path = path.join(stateDirectory, "progress.json");
     this._load_progress();
   }
 
@@ -1817,7 +1819,7 @@ class Lobby {
       return false;
     }
     const name = Lobby.ACHIEVEMENT_NAMES[index];
-    if (!this.achievements.hasOwnProperty(player)) {
+    if (!Object.hasOwn(this.achievements, player)) {
       this.achievements[player] = [];
     }
     const earned = this.achievements[player];
@@ -1863,7 +1865,7 @@ class Lobby {
       return [score, score << 8];
     };
     try {
-      const loaded = {};
+      const loaded = Object.create(null);
       for (const player of Object.keys(raw)) {
         loaded[String(player)] = raw[player].map(entry);
       }
@@ -1873,7 +1875,7 @@ class Lobby {
         "[hiscore] " + this.scores_path + " is malformed: " + exc.message +
         "; starting empty"
       );
-      this.scores = {};
+      this.scores = Object.create(null);
       return;
     }
     let total = 0;
@@ -1904,7 +1906,7 @@ class Lobby {
    */
   record_score(player, score, raw) {
     const entry_value = [score, raw];
-    if (!this.scores.hasOwnProperty(player)) this.scores[player] = [];
+    if (!Object.hasOwn(this.scores, player)) this.scores[player] = [];
     const scores = this.scores[player];
     scores.push(entry_value);
     scores.sort((a, b) => b[0] - a[0]);
@@ -2059,9 +2061,14 @@ class Lobby {
     session.current_game = null;
     session.player_slot = null;
     this.sessions.add(session);
+    const mode = this.rosterMode();
     const peers = [...this.sessions];
     for (const peer of peers) {
-      if (peer !== session) {
+      if (peer === session) continue;
+      if (peer._lobby_bootstrapped && (mode === "rows" || mode === "1")) {
+        _safe_call(() => peer.send_lobby_roster([Lobby.rosterRow(session)]));
+      }
+      if (this.announceLobby) {
         _safe_send_message(
           peer, session.display_name + " has joined the lobby."
         );
@@ -2080,29 +2087,36 @@ class Lobby {
     // The roster (frame 10 / modes 23 and 5) is OPT-IN. Mode 23 sets the
     // local-player id and is tied to a proven return-to-main-menu crash, so
     // the default is "rows": name+rating rendering only.
-    const mode = process.env.DEKOBLOKO_ROSTER === undefined
-      ? "rows"
-      : process.env.DEKOBLOKO_ROSTER;
+    const mode = this.rosterMode();
     if (mode === "1" || mode === "id") {
-      session.send_local_player_id(Lobby.uid_for(session.display_name));
+      session.send_local_player_id(Lobby.session_uid(session));
     }
     if (mode === "1" || mode === "rows") {
       session.send_lobby_roster(this.roster_rows());
     }
-    this._send_all_room_updates(session);
-    session.send_server_message("Lobby ready. Type ::help for server commands.");
-    this.send_games(session);
+    this.send_room_list(session);
+    if (this.announceLobby) {
+      session.send_server_message("Lobby ready. Type ::help for server commands.");
+      this.send_games(session);
+    }
+  }
+
+  rosterMode() {
+    return process.env.DEKOBLOKO_ROSTER ?? "rows";
   }
 
   /** Rows for the lobby player list: (uid, name, rating, rated_games). */
   roster_rows() {
-    const sessions = [...this.sessions];
-    return sessions.map((session) => [
-      Lobby.uid_for(session.display_name),
-      session.display_name,
-      0,
-      0,
-    ]);
+    const rows = new Map();
+    for (const session of this.sessions) {
+      const row = Lobby.rosterRow(session);
+      rows.set(BigInt(row[0]), row);
+    }
+    return [...rows.values()];
+  }
+
+  static rosterRow(session) {
+    return [Lobby.session_uid(session), session.display_name, 0, 0];
   }
 
   /**
@@ -2118,14 +2132,26 @@ class Lobby {
     return (0x10000000 | (digest.readUInt32BE(0) & 0x0fffffff)) >>> 0;
   }
 
+  static session_uid(session) {
+    return session.playerId ?? Lobby.uid_for(session.display_name);
+  }
+
   leave(session) {
     this.leave_game(session, false);
     const existed = this.sessions.has(session);
     this.sessions.delete(session);
     if (existed) {
+      const uid = Lobby.session_uid(session);
+      const gone = !this._session_for_uid(uid);
+      const mode = this.rosterMode();
       const peers = [...this.sessions];
       for (const peer of peers) {
-        _safe_send_message(peer, session.display_name + " has left the lobby.");
+        if (gone && (mode === "rows" || mode === "1")) {
+          Lobby._send_lobby_event(peer, build_lobby_player_left(uid));
+        }
+        if (this.announceLobby) {
+          _safe_send_message(peer, session.display_name + " has left the lobby.");
+        }
       }
     }
   }
@@ -2318,7 +2344,7 @@ class Lobby {
       on_finished: (finished) => this._on_game_finished(finished),
     });
     this.games.set(game_id, game);
-    const owner_id = Lobby.uid_for(host.display_name);
+    const owner_id = Lobby.session_uid(host);
     Lobby._send_lobby_event(
       host,
       build_create_room_reply(game.game_id, owner_id, host.display_name, {
@@ -2349,9 +2375,10 @@ class Lobby {
     if (invitee === null || invitee === undefined || invitee === host) {
       return false;
     }
-    game.invitations.add(invited_uid);
+    const uid = Lobby.session_uid(invitee);
+    game.invitations.add(uid);
     Lobby._send_lobby_event(invitee, build_room_invitation(game.game_id));
-    Lobby._send_lobby_event(host, build_host_invitation_added(invited_uid));
+    Lobby._send_lobby_event(host, build_host_invitation_added(uid));
     this._broadcast_room_update(game);
     return true;
   }
@@ -2394,7 +2421,7 @@ class Lobby {
       this.spectate_game(session, game_id);
       return game;
     }
-    const session_uid = Lobby.uid_for(session.display_name);
+    const session_uid = Lobby.session_uid(session);
     if (game.options.invite_only && !game.invitations.has(session_uid)) {
       session.send_server_message("This room is invitation-only.");
       return null;
@@ -2413,7 +2440,7 @@ class Lobby {
       session,
       build_create_room_reply(
         game.game_id,
-        Lobby.uid_for(game.host.display_name),
+        Lobby.session_uid(game.host),
         game.host.display_name,
         {
           options: game.options.room_bytes(),
@@ -2426,12 +2453,12 @@ class Lobby {
       Lobby._send_lobby_event(
         session,
         build_player_joined_room(
-          Lobby.uid_for(player.display_name), player.display_name
+          Lobby.session_uid(player), player.display_name
         )
       );
     }
     const joined_packet = build_player_joined_room(
-      Lobby.uid_for(session.display_name), session.display_name
+      Lobby.session_uid(session), session.display_name
     );
     for (const player of game.players) {
       Lobby._send_lobby_event(player, joined_packet);
@@ -2506,7 +2533,7 @@ class Lobby {
     const was_host = game.host === session;
     const was_playing = game.state === "playing";
     const was_spectator = game.is_spectator(session);
-    const departed_uid = Lobby.uid_for(session.display_name);
+    const departed_uid = Lobby.session_uid(session);
     const removed_player = game.remove_player(session);
 
     if (removed_player && !was_playing) {
@@ -2572,6 +2599,10 @@ class Lobby {
       session.send_server_message("Only the game host can start the match.");
       return;
     }
+    if (game.players.length < 2 && !game.debug_single_player) {
+      session.send_server_message("A match requires at least two players.");
+      return;
+    }
     game.start();
     this._broadcast_room_update(game);
   }
@@ -2597,10 +2628,14 @@ class Lobby {
   }
 
   _session_for_uid(uid) {
+    const expected = BigInt(uid);
+    let matching = null;
     for (const session of this.sessions) {
-      if (Lobby.uid_for(session.display_name) === uid) return session;
+      if (BigInt(Lobby.session_uid(session)) !== expected) continue;
+      if (session._lobby_bootstrapped) return session;
+      matching ??= session;
     }
-    return null;
+    return matching;
   }
 
   static _send_lobby_event(session, payload) {
@@ -2616,10 +2651,10 @@ class Lobby {
     );
     const invited =
       recipient !== null && recipient !== undefined &&
-      game.invitations.has(Lobby.uid_for(recipient.display_name));
+      game.invitations.has(Lobby.session_uid(recipient));
     return build_add_room(
       game.game_id,
-      Lobby.uid_for(game.host.display_name),
+      Lobby.session_uid(game.host),
       game.host.display_name,
       {
         player_count: game.players.length,
@@ -2646,7 +2681,7 @@ class Lobby {
     }
   }
 
-  _send_all_room_updates(session) {
+  send_room_list(session) {
     for (const game of this.games_snapshot()) {
       Lobby._send_lobby_event(session, this._room_packet(game, session));
     }
@@ -2772,6 +2807,7 @@ class Lobby {
   }
 
   _broadcast_lobby_status(message, exclude) {
+    if (!this.announceLobby) return;
     for (const peer of this.sessions) {
       if (peer === exclude) continue;
       if (peer.current_game === null || peer.current_game === undefined) {
@@ -2796,11 +2832,21 @@ function read_text_utf8(path) {
 function write_text_utf8(path, text) {
   const fs = require("fs");
   const pathMod = require("path");
-  fs.writeFileSync(pathMod.resolve(path), text, "utf8");
+  const file = pathMod.resolve(path);
+  const directory = pathMod.dirname(file);
+  fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
+  const staging = fs.mkdtempSync(pathMod.join(directory, ".lobby-"));
+  try {
+    const next = pathMod.join(staging, "state.json");
+    fs.writeFileSync(next, text, { encoding: "utf8", mode: 0o600, flush: true });
+    fs.renameSync(next, file);
+  } finally {
+    fs.rmSync(staging, { recursive: true, force: true });
+  }
 }
 
 function sorted_json(obj) {
-  const out = {};
+  const out = Object.create(null);
   for (const key of Object.keys(obj).sort()) out[key] = obj[key];
   return JSON.stringify(out, null, 2);
 }

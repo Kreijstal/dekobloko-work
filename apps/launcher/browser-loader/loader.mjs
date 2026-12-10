@@ -8,26 +8,33 @@ import {installInterpreterOverrides} from './browser-interpreter-overrides.mjs';
 import {configureApplet} from './applet-config.mjs';
 import {patchEscapeCustomLevel} from './escape-levels.mjs';
 
-// Bump when source transforms change emitted class files, not for host fixes.
+// Bump when shared source transforms change emitted class files.
 export const sourcePatchAbi = 'catalog-account-server-v14-armies-login';
+const gamePatchSuffix = new Map([['armiesofgielinor', '-campaign-v3'], ['dungeonassault', '-sprite-cache-v1'],
+  ['shatteredplans', '-isaac-v1'], ['zombiedawnmulti', '-lobby-login-v1']]);
 export {selectGameSources, configureApplet};
-export function patchSource(source, sourcePath) {
+export {resolveOnlineGame} from './online-game-endpoint.mjs';
+export function patchSource(source, sourcePath, loginModulus = LOGIN_MODULUS) {
   source = patchEscapeCustomLevel(source, sourcePath);
-  source = patchGeobloxSource(source, sourcePath, LOGIN_MODULUS);
-  return patchGameCompatibility(patchSocketWriter(patchLoginEncryption(source, LOGIN_MODULUS)), sourcePath);
+  source = patchGeobloxSource(source, sourcePath, loginModulus);
+  return patchGameCompatibility(patchSocketWriter(patchLoginEncryption(source, loginModulus)), sourcePath);
 }
 
 // Each launch owns its endpoint and reset hook. Hosts supply storage, assets,
 // filesystem and presentation; this module owns game protocol and policy.
-export function createGameLauncher({game, storage, fetchAsset, diagnostics = {}}) {
-  const server = createBrowserGameServer({game, storage, fetchAsset, diagnostics});
+export function createGameLauncher({game, storage, fetchAsset, diagnostics = {}, online}) {
+  const gamePatchAbi = sourcePatchAbi + (gamePatchSuffix.get(game.internalName) ?? '');
+  const patchAbi = online ? `${gamePatchAbi}-rsa-${online.loginModulus}` : gamePatchAbi;
+  const server = createBrowserGameServer({game, storage, fetchAsset, diagnostics, connectRemote: online?.connect});
   let detach = null;
   const configured = new WeakSet();
   return {
     server,
+    sourcePatchAbi: patchAbi,
+    patchSource: (source, sourcePath) => patchSource(source, sourcePath, online?.loginModulus),
     configure(controller, {fileSystem, codeBase, runtimeManifest, sourceIdentity, decoder = globalThis.pako} = {}) {
       detach?.();
-      configureApplet(controller, game, {codeBase});
+      configureApplet(controller, game, {codeBase, simpleMode: !online});
       controller.options.prepareWasmPreparedUpgradesOnly = runtimeManifest?.jvmOptions?.prepareWasmPreparedUpgradesOnly ?? true;
       for (const option of ['wasmHeap', 'denseInstanceFields', 'prepareBeforeMain']) {
         if (game[option] !== undefined) controller.options[option] = game[option];
@@ -44,7 +51,7 @@ export function createGameLauncher({game, storage, fetchAsset, diagnostics = {}}
         if (prepare) jvm.precompileInitializedClasses = (options = {}) => prepare({
           ...options, wasm: game.prepareWasm ?? options.wasm,
           preparationPolicy: selectGamePreparationProfile(game,
-            sourceIdentity, sourcePatchAbi, options.preparationPolicy),
+            sourceIdentity, patchAbi, options.preparationPolicy),
           wasmPreparedUpgradesOnly: options.wasmPreparedUpgradesOnly ?? controller.options.prepareWasmPreparedUpgradesOnly,
         });
         server.install(jvm);

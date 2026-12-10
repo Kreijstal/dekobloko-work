@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {configureApplet, createGameLauncher, sourcePatchAbi} from '../apps/launcher/browser-loader/loader.mjs';
 import {introPreparationPolicy} from '../apps/intro/manifest.mjs';
-import {patchLoginEncryption, patchSocketWriter} from '../apps/launcher/browser-loader/game-source-patches.mjs';
+import {patchGameCompatibility, patchLoginEncryption, patchSocketWriter} from '../apps/launcher/browser-loader/game-source-patches.mjs';
 
 for (const order of ['sourceOffset + index', 'index + sourceOffset']) {
   for (const condition of ['index < length', 'length > index', 'index >= length', 'length <= index']) {
@@ -51,6 +51,47 @@ test('RSA selection ignores comments, literals, retained verification keys and n
   }`;
   assert.equal(patchLoginEncryption(source, '123'), source);
   assert.throws(() => patchLoginEncryption(source, '123";'), /Invalid browser login modulus/);
+});
+test('Dungeon Assault selects the browser sprite cache fallback during class initialization', () => {
+  const file = 'games/dungeonassault/BufferedRandomAccessFile.java';
+  const source = `        try {
+          var2 = Class.forName("java.lang.ref.SoftReference");
+          field_h = var2.getConstructor(new Class[]{Object.class});
+        } catch (ClassNotFoundException classNotFoundException) {
+          field_h = null;
+        } catch (NoSuchMethodException noSuchMethodException) {
+          field_h = null;
+        }
+        field_g = new FieldValidationState();`;
+  const patched = patchGameCompatibility(source, file);
+  assert.equal(patched, '        field_h = null;\n        field_g = new FieldValidationState();');
+  assert.equal(patchGameCompatibility(patched, file), patched);
+});
+
+test('Shattered Plans keeps its ISAAC Random subclass on the browser turn sequence', () => {
+  const file = 'games/shatteredplans/IsaacBackedRandom.java';
+  const source = `final class IsaacBackedRandom extends java.util.Random {
+    protected final int next(int param0) {
+        return this.field_f.nextInt(13) >> -param0 + 32;
+    }
+}`;
+  const patched = patchGameCompatibility(source, file);
+  assert.match(patched, /public final int nextInt\(\) \{\s*return this\.next\(32\);/);
+  assert.equal(patchGameCompatibility(patched, file), patched);
+  assert.equal(patchGameCompatibility(source, 'games/other/IsaacBackedRandom.java'), source);
+});
+test('Zombie Dawn Multiplayer writes the original handshake when the lobby socket connects', () => {
+  const file = 'games/zombiedawnmulti/LobbyScreenHelpers.java';
+  const source = `        if (AudioServiceHelpers.field_g.field_f != 1) {
+        }
+        IntroScreen.field_l = IndexedSpriteState.field_i;
+        AudioServiceHelpers.field_g = null;`;
+  const patched = patchGameCompatibility(source, file);
+  assert.match(patched, /SpriteHotspot\.field_h = new BufferedSocket/);
+  assert.match(patched, /IntroScreen\.field_l = DialSelectorWidget\.field_cb;/);
+  assert.match(patched, /writeHandshakeHeader[\s\S]*flushPackets\(-1, false\)/);
+  assert.equal(patchGameCompatibility(patched, file), patched);
+  assert.equal(patchGameCompatibility(source, 'games/other/LobbyScreenHelpers.java'), source);
 });
 const vm = () => ({handleException() {}, jre: Object.fromEntries([
   'java/net/InetAddress','java/net/Socket','java/net/SocketInputStream','java/net/SocketOutputStream',

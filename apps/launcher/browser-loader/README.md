@@ -16,6 +16,12 @@ new JVMs created by controller reset. Call `dispose` to remove the reset hook;
 it does not erase browser profiles. The host still invokes the generic
 `debug.run(mainClass, options)` API and handles UI, cloning and compilation.
 
+Hosts can select the JavaScript online gateway by passing the result of
+`resolveOnlineGame({game, serverUrl})` as `online` to `createGameLauncher`.
+The resulting launcher supplies `patchSource` and `sourcePatchAbi` for the
+server's login key and connects JVM sockets over binary WebSockets. The
+[server commands](../../server-js/README.md) describe the gateway and cache.
+
 Escape Vector's account services are embedded here in
 `escape-account-service.mjs`, selected automatically. They persist separate
 campaign progress, achievement bits, saved game bytes and board-specific best
@@ -23,6 +29,10 @@ scores in browser storage. Score tables can include profiles on the same
 browser origin; they are not global online leaderboards. Reconnect IDs remain
 stable across page reloads. No TCP service or persistent backend process is
 needed on Sites. Passwords are not stored or authenticated by local profiles.
+
+Armies of Gielinor uses `armies-account-service.mjs` for campaign results,
+quicksaves, equipped spells and coats of arms. It uses browser storage in local
+play and the gateway's account storage in online play.
 
 ## Original Escape Vector mission
 
@@ -90,9 +100,10 @@ selects capacity before views exist and falls back to 256 MiB if an expanded
 reservation is refused. The cloner reports the estimate and decision. No game
 profile or feature flag is needed, and live buffers are never grown.
 
-Bump `sourcePatchAbi` when source transforms change emitted classes. Module
-loading follows the updated Git checkout, so host-only changes do not invalidate
-compiled Java classes. Native recovery and asset metadata are maintained by the
+Bump a game's patch identity when its source transforms change emitted classes.
+Use `sourcePatchAbi` for shared transforms. Module loading follows the updated
+Git checkout, so host-only changes do not invalidate compiled Java classes.
+Native recovery and asset metadata are maintained by the
 Deko's [cache tools](../../../scripts/README-cache-assets.md).
 
 Login RSA adaptation selects the byte-buffer serialization method by typed

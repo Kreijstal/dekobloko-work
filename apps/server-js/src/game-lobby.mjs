@@ -1,0 +1,451 @@
+import packets from './packets.js';
+import huffman from './huffman.js';
+
+const {PacketBuilder} = packets;
+const OPEN = 4;
+function chatPacket(room, sender, compressed) {
+  const channel = room ? 1 : 0;
+  const packet = new PacketBuilder().u8(sender ? channel : channel | 128)
+    .u8(0).u64(sender?.playerId ?? 0n).u8(0).cstring(sender?.accountName ?? '');
+  if (room) packet.u16(room.id).cstring(room.owner.accountName);
+  return packet.raw(compressed).finish();
+}
+
+function parseSettings(packet, capacities, optionCounts) {
+  if (packet.length !== 3 + optionCounts.length) return null;
+  const capacity = packet[1];
+  const privacy = packet[2] & 63;
+  const spectators = packet[2] >>> 6;
+  const options = packet.subarray(3);
+  if (!capacities.includes(capacity) || privacy > OPEN || ![1, 2].includes(spectators) ||
+      options.some((value, index) => value >= optionCounts[index])) return null;
+  return {capacity, privacy, spectators: spectators === 2, options};
+}
+
+export function createGameLobby({send, close}, service, {
+  gameName, capacities, optionCounts, startMatch, setupMessage = 'The current room settings cannot start a game.',
+  unavailableMessage = 'The match could not be started.',
+  clientMatchLengths, serverMatchLengths, ratings, acceptsRatedTable, keepMatchOnHostLeave = false, startOpcode = 64,
+}) {
+  const players = new Map();
+  const rooms = new Map();
+  const memberships = new Map();
+  const rosterViews = new Map();
+  const watchedRooms = new Map();
+  const ratedSetup = new Set();
+  const ratedQueue = new Map();
+  const capacityMask = (1 << capacities.length) - 1;
+  const optionMasks = optionCounts.map(count => (1 << count) - 1);
+  const optionBits = optionCounts.reduce((total, count) => total + count, 0);
+  let roomId = 0;
+
+  function lobby(player, payload) {
+    send(player, 10, payload);
+  }
+
+  function playerRow(player, inRoom = false) {
+    const {rating, games} = ratings?.get(player) ?? {rating: 0, games: 0};
+    const visible = games ? rating : 0;
+    return inRoom ? packets.build_player_joined_room(player.playerId, player.accountName, {rating: visible, rated_games: games})
+      : packets.build_lobby_player(player.playerId, player.accountName, visible, {rated_games: games});
+  }
+
+  function sendRating(player) {
+    const {rating, games} = ratings.get(player);
+    lobby(player, new PacketBuilder().u8(22).u16(rating).varint7(games).finish());
+  }
+
+  function roomDetails(room, packet, includeNames) {
+    const {capacity, privacy, spectators, options} = room.settings;
+    const admission = room.battle ? 64 : 8 | (!room.rated && privacy === OPEN ? 128 : 0);
+    const flags = admission | (spectators ? 16 : 0) | (includeNames ? 2 : 0)
+      | (room.rated ? 32 : 0) | (room.concludedAt === undefined ? 0 : 4);
+    const rating = room.rated ? Math.round(room.members.reduce((sum, player) => sum + ratings.get(player).rating, 0) / room.members.length) : 0;
+    const elapsed = Math.min(0x7fffffff, Math.floor(performance.now() - room.createdAt));
+    packet.u8(capacity).u8(privacy).u8(flags).raw(options).u16(rating).u32(elapsed);
+    if (room.concludedAt !== undefined) packet.u32(Math.min(0x7fffffff, Math.floor(room.concludedAt - room.createdAt)));
+    packet.u64(room.owner.playerId);
+    for (const player of includeNames ? room.members : [room.owner]) packet.cstring(player.accountName);
+    return packet.finish();
+  }
+
+  function sendRoomRow(player, room) {
+    const header = () => new PacketBuilder().u8(8).u16(room.id).u8(room.members.length);
+    const details = roomDetails(room, header(), rosterViews.get(player) === room);
+    lobby(player, details.length <= 255 ? details : roomDetails(room, header(), false));
+  }
+
+  function publishRoom(room) {
+    for (const player of players.values()) sendRoomRow(player, room);
+    const details = roomDetails(room, new PacketBuilder().u8(20), false);
+    for (const player of room.members) lobby(player, details);
+  }
+
+  function clearAdmission(room, player) {
+    const invited = room.invites.delete(player);
+    const requested = room.requests.delete(player);
+    if (invited || requested) lobby(player, new PacketBuilder().u8(13).u16(room.id).u8(0).finish());
+    if (invited) lobby(room.owner, packets.build_host_invitation_removed(player.playerId, 0));
+    if (requested) lobby(room.owner, new PacketBuilder().u8(17).u64(player.playerId).u8(0).finish());
+  }
+
+  function enterRoom(player, room) {
+    stopWatching(player);
+    ratedSetup.delete(player);
+    ratedQueue.delete(player);
+    for (const pending of rooms.values()) clearAdmission(pending, player);
+    const members = room.members.slice();
+    room.members.push(player);
+    memberships.set(player, room);
+    lobby(player, roomDetails(room, new PacketBuilder().u8(4).u16(room.id), false));
+    const row = playerRow(player, true);
+    for (const peer of members) {
+      lobby(player, playerRow(peer, true));
+      lobby(peer, row);
+    }
+    lobby(player, row);
+    publishRoom(room);
+  }
+
+  function leaveRoom(player, reply = packets.build_leave_room_reply()) {
+    const room = memberships.get(player);
+    if (!room) return;
+    memberships.delete(player);
+    const removeRoom = room.members.length === 1 ||
+      (room.owner === player && !room.rated && !(keepMatchOnHostLeave && room.battle));
+    if (removeRoom) clearMatch(room);
+    else if (room.battle?.leave(player)) clearMatch(room);
+    lobby(player, reply);
+    if (removeRoom) {
+      rooms.delete(room.id);
+      for (const peer of room.members) {
+        if (peer === player) continue;
+        memberships.delete(peer);
+        lobby(peer, packets.build_leave_room_reply());
+      }
+      for (const peer of players.values()) {
+        if (rosterViews.get(peer) === room) rosterViews.delete(peer);
+        lobby(peer, packets.build_remove_room(room.id));
+      }
+      return;
+    }
+    room.members.splice(room.members.indexOf(player), 1);
+    if (room.owner === player) room.owner = room.members[0];
+    for (const peer of room.members) lobby(peer, packets.build_player_left_room(player.playerId));
+    publishRoom(room);
+  }
+
+  function disconnect(player) {
+    if (players.get(player.playerId) !== player) return;
+    players.delete(player.playerId);
+    ratedSetup.delete(player);
+    ratedQueue.delete(player);
+    rosterViews.delete(player);
+    stopWatching(player);
+    leaveRoom(player);
+    for (const room of rooms.values()) clearAdmission(room, player);
+    for (const peer of players.values()) lobby(peer, packets.build_lobby_player_left(player.playerId));
+  }
+
+  function enterLobby(player) {
+    const previous = players.get(player.playerId);
+    if (previous === player) return;
+    if (previous) close(previous);
+    send(player, 14, []);
+    lobby(player, packets.build_local_player_id(player.playerId));
+    if (ratings) sendRating(player);
+    const row = playerRow(player);
+    for (const peer of players.values()) {
+      lobby(player, playerRow(peer));
+      lobby(peer, row);
+    }
+    players.set(player.playerId, player);
+    lobby(player, row);
+    for (const room of rooms.values()) sendRoomRow(player, room);
+  }
+
+  function createRoom(owner, settings, rated = false) {
+    if (rooms.size >= 65535) return null;
+    do { roomId = (roomId % 65535) + 1; } while (rooms.has(roomId));
+    const room = {id: roomId, owner, settings, rated, members: [], invites: new Set(), requests: new Set(),
+      createdAt: performance.now()};
+    rooms.set(room.id, room);
+    return room;
+  }
+
+  function configureRoom(player, room, packet) {
+    const settings = parseSettings(packet, capacities, optionCounts);
+    if (packet[0] === 5 && room?.owner === player && !room.rated) {
+      if (!room.battle && settings?.capacity >= room.members.length) room.settings = settings;
+      publishRoom(room);
+    } else if (packet[0] === 4 && !room && settings) {
+      const created = createRoom(player, settings);
+      if (created) enterRoom(player, created);
+    }
+  }
+
+  function matchRated(player, filters) {
+    const queue = [...ratedQueue];
+    let best;
+    function consider(capacityIndex, spectatorBit, options) {
+      const capacity = capacities[capacityIndex];
+      if (acceptsRatedTable && !acceptsRatedTable(capacity, options)) return;
+      const capacityBit = 1 << capacityIndex;
+      const accepts = preferences => preferences.capacity & capacityBit && preferences.spectators & spectatorBit
+        && options.every((option, index) => preferences.options[index] & (1 << option));
+      if (!accepts(filters)) return;
+      const members = [];
+      let first;
+      for (const [index, [peer, preferences]] of queue.entries()) {
+        if (peer === player || !accepts(preferences)) continue;
+        first ??= index;
+        members.push(peer);
+        if (members.length === capacity - 1) break;
+      }
+      if (members.length !== capacity - 1 || (best && best.first <= first)) return;
+      best = {first, members: [...members, player], settings: {capacity, privacy: 0,
+        spectators: spectatorBit === 2, options}};
+    }
+
+    function chooseOptions(index, choices) {
+      if (index === optionCounts.length) {
+        for (const capacityIndex of capacities.keys()) {
+          for (const spectatorBit of [2, 1]) consider(capacityIndex, spectatorBit, choices);
+        }
+        return;
+      }
+      for (let option = 0; option < optionCounts[index]; option++) {
+        if (filters.options[index] & (1 << option)) chooseOptions(index + 1, [...choices, option]);
+      }
+    }
+
+    chooseOptions(0, []);
+    if (!best) return;
+    const room = createRoom(best.members[0], best.settings, true);
+    if (!room) return;
+    for (const member of best.members) enterRoom(member, room);
+    startBattle(room.owner, room);
+  }
+
+  function readRatedFilters(packet) {
+    if (packet.length !== 4 + Math.ceil(optionBits / 8) || packet[1] > capacityMask ||
+        packet[2] !== 0 || packet[3] > 3) return null;
+    if (optionBits % 8 && packet.at(-1) >>> (optionBits % 8)) return null;
+    // The client packs every option's bits consecutively, low bit first.
+    let bit = 0;
+    const options = optionCounts.map((count, index) => {
+      let mask = 0;
+      for (let option = 0; option < count; option++, bit++) {
+        mask |= ((packet[4 + (bit >> 3)] >> (bit & 7)) & 1) << option;
+      }
+      return mask || optionMasks[index];
+    });
+    return {capacity: packet[1] || capacityMask, spectators: packet[3] || 3, options};
+  }
+
+  function handleRatedAction(player, packet) {
+    if (!ratings || memberships.has(player)) return;
+    const action = packet[0];
+    if (action === 0 && packet.length === 1) {
+      stopWatching(player);
+      ratedSetup.add(player);
+      ratedQueue.delete(player);
+      lobby(player, Buffer.of(2));
+    } else if (ratedSetup.has(player)) {
+      if ((action === 1 || action === 3) && packet.length === 1) {
+        ratedQueue.delete(player);
+        if (action === 1) ratedSetup.delete(player);
+        lobby(player, Buffer.of(action === 1 ? 0 : 2));
+      } else if (action === 2) {
+        const filters = readRatedFilters(packet);
+        if (!filters) return;
+        ratedQueue.set(player, filters);
+        lobby(player, Buffer.concat([Buffer.of(3), packet.subarray(1)]));
+        matchRated(player, filters);
+      }
+    }
+  }
+
+  function handleRoomCommand(player, payload) {
+    const packet = Buffer.from(payload);
+    const action = packet[0];
+    const room = memberships.get(player);
+    if (action < 4) {
+      handleRatedAction(player, packet);
+      return;
+    }
+    if (action === 4 || action === 5) {
+      configureRoom(player, room, packet);
+      return;
+    }
+    if ((action === 6 || action === 7) && packet.length === 9 && room?.owner === player && !room.battle && !room.rated) {
+      const target = players.get(packet.readBigUInt64BE(1));
+      if (!target || target === player) return;
+      if (action === 7) {
+        if (memberships.get(target) === room) leaveRoom(target, packets.build_kicked_room_reply());
+        else clearAdmission(room, target);
+      } else if (!memberships.has(target) && room.members.length < room.settings.capacity) {
+        if (room.requests.has(target)) {
+          enterRoom(target, room);
+        } else if (!room.invites.has(target)) {
+          room.invites.add(target);
+          lobby(player, packets.build_host_invitation_added(target.playerId));
+          lobby(target, packets.build_room_invitation(room.id));
+        }
+      }
+      return;
+    }
+    if (packet.length !== 3) return;
+    const target = rooms.get(packet.readUInt16BE(1));
+    if (action === 8 && target && !target.rated && !target.battle && !room && target.members.length < target.settings.capacity) {
+      if (target.settings.privacy === OPEN || target.invites.has(player)) {
+        enterRoom(player, target);
+      } else if (!target.requests.has(player)) {
+        target.requests.add(player);
+        lobby(player, new PacketBuilder().u8(12).u16(target.id).finish());
+        lobby(target.owner, new PacketBuilder().u8(16).u64(player.playerId).finish());
+      }
+    } else if (action === 9 && target) {
+      if (target === room) leaveRoom(player);
+      else clearAdmission(target, player);
+    } else if (action === 10 && !room) {
+      if (watchedRooms.get(player) === target) return;
+      if (ratedSetup.has(player)) return;
+      stopWatching(player);
+      if (target?.settings.spectators && target.battle?.watch?.(player)) watchedRooms.set(player, target);
+    } else if (action === 11) {
+      if (target) {
+        rosterViews.set(player, target);
+        sendRoomRow(player, target);
+      } else {
+        rosterViews.delete(player);
+      }
+    }
+  }
+
+  function stopWatching(player) {
+    const room = watchedRooms.get(player);
+    if (!room) return;
+    watchedRooms.delete(player);
+    room.battle?.unwatch(player);
+  }
+
+  function clearMatch(room) {
+    room.battle?.close();
+    room.battle = null;
+    room.concludedAt = undefined;
+    for (const [player, watched] of watchedRooms) if (watched === room) watchedRooms.delete(player);
+  }
+
+  function recordRatedResult(room, participants, places, drawn) {
+    room.concludedAt = performance.now();
+    let changes;
+    try {
+      if (participants.length) changes = ratings.recordPlacements(participants, places, drawn);
+    } catch (error) {
+      console.error('Unable to persist game ratings:', error.message);
+    }
+    for (const player of participants) {
+      if (players.get(player.playerId) !== player) continue;
+      sendRating(player);
+      for (const peer of players.values()) lobby(peer, playerRow(player));
+      if (memberships.get(player) === room) {
+        for (const peer of room.members) lobby(peer, playerRow(player, true));
+      }
+    }
+    publishRoom(room);
+    return changes;
+  }
+
+  function relayText(player, payload) {
+    if (players.get(player.playerId) !== player || payload.length < 3) return;
+    const room = memberships.get(player);
+    const [channel, count] = payload;
+    if ((channel !== 0 && !(channel === 1 && room)) || !count || count > 80) return;
+    if (huffman.decode(payload.subarray(2), count).length !== count) return;
+    const packet = chatPacket(room, player, payload.subarray(1));
+    if (packet.length > 255) return;
+    for (const peer of room?.members ?? players.values()) send(peer, 11, packet);
+  }
+
+  function startBattle(player, room) {
+    if (room?.owner !== player || room.battle) return;
+    let message;
+    if (room.members.length < 2) {
+      message = 'At least two players are needed to start a battle.';
+    } else {
+      try {
+        room.battle = startMatch({members: room.members.slice(), capacity: room.settings.capacity,
+          options: room.settings.options, send, rated: room.rated,
+          rateResult: room.rated ? (players, places, drawn) => recordRatedResult(room, players, places, drawn) : undefined,
+          finishMatch() {
+            room.concludedAt = performance.now();
+            publishRoom(room);
+          },
+          startUnratedRematch() {
+            room.rated = false;
+            room.concludedAt = undefined;
+            room.createdAt = performance.now();
+            publishRoom(room);
+          }});
+        if (room.battle) {
+          for (const other of new Set([...room.requests, ...room.invites])) clearAdmission(room, other);
+          publishRoom(room);
+          room.battle.start();
+          return;
+        }
+        message = setupMessage;
+      } catch (error) {
+        clearMatch(room);
+        if (error.code !== 'ENOENT') console.error(`${gameName} match setup`, error.message);
+        publishRoom(room);
+        message = unavailableMessage;
+      }
+    }
+    const compressed = Buffer.concat([Buffer.of(message.length), huffman.encode(Buffer.from(message, 'ascii'))]);
+    send(player, 11, chatPacket(room, null, compressed));
+  }
+
+  function handle(player, opcode, payload) {
+    if (opcode === startOpcode) {
+      if (!memberships.get(player)?.rated) startBattle(player, memberships.get(player));
+      return true;
+    }
+    switch (opcode) {
+      case 7:
+        if (ratings && payload.length === 2 && payload[0] === 0) {
+          send(player, 6, ratings.leaderboard(player, payload[1]));
+          return true;
+        }
+        return service?.handle(player, opcode, payload) ?? false;
+      case 9:
+        enterLobby(player);
+        return true;
+      case 10:
+        disconnect(player);
+        send(player, 15, []);
+        return true;
+      case 11:
+        if (players.get(player.playerId) === player) handleRoomCommand(player, payload);
+        return true;
+      case 12:
+        relayText(player, payload);
+        return true;
+      default:
+        if (Object.hasOwn(clientMatchLengths, opcode)) {
+          const room = memberships.get(player);
+          if (room?.battle?.command(player, opcode, payload)) {
+            clearMatch(room);
+            publishRoom(room);
+          } else if (!room) {
+            watchedRooms.get(player)?.battle?.spectatorCommand?.(player, opcode, payload);
+          }
+          return true;
+        }
+        return service?.handle(player, opcode, payload) ?? false;
+    }
+  }
+
+  return {handle, disconnect, clientLengths: {...service?.clientLengths, ...clientMatchLengths},
+    serverLengths: {...service?.serverLengths, ...serverMatchLengths}};
+}

@@ -961,10 +961,7 @@ def build_player_joined_room(
     packet.extend(disp.encode("cp1252", errors="replace"))
     packet.append(0)
     packet.extend((rating & 0xFFFF).to_bytes(2, "big"))
-    # rated-games varint: (rated_games << 1) | rated_flag; base-128, single byte
-    # while under 128, which covers 0 and small counts.
-    rated_field = (rated_games << 1) & 0x7F
-    packet.append(rated_field)
+    packet.extend(PacketBuilder().varint7(rated_games << 1).finish())
     packet.append(crown & 0xFF)
     packet.append(options & 0xFF)
     return bytes(packet)
@@ -1241,7 +1238,7 @@ def build_lobby_player(
 
       [u8 5][u64 BE uid][cstring name][cstring previousName]
       [cstring displayName][u32 BE secondsAgo][u16 BE rating]
-      [u8 (ratedGames << 1) | flag][u8 icon][u8 options]
+      [varint (ratedGames << 1) | flag][u8 icon][u8 options]
 
     PROVEN by execution: driven through the real connection path (stubbed qk
     socket) into ke.a, every field round-tripped exactly -- tj.field_cc=42,
@@ -1263,10 +1260,8 @@ def build_lobby_player(
     """
     if not 0 <= rating <= 0xFFFF:
         raise ValueError(f"rating must fit in u16, got {rating}")
-    if not 0 <= rated_games <= 0x7F:
-        raise ValueError(
-            f"rated_games must fit in 7 bits (packed as games << 1 | flag), got {rated_games}"
-        )
+    if not 0 <= rated_games <= 0x3FFFFFFF:
+        raise ValueError(f"rated_games does not fit in the lobby counter: {rated_games}")
     return (
         PacketBuilder()
         .u8(5)
@@ -1276,7 +1271,7 @@ def build_lobby_player(
         .cstring(name if display_name is None else display_name)
         .u32(seconds_ago)
         .u16(rating)
-        .u8((rated_games << 1) | (1 if flag else 0))
+        .varint7((rated_games << 1) | (1 if flag else 0))
         .u8(icon)
         .u8(options)
         .finish()

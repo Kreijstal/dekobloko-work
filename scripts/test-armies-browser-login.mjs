@@ -76,6 +76,30 @@ test('fragmented AOG startup requests return correctly framed coat, profile and 
   assert.notDeepEqual([...state.chunks[0].subarray(1)], [...coat]);
 });
 
+test('AOG campaign map writes selection flags to the original boolean array', () => {
+  const file = 'games/armiesofgielinor/CampaignMenu.java';
+  const source = `var3 = new boolean[this.missionEntries.size((byte) 117)];
+    ((byte[]) (var3))[var4.entryId] = (byte) (var4.selectable ? 1 : 0);`;
+  const patched = patchGameCompatibility(source, file);
+  assert.equal(patched, `var3 = new boolean[this.missionEntries.size((byte) 117)];
+    ((boolean[]) (var3))[var4.entryId] = var4.selectable;`);
+  assert.equal(patchGameCompatibility(patched, file), patched);
+  assert.equal(patchGameCompatibility(source, 'games/other/CampaignMenu.java'), source);
+});
+
+test('AOG results pointer sends the same rematch command as the battle menu', t => {
+  const repository = process.env.FUNORB_DECOMPILED_DIR || fileURLToPath(new URL('../../funorb-decompiled/', import.meta.url));
+  const file = 'games/armiesofgielinor/GameplayController.java';
+  const sourceFile = path.join(repository, file);
+  if (!existsSync(sourceFile)) return t.skip('Readable AOG checkout unavailable');
+  const source = readFileSync(sourceFile, 'utf8');
+  const patched = patchGameCompatibility(source, file);
+  assert.notEqual(patched, source);
+  assert.match(patched, /if \(param0 == 24\) \{\s*this\.requestRematch\(122\);\s*return;/);
+  assert.equal(patchGameCompatibility(patched, file), patched);
+  assert.equal(patchGameCompatibility(source, 'games/other/GameplayController.java'), source);
+});
+
 test('AOG connection initializes its session, sends the preamble and preserves failure states', t => {
   const repository = process.env.FUNORB_DECOMPILED_DIR || fileURLToPath(new URL('../../funorb-decompiled/', import.meta.url));
   const file = path.join(repository, 'games/armiesofgielinor/EffectPresentation.java');
@@ -86,7 +110,7 @@ test('AOG connection initializes its session, sends the preamble and preserves f
   assert.notEqual(patched, source);
   assert.equal(patchGameCompatibility(patched, 'games/armiesofgielinor/EffectPresentation.java'), patched);
   assert.equal(patchGameCompatibility(source, 'games/other/EffectPresentation.java'), source);
-  const start = patched.indexOf('    final static boolean a(boolean param0, int param1) {');
+  const start = patched.indexOf('    final static boolean advanceSessionSocketRequest(boolean param0, int param1) {');
   const end = patched.indexOf('\n    public final void advanceFrame', start);
   assert.ok(start >= 0 && end > start);
   const method = patched.slice(start, end);
@@ -107,7 +131,7 @@ class PlatformTaskService {
   PlatformTask openSocketAsync(int port, byte guard, String host) { return task; }
 }
 class AccountRegistrationForm { static PlatformTask field_J; }
-class wj { static PlatformTaskService field_n = new PlatformTaskService(); }
+class ScoreLeaderboardRequest { static PlatformTaskService field_n = new PlatformTaskService(); }
 class ProceduralMapSupport { static int field_d = 43594; }
 class AccountNameNormalizer { static String field_c = "localhost"; }
 class MonotonicClockSupport { static long monotonicMillis(int guard) { return 123L; } }
@@ -124,7 +148,7 @@ class CipherPacketBuffer { int position = 99; }
 class ByteStorage { static CipherPacketBuffer incomingPacket = new CipherPacketBuffer(); }
 class EmailValidator { static CipherPacketBuffer outgoingPacket = new CipherPacketBuffer(); }
 class SpectateRoomRequestSupport { static Object connectionState; }
-class sg { static Object field_a = new Object(); }
+class AccountHandshakeStateSupport { static Object field_a = new Object(); }
 class DirectByteStorage { static Object field_o = new Object(); }
 class QuickChatCommandDefinition { static int thirdPreviousOpcode; }
 class PrintCoatConsoleCommand { static int secondPreviousOpcode; }
@@ -134,14 +158,14 @@ class CampaignRewardPreview { static int field_d = 123; }
 class SpriteDropdownMenu { static int field_v = 456; }
 class ChatMessageWriteSupport {
   static int writes;
-  static void a(int game, boolean ignored, int first, CipherPacketBuffer packet, int second) {
+  static void writeSessionHandshakeRecord(int game, boolean ignored, int first, CipherPacketBuffer packet, int second) {
     if (game != 68 || ignored || first != 123 || second != 456 || packet.position != 0) throw new AssertionError("preamble arguments");
     writes++; packet.position = 8;
   }
 }
-class hb {
+class SessionIoSupport {
   static int flushes;
-  static void $cfr$intArgs$a$e9dea5688aa5(int guard, int opcode) {
+  static void flushSessionPacketsWithIntGuard(int guard, int opcode) {
     if (guard != 83 || opcode != -1 || EmailValidator.outgoingPacket.position != 8) throw new AssertionError("flush");
     flushes++;
   }
@@ -151,29 +175,30 @@ public class AogConnectionProbe {
   static void check(boolean value) { if (!value) throw new AssertionError(); }
   static void reset(int status) {
     AccountRegistrationForm.field_J = null;
-    wj.field_n.task.status = status;
+    ScoreLeaderboardRequest.field_n.task.status = status;
     MoveAttackRequest.sessionSocket = null;
     SpectateRoomRequestSupport.connectionState = null;
     BufferedSocket.fail = false;
     EmailValidator.outgoingPacket.position = ByteStorage.incomingPacket.position = 99;
-    ChatMessageWriteSupport.writes = hb.flushes = 0;
+    ChatMessageWriteSupport.writes = SessionIoSupport.flushes = 0;
   }
   public static void main(String[] args) {
-    reset(0); check(!EffectPresentation.a(false, 0)); check(AccountRegistrationForm.field_J == wj.field_n.task);
-    check(MoveAttackRequest.sessionSocket == null && hb.flushes == 0);
+    reset(0); check(!EffectPresentation.advanceSessionSocketRequest(false, 0));
+    check(AccountRegistrationForm.field_J == ScoreLeaderboardRequest.field_n.task);
+    check(MoveAttackRequest.sessionSocket == null && SessionIoSupport.flushes == 0);
     for (boolean reconnect : new boolean[]{false, true}) {
-      reset(1); check(EffectPresentation.a(reconnect, 0));
-      check(AccountRegistrationForm.field_J == null && MoveAttackRequest.sessionSocket.socket == wj.field_n.task.result);
-      check(SpectateRoomRequestSupport.connectionState == sg.field_a);
-      check(ByteStorage.incomingPacket.position == 0 && ChatMessageWriteSupport.writes == 1 && hb.flushes == 1);
+      reset(1); check(EffectPresentation.advanceSessionSocketRequest(reconnect, 0));
+      check(AccountRegistrationForm.field_J == null && MoveAttackRequest.sessionSocket.socket == ScoreLeaderboardRequest.field_n.task.result);
+      check(SpectateRoomRequestSupport.connectionState == AccountHandshakeStateSupport.field_a);
+      check(ByteStorage.incomingPacket.position == 0 && ChatMessageWriteSupport.writes == 1 && SessionIoSupport.flushes == 1);
       int expected = reconnect ? -2 : -1;
       check(QuickChatCommandDefinition.thirdPreviousOpcode == expected && PrintCoatConsoleCommand.secondPreviousOpcode == expected && TurnTimerDial.previousOpcode == expected);
       check(SummonEvent.field_G == 123 && CampaignMenuButton.lastPacketReadMillis == 123);
     }
-    reset(2); check(EffectPresentation.a(false, 0)); check(SpectateRoomRequestSupport.connectionState == DirectByteStorage.field_o);
-    check(MoveAttackRequest.sessionSocket == null && AccountRegistrationForm.field_J == null && hb.flushes == 0);
-    reset(1); BufferedSocket.fail = true; check(EffectPresentation.a(false, 0));
-    check(SpectateRoomRequestSupport.connectionState == DirectByteStorage.field_o && AccountRegistrationForm.field_J == null && hb.flushes == 0);
+    reset(2); check(EffectPresentation.advanceSessionSocketRequest(false, 0)); check(SpectateRoomRequestSupport.connectionState == DirectByteStorage.field_o);
+    check(MoveAttackRequest.sessionSocket == null && AccountRegistrationForm.field_J == null && SessionIoSupport.flushes == 0);
+    reset(1); BufferedSocket.fail = true; check(EffectPresentation.advanceSessionSocketRequest(false, 0));
+    check(SpectateRoomRequestSupport.connectionState == DirectByteStorage.field_o && AccountRegistrationForm.field_J == null && SessionIoSupport.flushes == 0);
     System.out.println("pending, fresh login, reconnect, failed task and failed socket: passed");
   }
 }`);

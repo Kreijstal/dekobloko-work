@@ -737,9 +737,7 @@ function build_player_joined_room(player_id, name, opts = {}) {
   const rating_buf = Buffer.alloc(2);
   rating_buf.writeUInt16BE(rating & 0xffff, 0);
   parts.push(rating_buf);
-  // rated-games varint: (rated_games << 1) | rated_flag, masked to 7 bits --
-  // faithful to packets.py, which shifts then truncates.
-  parts.push(Buffer.from([(rated_games << 1) & 0x7f]));
+  parts.push(new PacketBuilder().varint7(rated_games * 2).finish());
   parts.push(Buffer.from([crown & 0xff]));
   parts.push(Buffer.from([options & 0xff]));
   return Buffer.concat(parts);
@@ -930,11 +928,8 @@ function build_lobby_player(uid, name, rating, opts = {}) {
   if (!(rating >= 0 && rating <= 0xffff)) {
     throw new ValueError("rating must fit in u16, got " + rating);
   }
-  if (!(rated_games >= 0 && rated_games <= 0x7f)) {
-    throw new ValueError(
-      "rated_games must fit in 7 bits (packed as games << 1 | flag), got " +
-        rated_games
-    );
+  if (!Number.isInteger(rated_games) || rated_games < 0 || rated_games > 0x3fffffff) {
+    throw new ValueError("rated_games does not fit in the lobby counter: " + rated_games);
   }
   return new PacketBuilder()
     .u8(5)
@@ -944,7 +939,7 @@ function build_lobby_player(uid, name, rating, opts = {}) {
     .cstring(display_name === null ? name : display_name)
     .u32(seconds_ago)
     .u16(rating)
-    .u8((rated_games << 1) | (flag ? 1 : 0))
+    .varint7(rated_games * 2 + (flag ? 1 : 0))
     .u8(icon)
     .u8(options)
     .finish();

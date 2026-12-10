@@ -790,13 +790,12 @@ test("host_identity_invariant_player_id_equals_uid_for", () => {
 });
 
 test("lobby_reentry_resends_bootstrap_after_menu_round_trip", () => {
-  const original_lobby = lobbyMod.LOBBY;
   const original_roster = process.env.DEKOBLOKO_ROSTER;
   const fresh = fresh_lobby();
-  lobbyMod.LOBBY = fresh;
   process.env.DEKOBLOKO_ROSTER = "rows";
   try {
     const sink = new PacketSink();
+    sink.lobby = fresh;
     const proto = gameMod.GameSession.prototype;
     fresh.join(sink); // the session stays registered across the round trip
 
@@ -818,7 +817,6 @@ test("lobby_reentry_resends_bootstrap_after_menu_round_trip", () => {
     proto._ensure_lobby_bootstrap.call(sink, "entry-two-again");
     assert.strictEqual(sink.frame14_count(), 2);
   } finally {
-    lobbyMod.LOBBY = original_lobby;
     if (original_roster === undefined) delete process.env.DEKOBLOKO_ROSTER;
     else process.env.DEKOBLOKO_ROSTER = original_roster;
   }

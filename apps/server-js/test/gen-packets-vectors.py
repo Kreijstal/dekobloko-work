@@ -414,6 +414,8 @@ def main():
     add_build("build_player_joined_room", "full", [42, "GUEST"],
               {"display_name": "Guesty", "rating": 1487, "rated_games": 37,
                "crown": 3, "options": 1})
+    add_build("build_player_joined_room", "multi_byte_games", [42, "GUEST"],
+              {"rated_games": 64, "crown": 3, "options": 1})
 
     add_build("build_player_left_room", "plain", [42])
     add_build("build_player_left_room", "kicked", [42], {"reason": 3})
@@ -458,9 +460,11 @@ def main():
                "seconds_ago": 600, "icon": 3})
     add_build("build_lobby_player", "display_override", [7, "Bob", 0],
               {"display_name": "Bobby"})
+    add_build("build_lobby_player", "multi_byte_games", [1, "X", 1500],
+              {"rated_games": 128, "flag": True, "icon": 3, "options": 1})
     add_build("build_lobby_player", "err_rating", [1, "X", 65536], error=True)
     add_build("build_lobby_player", "err_rated_games", [1, "X", 0],
-              {"rated_games": 128}, error=True)
+              {"rated_games": 0x40000000}, error=True)
 
     add_build("build_social_list_complete", "mode2_default", [])
     add_build("build_social_list_complete", "mode3", [], {"mode": 3})

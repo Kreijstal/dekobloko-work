@@ -28,7 +28,7 @@ const cryptoNode = require("crypto");
 
 const lobbyModule = require("./lobby.js");
 const { AccountStore } = require("./accounts.js");
-const { ValueError, RsaPrivateKey, signed32 } = require("./crypto.js");
+const { ValueError, RsaPrivateKey } = require("./crypto.js");
 const { EOFError } = require("./io.js");
 const { PacketReader, parse_login_body } = require("./login.js");
 const huffman = require("./huffman.js");
@@ -131,13 +131,17 @@ class GameSession {
     this.sock = sock;
     this.config = config;
     this.peer = peer;
-    this.rsa_key = RsaPrivateKey.from_json(config.rsa_key_path);
-    this.accounts = new AccountStore(config.accounts_path, config.auto_register);
+    this.rsa_key = opts.rsaKey ?? RsaPrivateKey.from_json(config.rsa_key_path);
+    this.lobby = opts.lobby ?? lobbyModule.LOBBY;
+    this.authenticate = opts.authenticate ?? ((credentials) => {
+      const accountName = this.accounts.username_for_player_id(credentials.username_raw) ?? credentials.username;
+      const result = this.accounts.authenticate(accountName, credentials.password);
+      return result.ok ? {name: result.display_name, playerId: this.accounts.player_id(accountName)} : null;
+    });
+    if (!opts.authenticate) this.accounts = new AccountStore(config.accounts_path, config.auto_register);
     this.codec = null;
     this.display_name = config.display_name;
-    // Account key this session authenticated as. Set at login; the default
-    // only matters for a session that never gets that far.
-    this.account_name = config.display_name;
+    this.playerId = null;
     this.current_game = null;
     this.player_slot = null;
     this._lobby_ready = false;
@@ -187,12 +191,6 @@ class GameSession {
     await this._send_raw(Buffer.from([value & 0xff]));
   }
 
-  async _write_u64(value) {
-    const buf = Buffer.alloc(8);
-    buf.writeBigUInt64BE(BigInt(value) & 0xffffffffffffffffn, 0);
-    await this._send_raw(buf);
-  }
-
   // ---- entry point ------------------------------------------------------------
 
   async run_after_opcode(opcode) {
@@ -212,17 +210,10 @@ class GameSession {
   }
 
   async _handle_seeded_login() {
-    const target = (await this._read_exact(1))[0];
-    // secrets.randbits(64)
-    const challenge = cryptoNode.randomBytes(8).readBigUInt64BE(0);
-    console.log(
-      "[game] " + this.peer +
-      " login-target=" + target +
-      " challenge=0x" + challenge.toString(16).padStart(16, "0")
-    );
-
-    await this._write_u8(0);
-    await this._write_u64(challenge);
+    await this._read_exact(1); // Login target.
+    const seedBytes = cryptoNode.randomBytes(8);
+    const challenge = seedBytes.readBigUInt64BE(0);
+    await this._send_raw(Buffer.concat([Buffer.of(0), seedBytes]));
 
     const login_opcode = (await this._read_exact(1))[0];
     if (login_opcode !== 16 && login_opcode !== 18) {
@@ -232,62 +223,30 @@ class GameSession {
 
     const length = (await this._read_exact(2)).readUInt16BE(0);
     const body = await this._read_exact(length);
-    console.log(
-      "[game] " + this.peer +
-      " login opcode=" + login_opcode +
-      " length=" + length + " body=" +
-      require("./io.js").hex_preview(body)
-    );
-
     let parsed;
     try {
       parsed = parse_login_body(body, this.rsa_key, challenge);
-    } catch (exc) {
-      console.log("[auth] " + this.peer + " login parse failed: " + exc.message);
+    } catch {
       await this._send_login_error(3, "Could not parse the login block.");
       return;
     }
-    this._log_login(parsed);
 
     if (!parsed.challenge_matches) {
       await this._send_login_error(3, "Login seed challenge mismatch.");
       return;
     }
 
-    // The username slot may hold a RECONNECT ID rather than a packed name.
-    // Resolve a known id back to its account BEFORE authenticating.
-    let login_name = parsed.credentials.username;
-    const reconnect_as = this.accounts.username_for_player_id(
-      parsed.credentials.username_raw
-    );
-    if (reconnect_as !== null && reconnect_as !== undefined) {
-      console.log(
-        "[auth] " + this.peer +
-        " reconnect id=" + parsed.credentials.username_raw +
-        " -> account '" + reconnect_as + "' (slot held an id, not a name)"
-      );
-      login_name = reconnect_as;
-    }
-
-    const auth = this.accounts.authenticate(login_name, parsed.credentials.password);
-    if (!auth.ok) {
-      console.log(
-        "[auth] " + this.peer +
-        " denied username='" + parsed.credentials.username +
-        "' reason=" + auth.reason
-      );
+    const auth = this.authenticate(parsed.credentials);
+    if (!auth) {
       await this._send_login_error(3, "Invalid username or password.");
       return;
     }
 
-    this.display_name = auth.display_name || this.config.display_name;
-    // Remember which ACCOUNT this session belongs to, not just its display
-    // name -- the player id must be derived from the account key so the
-    // reconnect lookup above finds it again.
-    this.account_name = login_name;
+    this.display_name = auth.name || this.config.display_name;
+    this.playerId = auth.playerId;
     this.codec = new PacketCodec(parsed.client_seed);
     await this._send_login_success();
-    lobbyModule.LOBBY.join(this);
+    this.lobby.join(this);
     this._start_keepalive();
     try {
       // Welcome text is deferred with the bootstrap; anything sent before the
@@ -295,18 +254,17 @@ class GameSession {
       await this._run_packet_loop();
     } finally {
       this._stop_keepalive();
-      lobbyModule.LOBBY.leave(this);
+      this.lobby.leave(this);
     }
   }
 
   async _handle_direct_login(opcode) {
     const length = (await this._read_exact(2)).readUInt16BE(0);
-    const body = await this._read_exact(length);
+    await this._read_exact(length);
     console.log(
       "[game] " + this.peer +
       " direct/create opcode=" + opcode +
-      " length=" + length + " body=" +
-      require("./io.js").hex_preview(body)
+      " length=" + length
     );
     await this._write_u8(2);
   }
@@ -317,9 +275,7 @@ class GameSession {
     if (payload.length > 255) {
       throw new ValueError("login error payload must fit in one byte");
     }
-    await this._write_u8(code);
-    await this._write_u8(payload.length);
-    await this._send_raw(payload);
+    await this._send_raw(Buffer.concat([Buffer.of(code, payload.length), payload]));
     console.log(
       "[game] " + this.peer +
       " login error code=" + code + " message='" + message + "'"
@@ -328,11 +284,8 @@ class GameSession {
 
   async _send_login_success() {
     const payload = [];
-    // Per-account id, NOT config.player_id. The client echoes this back in
-    // the username slot on reconnect.
-    const player_id = this.accounts.player_id(this.account_name);
     const idbuf = Buffer.alloc(8);
-    idbuf.writeBigUInt64BE(BigInt(player_id) & 0xffffffffffffffffn, 0);
+    idbuf.writeBigUInt64BE(BigInt(this.playerId) & 0xffffffffffffffffn, 0);
     payload.push(idbuf);
     payload.push(Buffer.from([0])); // moderator/staff level
     payload.push(Buffer.from([0])); // account state byte
@@ -353,43 +306,10 @@ class GameSession {
       throw new ValueError("login payload must fit in one byte");
     }
 
-    await this._write_u8(0);
-    await this._write_u8(body.length);
-    await this._send_raw(body);
+    await this._send_raw(Buffer.concat([Buffer.of(0, body.length), body]));
     console.log(
       "[game] " + this.peer +
       " login success display_name='" + this.display_name + "'"
-    );
-  }
-
-  _log_login(parsed) {
-    console.log(
-      "[auth] " + this.peer +
-      " revision=" + parsed.prefix.client_revision +
-      " client_detail=0x" +
-      parsed.prefix.client_detail.toString(16).padStart(16, "0") +
-      " flags=0x" + parsed.prefix.flags.toString(16).padStart(2, "0") +
-      " client_string='" + parsed.prefix.client_string + "'"
-    );
-    console.log(
-      "[auth] " + this.peer +
-      " rsa_len=" + parsed.rsa_plain.length +
-      " xtea_keys=[" + parsed.xtea_keys.map(signed32).join(", ") + "]" +
-      " xtea_plain_length=" + parsed.xtea_plain_length
-    );
-    console.log(
-      "[auth] " + this.peer +
-      " client_seed=[" + parsed.client_seed_signed.join(", ") + "]" +
-      " challenge=0x" +
-      parsed.challenge_seed.toString(16).padStart(16, "0") +
-      " match=" + parsed.challenge_matches
-    );
-    console.log(
-      "[auth] " + this.peer +
-      " username='" + parsed.credentials.username + "'" +
-      " password_len=" + parsed.credentials.password.length +
-      " kind=" + parsed.credentials.credential_kind +
-      " login_mode=" + parsed.credentials.login_mode
     );
   }
 
@@ -437,13 +357,10 @@ class GameSession {
 
   send_lobby_roster(rows) {
     // One frame-10/mode-5 packet per row; MUST follow send_lobby_bootstrap().
-    for (const row of rows) {
+    for (const [uid, name, rating, rated_games] of rows) {
       this._send_packet(
         10,
-        build_lobby_player(row[0], row[1], {
-          rating: row[2],
-          rated_games: row[3],
-        })
+        build_lobby_player(uid, name, rating, { rated_games })
       );
     }
     console.log(
@@ -881,11 +798,11 @@ class GameSession {
         ) {
           const stage = this._decode_progress_record(packet.payload);
           if (stage !== null) {
-            lobbyModule.LOBBY.record_progress(this.display_name, stage);
+            this.lobby.record_progress(this.display_name, stage);
           }
           continue;
         }
-        const progress = lobbyModule.LOBBY.progress_for(this.display_name);
+        const progress = this.lobby.progress_for(this.display_name);
         this._send_packet(4, build_sb_reply(progress));
         console.log(
           "[game] " + this.peer +
@@ -925,12 +842,12 @@ class GameSession {
               hex_spaced(packet.payload)
             );
           } else {
-            lobbyModule.LOBBY.record_earned_achievement(this.display_name, index);
+            this.lobby.record_earned_achievement(this.display_name, index);
           }
           continue;
         }
         // Short form: ACHIEVEMENTS request -> status-0 reply with the mask.
-        const earned = lobbyModule.LOBBY.achievements_for(this.display_name);
+        const earned = this.lobby.achievements_for(this.display_name);
         this._send_packet(3, build_achievements_reply(earned));
         const names = lobbyModule.Lobby.ACHIEVEMENT_NAMES;
         const earned_names = earned
@@ -971,10 +888,10 @@ class GameSession {
           } else {
             const game_id = packet.payload.readUInt16BE(1);
             if (game_id === 0) {
-              lobbyModule.LOBBY.stop_spectating(this);
+              this.lobby.stop_spectating(this);
               console.log("[lobby] " + this.peer + " stopped spectating");
             } else {
-              lobbyModule.LOBBY.spectate_game(this, game_id);
+              this.lobby.spectate_game(this, game_id);
               console.log(
                 "[lobby] " + this.peer +
                 " requested spectate game=" + game_id
@@ -986,12 +903,12 @@ class GameSession {
           // SPECTATE_GAME points at a live simulation. uc.field_g = our id
           // BEFORE the YOU_JOINED_ROOM reply so the host check
           // (uc.field_g == room.ownerId, ig.java:773) holds on first render.
-          const owner_id = this.accounts.player_id(this.account_name);
+          const owner_id = this.playerId;
           this._send_local_player_id(owner_id);
           const opts = lobbyModule.Lobby.parse_game_specific_options(
             packet.payload.subarray(1)
           );
-          const room_id = lobbyModule.LOBBY.create_game(this, opts).game_id;
+          const room_id = this.lobby.create_game(this, opts).game_id;
           console.log(
             "[lobby] " + this.peer +
             " CREATE_UNRATED_GAME -> room id=" + room_id +
@@ -1001,7 +918,7 @@ class GameSession {
           );
         } else if (action === 5 && rooms_enabled) {
           // SET_ROOM_OPTIONS: host moved a waiting-room selector.
-          const applied = lobbyModule.LOBBY.apply_room_options(
+          const applied = this.lobby.apply_room_options(
             this,
             packet.payload.subarray(1)
           );
@@ -1019,10 +936,8 @@ class GameSession {
           if (room_id !== null) {
             // Our own id into uc.field_g: in someone else's room this will
             // NOT equal the owner id, so the client shows us as a guest.
-            this._send_local_player_id(
-              this.accounts.player_id(this.account_name)
-            );
-            lobbyModule.LOBBY.join_game(this, room_id);
+            this._send_local_player_id(this.playerId);
+            this.lobby.join_game(this, room_id);
           }
           console.log("[lobby] " + this.peer + " JOIN_ROOM id=" + room_id);
         } else if (action === 9 && rooms_enabled) {
@@ -1030,7 +945,7 @@ class GameSession {
           // clear uc.field_g back to the -1 sentinel.
           const room_id =
             packet.payload.length >= 3 ? packet.payload.readUInt16BE(1) : null;
-          lobbyModule.LOBBY.leave_game(this, false);
+          this.lobby.leave_game(this, false);
           this._send_packet(10, build_leave_room_reply());
           this._send_local_player_id(GameSession._LOCAL_ID_RESET);
           console.log(
@@ -1044,7 +959,7 @@ class GameSession {
             packet.payload.length >= 9 ? u64_be(packet.payload, 1) : null;
           const accepted =
             invited_uid !== null
-              ? lobbyModule.LOBBY.invite_player(this, invited_uid)
+              ? this.lobby.invite_player(this, invited_uid)
               : false;
           console.log(
             "[lobby] " + this.peer +
@@ -1056,7 +971,7 @@ class GameSession {
             packet.payload.length >= 9 ? u64_be(packet.payload, 1) : null;
           const kicked =
             kicked_uid !== null
-              ? lobbyModule.LOBBY.kick_player(this, kicked_uid)
+              ? this.lobby.kick_player(this, kicked_uid)
               : false;
           console.log(
             "[lobby] " + this.peer +
@@ -1103,7 +1018,7 @@ class GameSession {
           const key = packet.payload.readUInt16BE(2);
           const rows = packet.payload[4];
           const vcols = packet.payload[5];
-          const entries = lobbyModule.LOBBY.hiscore_rows(
+          const entries = this.lobby.hiscore_rows(
             key,
             rows,
             vcols,
@@ -1135,7 +1050,7 @@ class GameSession {
           // The ack echoes kn.field_u VERBATIM; an unmatched ack leaves the
           // record queued and re-draining forever.
           const seq = packet.payload.readUInt16BE(1);
-          lobbyModule.LOBBY.record_achievement(this, packet.payload);
+          this.lobby.record_achievement(this, packet.payload);
           this._send_packet(2, build_achievement_ack(seq, 0));
           console.log(
             "[game] " + this.peer +
@@ -1185,7 +1100,7 @@ class GameSession {
         if (text) {
           // Relay the client's own compressed bytes rather than recompressing:
           // receivers decompress with the same table.
-          lobbyModule.LOBBY.relay_chat_payload(
+          this.lobby.relay_chat_payload(
             this,
             count,
             packet.payload.subarray(2),
@@ -1204,7 +1119,7 @@ class GameSession {
         ) {
           const channel = packet.payload[0];
           const quickchat_id = packet.payload.readUInt16BE(1);
-          lobbyModule.LOBBY.relay_quickchat(this, quickchat_id, channel);
+          this.lobby.relay_quickchat(this, quickchat_id, channel);
           console.log(
             "[quickchat] " + this.peer +
             " <" + this.display_name + "> ch=" + channel +
@@ -1223,20 +1138,19 @@ class GameSession {
         const message = this._parse_client_chat_packet(packet.payload);
         if (message) {
           console.log("[chat] " + this.peer + " " + this.display_name + ": " + message);
-          lobbyModule.LOBBY.handle_chat_or_command(this, message);
+          this.lobby.handle_chat_or_command(this, message);
         }
         continue;
       }
 
       if (packet.opcode === 58) {
         this._ensure_lobby_bootstrap("lobby button (58)");
-        lobbyModule.LOBBY.handle_lobby_button(this);
+        this.lobby.handle_lobby_button(this);
         continue;
       }
 
       if (packet.opcode === 9) {
-        this._ensure_lobby_bootstrap("game list request (9)");
-        lobbyModule.LOBBY.send_games(this);
+        if (!this._ensure_lobby_bootstrap("game list request (9)")) this.lobby.send_room_list(this);
         continue;
       }
 
@@ -1272,7 +1186,7 @@ class GameSession {
       if (packet.opcode === 62) {
         const game = this.current_game;
         if (game === null || game === undefined || !game.resign_player(this)) {
-          lobbyModule.LOBBY.leave_game(this);
+          this.lobby.leave_game(this);
         }
         continue;
       }
@@ -1303,7 +1217,7 @@ class GameSession {
       const message = this._try_parse_client_text_packet(packet.payload);
       if (message) {
         console.log("[chat] " + this.peer + " " + this.display_name + ": " + message);
-        lobbyModule.LOBBY.handle_chat_or_command(this, message);
+        this.lobby.handle_chat_or_command(this, message);
       }
     }
   }
@@ -1369,18 +1283,19 @@ class GameSession {
     // deliberately lazy AND deliberately not gated on _lobby_ready: the lobby
     // request arrives on a different connection than the heartbeat (full
     // evidence trail in game.py). The request is its own readiness proof.
-    if (this._lobby_bootstrapped) return;
+    if (this._lobby_bootstrapped) return false;
     this._lobby_bootstrapped = true;
     console.log(
       "[game] " + this.peer + " lobby requested via " + trigger +
       "; sending bootstrap"
     );
-    lobbyModule.LOBBY.send_bootstrap(this);
+    this.lobby.send_bootstrap(this);
     if (this.config.welcome_message) {
       this.send_server_message(
         this.config.welcome_message.replace("{name}", this.display_name)
       );
     }
+    return true;
   }
 
   _return_to_main_menu() {
@@ -1390,7 +1305,7 @@ class GameSession {
     console.log(
       "[game] " + this.peer + " client requested return to main menu (10)"
     );
-    lobbyModule.LOBBY.leave_game(this);
+    this.lobby.leave_game(this);
     this._lobby_bootstrapped = false;
     this._send_packet(15);
     console.log(

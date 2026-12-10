@@ -98,6 +98,44 @@ export function selectGameSources(files, gameId) {
 // software-renderer conversion uses the logical canvas size against the smaller
 // cropped buffer. Upload the cropped rectangle and retain its four margins.
 export function patchGameCompatibility(source, sourcePath) {
+  if (sourcePath === 'games/zombiedawnmulti/LobbyScreenHelpers.java') {
+    // Restore ee.a(ZZ)Z's socket handshake from the original class, offsets 72–182.
+    return source.replace(`        if (AudioServiceHelpers.field_g.field_f != 1) {
+        }
+        IntroScreen.field_l = IndexedSpriteState.field_i;`, `        if (AudioServiceHelpers.field_g.field_f == 1) {
+          try {
+            SpriteHotspot.field_h = new BufferedSocket((java.net.Socket) AudioServiceHelpers.field_g.field_d, ViewportController.field_m);
+            TextValidationFailure.field_a.position = 0;
+            StatusAndMeshHelpers.field_e.position = 0;
+            PacketBuffer.field_k = ChatPromptHelpers.field_e = CheckboxPainter.field_d = param0 ? -2 : -1;
+            IntroScreen.field_l = DialSelectorWidget.field_cb;
+            AlignedIconLabel.writeHandshakeHeader(PlayerProfile.field_q, TextValidationFailure.field_a,
+                BitPackedArrayHelpers.field_b, TabbedPane.field_Hb, (byte) -124);
+            PowerupProgressCard.flushPackets(-1, false);
+          } catch (java.io.IOException failure) {
+            IntroScreen.field_l = IndexedSpriteState.field_i;
+          }
+          if (ZombieDawnMulti.field_E) IntroScreen.field_l = IndexedSpriteState.field_i;
+        } else {
+          IntroScreen.field_l = IndexedSpriteState.field_i;
+        }`);
+  }
+  if (sourcePath === 'games/dungeonassault/BufferedRandomAccessFile.java') {
+    // Use the client's strong-reference fallback in the browser sprite cache.
+    return source.replace(/        try \{\r?\n          var2 = Class\.forName\("java\.lang\.ref\.SoftReference"\);[\s\S]*?catch \(NoSuchMethodException noSuchMethodException\) \{\r?\n          field_h = null;\r?\n        \}/,
+      '        field_h = null;');
+  }
+  if (sourcePath === 'games/shatteredplans/IsaacBackedRandom.java') {
+    // The browser Random shim implements nextInt directly. Native Random
+    // delegates to next(32), so keep this subclass's ISAAC sequence explicit.
+    const signature = '    protected final int next(int param0) {';
+    if (source.includes('public final int nextInt()')) return source;
+    return source.replace(signature, `    public final int nextInt() {
+        return this.next(32);
+    }
+
+${signature}`);
+  }
   if (sourcePath === 'games/armiesofgielinor/EffectPresentation.java') {
     // The readable export lost tb.a(ZI)Z's successful socket branch. Restore
     // the original JAR's offsets 68..156 (SHA-256 97a2342b166f8d22259eda3e84cd04f30861ea8978d676164e913ccb146f1afa).
@@ -106,14 +144,14 @@ export function patchGameCompatibility(source, sourcePath) {
         }
         SpectateRoomRequestSupport.connectionState = DirectByteStorage.field_o;`, `        if (AccountRegistrationForm.field_J.status == 1) {
           try {
-            MoveAttackRequest.sessionSocket = new BufferedSocket((java.net.Socket) AccountRegistrationForm.field_J.result, wj.field_n);
+            MoveAttackRequest.sessionSocket = new BufferedSocket((java.net.Socket) AccountRegistrationForm.field_J.result, ScoreLeaderboardRequest.field_n);
             CipherPacketBuffer incoming = ByteStorage.incomingPacket;
             EmailValidator.outgoingPacket.position = 0;
-            SpectateRoomRequestSupport.connectionState = sg.field_a;
+            SpectateRoomRequestSupport.connectionState = AccountHandshakeStateSupport.field_a;
             incoming.position = 0;
             QuickChatCommandDefinition.thirdPreviousOpcode = PrintCoatConsoleCommand.secondPreviousOpcode = TurnTimerDial.previousOpcode = param0 ? -2 : -1;
-            ChatMessageWriteSupport.a(MusicPatch.field_t, false, CampaignRewardPreview.field_d, EmailValidator.outgoingPacket, SpriteDropdownMenu.field_v);
-            hb.$cfr$intArgs$a$e9dea5688aa5(83, -1);
+            ChatMessageWriteSupport.writeSessionHandshakeRecord(MusicPatch.field_t, false, CampaignRewardPreview.field_d, EmailValidator.outgoingPacket, SpriteDropdownMenu.field_v);
+            SessionIoSupport.flushSessionPacketsWithIntGuard(83, -1);
           } catch (java.io.IOException failure) {
             SpectateRoomRequestSupport.connectionState = DirectByteStorage.field_o;
           }
@@ -122,14 +160,30 @@ export function patchGameCompatibility(source, sourcePath) {
           SpectateRoomRequestSupport.connectionState = DirectByteStorage.field_o;
         }`);
   }
-  if (sourcePath === 'games/armiesofgielinor/qv.java') {
+  if (sourcePath === 'games/armiesofgielinor/MovementPresentation.java') {
     // Older cloned heaps incorrectly allocate primitive rows for a partially
     // dimensioned int[][][]. Explicit reference-array allocations preserve
     // the null leaf rows that the client subsequently fills with int[].
-    return source.replace('aw.field_j = new int[var2][var3][];',
-      `aw.field_j = new int[var2][][];
+    return source.replace('BestScoreStrategy.unitAnimationVariants = new int[var2][var3][];',
+      `BestScoreStrategy.unitAnimationVariants = new int[var2][][];
             for (int browserRow = 0; browserRow < var2; browserRow++) {
-                aw.field_j[browserRow] = new int[var3][];
+                BestScoreStrategy.unitAnimationVariants[browserRow] = new int[var3][];
+            }`);
+  }
+  if (sourcePath === 'games/armiesofgielinor/CampaignMenu.java') {
+    // The original stores a boolean with bastore into a boolean array.
+    return source.replace('((byte[]) (var3))[var4.entryId] = (byte) (var4.selectable ? 1 : 0);',
+      '((boolean[]) (var3))[var4.entryId] = var4.selectable;');
+  }
+  if (sourcePath === 'games/armiesofgielinor/GameplayController.java') {
+    // The results screen's rematch button returns pointer action 24.
+    // Use the same command and guard as the in-game rematch menu.
+    return source.replace(`            if (param0 == 24) {
+              this.requestReturnToLobby((byte) 108);
+              return;
+            }`, `            if (param0 == 24) {
+              this.requestRematch(122);
+              return;
             }`);
   }
   if (sourcePath !== 'games/voidhunters/wba.java') return source;

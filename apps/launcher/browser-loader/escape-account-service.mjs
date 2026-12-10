@@ -48,6 +48,10 @@ export function createEscapeAccountService({storage, send, close}) {
     // Migrate the old shim's constant reconnect ID only on the reconnect path.
     name ??= opcode === 18 && login.usernameRaw === 1n && previousName ? previousName : login.username;
     name = (name || previousName || 'Browser Player').trim();
+    return registerProfile(name);
+  }
+
+  function registerProfile(name) {
     const names = players();
     if (!names.some(known => normalize(known) === normalize(name))) {
       names.push(name);
@@ -164,5 +168,5 @@ export function createEscapeAccountService({storage, send, close}) {
     throw new Error(`Unsupported Escape Vector account opcode ${opcode}`);
   }
 
-  return {login, handle};
+  return {login, registerProfile, handle};
 }

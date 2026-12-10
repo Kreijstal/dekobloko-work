@@ -719,6 +719,20 @@
     },
     {
       "args": [
+        42,
+        "GUEST"
+      ],
+      "family": "build_player_joined_room",
+      "kwargs": {
+        "crown": 3,
+        "options": 1,
+        "rated_games": 64
+      },
+      "name": "multi_byte_games",
+      "out_hex": "12000000000000002a475545535400475545535400000081000301"
+    },
+    {
+      "args": [
         42
       ],
       "family": "build_player_left_room",
@@ -1001,6 +1015,22 @@
       "args": [
         1,
         "X",
+        1500
+      ],
+      "family": "build_lobby_player",
+      "kwargs": {
+        "flag": true,
+        "icon": 3,
+        "options": 1,
+        "rated_games": 128
+      },
+      "name": "multi_byte_games",
+      "out_hex": "05000000000000000158000058000000000005dc82010301"
+    },
+    {
+      "args": [
+        1,
+        "X",
         65536
       ],
       "error": "rating must fit in u16, got 65536",
@@ -1015,11 +1045,11 @@
         "X",
         0
       ],
-      "error": "rated_games must fit in 7 bits (packed as games << 1 | flag), got 128",
+      "error": "rated_games does not fit in the lobby counter: 1073741824",
       "error_type": "ValueError",
       "family": "build_lobby_player",
       "kwargs": {
-        "rated_games": 128
+        "rated_games": 1073741824
       },
       "name": "err_rated_games"
     },

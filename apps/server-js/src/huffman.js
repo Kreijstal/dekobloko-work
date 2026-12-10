@@ -12,6 +12,7 @@ const path = require('path');
 
 const CSV_PATH = path.join(__dirname, 'huffman-codes.csv');
 let _table = null;
+const codes = [];
 
 function load() {
   if (_table === null) {
@@ -24,8 +25,10 @@ function load() {
       const [ch, ln, code] = row.split(',');
       const bitLength = parseInt(ln, 10);
       const codeValue = parseInt(code, 10);
+      const symbol = parseInt(ch, 10);
       if (!_table[bitLength]) _table[bitLength] = {};
-      _table[bitLength][codeValue] = parseInt(ch, 10);
+      _table[bitLength][codeValue] = symbol;
+      codes[symbol] = {bitLength, codeValue};
     }
   }
   return _table;
@@ -55,4 +58,25 @@ function decode(data, count) {
   return out.join('');
 }
 
-module.exports = { decode, load };
+function encode(bytes) {
+  load();
+  const result = [];
+  let current = 0;
+  let filled = 0;
+  for (const byte of bytes) {
+    const code = codes[byte];
+    if (!code) throw new RangeError('No Huffman code for byte ' + byte);
+    for (let bit = code.bitLength - 1; bit >= 0; bit--) {
+      current = (current << 1) | ((code.codeValue >>> bit) & 1);
+      if (++filled === 8) {
+        result.push(current);
+        current = 0;
+        filled = 0;
+      }
+    }
+  }
+  if (filled) result.push(current << (8 - filled));
+  return Buffer.from(result);
+}
+
+module.exports = { decode, encode, load };
