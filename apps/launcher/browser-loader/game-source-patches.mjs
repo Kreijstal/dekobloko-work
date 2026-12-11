@@ -125,6 +125,20 @@ export function patchGameCompatibility(source, sourcePath) {
     return source.replace(/        try \{\r?\n          var2 = Class\.forName\("java\.lang\.ref\.SoftReference"\);[\s\S]*?catch \(NoSuchMethodException noSuchMethodException\) \{\r?\n          field_h = null;\r?\n        \}/,
       '        field_h = null;');
   }
+  if (sourcePath === 'games/orbdefence/DefenceGameView.java') {
+    // The export dropped these seven stores from nk.a(IZ)V, offsets 2582–2624.
+    // The first gameplay frame formats boss labels using this array.
+    return source.replace(`        array$0 = new String[13];
+        stackIn_140_0 = array$0;`, `        array$0 = new String[13];
+        array$0[0] = AccountCreationResultPanel.field_gb;
+        array$0[1] = GameSocketAndNoticeTextSupport.field_a;
+        array$0[2] = IsaacRandom.field_f;
+        array$0[3] = NameSuggestionsPanel.field_A;
+        array$0[4] = IsaacRandom.field_g;
+        array$0[5] = ClientFontResources.field_f;
+        array$0[6] = DefaultWidgetThemeSupport.field_a;
+        stackIn_140_0 = array$0;`);
+  }
   if (sourcePath === 'games/shatteredplans/IsaacBackedRandom.java') {
     // The browser Random shim implements nextInt directly. Native Random
     // delegates to next(32), so keep this subclass's ISAAC sequence explicit.
