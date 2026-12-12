@@ -1,4 +1,5 @@
 import packets from './packets.js';
+import {relayChat} from './lobby-chat.mjs';
 import {openTurnGameRatings} from './turn-game-ratings.mjs';
 
 const {PacketBuilder} = packets;
@@ -56,10 +57,9 @@ export function createTurnGameService({send, close, storage, accountNameForId}, 
 
   function playerRow(player, inTable = false) {
     const {rating, games} = ratings.get(player);
-    const visibleRating = games ? rating : 0;
     return inTable
-      ? packets.build_player_joined_room(player.playerId, player.accountName, {rating: visibleRating, rated_games: games})
-      : packets.build_lobby_player(player.playerId, player.accountName, visibleRating, {rated_games: games});
+      ? packets.build_player_joined_room(player.playerId, player.accountName, {rating, rated_games: games})
+      : packets.build_lobby_player(player.playerId, player.accountName, rating, {rated_games: games});
   }
 
   function sendRating(player) {
@@ -355,6 +355,10 @@ export function createTurnGameService({send, close, storage, accountNameForId}, 
     }
     if (opcode === 9) { enterLobby(player); return true; }
     if (opcode === 10) { disconnect(player); send(player, 15, []); return true; }
+    if (opcode === 12 || opcode === 15) {
+      relayChat(send, players, memberRooms.get(player), player, opcode, payload);
+      return true;
+    }
     if (![11, 57, 58, 59, 60, 61].includes(opcode)) return false;
     if (players.get(player.playerId) !== player) return true;
     if (opcode === 11) { handleLobbyAction(player, Buffer.from(payload)); return true; }

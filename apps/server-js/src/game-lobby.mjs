@@ -1,15 +1,9 @@
 import packets from './packets.js';
 import huffman from './huffman.js';
+import {chatPacket, relayChat} from './lobby-chat.mjs';
 
 const {PacketBuilder} = packets;
 const OPEN = 4;
-function chatPacket(room, sender, compressed) {
-  const channel = room ? 1 : 0;
-  const packet = new PacketBuilder().u8(sender ? channel : channel | 128)
-    .u8(0).u64(sender?.playerId ?? 0n).u8(0).cstring(sender?.accountName ?? '');
-  if (room) packet.u16(room.id).cstring(room.owner.accountName);
-  return packet.raw(compressed).finish();
-}
 
 function parseSettings(packet, capacities, optionCounts) {
   if (packet.length !== 3 + optionCounts.length) return null;
@@ -45,9 +39,8 @@ export function createGameLobby({send, close}, service, {
 
   function playerRow(player, inRoom = false) {
     const {rating, games} = ratings?.get(player) ?? {rating: 0, games: 0};
-    const visible = games ? rating : 0;
-    return inRoom ? packets.build_player_joined_room(player.playerId, player.accountName, {rating: visible, rated_games: games})
-      : packets.build_lobby_player(player.playerId, player.accountName, visible, {rated_games: games});
+    return inRoom ? packets.build_player_joined_room(player.playerId, player.accountName, {rating, rated_games: games})
+      : packets.build_lobby_player(player.playerId, player.accountName, rating, {rated_games: games});
   }
 
   function sendRating(player) {
@@ -357,17 +350,6 @@ export function createGameLobby({send, close}, service, {
     return changes;
   }
 
-  function relayText(player, payload) {
-    if (players.get(player.playerId) !== player || payload.length < 3) return;
-    const room = memberships.get(player);
-    const [channel, count] = payload;
-    if ((channel !== 0 && !(channel === 1 && room)) || !count || count > 80) return;
-    if (huffman.decode(payload.subarray(2), count).length !== count) return;
-    const packet = chatPacket(room, player, payload.subarray(1));
-    if (packet.length > 255) return;
-    for (const peer of room?.members ?? players.values()) send(peer, 11, packet);
-  }
-
   function startBattle(player, room) {
     if (room?.owner !== player || room.battle) return;
     let message;
@@ -429,7 +411,8 @@ export function createGameLobby({send, close}, service, {
         if (players.get(player.playerId) === player) handleRoomCommand(player, payload);
         return true;
       case 12:
-        relayText(player, payload);
+      case 15:
+        relayChat(send, players, memberships.get(player), player, opcode, payload);
         return true;
       default:
         if (Object.hasOwn(clientMatchLengths, opcode)) {
