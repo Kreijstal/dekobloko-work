@@ -1,6 +1,6 @@
 import {selectGamePreparationProfile} from './preparation-profile.mjs';
 import {createBrowserGameServer, LOBBY_GAMES, LOGIN_MODULUS} from './browser-game-server.mjs';
-import {patchLoginEncryption, patchSocketWriter, selectGameSources, patchGameCompatibility, patchGeobloxSource} from './game-source-patches.mjs';
+import {patchKickaboutComputerMatch, patchLoginEncryption, patchSocketWriter, selectGameSources, patchGameCompatibility, patchGeobloxSource} from './game-source-patches.mjs';
 import {installBrowserInflater} from './browser-inflater.mjs';
 import {installBrowserImageDecoder} from './browser-image-decoder.mjs';
 import {installBrowserRuntimeMemory} from './browser-runtime-memory.mjs';
@@ -24,7 +24,8 @@ export function patchSource(source, sourcePath, loginModulus = LOGIN_MODULUS) {
 // Each launch owns its endpoint and reset hook. Hosts supply storage, assets,
 // filesystem and presentation; this module owns game protocol and policy.
 export function createGameLauncher({game, storage, fetchAsset, diagnostics = {}, online}) {
-  const gamePatchAbi = sourcePatchAbi + (gamePatchSuffix.get(game.internalName) ?? '')
+  const localKickabout = !online && game.internalName === "kickabout";
+  const gamePatchAbi = sourcePatchAbi + (localKickabout ? "-local-ai-v1" : "") + (gamePatchSuffix.get(game.internalName) ?? '')
     + (LOBBY_GAMES.has(game.internalName) ? '-contact-prompt-v2' : '');
   const patchAbi = online ? `${gamePatchAbi}-rsa-${online.loginModulus}` : gamePatchAbi;
   const server = createBrowserGameServer({game, storage, fetchAsset, diagnostics, connectRemote: online?.connect});
@@ -33,7 +34,8 @@ export function createGameLauncher({game, storage, fetchAsset, diagnostics = {},
   return {
     server,
     sourcePatchAbi: patchAbi,
-    patchSource: (source, sourcePath) => patchSource(source, sourcePath, online?.loginModulus),
+    patchSource: (source, sourcePath) => patchSource(
+      localKickabout ? patchKickaboutComputerMatch(source, sourcePath) : source, sourcePath, online?.loginModulus),
     configure(controller, {fileSystem, codeBase, runtimeManifest, sourceIdentity, decoder = globalThis.pako} = {}) {
       detach?.();
       configureApplet(controller, game, {codeBase, simpleMode: !online});

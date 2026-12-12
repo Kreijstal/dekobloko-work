@@ -32,6 +32,8 @@ const escape = game.internalName === 'escapevector' ? createEscapeAccountService
 }) : null;
 const local = !connectRemote && !authenticate && !createAccountService;
 const localLobby = local && LOBBY_GAMES.has(game.internalName);
+const localKickabout = localLobby && game.internalName === 'kickabout';
+let aiEnabled = false, kickaboutLobby = null;
 const accountService = createAccountService?.({game, storage, send: frameAccountPacket, close}) ?? defaultAccountService();
 
 function defaultAccountService() {
@@ -63,6 +65,7 @@ function wakeSocketReaders(state) {
 
 function close(state) {
   if (state.closed) return;
+  if (kickaboutLobby === state) kickaboutLobby = null;
   state.closed = true;
   clearInterval(state.keepalive);
   accountService?.disconnect?.(state);
@@ -279,7 +282,7 @@ class GeobloxIsaac {
 
 function frameAccountPacket(state, opcode, payload) {
   const lengths = { 0: 0, 1: 16, 2: -2, 3: -1, 4: -1, 5: -1, 6: -2, 7: -1, 8: -2, 9: -1, 10: -1, 11: -1, 12: -1, 13: -1, 14: 0, 15: 0, 16: -1, 17: -1, 18: 1 };
-  const framing = accountService?.serverLengths?.[opcode] ?? lengths[opcode] ?? (payload.length ? -1 : 0);
+  const framing = localKickabout && opcode === 64 ? -2 : accountService?.serverLengths?.[opcode] ?? lengths[opcode] ?? (payload.length ? -1 : 0);
   const bytes = [(opcode + state.outboundIsaac.next()) & 255];
   if (framing === -1) bytes.push(payload.length & 255);
   if (framing === -2) bytes.push(payload.length >>> 8, payload.length & 255);
@@ -305,6 +308,20 @@ function saveEmbeddedAccountData(state, data) {
   );
 }
 
+function updateAiRoster(state) {
+  const id = [0, 0, 0, 0, 0, 0, 0, 2];
+  const name = encodeCp1252('Computer AI');
+  frameAccountPacket(state, 10, aiEnabled
+    ? [5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, 5, 220, 0, 0, 0]
+    : [6, ...id, 0]);
+}
+
+function setLocalAiPlayer(enabled) {
+  if (!localKickabout || aiEnabled === enabled) return;
+  aiEnabled = enabled;
+  if (kickaboutLobby) updateAiRoster(kickaboutLobby);
+}
+
 function handleLocalLobby(state, opcode, payload) {
   if (opcode === 9) {
     // Mirror the online lobby's entry sequence with just the local player.
@@ -320,6 +337,10 @@ function handleLocalLobby(state, opcode, payload) {
     frameAccountPacket(state, 10, [22, ...rating, 0]);
     // Name, previous name, display name, then age, rating, games, icon and flags.
     frameAccountPacket(state, 10, [5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, ...rating, 0, 0, 0]);
+    if (localKickabout) {
+      kickaboutLobby = state;
+      if (aiEnabled) updateAiRoster(state);
+    }
     state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts);
     const world = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
     lobbySocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), world, () => '');
@@ -341,9 +362,17 @@ function handleLocalLobby(state, opcode, payload) {
     const message = [0, 0, ...id, 0, ...name, 0, ...payload.subarray(1)];
     if (message.length <= 255) frameAccountPacket(state, quick ? 12 : 11, message);
   } else if (opcode === 10) {
+    if (kickaboutLobby === state) kickaboutLobby = null;
     state.localLobbyPlayer = null;
     frameAccountPacket(state, 15, []);
   } else if (opcode === 11 && (payload[0] === 0 || payload[0] === 4)) {
+    if (aiEnabled && kickaboutLobby === state) {
+      // Kickabout opcode 64 uses a two-byte length. An empty opening selects
+      // the local simulation and never enters a rated queue.
+      frameAccountPacket(state, 64, []);
+      return true;
+    }
+    if (kickaboutLobby === state) kickaboutLobby = null;
     state.localLobbyPlayer = null;
     frameAccountPacket(state, 15, []);
     frameAccountPacket(state, 9, [...encodeCp1252('Multiplayer games require an online server. This lobby is local to your browser.'), 0]);
@@ -916,7 +945,7 @@ function install(jvm) {
 }
 
 
-return { install, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
+return { install, setLocalAiPlayer, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
   takeSocketChunks, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac,
   handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
 }

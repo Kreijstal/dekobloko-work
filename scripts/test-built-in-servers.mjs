@@ -24,9 +24,10 @@ function checksum(bytes) {
   return result;
 }
 
-function client(internalName, records = new Map(), name = 'Alice') {
+function client(internalName, records = new Map(), name = 'Alice', configure) {
   const storage = {getItem: key => records.get(key) ?? null, setItem: (key, value) => records.set(key, value)};
   const server = createBrowserGameServer({game: {internalName}, storage});
+  configure?.(server);
   const player = server.createSocket();
   player.accountName = name;
   player.playerId = localPlayerId(name);
@@ -252,4 +253,26 @@ for (const game of lobbies) test(game + ' loads and saves contacts and chat sett
   assert.deepEqual(restored(13, 5, 1, 66, 111, 98, 0), []);
   assert.deepEqual(restored(13, 5, 3, 69, 118, 101, 0), []);
   assert.deepEqual(client(game, records)(9).filter(frame => frame[0] === 13), [init(1), done]);
+});
+
+test('Kickabout can add and remove a computer in the local lobby without affecting online ratings', () => {
+  const saved = new Map();
+  let setAi;
+  const request = client('kickabout', saved, 'Alice', server => { setAi = server.setLocalAiPlayer; });
+  setAi(true);
+  const roster = request(9).filter(row => row[0] === 10 && row[2] === 5);
+  assert.equal(roster.length, 2);
+  assert.equal(roster[1].toString('ascii', 11, 22), 'Computer AI');
+  assert.deepEqual(request(11, 1, 0), [Buffer.of(64, 0, 0)]);
+  assert.deepEqual(request(11, 7, 4, 2, 132, 0, 0, 0, 0), [Buffer.of(64, 0, 0)]);
+  setAi(false);
+  setAi(false);
+  assert.deepEqual(request(0), [Buffer.of(10, 10, 6, ...roster[1].subarray(3, 11), 0), Buffer.of(0)]);
+  setAi(true);
+  assert.deepEqual(request(0), [roster[1], Buffer.of(0)]);
+  assert.deepEqual(request(10), [Buffer.of(15)]);
+  setAi(false);
+  assert.deepEqual(request(9).filter(row => row[0] === 10 && row[2] === 5), [roster[0]]);
+  assert.deepEqual(request(11, 1, 0).map(frame => frame[0]), [15, 9]);
+  assert.equal(saved.has('funorb.turn-game-ratings'), false);
 });

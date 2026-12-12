@@ -281,3 +281,22 @@ test('name prompts validate a snapshot of the typed name in the browser VM', () 
     assert.equal(patchGameCompatibility(unrelated, path), unrelated);
   }
 });
+
+test('Kickabout computer match opening and timed play are isolated to the local client', () => {
+  const game = {internalName: 'kickabout'};
+  const local = createGameLauncher({game});
+  const online = createGameLauncher({game, online: {connect() {}, loginModulus: '12345'}});
+  const source = 'final boolean handlePacket(int opcode, CipherPacketBuffer body, int guard) { return false; }';
+  assert.match(local.sourcePatchAbi, /local-ai/);
+  assert.match(local.patchSource(source, 'Kickabout.java'), /opcode == 64 .*field_b == 0/);
+  assert.match(local.patchSource(source, 'Kickabout.java'), /startComputerMatch\(10, false\)/);
+  assert.equal(online.patchSource(source, 'Kickabout.java'), source);
+  assert.equal(local.patchSource(source, 'Other.java'), source);
+  const clock = 'CommonGame matchState; this.matchState.processEventQueue((byte) -87); this.matchState.tick(4);';
+  assert.match(local.patchSource(clock, 'MatchScreen.java'), /if \(this.localAiMatch\) this.updateComputerTeam\(\);/);
+  const buttons = 'var3_int = this.field_c[param0].kind;';
+  assert.match(local.patchSource(buttons, 'GameOverView.java'), /var3_int == 11 && .*localAiMatch/);
+  assert.equal(online.patchSource(buttons, 'GameOverView.java'), buttons);
+  assert.match(local.patchSource(clock, 'MatchScreen.java'), /localAiMatch .*phaseTime == 0/);
+  assert.equal(online.patchSource(clock, 'MatchScreen.java'), clock);
+});

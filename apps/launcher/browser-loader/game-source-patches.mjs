@@ -584,3 +584,122 @@ export function patchSmoothRotationParameters(source, sourcePath) {
   }
   return source;
 }
+
+// Only the browser-local Kickabout launcher uses an empty match opening. The
+// native computer team already supports the player's own squad and controls.
+export function patchKickaboutComputerMatch(source, sourcePath) {
+  if (sourcePath.endsWith('Kickabout.java')) {
+    return source.replace(/(boolean handlePacket\(int (\w+), CipherPacketBuffer \w+, int \w+\)\s*\{)/,
+      `$1
+        if ($2 == 64 && MusicVolumeSupport.field_b == 0) {
+          MeshObject.finishScreenTransition((byte) 72);
+          TextButton.field_B = true;
+          AuctionsScreen.startComputerMatch(10, false);
+          MusicPatchNode.initializeChatComposerPopup(-76);
+          MachineTokenStorageSupport.field_e.localAiMatch = true;
+          MachineTokenStorageSupport.field_e.matchState.disableOpponent = false;
+          MachineTokenStorageSupport.field_e.matchState.field_S[1] = "Computer AI";
+          MachineTokenStorageSupport.field_e.matchState.timeLimit = SpriteButtonPainter.field_z[0];
+          QuickChatPhraseCache.field_d = false;
+          return true;
+        }`);
+  }
+  if (sourcePath.endsWith('MenuButton.java')) {
+    return source.replace('QuickChatCategoryCache.returnToLobby(param0 + 1);', `if (MachineTokenStorageSupport.field_e != null && MachineTokenStorageSupport.field_e.localAiMatch) {
+      MachineTokenStorageSupport.field_e.leaveMatch(false, 18);
+    } else {
+      QuickChatCategoryCache.returnToLobby(param0 + 1);
+    }`);
+  }
+  if (sourcePath.endsWith('PlayingView.java')) {
+    return source.replace('MusicPatch.drawMatchMinimap(16777215);', `MusicPatch.drawMatchMinimap(16777215);
+          if (MachineTokenStorageSupport.field_e.localAiMatch) {
+            ColorQuantizationBox.drawMatchTimer(this.field_a.phaseTime, 5, false, 345, 160, -51);
+          }`);
+  }
+  if (sourcePath.endsWith('GameOverView.java')) {
+    // No network peer can accept a rematch or award account rewards.
+    return source
+      .replace('var3_int = this.field_c[param0].kind;', `var3_int = this.field_c[param0].kind;
+          if (var3_int == 11 && MachineTokenStorageSupport.field_e.localAiMatch) return false;`)
+      .replace('var5 = IsSixCommand.field_C.paragraphHeight(var4, 380, 16);', `if (MachineTokenStorageSupport.field_e.localAiMatch) {
+              var4 = "Local AI match. No rating changes or rewards.";
+            }
+            var5 = IsSixCommand.field_C.paragraphHeight(var4, 380, 16);`);
+  }
+  if (!sourcePath.endsWith('MatchScreen.java')) return source;
+  return source
+    .replace('CommonGame matchState;', `CommonGame matchState;
+    boolean localAiMatch;
+
+    // Seat 1 attacks the bottom goal. Use normal movement and action inputs
+    // for the active player. The game controls teammates and the goalkeeper.
+    private void updateComputerTeam() {
+        CommonGame game = this.matchState;
+        if (game.phase != 4 || game.phaseTime <= 0 || game.phaseTime > game.timeLimit ||
+            game.phaseTime % 5 != 0 || game.participantStatus[1].controlledSlot < 1) return;
+        FootballerAgent player = game.getControlledFootballer((byte) -119, 1);
+        int x = player.pixelX(-100);
+        int y = player.pixelY(true);
+        boolean attacking = game.participantHasBall(1, -126);
+        int dx = (attacking ? 448 : game.field_V.pixelX(true)) - x;
+        int dy = (attacking ? 1344 : game.field_V.pixelY(879306160)) - y;
+        int distance = dx * dx + dy * dy;
+        if (!attacking && game.phaseTime % 25 == 0) {
+            int best = distance;
+            int slot = game.participantStatus[1].controlledSlot;
+            for (int i = 1; i <= 4; i++) {
+                FootballerAgent other = game.field_P[1][i];
+                int ox = game.field_V.pixelX(true) - other.pixelX(-100);
+                int oy = game.field_V.pixelY(879306160) - other.pixelY(true);
+                int d = ox * ox + oy * oy;
+                if (d * 4 < best * 3) {
+                    slot = i;
+                    best = d;
+                }
+            }
+            if (slot != game.participantStatus[1].controlledSlot) {
+                game.enqueueEvent(WelcomeDialog.createKeypressEvent(1, 1, slot + 1), -127);
+                return;
+            }
+        }
+        int move = (dx < -12 ? 2 : dx > 12 ? 8 : 0) | (dy < -12 ? 4 : dy > 12 ? 1 : 0);
+        game.enqueueEvent(PlayerInputFactory.createKeyheldEvent(false, move, 1), -127);
+        if (attacking && distance < 310 * 310) {
+            if (player.action == 0) {
+                game.enqueueEvent(WelcomeDialog.createKeypressEvent(1, 1, 6), -127);
+            } else if (player.action == 1 && player.actionTime < player.chargeKickDuration((byte) -99) / 2) {
+                int side = game.field_P[0][0].pixelX(-100) < 448 ? 42 : -42;
+                int scale = Math.max(1, Math.max(Math.abs(dx + side), Math.abs(dy)));
+                game.enqueueEvent(InstrumentNoteMask.createMouseEvent(1, player.actionTime, 85,
+                    (byte) (dy * 120 / scale), (byte) ((dx + side) * 120 / scale)), -127);
+            }
+        } else if (!attacking && distance < 80 * 80 && game.field_V.possessorTeam == 0) {
+            game.enqueueEvent(InstrumentNoteMask.createMouseEvent(1, 0, 85, (byte) dy, (byte) dx), -127);
+        }
+    }
+`)
+    .replace('this.matchState.processEventQueue((byte) -87);', `if (this.localAiMatch) this.updateComputerTeam();
+        this.matchState.processEventQueue((byte) -87);`)
+    // Practice normally runs forever. Keep the four-minute game clock for AI matches.
+    .replace('this.matchState.phaseTime = -1;',
+      'if (!this.localAiMatch || this.matchState.phase != 4) this.matchState.phaseTime = -1;')
+    .replace('this.matchState.tick(4);', `this.matchState.tick(4);
+        if (this.localAiMatch && this.matchState.phase == 4 && this.matchState.phaseTime == 0) {
+          int homeGoals = this.matchState.field_X.score[0];
+          int awayGoals = this.matchState.field_X.score[1];
+          this.matchState.winner = homeGoals == awayGoals ? -1 : homeGoals > awayGoals ? 0 : 1;
+          this.matchState.field_g[0].field_l = homeGoals >= awayGoals;
+          this.matchState.field_g[1].field_l = awayGoals >= homeGoals;
+          this.beginPhase(26415, 5);
+          return;
+        }`)
+    .replace('ServerTextTemplate.setLoadingDestination(0, 115);', `if (this.localAiMatch) {
+            FriendsListPanel.field_Db = true;
+            TextButton.field_B = true;
+            DelayedServerPacket.requestScreenTransition(-3, false, -2);
+            PitchSurfaceLoader.resetChatComposerLayout(1);
+            return;
+          }
+          ServerTextTemplate.setLoadingDestination(0, 115);`);
+}
