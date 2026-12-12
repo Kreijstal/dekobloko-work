@@ -149,7 +149,7 @@ export function createDungeonAssaultService({storage, send, now = Date.now, loot
   function saveProfiles(...updates) {
     const next = new Map(profiles);
     for (const [key, profile] of updates) next.set(key, profile);
-    storage.setItem(PROFILE_KEY, JSON.stringify([...next]));
+    storage.setItem(PROFILE_KEY, JSON.stringify([...next].filter(([id]) => id !== 'local-computer')));
     for (const [key, profile] of updates) profiles.set(key, profile);
   }
 
@@ -247,6 +247,17 @@ export function createDungeonAssaultService({storage, send, now = Date.now, loot
   }
 
   return {
+    setLocalAiPlayer(enabled) {
+      const key = 'local-computer';
+      if (enabled && !profiles.has(key)) {
+        const dungeon = newProfile('Computer AI', now());
+        dungeon.published = true;
+        dungeon.rooms = dungeon.rooms.map((_, slot) => [4, 5, 15, 16, 0][slot % 5]);
+        profiles.set(key, dungeon);
+      }
+      const computer = profiles.get(key);
+      if (computer) computer.published = enabled;
+    },
     clientLengths: {56: 8, 57: 44, 58: 0, 59: 1, 60: -1, 61: 3, 62: 0, 63: 2, 64: -1, 65: 0, 66: 0,
       67: 0, 68: 0, 69: 2, 70: 4, 71: -1, 72: 1, 73: 1},
     serverLengths: {54: -1, 55: 704, 56: -2, 57: -2, 58: 0, 59: 8, 61: -1, 62: -2, 65: -1,

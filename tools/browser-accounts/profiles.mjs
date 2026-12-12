@@ -1,3 +1,4 @@
+export {createComputerTable, hasComputerTable} from './computer.mjs';
 export {default as lobbySocial} from '../../apps/server-js/src/lobby-social.js';
 import {createArcanistsProfiles} from '../../apps/server-js/src/arcanists-profile.mjs';
 import {createFridgeProfiles} from '../../apps/server-js/src/bachelor-fridge-profile.mjs';

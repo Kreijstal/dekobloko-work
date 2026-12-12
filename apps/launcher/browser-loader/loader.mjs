@@ -1,3 +1,4 @@
+import {localSimulations, patchLocalSimulation} from './local-computer.mjs';
 import {selectGamePreparationProfile} from './preparation-profile.mjs';
 import {createBrowserGameServer, LOBBY_GAMES, LOGIN_MODULUS} from './browser-game-server.mjs';
 import {patchKickaboutComputerMatch, patchLoginEncryption, patchSocketWriter, selectGameSources, patchGameCompatibility, patchGeobloxSource} from './game-source-patches.mjs';
@@ -11,7 +12,7 @@ import {patchEscapeCustomLevel} from './escape-levels.mjs';
 // Bump when shared source transforms change emitted class files.
 export const sourcePatchAbi = 'catalog-account-server-v15-canvas-cursor';
 const gamePatchSuffix = new Map([['armiesofgielinor', '-campaign-v3'], ['dungeonassault', '-sprite-cache-v1-name-prompt-v1'],
-  ['bachelorfridge', '-sprite-cache-v1'],
+  ['bachelorfridge', '-sprite-cache-v1'], ['voidhunters', '-sprite-padding-v1'],
   ['orbdefence', '-wave-labels-v1'], ['shatteredplans', '-isaac-v1'], ['zombiedawnmulti', '-lobby-login-v1']]);
 export {selectGameSources, configureApplet};
 export {resolveOnlineGame} from './online-game-endpoint.mjs';
@@ -25,7 +26,8 @@ export function patchSource(source, sourcePath, loginModulus = LOGIN_MODULUS) {
 // filesystem and presentation; this module owns game protocol and policy.
 export function createGameLauncher({game, storage, fetchAsset, diagnostics = {}, online}) {
   const localKickabout = !online && game.internalName === "kickabout";
-  const gamePatchAbi = sourcePatchAbi + (localKickabout ? "-local-ai-v1" : "") + (gamePatchSuffix.get(game.internalName) ?? '')
+  const simulate = !online && localSimulations.has(game.internalName);
+  const gamePatchAbi = sourcePatchAbi + (simulate || localKickabout ? '-local-ai-v1' : '') + (gamePatchSuffix.get(game.internalName) ?? '')
     + (LOBBY_GAMES.has(game.internalName) ? '-contact-prompt-v2' : '');
   const patchAbi = online ? `${gamePatchAbi}-rsa-${online.loginModulus}` : gamePatchAbi;
   const server = createBrowserGameServer({game, storage, fetchAsset, diagnostics, connectRemote: online?.connect});
@@ -35,7 +37,8 @@ export function createGameLauncher({game, storage, fetchAsset, diagnostics = {},
     server,
     sourcePatchAbi: patchAbi,
     patchSource: (source, sourcePath) => patchSource(
-      localKickabout ? patchKickaboutComputerMatch(source, sourcePath) : source, sourcePath, online?.loginModulus),
+      localKickabout ? patchKickaboutComputerMatch(source, sourcePath)
+        : simulate ? patchLocalSimulation(source, '/' + sourcePath, game.internalName) : source, sourcePath, online?.loginModulus),
     configure(controller, {fileSystem, codeBase, runtimeManifest, sourceIdentity, decoder = globalThis.pako} = {}) {
       detach?.();
       configureApplet(controller, game, {codeBase, simpleMode: !online});

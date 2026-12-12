@@ -1171,6 +1171,19 @@ export function createZombieDawnMatch({members, map: level, send, rated, getRati
 
   return {
     start,
+    computerStep(player) {
+      if (result) return;
+      const seat = members.indexOf(player);
+      for (const unit of world.units.values()) {
+        if (unit.team !== seat || unit.engagement || unit.route.length) continue;
+        const targets = world.humans.size ? [...world.humans.values()] :
+          [...world.units.values()].filter(other => other.team !== seat);
+        const distance = target => (target.x - unit.x) ** 2 + (target.y - unit.y) ** 2;
+        const target = targets.sort((a, b) => distance(a) - distance(b))[0];
+        if (target) this.command(player, 58, new PacketBuilder().u16(0).u16(unit.id)
+          .u16(Math.trunc(target.x)).u16(Math.trunc(target.y)).finish());
+      }
+    },
     command(player, opcode, payload) {
       if (!players.has(player)) return false;
       const seat = members.indexOf(player);

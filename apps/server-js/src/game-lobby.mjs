@@ -473,6 +473,9 @@ export function createGameLobby(context, service, {
     }
   }
 
-  return {handle, disconnect, clientLengths: {...service?.clientLengths, ...clientMatchLengths},
+  function computerStep(player) {
+    memberships.get(player)?.battle?.computerStep?.(player);
+  }
+  return {handle, disconnect, computerStep, clientLengths: {...service?.clientLengths, ...clientMatchLengths},
     serverLengths: {...service?.serverLengths, ...serverMatchLengths}};
 }

@@ -206,7 +206,7 @@ export function createTurnGameService(context, rules) {
       const delay = match.deadline - performance.now();
       if (delay > 0) {
         match.timer = setTimeout(expire, Math.ceil(delay));
-        match.timer.unref();
+        match.timer.unref?.();
         return;
       }
       match.ticks[match.active] = 0;
@@ -399,7 +399,15 @@ export function createTurnGameService(context, rules) {
     return true;
   }
 
-  return {handle, disconnect, clientLengths: {57: 0, 58: rules.moveLength + 1, 59: 0, 60: 0, 61: 0},
+  function computerStep(player) {
+    const room = memberRooms.get(player);
+    const match = room?.match;
+    if (!match || match.seats[match.active] !== player || match.winner !== PLAYING) return;
+    const move = context.chooseMove(match.board, match.active);
+    if (move) playMove(room, match.active, Buffer.of(match.token, ...move));
+  }
+
+  return {handle, disconnect, computerStep, clientLengths: {57: 0, 58: rules.moveLength + 1, 59: 0, 60: 0, 61: 0},
     serverLengths: {57: -2, 58: -2, 59: 0, 60: rules.clockLength, 61: rules.moveReplyLength,
       62: rules.resultLength ?? 1, 63: 1, 65: 1}};
 }

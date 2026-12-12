@@ -24,10 +24,13 @@ server's login key and connects JVM sockets over binary WebSockets. The
 
 ## Built-in servers
 
-Local play keeps game and player records in this browser. The 17 lobby clients
-can enter and leave a local lobby. Starting a shared match needs a configured
-gateway. Dungeon Assault has a separate player directory and stores dungeons
-for local profiles. Each game's normal tutorial requirements still apply.
+Local play keeps game and player records in this browser. In all 17 lobby
+games, enable **Add AI player** and choose Play Rated Game or Create Unrated
+Game to simulate a two-player match with default settings. Both choices
+leave online ratings unchanged. Dungeon Assault adds Computer AI to its
+raid directory and applies the usual local raid rewards and penalties.
+Each game's normal tutorial requirements still apply. Matches between
+people require a configured gateway and never use this control.
 
 The browser reuses the JavaScript server's board definitions and score
 validation for 29 games. It imports best results from older personal histories
@@ -40,9 +43,11 @@ Dungeon Assault, Kickabout, and both Zombie Dawn games. Edit their sources in
 `apps/server-js/src` or the browser entry in `tools/browser-accounts`.
 Rebuild from the repository root with Node 22 and the sibling cloner checkout.
 Set `FUNORB_PUBLIC_DIR` to the host's public directory if it is elsewhere.
-The build reads the Bachelor Fridge shop and food tables from the game cache.
+The build reads the Bachelor Fridge catalog, local maps, levels, and system
+names from the game cache. Install the server dependencies for chess.js.
 
 ```sh
+npm --prefix apps/server-js ci
 npm --prefix tools/browser-accounts ci
 npm --prefix tools/browser-accounts run build
 npm --prefix tools/browser-accounts run check

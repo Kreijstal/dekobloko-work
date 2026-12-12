@@ -1,0 +1,62 @@
+import lobby from '../../apps/server-js/src/lobby.js';
+import bots from '../../apps/server-js/src/bots.js';
+import packets from '../../apps/server-js/src/packets.js';
+
+const {PacketBuilder} = packets;
+
+export function createDekoComputer(player, opponent, send) {
+  const manager = new bots.BotManager(null, [opponent.accountName]);
+  const [bot] = manager.bots;
+  let timer;
+  const deliver = (opcode, body = []) => send(player, opcode, body);
+  const human = {
+    display_name: player.accountName,
+    send_match_start(game, slot) {
+      const row = new PacketBuilder().u16(game.options.settings_word()).u16(game.game_id)
+        .u8(game._selected_theme).u8(game.players.length).i8(slot);
+      for (const name of game.names) row.jagex_string(name);
+      deliver(58, row.u8(game.active_mask()).finish());
+    },
+    send_piece_event(slot, piece, speed, x = 0, y = 0, rotation = 0, argument = 0) {
+      deliver(64, new PacketBuilder().u8(slot).i8(x).i8(y).u8((speed << 2) | rotation).u8(argument)
+        .raw(piece.encode_rf()).u8(piece.descriptor).varint7(0).varint7(0).finish());
+    },
+    send_cooked_shape: (seat, shape) => deliver(67, [seat, ...shape.encode_rf()]),
+    send_cooked_release: (seat, count) => deliver(66, [seat, count]),
+    send_full_state: (seat, bytes) => deliver(61, [seat, ...bytes]),
+    send_action_stream: (seat, bytes) => deliver(63, [seat, ...bytes]),
+    send_player_removed: (seat, result) => deliver(62, [seat, result]),
+    send_elimination_order: seat => deliver(76, [seat]),
+    send_panic_banner: level => deliver(69, [level]),
+    send_match_result: winner => deliver(70, [winner]),
+    send_rematch_state: mask => deliver(73, [mask]),
+    send_game_over: () => deliver(60),
+  };
+  const game = new lobby.HostedGame({game_id: 1, host: human});
+  game.add_player(bot);
+  return {
+    clientLengths: packets.CLIENT_PACKET_LENGTHS, serverLengths: packets.SERVER_PACKET_LENGTHS,
+    start() {
+      game.start();
+      timer = setInterval(() => {
+        if (game.state === 'playing') manager._play_turn(bot, game);
+        if (game.state === 'finished' && !(game.rematch_mask & 2)) game.handle_rematch_action(bot);
+      }, 80);
+      timer.unref?.();
+    },
+    handle(opcode, body) {
+      if (opcode === 59) game.handle_transition_ack(human, body[0]);
+      else if (opcode === 60) game.handle_controls(human, Buffer.from(body));
+      else if (opcode === 62) {
+        if (!game.resign_player(human)) deliver(60);
+      } else if (opcode === 63) game.handle_rematch_action(human);
+      else if (opcode !== 11 && opcode !== 61) return false;
+      return true;
+    },
+    close() {
+      clearInterval(timer);
+      game.state = 'closed';
+      human.current_game = bot.current_game = null;
+    },
+  };
+}

@@ -980,7 +980,7 @@ class HostedGame {
     const timer = setTimeout(() => {
       this._finish_idle_landing_catchup(slot, generation, vertical_control);
     }, CLIENT_CONTROL_IDLE_SECONDS * 1000);
-    timer.unref();
+    timer.unref?.();
   }
 
   _finish_idle_landing_catchup(slot, generation, vertical_control) {
@@ -1196,7 +1196,7 @@ class HostedGame {
         const timer = setTimeout(() => {
           this._finish_pending_effect(slot, lock);
         }, (lock.effect_ticks / LOGIC_TICKS_PER_SECOND) * 1000);
-        timer.unref();
+        timer.unref?.();
         _trace("EFFECT slot=" + slot + " settle_ticks=" + lock.effect_ticks);
         defer_outbound = true;
       }
@@ -1538,7 +1538,7 @@ class HostedGame {
       const timer = setTimeout(() => {
         this._start_rematch_after_transition(mask);
       }, (REMATCH_START_DELAY_TICKS / LOGIC_TICKS_PER_SECOND) * 1000);
-      timer.unref();
+      timer.unref?.();
     }
   }
 

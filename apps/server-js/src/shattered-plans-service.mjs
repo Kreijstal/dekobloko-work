@@ -60,7 +60,7 @@ export function createShatteredMatch({members, options, send, rated, rateResult,
     clearTimeout(timer);
     deadline = performance.now() + TURN_TICKS[clock] * TICK_MS;
     timer = setTimeout(advance, TURN_TICKS[clock] * TICK_MS);
-    timer.unref();
+    timer.unref?.();
   }
 
   function living() {
@@ -228,6 +228,26 @@ export function createShatteredMatch({members, options, send, rated, rateResult,
 
   return {
     start: startRound,
+    computerStep(player) {
+      const seat = members.indexOf(player);
+      if (winner !== undefined || submitted.has(seat) || !living().includes(seat)) return;
+      const systems = state.map.systems;
+      const orders = drafts[seat];
+      const add = order => {
+        if (validOrders(state, seat, [...orders.values(), order])) orders.set(orderKey(order), order);
+      };
+      for (const force of state.players[seat].territories) {
+        const border = force.systems.find(id => systems[id].neighbors.some(n => systems[n].owner !== seat));
+        if (border === undefined) continue;
+        if (force.production) add({kind: 'build', target: border, quantity: force.production});
+        const target = systems[border].neighbors.filter(n => systems[n].owner !== seat)
+          .sort((a, b) => systems[a].garrison - systems[b].garrison)[0];
+        const quantity = systems[border].garrison + force.production - 1;
+        if (quantity > systems[target].garrison) add({kind: 'move', source: border, target, quantity});
+      }
+      submitted.add(seat);
+      maybeAdvance();
+    },
     command(player, opcode, bytes) {
       const seat = members.indexOf(player);
       if (!viewers.has(player)) return;

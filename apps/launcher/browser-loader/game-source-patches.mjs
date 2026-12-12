@@ -218,6 +218,17 @@ ${signature}`);
               return;
             }`);
   }
+  // wba.C was renamed in the readable catalog. The pixel buffer excludes
+  // transparent borders, so upload its actual stride and restore the offsets.
+  if (sourcePath === 'games/voidhunters/GetBombletSprayPushMultiplier.java') {
+    return source.replace(
+      'var3 = param1.createSprite(param2.paddedWidth, param2.paddedWidth, param2.pixels, 0, (byte) 64, param2.paddedHeight);',
+      `var3 = param1.createSprite(param2.width, param2.width, param2.pixels, 0, (byte) 64, param2.height);
+          var3.setPadding(param2.xOffset, param2.yOffset,
+              param2.paddedWidth - param2.width - param2.xOffset,
+              param2.paddedHeight - param2.height - param2.yOffset);`,
+    );
+  }
   if (sourcePath !== 'games/voidhunters/wba.java') return source;
   return source.replace(
     'var3 = param1.a(param2.field_m, param2.field_m, param2.field_r, 0, (byte) 64, param2.field_n);',

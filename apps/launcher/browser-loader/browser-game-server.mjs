@@ -1,8 +1,9 @@
+import {localSimulations, openLocalSimulation} from './local-computer.mjs';
 // Browser-local FunOrb JS5 and account server. Wire layouts follow
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
 import {accountRecordCrc, createEscapeAccountService, localPlayerId} from './escape-account-service.mjs';
 import {createArmiesAccountService} from './armies-account-service.mjs';
-import {createLocalProfile, lobbySocial} from './catalog-profiles-generated.mjs';
+import {createComputerTable, createLocalProfile, hasComputerTable, lobbySocial} from './catalog-profiles-generated.mjs';
 
 // Clients with the common FunOrb lobby protocol. Dungeon Assault has its own
 // asynchronous player directory. Deko Bloko uses the older lobby handshake.
@@ -33,7 +34,10 @@ const escape = game.internalName === 'escapevector' ? createEscapeAccountService
 const local = !connectRemote && !authenticate && !createAccountService;
 const localLobby = local && LOBBY_GAMES.has(game.internalName);
 const localKickabout = localLobby && game.internalName === 'kickabout';
-let aiEnabled = false, kickaboutLobby = null;
+const computerMatch = localLobby && (localKickabout || localSimulations.has(game.internalName) || hasComputerTable(game.internalName));
+const localAiMode = computerMatch ? 'match' : local && game.internalName === 'dungeonassault' ? 'raid' : null;
+let aiEnabled = false, aiLobby = null;
+const computer = {playerId: 2n, accountName: 'Computer AI'};
 const accountService = createAccountService?.({game, storage, send: frameAccountPacket, close}) ?? defaultAccountService();
 
 function defaultAccountService() {
@@ -65,7 +69,8 @@ function wakeSocketReaders(state) {
 
 function close(state) {
   if (state.closed) return;
-  if (kickaboutLobby === state) kickaboutLobby = null;
+  if (aiLobby === state) aiLobby = null;
+  stopComputerMatch(state);
   state.closed = true;
   clearInterval(state.keepalive);
   accountService?.disconnect?.(state);
@@ -282,7 +287,7 @@ class GeobloxIsaac {
 
 function frameAccountPacket(state, opcode, payload) {
   const lengths = { 0: 0, 1: 16, 2: -2, 3: -1, 4: -1, 5: -1, 6: -2, 7: -1, 8: -2, 9: -1, 10: -1, 11: -1, 12: -1, 13: -1, 14: 0, 15: 0, 16: -1, 17: -1, 18: 1 };
-  const framing = localKickabout && opcode === 64 ? -2 : accountService?.serverLengths?.[opcode] ?? lengths[opcode] ?? (payload.length ? -1 : 0);
+  const framing = localKickabout && opcode === 64 ? -2 : state.computerTable?.serverLengths?.[opcode] ?? accountService?.serverLengths?.[opcode] ?? lengths[opcode] ?? (payload.length ? -1 : 0);
   const bytes = [(opcode + state.outboundIsaac.next()) & 255];
   if (framing === -1) bytes.push(payload.length & 255);
   if (framing === -2) bytes.push(payload.length >>> 8, payload.length & 255);
@@ -310,21 +315,28 @@ function saveEmbeddedAccountData(state, data) {
 
 function updateAiRoster(state) {
   const id = [0, 0, 0, 0, 0, 0, 0, 2];
-  const name = encodeCp1252('Computer AI');
+  const name = encodeCp1252(computer.accountName);
   frameAccountPacket(state, 10, aiEnabled
     ? [5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, 5, 220, 0, 0, 0]
     : [6, ...id, 0]);
 }
 
 function setLocalAiPlayer(enabled) {
-  if (!localKickabout || aiEnabled === enabled) return;
+  if (!localAiMode || aiEnabled === enabled) return;
+  accountService?.setLocalAiPlayer?.(enabled);
   aiEnabled = enabled;
-  if (kickaboutLobby) updateAiRoster(kickaboutLobby);
+  if (aiLobby) updateAiRoster(aiLobby);
+}
+
+function stopComputerMatch(state) {
+  state.computerTable?.close();
+  state.computerTable = null;
 }
 
 function handleLocalLobby(state, opcode, payload) {
   if (opcode === 9) {
-    // Mirror the online lobby's entry sequence with just the local player.
+    stopComputerMatch(state);
+    // Mirror the online lobby's entry sequence, with the computer opt-in.
     const id = new Uint8Array(8);
     new DataView(id.buffer).setBigUint64(0, state.playerId);
     // The 255-byte roster payload has 21 fixed bytes and two copies of the name.
@@ -337,8 +349,8 @@ function handleLocalLobby(state, opcode, payload) {
     frameAccountPacket(state, 10, [22, ...rating, 0]);
     // Name, previous name, display name, then age, rating, games, icon and flags.
     frameAccountPacket(state, 10, [5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, ...rating, 0, 0, 0]);
-    if (localKickabout) {
-      kickaboutLobby = state;
+    if (localLobby) {
+      aiLobby = state;
       if (aiEnabled) updateAiRoster(state);
     }
     state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts);
@@ -362,17 +374,24 @@ function handleLocalLobby(state, opcode, payload) {
     const message = [0, 0, ...id, 0, ...name, 0, ...payload.subarray(1)];
     if (message.length <= 255) frameAccountPacket(state, quick ? 12 : 11, message);
   } else if (opcode === 10) {
-    if (kickaboutLobby === state) kickaboutLobby = null;
+    if (aiLobby === state) aiLobby = null;
     state.localLobbyPlayer = null;
     frameAccountPacket(state, 15, []);
   } else if (opcode === 11 && (payload[0] === 0 || payload[0] === 4)) {
-    if (aiEnabled && kickaboutLobby === state) {
-      // Kickabout opcode 64 uses a two-byte length. An empty opening selects
-      // the local simulation and never enters a rated queue.
-      frameAccountPacket(state, 64, []);
-      return true;
+    if (aiEnabled && aiLobby === state) {
+      if (localKickabout) {
+        frameAccountPacket(state, 64, []);
+        return true;
+      }
+      state.computerTable = openLocalSimulation(game.internalName, state.localLobbyPlayer.name,
+        encodeCp1252(computer.accountName), (op, bytes) => frameAccountPacket(state, op, bytes))
+        ?? createComputerTable(game, state, computer, accountService, frameAccountPacket);
+      if (state.computerTable) {
+        state.computerTable.start();
+        return true;
+      }
     }
-    if (kickaboutLobby === state) kickaboutLobby = null;
+    if (aiLobby === state) aiLobby = null;
     state.localLobbyPlayer = null;
     frameAccountPacket(state, 15, []);
     frameAccountPacket(state, 9, [...encodeCp1252('Multiplayer games require an online server. This lobby is local to your browser.'), 0]);
@@ -388,6 +407,15 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
   if ((local || authenticate) && (opcode === 1 || opcode === 17)) { close(state); return; }
   if (opcode === 2 && payload.length === 3) { answerArchiveKeyRequest(state, payload[0], readU16(payload, 1)); return; }
   if (local && state.accountName && state.playerId == null) state.playerId = localPlayerId(state.accountName);
+  if (state.computerTable) {
+    // A new room can be requested directly from the results screen.
+    if (opcode === 9 || opcode === 10 || (opcode === 11 && (payload[0] === 0 || payload[0] === 4))) {
+      stopComputerMatch(state);
+    } else if (state.computerTable.handle(opcode, payload)) {
+      if (opcode === 11 && payload[0] === 9) stopComputerMatch(state);
+      return;
+    }
+  }
   if (accountService?.handle(state, opcode, payload)) return;
   if (local && opcode === 7) {
     // Rankings are a blocking request even for clients without a lobby.
@@ -559,7 +587,7 @@ function processEmbeddedAccountPackets(state) {
       length = state.outgoing[1] === 2 ? 3 : state.outgoing[1];
       header = state.outgoing[1] === 2 ? 1 : 2;
     } else {
-      length = accountService?.clientLengths?.[decodedOpcode] ?? fixedLengths.get(decodedOpcode) ?? -1;
+      length = state.computerTable?.clientLengths?.[decodedOpcode] ?? accountService?.clientLengths?.[decodedOpcode] ?? fixedLengths.get(decodedOpcode) ?? -1;
       if (length < 0) {
         header = 1 - length;
         if (state.outgoing.length < header) {
@@ -945,7 +973,7 @@ function install(jvm) {
 }
 
 
-return { install, setLocalAiPlayer, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
+return { install, localAiMode, setLocalAiPlayer, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
   takeSocketChunks, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac,
   handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
 }

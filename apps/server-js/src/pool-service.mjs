@@ -92,7 +92,7 @@ function createPoolMatch({members, options, send, rated, rateResult, startUnrate
   function schedule(milliseconds, action) {
     clearTimeout(timer);
     timer = setTimeout(action, milliseconds);
-    timer.unref();
+    timer.unref?.();
   }
 
   function sendSnapshot(player, seat) {
@@ -445,6 +445,22 @@ function createPoolMatch({members, options, send, rated, rateResult, startUnrate
 
   return {
     start, command, leave,
+    computerStep(player) {
+      if (phase === 'intro') return command(player, 73, Buffer.alloc(0));
+      if (phase === 'shot') {
+        pending.checked.add(player);
+        return finishVerifiedShot();
+      }
+      if (seats.get(player) !== turn) return;
+      if (phase === 'choice') return chooseGroup(1, player);
+      if (phase !== 'aim') return;
+      const cue = placement ?? table.balls[0];
+      const target = table.balls[lowestPoolBall(table)];
+      if (!target) return;
+      const angle = Math.round(Math.atan2(target.y - cue.y, target.x - cue.x) * 1024 / Math.PI) & 2047;
+      command(player, 65, new PacketBuilder().u8(number & 255).u16(angle).u16(512)
+        .u16(number ? 2350 : 3900).u16(0).finish());
+    },
     watch(player) {
       pendingViewers.add(player);
       if (phase !== 'shot' && phase !== 'choice') admitViewers();

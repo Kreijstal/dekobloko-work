@@ -636,7 +636,15 @@ function createBoard(seed, seat, levels, order, period) {
     return (checksum ^ drawRandom()) >>> 0;
   }
 
-  return {advance, maskedChecksum, position: () => cleared, complete: () => state === COMPLETE,
+  function computerInput() {
+    const lowest = activeBalls.reduce((best, ball) => !best || ball.y > best.y ? ball : best, null);
+    if (!lowest) return 4;
+    const offset = lowest.x + lowest.radius - paddle.x - paddle.width / 2;
+    const direction = Math.abs(offset) < 2048 ? 0 : offset < 0 ? 1 : 2;
+    return 4 | (paddle.reversed > 0 ? direction ^ 3 : direction);
+  }
+
+  return {advance, maskedChecksum, computerInput, position: () => cleared, complete: () => state === COMPLETE,
     tick: () => tick, takeCollected: () => collected.splice(0),
     schedulePower: (type, at) => pendingPowers.push({type, at})};
 }

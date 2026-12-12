@@ -300,3 +300,33 @@ test('Kickabout computer match opening and timed play are isolated to the local 
   assert.match(local.patchSource(clock, 'MatchScreen.java'), /localAiMatch .*phaseTime == 0/);
   assert.equal(online.patchSource(clock, 'MatchScreen.java'), clock);
 });
+
+test('Local applet simulations leave the online packet handlers intact', () => {
+  const openings = {
+    arcanistsmulti: ['ArcanistsMulti', 'if (LoginMessageTable.field_g == 57 ||', 'computerMatch = true'],
+    bachelorfridge: ['BachelorFridge', 'if (IncomingGamePacketState.field_a == 14) {', 'initializeBattleInterface'],
+    pixelate: ['Pixelate', 'var15.readState((byte) 20, MusicCrossfadeStream.field_o);', 'startNextRound'],
+    steelsentinels: ['SteelSentinels', 'if (ArrayWidgetContainer.field_N == 57 ||', 'new GameplayController'],
+    tombracer: ['TombRacer', 'final boolean handleGamePacket(int param0, BitPacketBuffer param1, byte param2) {', 'startSinglePlayerMatch'],
+    vertigo2: ['Vertigo2', 'new GameplayScreen(true, var11, var10,', 'new GameplayScreen(false'],
+    voidhunters: ['VoidHunters', 'private final void handleServerPacket(int param0, int param1) {', 'startOfflineGame'],
+  };
+  for (const [internalName, [file, original, expected]] of Object.entries(openings)) {
+    const game = {internalName};
+    const local = createGameLauncher({game});
+    const online = createGameLauncher({game, online: {connect() {}, loginModulus: '12345'}});
+    const path = `games/${internalName}/${file}.java`;
+    assert.ok(local.patchSource(original, path).includes(expected), internalName);
+    assert.equal(online.patchSource(original, path), original);
+    assert.match(local.sourcePatchAbi, /local-ai/);
+    assert.doesNotMatch(online.sourcePatchAbi, /local-ai/);
+  }
+});
+
+test('Void Hunters uses the packed sprite stride for the readable loading screen', () => {
+  const local = createGameLauncher({game: {internalName: 'voidhunters'}});
+  const input = 'var3 = param1.createSprite(param2.paddedWidth, param2.paddedWidth, param2.pixels, 0, (byte) 64, param2.paddedHeight);';
+  const patched = local.patchSource(input, 'games/voidhunters/GetBombletSprayPushMultiplier.java');
+  assert.match(patched, /createSprite\(param2.width, param2.width, param2.pixels/);
+  assert.match(patched, /setPadding\(param2.xOffset, param2.yOffset/);
+});

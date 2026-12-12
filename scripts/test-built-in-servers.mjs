@@ -276,3 +276,82 @@ test('Kickabout can add and remove a computer in the local lobby without affecti
   assert.deepEqual(request(11, 1, 0).map(frame => frame[0]), [15, 9]);
   assert.equal(saved.has('funorb.turn-game-ratings'), false);
 });
+
+const computerOpenings = {
+  arcanistsmulti: 57, armiesofgielinor: 64, bachelorfridge: 57, brickabrac: 64,
+  chess: 57, dekobloko: 58, kickabout: 64, pixelate: 57, pool: 65, shatteredplans: 58,
+  steelsentinels: 57, tetralink: 57, tombracer: 64, vertigo2: 57, virogrid: 57,
+  voidhunters: 57, zombiedawnmulti: 57,
+};
+
+for (const game of lobbies) test(game + ' starts local computer games from both lobby buttons', () => {
+  const saved = new Map();
+  let setAi;
+  const request = client(game, saved, 'Alice', server => {
+    assert.equal(server.localAiMode, 'match');
+    setAi = server.setLocalAiPlayer;
+  });
+  const computers = frames => frames.filter(b => b[0] === 10 && b[2] === 5 && b.includes('Computer AI'));
+  assert.equal(computers(request(9)).length, 0);
+  setAi(true);
+  setAi(true);
+  assert.equal(computers(request(0)).length, 1);
+  try {
+    for (const action of [0, 4]) {
+      const received = request(11, 1, action).map(b => b[0]);
+      assert.ok(received.includes(computerOpenings[game]), game + ' opening ' + received);
+    }
+  } finally {
+    request(10);
+  }
+  setAi(false);
+  assert.equal(computers(request(9)).length, 0);
+  assert.equal(saved.has('funorb.turn-game-ratings'), false);
+});
+
+test('Local opponents are unavailable for single-player and remote sessions', () => {
+  assert.equal(createBrowserGameServer({game: {internalName: 'geoblox'}}).localAiMode, null);
+  for (const internalName of [...lobbies, 'dungeonassault']) {
+    assert.equal(createBrowserGameServer({game: {internalName}, connectRemote() {}}).localAiMode, null);
+  }
+});
+
+test('Dungeon Assault lists a temporary computer dungeon only when requested', async () => {
+  const {createLocalProfile} = await import('../apps/launcher/browser-loader/catalog-profiles-generated.mjs');
+  const game = {internalName: 'dungeonassault'};
+  assert.equal(createBrowserGameServer({game}).localAiMode, 'raid');
+  const player = {accountName: 'Alice', playerId: 1n};
+  let page;
+  const storage = {getItem: () => null, setItem(key, value) { assert.ok(!value.includes('Computer AI')); }};
+  const profile = createLocalProfile({game, storage, send(to, opcode, data) {
+    if (opcode === 56) page = Buffer.from(data);
+  }});
+  profile.onLogin(player);
+  for (const enabled of [true, false]) {
+    profile.setLocalAiPlayer(enabled);
+    profile.handle(player, 70, Buffer.of(0, 0, 0, 10));
+    assert.equal(page.includes('Computer AI'), enabled);
+  }
+});
+
+test('Local board opponents reply with a legal move on their turn', async () => {
+  const games = {
+    chess: [0, 0, 12, 0, 28, 0],
+    tetralink: [0, 3],
+    virogrid: [0, 0, 1, 0, 0],
+  };
+  const clients = Object.keys(games).map(game => [game, client(game, new Map(), 'Alice', server => server.setLocalAiPlayer(true))]);
+  try {
+    for (const [game, request] of clients) {
+      request(9);
+      request(11, 1, 0);
+      assert.equal(request(58, ...games[game]).filter(b => b[0] === 61).length, 1, game);
+    }
+    await new Promise(resolve => setTimeout(resolve, 750));
+    for (const [game, request] of clients) {
+      assert.equal(request(0).filter(b => b[0] === 61).length, 1, game);
+    }
+  } finally {
+    for (const [, request] of clients) request(10);
+  }
+});

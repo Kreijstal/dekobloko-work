@@ -143,6 +143,13 @@ function createBrickABracMatch({members, options, send, rated, rateResult, start
 
   return {
     start: startRound,
+    computerStep(player) {
+      const seat = members.indexOf(player);
+      if (!active.has(seat) || finished || !boards[seat]) return;
+      const mask = boards[seat].computerInput();
+      const controls = mask * 0x2492;
+      this.command(player, 68, Buffer.of(controls >> 8, controls));
+    },
     command(player, opcode, payload) {
       if (!players.has(player)) return false;
       if (opcode === 66) return leave(player);

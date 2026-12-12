@@ -418,7 +418,7 @@ export function createArmiesBattle({members, options, maps, send, loadoutFor, aw
     deadline = performance.now() + ticks * TICK_MS;
     broadcast(67, turnPacket(ticks));
     timer = setTimeout(advance, ticks * TICK_MS);
-    timer.unref();
+    timer.unref?.();
   }
 
   function turnPacket(ticks) {
@@ -478,7 +478,7 @@ export function createArmiesBattle({members, options, maps, send, loadoutFor, aw
   function waitForCombat(timeout) {
     clearTimeout(timer);
     timer = setTimeout(resolveCombat, timeout);
-    timer.unref();
+    timer.unref?.();
   }
 
   function resign(seat, leaving = false) {
@@ -757,6 +757,35 @@ export function createArmiesBattle({members, options, maps, send, loadoutFor, aw
   if (!initializeRound()) return null;
   return {
     start: startRound,
+    computerStep(player) {
+      const seat = members.indexOf(player);
+      if (ended || eliminated & (1 << seat)) return;
+      if (!opponents[seat].gods) {
+        const unlocked = GOD_IDS.filter(id => opponents[seat].unlockMasks[id + 1]);
+        selectGods(seat, [128 | unlocked[0], unlocked[1] << 4 | unlocked[2]]);
+      }
+      if (active !== seat || waitingForGods()) return;
+      if (pendingCombat) return resolveCombat();
+      for (const unit of units) {
+        if (!alive(unit) || unit.owner !== seat) continue;
+        const distance = target => Math.abs(target.x - unit.x) + Math.abs(target.y - unit.y);
+        const enemy = units.filter(other => alive(other) && other.owner !== seat)
+          .sort((a, b) => distance(a) - distance(b))[0];
+        if (!enemy) break;
+        if (unit.attacksRemaining && distance(enemy) <= unit.definition.maxRange) {
+          moveOrAttack(seat, Buffer.of(0, 0, unit.x, unit.y, enemy.x - unit.x, enemy.y - unit.y));
+          if (pendingCombat) return;
+        }
+        if (unit.moved) continue;
+        const steps = DIRECTIONS.map(([dx, dy], dir) => {
+          const path = Buffer.of(0, 1, unit.x, unit.y, dir, 0, 0);
+          const end = traceMovement(unit, parseMovement(path));
+          return end && {path, cost: Math.abs(enemy.x - end.x) + Math.abs(enemy.y - end.y)};
+        }).filter(Boolean).sort((a, b) => a.cost - b.cost);
+        if (steps.length) moveOrAttack(seat, steps[0].path);
+      }
+      if (!ended && !pendingCombat) advance();
+    },
     command(player, opcode, payload) {
       const seat = members.indexOf(player);
       if (seat < 0 || !viewers.has(player)) return;
