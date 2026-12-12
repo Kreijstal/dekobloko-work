@@ -22,6 +22,7 @@ const escape = game.internalName === 'escapevector' ? createEscapeAccountService
 }) : null;
 const accountService = createAccountService?.({send: frameAccountPacket, close}) ??
   (game.internalName === 'armiesofgielinor' ? createArmiesAccountService({storage, send: frameAccountPacket}) : null);
+const localZombieDawn = game.internalName === 'zombiedawnmulti' && !connectRemote && !authenticate && !accountService;
 function wakeSocketReaders(state) {
   for (const wake of state.waiters.splice(0)) wake();
   state.onReadable?.();
@@ -271,12 +272,38 @@ function saveEmbeddedAccountData(state, data) {
   );
 }
 
+function handleLocalZombieLobby(state, opcode, payload) {
+  if (opcode === 7 && payload[0] === 0) {
+    frameAccountPacket(state, 6, [0, 0]); // Empty rankings
+  } else if (opcode === 9) {
+    // Mirror the online lobby's entry sequence with just the local player.
+    const id = new Uint8Array(8);
+    new DataView(id.buffer).setBigUint64(0, state.playerId);
+    // The 255-byte roster payload has 21 fixed bytes and two copies of the name.
+    const name = encodeCp1252(state.accountName.slice(0, 117));
+    frameAccountPacket(state, 14, []);
+    frameAccountPacket(state, 10, [23, ...id]);
+    frameAccountPacket(state, 10, [22, 1500 >> 8, 1500 & 255, 0]);
+    // Name, previous name, display name, then age, rating, games, icon and flags.
+    frameAccountPacket(state, 10, [5, ...id, ...name, 0, 0, ...name, 0, ...Array(9).fill(0)]);
+  } else if (opcode === 10) {
+    frameAccountPacket(state, 15, []);
+  } else if (opcode === 11 && (payload[0] === 0 || payload[0] === 4)) {
+    frameAccountPacket(state, 15, []);
+    frameAccountPacket(state, 9, [...encodeCp1252('Multiplayer games require an online server. This lobby is local to your browser.'), 0]);
+  } else {
+    return false;
+  }
+  return true;
+}
+
 function handleEmbeddedAccountPacket(state, opcode, payload) {
   if (escape) return escape.handle(state, opcode, payload);
   if (opcode === 0) { frameAccountPacket(state, 0, []); return; }
   if (authenticate && (opcode === 1 || opcode === 17)) { close(state); return; }
   if (opcode === 2 && payload.length === 3) { answerArchiveKeyRequest(state, payload[0], readU16(payload, 1)); return; }
   if (accountService?.handle(state, opcode, payload)) return;
+  if (localZombieDawn && handleLocalZombieLobby(state, opcode, payload)) return;
   const data = embeddedAccountData(state);
   data.achievements ??= [];
   data.scores ??= [];
@@ -287,11 +314,13 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
   if (opcode === 6) {
     const intBytes = value => [value >>> 24, value >>> 16, value >>> 8, value];
     if (payload.length === 1 && payload[0] === 0) {
-      const preferences = data.preferences || [];
+      let preferences = data.preferences || [];
+      if (localZombieDawn && !validZombieProfile(preferences)) preferences = starterZombieProfile();
       const reply = [0, preferences.length, ...preferences];
       frameAccountPacket(state, 5, [...reply, ...intBytes(accountRecordCrc(reply))]);
     } else if (payload[0] === 1 && payload.length === payload[1] + 6 &&
-      accountRecordCrc(payload.subarray(0, -4)) === readU32(payload, payload.length - 4)) {
+      accountRecordCrc(payload.subarray(0, -4)) === readU32(payload, payload.length - 4) &&
+      (!localZombieDawn || validZombieProfile(payload.subarray(2, -4)))) {
       data.preferences = Array.from(payload.subarray(2, -4));
       saveEmbeddedAccountData(state, data);
       frameAccountPacket(state, 5, [1, ...payload.subarray(-4)]);
@@ -808,6 +837,26 @@ function install(jvm) {
 return { install, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
   takeSocketChunks, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac,
   handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
+}
+
+// PlayerProfile.decodeProfile reads a fixed version-5 record even on first login.
+function starterZombieProfile() {
+  const profile = new Uint8Array(75);
+  // Default controls, five power/modifier pairs, three traits and starter research.
+  profile.set([5, 0, 0, 255, 3, 255, 8, 255, 255, 255, 255, 255, 58, 59, 53]);
+  new DataView(profile.buffer).setBigUint64(20, 0x2c2000000000010bn);
+  return profile;
+}
+
+function validZombieProfile(profile) {
+  if ((!Array.isArray(profile) && !(profile instanceof Uint8Array)) ||
+      profile.length !== 75 || profile[0] !== 5 ||
+      !profile.every(byte => Number.isInteger(byte) && byte >= 0 && byte <= 255)) return false;
+  // Partial research entries (id, u16 progress) precede the completed mask.
+  const end = 29 + 3 * profile[28];
+  if (end + 8 > profile.length) return false;
+  for (let i = 29; i < end; i += 3) if (profile[i] >= 63) return false;
+  return true;
 }
 
 function encodeCp1252(text) {

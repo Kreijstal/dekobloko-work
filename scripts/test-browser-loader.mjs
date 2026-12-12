@@ -189,3 +189,68 @@ test('int-array replies lead with kind 0 and echo the request id', async () => {
     assert.deepEqual([...Buffer.concat(state.chunks.map(c => Buffer.from(c)))], [4, 6, 0, requestId, 0, 0, 0, 0]);
   }
 });
+
+async function localMultiplayer(internalName = 'zombiedawnmulti') {
+  const {createBrowserGameServer} = await import('../apps/launcher/browser-loader/browser-game-server.mjs');
+  const data = new Map();
+  const storage = {getItem: key => data.get(key), setItem: (key, value) => data.set(key, value)};
+  const server = createBrowserGameServer({game: {internalName}, storage});
+  const state = server.createSocket();
+  state.accountName = 'Test';
+  state.playerId = 257n;
+  state.outboundIsaac = state.inboundIsaac = {next: () => 0};
+  function request(...bytes) {
+    state.outgoing.push(...bytes);
+    server.processAccountPackets(state);
+    assert.equal(state.outgoing.length, 0);
+    return server.takeSocketChunks(state).map(chunk => Buffer.from(chunk));
+  }
+  return {request, data};
+}
+
+test('Zombie Dawn Multiplayer supplies a complete first profile and preserves valid settings', async () => {
+  const {accountRecordCrc} = await import('../apps/launcher/browser-loader/escape-account-service.mjs');
+  const {request, data} = await localMultiplayer();
+  const [starter] = request(6, 1, 0);
+  // Same v5 profile and CRC as the online server for a new player.
+  assert.deepEqual(starter, Buffer.from('0551004b050000ff03ff08ffffffffff3a3b3500000000002c2000000000010b' +
+    '00'.repeat(47) + 'aa89bdef', 'hex'));
+  const key = 'funorb.account.zombiedawnmulti.test';
+  const corrupt = [...starter.subarray(4, -4)];
+  corrupt[28] = 13;
+  data.set(key, JSON.stringify({preferences: corrupt}));
+  assert.deepEqual(request(6, 1, 0), [starter]);
+  const invalid = Buffer.from([1, 75, ...corrupt, 0, 0, 0, 0]);
+  invalid.writeUInt32BE(accountRecordCrc(invalid.subarray(0, -4)), invalid.length - 4);
+  assert.deepEqual(request(6, invalid.length, ...invalid), [], 'invalid partial research count');
+  const write = Buffer.from(starter.subarray(2));
+  write[0] = 1;
+  write[3] = 4;
+  assert.deepEqual(request(6, write.length, ...write), [], 'invalid CRC');
+  write.writeUInt32BE(accountRecordCrc(write.subarray(0, -4)), write.length - 4);
+  assert.deepEqual(request(6, write.length, ...write), [Buffer.from([5, 5, 1, ...write.subarray(-4)])]);
+  assert.deepEqual(request(6, 1, 0)[0].subarray(4, -4), write.subarray(2, -4));
+  const single = await localMultiplayer('zombiedawn');
+  assert.equal(single.request(6, 1, 0)[0][3], 0);
+  assert.deepEqual(single.request(9), []);
+});
+
+test('Zombie Dawn Multiplayer can enter and leave a local lobby without a gateway', async () => {
+  const {request} = await localMultiplayer();
+  const id = [0, 0, 0, 0, 0, 0, 1, 1];
+  const name = [...Buffer.from('Test')];
+  const entry = [
+    [14], [10, 9, 23, ...id], [10, 4, 22, 5, 220, 0],
+    [10, 29, 5, ...id, ...name, 0, 0, ...name, 0, ...Array(9).fill(0)],
+  ].map(bytes => Buffer.from(bytes));
+  assert.deepEqual(request(9), entry);
+  assert.deepEqual(request(7, 0, 10), [Buffer.from([6, 0, 2, 0, 0])]);
+  assert.deepEqual(request(10), [Buffer.of(15)]);
+  for (const action of [0, 4]) {
+    assert.deepEqual(request(9), entry);
+    const [exit, notice] = request(11, 1, action);
+    assert.deepEqual(exit, Buffer.of(15));
+    assert.equal(notice[0], 9);
+    assert.match(notice.toString('ascii', 2), /online server/);
+  }
+});
