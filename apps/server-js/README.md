@@ -160,6 +160,38 @@ the team result for each player, and Killer uses elimination order. Ratings
 and results persist and appear in the Rankings menu. Spectators can join
 mid-game, and players can resign or agree to an unrated rematch.
 
+Kickabout sends a starter club on login, with the original client's four
+starting players generated from the account name. Sound, music, graphics,
+autopass, mouse lock and dismissed tips persist. Players can buy and sell
+footballers, equip trinkets, spend experience on stats, reorder their squad,
+choose starter and achievement kits, set colors, and buy and select pitches.
+Shop offers follow the client's league, slot and purchase counter rules.
+The server validates the full batch before saving. Unrated rooms support
+chat, invites and the client's minileague and tournament size limits.
+
+Friendly Kickabout matches support two to eight participants across TCP and
+WebSockets. Players can choose sides, confirm formations, edit their lineups,
+play, offer a draw, resign or vote for a rematch. Spectators receive the
+current state when they join. Exhibition games currently use each club's
+roster. New clubs start in the first league. Club rewards, promotion,
+auctions, minileagues and tournaments are still pending.
+
+Rated Kickabout games pair two online players using their own clubs. Both
+players must accept the clock and spectator settings. The server honors the
+Match by selector for rating, league or average squad stats. The local rule
+prefers the closest queued opponent for the selected criterion, with the
+oldest compatible search winning ties. A player who selects Don't mind
+can match any criterion. Results update the lobby ratings and standings,
+including resignations after kickoff. Rematches are unrated. Browser-local
+play has no shared queue and requires an online gateway for multiplayer.
+
+The server runs the original football simulation in a JavaScript JVM worker
+and sends authoritative updates every three ticks under normal load.
+Set `KICKABOUT_GAMEPACK` to override `.work/gamepacks/kickabout.jar` and
+`JAVA_TOOLS_DIR` to override the sibling `../java-tools` checkout with its
+dependencies and generated JRE index. A JDK is only needed for native tests.
+`KICKABOUT_MAX_MATCHES` defaults to two concurrent matches per process.
+
 Use the catalog and its signed JS5 assets from the same `blank-github-cloner`
 checkout. Create a private login key once from the `dekobloko-work` root.
 

@@ -5,21 +5,23 @@ import {chatPacket, createLobbyChat} from './lobby-chat.mjs';
 const {PacketBuilder} = packets;
 const OPEN = 4;
 
-function parseSettings(packet, capacities, optionCounts) {
+function parseSettings(packet, capacities, optionCounts, acceptsRoom) {
   if (packet.length !== 3 + optionCounts.length) return null;
   const capacity = packet[1];
   const privacy = packet[2] & 63;
   const spectators = packet[2] >>> 6;
   const options = packet.subarray(3);
   if (!capacities.includes(capacity) || privacy > OPEN || ![1, 2].includes(spectators) ||
-      options.some((value, index) => value >= optionCounts[index])) return null;
+      options.some((value, index) => value >= optionCounts[index]) ||
+      (acceptsRoom && !acceptsRoom(capacity, options))) return null;
   return {capacity, privacy, spectators: spectators === 2, options};
 }
 
 export function createGameLobby(context, service, {
   gameName, capacities, optionCounts, startMatch, setupMessage = 'The current room settings cannot start a game.',
   unavailableMessage = 'The match could not be started.',
-  clientMatchLengths, serverMatchLengths, ratings, acceptsRatedTable, keepMatchOnHostLeave = false, startOpcode = 64,
+  clientMatchLengths, serverMatchLengths, ratings, acceptsRoom, acceptsRatedTable, ratedCriteria = [],
+  keepMatchOnHostLeave = false, startOpcode = 64,
 }) {
   const {send, close} = context;
   const players = new Map();
@@ -179,7 +181,7 @@ export function createGameLobby(context, service, {
   }
 
   function configureRoom(player, room, packet) {
-    const settings = parseSettings(packet, capacities, optionCounts);
+    const settings = parseSettings(packet, capacities, optionCounts, acceptsRoom);
     if (packet[0] === 5 && room?.owner === player && !room.rated) {
       if (!room.battle && settings?.capacity >= room.members.length) room.settings = settings;
       publishRoom(room);
@@ -190,7 +192,15 @@ export function createGameLobby(context, service, {
   }
 
   function matchRated(player, filters) {
-    const queue = [...ratedQueue];
+    // Match-by is a single choice. Zero accepts any criterion. Preserve FIFO for ties.
+    const queue = [...ratedQueue].filter(([, peer]) =>
+      !filters.criterion || !peer.criterion || filters.criterion === peer.criterion);
+    if (filters.criterion) {
+      const score = ratedCriteria[filters.criterion - 1];
+      const target = score(player);
+      const distance = new Map(queue.map(([peer]) => [peer, Math.abs(score(peer) - target)]));
+      queue.sort(([a], [b]) => distance.get(a) - distance.get(b));
+    }
     let best;
     function consider(capacityIndex, spectatorBit, options) {
       const capacity = capacities[capacityIndex];
@@ -234,7 +244,7 @@ export function createGameLobby(context, service, {
 
   function readRatedFilters(packet) {
     if (packet.length !== 4 + Math.ceil(optionBits / 8) || packet[1] > capacityMask ||
-        packet[2] !== 0 || packet[3] > 3) return null;
+        packet[2] > ratedCriteria.length || packet[3] > 3) return null;
     if (optionBits % 8 && packet.at(-1) >>> (optionBits % 8)) return null;
     // The client packs every option's bits consecutively, low bit first.
     let bit = 0;
@@ -245,7 +255,7 @@ export function createGameLobby(context, service, {
       }
       return mask || optionMasks[index];
     });
-    return {capacity: packet[1] || capacityMask, spectators: packet[3] || 3, options};
+    return {capacity: packet[1] || capacityMask, criterion: packet[2], spectators: packet[3] || 3, options};
   }
 
   function handleRatedAction(player, packet) {
@@ -362,6 +372,11 @@ export function createGameLobby(context, service, {
     return changes;
   }
 
+  function roomNotice(player, room, message) {
+    const compressed = Buffer.concat([Buffer.of(message.length), huffman.encode(Buffer.from(message, 'ascii'))]);
+    send(player, 11, chatPacket(room, null, compressed));
+  }
+
   function startBattle(player, room) {
     if (room?.owner !== player || room.battle) return;
     let message;
@@ -369,9 +384,15 @@ export function createGameLobby(context, service, {
       message = 'At least two players are needed to start a battle.';
     } else {
       try {
-        room.battle = startMatch({members: room.members.slice(), capacity: room.settings.capacity,
+        room.battle = startMatch?.({members: room.members.slice(), capacity: room.settings.capacity,
           options: room.settings.options, send, rated: room.rated,
           rateResult: room.rated ? (players, places, drawn) => recordRatedResult(room, players, places, drawn) : undefined,
+          abortMatch(reason = unavailableMessage) {
+            clearMatch(room);
+            room.rated = false;
+            publishRoom(room);
+            for (const member of room.members) roomNotice(member, room, reason);
+          },
           finishMatch() {
             room.concludedAt = performance.now();
             publishRoom(room);
@@ -396,8 +417,7 @@ export function createGameLobby(context, service, {
         message = unavailableMessage;
       }
     }
-    const compressed = Buffer.concat([Buffer.of(message.length), huffman.encode(Buffer.from(message, 'ascii'))]);
-    send(player, 11, chatPacket(room, null, compressed));
+    roomNotice(player, room, message);
   }
 
   function handle(player, opcode, payload) {

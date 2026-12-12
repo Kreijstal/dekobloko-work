@@ -17,6 +17,7 @@ import {createDungeonAssaultService} from './dungeon-assault-service.mjs';
 import {createTetraLinkService} from './tetralink-service.mjs';
 import {createVirogridService} from './virogrid-service.mjs';
 import {createBrickABracService} from './brickabrac-service.mjs';
+import {createKickaboutService} from './kickabout-service.mjs';
 import {createPoolService} from './pool-service.mjs';
 import {createShatteredPlansService} from './shattered-plans-service.mjs';
 import {createZombieDawnMultiplayer} from './zombie-dawn-multiplayer.mjs';
@@ -66,6 +67,7 @@ export function createCatalogEndpoint({game, assetDirectory, stateFile, rsaKey, 
       if (game.internalName === 'tetralink') return createTetraLinkService({...context, storage, accountNameForId});
       if (game.internalName === 'virogrid') return createVirogridService({...context, storage, accountNameForId});
       if (game.internalName === 'shatteredplans') return createShatteredPlansService({...context, storage, accountNameForId}, assetDirectory);
+      if (game.internalName === 'kickabout') return createKickaboutService({...context, storage, accountNameForId});
       if (game.internalName === 'dungeonassault') return createDungeonAssaultService({...context, storage});
       if (game.internalName === 'zombiedawnmulti') return createZombieDawnMultiplayer({...context, storage, accountNameForId}, assetDirectory);
       if (game.internalName === 'armiesofgielinor') {
