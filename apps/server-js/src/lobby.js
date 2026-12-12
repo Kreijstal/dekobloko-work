@@ -31,7 +31,9 @@
 // DEKOBLOKO_ROSTER are sampled per call exactly where Python reads os.environ.
 
 const { ValueError } = require("./crypto.js");
-const { PacketBuilder, build_add_room, build_chat_broadcast, build_create_room_reply, build_host_invitation_added, build_host_invitation_removed, build_kicked_room_reply, build_lobby_player_left, build_player_joined_room, build_player_left_room, build_quickchat_broadcast, build_remove_room, build_room_invitation, decode_control_batch, pack_5bit } = require("./packets.js");
+const { PacketBuilder, _build_room_state, build_add_room, build_chat_broadcast, build_create_room_reply, build_host_invitation_added, build_host_invitation_removed, build_kicked_room_reply, build_lobby_player_left, build_player_joined_room, build_player_left_room, build_quickchat_broadcast, build_remove_room, build_room_invitation, decode_control_batch, pack_5bit } = require("./packets.js");
+const { has } = require("./deko-social.js");
+const { DekoPresence, accepts } = require("./deko-presence.js");
 const { PyRandom } = require("./py-random.js");
 const path = require("node:path");
 
@@ -141,7 +143,9 @@ class GameOptions {
     this.special_level = o.special_level === undefined ? 0 : o.special_level;
     this.allow_spectators =
       o.allow_spectators === undefined ? true : o.allow_spectators;
-    this.invite_only = o.invite_only === undefined ? false : o.invite_only;
+    this.max_players = o.max_players ?? 8;
+    this.who_can_join = o.who_can_join ?? (o.invite_only ? 0 : 4);
+    this.invite_only = this.who_can_join === 0;
     this.rated = o.rated === undefined ? false : o.rated;
     this.theme = o.theme === undefined ? 0 : o.theme;
     Object.freeze(this);
@@ -393,8 +397,8 @@ class HostedGame {
     }
     const existing = this.players.indexOf(session);
     if (existing !== -1) return existing;
-    if (this.players.length >= 8) {
-      throw new ValueError("Dekobloko multiplayer supports at most 8 players");
+    if (this.players.length >= this.options.max_players) {
+      throw new ValueError("This room is full.");
     }
     this.players.push(session);
     const slot = this.players.length - 1;
@@ -1687,6 +1691,14 @@ class Lobby {
     this.progress = Object.create(null);
     this.progress_path = path.join(stateDirectory, "progress.json");
     this._load_progress();
+    const contactsPath = path.join(stateDirectory, "contacts.json");
+    let contacts = Object.create(null);
+    try {
+      contacts = JSON.parse(read_text_utf8(contactsPath));
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    this.presence = new DekoPresence(contacts, data => write_text_utf8(contactsPath, sorted_json(data)));
   }
 
   // Achievement display names, qk.field_s. Index order IS the wire order.
@@ -2087,6 +2099,7 @@ class Lobby {
   /** Send the lobby state once the client reports it is ready. */
   send_bootstrap(session) {
     session.send_lobby_bootstrap();
+    if (session.send_social) this.presence.enter(session);
     // Mode 23 can crash the return to the main menu. Modes 22 and 5 work independently.
     const mode = this.rosterMode();
     if (mode === "1" || mode === "id") {
@@ -2144,6 +2157,7 @@ class Lobby {
   }
 
   leave(session) {
+    this.presence.leave(session);
     this.leave_game(session, false);
     const existed = this.sessions.has(session);
     this.sessions.delete(session);
@@ -2194,7 +2208,7 @@ class Lobby {
     let payload;
     if (channel === 0) {
       recipients = this.sessions_snapshot();
-      payload = build_chat_broadcast(sender.display_name, count, body, 0);
+      payload = build_chat_broadcast(sender.display_name, count, body, 0, {player_id: sender.playerId});
     } else if (
       channel === 1 &&
       sender.current_game !== null && sender.current_game !== undefined
@@ -2203,14 +2217,14 @@ class Lobby {
       recipients = game.replication_recipients();
       payload = build_chat_broadcast(
         sender.display_name, count, body, 1,
-        { room_id: game.game_id, room_owner: game.host.display_name }
+        { player_id: sender.playerId, room_id: game.game_id, room_owner: game.host.display_name }
       );
     } else {
       return;
     }
     for (const recipient of recipients) {
-      const peer = recipient;
-      _safe_call(() => peer.send_chat_payload(11, payload));
+      if (!accepts(recipient, sender, channel)) continue;
+      _safe_call(() => recipient.send_chat_payload(11, payload));
     }
   }
 
@@ -2221,7 +2235,7 @@ class Lobby {
     let payload;
     if (channel === 0) {
       recipients = this.sessions_snapshot();
-      payload = build_quickchat_broadcast(sender.display_name, quickchat_id, 0);
+      payload = build_quickchat_broadcast(sender.display_name, quickchat_id, 0, {player_id: sender.playerId});
     } else if (
       channel === 1 &&
       sender.current_game !== null && sender.current_game !== undefined
@@ -2230,14 +2244,14 @@ class Lobby {
       recipients = game.replication_recipients();
       payload = build_quickchat_broadcast(
         sender.display_name, quickchat_id, 1,
-        { room_id: game.game_id, room_owner: game.host.display_name }
+        { player_id: sender.playerId, room_id: game.game_id, room_owner: game.host.display_name }
       );
     } else {
       return;
     }
     for (const recipient of recipients) {
-      const peer = recipient;
-      _safe_call(() => peer.send_chat_payload(12, payload));
+      if (!accepts(recipient, sender, channel)) continue;
+      _safe_call(() => recipient.send_chat_payload(12, payload));
     }
   }
 
@@ -2295,8 +2309,11 @@ class Lobby {
    * NOT here (the server picks it).
    */
   static parse_game_specific_options(body, base) {
-    if (body.length < 7) return null;
+    if (body.length !== 7) return null;
+    const capacity = body[0], privacy = body[1] & 63, spectators = body[1] >>> 6;
+    if (![2, 3, 4, 6, 8].includes(capacity) || privacy > 4 || ![1, 2].includes(spectators)) return null;
     const kc = body.subarray(2, 7);
+    if (kc[0] > 1 || kc[1] > 4 || kc[2] > 4 || kc[3] > 4 || kc[4] > 3) return null;
     const feedback = kc[4];
     const b =
       base === null || base === undefined ? new GameOptions() : base;
@@ -2307,8 +2324,9 @@ class Lobby {
       special_level: kc[3],
       // room_bytes maps bombardment->feedback as (3 if 0 else level-1).
       bombardment_level: feedback === 3 ? 0 : feedback + 1,
-      allow_spectators: b.allow_spectators,
-      invite_only: b.invite_only,
+      max_players: capacity,
+      who_can_join: privacy,
+      allow_spectators: spectators === 2,
       rated: b.rated,
       theme: b.theme,
     });
@@ -2324,8 +2342,18 @@ class Lobby {
       return false;
     }
     const options = Lobby.parse_game_specific_options(body, game.options);
-    if (options === null) return false;
+    if (options === null || options.max_players < game.players.length) return false;
     game.options = options;
+    const details = _build_room_state(Lobby.session_uid(host), host.display_name, {
+      player_count: null,
+      max_players: options.max_players,
+      who_can_join: options.who_can_join,
+      allow_spectators: options.allow_spectators,
+      allow_join: options.who_can_join === 4,
+      options: options.room_bytes(),
+    });
+    const update = Buffer.concat([Buffer.of(20), details]);
+    for (const player of game.players) Lobby._send_lobby_event(player, update);
     this._broadcast_room_update(game);
     return true;
   }
@@ -2357,7 +2385,8 @@ class Lobby {
       build_create_room_reply(game.game_id, owner_id, host.display_name, {
         options: game.options.room_bytes(),
         allow_spectators: game.options.allow_spectators,
-        invite_only: game.options.invite_only,
+        max_players: game.options.max_players,
+        who_can_join: game.options.who_can_join,
       })
     );
     Lobby._send_lobby_event(host, Lobby.roomPlayer(host));
@@ -2376,6 +2405,7 @@ class Lobby {
     ) {
       return false;
     }
+    if (game.players.length >= game.options.max_players) return false;
     const invitee = this._session_for_uid(invited_uid);
     if (invitee === null || invitee === undefined || invitee === host) {
       return false;
@@ -2410,27 +2440,43 @@ class Lobby {
     return true;
   }
 
+  change_contacts(session, payload) {
+    if (!this.presence.change(session, payload)) return;
+    const game = session.current_game;
+    if (game?.host === session && game.state === "waiting" && game.options.who_can_join === 2) {
+      this._broadcast_room_update(game);
+    }
+  }
+
+  can_join(game, session) {
+    if (game.state !== "waiting" || game.players.length >= game.options.max_players) return false;
+    // All players currently have the same starting rating. Clan membership
+    // is unavailable, so clan rooms require an explicit invitation.
+    if (game.options.who_can_join >= 3) return true;
+    if (!session) return false;
+    return game.invitations.has(Lobby.session_uid(session)) ||
+      (game.options.who_can_join === 2 && has(game.host.contacts?.friends ?? [], session.display_name));
+  }
+
   join_game(session, game_id) {
     const game = this.games.get(game_id);
     if (game === undefined) {
       session.send_server_message("No game " + game_id + " exists.");
       return null;
     }
-    if (
-      session.current_game !== null && session.current_game !== undefined &&
-      session.current_game !== game
-    ) {
-      this.leave_game(session, false);
-    }
     if (game.state === "playing") {
       this.spectate_game(session, game_id);
-      return game;
+      return session.current_game === game ? game : null;
     }
-    const session_uid = Lobby.session_uid(session);
-    if (game.options.invite_only && !game.invitations.has(session_uid)) {
-      session.send_server_message("This room is invitation-only.");
+    if (game.players.includes(session)) return game;
+    if (!this.can_join(game, session)) {
+      session.send_server_message(game.state !== "waiting" ? "This game has ended." :
+        game.players.length >= game.options.max_players ? "This room is full." :
+        game.options.invite_only ? "This room is invitation-only." : "You need an invitation to join this room.");
       return null;
     }
+    if (session.current_game) this.leave_game(session, false);
+    const session_uid = Lobby.session_uid(session);
     const existing = game.players.slice();
     let slot;
     try {
@@ -2441,6 +2487,7 @@ class Lobby {
       return null;
     }
     void slot;
+    session._send_local_player_id?.(session.playerId);
     Lobby._send_lobby_event(
       session,
       build_create_room_reply(
@@ -2450,7 +2497,8 @@ class Lobby {
         {
           options: game.options.room_bytes(),
           allow_spectators: game.options.allow_spectators,
-          invite_only: game.options.invite_only,
+          max_players: game.options.max_players,
+          who_can_join: game.options.who_can_join,
         }
       )
     );
@@ -2642,33 +2690,45 @@ class Lobby {
     }
   }
 
-  _room_packet(game, recipient, concluded) {
+  show_players(session, id) {
+    const previous = this.games.get(session.rosterView);
+    const selected = this.games.get(id);
+    session.rosterView = selected?.game_id;
+    if (previous && previous !== selected) {
+      Lobby._send_lobby_event(session, this._room_packet(previous, session));
+    }
+    if (selected) Lobby._send_lobby_event(session, this._room_packet(selected, session));
+  }
+
+  _room_packet(game, recipient, concluded, showNames = recipient?.rosterView === game.game_id) {
     if (concluded === undefined) concluded = false;
     const elapsed = Math.floor(
       Math.max(0.0, Date.now() / 1000 - game.created_at) * 1000
     );
-    const invited =
-      recipient !== null && recipient !== undefined &&
-      game.invitations.has(Lobby.session_uid(recipient));
-    return build_add_room(
+
+    const packet = build_add_room(
       game.game_id,
       Lobby.session_uid(game.host),
       game.host.display_name,
       {
         player_count: game.players.length,
-        max_players: 8,
-        who_can_join: game.options.invite_only ? 0 : 4,
+        player_names: showNames ? game.players.map(p => p.display_name) : null,
+        max_players: game.options.max_players,
+        who_can_join: game.options.who_can_join,
         options: game.options.room_bytes(),
         started: game.state === "playing" || game.state === "finished",
         concluded: concluded || game.state === "finished",
         allow_spectators: game.options.allow_spectators,
         rated: game.options.rated,
-        allow_join:
-          game.state === "waiting" &&
-          (!game.options.invite_only || invited),
+        allow_join: this.can_join(game, recipient),
         elapsed_ms: elapsed,
       }
     );
+    // A mode-8 packet has one length byte. Fall back to the owner for long names.
+    if (packet.length > 255 && showNames) {
+      return this._room_packet(game, recipient, concluded, false);
+    }
+    return packet;
   }
 
   _broadcast_room_update(game, concluded) {

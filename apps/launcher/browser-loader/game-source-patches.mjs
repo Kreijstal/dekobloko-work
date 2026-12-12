@@ -98,6 +98,11 @@ export function selectGameSources(files, gameId) {
 // software-renderer conversion uses the logical canvas size against the smaller
 // cropped buffer. Upload the cropped rectangle and retain its four margins.
 export function patchGameCompatibility(source, sourcePath) {
+  if (sourcePath === 'games/dekobloko/PlayerNamePrompt.java') {
+    // The browser VM's StringBuilder lacks CharSequence metadata. Validation
+    // only reads the current name, so pass an immutable snapshot.
+    return source.replace(/\(CharSequence\) \(\(Object\) this\.(stringBuilder\w+)\)/g, 'this.$1.toString()');
+  }
   // The applet canvas has no native transparent cursor. Building the desktop
   // cursor would block the browser VM on java.awt.Point during a screen change.
   if (source.includes('createCustomCursor')) {

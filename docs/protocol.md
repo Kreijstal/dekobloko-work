@@ -95,16 +95,15 @@ desynchronised; a desync makes every value 0-255 appear.
 | 7 | fixed 2 | — | create-unrated | room request `[u8 q][u8 z]` |
 | 11 | `-1` | first payload byte | lobby | room actions (see §4) |
 | 12 | `-1` | — | chat | free text, Huffman body |
-| 15 | `-1` | — | quick-chat | `[u8 channel][u16 id]` for lobby/room |
+| 13 | `-1` | action | contacts and chat settings | See §4.8 |
+| 15 | `-1` | — | quick-chat | `[u8 channel][optional private target][u16 id]` |
 | 58 | fixed 0 | — | game | ready / start-my-game (gated on `gm.field_I`) |
 | 59 | fixed 1 | — | game | transition acknowledgement `[u8 counter]` |
 | 60 | `-1` | — | game | per-tick action masks |
 | 61 | fixed 0 | — | game | draw offer/cancel/accept |
 | 62 | fixed 0 | — | game | resign / leave active game |
 | 63 | fixed 0 | — | game | rematch offer/cancel/accept |
-| *var* (via `sn.a`) | `-1` | — | friend/ignore add+remove | `[u64 id][cstring name][u8][u8]` — opcode number **UNVERIFIED** |
 | *var* (via `ad.a`) | `-1` | `byte0 = 0x04` | play-rated | rated-game submit — opcode number **UNVERIFIED** (candidate 11, alt 124) |
-| 14 | `-1` | — | private messages | **UNVERIFIED**, inventory only |
 
 Reference-client (`lexi-lambda/shattered-plans`, same FunOrb framework) names
 for the C2S space: `0x00` KEEPALIVE, `0x03` HIGHSCORE, `0x04` ACHIEVEMENTS,
@@ -236,6 +235,19 @@ dispatcher is `ke.b`:
 
 `SPECTATE_GAME` carries a big-endian `u16 game_id`; ID zero stops spectating.
 
+Client actions 4 (create) and 5 (change options) carry a capacity byte, a
+policy byte and five game selectors. Capacity is 2, 3, 4, 6 or 8. The policy
+byte uses its low six bits for admission (0 invite only, 1 clan, 2 friends,
+3 similar rating, 4 open). The top two bits are 1 to disable spectators or
+2 to enable them. The JS server requires invitations for clan rooms until
+clan membership is available. All players currently share the starting rating.
+
+Action 11 carries a big-endian `u16` room ID for Show players, or zero to hide
+the list. The server updates the requesting client's mode 8 row. Bit 1
+(`0x02`) replaces the owner name with one cstring per player, owner first.
+Mode 8 includes a player count before the room body. Mode 20 sends updated
+settings to room members without the count or room ID.
+
 ### 4.2 Room lifecycle
 
 1. Creating sends YOU_JOINED_ROOM and PLAYER_JOINED_ROOM to the host, then an
@@ -294,9 +306,9 @@ main menu and re-entered the lobby with modes 22 and 5 alone.
 
 `ig.java:773`: the client is host when its own player id (`uc.field_g`) equals
 the room's `ownerId`. `uc.field_g` is set only by the mode-23 PLAYER_ID packet,
-which remains opt-in (`DEKOBLOKO_ROSTER=id` or `1`) because a live A/B run tied
-it to a return-to-main-menu crash. Native host controls must be retested before
-that tradeoff is declared resolved.
+which remains opt-in at lobby bootstrap. The JS server sends it on room entry
+before mode 4 and clears it on a leave-room request. Chromium confirmed that a
+host could change options, invite a player, start a match and leave a waiting room.
 
 The lobby roster row and the local player id must derive **identically** or the
 client cannot recognise its own row and you can invite yourself. `uid_for`
@@ -379,49 +391,28 @@ Inbound is server opcode 58 (`-2`). Dispatch is proven from `client.class`
 `eb.a(58)`; opcode 59 is the spectator twin (`ce.field_C`, `fa.field_n=true`).
 The body layout is given in §6.
 
-### 4.8 friend and ignore lists
+### 4.8 Friends, ignores and chat settings
 
-Inbound is server opcode 13 (`-1`), one entry per packet, handler `oe.c`.
+The Deko Bloko browser client and the online JS server use opcode 13 with a
+one-byte length in both directions. The client sends an action followed by a
+NUL-terminated name for actions 0 through 3. Actions 0 and 1 add and remove
+friends. Actions 2 and 3 add and remove ignores. Action 4 takes one settings
+byte. Its two-bit fields from low to high select private, game and lobby chat.
+Each field accepts 0 for everyone, 1 for friends and opponents, or 2 for off.
 
-Ignore (`mode=1`), proven by running `oe.c` on
-`01 00 46 6F 6F 00 57 6F 72 6C 64 31 00`:
+The client reads these server packets in `ArrayWidgetContainer.readSocialListUpdate`.
 
-```
-[u8 mode=1][cstring prevName][cstring name][cstring world]
-```
+| Mode | Remaining fields | Effect |
+|---|---|---|
+| 4 | `cstring world, u8 settings` | Start loading both lists |
+| 1 | `cstring world, cstring name, cstring previousName` | Add or update a friend. An empty world means offline. |
+| 0 | `u8 flag, cstring name, [cstring displayName if flag=1], cstring previousName` | Add an ignore |
+| 2 | none | Finish loading both lists |
 
-`prevName=""` stores `null` (`wb.field_Vb`); `name` becomes `wb.field_Ob` and
-the hashtable key; `world` becomes `wb.field_Tb`. It sets `md.field_Z++`,
-allocates `mc.field_a = new nk(128)`, and enqueues `wb` on `qi.field_S`.
-
-Friend (`mode=0`) — note the extra flag byte the ignore branch lacks:
-
-```
-[u8 mode=0][u8 flag][cstring name][cstring displayName ONLY if flag==1][cstring world]
-```
-
-It populates `hg.field_e` / `ed.field_g` / `uf.field_z`, with
-`wb.field_Pb = displayName`.
-
-List control (`mode=2/3/4`) toggles static `jj.field_b` (list-complete/dirty);
-mode 4 reads an extra cstring plus a `u8`. Send a mode-2 packet after the
-entries as the transfer-complete marker.
-
-Outbound goes through `sn.a`. For
-`sn.a(0x1122334455667788, op=0x2A, "Foo", 97, true, 5)` the wire was
-`1d 0e 11 22 33 44 55 66 77 88 46 6F 6F 00 05 01`:
-
-```
-[enc-opcode][u8 length][u64 targetId BE][cstring name][u8 param5][u8 flag]
-```
-
-`targetId` is `pd.field_f.field_Tb` and may be 0 for a typed name. `param5`
-comes from `mg.c(497,…)` and `flag` from `mg.e(5658)?1:0`; both semantics are
-**UNVERIFIED**, as is the opcode number, which is threaded five levels deep
-from the right-click menu-action descriptor. The send is fire-and-forget
-(`ji.a` nulls `pd.field_f` immediately), so an unanswered add does not storm —
-but the client does **not** insert locally, so the server must echo each add as
-an opcode-13 packet or the screen stays empty.
+Even empty lists need the start and finish packets. The client removes entries
+locally and waits for a server row on adds. The online server stores contacts
+and settings by player ID and updates friends when presence changes. Browser
+local play stores them by account in browser storage and shows contacts offline.
 
 ### 4.9 high-scores
 
@@ -530,7 +521,11 @@ Written by `ce.a` (`ce.java:435`) as
 `[12][u8 len][discriminator][count][huffman]`. `ce.a` reserves a byte after the
 opcode and backfills it, so the opcode is variable-length.
 
-`payload[0]` is the channel: `0 LOBBY`, `1 ROOM`. Echo the sender's channel
+Channel 2 inserts a NUL-terminated target name before the count. The server
+delivers the message only to the recipient and sender, subject to private
+chat and ignore settings. The browser-local server has no remote recipients.
+
+For public chat, `payload[0]` selects `0 LOBBY` or `1 ROOM`. Echo the sender's channel
 rather than hardcoding 0, or a room message renders in the wrong channel. The
 client picks the channel itself: `ig.java:52` / `vm_.java:173` upgrade
 LOBBY→ROOM when `cd.field_m != null`, unless a specific chat tab
@@ -598,9 +593,15 @@ effect.
 | `0x00` | 1 | `[Lobby] <img=0><name>: text` |
 | `0x00` | 2 | `[Lobby] <img=1><name>: text` |
 | `0x01` | any | in-game channel, `[<owner>'s game] ` |
-| `0x02` | any | renderer `NullPointerException`, client dies |
+| `0x02` | 0 | private chat with the channel 2 fields in §5.3 |
 | `0x82` | any | server message / status channel, no speaker |
 | `0x84` | any | named line, wrong channel and colour |
+
+For private chat, send the other player's ID and name to each side. The
+five bytes after the ID form a message number. Zero renders “To” on the
+sender's echo. A distinct nonzero number renders “From” on the recipient
+and avoids duplicate suppression. Chromium displayed both directions for
+free text and Quick Chat with the same envelope.
 
 The prefix also depends on client UI state (`ii.field_q`, `f.field_q`,
 `pk.field_r`, `cd.field_m` at `nm.java:255`) — which screen the player is on.
@@ -616,7 +617,7 @@ Inbound layout (channel 0, single name):
 
 ```
 [u8 flags]      # mf.R = flags&127 (channel); flags&0x80 -> fm.f MUST be clear
-[u8 tg.c]       # MUST be 1 or the name renders as "null"
+[u8 tg.c]       # rank, 0 for ordinary players
 [u64 fc.h]
 # IF channel==2: [u16 vl.k BE][u24 ic.a]
 [u8 var4]       # 0 => reuse one name; 1 => a second name cstring follows
@@ -641,8 +642,8 @@ lobby/room) and the server relays its id verbatim on S2C opcode 12. Quick-chat
 is a push with no queue, so there is no stall risk, but the client does not
 echo locally — the server **must broadcast back to the sender too**.
 
-**UNVERIFIED:** the `ce.a` outbound opcode number, whether `0x8000` must be
-stripped on echo, and the channel==2 / var4==1 / channel 1|4 branches.
+Chromium rendered phrase `0x8001` as “Hello!” on channel 2 with the high bit
+preserved in both directions.
 
 ### 5.6 Scores and achievements are dropped
 
@@ -1104,12 +1105,9 @@ classes and run them. `jk`, `uf`, `ki`, `de` and `sm` are package-private in
 the default package, so a harness must live there too; point the classpath at
 the built instrumented classes.
 
-A parser harness proves less than it looks: injecting a candidate opcode-11
-payload into `de.field_V` and calling `ki.a(0, false)` exercises only the
-parser. Rendering happens later in `cl.a`, which can still throw — the `0x02`
-chat payload parsed cleanly and then NPEd a live client. Every inbound proof in
-this document is a field-decode / state-advance proof; painting (`gf.a`,
-`mb.a`, `cl.b`, `ke`, `qc`) needs AWT and was not driven.
+A parser harness only checks decoding. An earlier channel 2 probe parsed
+and then failed during rendering. The layouts in §§4.8 and 5.4 were also
+checked in Chromium against the online JS server with two TCP peers.
 
 ---
 
@@ -1122,13 +1120,10 @@ this document is a field-decode / state-advance proof; painting (`gf.a`,
 | The play-rated outbound opcode number (candidate 11, alt 124). | JDWP breakpoint at `qm.java:393`; click *Play rated game* and submit, read local `param1`. |
 | The play-rated S2C-58 `qc` body beyond §6.4 — the `qc` constructor pulls ~20 interleaved locals from prior in-game state and was never driven headless. | Build a candidate body, inject into `de.field_V`, spoof the in-game gate fields, drive the 58 branch headless, assert `kf.field_I != null && fm.field_b == true`. |
 | The create-unrated `pn.a` per-occupant record (needed for `N>=1`) and the `q`/`z` create-vs-join semantics. | Feed candidate byte runs to `pn.a(63, wl)` and read `dj.Y`/`tj.Pb`/`oc.c`/`vm.s`; drive the real Create Unrated callback headless. |
-| The social add/remove and quick-chat outbound opcode numbers (menu-threaded variables). | Drive the lobby menu-action descriptor init and read the stored action opcodes; this pins play-rated, social and quick-chat together. |
-| Whether `0x8000` must be stripped from a relayed quick-chat id. | Test both verbatim and stripped through `ki.a`. |
 | Lobby name-list end-to-end timing across the login→ISAAC transition, and whether it or `cl.x`/`kc.r` is the full roster. | Send the raw frame right after login-success against a live client and watch for desync. |
 | High-scores `count>1` name-string path and `field_v>1` value mapping. | Run `ke.e` with `count=2` and `field_v=2`; observe `rc.field_c[col]` and `kc.field_u`. |
 | Result-code text for S2C 62/68/69/70, and the post-game rating / return-to-lobby opcode. | Drive `mb.a` headless with varying `field_r`/`field_T`; capture the post-teardown sequence from a live match end. |
 | The achievement `pe.a` checksum and `kn.field_o` value semantics. | A length-driven read consumes the 4 checksum bytes without recomputing; only reverse `pe.a` if a client validates it. |
-| Private messages (`ai.java:310` "Send private message"), candidate opcode 14. | Drive the `ad.a`/`ce.a` PM path and confirm the Huffman body relay. |
 | The exact `finalize_argument` vocabulary in S2C 64, and the shape dependency/reference policy spanning S2C 64/66/67. | Multi-client live trace. |
 | The historical feedback-recipient rotation, whether any mode broadcasts to multiple opponents, and whether the original server proactively sent S2C 61 during a long match. | Reference-server capture. |
 | The complete draw/rematch mask transition table for S2C 71–74/76. | A more complete executable `qc` dispatcher harness. |

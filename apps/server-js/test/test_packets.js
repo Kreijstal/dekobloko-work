@@ -75,10 +75,10 @@ function captureEncode(codec, opcode, payloadHex) {
 
 // --- static tables -------------------------------------------------------------
 
-check("tables match Python CLIENT_PACKET_LENGTHS", () => {
+check("client framing matches Python plus measured social opcode 13", () => {
   assert.deepStrictEqual(
     { ...packets.CLIENT_PACKET_LENGTHS },
-    fixture.tables.client_packet_lengths
+    { ...fixture.tables.client_packet_lengths, 13: -1 }
   );
 });
 check("tables match Python SERVER_PACKET_LENGTHS", () => {
@@ -307,8 +307,10 @@ const BUILDERS = {
   build_room_membership: packets.build_room_membership,
   build_achievement_ack: packets.build_achievement_ack,
   build_hiscore_table: packets.build_hiscore_table,
-  build_ignore_entry: packets.build_ignore_entry,
-  build_friend_entry: packets.build_friend_entry,
+  // The Python fixtures mislabeled both modes and the two optional strings.
+  // Keep their bytes as golden vectors for the corresponding client modes.
+  build_ignore_entry: (name, opts) => packets.build_friend_entry(name, {world: opts.previous, previous: opts.world}),
+  build_friend_entry: (name, opts) => packets.build_ignore_entry(name, {display_name: opts.display_name, previous: opts.world}),
   build_player_joined_room: packets.build_player_joined_room,
   build_player_left_room: packets.build_player_left_room,
   build_leave_room_reply: packets.build_leave_room_reply,

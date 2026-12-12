@@ -9,7 +9,8 @@
 //     crypto.js IsaacCipher) and PacketBuilder (big-endian field writer),
 //   * the build_* payload constructors for every server message family.
 //
-// Divergences from Python, all mechanical:
+// Deko Bloko client captures also identify opcode 13 and correct the Python
+// friend/ignore labels. Other differences from Python:
 //   * read_client_packet() takes a reader ({ recv(size) -> Buffer }) instead
 //     of a socket, mirroring src/io.js; payloads come back as Buffer.
 //   * unpack_5bit returns an Array (Python tuple).
@@ -43,6 +44,7 @@ const CLIENT_PACKET_LENGTHS = Object.freeze({
   10: 0,
   11: -1,
   12: -1,
+  13: -1,
   14: -1,
   15: -1,
   7: 2,
@@ -595,8 +597,8 @@ function build_chat_broadcast(name, count, body, channel = 0, opts = {}) {
   const encoded = encode_cp1252(name);
   const parts = [];
   parts.push(Buffer.from([channel & 0x7f]));
-  parts.push(Buffer.from([1])); // tg.field_c = 1: only branch that renders the name
-  parts.push(Buffer.alloc(8)); // fc.field_h
+  parts.push(Buffer.from([opts.player_id == null ? 1 : 0]));
+  parts.push(u64_be_bytes(opts.player_id ?? 0));
   parts.push(Buffer.from([0])); // var4: single reused name
   parts.push(encoded); // ad.field_x -> the NAME (plain cstring, no leading zero)
   parts.push(Buffer.from([0]));
@@ -623,7 +625,7 @@ function build_chat_broadcast(name, count, body, channel = 0, opts = {}) {
 function build_quickchat_broadcast(name, quickchat_id, channel = 0, opts = {}) {
   const room_id = opts.room_id === undefined ? null : opts.room_id;
   const room_owner = opts.room_owner === undefined ? null : opts.room_owner;
-  const builder = new PacketBuilder().u8(channel).u8(1).u64(0).u8(0);
+  const builder = new PacketBuilder().u8(channel).u8(opts.player_id == null ? 1 : 0).u64(opts.player_id ?? 0).u8(0);
   builder.cstring(name);
   if (channel === 1 || channel === 4) {
     if (room_id === null || room_owner === null) {
@@ -693,30 +695,17 @@ function build_hiscore_table(key, entries, opts = {}) {
   return builder.finish();
 }
 
-/** Server opcode 13 mode 1 -- one ignore-list entry (NO flag byte). */
-function build_ignore_entry(name, opts = {}) {
-  const previous = opts.previous === undefined ? "" : opts.previous;
-  const world = opts.world === undefined ? "" : opts.world;
-  return new PacketBuilder()
-    .u8(1)
-    .cstring(previous)
-    .cstring(name)
-    .cstring(world)
-    .finish();
+/** Server opcode 13 mode 1. An empty world means offline. */
+function build_friend_entry(name, opts = {}) {
+  return new PacketBuilder().u8(1).cstring(opts.world ?? "").cstring(name)
+    .cstring(opts.previous ?? "").finish();
 }
 
-/** Server opcode 13 mode 0 -- one friend-list entry (extra flag byte). */
-function build_friend_entry(name, opts = {}) {
-  const display_name =
-    opts.display_name === undefined ? null : opts.display_name;
-  const world = opts.world === undefined ? "" : opts.world;
-  const builder = new PacketBuilder().u8(0);
-  if (display_name === null) {
-    builder.u8(0).cstring(name);
-  } else {
-    builder.u8(1).cstring(name).cstring(display_name);
-  }
-  return builder.cstring(world).finish();
+/** Server opcode 13 mode 0. */
+function build_ignore_entry(name, opts = {}) {
+  const builder = new PacketBuilder().u8(0).u8(opts.display_name == null ? 0 : 1).cstring(name);
+  if (opts.display_name != null) builder.cstring(opts.display_name);
+  return builder.cstring(opts.previous ?? "").finish();
 }
 
 /** Server opcode 10 mode 18 (PLAYER_JOINED_ROOM) -- add a player to a room. */
@@ -790,6 +779,10 @@ function _build_room_state(owner_id, owner_name, opts) {
     );
   }
   let flags = 0;
+  if (opts.player_names) {
+    if (opts.player_names.length !== player_count) throw new ValueError("room roster count mismatch");
+    flags |= 2;
+  }
   if (concluded) flags |= 4;
   if (!started || concluded) flags |= 8;
   if (allow_spectators) flags |= 16;
@@ -813,8 +806,10 @@ function _build_room_state(owner_id, owner_name, opts) {
     body.push(Buffer.from(elapsed_buf));
   }
   body.push(u64_be_bytes(owner_id));
-  body.push(encode_cp1252(owner_name));
-  body.push(Buffer.from([0]));
+  for (const name of opts.player_names ?? [owner_name]) {
+    body.push(encode_cp1252(name));
+    body.push(Buffer.from([0]));
+  }
   return Buffer.concat(body);
 }
 
@@ -827,6 +822,7 @@ function build_add_room(room_id, owner_id, owner_name, opts = {}) {
     max_players: opts.max_players === undefined ? 8 : opts.max_players,
     who_can_join: opts.who_can_join === undefined ? 4 : opts.who_can_join,
     player_count: opts.player_count,
+    player_names: opts.player_names,
     options: opts.options,
     started: opts.started,
     concluded: opts.concluded,
@@ -888,7 +884,7 @@ function build_host_invitation_removed(player_id, statusOrOpts) {
 function build_create_room_reply(room_id, owner_id, owner_name, opts = {}) {
   const body = _build_room_state(owner_id, owner_name, {
     max_players: opts.max_players === undefined ? 8 : opts.max_players,
-    who_can_join: opts.invite_only ? 0 : 4,
+    who_can_join: opts.who_can_join ?? (opts.invite_only ? 0 : 4),
     player_count: null,
     options: opts.options,
     started: false,

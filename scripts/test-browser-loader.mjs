@@ -262,3 +262,12 @@ test('browser cursor handling skips only the transparent desktop cursor', () => 
   const custom = line.replace('1, 1, 2', '16, 16, 2');
   assert.equal(patchGameCompatibility(custom, file), custom);
 });
+
+test('Deko Bloko validates the name prompt without casting a browser StringBuilder', () => {
+  const file = 'games/dekobloko/PlayerNamePrompt.java';
+  const line = 'validate((CharSequence) ((Object) this.stringBuilderState0002))';
+  const patched = patchGameCompatibility(line, file);
+  assert.equal(patched, 'validate(this.stringBuilderState0002.toString())');
+  assert.equal(patchGameCompatibility(patched, file), patched);
+  assert.equal(patchGameCompatibility(line, 'games/other/PlayerNamePrompt.java'), line);
+});

@@ -40,15 +40,12 @@ const {
   LOBBY_ACTION_NAMES,
   build_achievement_ack,
   build_achievements_reply,
-  build_friend_entry,
   build_hiscore_table,
-  build_ignore_entry,
   build_leave_room_reply,
   build_local_player_id,
   build_lobby_player,
   build_room_membership,
   build_sb_reply,
-  build_social_list_complete,
 } = require("./packets.js");
 
 // cp1252 DECODE table for 0x80..0x9F (encode_cp1252 lives in packets.js;
@@ -349,6 +346,7 @@ class GameSession {
   }
 
   send_chat_payload(opcode, payload) {
+    if (!this._lobby_bootstrapped) return;
     if (opcode !== 11 && opcode !== 12) {
       throw new ValueError("unsupported chat opcode " + opcode);
     }
@@ -563,28 +561,8 @@ class GameSession {
     console.log("[game] " + this.peer + " sent game over (60)");
   }
 
-  send_friend_list(friends) {
-    // Push the friend list as opcode 13 mode-0 entries, then the marker.
-    for (const name of friends) {
-      this._send_packet(13, build_friend_entry(name));
-    }
-    this._send_packet(13, build_social_list_complete());
-    console.log(
-      "[game] " + this.peer +
-      " sent friend list (" + friends.length + " entries)"
-    );
-  }
-
-  send_ignore_list(ignored) {
-    // Push the ignore list as opcode 13 mode-1 entries, then the marker.
-    for (const name of ignored) {
-      this._send_packet(13, build_ignore_entry(name));
-    }
-    this._send_packet(13, build_social_list_complete());
-    console.log(
-      "[game] " + this.peer +
-      " sent ignore list (" + ignored.length + " entries)"
-    );
+  send_social(payload) {
+    this._send_packet(13, payload);
   }
 
   _decode_progress_record(payload) {
@@ -762,6 +740,15 @@ class GameSession {
 
     for (;;) {
       const packet = await this._read_client_packet_async();
+      // Route private traffic before public chat parsing and packet logging.
+      if (packet.opcode === 13) {
+        this.lobby.change_contacts(this, packet.payload);
+        continue;
+      }
+      if ((packet.opcode === 12 || packet.opcode === 15) && packet.payload[0] === 2) {
+        this.lobby.presence.privateChat(this, packet.opcode, packet.payload);
+        continue;
+      }
       console.log(
         "[game] " + this.peer +
         " packet opcode=" + packet.opcode +
@@ -879,7 +866,9 @@ class GameSession {
           (hex_spaced(packet.payload.subarray(1)) || "<empty>")
         );
         const rooms_enabled = process.env.DEKOBLOKO_ROOMS !== "0";
-        if (action === 10) {
+        if (action === 11 && packet.payload.length === 3) {
+          this.lobby.show_players(this, packet.payload.readUInt16BE(1));
+        } else if (action === 10) {
           // SPECTATE_GAME [u16 game id]; id zero leaves the current session.
           if (packet.payload.length < 3) {
             console.log(
@@ -904,10 +893,11 @@ class GameSession {
           // BEFORE the YOU_JOINED_ROOM reply so the host check
           // (uc.field_g == room.ownerId, ig.java:773) holds on first render.
           const owner_id = this.playerId;
-          this._send_local_player_id(owner_id);
           const opts = lobbyModule.Lobby.parse_game_specific_options(
             packet.payload.subarray(1)
           );
+          if (opts === null && packet.payload.length !== 1) continue;
+          this._send_local_player_id(owner_id);
           const room_id = this.lobby.create_game(this, opts).game_id;
           console.log(
             "[lobby] " + this.peer +
@@ -934,9 +924,6 @@ class GameSession {
           const room_id =
             packet.payload.length >= 3 ? packet.payload.readUInt16BE(1) : null;
           if (room_id !== null) {
-            // Our own id into uc.field_g: in someone else's room this will
-            // NOT equal the owner id, so the client shows us as a guest.
-            this._send_local_player_id(this.playerId);
             this.lobby.join_game(this, room_id);
           }
           console.log("[lobby] " + this.peer + " JOIN_ROOM id=" + room_id);
@@ -1306,6 +1293,8 @@ class GameSession {
       "[game] " + this.peer + " client requested return to main menu (10)"
     );
     this.lobby.leave_game(this);
+    this.rosterView = undefined;
+    this.lobby.presence.leave(this);
     this._lobby_bootstrapped = false;
     this._send_packet(15);
     console.log(

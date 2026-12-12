@@ -11,7 +11,7 @@ import {patchEscapeCustomLevel} from './escape-levels.mjs';
 // Bump when shared source transforms change emitted class files.
 export const sourcePatchAbi = 'catalog-account-server-v15-canvas-cursor';
 const gamePatchSuffix = new Map([['armiesofgielinor', '-campaign-v3'], ['dungeonassault', '-sprite-cache-v1'],
-  ['bachelorfridge', '-sprite-cache-v1'],
+  ['bachelorfridge', '-sprite-cache-v1'], ['dekobloko', '-contact-prompt-v1'],
   ['orbdefence', '-wave-labels-v1'], ['shatteredplans', '-isaac-v1'], ['zombiedawnmulti', '-lobby-login-v1']]);
 export {selectGameSources, configureApplet};
 export {resolveOnlineGame} from './online-game-endpoint.mjs';
