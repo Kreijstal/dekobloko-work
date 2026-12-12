@@ -330,3 +330,11 @@ test('Void Hunters uses the packed sprite stride for the readable loading screen
   assert.match(patched, /createSprite\(param2.width, param2.width, param2.pixels/);
   assert.match(patched, /setPadding\(param2.xOffset, param2.yOffset/);
 });
+
+test('Void Hunters clears background sandbox play before entering the local lobby', () => {
+  const local = createGameLauncher({game: {internalName: 'voidhunters'}});
+  const patched = local.patchSource('if (-4 == AgeValidator.field_f) {', 'games/voidhunters/VoidHunters.java');
+  assert.match(patched, /!MatchingFieldValidator.field_g.networked/);
+  assert.match(patched, /MatchingFieldValidator.field_g = null/);
+  assert.match(patched, /GetMessageFadetime.field_o = false/);
+});

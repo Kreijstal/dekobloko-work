@@ -208,8 +208,18 @@ export function patchLocalSimulation(source, path, slug) {
         '}\n            GradientBarButton.field_O.setPlayerCount(GradientBarButton.field_O.playerNames.length, (byte) -105);');
   }
   if (slug === 'voidhunters') {
-    if (path.endsWith('/VoidHunters.java')) return source.replace(
-      'private final void handleServerPacket(int param0, int param1) {', `$&
+    if (path.endsWith('/VoidHunters.java')) return source
+      // The title screen can keep a sandbox running behind the menu. Lobby
+      // entry must retire it or the applet treats the roster as in-game chat.
+      .replace('if (-4 == AgeValidator.field_f) {', `$&
+          if (MatchingFieldValidator.field_g != null && !MatchingFieldValidator.field_g.networked) {
+            MatchingFieldValidator.field_g = null;
+            GetThrusterSmallForce.field_o = false;
+            GetMessageFadetime.field_o = false;
+            SetShipTeamAction.field_f = false;
+            IntegerRecordWritePackets.field_a = false;
+          }`)
+      .replace('private final void handleServerPacket(int param0, int param1) {', `$&
         if (param0 == 57) {
           ColorKeyScaleTextureOperation.completeMenuTransition(param1 + 991426336);
           GraphicsPresentException.field_a = false;
