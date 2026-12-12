@@ -1,0 +1,30 @@
+[Unit]
+Description=FunOrb multiplayer gateway
+After=network.target
+
+[Service]
+Type=exec
+DynamicUser=yes
+StateDirectory=funorb-gateway
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/funorb/dekobloko-work
+Environment=FUNORB_ORIGIN=https://geoblox.elektrischrainbow.chatgpt.site
+Environment=JAVA_TOOLS_DIR=/opt/funorb/java-tools
+Environment=KICKABOUT_GAMEPACK=/opt/funorb/gamepacks/kickabout.jar
+EnvironmentFile=-/etc/funorb-gateway.env
+ExecStartPre=/bin/sh -ec 'test -f "$STATE_DIRECTORY/login-key.json" || /usr/bin/node apps/server-js/src/create-login-key.mjs "$STATE_DIRECTORY/login-key.json"'
+ExecStartPre=/usr/bin/node apps/server-js/online/deploy/check-engine.mjs
+ExecStart=/usr/bin/node apps/server-js/online/server.mjs \
+    --catalog /opt/funorb/public/game-catalog.json --assets /opt/funorb/public \
+    --rsa-key ${STATE_DIRECTORY}/login-key.json --state-dir ${STATE_DIRECTORY}/games \
+    --origin ${FUNORB_ORIGIN} --port 8081
+Restart=on-failure
+RestartSec=10
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
