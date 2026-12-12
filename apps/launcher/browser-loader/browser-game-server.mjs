@@ -566,6 +566,13 @@ function processEmbeddedAccountPackets(state) {
   const fixedLengths = new Map([[0, 0], [1, 0], [7, 2], [9, 0], [10, 0], [17, 0], [58, 0], [59, 1], [61, 0], [62, 0], [63, 0]]);
   // Opcode 2 is the archive key request: archive byte, group short.
   fixedLengths.set(2, 3);
+  // Void Hunters reports entering and leaving offline play while connected.
+  // Its empty status packet can arrive before the first lobby request.
+  if (local && game.internalName === 'voidhunters') {
+    fixedLengths.set(57, 0);
+    fixedLengths.set(69, 1);
+    fixedLengths.set(71, 0);
+  }
   while (state.outgoing.length > 0 && !state.closed) {
     const pending = state.pendingAccountPacket;
     const decodedOpcode = pending?.decodedOpcode ??

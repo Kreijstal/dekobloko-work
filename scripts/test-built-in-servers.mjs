@@ -355,3 +355,13 @@ test('Local board opponents reply with a legal move on their turn', async () => 
     for (const [, request] of clients) request(10);
   }
 });
+
+test('Void Hunters can switch from a logged-in sandbox to a computer match', () => {
+  const request = client('voidhunters', new Map(), 'Alice', server => server.setLocalAiPlayer(true));
+  request(71);
+  request(69, 0);
+  request(57);
+  assert.ok(request(9).some(b => b.includes('Computer AI')));
+  assert.deepEqual(request(11, 1, 0), [Buffer.of(57, 0, 0)]);
+  request(10);
+});
