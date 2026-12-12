@@ -308,20 +308,32 @@ function saveEmbeddedAccountData(state, data) {
 function handleLocalLobby(state, opcode, payload) {
   if (opcode === 9) {
     // Mirror the online lobby's entry sequence with just the local player.
-    frameAccountPacket(state, 14, []);
-    // This client interprets a local player id as an active room membership.
-    if (game.internalName === 'dekobloko') return true;
     const id = new Uint8Array(8);
     new DataView(id.buffer).setBigUint64(0, state.playerId);
     // The 255-byte roster payload has 21 fixed bytes and two copies of the name.
     const name = encodeCp1252(state.accountName.slice(0, 117));
+    state.localLobbyPlayer = {id, name};
+    frameAccountPacket(state, 14, []);
+    // This client interprets a local player id as an active room membership.
+    if (game.internalName === 'dekobloko') return true;
+    const rating = [1500 >> 8, 1500 & 255];
     frameAccountPacket(state, 10, [23, ...id]);
-    frameAccountPacket(state, 10, [22, 1500 >> 8, 1500 & 255, 0]);
+    frameAccountPacket(state, 10, [22, ...rating, 0]);
     // Name, previous name, display name, then age, rating, games, icon and flags.
-    frameAccountPacket(state, 10, [5, ...id, ...name, 0, 0, ...name, 0, ...Array(9).fill(0)]);
+    frameAccountPacket(state, 10, [5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, ...rating, 0, 0, 0]);
+  } else if (opcode === 12 || opcode === 15) {
+    // Clients wait for a broadcast even for their own text and quick chat.
+    if (!state.localLobbyPlayer || payload[0] !== 0) return true;
+    const quick = opcode === 15;
+    if (quick ? payload.length !== 3 : payload.length < 3 || !payload[1] || payload[1] > 80) return true;
+    const {id, name} = state.localLobbyPlayer;
+    const message = [0, 0, ...id, 0, ...name, 0, ...payload.subarray(1)];
+    if (message.length <= 255) frameAccountPacket(state, quick ? 12 : 11, message);
   } else if (opcode === 10) {
+    state.localLobbyPlayer = null;
     frameAccountPacket(state, 15, []);
   } else if (opcode === 11 && (payload[0] === 0 || payload[0] === 4)) {
+    state.localLobbyPlayer = null;
     frameAccountPacket(state, 15, []);
     frameAccountPacket(state, 9, [...encodeCp1252('Multiplayer games require an online server. This lobby is local to your browser.'), 0]);
   } else {

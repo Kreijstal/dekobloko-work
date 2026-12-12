@@ -241,7 +241,7 @@ test('Zombie Dawn Multiplayer can enter and leave a local lobby without a gatewa
   const name = [...Buffer.from('Test')];
   const entry = [
     [14], [10, 9, 23, ...id], [10, 4, 22, 5, 220, 0],
-    [10, 29, 5, ...id, ...name, 0, 0, ...name, 0, ...Array(9).fill(0)],
+    [10, 29, 5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, 5, 220, 0, 0, 0],
   ].map(bytes => Buffer.from(bytes));
   assert.deepEqual(request(9), entry);
   assert.deepEqual(request(7, 0, 10), [Buffer.from([6, 0, 2, 0, 0])]);

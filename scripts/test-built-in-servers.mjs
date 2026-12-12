@@ -72,22 +72,46 @@ for (const [game, ids] of Object.entries(boards)) {
 }
 
 for (const game of lobbies) {
-  test(game + ' local lobby supports entry, rankings, exit and re-entry', () => {
+  test(game + ' local lobby supports ratings, chat, rankings, exit and re-entry', () => {
     const request = client(game);
+    const text = [4, 0xe7, 0xbc]; // Huffman-encoded "test"
+    const chat = () => request(12, 4, 0, ...text);
+    const id = Buffer.alloc(8);
+    id.writeBigUInt64BE(localPlayerId('Alice'));
+    const sender = [0, 0, ...id, 0, ...Buffer.from('Alice'), 0];
+    assert.deepEqual(chat(), []);
     const entry = request(9);
     assert.deepEqual(entry[0], Buffer.of(14));
     if (game === 'dekobloko') assert.equal(entry.length, 1);
     else {
       assert.equal(entry[1].readBigUInt64BE(3), localPlayerId('Alice'));
       assert.equal(entry.at(-1).toString('ascii', 11, 16), 'Alice');
+      assert.equal(entry[2].readUInt16BE(3), 1500);
+      assert.equal(entry[3].readUInt16BE(entry[3].length - 5), entry[2].readUInt16BE(3));
     }
+    assert.deepEqual(chat(), [Buffer.of(11, sender.length + text.length, ...sender, ...text)]);
+    assert.deepEqual(request(15, 3, 0, 0, 7), [Buffer.of(12, sender.length + 2, ...sender, 0, 7)]);
     assert.deepEqual(request(7, 0, 10), [Buffer.of(6, 0, 2, 0, 0)]);
     assert.deepEqual(request(10), [Buffer.of(15)]);
+    assert.deepEqual(chat(), []);
     assert.deepEqual(request(9), entry);
     assert.deepEqual(request(11, 1, 0).map(frame => frame[0]), [15, 9]);
+    assert.deepEqual(chat(), []);
     assert.deepEqual(request(0), [Buffer.of(0)]);
   });
 }
+
+test('local chat ignores room messages, invalid lengths and overflowing broadcasts', () => {
+  const request = client('zombiedawnmulti');
+  request(9);
+  assert.deepEqual(request(12, 4, 1, 4, 0xe7, 0xbc), []);
+  assert.deepEqual(request(15, 3, 1, 0, 7), []);
+  assert.deepEqual(request(15, 2, 0, 0), []);
+  assert.deepEqual(request(12, 2, 0, 0), []);
+  assert.deepEqual(request(12, 3, 0, 81, 1), []);
+  assert.deepEqual(request(12, 255, 0, 80, ...new Uint8Array(253)), []);
+  assert.deepEqual(request(0), [Buffer.of(0)]);
+});
 
 test('older personal score histories migrate to the matching board only', () => {
   const scores = [{variant: 1, values: [27]}, {variant: 2, values: [80]}, {variant: 1, values: [18]}];
