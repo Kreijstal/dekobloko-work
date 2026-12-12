@@ -82,13 +82,13 @@ for (const game of lobbies) {
     assert.deepEqual(chat(), []);
     const entry = request(9);
     assert.deepEqual(entry[0], Buffer.of(14));
-    if (game === 'dekobloko') assert.equal(entry.length, 1);
-    else {
-      assert.equal(entry[1].readBigUInt64BE(3), localPlayerId('Alice'));
-      assert.equal(entry.at(-1).toString('ascii', 11, 16), 'Alice');
-      assert.equal(entry[2].readUInt16BE(3), 1500);
-      assert.equal(entry[3].readUInt16BE(entry[3].length - 5), entry[2].readUInt16BE(3));
-    }
+    const identity = game === 'dekobloko' ? [] : [Buffer.of(10, 9, 23, ...id)];
+    assert.deepEqual(entry.slice(1, -2), identity);
+    const [personal, row] = entry.slice(-2);
+    assert.deepEqual(personal, Buffer.of(10, 4, 22, 5, 220, 0));
+    assert.deepEqual(row.subarray(0, 11), Buffer.of(10, 31, 5, ...id));
+    assert.equal(row.toString('ascii', 11, 16), 'Alice');
+    assert.equal(row.readUInt16BE(row.length - 5), personal.readUInt16BE(3));
     assert.deepEqual(chat(), [Buffer.of(11, sender.length + text.length, ...sender, ...text)]);
     assert.deepEqual(request(15, 3, 0, 0, 7), [Buffer.of(12, sender.length + 2, ...sender, 0, 7)]);
     assert.deepEqual(request(7, 0, 10), [Buffer.of(6, 0, 2, 0, 0)]);

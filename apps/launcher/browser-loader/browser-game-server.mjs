@@ -314,10 +314,9 @@ function handleLocalLobby(state, opcode, payload) {
     const name = encodeCp1252(state.accountName.slice(0, 117));
     state.localLobbyPlayer = {id, name};
     frameAccountPacket(state, 14, []);
-    // This client interprets a local player id as an active room membership.
-    if (game.internalName === 'dekobloko') return true;
     const rating = [1500 >> 8, 1500 & 255];
-    frameAccountPacket(state, 10, [23, ...id]);
+    // Deko Bloko crashes on lobby exit after mode 23, but accepts ratings and roster rows.
+    if (game.internalName !== 'dekobloko') frameAccountPacket(state, 10, [23, ...id]);
     frameAccountPacket(state, 10, [22, ...rating, 0]);
     // Name, previous name, display name, then age, rating, games, icon and flags.
     frameAccountPacket(state, 10, [5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, ...rating, 0, 0, 0]);

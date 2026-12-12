@@ -48,6 +48,9 @@ function engineMod() {
 /** Wire byte for opcode 70 meaning "nobody won"; signed-negative = DRAW!. */
 const DRAW_RESULT_SLOT = 0xff;
 
+// Deko Bloko has no rated results yet. Use the same starting rating as the browser.
+const INITIAL_RATING = 1500;
+
 const LOGIC_TICKS_PER_SECOND = 50.0;
 const CONTROL_BURST_TICKS = 40.0;
 const PROACTIVE_SNAPSHOT_TICKS = 500;
@@ -2084,14 +2087,13 @@ class Lobby {
   /** Send the lobby state once the client reports it is ready. */
   send_bootstrap(session) {
     session.send_lobby_bootstrap();
-    // The roster (frame 10 / modes 23 and 5) is OPT-IN. Mode 23 sets the
-    // local-player id and is tied to a proven return-to-main-menu crash, so
-    // the default is "rows": name+rating rendering only.
+    // Mode 23 can crash the return to the main menu. Modes 22 and 5 work independently.
     const mode = this.rosterMode();
     if (mode === "1" || mode === "id") {
       session.send_local_player_id(Lobby.session_uid(session));
     }
     if (mode === "1" || mode === "rows") {
+      session.send_lobby_event(new PacketBuilder().u8(22).u16(INITIAL_RATING).varint7(0).finish());
       session.send_lobby_roster(this.roster_rows());
     }
     this.send_room_list(session);
@@ -2116,7 +2118,12 @@ class Lobby {
   }
 
   static rosterRow(session) {
-    return [Lobby.session_uid(session), session.display_name, 0, 0];
+    return [Lobby.session_uid(session), session.display_name, INITIAL_RATING, 0];
+  }
+
+  static roomPlayer(session) {
+    const [uid, name, rating, rated_games] = Lobby.rosterRow(session);
+    return build_player_joined_room(uid, name, { rating, rated_games });
   }
 
   /**
@@ -2353,9 +2360,7 @@ class Lobby {
         invite_only: game.options.invite_only,
       })
     );
-    Lobby._send_lobby_event(
-      host, build_player_joined_room(owner_id, host.display_name)
-    );
+    Lobby._send_lobby_event(host, Lobby.roomPlayer(host));
     this._broadcast_room_update(game);
     this._broadcast_lobby_status(
       host.display_name + " created game " + game_id + ".", host
@@ -2450,16 +2455,9 @@ class Lobby {
       )
     );
     for (const player of existing) {
-      Lobby._send_lobby_event(
-        session,
-        build_player_joined_room(
-          Lobby.session_uid(player), player.display_name
-        )
-      );
+      Lobby._send_lobby_event(session, Lobby.roomPlayer(player));
     }
-    const joined_packet = build_player_joined_room(
-      Lobby.session_uid(session), session.display_name
-    );
+    const joined_packet = Lobby.roomPlayer(session);
     for (const player of game.players) {
       Lobby._send_lobby_event(player, joined_packet);
     }

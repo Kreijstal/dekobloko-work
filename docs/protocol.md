@@ -231,7 +231,7 @@ dispatcher is `ke.b`:
  0 YOU_LEFT_ROOM        4 YOU_JOINED_ROOM        5 PLAYER_ENTERED_LOBBY
  8 ADD_ROOM             9 REMOVE_ROOM           11 YOU_ARE_INVITED
 14 ADD_PLAYER_INVITE   18 PLAYER_JOINED_ROOM    19 PLAYER_LEFT_ROOM
-23 PLAYER_ID
+22 YOUR_RATING         23 PLAYER_ID
 ```
 
 `SPECTATE_GAME` carries a big-endian `u16 game_id`; ID zero stops spectating.
@@ -282,6 +282,15 @@ values.
 `cd.field_m` back to the lobby (`ke.b` tail, `ke.java:2465`).
 
 ### 4.4 Host detection and player identity
+
+After opcode 14, the browser server and the JavaScript server's default
+`rows` mode send opcode 10 mode 22 (`u16 rating | varint ratedGames`),
+then mode 5 for each roster row. The client reads the personal rating and
+the roster rating independently. Deko Bloko starts at 1500 with zero rated
+games. The JavaScript server uses the same values in mode 18 for room members.
+
+In Chromium, the Deko Bloko client displayed both ratings, returned to the
+main menu and re-entered the lobby with modes 22 and 5 alone.
 
 `ig.java:773`: the client is host when its own player id (`uc.field_g`) equals
 the room's `ownerId`. `uc.field_g` is set only by the mode-23 PLAYER_ID packet,

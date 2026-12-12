@@ -181,6 +181,10 @@ class PacketSink {
     this._send_packet(10, packets.build_local_player_id(uid));
   }
 
+  send_lobby_event(payload) {
+    this._send_packet(10, payload);
+  }
+
   send_lobby_roster(rows) {
     for (const row of rows) {
       this._send_packet(
@@ -666,6 +670,19 @@ test("control_rate_limiter_refills_from_elapsed_time_and_caps_burst", () => {
   assert.ok(Math.abs(game.control_credit[0] - golden.credit_after) < 1e-12);
 });
 
+test("room_members_see_the_same_starting_rating_as_the_lobby", () => {
+  const lobby = fresh_lobby();
+  const host = new FakeSession("host");
+  const guest = new FakeSession("guest");
+  lobby.join(host);
+  lobby.join(guest);
+  lobby.join_game(guest, lobby.create_game(host).game_id);
+  for (const player of [host, guest]) {
+    const members = player.lobby_events.filter(packet => packet[0] === 18);
+    assert.deepStrictEqual(members.map(packet => packet.readUInt16BE(packet.length - 5)), [1500, 1500]);
+  }
+});
+
 test("context_channel_zero_routes_to_room_when_sender_in_game", () => {
   const lobby = fresh_lobby();
   const host = new FakeSession("host");
@@ -801,8 +818,11 @@ test("lobby_reentry_resends_bootstrap_after_menu_round_trip", () => {
 
     proto._ensure_lobby_bootstrap.call(sink, "entry-one");
     assert.strictEqual(sink.frame14_count(), 1, "first entry must send frame 14");
-    const roster_rows_first = sink.sent.filter((e) => e[0] === 10).length;
-    assert.ok(roster_rows_first >= 1, "rows mode must send roster rows");
+    const lobbyPackets = () => sink.sent.filter(([op]) => op === 10).map(([, payload]) => payload);
+    const first = lobbyPackets();
+    assert.deepStrictEqual(first.map(packet => packet[0]), [22, 5]);
+    assert.deepStrictEqual(first[0], Buffer.of(22, 5, 220, 0));
+    assert.strictEqual(first[1].readUInt16BE(first[1].length - 5), 1500);
 
     proto._return_to_main_menu.call(sink);
     assert.strictEqual(sink._lobby_bootstrapped, false, "menu round trip must re-arm the gate");
@@ -810,8 +830,7 @@ test("lobby_reentry_resends_bootstrap_after_menu_round_trip", () => {
 
     proto._ensure_lobby_bootstrap.call(sink, "entry-two");
     assert.strictEqual(sink.frame14_count(), 2, "second entry must resend frame 14");
-    const roster_rows_second = sink.sent.filter((e) => e[0] === 10).length - roster_rows_first;
-    assert.strictEqual(roster_rows_second, roster_rows_first);
+    assert.deepStrictEqual(lobbyPackets(), [...first, ...first]);
 
     // A second call while still bootstrapped sends nothing.
     proto._ensure_lobby_bootstrap.call(sink, "entry-two-again");
