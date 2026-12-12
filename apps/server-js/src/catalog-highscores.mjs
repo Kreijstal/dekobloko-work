@@ -35,7 +35,7 @@ const BOARDS = new Map([
   ['zombiedawn', [42, 43]],
 ]);
 
-export function createCatalogHighscores({game, storage, send}) {
+export function createCatalogHighscores({game, storage, send, legacyScores}) {
   const boards = BOARDS.get(game.internalName);
   if (!boards) return null;
   const splits = game.internalName === 'holdtheline';
@@ -54,12 +54,28 @@ export function createCatalogHighscores({game, storage, send}) {
     return values.every(value => value >= 0);
   }
 
-  function load(board) {
+  function load(board, player) {
     const key = `funorb.highscores.${game.internalName}.${board}`;
     const data = JSON.parse(storage.getItem(key)) ?? {nextId: '1', best: []};
     const best = new Map(data.best.map(([account, {name, id, score, values}]) =>
       [account, {name, id, values: values ?? [score]}]));
-    return {key, nextId: BigInt(data.nextId), best};
+    let nextId = BigInt(data.nextId);
+    // Browser versions before per-board storage kept raw unsigned words in
+    // the local account history. Import only this player's matching board.
+    const account = String(player.playerId);
+    if (legacyScores && !best.has(account)) {
+      let top;
+      for (const entry of legacyScores(player)) {
+        if (entry?.variant !== board || !Array.isArray(entry.values) || entry.values.length !== scoreWords) continue;
+        const values = entry.values.map(value => value | 0);
+        if (validValues(values) && (!top || values[0] > top[0])) top = values;
+      }
+      if (top) {
+        best.set(account, {name: player.accountName, values: top, id: String(nextId++)});
+        storage.setItem(key, JSON.stringify({nextId: String(nextId), best: [...best]}));
+      }
+    }
+    return {key, nextId, best};
   }
 
   function submit(player, payload, board) {
@@ -70,7 +86,7 @@ export function createCatalogHighscores({game, storage, send}) {
         accountRecordCrc(payload.subarray(0, crcOffset)) === payload.readUInt32BE(crcOffset)) {
       const values = Array.from({length: scoreWords}, (_, column) => payload.readInt32BE(24 + column * 4));
       if (validValues(values)) {
-        const {key, nextId, best} = load(board);
+        const {key, nextId, best} = load(board, player);
         const account = player.playerId.toString();
         const previous = best.get(account);
         if (previous && values.every((value, column) => value === previous.values[column])) {
@@ -86,7 +102,7 @@ export function createCatalogHighscores({game, storage, send}) {
   }
 
   function query(player, board, rowLimit) {
-    const {best} = load(board);
+    const {best} = load(board, player);
     const account = player.playerId.toString();
     // The client uses index 0 for itself and reads up to 255 names/rows. It
     // keeps a personal pane even if the user's entry is below the first page.

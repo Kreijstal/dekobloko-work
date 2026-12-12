@@ -16,6 +16,7 @@ const geobloxSources = [
   ['b168d7edeb104599156b5f908df62dfdc9f3b250', 'catalog-account-server-v12-typed-login-rsa'],
   ['b168d7edeb104599156b5f908df62dfdc9f3b250', 'catalog-account-server-v13-custom-escape-level-clear-tow-route'],
   ['b168d7edeb104599156b5f908df62dfdc9f3b250', 'catalog-account-server-v14-armies-login'],
+  ['b168d7edeb104599156b5f908df62dfdc9f3b250', 'catalog-account-server-v15-canvas-cursor'],
 ];
 
 export function geobloxPreparationPolicy(sourceIdentity, patchIdentity) {

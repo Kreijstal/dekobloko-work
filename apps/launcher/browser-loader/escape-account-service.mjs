@@ -27,7 +27,7 @@ function record(payload, length) {
   return payload.subarray(0, -4);
 }
 
-function playerId(name) {
+export function localPlayerId(name) {
   let hash = 0xcbf29ce484222325n;
   for (const byte of new TextEncoder().encode(normalize(name)))
     hash = BigInt.asUintN(64, (hash ^ BigInt(byte)) * 0x100000001b3n);
@@ -44,7 +44,7 @@ export function createEscapeAccountService({storage, send, close}) {
   const players = () => read(playersKey, []);
 
   function login(login, previousName, opcode) {
-    let name = players().find(name => playerId(name) === login.usernameRaw);
+    let name = players().find(name => localPlayerId(name) === login.usernameRaw);
     // Migrate the old shim's constant reconnect ID only on the reconnect path.
     name ??= opcode === 18 && login.usernameRaw === 1n && previousName ? previousName : login.username;
     name = (name || previousName || 'Browser Player').trim();
@@ -60,7 +60,7 @@ export function createEscapeAccountService({storage, send, close}) {
     const data = load(name);
     data.displayName ??= name;
     save(name, data);
-    return {name: data.displayName, playerId: playerId(name)};
+    return {name: data.displayName, playerId: localPlayerId(name)};
   }
 
   function handle(state, opcode, payload) {

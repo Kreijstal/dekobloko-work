@@ -1,0 +1,208 @@
+import {existsSync, readFileSync} from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createBrowserGameServer} from '../apps/launcher/browser-loader/browser-game-server.mjs';
+import {accountRecordCrc, localPlayerId} from '../apps/launcher/browser-loader/escape-account-service.mjs';
+
+const boards = {
+  '36cardtrick': [7, 8], aceofskies: [0, 1], bouncedown: [13], confined: [0, 1], crazycrystals: [0, 1],
+  drphlogistonsavestheearth: [21], fleacircus: [40], geoblox: [22], holdtheline: [32, 33, 34, 35],
+  hostilespawn_vengeance: [1, 3], lexicominos: [9], minerdisturbance: [6, 7], monkeypuzzle2: [41],
+  orbdefence: [0, 1, 2, 3, 4, 5], pixelate: [0], pool: [0, 1], solknight: [15], starcannon: [1],
+  stellarshard: [5], sumoblitz: [0, 1], terraphoenix: [23], tombracer: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  torchallenge: [31], torquing: [11], trackcontroller: [10], transmogrify: [29], vertigo2: [0],
+  wizardrun: [2], zombiedawn: [42, 43],
+};
+const lobbies = ['arcanistsmulti', 'armiesofgielinor', 'bachelorfridge', 'brickabrac', 'chess', 'dekobloko',
+  'kickabout', 'pixelate', 'pool', 'shatteredplans', 'steelsentinels', 'tetralink', 'tombracer',
+  'vertigo2', 'virogrid', 'voidhunters', 'zombiedawnmulti'];
+
+function checksum(bytes) {
+  const result = Buffer.from([...bytes, 0, 0, 0, 0]);
+  result.writeUInt32BE(accountRecordCrc(bytes), bytes.length);
+  return result;
+}
+
+function client(internalName, records = new Map(), name = 'Alice') {
+  const storage = {getItem: key => records.get(key) ?? null, setItem: (key, value) => records.set(key, value)};
+  const server = createBrowserGameServer({game: {internalName}, storage});
+  const player = server.createSocket();
+  player.accountName = name;
+  player.playerId = localPlayerId(name);
+  player.inboundIsaac = new server.Isaac([1, 2, 3, 4]);
+  const cipher = new server.Isaac([1, 2, 3, 4]);
+  player.outboundIsaac = {next: () => 0};
+  return (opcode, ...body) => {
+    for (const byte of [(opcode + cipher.next()) & 255, ...body]) {
+      player.outgoing.push(byte);
+      server.processAccountPackets(player);
+    }
+    assert.equal(player.outgoing.length, 0, internalName + ' client framing');
+    return server.takeSocketChunks(player).map(chunk => Buffer.from(chunk));
+  };
+}
+
+for (const [game, ids] of Object.entries(boards)) {
+  test(game + ' restores each score board with the correct columns', () => {
+    const records = new Map();
+    const request = client(game, records);
+    const values = id => game === 'holdtheline' ? [-id - 6, 1, 2, 3, id] :
+      game === 'sumoblitz' ? [id + 1, 123] : game === 'pool' ? [-id - 1] : [id + 1];
+    for (const id of ids) {
+      const row = values(id);
+      const submission = Buffer.alloc(24 + row.length * 4);
+      submission.set([1, 0, 99, 0, id, 255, id ^ 255]);
+      submission[23] = row.length;
+      row.forEach((value, i) => submission.writeInt32BE(value, 24 + i * 4));
+      const body = checksum(submission);
+      const [ack] = request(3, body.length, ...body);
+      assert.equal(ack.readBigUInt64BE(6), 1n);
+      body[body.length - 1] ^= 1;
+      assert.equal(request(3, body.length, ...body)[0].readBigUInt64BE(6), 0n);
+    }
+    const restored = client(game, records, 'ALICE');
+    for (const id of ids) {
+      const expected = values(id);
+      const [table] = restored(3, 5, 0, 0, id, 10, expected.length);
+      assert.deepEqual([...table.subarray(3, 9)], [0, 0, id, 1, 1, 0]);
+      assert.deepEqual(expected.map((_, i) => table.readInt32BE(17 + 4 * i)), expected);
+    }
+  });
+}
+
+for (const game of lobbies) {
+  test(game + ' local lobby supports entry, rankings, exit and re-entry', () => {
+    const request = client(game);
+    const entry = request(9);
+    assert.deepEqual(entry[0], Buffer.of(14));
+    if (game === 'dekobloko') assert.equal(entry.length, 1);
+    else {
+      assert.equal(entry[1].readBigUInt64BE(3), localPlayerId('Alice'));
+      assert.equal(entry.at(-1).toString('ascii', 11, 16), 'Alice');
+    }
+    assert.deepEqual(request(7, 0, 10), [Buffer.of(6, 0, 2, 0, 0)]);
+    assert.deepEqual(request(10), [Buffer.of(15)]);
+    assert.deepEqual(request(9), entry);
+    assert.deepEqual(request(11, 1, 0).map(frame => frame[0]), [15, 9]);
+    assert.deepEqual(request(0), [Buffer.of(0)]);
+  });
+}
+
+test('older personal score histories migrate to the matching board only', () => {
+  const scores = [{variant: 1, values: [27]}, {variant: 2, values: [80]}, {variant: 1, values: [18]}];
+  const records = new Map([['funorb.account.orbdefence.alice', JSON.stringify({scores})]]);
+  const request = client('orbdefence', records);
+  assert.equal(request(3, 5, 0, 0, 0, 10, 1)[0][7], 0);
+  assert.equal(request(3, 5, 0, 0, 1, 10, 1)[0].readInt32BE(17), 27);
+  assert.equal(request(3, 5, 0, 0, 2, 10, 1)[0].readInt32BE(17), 80);
+});
+
+test('level submissions acknowledge the original pack and index and restore the next level', () => {
+  for (const game of ['brickabrac', 'zombiedawn', 'escapevector']) {
+    const records = new Map();
+    const request = client(game, records);
+    const result = checksum([1, 1, 66, ...Array(16).fill(0)]);
+    assert.deepEqual(request(5, result.length, ...result), [Buffer.of(4, 3, 1, 1, 66)]);
+    const restored = client(game, records);
+    assert.deepEqual(restored(5, 2, 0, 1), [Buffer.of(4, 6, 0, 1, 3, 0, 0, 0)]);
+    assert.deepEqual(restored(5, 2, 0, 0), [Buffer.of(4, 6, 0, 0, 0, 0, 0, 0)]);
+    assert.equal(client(game, records, 'Bob')(5, 2, 0, 1)[0][4], 0);
+  }
+});
+
+test('profile requests consume game-specific lengths and restore saved settings', () => {
+  const request = client('arcanistsmulti');
+  assert.deepEqual(request(64, ...new Uint8Array(34)), []);
+  assert.deepEqual(request(65), [Buffer.of(74, ...new Uint8Array(11))]);
+  const records = new Map();
+  const fridge = client('bachelorfridge', records);
+  const [inventory] = fridge(64);
+  assert.equal(inventory[0], 69);
+  assert.equal(inventory.readUInt16BE(1), inventory.length - 3);
+  assert.equal(inventory[3], 5);
+  assert.equal(inventory.readInt32BE(20), 500);
+  assert.deepEqual(fridge(94, 1), []);
+  assert.equal(client('bachelorfridge', records)(64)[0].at(-3), 1);
+  assert.equal(client('bachelorfridge', records, 'Bob')(64)[0].at(-3), 0);
+  const [receipt] = fridge(80, 0, 3, 1, 0, 1);
+  assert.equal(receipt[0], 79);
+  assert.equal(receipt[3], 1);
+  assert.ok(fridge(64)[0].readInt32BE(20) < 500);
+});
+
+test('the local lobby is disabled for externally provided account services', () => {
+  const server = createBrowserGameServer({game: {internalName: 'chess'},
+    createAccountService: () => ({handle: () => false}), storage: {getItem: () => null}});
+  const player = server.createSocket();
+  server.handleAccountPacket(player, 9, new Uint8Array());
+  assert.equal(player.size, 0);
+});
+
+// Exercise the launcher's public login fixture and actual catalog when installed.
+const cloner = path.resolve(import.meta.dirname, '../../blank-github-cloner');
+const fixture = path.join(cloner, 'tests/fixtures/browser-login.json');
+test('all catalog games accept a fragmented login, initial profile and encrypted keepalive', {
+  skip: !existsSync(fixture) && 'Requires the browser host login vectors',
+}, () => {
+  const {games} = JSON.parse(readFileSync(path.join(cloner, 'public/game-catalog.json')));
+  const covered = new Set([...Object.keys(boards), ...lobbies, 'escapevector', 'dungeonassault']);
+  assert.deepEqual(covered, new Set(games.map(game => game.internalName)));
+  const vector = JSON.parse(readFileSync(fixture))[1];
+  for (const game of games) {
+    const records = new Map();
+    const storage = {getItem: key => records.get(key) ?? null, setItem: (key, value) => records.set(key, value)};
+    const server = createBrowserGameServer({game, storage});
+    const state = server.createSocket();
+    try {
+      const body = Buffer.from(vector.body, 'hex');
+      if (game.internalName === 'kickabout') body[12] |= 4;
+      else body[12] &= ~4;
+      for (const byte of [14, 0, 16, body.length >> 8, body.length & 255, ...body]) {
+        state.outgoing.push(byte);
+        server.processWrites(state);
+      }
+      const [, login, ...initial] = server.takeSocketChunks(state).map(b => Buffer.from(b));
+      const nameStart = body[12] & 4 ? 24 : 16;
+      assert.equal(login[1], login.length - 2, game.internalName);
+      assert.equal(login.toString('latin1', nameStart, -2 + login.length), vector.username, game.internalName);
+      const decode = new server.Isaac(vector.seed.map(value => (value + 50) >>> 0));
+      const opcode = b => (b[0] - decode.next()) & 255;
+      if (game.internalName === 'kickabout') {
+        assert.equal(opcode(initial[0]), 70);
+        assert.equal(initial[0].readUInt16BE(1), initial[0].length - 3);
+        assert.deepEqual([...login.subarray(16, 24)], Array(8).fill(0));
+      } else if (game.internalName === 'dungeonassault') {
+        assert.deepEqual(initial.map(opcode), [54, 55]);
+        assert.equal(initial[1].length, 705);
+        assert.equal(initial[1].readUInt32BE(2), 2500);
+      } else assert.equal(initial.length, 0, game.internalName);
+      state.outgoing.push(new server.Isaac(vector.seed).next() & 255);
+      server.processWrites(state);
+      assert.deepEqual(server.takeSocketChunks(state).map(opcode), [0], game.internalName);
+    } finally { server.close(state); }
+  }
+});
+
+test('checked achievement updates are acknowledged and restored per account', () => {
+  const records = new Map();
+  const request = client('orbdefence', records);
+  const event = checksum([1, 37, 0, ...Array(16).fill(0)]);
+  assert.deepEqual(request(4, event.length, ...event), [Buffer.of(3, 1, 1)]);
+  assert.equal(client('orbdefence', records)(4, 1, 2)[0].readUInt32BE(8), 32);
+  assert.equal(client('orbdefence', records, 'Bob')(4, 1, 2)[0].length, 8);
+  assert.deepEqual(request(7, 2, 10), [Buffer.of(6, 0, 2, 2, 0)]);
+  assert.deepEqual(client('dekobloko')(4, event.length, ...event), []);
+});
+
+test('club edits and settings are restored for the same Kickabout player', () => {
+  const records = new Map();
+  const request = client('kickabout', records);
+  request(65, 12, 34, 3);
+  request(81, 0, 4, 1, 1, 4, 2);
+  const [club] = client('kickabout', records)(81, 0, 1, 1);
+  assert.equal(club[0], 70);
+  assert.equal(club.readUInt16BE(1), club.length - 3);
+  assert.deepEqual([...club.subarray(20, 22)], [34, 12]);
+  assert.equal(club[41], 2);
+});

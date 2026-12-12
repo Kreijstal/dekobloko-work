@@ -1,7 +1,17 @@
 // Browser-local FunOrb JS5 and account server. Wire layouts follow
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
-import {accountRecordCrc, createEscapeAccountService} from './escape-account-service.mjs';
+import {accountRecordCrc, createEscapeAccountService, localPlayerId} from './escape-account-service.mjs';
 import {createArmiesAccountService} from './armies-account-service.mjs';
+import {createLocalProfile} from './catalog-profiles-generated.mjs';
+
+// Clients with the common FunOrb lobby protocol. Dungeon Assault has its own
+// asynchronous player directory. Deko Bloko uses the older lobby handshake.
+const LOBBY_GAMES = new Set([
+  'arcanistsmulti', 'armiesofgielinor', 'bachelorfridge', 'brickabrac', 'chess', 'dekobloko',
+  'kickabout', 'pixelate', 'pool', 'shatteredplans', 'steelsentinels', 'tetralink', 'tombracer',
+  'vertigo2', 'virogrid', 'voidhunters', 'zombiedawnmulti',
+]);
+
 const GEOBLOX_LOGIN_MODULUS =
   "11973412243201758229960950560686127507773492912549650743509000901608172722598946199955197779881834924802077886527584849063419486935491686535661281977348827";
 const GEOBLOX_LOGIN_PRIVATE_EXPONENT =
@@ -20,9 +30,32 @@ if (game.internalName === 'escapevector') diagnostics.accountProtocol = 'escapev
 const escape = game.internalName === 'escapevector' ? createEscapeAccountService({
   storage, send: frameAccountPacket, close,
 }) : null;
-const accountService = createAccountService?.({send: frameAccountPacket, close}) ??
-  (game.internalName === 'armiesofgielinor' ? createArmiesAccountService({storage, send: frameAccountPacket}) : null);
-const localZombieDawn = game.internalName === 'zombiedawnmulti' && !connectRemote && !authenticate && !accountService;
+const local = !connectRemote && !authenticate && !createAccountService;
+const localLobby = local && LOBBY_GAMES.has(game.internalName);
+const accountService = createAccountService?.({send: frameAccountPacket, close}) ?? defaultAccountService();
+
+function defaultAccountService() {
+  const armies = game.internalName === 'armiesofgielinor';
+  if (!local) return armies ? createArmiesAccountService({storage, send: frameAccountPacket}) : null;
+  const profileStorage = {
+    // All profile records are JSON. Treat an incomplete write as a missing record.
+    getItem(key) {
+      try {
+        const value = storage?.getItem(key) ?? null;
+        JSON.parse(value);
+        return value;
+      } catch { return null; }
+    },
+    setItem: (key, value) => storage.setItem(key, value),
+  };
+  const context = {game, storage: profileStorage, send: frameAccountPacket};
+  if (armies) return createArmiesAccountService(context);
+  return createLocalProfile({...context, legacyScores(player) {
+    const {scores} = embeddedAccountData(player);
+    return Array.isArray(scores) ? scores : [];
+  }});
+}
+
 function wakeSocketReaders(state) {
   for (const wake of state.waiters.splice(0)) wake();
   state.onReadable?.();
@@ -272,16 +305,16 @@ function saveEmbeddedAccountData(state, data) {
   );
 }
 
-function handleLocalZombieLobby(state, opcode, payload) {
-  if (opcode === 7 && payload[0] === 0) {
-    frameAccountPacket(state, 6, [0, 0]); // Empty rankings
-  } else if (opcode === 9) {
+function handleLocalLobby(state, opcode, payload) {
+  if (opcode === 9) {
     // Mirror the online lobby's entry sequence with just the local player.
+    frameAccountPacket(state, 14, []);
+    // This client interprets a local player id as an active room membership.
+    if (game.internalName === 'dekobloko') return true;
     const id = new Uint8Array(8);
     new DataView(id.buffer).setBigUint64(0, state.playerId);
     // The 255-byte roster payload has 21 fixed bytes and two copies of the name.
     const name = encodeCp1252(state.accountName.slice(0, 117));
-    frameAccountPacket(state, 14, []);
     frameAccountPacket(state, 10, [23, ...id]);
     frameAccountPacket(state, 10, [22, 1500 >> 8, 1500 & 255, 0]);
     // Name, previous name, display name, then age, rating, games, icon and flags.
@@ -300,10 +333,16 @@ function handleLocalZombieLobby(state, opcode, payload) {
 function handleEmbeddedAccountPacket(state, opcode, payload) {
   if (escape) return escape.handle(state, opcode, payload);
   if (opcode === 0) { frameAccountPacket(state, 0, []); return; }
-  if (authenticate && (opcode === 1 || opcode === 17)) { close(state); return; }
+  if ((local || authenticate) && (opcode === 1 || opcode === 17)) { close(state); return; }
   if (opcode === 2 && payload.length === 3) { answerArchiveKeyRequest(state, payload[0], readU16(payload, 1)); return; }
+  if (local && state.accountName && state.playerId == null) state.playerId = localPlayerId(state.accountName);
   if (accountService?.handle(state, opcode, payload)) return;
-  if (localZombieDawn && handleLocalZombieLobby(state, opcode, payload)) return;
+  if (local && opcode === 7) {
+    // Rankings are a blocking request even for clients without a lobby.
+    frameAccountPacket(state, 6, [payload[0], 0]);
+    return;
+  }
+  if (localLobby && handleLocalLobby(state, opcode, payload)) return;
   const data = embeddedAccountData(state);
   data.achievements ??= [];
   data.scores ??= [];
@@ -314,13 +353,11 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
   if (opcode === 6) {
     const intBytes = value => [value >>> 24, value >>> 16, value >>> 8, value];
     if (payload.length === 1 && payload[0] === 0) {
-      let preferences = data.preferences || [];
-      if (localZombieDawn && !validZombieProfile(preferences)) preferences = starterZombieProfile();
+      const preferences = Array.isArray(data.preferences) && data.preferences.length <= 249 ? data.preferences : [];
       const reply = [0, preferences.length, ...preferences];
       frameAccountPacket(state, 5, [...reply, ...intBytes(accountRecordCrc(reply))]);
-    } else if (payload[0] === 1 && payload.length === payload[1] + 6 &&
-      accountRecordCrc(payload.subarray(0, -4)) === readU32(payload, payload.length - 4) &&
-      (!localZombieDawn || validZombieProfile(payload.subarray(2, -4)))) {
+    } else if (payload[0] === 1 && payload[1] <= 249 && payload.length === payload[1] + 6 &&
+      accountRecordCrc(payload.subarray(0, -4)) === readU32(payload, payload.length - 4)) {
       data.preferences = Array.from(payload.subarray(2, -4));
       saveEmbeddedAccountData(state, data);
       frameAccountPacket(state, 5, [1, ...payload.subarray(-4)]);
@@ -329,12 +366,14 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
   }
   if (opcode === 4) {
     if (payload.length === 23 && payload[0] === 1) {
+      if (local && accountRecordCrc(payload.subarray(0, -4)) !== readU32(payload, 19)) return;
       if (!data.achievements.includes(payload[1])) data.achievements.push(payload[1]);
       data.achievements.sort((a, b) => a - b);
       saveEmbeddedAccountData(state, data);
+      // Older Deko Bloko disconnects on an unsolicited achievement acknowledgement.
+      if (local && game.internalName !== 'dekobloko') frameAccountPacket(state, 3, [1]);
       return;
     }
-    saveEmbeddedAccountData(state, data);
     const masks = new Int32Array(Math.max(1, Math.ceil((Math.min(255, Math.max(-1, ...data.achievements)) + 1) / 32)));
     for (const index of data.achievements) if (index >= 0 && index < 256) masks[index >>> 5] |= 1 << (index & 31);
     const reply = [0, masks.length];
@@ -382,6 +421,22 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
     return;
   }
   if (opcode === 5 && payload[0] === 1 && payload.length >= 3) {
+    if (local && game.internalName !== 'dekobloko') {
+      // The client queues signed-smart level indices by pack. Only a matching
+      // ack unlinks the queued result, and the next level is index + 1.
+      const width = payload[2] < 128 ? 1 : 2;
+      if (payload.length !== 22 + width ||
+          accountRecordCrc(payload.subarray(0, -4)) !== readU32(payload, payload.length - 4)) return;
+      const level = width === 1 ? payload[2] - 64 : readU16(payload, 2) - 49152;
+      if (level >= 0) {
+        const pack = payload[1];
+        data.levelsByPack ??= {};
+        data.levelsByPack[pack] = Math.max(data.levelsByPack[pack] ?? 0, level + 1);
+        saveEmbeddedAccountData(state, data);
+      }
+      frameAccountPacket(state, 4, payload.subarray(0, 2 + width));
+      return;
+    }
     const tag = payload[2];
     const stage = (tag & 0xc0) === 0x40 ? tag & 63
       : (tag & 0xc0) === 0xc0 && payload.length >= 4 ? ((tag & 63) << 8) | payload[3] : null;
@@ -389,12 +444,12 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
     return;
   }
   if (opcode === 5 && payload[0] === 2) {
-    const progress = Number(data.progress) || 0;
+    const requestId = payload[2] || 0;
+    const progress = Math.max(Number(data.progress) || 0, data.levelsByPack?.[requestId] ?? 0);
     // Int-array reply: kind 0, the request id, then the little-endian values.
     // Kind 1 is a level-result ack; a client reading it with no matching
     // pending result closes and reconnects (Brick-A-Brac uses request id 1).
-    const requestId = payload[2] || 0;
-    frameAccountPacket(state, 4, [0, requestId, progress, 0, 0, 0]);
+    frameAccountPacket(state, 4, [0, requestId, progress, progress >>> 8, progress >>> 16, progress >>> 24]);
   }
 }
 
@@ -615,11 +670,12 @@ function processBrowserJs5Writes(state) {
       const reconnectId = state.login.usernameRaw;
       if (authenticated) escape?.registerProfile(authenticated.name);
       const identity = authenticated ?? escape?.login(state.login, previousName, opcode);
-      const name = identity?.name || (opcode === 18 && previousName && reconnectId !== null && reconnectId <= 0xffffn
+      const name = identity?.name || (opcode === 18 && previousName && reconnectId !== null &&
+        (reconnectId <= 0xffffn || reconnectId === localPlayerId(previousName))
         ? previousName
         : state.login.username || previousName || "Browser Player");
       state.accountName = name;
-      state.playerId = identity?.playerId ?? 1n;
+      state.playerId = identity?.playerId ?? (local ? localPlayerId(name) : 1n);
       if (!authenticate) storage.setItem("funorb.account.name", name);
       const nameBytes = encodeCp1252(name);
       // Membership days (365, the u16 after two flag bytes). A member of an
@@ -629,6 +685,9 @@ function processBrowserJs5Writes(state) {
         ...Array.from({length: 8}, (_, index) => Number(state.playerId >> BigInt(56 - index * 8) & 255n)),
         0, 0, memberDays >>> 8, memberDays & 255,
         0, 0,
+        // Login flag 4 requests two status bytes, a counter and a length-prefixed
+        // unlock mask. An empty mask must still precede the display name.
+        ...(body[12] & 4 ? [0, 0, 0, 0, 0, 0, 0, 0] : []),
         ...nameBytes, 0,
         0,
       ]);
@@ -837,26 +896,6 @@ function install(jvm) {
 return { install, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
   takeSocketChunks, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac,
   handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
-}
-
-// PlayerProfile.decodeProfile reads a fixed version-5 record even on first login.
-function starterZombieProfile() {
-  const profile = new Uint8Array(75);
-  // Default controls, five power/modifier pairs, three traits and starter research.
-  profile.set([5, 0, 0, 255, 3, 255, 8, 255, 255, 255, 255, 255, 58, 59, 53]);
-  new DataView(profile.buffer).setBigUint64(20, 0x2c2000000000010bn);
-  return profile;
-}
-
-function validZombieProfile(profile) {
-  if ((!Array.isArray(profile) && !(profile instanceof Uint8Array)) ||
-      profile.length !== 75 || profile[0] !== 5 ||
-      !profile.every(byte => Number.isInteger(byte) && byte >= 0 && byte <= 255)) return false;
-  // Partial research entries (id, u16 progress) precede the completed mask.
-  const end = 29 + 3 * profile[28];
-  if (end + 8 > profile.length) return false;
-  for (let i = 29; i < end; i += 3) if (profile[i] >= 63) return false;
-  return true;
 }
 
 function encodeCp1252(text) {

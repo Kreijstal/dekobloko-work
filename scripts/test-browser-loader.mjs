@@ -130,7 +130,7 @@ for (const asynchronous of [false, true]) test(`shared preparation reaches the a
   launcher.configure(controller, {sourceIdentity: 'b168d7edeb104599156b5f908df62dfdc9f3b250',
     runtimeManifest: {jvmOptions: {prepareWasmPreparedUpgradesOnly: true}},
     decoder: {inflate() {}, inflateRaw() {}}});
-  assert.equal(sourcePatchAbi, 'catalog-account-server-v14-armies-login');
+  assert.equal(sourcePatchAbi, 'catalog-account-server-v15-canvas-cursor');
   const intro = introPreparationPolicy('d1e394b07ecc5cabd0f5a4aa0801bfa3345db13811a5104e0fa85f0720740b98');
   for (let generation = 0; generation < 2; generation++) {
     const ownPolicy = {maxMethods: 12, priorityMethods: ['Render.draw()V']};
@@ -253,4 +253,12 @@ test('Zombie Dawn Multiplayer can enter and leave a local lobby without a gatewa
     assert.equal(notice[0], 9);
     assert.match(notice.toString('ascii', 2), /online server/);
   }
+});
+
+test('browser cursor handling skips only the transparent desktop cursor', () => {
+  const line = 'component.setCursor(component.getToolkit().createCustomCursor((java.awt.Image) ((Object) new java.awt.image.BufferedImage(1, 1, 2)), new java.awt.Point(0, 0), (String) null));';
+  const file = 'games/dungeonassault/AwtCursorController.java';
+  assert.equal(patchGameCompatibility(line, file), 'component.setCursor((java.awt.Cursor) null);');
+  const custom = line.replace('1, 1, 2', '16, 16, 2');
+  assert.equal(patchGameCompatibility(custom, file), custom);
 });

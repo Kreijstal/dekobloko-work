@@ -98,6 +98,12 @@ export function selectGameSources(files, gameId) {
 // software-renderer conversion uses the logical canvas size against the smaller
 // cropped buffer. Upload the cropped rectangle and retain its four margins.
 export function patchGameCompatibility(source, sourcePath) {
+  // The applet canvas has no native transparent cursor. Building the desktop
+  // cursor would block the browser VM on java.awt.Point during a screen change.
+  if (source.includes('createCustomCursor')) {
+    source = source.replace(/(\w+)\.setCursor\(\1\.getToolkit\(\)\.createCustomCursor\(\(java\.awt\.Image\) \(\(Object\) new java\.awt\.image\.BufferedImage\(1, 1, 2\)\), new java\.awt\.Point\(0, 0\), \(String\) null\)\);/g,
+      '$1.setCursor((java.awt.Cursor) null);');
+  }
   if (sourcePath === 'games/zombiedawnmulti/LobbyScreenHelpers.java') {
     // Restore ee.a(ZZ)Z's socket handshake from the original class, offsets 72–182.
     return source.replace(`        if (AudioServiceHelpers.field_g.field_f != 1) {
@@ -119,6 +125,12 @@ export function patchGameCompatibility(source, sourcePath) {
         } else {
           IntroScreen.field_l = IndexedSpriteState.field_i;
         }`);
+  }
+  if (sourcePath === 'games/bachelorfridge/TextureRectangle.java') {
+    // The browser VM can't suspend a static initializer for Class.forName.
+    // Use the strong-reference cache path selected by both catch blocks.
+    return source.replace(/        try \{\r?\n          var2 = Class\.forName\("java\.lang\.ref\.SoftReference"\);[\s\S]*?catch \(java\.lang\.NoSuchMethodException [^)]+\) \{[^{}]*?field_g = null;\s*return;\s*\}/,
+      '        field_g = null;');
   }
   if (sourcePath === 'games/dungeonassault/BufferedRandomAccessFile.java') {
     // Use the client's strong-reference fallback in the browser sprite cache.

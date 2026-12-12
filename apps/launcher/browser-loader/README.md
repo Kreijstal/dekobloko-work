@@ -22,6 +22,37 @@ The resulting launcher supplies `patchSource` and `sourcePatchAbi` for the
 server's login key and connects JVM sockets over binary WebSockets. The
 [server commands](../../server-js/README.md) describe the gateway and cache.
 
+## Built-in servers
+
+Local play keeps game and player records in this browser. The 17 lobby clients
+can enter and leave a local lobby. Starting a shared match needs a configured
+gateway. Dungeon Assault has a separate player directory and stores dungeons
+for local profiles. Each game's normal tutorial requirements still apply.
+
+The browser reuses the JavaScript server's board definitions and score
+validation for 29 games. It imports best results from older personal histories
+when the player first accesses each board. New level results are stored by
+pack. Existing saves with one shared progress value keep that value as a
+minimum. Zombie Dawn and Escape Vector use their own campaign records.
+
+The generated module includes account handlers for Arcanists, Bachelor Fridge,
+Dungeon Assault, Kickabout, and both Zombie Dawn games. Edit their sources in
+`apps/server-js/src` or the browser entry in `tools/browser-accounts`.
+Rebuild from the repository root with Node 22 and the sibling cloner checkout.
+Set `FUNORB_PUBLIC_DIR` to the host's public directory if it is elsewhere.
+The build reads the Bachelor Fridge shop and food tables from the game cache.
+
+```sh
+npm --prefix tools/browser-accounts ci
+npm --prefix tools/browser-accounts run build
+npm --prefix tools/browser-accounts run check
+node --test scripts/test-built-in-servers.mjs scripts/test-browser-loader.mjs
+```
+
+Commit the generated module with the source change. Browsers import it directly
+from the repository. ABI v15 refreshes cached Java classes for the canvas
+cursor change and enables Bachelor Fridge's fallback sprite cache.
+
 Escape Vector's account services are embedded here in
 `escape-account-service.mjs`, selected automatically. They persist separate
 campaign progress, achievement bits, saved game bytes and board-specific best

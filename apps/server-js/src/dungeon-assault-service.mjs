@@ -6,6 +6,7 @@ import {accrueDungeonIncome, creditDungeonRenown, creditDungeonTreasure, dungeon
 import {EDITABLE_ROOMS, generateDungeonPassages} from './dungeon-assault-layout.mjs';
 import {applyFailedRaidCasualties, encodeDungeonRaid, fightDungeonEncounter, moveDungeonRaider, openDungeonRaid, raidHoard,
   resumeDungeonRaid, stealDungeonTreasure, useDungeonRaiderAbility} from './dungeon-assault-raid.mjs';
+import {encode_base37} from './base37.js';
 import packets from './packets.js';
 
 const {PacketBuilder} = packets;
@@ -28,20 +29,10 @@ function newProfile(name, time) {
     masteryBuilt: Array(6).fill(0), masteryCollected: Array(6).fill(0), artifacts: 0, streak: 0, achievements: []};
 }
 
-function base37(name) {
-  const alphabet = '_abcdefghijklmnopqrstuvwxyz0123456789';
-  let encoded = 0n;
-  for (const char of name.toLowerCase().slice(0, 12)) {
-    encoded = encoded * 37n + BigInt(Math.max(0, alphabet.indexOf(char)));
-  }
-  while (encoded && encoded % 37n === 0n) encoded /= 37n;
-  return encoded;
-}
-
 function writeRaidHistory(packet, history = []) {
   for (let i = 0; i < 10; i++) {
     const entry = history[i];
-    packet.u64(entry ? base37(entry.name) : 0n).u24(entry?.renownChange ?? 0);
+    packet.u64(entry ? encode_base37(entry.name) : 0n).u24(entry?.renownChange ?? 0);
   }
 }
 
