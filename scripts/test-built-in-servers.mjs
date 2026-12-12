@@ -81,7 +81,7 @@ for (const game of lobbies) {
     const sender = [0, 0, ...id, 0, ...Buffer.from('Alice'), 0];
     assert.deepEqual(chat(), []);
     const packets = request(9);
-    const entry = game === 'dekobloko' ? packets.slice(0, 3) : packets;
+    const entry = packets.slice(0, -2);
     assert.deepEqual(entry[0], Buffer.of(14));
     const identity = game === 'dekobloko' ? [] : [Buffer.of(10, 9, 23, ...id)];
     assert.deepEqual(entry.slice(1, -2), identity);
@@ -232,23 +232,24 @@ test('club edits and settings are restored for the same Kickabout player', () =>
   assert.equal(club[41], 2);
 });
 
-test('Deko Bloko loads and saves contacts and chat settings per browser account', () => {
+for (const game of lobbies) test(game + ' loads and saves contacts and chat settings per browser account', () => {
   const records = new Map();
-  const request = client('dekobloko', records);
-  const init = settings => Buffer.of(13, 13, 4, ...Buffer.from('Deko Bloko'), 0, settings);
+  const request = client(game, records);
+  const world = Buffer.from(game === 'dekobloko' ? 'Deko Bloko' : game);
+  const init = settings => Buffer.of(13, world.length + 3, 4, ...world, 0, settings);
   const done = Buffer.of(13, 1, 2);
   const friend = Buffer.of(13, 7, 1, 0, 66, 111, 98, 0, 0);
   const ignore = Buffer.of(13, 7, 0, 0, 69, 118, 101, 0, 0);
-  assert.deepEqual(request(9).slice(3), [init(2), done]);
+  assert.deepEqual(request(9).filter(frame => frame[0] === 13), [init(2), done]);
   assert.deepEqual(request(13, 5, 0, 66, 111, 98, 0), [friend]);
   assert.deepEqual(request(13, 5, 2, 66, 111, 98, 0), []);
   assert.deepEqual(request(13, 5, 2, 69, 118, 101, 0), [ignore]);
   assert.deepEqual(request(13, 2, 4, 1), []);
   assert.deepEqual(request(15, 7, 2, 66, 111, 98, 0, 128, 1).map(b => b[0]), [9]);
-  assert.deepEqual(client('dekobloko', records, 'Bob')(9).slice(3), [init(2), done]);
-  const restored = client('dekobloko', records);
-  assert.deepEqual(restored(9).slice(3), [init(1), friend, ignore, done]);
+  assert.deepEqual(client(game, records, 'Bob')(9).filter(frame => frame[0] === 13), [init(2), done]);
+  const restored = client(game, records);
+  assert.deepEqual(restored(9).filter(frame => frame[0] === 13), [init(1), friend, ignore, done]);
   assert.deepEqual(restored(13, 5, 1, 66, 111, 98, 0), []);
   assert.deepEqual(restored(13, 5, 3, 69, 118, 101, 0), []);
-  assert.deepEqual(client('dekobloko', records)(9).slice(3), [init(1), done]);
+  assert.deepEqual(client(game, records)(9).filter(frame => frame[0] === 13), [init(1), done]);
 });

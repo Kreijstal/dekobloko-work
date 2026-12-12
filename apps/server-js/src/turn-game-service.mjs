@@ -1,15 +1,20 @@
 import packets from './packets.js';
-import {relayChat} from './lobby-chat.mjs';
+import {createLobbyChat} from './lobby-chat.mjs';
 import {openTurnGameRatings} from './turn-game-ratings.mjs';
 
 const {PacketBuilder} = packets;
 export const DRAW = -1;
 export const PLAYING = -2;
 
-export function createTurnGameService({send, close, storage, accountNameForId}, rules) {
+export function createTurnGameService(context, rules) {
+  const {send, close, storage, accountNameForId} = context;
   const players = new Map();
   const rooms = new Map();
   const memberRooms = new Map();
+  const chat = createLobbyChat(context, players, memberRooms, player => {
+    const room = memberRooms.get(player);
+    if (room?.members[0] === player && room.policy === 2) updateTable(room);
+  });
   const watchedRooms = new Map();
   const ratedSetup = new Set();
   const ratedQueue = new Map();
@@ -28,13 +33,18 @@ export function createTurnGameService({send, close, storage, accountNameForId}, 
     return room;
   }
 
-  function roomDetails(room, packet) {
+  function canJoin(room, player) {
+    return room.policy === 4 || room.invites.has(player.playerId) ||
+      (room.policy === 2 && chat.isFriend(room.members[0], player));
+  }
+
+  function roomDetails(room, packet, viewer) {
     const active = room.match?.winner === PLAYING;
     const completed = room.match && !active && room.members.length === 2;
     let flags = active ? 64 : 8;
     if (room.allowSpectators) flags |= 16;
     if (room.rated) flags |= 32;
-    if (!room.rated && !active && !completed) flags |= 128;
+    if (!room.rated && !active && !completed && (!viewer || canJoin(room, viewer))) flags |= 128;
     if (completed) flags |= 4;
     const elapsed = room.match ? Math.floor((room.match.endedAt ?? performance.now()) - room.match.startedAt) : 0;
     const rating = room.rated ? Math.round(room.members.reduce((sum, player) => sum + ratings.get(player).rating, 0) / room.members.length) : 0;
@@ -43,15 +53,14 @@ export function createTurnGameService({send, close, storage, accountNameForId}, 
     return packet.u64(room.members[0].playerId).cstring(room.members[0].accountName).finish();
   }
 
-  function tableRow(room) {
-    return roomDetails(room, new PacketBuilder().u8(8).u16(room.id).u8(room.members.length));
+  function tableRow(room, viewer) {
+    return roomDetails(room, new PacketBuilder().u8(8).u16(room.id).u8(room.members.length), viewer);
   }
 
   function updateTable(room) {
     if (rooms.get(room.id) !== room) return;
-    const row = tableRow(room);
     const settings = roomDetails(room, new PacketBuilder().u8(20));
-    for (const player of players.values()) send(player, 10, row);
+    for (const player of players.values()) send(player, 10, tableRow(room, player));
     for (const member of room.members) send(member, 10, settings);
   }
 
@@ -81,7 +90,8 @@ export function createTurnGameService({send, close, storage, accountNameForId}, 
     }
     players.set(player.playerId, player);
     send(player, 10, row);
-    for (const room of rooms.values()) send(player, 10, tableRow(room));
+    chat.enter(player);
+    for (const room of rooms.values()) send(player, 10, tableRow(room, player));
   }
 
   function stopWatching(player) {
@@ -142,6 +152,7 @@ export function createTurnGameService({send, close, storage, accountNameForId}, 
   function disconnect(player) {
     if (players.get(player.playerId) !== player) return;
     players.delete(player.playerId);
+    chat.leave(player);
     ratedSetup.delete(player);
     ratedQueue.delete(player);
     stopWatching(player);
@@ -340,7 +351,7 @@ export function createTurnGameService({send, close, storage, accountNameForId}, 
     }
     if (payload.length !== 3) return;
     const target = rooms.get(payload.readUInt16BE(1));
-    if (action === 8 && target && !target.rated && (target.policy === 4 || target.invites.has(player.playerId))) joinTable(player, target);
+    if (action === 8 && target && !target.rated && canJoin(target, player)) joinTable(player, target);
     if (action === 9 && target === room) leaveTable(player);
     if (action === 10) {
       if (payload.readUInt16BE(1) === 0) stopWatching(player);
@@ -355,8 +366,8 @@ export function createTurnGameService({send, close, storage, accountNameForId}, 
     }
     if (opcode === 9) { enterLobby(player); return true; }
     if (opcode === 10) { disconnect(player); send(player, 15, []); return true; }
-    if (opcode === 12 || opcode === 15) {
-      relayChat(send, players, memberRooms.get(player), player, opcode, payload);
+    if (opcode === 12 || opcode === 13 || opcode === 15) {
+      chat.handle(player, opcode, payload);
       return true;
     }
     if (![11, 57, 58, 59, 60, 61].includes(opcode)) return false;

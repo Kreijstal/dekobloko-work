@@ -38,7 +38,7 @@ import crypto from '../src/crypto.js';
 import huffman from '../src/huffman.js';
 import packets from '../src/packets.js';
 import tcp from '../src/tcp.js';
-import {createBrowserGameServer} from '../../launcher/browser-loader/browser-game-server.mjs';
+import {createBrowserGameServer, LOBBY_GAMES} from '../../launcher/browser-loader/browser-game-server.mjs';
 import {deityStarterMasks} from '../../launcher/browser-loader/armies-unit-data.mjs';
 import {accountRecordCrc} from '../../launcher/browser-loader/escape-account-service.mjs';
 import {createGameLauncher, resolveOnlineGame} from '../../launcher/browser-loader/loader.mjs';
@@ -285,6 +285,94 @@ test('online WebSocket connections isolate game assets, authenticate and enforce
   } finally { rejected.terminate(); }
 });
 
+for (const slug of LOBBY_GAMES) test(slug + ' contacts across WebSocket and TCP', {timeout: 10000}, async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'funorb-contacts-'));
+  t.after(() => fs.rm(directory, {recursive: true, force: true}));
+  const assets = process.env.FUNORB_PUBLIC_DIR ?? directory;
+  const game = process.env.FUNORB_PUBLIC_DIR
+    ? loadCatalogGames(path.join(assets, 'game-catalog.json')).get(slug)
+    : {internalName: slug, gamecrc: 1, js5GameId: 7, assetRoot: '/assets/' + slug};
+  if (assets === directory) {
+    await fs.mkdir(path.join(directory, game.assetRoot), {recursive: true});
+    await fs.writeFile(path.join(directory, game.assetRoot, '255-255.bin'), Buffer.alloc(5));
+  }
+  const runtime = createOnlineServer({catalog: new Map([[slug, game]]), assets,
+    stateDirectory: path.join(directory, 'state'), origins: [origin], rsaKey});
+  t.after(() => runtime.close());
+  const listener = runtime.createTcpListener(slug);
+  listener.listen(0, '127.0.0.1');
+  runtime.server.listen(0, '127.0.0.1');
+  await Promise.all([once(listener, 'listening'), once(runtime.server, 'listening')]);
+  const ws = await open('http://127.0.0.1:' + runtime.server.address().port, slug);
+  const tcp = net.createConnection(listener.address().port, '127.0.0.1');
+  try {
+    const lengths = slug === 'kickabout' ? {...packets.SERVER_PACKET_LENGTHS, 70: -2} : packets.SERVER_PACKET_LENGTHS;
+    const a = await loginClient(createWebSocketStream(ws), [14, 0], 1n, lengths);
+    const b = await loginClient(tcp, [14, 0], 2n, lengths);
+    for (const player of [a, b]) {
+      player.send(9);
+      await player.expect(14);
+      assert.equal((await player.expect(13))[0], 4);
+      assert.deepEqual(await player.expect(13), Buffer.of(2));
+    }
+    const offline = Buffer.of(1, 0, 66, 0, 0);
+    a.send(13, Buffer.of(0, 66, 0), [1, 3]);
+    assert.deepEqual(await a.expect(13), offline);
+    b.send(13, Buffer.of(0, 65, 0));
+    assert.deepEqual(await b.expect(13), Buffer.of(1, 0, 65, 0, 0));
+    b.send(13, Buffer.of(4, 1));
+    const online = await a.expect(13, body => body[0] === 1 && body[1] !== 0);
+    assert.deepEqual(online.subarray(-4), Buffer.of(0, 66, 0, 0));
+    assert.equal(online.toString('latin1', 1, online.length - 4), game.name ?? (slug === 'dekobloko' ? 'Deko Bloko' : slug));
+    for (const [outgoing, incoming, body] of [[12, 11, Buffer.of(4, 0xe7, 0xbc)], [15, 12, Buffer.of(128, 1)]]) {
+      a.send(outgoing, Buffer.of(2, 66, 0, ...body));
+      const received = await b.expect(incoming);
+      assert.equal(received[0], 2);
+      assert.equal(received.readBigUInt64BE(2), a.playerId);
+      assert.notEqual(received.readUIntBE(10, 5), 0);
+      assert.deepEqual(received.subarray(18), body);
+      const echo = await a.expect(incoming);
+      assert.equal(echo.readBigUInt64BE(2), b.playerId);
+      assert.equal(echo.readUIntBE(10, 5), 0);
+    }
+    b.send(13, Buffer.of(1, 65, 0));
+    assert.deepEqual(await a.expect(13), offline);
+    b.send(13, Buffer.of(2, 65, 0));
+    assert.deepEqual(await b.expect(13), Buffer.of(0, 0, 65, 0, 0));
+    b.send(13, Buffer.of(4, 0));
+    b.send(10);
+    await b.expect(15);
+    b.send(9);
+    await b.expect(14);
+    assert.equal((await b.expect(13)).at(-1), 0);
+    assert.deepEqual(await b.expect(13), Buffer.of(0, 0, 65, 0, 0));
+    assert.deepEqual(await b.expect(13), Buffer.of(2));
+    a.send(15, Buffer.of(2, 66, 0, 128, 1));
+    assert.match((await a.expect(9)).toString(), /unavailable/);
+    b.send(13, Buffer.of(3, 65, 0));
+    await a.expect(13, body => body.equals(online));
+    // Exercise both the turn-based and real-time lobby admission paths.
+    if (slug === 'chess' || slug === 'zombiedawnmulti') {
+      a.send(11, Buffer.of(4, 2, 130, 0));
+      const room = (await a.expect(10, row => row[0] === 4)).subarray(1, 3);
+      const joinFlag = async () => (await b.expect(10, row => row[0] === 8))[6] & 128;
+      assert.equal(await joinFlag(), 128);
+      a.send(13, Buffer.of(1, 66, 0));
+      assert.equal(await joinFlag(), 0);
+      a.send(13, Buffer.of(0, 66, 0));
+      assert.deepEqual(await a.expect(13), online);
+      assert.equal(await joinFlag(), 128);
+      b.send(11, Buffer.of(8, ...room));
+      assert.deepEqual((await b.expect(10, row => row[0] === 4)).subarray(1, 3), room);
+    }
+    tcp.destroy();
+    assert.deepEqual(await a.expect(13), offline);
+  } finally {
+    tcp.destroy();
+    ws.terminate();
+  }
+});
+
 test('Deko Bloko TCP and WebSocket players share an authoritative match', {timeout: 10000}, async t => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'funorb-deko-online-'));
   t.after(() => fs.rm(directory, {recursive: true, force: true}));
@@ -373,7 +461,7 @@ test('Chess players share moves, clocks and spectator replay across TCP and WebS
   const hostStream = createWebSocketStream(await open(url, 'chess'));
   const spectatorStream = createWebSocketStream(await open(url, 'chess'));
   const guestSocket = net.createConnection(listener.address().port, '127.0.0.1');
-  const serverLengths = {0: 0, 10: -1, 14: 0, 15: 0, 57: -2, 58: -2, 59: 0, 60: 7, 61: 5, 62: 1, 63: 1};
+  const serverLengths = {0: 0, 10: -1, 13: -1, 14: 0, 15: 0, 57: -2, 58: -2, 59: 0, 60: 7, 61: 5, 62: 1, 63: 1};
   const connectChess = (stream, id, preamble = [14, 0]) => loginClient(stream, preamble, id, serverLengths, {11: -1});
   const atMode = mode => packet => packet[0] === mode;
   const encodeMove = (token, from, to) => Buffer.of(token, 0, from, 0, to, 0);
@@ -476,7 +564,7 @@ test('TetraLink serves legal drops, spectators, results and rematches across tra
   const hostStream = createWebSocketStream(await open(url, 'tetralink'));
   const spectatorStream = createWebSocketStream(await open(url, 'tetralink'));
   const guestSocket = net.createConnection(listener.address().port, '127.0.0.1');
-  const serverLengths = {0: 0, 10: -1, 14: 0, 15: 0, 57: -2, 58: -2, 59: 0, 60: 4, 61: 2, 62: 1, 63: 1, 65: 1};
+  const serverLengths = {0: 0, 10: -1, 13: -1, 14: 0, 15: 0, 57: -2, 58: -2, 59: 0, 60: 4, 61: 2, 62: 1, 63: 1, 65: 1};
   const logIn = (stream, id) => loginClient(stream, [14, 0], BigInt(id), serverLengths, {11: -1});
   const mode = value => packet => packet[0] === value;
   try {
@@ -1660,7 +1748,7 @@ test('Chess and TetraLink rated queues and leaderboards share persistent results
   const rating = (points, games) => Buffer.of(22, points >>> 8, points & 255, games);
   const clientFor = (slug, stream, id) => {
     const chess = slug === 'chess';
-    const serverLengths = {0: 0, 6: -2, 10: -1, 14: 0, 15: 0, 57: -2, 58: -2, 59: 0,
+    const serverLengths = {0: 0, 6: -2, 10: -1, 13: -1, 14: 0, 15: 0, 57: -2, 58: -2, 59: 0,
       60: chess ? 7 : 4, 61: chess ? 5 : 2, 62: 1, 63: 1, 65: 1};
     return loginClient(stream, [14, 0], BigInt(id), serverLengths, {11: -1});
   };

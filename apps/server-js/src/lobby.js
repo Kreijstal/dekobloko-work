@@ -32,8 +32,8 @@
 
 const { ValueError } = require("./crypto.js");
 const { PacketBuilder, _build_room_state, build_add_room, build_chat_broadcast, build_create_room_reply, build_host_invitation_added, build_host_invitation_removed, build_kicked_room_reply, build_lobby_player_left, build_player_joined_room, build_player_left_room, build_quickchat_broadcast, build_remove_room, build_room_invitation, decode_control_batch, pack_5bit } = require("./packets.js");
-const { has } = require("./deko-social.js");
-const { DekoPresence, accepts } = require("./deko-presence.js");
+const { has } = require("./lobby-social.js");
+const { LobbyPresence, accepts } = require("./lobby-presence.js");
 const { PyRandom } = require("./py-random.js");
 const path = require("node:path");
 
@@ -1698,7 +1698,14 @@ class Lobby {
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
     }
-    this.presence = new DekoPresence(contacts, data => write_text_utf8(contactsPath, sorted_json(data)));
+    this.presence = new LobbyPresence({
+      world: "Deko Bloko",
+      load: id => contacts[id],
+      save(id, profile) {
+        contacts[id] = profile;
+        write_text_utf8(contactsPath, sorted_json(contacts));
+      },
+    });
   }
 
   // Achievement display names, qk.field_s. Index order IS the wire order.

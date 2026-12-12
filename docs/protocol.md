@@ -393,8 +393,9 @@ The body layout is given in §6.
 
 ### 4.8 Friends, ignores and chat settings
 
-The Deko Bloko browser client and the online JS server use opcode 13 with a
-one-byte length in both directions. The client sends an action followed by a
+All 17 catalog games with a Friends tab use the shared JS contact handler
+in browser-local and online play. Opcode 13 has a one-byte length in both
+directions. The client sends an action followed by a
 NUL-terminated name for actions 0 through 3. Actions 0 and 1 add and remove
 friends. Actions 2 and 3 add and remove ignores. Action 4 takes one settings
 byte. Its two-bit fields from low to high select private, game and lobby chat.
@@ -411,8 +412,15 @@ The client reads these server packets in `ArrayWidgetContainer.readSocialListUpd
 
 Even empty lists need the start and finish packets. The client removes entries
 locally and waits for a server row on adds. The online server stores contacts
-and settings by player ID and updates friends when presence changes. Browser
-local play stores them by account in browser storage and shows contacts offline.
+and settings by game and player ID and updates friends when presence changes.
+Accounts are separate between games. Browser-local play stores contacts by
+game and account in browser storage and shows contacts offline.
+
+Private chat starts off. Select **Private** in the lobby and choose everyone
+or friends and opponents to receive messages and show up online to those
+players. An ignore takes priority over all chat settings. In a friends-only
+room, the host’s list determines who can join without an invitation.
+Dungeon Assault uses a separate dragon directory and has no Friends tab.
 
 ### 4.9 high-scores
 

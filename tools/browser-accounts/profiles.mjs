@@ -1,4 +1,4 @@
-export {default as dekoSocial} from '../../apps/server-js/src/deko-social.js';
+export {default as lobbySocial} from '../../apps/server-js/src/lobby-social.js';
 import {createArcanistsProfiles} from '../../apps/server-js/src/arcanists-profile.mjs';
 import {createFridgeProfiles} from '../../apps/server-js/src/bachelor-fridge-profile.mjs';
 import {createKickaboutProfile} from '../../apps/server-js/src/kickabout-profile.mjs';

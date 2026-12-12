@@ -5,7 +5,8 @@ import path from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
-import {createBrowserGameServer} from '../../launcher/browser-loader/browser-game-server.mjs';
+import {createBrowserGameServer, LOBBY_GAMES} from '../../launcher/browser-loader/browser-game-server.mjs';
+import {createGameLobby} from './game-lobby.mjs';
 import {createCatalogHighscores} from './catalog-highscores.mjs';
 import {createArmiesAccountService} from '../../launcher/browser-loader/armies-account-service.mjs';
 import {createArmiesLobby} from './armies-lobby.mjs';
@@ -76,6 +77,12 @@ export function createCatalogEndpoint({game, assetDirectory, stateFile, rsaKey, 
       if (game.internalName === 'pool') return createPoolService({...context, storage, accountNameForId}, highscores);
       if (game.internalName === 'brickabrac') {
         return createBrickABracService({...context, storage, accountNameForId}, highscores, assetDirectory);
+      }
+      // Keep contacts and chat available even for games without a match engine.
+      if (LOBBY_GAMES.has(game.internalName)) {
+        return createGameLobby(context, highscores, {
+          gameName: game.name, capacities: [], optionCounts: [], clientMatchLengths: {},
+        });
       }
       if (game.internalName !== 'zombiedawn') return highscores;
       const profile = createZombieDawnProfile({storage, send});

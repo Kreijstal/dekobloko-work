@@ -1,6 +1,6 @@
 import packets from './packets.js';
 import huffman from './huffman.js';
-import {chatPacket, relayChat} from './lobby-chat.mjs';
+import {chatPacket, createLobbyChat} from './lobby-chat.mjs';
 
 const {PacketBuilder} = packets;
 const OPEN = 4;
@@ -16,14 +16,19 @@ function parseSettings(packet, capacities, optionCounts) {
   return {capacity, privacy, spectators: spectators === 2, options};
 }
 
-export function createGameLobby({send, close}, service, {
+export function createGameLobby(context, service, {
   gameName, capacities, optionCounts, startMatch, setupMessage = 'The current room settings cannot start a game.',
   unavailableMessage = 'The match could not be started.',
   clientMatchLengths, serverMatchLengths, ratings, acceptsRatedTable, keepMatchOnHostLeave = false, startOpcode = 64,
 }) {
+  const {send, close} = context;
   const players = new Map();
   const rooms = new Map();
   const memberships = new Map();
+  const chat = createLobbyChat(context, players, memberships, player => {
+    const room = memberships.get(player);
+    if (room?.owner === player && room.settings.privacy === 2) publishRoom(room);
+  });
   const rosterViews = new Map();
   const watchedRooms = new Map();
   const ratedSetup = new Set();
@@ -48,9 +53,14 @@ export function createGameLobby({send, close}, service, {
     lobby(player, new PacketBuilder().u8(22).u16(rating).varint7(games).finish());
   }
 
-  function roomDetails(room, packet, includeNames) {
+  function canJoin(room, player) {
+    return room.settings.privacy === OPEN || room.invites.has(player) ||
+      (room.settings.privacy === 2 && chat.isFriend(room.owner, player));
+  }
+
+  function roomDetails(room, packet, includeNames, viewer) {
     const {capacity, privacy, spectators, options} = room.settings;
-    const admission = room.battle ? 64 : 8 | (!room.rated && privacy === OPEN ? 128 : 0);
+    const admission = room.battle ? 64 : 8 | (!room.rated && canJoin(room, viewer) ? 128 : 0);
     const flags = admission | (spectators ? 16 : 0) | (includeNames ? 2 : 0)
       | (room.rated ? 32 : 0) | (room.concludedAt === undefined ? 0 : 4);
     const rating = room.rated ? Math.round(room.members.reduce((sum, player) => sum + ratings.get(player).rating, 0) / room.members.length) : 0;
@@ -64,8 +74,8 @@ export function createGameLobby({send, close}, service, {
 
   function sendRoomRow(player, room) {
     const header = () => new PacketBuilder().u8(8).u16(room.id).u8(room.members.length);
-    const details = roomDetails(room, header(), rosterViews.get(player) === room);
-    lobby(player, details.length <= 255 ? details : roomDetails(room, header(), false));
+    const details = roomDetails(room, header(), rosterViews.get(player) === room, player);
+    lobby(player, details.length <= 255 ? details : roomDetails(room, header(), false, player));
   }
 
   function publishRoom(room) {
@@ -131,6 +141,7 @@ export function createGameLobby({send, close}, service, {
   function disconnect(player) {
     if (players.get(player.playerId) !== player) return;
     players.delete(player.playerId);
+    chat.leave(player);
     ratedSetup.delete(player);
     ratedQueue.delete(player);
     rosterViews.delete(player);
@@ -154,6 +165,7 @@ export function createGameLobby({send, close}, service, {
     }
     players.set(player.playerId, player);
     lobby(player, row);
+    chat.enter(player);
     for (const room of rooms.values()) sendRoomRow(player, room);
   }
 
@@ -291,7 +303,7 @@ export function createGameLobby({send, close}, service, {
     if (packet.length !== 3) return;
     const target = rooms.get(packet.readUInt16BE(1));
     if (action === 8 && target && !target.rated && !target.battle && !room && target.members.length < target.settings.capacity) {
-      if (target.settings.privacy === OPEN || target.invites.has(player)) {
+      if (canJoin(target, player)) {
         enterRoom(player, target);
       } else if (!target.requests.has(player)) {
         target.requests.add(player);
@@ -395,6 +407,10 @@ export function createGameLobby({send, close}, service, {
     }
     switch (opcode) {
       case 7:
+        if (!capacities.length) {
+          send(player, 6, [payload[0], 0]);
+          return true;
+        }
         if (ratings && payload.length === 2 && payload[0] === 0) {
           send(player, 6, ratings.leaderboard(player, payload[1]));
           return true;
@@ -408,11 +424,19 @@ export function createGameLobby({send, close}, service, {
         send(player, 15, []);
         return true;
       case 11:
-        if (players.get(player.playerId) === player) handleRoomCommand(player, payload);
+        if (players.get(player.playerId) !== player) return true;
+        if (!capacities.length && (payload[0] === 0 || payload[0] === 4)) {
+          disconnect(player);
+          send(player, 15, []);
+          send(player, 9, new PacketBuilder().cstring('Matches are unavailable for this game.').finish());
+        } else if (capacities.length) {
+          handleRoomCommand(player, payload);
+        }
         return true;
       case 12:
+      case 13:
       case 15:
-        relayChat(send, players, memberships.get(player), player, opcode, payload);
+        chat.handle(player, opcode, payload);
         return true;
       default:
         if (Object.hasOwn(clientMatchLengths, opcode)) {

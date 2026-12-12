@@ -2,7 +2,6 @@
 
 const {PacketBuilder, build_friend_entry, build_ignore_entry, build_social_list_complete} = require('./packets.js');
 
-const WORLD = 'Deko Bloko';
 const decoder = new TextDecoder('windows-1252');
 const key = name => name.trim().toLowerCase();
 const has = (names, name) => names.some(value => key(value) === key(name));
@@ -17,13 +16,13 @@ function profile(saved) {
 
 // ArrayWidgetContainer.readSocialListUpdate reads the world before a friend's
 // name. An empty world means offline. The last string is the previous name.
-function friend(name, online) {
-  return build_friend_entry(name, {world: online ? WORLD : ''});
+function friend(name, world) {
+  return build_friend_entry(name, {world});
 }
 
-function initialize(data, send, online) {
-  send(new PacketBuilder().u8(4).cstring(WORLD).u8(data.visibility).finish());
-  for (const name of data.friends) send(friend(name, online(name)));
+function initialize(data, send, world, location) {
+  send(new PacketBuilder().u8(4).cstring(world).u8(data.visibility).finish());
+  for (const name of data.friends) send(friend(name, location(name)));
   for (const name of data.ignored) send(build_ignore_entry(name));
   send(build_social_list_complete());
 }
@@ -36,7 +35,7 @@ function readName(bytes) {
   return key(label) === name ? label : name;
 }
 
-function update(data, self, payload, send, online) {
+function update(data, self, payload, send, location) {
   const action = payload[0];
   if (action === 4) {
     if (payload.length !== 2 || [0, 2, 4].some(shift => (payload[1] >> shift & 3) === 3)) return false;
@@ -55,7 +54,7 @@ function update(data, self, payload, send, online) {
   } else {
     if (list.length >= (action === 0 ? 200 : 100) || has(data.friends, name) || has(data.ignored, name)) return false;
     list.push(name);
-    send(action === 0 ? friend(name, online(name)) : build_ignore_entry(name));
+    send(action === 0 ? friend(name, location(name)) : build_ignore_entry(name));
   }
   return true;
 }

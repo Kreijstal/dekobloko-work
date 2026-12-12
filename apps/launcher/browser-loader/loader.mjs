@@ -1,5 +1,5 @@
 import {selectGamePreparationProfile} from './preparation-profile.mjs';
-import {createBrowserGameServer, LOGIN_MODULUS} from './browser-game-server.mjs';
+import {createBrowserGameServer, LOBBY_GAMES, LOGIN_MODULUS} from './browser-game-server.mjs';
 import {patchLoginEncryption, patchSocketWriter, selectGameSources, patchGameCompatibility, patchGeobloxSource} from './game-source-patches.mjs';
 import {installBrowserInflater} from './browser-inflater.mjs';
 import {installBrowserImageDecoder} from './browser-image-decoder.mjs';
@@ -10,8 +10,8 @@ import {patchEscapeCustomLevel} from './escape-levels.mjs';
 
 // Bump when shared source transforms change emitted class files.
 export const sourcePatchAbi = 'catalog-account-server-v15-canvas-cursor';
-const gamePatchSuffix = new Map([['armiesofgielinor', '-campaign-v3'], ['dungeonassault', '-sprite-cache-v1'],
-  ['bachelorfridge', '-sprite-cache-v1'], ['dekobloko', '-contact-prompt-v1'],
+const gamePatchSuffix = new Map([['armiesofgielinor', '-campaign-v3'], ['dungeonassault', '-sprite-cache-v1-name-prompt-v1'],
+  ['bachelorfridge', '-sprite-cache-v1'],
   ['orbdefence', '-wave-labels-v1'], ['shatteredplans', '-isaac-v1'], ['zombiedawnmulti', '-lobby-login-v1']]);
 export {selectGameSources, configureApplet};
 export {resolveOnlineGame} from './online-game-endpoint.mjs';
@@ -24,7 +24,8 @@ export function patchSource(source, sourcePath, loginModulus = LOGIN_MODULUS) {
 // Each launch owns its endpoint and reset hook. Hosts supply storage, assets,
 // filesystem and presentation; this module owns game protocol and policy.
 export function createGameLauncher({game, storage, fetchAsset, diagnostics = {}, online}) {
-  const gamePatchAbi = sourcePatchAbi + (gamePatchSuffix.get(game.internalName) ?? '');
+  const gamePatchAbi = sourcePatchAbi + (gamePatchSuffix.get(game.internalName) ?? '')
+    + (LOBBY_GAMES.has(game.internalName) ? '-contact-prompt-v2' : '');
   const patchAbi = online ? `${gamePatchAbi}-rsa-${online.loginModulus}` : gamePatchAbi;
   const server = createBrowserGameServer({game, storage, fetchAsset, diagnostics, connectRemote: online?.connect});
   let detach = null;

@@ -242,6 +242,7 @@ test('Zombie Dawn Multiplayer can enter and leave a local lobby without a gatewa
   const entry = [
     [14], [10, 9, 23, ...id], [10, 4, 22, 5, 220, 0],
     [10, 29, 5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, 5, 220, 0, 0, 0],
+    [13, 18, 4, ...Buffer.from('zombiedawnmulti'), 0, 2], [13, 1, 2],
   ].map(bytes => Buffer.from(bytes));
   assert.deepEqual(request(9), entry);
   assert.deepEqual(request(7, 0, 10), [Buffer.from([6, 0, 2, 0, 0])]);
@@ -263,11 +264,20 @@ test('browser cursor handling skips only the transparent desktop cursor', () => 
   assert.equal(patchGameCompatibility(custom, file), custom);
 });
 
-test('Deko Bloko validates the name prompt without casting a browser StringBuilder', () => {
-  const file = 'games/dekobloko/PlayerNamePrompt.java';
-  const line = 'validate((CharSequence) ((Object) this.stringBuilderState0002))';
-  const patched = patchGameCompatibility(line, file);
-  assert.equal(patched, 'validate(this.stringBuilderState0002.toString())');
-  assert.equal(patchGameCompatibility(patched, file), patched);
-  assert.equal(patchGameCompatibility(line, 'games/other/PlayerNamePrompt.java'), line);
+test('name prompts validate a snapshot of the typed name in the browser VM', () => {
+  for (const [file, field, method] of [
+    ['dekobloko/PlayerNamePrompt', 'stringBuilderState0002', 'canAppendDisplayNameCharacter'],
+    ['chess/ContactNamePrompt', 'field_Jb', 'canAppendNameCharacter'],
+    ['armiesofgielinor/AccountNamePrompt', 'nameBuffer', 'canAppendAccountNameCharacter'],
+    ['pixelate/AccountNamePrompt', 'field_Eb', 'canAppendNameChar'],
+  ]) {
+    const path = 'games/' + file + '.java';
+    const cast = `(CharSequence) ((Object) this.${field})`;
+    const line = `private StringBuilder ${field}; if (Validator.${method}(c, ${cast}, false))`;
+    const patched = patchGameCompatibility(line, path);
+    assert.equal(patched, line.replace(cast, `this.${field}.toString()`));
+    assert.equal(patchGameCompatibility(patched, path), patched);
+    const unrelated = line.replace('StringBuilder', 'String');
+    assert.equal(patchGameCompatibility(unrelated, path), unrelated);
+  }
 });

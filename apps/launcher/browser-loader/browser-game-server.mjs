@@ -2,11 +2,11 @@
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
 import {accountRecordCrc, createEscapeAccountService, localPlayerId} from './escape-account-service.mjs';
 import {createArmiesAccountService} from './armies-account-service.mjs';
-import {createLocalProfile, dekoSocial} from './catalog-profiles-generated.mjs';
+import {createLocalProfile, lobbySocial} from './catalog-profiles-generated.mjs';
 
 // Clients with the common FunOrb lobby protocol. Dungeon Assault has its own
 // asynchronous player directory. Deko Bloko uses the older lobby handshake.
-const LOBBY_GAMES = new Set([
+export const LOBBY_GAMES = new Set([
   'arcanistsmulti', 'armiesofgielinor', 'bachelorfridge', 'brickabrac', 'chess', 'dekobloko',
   'kickabout', 'pixelate', 'pool', 'shatteredplans', 'steelsentinels', 'tetralink', 'tombracer',
   'vertigo2', 'virogrid', 'voidhunters', 'zombiedawnmulti',
@@ -32,7 +32,7 @@ const escape = game.internalName === 'escapevector' ? createEscapeAccountService
 }) : null;
 const local = !connectRemote && !authenticate && !createAccountService;
 const localLobby = local && LOBBY_GAMES.has(game.internalName);
-const accountService = createAccountService?.({send: frameAccountPacket, close}) ?? defaultAccountService();
+const accountService = createAccountService?.({game, storage, send: frameAccountPacket, close}) ?? defaultAccountService();
 
 function defaultAccountService() {
   const armies = game.internalName === 'armiesofgielinor';
@@ -320,13 +320,12 @@ function handleLocalLobby(state, opcode, payload) {
     frameAccountPacket(state, 10, [22, ...rating, 0]);
     // Name, previous name, display name, then age, rating, games, icon and flags.
     frameAccountPacket(state, 10, [5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, ...rating, 0, 0, 0]);
-    if (game.internalName === 'dekobloko') {
-      state.contacts = dekoSocial.profile(embeddedAccountData(state).contacts);
-      dekoSocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), () => false);
-    }
+    state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts);
+    const world = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
+    lobbySocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), world, () => '');
   } else if (opcode === 13 && state.localLobbyPlayer && state.contacts) {
-    if (dekoSocial.update(state.contacts, state.accountName, payload,
-        body => frameAccountPacket(state, 13, body), () => false)) {
+    if (lobbySocial.update(state.contacts, state.accountName, payload,
+        body => frameAccountPacket(state, 13, body), () => '')) {
       saveEmbeddedAccountData(state, {...embeddedAccountData(state), contacts: state.contacts});
     }
   } else if (opcode === 12 || opcode === 15) {

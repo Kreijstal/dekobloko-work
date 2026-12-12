@@ -2,7 +2,7 @@
 
 const {PacketBuilder} = require('./packets.js');
 const huffman = require('./huffman.js');
-const {profile, initialize, update, key, has, friend, readName} = require('./deko-social.js');
+const {profile, initialize, update, key, has, friend, readName} = require('./lobby-social.js');
 
 function accepts(receiver, sender, channel) {
   if (receiver === sender || !receiver.contacts) return true;
@@ -11,35 +11,37 @@ function accepts(receiver, sender, channel) {
   if (setting === 0) return true;
   if (setting !== 1) return false;
   return has(receiver.contacts.friends, sender.display_name) ||
-    Boolean(receiver.current_game && receiver.current_game === sender.current_game &&
-      receiver.current_game.players.includes(receiver) && receiver.current_game.players.includes(sender));
+    (receiver.isOpponent ? receiver.isOpponent(sender) :
+      Boolean(receiver.current_game && receiver.current_game === sender.current_game &&
+        receiver.current_game.players.includes(receiver) && receiver.current_game.players.includes(sender)));
 }
 
-class DekoPresence {
-  constructor(saved, save) {
-    this.saved = saved;
+class LobbyPresence {
+  constructor({world, load, save}) {
+    this.world = world;
+    this.load = load;
     this.save = save;
     this.active = new Map();
     this.messageId = 0;
   }
 
-  visibleTo(player, name) {
+  locationFor(player, name) {
     const other = this.active.get(key(name));
-    return Boolean(other && accepts(other, player, 2));
+    return other && accepts(other, player, 2) ? this.world : '';
   }
 
   notify(player) {
     for (const peer of this.active.values()) {
       if (peer === player || !has(peer.contacts.friends, player.display_name)) continue;
-      peer.send_social(friend(player.display_name, this.visibleTo(peer, player.display_name)));
+      peer.send_social(friend(player.display_name, this.locationFor(peer, player.display_name)));
     }
   }
 
   enter(player) {
     const name = key(player.display_name);
-    player.contacts = profile(this.saved[String(player.playerId)]);
+    player.contacts = profile(this.load(player.playerId));
     this.active.set(name, player);
-    initialize(player.contacts, packet => player.send_social(packet), target => this.visibleTo(player, target));
+    initialize(player.contacts, packet => player.send_social(packet), this.world, target => this.locationFor(player, target));
     this.notify(player);
   }
 
@@ -53,9 +55,8 @@ class DekoPresence {
   change(player, payload) {
     if (this.active.get(key(player.display_name)) !== player) return;
     if (!update(player.contacts, player.display_name, payload, packet => player.send_social(packet),
-        name => this.visibleTo(player, name))) return;
-    this.saved[String(player.playerId)] = player.contacts;
-    this.save(this.saved);
+        name => this.locationFor(player, name))) return;
+    this.save(player.playerId, player.contacts);
     this.notify(player);
     return true;
   }
@@ -92,4 +93,4 @@ class DekoPresence {
   }
 }
 
-module.exports = {DekoPresence, accepts};
+module.exports = {LobbyPresence, accepts};
