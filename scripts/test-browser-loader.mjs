@@ -284,6 +284,20 @@ test('name prompts validate a snapshot of the typed name in the browser VM', () 
   }
 });
 
+test('Steel Sentinels restores the missing template name once before Mission 1 copies it', () => {
+  const game = {internalName: 'steelsentinels'};
+  const path = 'games/steelsentinels/BattleTerrain.java';
+  const source = 'PartInstruction[] array$2 = new PartInstruction[2];\n    stackIn_85_0 = null;';
+  const fixed = source.replace('stackIn_85_0', 'array$2[0] = new PartInstruction(NodeHashTable.field_i[-17 + var2[var3]]);\n    stackIn_85_0');
+  for (const online of [undefined, {connect() {}, loginModulus: '12345'}]) {
+    const launcher = createGameLauncher({game, online});
+    assert.match(launcher.sourcePatchAbi, /template-v1/);
+    assert.equal(launcher.patchSource(source, path), fixed);
+    assert.equal(launcher.patchSource(fixed, path), fixed);
+    assert.equal(launcher.patchSource(source, 'games/other/BattleTerrain.java'), source);
+  }
+});
+
 test('Kickabout computer match opening and timed play are isolated to the local client', () => {
   const game = {internalName: 'kickabout'};
   const local = createGameLauncher({game});

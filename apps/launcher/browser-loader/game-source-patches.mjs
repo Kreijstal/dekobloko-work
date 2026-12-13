@@ -143,6 +143,12 @@ export function patchGameCompatibility(source, sourcePath) {
     return source.replace(/        try \{\r?\n          var2 = Class\.forName\("java\.lang\.ref\.SoftReference"\);[\s\S]*?catch \(NoSuchMethodException noSuchMethodException\) \{\r?\n          field_h = null;\r?\n        \}/,
       '        field_h = null;');
   }
+  if (sourcePath === 'games/steelsentinels/BattleTerrain.java') {
+    // Older exports dropped the name instruction from the two-entry template.
+    // The following branch fills slot 1. ArticulatedPart copies both slots.
+    return source.replace(/(PartInstruction\[\] array\$2 = new PartInstruction\[2\];)(\s+)(?=stackIn_85_0 = null;)/,
+      '$1$2array$$2[0] = new PartInstruction(NodeHashTable.field_i[-17 + var2[var3]]);$2');
+  }
   if (sourcePath === 'games/orbdefence/DefenceGameView.java') {
     // The export dropped these seven stores from nk.a(IZ)V, offsets 2582–2624.
     // The first gameplay frame formats boss labels using this array.
