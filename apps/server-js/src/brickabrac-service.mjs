@@ -170,11 +170,7 @@ function createBrickABracMatch({members, options, send, rated, rateResult, start
         rematchVotes ^= 1 << seat;
         broadcast(70, Buffer.of(rematchVotes));
         if (rematchVotes === (1 << members.length) - 1) {
-          if (rated) {
-            rated = false;
-            startUnratedRematch();
-          }
-          startRound();
+          startUnratedRematch();
         }
         return false;
       }

@@ -8,7 +8,6 @@ const {PacketBuilder} = packets;
 const durations = [6000, 4500, 3000, 2250, 1500, 1000, 500];
 const tickMs = 20;
 const maxReplay = 16000;
-const rematchGraceMs = 30000;
 const configuredWorkers = Number(process.env.ARCANISTS_MAX_BATTLES);
 const maxWorkers = Number.isSafeInteger(configuredWorkers) && configuredWorkers > 0 ? configuredWorkers : 2;
 const workers = new Set();
@@ -188,10 +187,8 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
   function finish(winner) {
     finished = true;
     started = false;
-    clearTimeout(timer);
-    // Keep compiled methods and scene data briefly for a unanimous rematch.
-    if (left) stopWorker();
-    else timer = setTimeout(stopWorker, rematchGraceMs);
+    // The host can spend an arbitrary time changing the room options.
+    stopWorker();
     broadcast(67, Buffer.of(winner, resignations));
     if (rated) {
       // The client identifies a surviving wizard, or -1 for a draw. Alternating
@@ -312,15 +309,13 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
     if (finished) {
       if (opcode !== 61) return;
       if (left) {
-        if (rated) startUnratedRematch();
-        return true;
+        startUnratedRematch();
+        return;
       }
       rematches ^= bit;
       broadcast(70, Buffer.of(rematches));
       if (rematches === full) {
-        rated = false;
         startUnratedRematch();
-        start();
       }
       return;
     }

@@ -11,6 +11,35 @@ for (const [game, create, options] of [
   ['Virogrid', createVirogridService, [0, 0]],
   ['Zombie Dawn Multiplayer', createZombieDawnMultiplayer, [0]],
 ]) {
+  test(game + ' separates seated players from the available list for existing and new visitors', () => {
+    const [alice, bob, cara, dave] = ['Alice', 'Bob', 'Cara', 'Dave'].map((accountName, i) =>
+      ({accountName, playerId: BigInt(i + 1), inbox: []}));
+    const lobby = create({
+      storage: {getItem: () => null},
+      send: (player, opcode, data) => player.inbox.push(Buffer.of(opcode, ...data)),
+    });
+    const updates = player => player.inbox.splice(0).filter(p => p[0] === 10 && [5, 6].includes(p[1]))
+      .map(p => [p[1], p.readBigUInt64BE(2)]);
+    for (const player of [alice, bob, cara]) lobby.handle(player, 9);
+    assert.deepEqual(updates(cara), [[5, 1n], [5, 2n], [5, 3n]]);
+    lobby.handle(alice, 11, Buffer.of(4, 2, 132, ...options));
+    lobby.handle(bob, 11, Buffer.of(8, 0, 1));
+    assert.deepEqual(updates(cara), [[6, 1n], [6, 2n]]);
+    lobby.handle(dave, 9);
+    assert.ok(dave.inbox.some(p => p[0] === 10 && p[1] === 8 && p[4] === 2));
+    assert.deepEqual(updates(dave), [[5, 3n], [5, 4n]]);
+    lobby.handle(alice, 11, Buffer.of(7, 0, 0, 0, 0, 0, 0, 0, 2));
+    assert.deepEqual(updates(dave), [[5, 2n]], 'kicked guest is available');
+    lobby.handle(bob, 11, Buffer.of(8, 0, 1));
+    lobby.handle(bob, 11, Buffer.of(9, 0, 1));
+    assert.deepEqual(updates(dave), [[6, 2n], [5, 2n]], 'voluntary departure');
+    lobby.handle(bob, 11, Buffer.of(8, 0, 1));
+    lobby.handle(alice, 10);
+    assert.deepEqual(updates(dave), [[6, 2n], [5, 2n]], 'restore only the connected guest');
+    lobby.handle(bob, 10);
+    assert.deepEqual(updates(dave), [[6, 2n]]);
+  });
+
   test(game + ' keeps ratings consistent and delivers chat once to each participant', () => {
     const [alice, bob, cara] = ['Alice', 'Bob', 'Cara'].map((accountName, i) =>
       ({accountName, playerId: BigInt(i + 1), inbox: []}));

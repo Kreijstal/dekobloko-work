@@ -17,7 +17,7 @@ const SERVER_LENGTHS = {64: -2, 65: -2, 66: 0, 67: 7, 68: 9, 69: 1, 71: 1, 72: 1
 const TURN_CLOCKS = [3000, 2250, 1500, 1000, 750, 500];
 const TICK_MS = 20;
 
-function createPoolMatch({members, options, send, rated, rateResult, startUnratedRematch}) {
+function createPoolMatch({members, options, send, rated, rateResult, startUnratedRematch, rematchNumber}) {
   const names = members.map(player => player.accountName);
   const seats = new Map(members.map((member, seat) => [member, seat]));
   const spectators = new Set();
@@ -41,7 +41,7 @@ function createPoolMatch({members, options, send, rated, rateResult, startUnrate
   let table, seed, turn, number, ballInHand, placement, pending, roundOptions;
   let deadline, timer, winner;
   let phase;
-  let breaker = members.length - 1;
+  const breaker = rematchNumber % names.length;
   let resigned = 0;
   let nextKillerPlace;
 
@@ -143,7 +143,6 @@ function createPoolMatch({members, options, send, rated, rateResult, startUnrate
   }
 
   function start() {
-    breaker = (breaker + 1) % names.length;
     turn = eightBall ? (breaker % 2) * sideSize + (breaker >> 1) : breaker;
     seed = randomInt(512);
     roundOptions = [...options];
@@ -398,9 +397,7 @@ function createPoolMatch({members, options, send, rated, rateResult, startUnrate
       if (!votes.delete(player)) votes.add(player);
       broadcast(72, Buffer.of([...votes].reduce((mask, member) => mask | (1 << seats.get(member)), 0)));
       if (votes.size === names.length) {
-        rated = false;
         startUnratedRematch();
-        start();
       }
     } else if (opcode === 73 && phase === 'intro') {
       ready.add(player);

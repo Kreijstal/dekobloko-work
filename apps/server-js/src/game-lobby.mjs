@@ -3,6 +3,7 @@ import huffman from './huffman.js';
 import {chatPacket, createLobbyChat, isResyncRequest} from './lobby-chat.mjs';
 import MatchRecovery from './match-recovery.js';
 import {readRatedFilters} from './rated-filters.mjs';
+import {createLobbyRoster} from './lobby-roster.mjs';
 
 const {PacketBuilder} = packets;
 const OPEN = 4;
@@ -30,6 +31,7 @@ export function createGameLobby(context, service, {
   const players = new Map();
   const rooms = new Map();
   const memberships = new Map();
+  const roster = createLobbyRoster(send, players, memberships, playerRow);
   const chat = createLobbyChat(context, players, memberships, player => {
     const room = memberships.get(player);
     if (room?.owner === player && room.settings.privacy === 2) publishRoom(room);
@@ -104,6 +106,7 @@ export function createGameLobby(context, service, {
     const members = room.members.slice();
     room.members.push(player);
     memberships.set(player, room);
+    roster.hide(player);
     lobby(player, roomDetails(room, new PacketBuilder().u8(4).u16(room.id), false));
     const row = playerRow(player, true);
     for (const peer of members) {
@@ -124,20 +127,22 @@ export function createGameLobby(context, service, {
   function leaveRoom(player, reply = packets.build_leave_room_reply()) {
     const room = memberships.get(player);
     if (!room) return;
-    memberships.delete(player);
     const removeRoom = room.members.length === 1 ||
       (room.owner === player && !room.rated && !(keepMatchOnHostLeave && room.battle));
     // Let rated matches record the departure before closing the local room.
     // There is no other browser to take ownership after the human leaves.
     const localExit = player === context.computerHost;
     if (removeRoom || room.battle?.leave(player) || localExit) clearMatch(room);
+    memberships.delete(player);
     lobby(player, reply);
+    roster.available(player);
     if (removeRoom || localExit) {
       rooms.delete(room.id);
       for (const peer of room.members) {
         if (peer === player) continue;
         memberships.delete(peer);
         lobby(peer, packets.build_leave_room_reply());
+        roster.available(peer);
       }
       for (const peer of players.values()) {
         if (rosterViews.get(peer) === room) rosterViews.delete(peer);
@@ -180,7 +185,7 @@ export function createGameLobby(context, service, {
 
   function disconnect(player, unexpected = true) {
     if (players.get(player.playerId) !== player) return;
-    players.delete(player.playerId);
+    roster.disconnect(player);
     chat.leave(player);
     ratedSetup.delete(player);
     ratedQueue.delete(player);
@@ -189,7 +194,6 @@ export function createGameLobby(context, service, {
     stopWatching(player);
     if (!held) leaveRoom(player);
     for (const room of rooms.values()) clearAdmission(room, player);
-    for (const peer of players.values()) lobby(peer, packets.build_lobby_player_left(player.playerId));
   }
 
   function enterLobby(player) {
@@ -199,16 +203,14 @@ export function createGameLobby(context, service, {
     send(player, 14, []);
     lobby(player, packets.build_local_player_id(player.playerId));
     if (ratings) sendRating(player);
-    const row = playerRow(player);
-    for (const peer of players.values()) {
-      lobby(player, playerRow(peer));
-      lobby(peer, row);
-    }
-    players.set(player.playerId, player);
-    lobby(player, row);
+    const resuming = recovery.has(player);
+    roster.connect(player, resuming);
     chat.enter(player);
     for (const room of rooms.values()) sendRoomRow(player, room);
-    recovery.resume(player);
+    if (resuming) {
+      recovery.resume(player);
+      roster.available(player);
+    }
   }
 
   function createRoom(owner, settings, rated = false) {
@@ -223,7 +225,10 @@ export function createGameLobby(context, service, {
   function configureRoom(player, room, packet) {
     const settings = parseSettings(packet, capacities, optionCounts, acceptsRoom);
     if (packet[0] === 5 && room?.owner === player && !room.rated) {
-      if (!room.battle && settings?.capacity >= room.members.length) room.settings = settings;
+      if (!room.battle && settings?.capacity >= room.members.length) {
+        room.settings = settings;
+        if (!settings.spectators) clearWatchers(room);
+      }
       publishRoom(room);
     } else if (packet[0] === 4 && !room && settings) {
       const created = createRoom(player, settings);
@@ -374,11 +379,15 @@ export function createGameLobby(context, service, {
     room.battle?.unwatch(player);
   }
 
-  function clearMatch(room) {
+  function clearWatchers(room) {
+    for (const [player, watched] of watchedRooms) if (watched === room) watchedRooms.delete(player);
+  }
+
+  function clearMatch(room, keepWatchers = false) {
     room.battle?.close();
     room.battle = null;
     room.concludedAt = undefined;
-    for (const [player, watched] of watchedRooms) if (watched === room) watchedRooms.delete(player);
+    if (!keepWatchers) clearWatchers(room);
   }
 
   function recordRatedResult(room, participants, places, drawn) {
@@ -392,7 +401,7 @@ export function createGameLobby(context, service, {
     for (const player of participants) {
       if (players.get(player.playerId) !== player) continue;
       sendRating(player);
-      for (const peer of players.values()) lobby(peer, playerRow(player));
+      roster.available(player);
       if (memberships.get(player) === room) {
         for (const peer of room.members) lobby(peer, playerRow(player, true));
       }
@@ -415,6 +424,7 @@ export function createGameLobby(context, service, {
       try {
         room.battle = startMatch?.({members: room.members.slice(), capacity: room.settings.capacity,
           options: room.settings.options, spectators: room.settings.spectators, send, rated: room.rated,
+          rematchNumber: room.rematchNumber ?? 0,
           rateResult: room.rated ? (players, places, drawn) => recordRatedResult(room, players, places, drawn) : undefined,
           abortMatch(reason = unavailableMessage) {
             clearMatch(room);
@@ -427,15 +437,23 @@ export function createGameLobby(context, service, {
             publishRoom(room);
           },
           startUnratedRematch() {
+            // The clients keep their room while the results screen is open.
+            // Close the battle only. The host can edit options and start again.
+            clearMatch(room, true);
+            room.rematchNumber = (room.rematchNumber ?? 0) + 1;
             room.rated = false;
-            room.concludedAt = undefined;
             room.createdAt = performance.now();
+            context.onRematch?.();
             publishRoom(room);
           }});
         if (room.battle) {
           for (const other of new Set([...room.requests, ...room.invites])) clearAdmission(room, other);
           publishRoom(room);
           room.battle.start();
+          // A watcher following this room can still leave during setup.
+          for (const [watcher, watched] of watchedRooms) {
+            if (watched === room && !room.battle?.watch?.(watcher)) watchedRooms.delete(watcher);
+          }
           return;
         }
         message = setupMessage;
@@ -497,7 +515,7 @@ export function createGameLobby(context, service, {
       default:
         if (Object.hasOwn(clientMatchLengths, opcode)) {
           const room = memberships.get(player);
-          if (room?.battle?.command(player, opcode, payload)) {
+          if (room?.battle?.command(player, opcode, payload) && room.battle) {
             clearMatch(room);
             publishRoom(room);
           } else if (!room) {

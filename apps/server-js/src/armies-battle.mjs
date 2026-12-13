@@ -237,14 +237,7 @@ export function createArmiesBattle({members, options, maps, send, loadoutFor, aw
     rematchVotes ^= 1 << seat;
     broadcast(72, Buffer.of(rematchVotes));
     if (rematchVotes === (1 << count) - 1) {
-      if (!initializeRound()) {
-        rematchVotes = 0;
-        broadcast(72, Buffer.of(0));
-        return;
-      }
-      rated = false;
-      startUnratedRematch?.();
-      startRound();
+      startUnratedRematch();
     }
   }
 

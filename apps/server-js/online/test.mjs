@@ -178,6 +178,13 @@ function receive(client, count) {
   });
 }
 
+async function startFromRematchRoom(host, teardown, start) {
+  await host.expect(teardown);
+  const settings = await host.expect(10, packet => packet[0] === 20);
+  assert.equal(settings[3] & (4 | 8 | 32 | 64), 8, 'same room is waiting for its host, unrated');
+  host.send(start);
+}
+
 async function requestRankings(player, limit) {
   player.send(7, Buffer.of(0, limit));
   const reply = await player.expect(6);
@@ -420,6 +427,7 @@ test('Deko Bloko TCP and WebSocket players share an authoritative match', {timeo
     host.send(11, invite);
     assert.equal((await guest.expect(10, packet => packet[0] === 11)).readUInt16BE(1), roomId);
     guest.send(11, Buffer.of(8, roomId >>> 8, roomId & 255));
+    assert.equal((await host.expect(10, packet => packet[0] === 6)).readBigUInt64BE(1), guest.playerId);
     assert.equal((await guest.expect(10, packet => packet[0] === 4)).readBigUInt64BE(17), host.playerId);
     assert.equal((await host.expect(10, packet => packet[0] === 18 && packet.readBigUInt64BE(1) === guest.playerId)).readBigUInt64BE(1), guest.playerId);
     host.send(58);
@@ -445,7 +453,7 @@ test('Deko Bloko TCP and WebSocket players share an authoritative match', {timeo
     assert.equal(snapshot[0], 0);
     const id = host.playerId;
     hostStream.destroy();
-    await guest.expect(10, packet => packet[0] === 6 && packet.readBigUInt64BE(1) === id);
+    await once(hostStream, 'close');
     hostStream = createWebSocketStream(await open(url, 'dekobloko'));
     host = await loginClient(hostStream, [14, 0], id, undefined, undefined, true);
     assert.equal(host.playerId, id);
@@ -462,8 +470,10 @@ test('Deko Bloko TCP and WebSocket players share an authoritative match', {timeo
     guest.send(62);
     assert.deepEqual(await host.expect(70), Buffer.of(0));
     assert.deepEqual(await guest.expect(70), Buffer.of(0));
-    guestSocket.destroy();
-    assert.equal((await host.expect(10, packet => packet[0] === 6)).readBigUInt64BE(1), guest.playerId);
+    host.send(63);
+    guest.send(63);
+    await startFromRematchRoom(host, 60, 58);
+    for (const player of [host, guest]) assert.equal((await player.expect(58)).readUInt16BE(2), roomId);
   } finally {
     hostStream.destroy();
     guestSocket.destroy();
@@ -549,6 +559,7 @@ test('Arcanists shares rooms, chat and account preferences over TCP and WebSocke
     assert.equal((await guestPlayer.expect(10, atMode(8))).readUInt16BE(1), roomId);
 
     guestPlayer.send(11, Buffer.of(8, roomId >>> 8, roomId & 255));
+    assert.equal((await nativePlayer.expect(10, atMode(6))).readBigUInt64BE(1), guestPlayer.playerId);
     assert.equal((await guestPlayer.expect(10, atMode(4))).readUInt16BE(1), roomId);
     await nativePlayer.expect(10, packet => packet[0] === 18 && packet.readBigUInt64BE(1) === guestPlayer.playerId);
     const message = Buffer.from('Hello Arcanists');
@@ -564,7 +575,7 @@ test('Arcanists shares rooms, chat and account preferences over TCP and WebSocke
     nativePlayer.send(57);
     assert.equal((await nativePlayer.expect(11))[0], 129);
     guestPlayer.send(10);
-    assert.equal((await nativePlayer.expect(10, atMode(6))).readBigUInt64BE(1), guestPlayer.playerId);
+    assert.equal((await nativePlayer.expect(10, atMode(19))).readBigUInt64BE(1), guestPlayer.playerId);
     assert.deepEqual(await guestPlayer.expect(15), Buffer.alloc(0));
   } finally {
     web.destroy();
@@ -721,7 +732,7 @@ test('Arcanists simulates turns across TCP and WebSockets with spectator replay'
     await verifyRecovery(other, seat);
     const id = other.playerId;
     streams[seat].destroy();
-    await current.expect(10, packet => packet[0] === 6 && packet.readBigUInt64BE(1) === id);
+    await once(streams[seat], 'close');
     streams[seat] = createWebSocketStream(await open(url, game.internalName));
     other = players[seat] = await loginClient(streams[seat], [14, 0], id, serverLengths, clientLengths, true);
     assert.equal(other.playerId, id);
@@ -759,6 +770,7 @@ test('Arcanists simulates turns across TCP and WebSockets with spectator replay'
     current.send(61);
     assert.deepEqual(await other.expect(70), Buffer.of(1 << first));
     other.send(61);
+    await startFromRematchRoom(players[0], 59, 57);
     for (const peer of players) {
       assert.equal((await peer.expect(57))[3], 0);
       await peer.expect(62);
@@ -890,6 +902,7 @@ test('Kickabout sends a starter club, saves preferences and shares rooms between
         await player.expect(69, phase(5));
         player.send(75, Buffer.of(3));
       }
+      await startFromRematchRoom(host, 66, 50);
       await host.expect(64);
       await guest.expect(64);
       await host.expect(69, phase(1));
@@ -1039,6 +1052,7 @@ test('Kickabout rated filters, cancellation, result, unrated rematch and standin
     {name: 'B', wins: 0, draws: 0, losses: 1, rating: 1484}];
   assert.deepEqual(await requestRankings(host, 10), standings);
   for (const player of clients) player.send(75, Buffer.of(3));
+  await startFromRematchRoom(host, 66, 50);
   for (const player of clients) assert.equal((await player.expect(64))[0], 0);
   await runtime.close();
   const restarted = createOnlineServer(options);
@@ -1224,6 +1238,7 @@ test('TetraLink serves legal drops, spectators, results and rematches across tra
     host.send(61);
     assert.deepEqual(await guest.expect(65), Buffer.of(1));
     guest.send(61);
+    await startFromRematchRoom(host, 59, 57);
     assert.deepEqual(await host.expect(57), start);
     assert.deepEqual(await host.expect(60), Buffer.of(1, 0, 2, 38));
     host.send(59);
@@ -1232,6 +1247,7 @@ test('TetraLink serves legal drops, spectators, results and rematches across tra
     assert.deepEqual(await host.expect(62), Buffer.of(255));
     host.send(61);
     guest.send(61);
+    await startFromRematchRoom(host, 59, 57);
     await host.expect(57);
     assert.deepEqual(await host.expect(60), Buffer.of(0, 0, 2, 38));
     assert.deepEqual(await host.expect(60), Buffer.of(0, 0, 0, 50));
@@ -1440,6 +1456,7 @@ test('Pool rated matchmaking honors packed options, persists results and starts 
     {name: 'B', wins: 0, draws: 0, losses: 1, rating: 1484}];
   assert.deepEqual(await requestRankings(host, 10), rankings);
   for (const player of players) player.send(68);
+  await startFromRematchRoom(host, 66, 64);
   for (const player of players) assert.equal((await player.expect(65))[2] & 128, 0);
   host.send(67);
   assert.deepEqual(await guest.expect(69), Buffer.of(1));
@@ -1553,6 +1570,7 @@ test('Pool Nine-ball validates shots across TCP and WebSockets and synchronizes 
   host.send(68);
   assert.deepEqual(await guest.expect(72), Buffer.of(1));
   guest.send(68);
+  await startFromRematchRoom(host, 66, 64);
   const rematch = await host.expect(65);
   // The breaker is the seat byte in the final shot record.
   assert.equal(rematch[rematch.length - 13] & 7, 1);
@@ -1849,6 +1867,7 @@ test('Pool Killer rates two natural eliminations and sends the current lives to 
     {name: 'B', wins: 0, draws: 0, losses: 1, rating: 1500},
   ]);
   for (const member of clients) member.send(68);
+  await startFromRematchRoom(host, 66, 64);
   for (const member of clients) {
     const opening = await member.expect(65);
     assert.equal(opening[2] & 128, 0);
@@ -2142,6 +2161,7 @@ test('Brick-a-Brac rates a three-player match, routes powers and starts an unrat
     assert.deepEqual(await third.expect(70), Buffer.of(1));
     assert.deepEqual(await third.expect(70), Buffer.of(3));
     third.send(67);
+    await startFromRematchRoom(host, 66, 64);
     const rematch = await host.expect(64);
     assert.equal(rematch[0], 0);
     const peerRematch = await peer.expect(64);
@@ -2294,6 +2314,9 @@ test('Virogrid validates jumps and captures and shares board snapshots and resul
     host.send(61);
     assert.deepEqual(await guest.expect(65), Buffer.of(1));
     guest.send(61);
+    await startFromRematchRoom(host, 59, 57);
+    await spectator.expect(59);
+    assert.deepEqual(await spectator.expect(58), Buffer.concat([startPrefix, Buffer.of(255, 0)]));
     for (const [seat, player] of [host, guest].entries()) {
       assert.deepEqual(await player.expect(57), Buffer.concat([startPrefix, Buffer.of(seat, 0)]));
       assert.deepEqual(await player.expect(60), Buffer.of(1, 0, 11, 234));
@@ -2414,6 +2437,7 @@ test('Chess and TetraLink rated queues and leaderboards share persistent results
         host.send(61);
         assert.deepEqual(await guest.expect(65), Buffer.of(1));
         guest.send(61);
+        await startFromRematchRoom(host, 59, 57);
         for (const player of [host, guest]) {
           assert.deepEqual((await player.expect(57)).subarray(0, 2), Buffer.of(6, 0));
         }
@@ -5004,8 +5028,9 @@ test('Shattered Plans plays simultaneous Conquest turns and shares spectators an
   host.send(65);
   for (const player of [host, guest, spectator]) assert.deepEqual(await player.expect(64), Buffer.of(1));
   guest.send(65);
+  for (const player of [host, guest, spectator]) assert.deepEqual(await player.expect(64), Buffer.of(3));
+  await startFromRematchRoom(host, 60, 58);
   for (const [seat, player] of [host, guest, spectator].entries()) {
-    assert.deepEqual(await player.expect(64), Buffer.of(3));
     assert.equal((await player.expect(58))[5], seat === 2 ? 255 : seat);
     assert.equal((await player.expect(66))[0], 0);
   }
@@ -5462,7 +5487,7 @@ test('Armies of Gielinor accepts native god choices across TCP and WebSockets be
   runtime.server.listen(0, '127.0.0.1');
   await Promise.all([once(listener, 'listening'), once(runtime.server, 'listening')]);
   const url = `http://127.0.0.1:${runtime.server.address().port}`;
-  const serverLengths = {...packets.SERVER_PACKET_LENGTHS, 64: -2, 65: -2, 67: 4, 68: -1, 69: -1,
+  const serverLengths = {...packets.SERVER_PACKET_LENGTHS, 64: -2, 65: -2, 66: 0, 67: 4, 68: -1, 69: -1,
     72: 1, 73: 1, 77: -2, 80: -2};
   const clientLengths = {...packets.CLIENT_PACKET_LENGTHS, 65: -1};
   async function join(id, native = false) {
@@ -5519,6 +5544,7 @@ test('Armies of Gielinor accepts native god choices across TCP and WebSockets be
   for (const player of players) await player.expect(69);
   host.send(67);
   guest.send(67);
+  await startFromRematchRoom(host, 66, 64);
   for (const [seat, player] of players.entries()) {
     await player.expect(player === spectator ? 65 : 64);
     const snapshot = (await player.expect(77)).subarray(2);
@@ -5631,6 +5657,7 @@ test('Armies of Gielinor gives late spectators the current battlefield and keeps
   for (const player of everyone) assert.deepEqual(await player.expect(72), Buffer.of(2));
   host.send(67);
   for (const player of everyone) assert.deepEqual(await player.expect(72), Buffer.of(3));
+  await startFromRematchRoom(host, 66, 64);
   assert.deepEqual(await host.expect(64), hostHeader);
   assert.deepEqual(await guest.expect(64), guestHeader);
   assert.deepEqual(await spectator.expect(65), Buffer.of(6, 0, 2, 255, 0, 65, 0, 0, 66, 0));
@@ -5669,7 +5696,7 @@ test('Armies of Gielinor matches rated teams and persists standings across a res
   runtime.server.listen(0, '127.0.0.1');
   await Promise.all([once(listener, 'listening'), once(runtime.server, 'listening')]);
   const url = `http://127.0.0.1:${runtime.server.address().port}`;
-  const serverLengths = {...packets.SERVER_PACKET_LENGTHS, 64: -2, 67: 4, 69: -1, 72: 1, 73: 1, 77: -2};
+  const serverLengths = {...packets.SERVER_PACKET_LENGTHS, 64: -2, 66: 0, 67: 4, 69: -1, 72: 1, 73: 1, 77: -2};
   const clientLengths = {...packets.CLIENT_PACKET_LENGTHS, 66: 0, 67: 0};
   const lobbyUpdate = mode => packet => packet[0] === mode;
   const members = [];
@@ -5714,6 +5741,7 @@ test('Armies of Gielinor matches rated teams and persists standings across a res
     assert.deepEqual(await player.expect(69), result);
   }
   for (const player of members) player.send(67);
+  await startFromRematchRoom(members[0], 66, 64);
   for (const [seat, player] of members.entries()) {
     assert.deepEqual((await player.expect(64)).subarray(0, 4), Buffer.of(6, 2, 4, seat));
     await player.expect(77);

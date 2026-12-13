@@ -5,7 +5,7 @@ import {isResyncRequest} from '../../apps/server-js/src/lobby-chat.mjs';
 
 const {PacketBuilder} = packets;
 
-export function createDekoComputer(player, opponents, send, match, settings, watching, spectators) {
+export function createDekoComputer(player, opponents, send, match, settings, watching, spectators, returnToRoom) {
   const manager = new bots.BotManager(null, opponents.map(p => p.accountName));
   let timer;
   const deliver = (opcode, body = []) => send(player, opcode, body);
@@ -38,7 +38,7 @@ export function createDekoComputer(player, opponents, send, match, settings, wat
   const members = watching ? manager.bots : [human, ...manager.bots];
   const size = [2, 3, 4, 6, 8].find(n => n >= members.length);
   const options = lobby.Lobby.parse_game_specific_options(Buffer.of(size, spectators ? 132 : 68, ...settings), match);
-  const game = new lobby.HostedGame({game_id: 1, host: members[0], options});
+  const game = new lobby.HostedGame({game_id: 1, host: members[0], options, on_rematch: returnToRoom});
   for (const member of members.slice(1)) game.add_player(member);
   function runBots() {
     timer = setInterval(() => {

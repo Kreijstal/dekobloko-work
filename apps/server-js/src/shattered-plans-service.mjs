@@ -257,9 +257,7 @@ export function createShatteredMatch({members, options, send, rated, rateResult,
         rematchVotes ^= 1 << seat;
         broadcast(64, Buffer.of(rematchVotes));
         if (rematchVotes === total) {
-          rated = false;
           startUnratedRematch();
-          startRound();
         }
         return;
       }

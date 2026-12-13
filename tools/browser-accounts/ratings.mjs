@@ -20,10 +20,12 @@ export function createLocalRatings(slug, storage, computer, notify) {
     return openTurnGameRatings({getItem: () => JSON.stringify([...rows])}, id => rows.get(id)?.name);
   }
 
-  function roster(player) {
+  function roster(player, inRoom = false) {
     const {rating, games} = read().get(player);
-    return packets.build_lobby_player(player.playerId, player.accountName.slice(0, 115), rating,
-      {rated_games: games, options: player.lobbyOptions});
+    const name = player.accountName.slice(0, 115);
+    const details = {rating, rated_games: games, options: player.lobbyOptions};
+    return inRoom ? packets.build_player_joined_room(player.playerId, name, details)
+      : packets.build_lobby_player(player.playerId, name, rating, details);
   }
 
   function personal(player) {

@@ -1,5 +1,6 @@
 import packets from './packets.js';
 import {createLobbyChat} from './lobby-chat.mjs';
+import {createLobbyRoster} from './lobby-roster.mjs';
 import {openTurnGameRatings} from './turn-game-ratings.mjs';
 import {readRatedFilters} from './rated-filters.mjs';
 
@@ -12,6 +13,7 @@ export function createTurnGameService(context, rules) {
   const players = new Map();
   const rooms = new Map();
   const memberRooms = new Map();
+  const roster = createLobbyRoster(send, players, memberRooms, playerRow);
   const chat = createLobbyChat(context, players, memberRooms, player => {
     const room = memberRooms.get(player);
     if (room?.members[0] === player && room.policy === 2) updateTable(room);
@@ -83,13 +85,7 @@ export function createTurnGameService(context, rules) {
     send(player, 14, []);
     send(player, 10, packets.build_local_player_id(player.playerId));
     sendRating(player);
-    const row = playerRow(player);
-    for (const peer of players.values()) {
-      send(peer, 10, row);
-      send(player, 10, playerRow(peer));
-    }
-    players.set(player.playerId, player);
-    send(player, 10, row);
+    roster.connect(player);
     chat.enter(player);
     for (const room of rooms.values()) send(player, 10, tableRow(room, player));
   }
@@ -99,7 +95,7 @@ export function createTurnGameService(context, rules) {
     if (!room) return;
     room.watchers.delete(player);
     watchedRooms.delete(player);
-    send(player, 59, []);
+    if (room.match) send(player, 59, []);
   }
 
   function joinTable(player, room) {
@@ -109,9 +105,11 @@ export function createTurnGameService(context, rules) {
     ratedQueue.delete(player);
     for (const watcher of room.watchers) stopWatching(watcher);
     room.match = null;
+    room.nextStarter = undefined;
     const joined = room.members.slice();
     room.members.push(player);
     memberRooms.set(player, room);
+    roster.hide(player);
     send(player, 10, roomDetails(room, new PacketBuilder().u8(4).u16(room.id)));
     if (room.invites.delete(player.playerId)) {
       send(joined[0], 10, packets.build_host_invitation_removed(player.playerId, 0));
@@ -134,12 +132,14 @@ export function createTurnGameService(context, rules) {
     memberRooms.delete(player);
     send(player, 10, reply);
     send(player, 59, []);
+    roster.available(player);
     if (room.rated || hostLeft || !room.members.length) {
       rooms.delete(room.id);
       for (const member of room.members) {
         memberRooms.delete(member);
         send(member, 10, packets.build_leave_room_reply());
         send(member, 59, []);
+        roster.available(member);
       }
       for (const watcher of room.watchers) stopWatching(watcher);
       for (const peer of players.values()) send(peer, 10, packets.build_remove_room(room.id));
@@ -151,14 +151,13 @@ export function createTurnGameService(context, rules) {
 
   function disconnect(player) {
     if (players.get(player.playerId) !== player) return;
-    players.delete(player.playerId);
+    roster.disconnect(player);
     chat.leave(player);
     ratedSetup.delete(player);
     ratedQueue.delete(player);
     stopWatching(player);
     leaveTable(player);
     for (const room of rooms.values()) room.invites.delete(player.playerId);
-    for (const peer of players.values()) send(peer, 10, packets.build_lobby_player_left(player.playerId));
   }
 
   function broadcastMatch(room, opcode, payload) {
@@ -186,8 +185,7 @@ export function createTurnGameService(context, rules) {
       }
       for (const player of match.seats) {
         sendRating(player);
-        const row = playerRow(player);
-        for (const peer of players.values()) send(peer, 10, row);
+        roster.available(player);
       }
       for (const player of room.members) {
         for (const peer of room.members) send(player, 10, playerRow(peer, true));
@@ -218,7 +216,8 @@ export function createTurnGameService(context, rules) {
 
   function startMatch(room) {
     if (room.members.length !== 2 || room.match?.winner === PLAYING) return;
-    const starter = room.match ? 1 - room.match.starter : 0;
+    const starter = room.nextStarter ?? 0;
+    room.nextStarter = undefined;
     const now = performance.now();
     const ticks = rules.clockTicks[room.options[0]];
     const match = room.match = {board: rules.createBoard(room.options), seats: room.members.slice(), starter,
@@ -377,7 +376,7 @@ export function createTurnGameService(context, rules) {
     if (opcode === 11) { handleLobbyAction(player, Buffer.from(payload)); return true; }
     const room = memberRooms.get(player);
     if (!room) return true;
-    if (opcode === 57 && !room.rated && room.members[0] === player) startMatch(room);
+    if (opcode === 57 && !room.rated && !room.match && room.members[0] === player) startMatch(room);
     const match = room.match;
     if (!match) return true;
     const seat = match.seats.indexOf(player);
@@ -393,9 +392,12 @@ export function createTurnGameService(context, rules) {
       match.rematchOffers ^= 1 << seat;
       broadcastMatch(room, 65, Buffer.of(match.rematchOffers));
       if (match.rematchOffers === 3) {
-        // The client offers an unrated rematch after a ranked game.
+        room.nextStarter = 1 - match.starter;
+        room.match = null;
         room.rated = false;
-        startMatch(room);
+        broadcastMatch(room, 59, []);
+        context.onRematch?.();
+        updateTable(room);
       }
     }
     return true;

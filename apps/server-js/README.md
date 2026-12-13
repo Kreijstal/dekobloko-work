@@ -6,8 +6,15 @@ runs a native TCP endpoint for one game from the FunOrb browser catalog.
 account protocol handlers. These catalog endpoints route each game's cache and
 store profiles and credentials per game. Escape Vector includes campaign
 progress, achievements, saved data and shared highscore tables. Deko Bloko uses
-its authoritative lobby and match engine on both transports. Chess supports
-tables, invitations, server-controlled moves and clocks, spectator replay,
+its authoritative lobby and match engine on both transports.
+
+In multiplayer games, creating or joining a room removes a player from the
+available list until they leave the room. They stay connected for chat and
+friends. When all players accept a rematch, the client returns to the same
+room with the same players and settings. The host can edit the options and
+press **Start Game**. The next match is unrated, even after a rated game.
+
+Chess supports tables, invitations, server-controlled moves and clocks, spectator replay,
 draws and resignation. TetraLink uses the same table service with four-in-a-row
 rules, per-turn clocks and rematches. Virogrid adds three grid sizes, clone and
 jump moves, captures, automatic scoring and spectator snapshots. Rated matches
@@ -30,7 +37,7 @@ brick clears, progression and power-ups. The server checks board checksums,
 broadcasts progress and schedules collected powers 60 simulation ticks ahead
 of each recipient's acknowledged inputs. Matches account for cleared levels,
 overtaken boards and forfeits. Spectators replay controls and scheduled events.
-When all players stay after a match, they can vote to start an unrated rematch.
+Players who stay after the match can vote to return to the room for a rematch.
 
 Armies of Gielinor persists campaign mission results, equipped spells, coats of
 arms and the active campaign quicksave. The same profile loads over native TCP
@@ -219,10 +226,10 @@ SHA-256 before loading it. The JavaScript compiler builds the small gamepack
 binding at runtime. Only the optional native replay test needs a JDK.
 
 Each battle runs in an isolated Node worker. The default limit is two workers
-per process, configurable with `ARCANISTS_MAX_BATTLES`. A worker stays warm
-for up to 30 seconds after the result for a rematch. A cold start can take tens
-of seconds and use over 1 GiB. If the gamepack or runtime is absent, players
-can still enter the lobby and create unrated rooms.
+per process, configurable with `ARCANISTS_MAX_BATTLES`. The server releases
+the worker when the battle ends. Starting a new battle, including a rematch,
+can take tens of seconds and use over 1 GiB. If the gamepack or runtime is
+absent, players can still enter the lobby and create unrated rooms.
 
 ## Recovering a match
 

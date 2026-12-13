@@ -252,9 +252,7 @@ export function createKickaboutMatch({members, options, send, abortMatch, finish
       if (opcode !== 75 || value !== 3 || departed.size) return;
       state.status[seat].k ^= 1;
       if (!state.status.every(person => person.k)) return update(0);
-      match.rated = false;
       startUnratedRematch();
-      start();
       return;
     }
     if (phase === 4) {

@@ -333,6 +333,7 @@ class HostedGame {
     this.next_pieces = [];
     this.pending_rewards = new Map();
     this.garbage_eligible_after = new Map();
+    this.on_rematch = o.on_rematch;
     this.on_finished = o.on_finished === undefined ? null : o.on_finished;
     // Attributes Python creates lazily via getattr defaults.
     this.pending_garbage = new Map();
@@ -1568,7 +1569,7 @@ class HostedGame {
     }
   }
 
-  /** Toggle one post-game rematch vote and restart on unanimity. */
+  /** A unanimous vote returns the players to the same waiting room. */
   handle_rematch_action(session) {
     const pending = this.awaiting_dismissal;
     let mask;
@@ -1609,16 +1610,15 @@ class HostedGame {
       "/0x" + required_mask.toString(16).padStart(2, "0")
     );
     if (unanimous) {
-      // Leave the unanimous S2C 73 state on-screen for one client-second; S2C
-      // 58 then constructs a fresh game scene with the standard fade-in.
+      // Let the client show the unanimous vote before closing the results.
       const timer = setTimeout(() => {
-        this._start_rematch_after_transition(mask);
+        this._return_to_room_after_transition(mask);
       }, (REMATCH_START_DELAY_TICKS / LOGIC_TICKS_PER_SECOND) * 1000);
       timer.unref?.();
     }
   }
 
-  _start_rematch_after_transition(expected_mask) {
+  _return_to_room_after_transition(expected_mask) {
     if (
       this.state !== "rematching" ||
       this._rematch_cancelled ||
@@ -1626,7 +1626,16 @@ class HostedGame {
     ) {
       return;
     }
-    this.start();
+    this.state = "waiting";
+    this.awaiting_dismissal = null;
+    this.inactive_slots.clear();
+    this.rematch_mask = this.rematch_required_mask = 0;
+    this.created_at = Date.now() / 1000;
+    for (const player of this.players) {
+      _safe_call(() => player.send_game_over());
+    }
+    for (const spectator of [...this.spectators]) this.remove_player(spectator);
+    this.on_rematch?.(this);
   }
 
   /**
@@ -2161,13 +2170,9 @@ class Lobby {
     session.current_game = null;
     session.player_slot = null;
     this.sessions.add(session);
-    const mode = this.rosterMode();
-    const peers = [...this.sessions];
-    for (const peer of peers) {
+    if (!this.recovery.has(session)) this._publish_availability(session, true, false);
+    for (const peer of this.sessions) {
       if (peer === session) continue;
-      if (peer._lobby_bootstrapped && (mode === "rows" || mode === "1")) {
-        _safe_call(() => peer.send_lobby_roster([Lobby.rosterRow(session)]));
-      }
       if (this.announceLobby) {
         _safe_send_message(
           peer, session.display_name + " has joined the lobby."
@@ -2195,7 +2200,10 @@ class Lobby {
       session.send_lobby_roster(this.roster_rows());
     }
     this.send_room_list(session);
-    this.recovery.resume(session);
+    if (this.recovery.has(session)) {
+      this.recovery.resume(session);
+      if (session.player_slot == null) this._publish_availability(session, true);
+    }
     if (this.announceLobby) {
       session.send_server_message("Lobby ready. Type ::help for server commands.");
       this.send_games(session);
@@ -2206,10 +2214,23 @@ class Lobby {
     return process.env.DEKOBLOKO_ROSTER ?? "rows";
   }
 
+  // A spectator is still available. Keep seated players connected for
+  // friends, chat and room updates while hiding them from the invite list.
+  _publish_availability(session, available, includeSelf = true) {
+    if (!this.sessions.has(session) || !["1", "rows"].includes(this.rosterMode())) return;
+    const row = available ? Lobby.rosterRow(session) : build_lobby_player_left(Lobby.session_uid(session));
+    for (const peer of this.sessions) {
+      if (!peer._lobby_bootstrapped || (!includeSelf && peer === session)) continue;
+      if (available) _safe_call(() => peer.send_lobby_roster([row]));
+      else Lobby._send_lobby_event(peer, row);
+    }
+  }
+
   /** Rows for the lobby player list: (uid, name, rating, rated_games). */
   roster_rows() {
     const rows = new Map();
     for (const session of this.sessions) {
+      if (session.player_slot != null || this.recovery.has(session)) continue;
       const row = Lobby.rosterRow(session);
       rows.set(BigInt(row[0]), row);
     }
@@ -2292,12 +2313,12 @@ class Lobby {
 
   leave(session, unexpected = false) {
     this.presence.leave(session);
+    const available = session.player_slot == null && !this.recovery.has(session);
+    const existed = this.sessions.delete(session);
     if (!unexpected || !this._hold_seat(session)) this.leave_game(session, false);
-    const existed = this.sessions.has(session);
-    this.sessions.delete(session);
     if (existed) {
       const uid = Lobby.session_uid(session);
-      const gone = !this._session_for_uid(uid);
+      const gone = available && !this._session_for_uid(uid);
       const mode = this.rosterMode();
       const peers = [...this.sessions];
       for (const peer of peers) {
@@ -2478,6 +2499,12 @@ class Lobby {
     const options = Lobby.parse_game_specific_options(body, game.options);
     if (options === null || options.max_players < game.players.length) return false;
     game.options = options;
+    this._publish_waiting_room(game);
+    return true;
+  }
+
+  _publish_waiting_room(game) {
+    const {host, options} = game;
     const details = _build_room_state(Lobby.session_uid(host), host.display_name, {
       player_count: null,
       max_players: options.max_players,
@@ -2489,7 +2516,6 @@ class Lobby {
     const update = Buffer.concat([Buffer.of(20), details]);
     for (const player of game.players) Lobby._send_lobby_event(player, update);
     this._broadcast_room_update(game);
-    return true;
   }
 
   create_game(host, options) {
@@ -2511,8 +2537,10 @@ class Lobby {
         ? new GameOptions()
         : options,
       on_finished: (finished) => this._on_game_finished(finished),
+      on_rematch: (waiting) => this._publish_waiting_room(waiting),
     });
     this.games.set(game_id, game);
+    this._publish_availability(host, false);
     this._send_room_membership(host, game);
     Lobby._send_lobby_event(host, Lobby.roomPlayer(host));
     this._broadcast_room_update(game);
@@ -2544,7 +2572,7 @@ class Lobby {
     }
     if (game.players.length >= game.options.max_players) return false;
     const invitee = this._session_for_uid(invited_uid);
-    if (invitee === null || invitee === undefined || invitee === host) {
+    if (!invitee || invitee === host || invitee.player_slot != null || this.recovery.has(invitee)) {
       return false;
     }
     const uid = Lobby.session_uid(invitee);
@@ -2569,6 +2597,7 @@ class Lobby {
     }
     if (!game.remove_player(target)) return false;
     Lobby._send_lobby_event(target, build_kicked_room_reply());
+    this._publish_availability(target, true);
     const left = build_player_left_room(target_uid, { reason: 12 });
     for (const player of game.players) {
       Lobby._send_lobby_event(player, left);
@@ -2624,6 +2653,7 @@ class Lobby {
       return null;
     }
     void slot;
+    this._publish_availability(session, false);
     session._send_local_player_id?.(session.playerId);
     this._send_room_membership(session, game);
     for (const player of existing) {
@@ -2701,10 +2731,12 @@ class Lobby {
     const game = session.current_game;
     if (game === null || game === undefined) return;
     const was_host = game.host === session;
+    if (game.state === "rematching" && !game.is_spectator(session)) game.state = "finished";
     const was_playing = game.state === "playing";
     const was_spectator = game.is_spectator(session);
     const departed_uid = Lobby.session_uid(session);
     const removed_player = game.remove_player(session);
+    if (removed_player) this._publish_availability(session, true);
 
     if (removed_player && !was_playing) {
       const left = build_player_left_room(departed_uid, { reason: 13 });
@@ -2745,6 +2777,7 @@ class Lobby {
       for (const recipient of attached) {
         recipient.current_game = null;
         recipient.player_slot = null;
+        if (game.players.includes(recipient)) this._publish_availability(recipient, true);
         if (needs_teardown) {
           _safe_call(() => recipient.send_game_over());
         }
@@ -2765,6 +2798,7 @@ class Lobby {
   start_game(session) {
     let game = session.current_game;
     if (game === null || game === undefined) game = this.create_game(session);
+    if (game.state !== "waiting") return;
     if (game.host !== session) {
       session.send_server_message("Only the game host can start the match.");
       return;
@@ -2880,6 +2914,7 @@ class Lobby {
     for (const session of attached) {
       session.current_game = null;
       session.player_slot = null;
+      if (game.players.includes(session)) this._publish_availability(session, true);
     }
     const remove = build_remove_room(game.game_id, { reason: 0 });
     for (const session of this.sessions_snapshot()) {

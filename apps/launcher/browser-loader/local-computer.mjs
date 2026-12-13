@@ -56,23 +56,24 @@ function simulationOpening(slug, name, computer, rated, map, options, count, wat
   return bytes;
 }
 
-// The client handles both results actions. Wait for its actual rematch
-// request before starting another game, and acknowledge a room exit.
-export function openLocalSimulation(slug, name, computer, send, rated, map = -1, options, count = 1, watch = false, rotation) {
+// An accepted rematch closes the native results screen. The next opening
+// only goes out when the host presses Start Game in the existing room.
+export function openLocalSimulation(slug, name, computer, send, rated, map = -1, options, count = 1, watch = false, rotation, returnToRoom) {
   const opening = localSimulations.get(slug);
   if (!opening) return null;
   const offer = slug === 'kickabout' ? 75 : slug === 'tombracer' ? 67 : 61;
+  const teardown = opening === 64 ? 66 : 59;
   let finished = false, closed = false;
   function start() {
     send(opening, simulationOpening(slug, name, computer, rated, map, options, count, watch, rotation));
   }
   return {
-    serverLengths: {[opening]: -2, 59: 0, 62: 5},
+    serverLengths: {[opening]: -2, [teardown]: 0, 62: 5},
     clientLengths: slug === 'pixelate' ? {57: 0, 58: 3, 59: 0, 60: 0, 61: 0, 64: 0}
       : slug === 'kickabout' ? {75: 1} : slug === 'tombracer' ? {67: 0} : {61: 0},
     start,
     close() {
-      if (!closed && slug === 'arcanistsmulti') send(59, []);
+      if (!closed) send(teardown, []);
       closed = true;
     },
     handle(opcode, body) {
@@ -83,8 +84,7 @@ export function openLocalSimulation(slug, name, computer, send, rated, map = -1,
         send(62, [1, 0, 0, 0, 1]);
       } else if (opcode === offer && (slug !== 'kickabout' || body[0] === 3)) {
         if (!finished) return true;
-        finished = rated = false;
-        start();
+        returnToRoom();
       } else return false;
       return true;
     },

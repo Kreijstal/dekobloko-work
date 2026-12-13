@@ -98,39 +98,46 @@ export function computerSeats(slug) {
     kickabout: 2})[slug] ?? localRooms[slug]?.[1].at(-1) ?? 2;
 }
 
-export function createComputerTable(game, player, computers, profile, send, match, openSimulation, rotation, watching = false) {
+export function createComputerTable(game, player, computers, profile, send, match, openSimulation, rotation, watching, onRematch) {
   const slug = game.internalName;
   const [create, defaults, chooseMove] = tables[slug] ?? [];
-  const {storage, rated} = match;
+  const {storage} = match;
   const human = {playerId: player.playerId, accountName: player.accountName, lobbyOptions: player.lobbyOptions};
   const known = new Set();
-  const simulate = (options, bots, spectators) => slug === 'dekobloko'
-    ? createDekoComputer(player, bots, send, match, options, watching, spectators)
-    : openSimulation(options, bots, watching);
+  const simulate = (options, bots, spectators, returnToRoom) => slug === 'dekobloko'
+    ? createDekoComputer(player, bots, send, match, options, watching, spectators, returnToRoom)
+    : openSimulation(options, bots, watching, returnToRoom);
 
   // The original clients restrict some game types to small tables.
   function resizeComputerRoom({options}, count) {
     if (slug === 'armiesofgielinor') options[1] = Math.max(options[1], Math.ceil(count / 2) - 1);
     if (slug === 'pool' && count > 2 && (options[1] === 1 || count % 2)) options[1] = 2;
   }
-  let active = false, left = false, simulation, timer;
-  const context = {game, storage, chooseMove, rotation, resizeComputerRoom, computerHost: human, send(to, opcode, bytes) {
-    // The browser account service owns the roster and contact list.
-    if (!active || to !== human || opcode === 13) return;
-    if (opcode === 10 && bytes[0] === 0) left = true;
-    if (create && !timer && !left && opcode >= 50) {
-      timer = setInterval(() => {
-        for (const bot of known) {
-          // Give each board move its own interval so spectators can see both
-          // sides play. Simultaneous games still advance every seat together.
-          const moved = service.computerStep(bot);
-          if (chooseMove && moved) break;
-        }
-      }, slug === 'brickabrac' ? 100 : 650);
-      timer.unref?.();
-    }
-    send(player, opcode, bytes);
-  }};
+  let active = false, left = false, simulation, simulationLengths, timer;
+  const context = {game, storage, chooseMove, rotation, resizeComputerRoom, computerHost: human,
+    onRematch() {
+      clearInterval(timer);
+      timer = null;
+      onRematch();
+    },
+    send(to, opcode, bytes) {
+      // The browser account service owns the roster and contact list.
+      if (!active || to !== human || opcode === 13) return;
+      if (opcode === 10 && bytes[0] === 0) left = true;
+      if (create && !timer && !left && opcode >= 50) {
+        timer = setInterval(() => {
+          for (const bot of known) {
+            // Give each board move its own interval so spectators can see both
+            // sides play. Simultaneous games still advance every seat together.
+            const moved = service.computerStep(bot);
+            if (chooseMove && moved) break;
+          }
+        }, slug === 'brickabrac' ? 100 : 650);
+        timer.unref?.();
+      }
+      send(player, opcode, bytes);
+    },
+  };
 
   function simulationLobby() {
     const [startOpcode, capacities, optionCounts] = localRooms[slug];
@@ -148,12 +155,18 @@ export function createComputerTable(game, player, computers, profile, send, matc
       },
       setupMessage: slug === 'steelsentinels' ? 'Co-op requires exactly two players.'
         : 'Choose a normal two-player friendly to play against the computer.',
-      startMatch({members, options, spectators}) {
+      startMatch({members, options, spectators, startUnratedRematch}) {
         if (slug === 'steelsentinels' && options[2] === 5 && members.length !== 2) return null;
         if (slug === 'kickabout' && (options[1] || options[2] || options[3])) return null;
-        simulation = simulate(options, members.filter(p => p !== human), spectators);
-        simulation.clientLengths = {...service.clientLengths, ...simulation.clientLengths};
-        return {start: simulation.start, close: simulation.close, leave: () => true,
+        simulation = simulate(options, members.filter(p => p !== human), spectators, startUnratedRematch);
+        // Keep framing late commands after teardown, but stop routing them
+        // to the old simulation so the next Start Game reaches the room.
+        simulationLengths = {...service.clientLengths, ...simulation.clientLengths};
+        return {start: simulation.start, leave: () => true,
+          close() {
+            simulation.close();
+            simulation = null;
+          },
           watch: () => watching, unwatch: () => simulation.close()};
       },
     });
@@ -178,7 +191,7 @@ export function createComputerTable(game, player, computers, profile, send, matc
   }
   function defaultOptions(arena) {
     const options = defaults?.slice() ?? localRooms[slug][2].map(() => 0);
-    if (slug === 'arcanistsmulti') options.splice(0, 3, rated ? 0 : 2, arena ?? 9, 0);
+    if (slug === 'arcanistsmulti') options.splice(0, 3, match.rated ? 0 : 2, arena ?? 9, 0);
     if (slug === 'armiesofgielinor') options[3] = rotation.pick('theme', 4);
     if (slug === 'steelsentinels') options.splice(0, 3, 1, 2, rotation.pick('theme', 5));
     if (slug === 'voidhunters') options[0] = rotation.pick('theme', 3);
@@ -189,13 +202,13 @@ export function createComputerTable(game, player, computers, profile, send, matc
 
   let ratedArena;
   function matchComputer() {
-    if (rated && computers.length && !service.computerOptions(human)) {
+    if (match.rated && computers.length && !service.computerOptions(human)) {
       service.matchComputer(human, computers[0], defaultOptions(ratedArena));
     }
   }
 
   return {
-    get clientLengths() { return simulation?.clientLengths ?? service.clientLengths; },
+    get clientLengths() { return simulationLengths ?? service.clientLengths; },
     get serverLengths() { return simulation?.serverLengths ?? service.serverLengths; },
     get left() { return left; },
     get options() { return service.computerOptions(human); },
@@ -209,7 +222,7 @@ export function createComputerTable(game, player, computers, profile, send, matc
       if (present) {
         register(bot);
         matchComputer();
-      } else if (!rated) service.setComputerPlayer(human, bot, false);
+      } else if (!match.rated) service.setComputerPlayer(human, bot, false);
     },
     prepareRated(arena) {
       enterLobby();

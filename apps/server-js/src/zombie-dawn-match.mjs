@@ -1192,9 +1192,7 @@ export function createZombieDawnMatch({members, map: level, send, rated, getRati
         votes ^= 1 << seat;
         broadcast(65, Buffer.of(votes));
         if (votes === (1 << members.length) - 1) {
-          rated = false;
           startUnratedRematch();
-          start();
         }
       }
       if (opcode === 59 && !result && payload.length === 7) powers.request(seat, Buffer.from(payload));

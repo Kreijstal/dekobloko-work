@@ -369,8 +369,9 @@ function removeLocalAiPlayer() {
   if (aiLobby?.playing || !computers.length) return false;
   const bot = computers.pop();
   if (aiLobby) {
+    const seated = aiLobby.seated?.has(bot.playerId);
     if (!aiLobby.playing) aiLobby.computerTable?.setComputer?.(bot, false);
-    frameAccountPacket(aiLobby, 10, [6, 0, 0, 0, 0, 0, 0, 0, Number(bot.playerId), 0]);
+    if (!seated) frameAccountPacket(aiLobby, 10, [6, 0, 0, 0, 0, 0, 0, 0, Number(bot.playerId), 0]);
   }
   notifyRoster();
   return true;
@@ -384,29 +385,58 @@ function setLocalAiPlayer(enabled) {
 
 function beginTable(state, rated, watching = false) {
   state.watching = watching;
+  state.seated = new Set();
   let connection = state;
   if (localRecovery) state.bindConnection = next => { connection = next; };
-  state.localMatch = ratings.begin(state, rated, () => sendLocalRating(connection));
+  state.localMatch = ratings.begin(state, rated, () => {
+    frameAccountPacket(connection, 10, ratings.personal(connection));
+    for (const peer of [connection, ...computers]) {
+      if (connection.seated.has(peer.playerId)) frameAccountPacket(connection, 10, ratings.roster(peer, true));
+    }
+  });
   // Only game traffic from this table can start play. Account replies such
   // as Steel Sentinels mission progress also use opcodes above 50.
   function sendMatchPacket(to, opcode, payload) {
     if (!connection.localMatch) return;
+    if (opcode === 10 && (payload[0] === 6 || payload[0] === 5)) {
+      const id = readU64(payload, 1);
+      if (payload[0] === 6) connection.seated.add(id);
+      else {
+        connection.seated.delete(id);
+        const peer = id === connection.playerId ? connection : computers.find(bot => bot.playerId === id);
+        if (!peer) return; // Removed from the local roster altogether.
+        payload = ratings.roster(peer);
+      }
+    }
     if (!connection.playing && opcode >= 50) {
       connection.playing = true;
       notifyRoster();
     }
     frameAccountPacket(to === state ? connection : to, opcode, payload);
   }
-  const openSimulation = (options, bots, watch) => openLocalSimulation(game.internalName,
+  function onRematch() {
+    const match = connection.localMatch;
+    if (!match) return;
+    if (match.rated && game.internalName === 'dekobloko') {
+      frameAccountPacket(connection, 10, [23, ...connection.localLobbyPlayer.id]);
+    }
+    match.close();
+    match.rated = false;
+    connection.playing = false;
+    notifyRoster();
+  }
+  const openSimulation = (options, bots, watch, returnToRoom) => openLocalSimulation(game.internalName,
     state.localLobbyPlayer.name, encodeCp1252(bots[0].accountName),
-    (op, bytes) => sendMatchPacket(state, op, bytes), rated, localAiMap, options, bots.length, watch, rotation);
+    (op, bytes) => sendMatchPacket(state, op, bytes), connection.localMatch.rated,
+    localAiMap, options, bots.length, watch, rotation, returnToRoom);
   state.computerTable = createComputerTable(game, state, computers, accountService,
-    sendMatchPacket, state.localMatch, openSimulation, rotation, watching);
+    sendMatchPacket, state.localMatch, openSimulation, rotation, watching, onRematch);
   if (!rated && game.internalName === 'dekobloko') frameAccountPacket(state, 10, [23, ...state.localLobbyPlayer.id]);
   return localAiMaps ? arcanistsRoomMaps.indexOf(localAiMap) : undefined;
 }
 
 function resumeComputerMatch(previous, state) {
+  state.seated = previous.seated;
   state.localMatch = previous.localMatch;
   state.computerTable = previous.computerTable;
   state.watching = previous.watching;
@@ -437,11 +467,12 @@ function spectateLocalAi() {
 
 function sendLocalRating(state) {
   frameAccountPacket(state, 10, ratings.personal(state));
-  frameAccountPacket(state, 10, ratings.roster(state));
-  for (const bot of computers) frameAccountPacket(state, 10, ratings.roster(bot));
+  for (const peer of [state, ...computers]) {
+    if (!state.seated?.has(peer.playerId)) frameAccountPacket(state, 10, ratings.roster(peer));
+  }
 }
 
-function stopComputerMatch(state) {
+function stopComputerMatch(state, restore = true) {
   if (state.watching) frameAccountPacket(state, 10, [9, 0, 1, 0]);
   if (game.internalName === 'dekobloko' && state.localMatch && !state.localMatch.rated) {
     // Restore the no-player sentinel before the old client exits the lobby.
@@ -451,6 +482,14 @@ function stopComputerMatch(state) {
   state.localMatch = null;
   state.computerTable?.close();
   state.computerTable = null;
+  // Spectating and replacing a table can dispose of the entire local
+  // service, so there may be no individual room departure packets.
+  if (restore && state === aiLobby && state.seated?.size) {
+    for (const peer of [state, ...computers]) {
+      if (state.seated.has(peer.playerId)) frameAccountPacket(state, 10, ratings.roster(peer));
+    }
+  }
+  state.seated = null;
   state.bindConnection = null;
   state.playing = state.watching = false;
   notifyRoster();
@@ -458,7 +497,7 @@ function stopComputerMatch(state) {
 
 function handleLocalLobby(state, opcode, payload) {
   if (opcode === 9) {
-    stopComputerMatch(state);
+    stopComputerMatch(state, false);
     if (game.internalName === 'steelsentinels') state.lobbyOptions ??= 7;
     // Mirror the online lobby's entry sequence, with the computer opt-in.
     const id = new Uint8Array(8);
@@ -472,11 +511,15 @@ function handleLocalLobby(state, opcode, payload) {
     if (game.internalName !== 'dekobloko') frameAccountPacket(state, 10, [23, ...id]);
     aiLobby = state;
     notifyRoster();
-    sendLocalRating(state);
+    const resuming = localRecovery?.has(state);
+    if (!resuming) sendLocalRating(state);
     state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts);
     const world = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
     lobbySocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), world, () => '');
-    localRecovery?.resume(state);
+    if (resuming) {
+      localRecovery.resume(state);
+      sendLocalRating(state);
+    }
   } else if (opcode === 13 && state.localLobbyPlayer && state.contacts) {
     if (lobbySocial.update(state.contacts, state.accountName, payload,
         body => frameAccountPacket(state, 13, body), () => '')) {
@@ -548,7 +591,7 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
     if (state.playing && game.internalName === 'pixelate' && opcode === 60) state.localMatch.result(1);
     // A new room can be requested directly from the results screen.
     if (opcode === 9 || opcode === 10 || (opcode === 11 && (payload[0] === 0 || payload[0] === 4))) {
-      stopComputerMatch(state);
+      stopComputerMatch(state, opcode === 11);
     } else if (state.computerTable?.handle(opcode, payload)) {
       if (state.computerTable.left) stopComputerMatch(state);
       return;

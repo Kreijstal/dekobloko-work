@@ -17,7 +17,7 @@
 
 const { FAST_DROP, LEFT, RIGHT, ROTATE_CLOCKWISE } = require("./engine.js");
 const { CookedShape, HostedGame, Lobby, Piece } = require("./lobby.js");
-const { build_lobby_player_left, pack_5bit } = require("./packets.js");
+const { pack_5bit } = require("./packets.js");
 const { PyRandom } = require("./py-random.js");
 
 const DEFAULT_BOT_NAMES = Object.freeze(["Player1", "Player2", "Player3"]);
@@ -195,7 +195,6 @@ class BotManager {
     this._fast_drop_phase = new Map();
     this.rng = new PyRandom(opts.seed === undefined ? null : opts.seed);
     this.bots = names.map((name) => new BotLobbySession(name));
-    this._available_bots = new Set(this.bots);
     // threading.Thread + threading.Event collapse into one timer handle.
     this._timer = null;
   }
@@ -242,10 +241,6 @@ class BotManager {
     for (const bot of this.bots) {
       const game = bot.current_game;
       if (game === null || game === undefined) {
-        if (!this._available_bots.has(bot)) {
-          this._available_bots.add(bot);
-          this._broadcast_bot_lobby_presence(bot, { entered: true });
-        }
         this._maybe_accept_invite(bot, games);
       } else if (game.state === "playing") {
         this._play_turn(bot, game);
@@ -304,37 +299,12 @@ class BotManager {
       ) {
         this.lobby.join_game(bot, game.game_id);
         if (bot.current_game === game) {
-          this._available_bots.delete(bot);
-          this._broadcast_bot_lobby_presence(bot, { entered: false });
           console.log(
             "[bots] " + bot.display_name + " accepted invite to game " +
               game.game_id,
           );
           return;
         }
-      }
-    }
-  }
-
-  _broadcast_bot_lobby_presence(bot, { entered }) {
-    const uid = Lobby.uid_for(bot.display_name);
-    const recipients = [...this.lobby.sessions].filter(
-      (session) => session._lobby_bootstrapped,
-    );
-    const row =
-      this.lobby.roster_rows().find((entry) => entry[0] === uid) || null;
-
-    if (entered) {
-      if (row === null) {
-        return;
-      }
-      for (const recipient of recipients) {
-        recipient.send_lobby_roster([row]);
-      }
-    } else {
-      const payload = build_lobby_player_left(uid);
-      for (const recipient of recipients) {
-        recipient.send_lobby_event(payload);
       }
     }
   }

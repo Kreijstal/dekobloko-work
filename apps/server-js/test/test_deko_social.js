@@ -22,7 +22,9 @@ function setup(t) {
 function enter(lobby, display_name, playerId) {
   const player = {
     display_name, playerId, social: [], events: [], chats: [], messages: [],
-    send_lobby_bootstrap() {}, send_lobby_roster() {},
+    rows: [], send_game_over() {},
+    send_lobby_bootstrap() { this._lobby_bootstrapped = true; },
+    send_lobby_roster(rows) { this.rows.push(...rows); },
     send_social(body) { this.social.push(body); },
     send_lobby_event(body) { this.events.push(body); },
     send_chat_payload(opcode, body) { this.chats.push([opcode, body]); },
@@ -39,6 +41,22 @@ const dm = (name, body) => Buffer.concat([contact(2, name), body]);
 const text = Buffer.of(4, 0xe7, 0xbc);
 const quick = Buffer.of(0x80, 1);
 const options = (capacity, flags) => Buffer.of(capacity, flags, 0, 0, 2, 1, 1);
+
+test('waiting rooms only advertise available players, including after a kick and a host disconnect', t => {
+  const {lobby, alice, bob, eve} = setup(t);
+  const game = lobby.create_game(alice, Lobby.parse_game_specific_options(options(2, 132)));
+  lobby.join_game(bob, game.game_id);
+  const removed = () => eve.events.filter(p => p[0] === 6).map(p => p.readBigUInt64BE(1));
+  assert.deepEqual(removed(), [1n, 2n]);
+  assert.deepEqual(enter(lobby, 'Dan', 4n).rows.map(r => r[0]), [3n, 4n]);
+  eve.rows.length = 0;
+  lobby.kick_player(alice, bob.playerId);
+  assert.deepEqual(eve.rows.map(r => r[0]), [2n]);
+  lobby.join_game(bob, game.game_id);
+  lobby.leave(alice);
+  assert.deepEqual(removed(), [1n, 2n, 2n]);
+  assert.deepEqual(eve.rows.map(r => r[0]), [2n, 2n]);
+});
 
 test('social lists load, change presence, and persist independently by account ID', t => {
   const {lobby, alice, bob, restart} = setup(t);
