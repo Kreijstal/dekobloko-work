@@ -9,6 +9,30 @@ public final class ArcanistsComputerProbe {
         for (int theme = 0; theme < 9; theme++) {
             run(theme, theme % 5 + 2, theme % 2 == 0);
         }
+        cycleUnits();
+    }
+
+    // Reproduce pressing C in a four-player Graveyard battle. The other
+    // three wizards must be skipped even when no summon can be selected.
+    private static void cycleUnits() throws Exception {
+        String[] names = {"Player", "Computer AI", "Computer 2", "Computer 3"};
+        int[][] outfits = new int[4][18], spells = new int[4][16];
+        ArcanistsMulti.localPlayers = names;
+        ArcanistsMulti.spectating = false;
+        ArcanistsMulti.prepareComputerPlayers(outfits, spells);
+        BattleScreen screen = new BattleScreen(true, 0, 5, false, names, 0, outfits, spells,
+            new int[4], -705828412, 0, false, 0, new boolean[4]);
+        Battle game = screen.field_V;
+        BattleUnit wizard = game.getUnitByOwner(0, true);
+        java.lang.reflect.Method cycle = BattleScreen.class.getDeclaredMethod("getSelectedUnit", int.class);
+        cycle.setAccessible(true);
+        for (int press = 0; press < 10; press++) {
+            if (cycle.invoke(screen, 10781) != wizard) throw new AssertionError("Lost the selected wizard");
+        }
+        BattleUnit ally = new BattleUnit(2, wizard.x, wizard.y, 4, game, 0);
+        game.addUnit((byte) -116, ally);
+        if (cycle.invoke(screen, 10781) != ally || cycle.invoke(screen, 10781) != wizard)
+            throw new AssertionError("C did not cycle between the wizard and its summon");
     }
 
     private static void run(int theme, int seats, boolean spectating) {

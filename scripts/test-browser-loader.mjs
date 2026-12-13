@@ -385,6 +385,21 @@ test('Local applet simulations leave the online packet handlers intact', () => {
   }
 });
 
+test('Arcanists advances the selection cursor before skipping an opponent', () => {
+  const game = {internalName: 'arcanistsmulti'};
+  for (const online of [undefined, {connect() {}, loginModulus: '12345'}]) {
+    const launcher = createGameLauncher({game, online});
+    assert.match(launcher.sourcePatchAbi, /cycle-v1/);
+    for (const [slot, op] of [[13, '!='], [12, '==']]) {
+      const source = `var10 = (BattleUnit) (stackIn_${slot}_0);\n  if (var10 ${op} var8) {`;
+      const file = 'games/arcanistsmulti/BattleScreen.java';
+      const fixed = launcher.patchSource(source, file);
+      assert.equal(fixed, source.replace('if (', 'var6 = var10;\n  if ('));
+      assert.equal(launcher.patchSource(fixed, file), fixed);
+    }
+  }
+});
+
 test('Arcanists retains the next terrain sprite and advances exactly once per checksum', () => {
   const game = {internalName: 'arcanistsmulti'};
   const launcher = createGameLauncher({game, online: {connect() {}, loginModulus: '12345'}});

@@ -120,6 +120,13 @@ function patchArcanistsBattle(source) {
 // cropped buffer. Upload the cropped rectangle and retain its four margins.
 export function patchGameCompatibility(source, sourcePath) {
   if (sourcePath === 'games/arcanistsmulti/Battle.java') return patchArcanistsBattle(source);
+  if (sourcePath === 'games/arcanistsmulti/BattleScreen.java') {
+    // le.q(I)Lml; reads the cursor from slot 6 at offset 81 and stores
+    // its successor back at 114. The split local left every rejected unit
+    // pointing back to itself when cycling through the player's summons.
+    return source.replace(/(var10 = \(BattleUnit\) \(stackIn_\d+_0\);)(\s+)(?=if \(var10 [!=]= var8\))/,
+      '$1$2var6 = var10;$2');
+  }
   if (sourcePath === 'games/kickabout/AvailabilityCheckRequest.java') {
     // Kickabout's desktop capture loop adds the distance from (320, 240)
     // every tick and warps the OS pointer back there. Browser Robot can only
