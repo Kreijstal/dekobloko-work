@@ -743,6 +743,26 @@ test('all 24 multiplayer Zombie Dawn maps are reachable from the browser bundle'
   assert.deepEqual(found.sort((a, b) => a - b), Array.from({length: 24}, (_, i) => i + 2));
 });
 
+test('direct AI spectator launches rotate their default arena or course', t => {
+  t.mock.method(Math, 'random', () => 0);
+  for (const [game, offset] of [['vertigo2', 4], ['voidhunters', 3], ['arcanistsmulti', 3], ['steelsentinels', 8]]) {
+    let server;
+    const request = client(game, new Map(), 'Alice', local => { server = local; });
+    server.addLocalAiPlayer();
+    server.addLocalAiPlayer();
+    request(9);
+    try {
+      function spectate() {
+        assert.ok(server.spectateLocalAi());
+        const opening = request(0).find(b => b[0] === 57);
+        request(11, 3, 10, 0, 0);
+        return opening[offset];
+      }
+      assert.notEqual(spectate(), spectate(), game);
+    } finally { request(10); }
+  }
+});
+
 const watchOpenings = {armiesofgielinor: 65, brickabrac: 65, chess: 58, dekobloko: 59, pool: 64,
   shatteredplans: 58, tetralink: 58, virogrid: 58, zombiedawnmulti: 58};
 for (const game of lobbies) test(game + ' adds distinct AI players and runs unrated AI-only matches', () => {

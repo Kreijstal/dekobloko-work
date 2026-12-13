@@ -178,6 +178,9 @@ export function createComputerTable(game, player, computers, profile, send, matc
     if (slug === 'arcanistsmulti') options.splice(0, 3, 2, arena ?? 9, 0);
     if (slug === 'armiesofgielinor') options[3] = rotation.pick('theme', 4);
     if (slug === 'steelsentinels') options.splice(0, 3, 1, 2, rotation.pick('theme', 5));
+    if (slug === 'voidhunters') options[0] = rotation.pick('theme', 3);
+    // The co-op lobby offers starting levels 1, 5, 10, 15, 20, 25 and 30.
+    if (slug === 'vertigo2') options[1] = rotation.pick('course', 7);
     return options;
   }
 
