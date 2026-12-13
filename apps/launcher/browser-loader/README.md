@@ -41,7 +41,10 @@ Local raid rewards and penalties apply. The computer dungeon is temporary.
 Arcanists AI matches default to Random across all nine maps. Pick a specific
 map before starting a rated or unrated game to use that theme. Every match
 gets a fresh 32-bit seed, even on the same map. The original client
-generates the terrain and both starting positions. Tutorial maps stay fixed.
+generates the terrain and starting positions. Each computer player gets a
+wizard with a fresh outfit from the character creator's palettes and parts.
+The local player keeps their selected outfit and spells. Tutorial maps and
+creatures stay fixed.
 
 The browser reuses the JavaScript server's board definitions and score
 validation for 29 games. It imports best results from older personal histories

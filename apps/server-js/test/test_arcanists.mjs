@@ -85,13 +85,12 @@ test('Arcanists matches the native engine for all ten arena options and two to s
   }
 });
 
-test('Arcanists launcher agrees with the server past the late-game threshold in duels and teams', {
-  timeout: 240000,
-  skip: !process.env.FUNORB_PUBLIC_DIR || !existsSync(gamepack) || !existsSync(sources) ||
-    spawnSync('javac', ['-version']).status !== 0,
-}, async t => {
+const canCompileClient = process.env.FUNORB_PUBLIC_DIR && existsSync(sources) &&
+  spawnSync('javac', ['-version']).status === 0;
+
+async function compileClient(t, online) {
   const {createGameLauncher} = await import('../../launcher/browser-loader/loader.mjs');
-  const launcher = createGameLauncher({game: {internalName: 'arcanistsmulti'}, online: {connect() {}, loginModulus: '12345'}});
+  const launcher = createGameLauncher({game: {internalName: 'arcanistsmulti'}, online});
   const dir = mkdtempSync(path.join(os.tmpdir(), 'arcanists-client-'));
   t.after(() => rmSync(dir, {recursive: true, force: true}));
   const files = readdirSync(sources).filter(file => file.endsWith('.java')).map(file => {
@@ -101,9 +100,26 @@ test('Arcanists launcher agrees with the server past the late-game threshold in 
     return output;
   });
   const classpath = [dir, path.join(import.meta.dirname, '../../../lib/dekobloko-stubs.jar')].join(path.delimiter);
+  const probes = ['ArcanistsClientProbe.java'];
+  if (!online) probes.push('ArcanistsComputerProbe.java');
   execFileSync('javac', ['--release', '8', '-cp', classpath, '-d', dir, ...files,
-    path.join(import.meta.dirname, 'ArcanistsClientProbe.java')], {timeout: 60000});
+    ...probes.map(file => path.join(import.meta.dirname, file))], {timeout: 60000});
   const assetDirectory = path.join(process.env.FUNORB_PUBLIC_DIR, 'game-assets/arcanistsmulti');
+  return {classpath, assetDirectory};
+}
+
+test('Arcanists computer players spawn as wizards and take turns in play and spectator mode', {
+  timeout: 120000, skip: !canCompileClient,
+}, async t => {
+  const {classpath, assetDirectory} = await compileClient(t);
+  execFileSync('java', ['-Djava.awt.headless=true', '-cp', classpath, 'ArcanistsComputerProbe', assetDirectory],
+    {timeout: 50000});
+});
+
+test('Arcanists launcher agrees with the server past the late-game threshold in duels and teams', {
+  timeout: 240000, skip: !canCompileClient || !existsSync(gamepack),
+}, async t => {
+  const {classpath, assetDirectory} = await compileClient(t, {connect() {}, loginModulus: '12345'});
   const step = await createArcanistsEngine({assetDirectory, gamepack, toolsDirectory});
   // Late-game terrain effects begin at ten turns per player on these maps.
   for (const [theme, turns] of [[0, 32], [2, 46]]) {

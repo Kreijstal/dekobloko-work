@@ -264,6 +264,26 @@ export function patchLocalSimulation(source, path, slug) {
     static String[] localPlayers;
     static boolean spectating;
 
+    // Match the character creator's Randomize button without changing the
+    // player's menu selections or drawing from the arena's seeded generator.
+    static void prepareComputerPlayers(int[][] outfits, int[][] spells) {
+        int[][][] palettes = {AlternateUsernameCredentials.field_n, GameApplet.field_z,
+                              IsaacCipher.field_d, ViewControllerHelpers.field_b};
+        int[] parts = {12, 54, 12, 12, 42, 42};
+        for (int seat = spectating ? 0 : 1; seat < localPlayers.length; seat++) {
+            int[] outfit = outfits[seat];
+            for (int i = 0; i < palettes.length; i++) {
+                int index = (int) (Math.random() * palettes[i].length);
+                int[] rgb = palettes[i][i == 3 ? index % 5 : index];
+                for (int j = 0; j < 3; j++) outfit[3 * i + j] = rgb[j];
+            }
+            for (int i = 0; i < parts.length; i++) outfit[12 + i] = (int) (Math.random() * parts[i]);
+            // The AI casts 36 and 37. Give it the corresponding wizard
+            // spellbook from Battle instead of inheriting the human's spells.
+            spells[seat] = new int[]{0, 4, 6, 45, 8, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 47};
+        }
+    }
+
     static void finishComputerMatch(int result) {
         // Use the practice exit once, allowing its screen transition to finish.
         if (DecimalCheckHelpers.field_h) return;
@@ -290,8 +310,9 @@ export function patchLocalSimulation(source, path, slug) {
                 $&`)
       .replace('new String[]{var3, ImageProducerRasterBuffer.field_n, HighscoreEntry.field_l, TextTableInitializer.field_c};',
         'computerMatch ? localPlayers : $&\n            if (computerMatch && !spectating) localPlayers[0] = var3;')
-      .replace('new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0,',
-        'new BattleScreen(false, computerMatch ? computerClock : 0, computerMatch ? computerTheme : 3, false, var4_ref_String__, computerMatch && spectating ? -2 : 0, var5_array, var6, var7, computerMatch ? computerSeed : 0, 0,')
+      .replace('SpriteState.field_z = new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0,',
+        `if (computerMatch) prepareComputerPlayers(var5_array, var6);
+              SpriteState.field_z = new BattleScreen(false, computerMatch ? computerClock : 0, computerMatch ? computerTheme : 3, false, var4_ref_String__, computerMatch && spectating ? -2 : 0, var5_array, var6, var7, computerMatch ? computerSeed : 0, 0,`)
       .replace('ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);',
         'ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, computerMatch ? -1 : 14, -1); computerMatch = false;');
     // Let the game cast its emergency teleport, but don't ask a spectator
@@ -319,12 +340,6 @@ export function patchLocalSimulation(source, path, slug) {
       .replace('this.field_V.getCurrentPlayer(false) != 0) {',
         '(this.field_V.getCurrentPlayer(false) != 0 || (this.field_V.playerNames == ArcanistsMulti.localPlayers && ArcanistsMulti.spectating))) {')
       .replace('UiContainer.selectMenuPage((byte) 83, 0);', 'UiContainer.selectMenuPage((byte) 83, param4 == ArcanistsMulti.localPlayers ? 6 : 0);');
-    // BattleScreen has already called regenerateTerrain and renderTerrainSprite.
-    // Keep the original collision-tested spawns, including the AI's unit type.
-    if (path.endsWith('/BattleUnit.java')) return source.replace(
-      'BattleUnit(int unitType, int x, int y, int unitId, Battle battle, int ownerPlayer) {', `$&
-        if (battle.playerNames == ArcanistsMulti.localPlayers && unitId == ownerPlayer &&
-            (ownerPlayer > 0 || ArcanistsMulti.spectating) && unitType == 0) unitType = 3;`);
     if (path.endsWith('/Battle.java')) return source.replace(
       'final void advanceToNextPlayer(int obfuscationGuard) {', `$&
         if (this.playerNames == ArcanistsMulti.localPlayers) {
@@ -363,7 +378,10 @@ export function patchLocalSimulation(source, path, slug) {
       .replace('GradientBarButton.field_O.setSeed(3, true);', 'if (!computer) { $&')
       .replace('GradientBarButton.field_O.generateTerrain(649860712, true);', '$& }')
       .replace('GradientBarButton.field_O.clearUnits((byte) -96);', 'if (!computer) $&')
-      .replace('GradientBarButton.field_O.addUnit((byte) -116, new BattleUnit(0, 707, 365,', 'if (!computer) { $&')
+      // BattleScreen already generated the wizard spawns and spellbooks.
+      // Only the tutorial should give seat zero three spells and add monsters.
+      .replace(/GradientBarButton\.field_O\.clearFirstPlayerSlots\(\(byte\) 19\);(?=\s+GradientBarButton\.field_O\.setSpellSlot\(0, 0, -1, 59, 0\);)/,
+        'if (!computer) { $&')
       .replace('GradientBarButton.field_O.setPlayerCount(4, (byte) -105);',
         '$& } else if (ArcanistsMulti.spectating) ClientIOException.updateAiTargets(-20602);');
   }

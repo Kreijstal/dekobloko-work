@@ -25,9 +25,13 @@ public final class ArcanistsClientProbe extends ArchiveProvider {
     }
     byte[] getGroupData(int group, boolean guard) { return read("1-" + group + ".bin"); }
 
-    public static void main(String[] args) throws Exception {
-        SceneTextInput.loadSceneSprites(new ResourceArchive(new ArcanistsClientProbe(Paths.get(args[0])), false, 0), (byte) -66);
+    static void loadScene(String directory) {
+        SceneTextInput.loadSceneSprites(new ResourceArchive(new ArcanistsClientProbe(Paths.get(directory)), false, 0), (byte) -66);
         DualLinkDeque.field_e = EmailValidator.createFrameClock((byte) -126);
+    }
+
+    public static void main(String[] args) throws Exception {
+        loadScene(args[0]);
         // Same initial values as ArcBridge.load, in spectator replay mode.
         String[] names = args[1].split(",");
         Scanner input = new Scanner(args[2]);

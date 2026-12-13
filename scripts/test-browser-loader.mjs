@@ -423,8 +423,11 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
   const online = createGameLauncher({game, online: {connect() {}, loginModulus: '12345'}});
   const opening = `class ArcanistsMulti extends GameApplet {
     if (LoginMessageTable.field_g == 57 ||
-    new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);`;
+    SpriteState.field_z = new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);`;
   const patched = local.patchSource(opening, 'ArcanistsMulti.java');
+  assert.match(local.sourcePatchAbi, /local-ai-v9/);
+  assert.match(patched, /if \(computerMatch\) prepareComputerPlayers\(var5_array, var6\);\s+SpriteState.field_z = new BattleScreen/);
+  assert.ok(patched.includes('int seat = spectating ? 0 : 1; seat < localPlayers.length'));
   assert.ok(patched.includes('computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);'));
   assert.ok(patched.includes('new BattleScreen(false, computerMatch ? computerClock : 0, computerMatch ? computerTheme : 3, false'));
   assert.ok(patched.includes('computerSeed = UiContainer.field_z.readInt(-10674);'));
@@ -437,16 +440,18 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
     GradientBarButton.field_O.setSeed(39, true);
     GradientBarButton.field_O.generateTerrain(649860712, true);
     GradientBarButton.field_O.clearUnits((byte) -96);
+    GradientBarButton.field_O.clearFirstPlayerSlots((byte) 19);
+    GradientBarButton.field_O.setSpellSlot(0, 0, -1, 59, 0);
     GradientBarButton.field_O.addUnit((byte) -116, new BattleUnit(0, 707, 365, 0, battle, 0));
     GradientBarButton.field_O.setPlayerCount(4, (byte) -105);`;
   const reset = local.patchSource(tutorial, 'BattleResetHelpers.java');
   assert.ok(reset.includes('boolean computer = GradientBarButton.field_O.playerNames == ArcanistsMulti.localPlayers;'));
   assert.match(reset, /if \(!computer\) \{ .*setSeed.*39, true.*generateTerrain.*?; \}/s);
   assert.ok(reset.includes('if (!computer) GradientBarButton.field_O.clearUnits'));
-  assert.ok(reset.includes('if (!computer) { GradientBarButton.field_O.addUnit'));
+  assert.match(reset, /if \(!computer\) \{ GradientBarButton.field_O.clearFirstPlayerSlots[^}]*addUnit[^}]*setPlayerCount[^}]*\} else if \(ArcanistsMulti.spectating\)/);
   assert.equal(online.patchSource(tutorial, 'BattleResetHelpers.java'), tutorial);
   const spawn = 'BattleUnit(int unitType, int x, int y, int unitId, Battle battle, int ownerPlayer) {';
-  assert.ok(local.patchSource(spawn, 'BattleUnit.java').includes('unitId == ownerPlayer'));
+  assert.equal(local.patchSource(spawn, 'BattleUnit.java'), spawn);
   assert.equal(online.patchSource(spawn, 'BattleUnit.java'), spawn);
   const water = 'field_k = 6;';
   assert.match(local.patchSource(water, 'WhirlpoolHasher.java'), /playerNames != ArcanistsMulti.localPlayers\) field_k = 6;/);
