@@ -26,9 +26,9 @@ function checksum(bytes) {
   return result;
 }
 
-function client(internalName, records = new Map(), name = 'Alice', configure, showLocalResult) {
+function client(internalName, records = new Map(), name = 'Alice', configure) {
   const storage = {getItem: key => records.get(key) ?? null, setItem: (key, value) => records.set(key, value)};
-  const server = createBrowserGameServer({game: {internalName}, storage, showLocalResult});
+  const server = createBrowserGameServer({game: {internalName}, storage});
   configure?.(server);
   return connectClient(server, internalName, name);
 }
@@ -535,72 +535,39 @@ test('Brick-a-Brac keeps all invited AIs and only those seats on a rematch', t =
   }
 });
 
-for (const [game, offer] of Object.entries({pixelate: [61], kickabout: [75, 3], tombracer: [67]})) {
-  test(game + ' accepts a rematch from its results screen once', () => {
-    const request = client(game, new Map(), 'Alice', server => server.addLocalAiPlayer(),
-      () => assert.fail('Unexpected second results screen'));
+for (const [game, offer] of Object.entries({
+  arcanistsmulti: [61], bachelorfridge: [61], steelsentinels: [61], vertigo2: [61], voidhunters: [61],
+  pixelate: [61], kickabout: [75, 3], tombracer: [67],
+})) {
+  test(game + ' accepts a rematch from the native results screen once', () => {
+    const request = client(game, new Map(), 'Alice', server => server.addLocalAiPlayer());
     request(9);
     const opening = computerOpenings[game];
     const first = startUnrated(request, game).find(b => b[0] === opening);
     assert.ok(first);
     assert.deepEqual(request(...offer), [], 'cannot restart mid-game');
-    request(game === 'pixelate' ? 60 : 241);
-    const [again] = request(...offer);
-    assert.ok(again);
+    const result = game === 'pixelate' ? 60 : game === 'voidhunters' || game === 'steelsentinels' ? 243 : 240;
+    request(result);
+    assert.deepEqual(request(0), [Buffer.of(0)], 'wait for the client to offer');
+    const starts = request(...offer).filter(b => b[0] === opening);
+    assert.equal(starts.length, 1);
+    const [again] = starts;
     if (game === 'pixelate') {
-      // The four-byte seed precedes the final flag.
       assert.deepEqual(again.subarray(0, -5), first.subarray(0, -5));
       assert.equal(again.at(-1), first.at(-1));
+    } else if (game === 'arcanistsmulti') {
+      assert.notEqual(again[3], first[3], 'rotate the random arena');
+      assert.deepEqual(again.subarray(8), first.subarray(8));
+    } else if (game === 'steelsentinels') {
+      assert.deepEqual(again.subarray(0, 5), first.subarray(0, 5));
+      assert.deepEqual(again.subarray(9), first.subarray(9));
     } else assert.deepEqual(again, first);
     assert.deepEqual(request(...offer), []);
+    request(result);
+    const exit = request(11, 3, 9, 0, 1);
+    assert.ok(exit.some(b => b[0] === 10 && b[2] === 0));
+    assert.ok(!exit.some(b => b[0] === opening));
     request(10);
-  });
-}
-
-for (const game of ['arcanistsmulti', 'bachelorfridge', 'steelsentinels', 'vertigo2', 'voidhunters']) {
-  test(game + ' supports rematch and return to lobby from local results', () => {
-    const dialogs = [];
-    let dismissed = 0;
-    const request = client(game, new Map(), 'Alice', server => server.addLocalAiPlayer(),
-      (result, rematch, leave) => {
-        dialogs.push({result, rematch, leave});
-        return () => dismissed++;
-      });
-    request(9);
-    const opening = computerOpenings[game];
-    const first = startUnrated(request, game).find(b => b[0] === opening);
-    assert.ok(first);
-    const result = game === 'voidhunters' || game === 'steelsentinels' ? 243 : 240;
-    request(result);
-    request(result);
-    assert.equal(dialogs.length, 1);
-    assert.equal(dialogs[0].result, result);
-    dialogs[0].rematch();
-    dialogs[0].rematch();
-    assert.equal(dismissed, 1);
-    const starts = request(0).filter(b => b[0] === opening);
-    assert.equal(starts.length, 1);
-    if (game === 'arcanistsmulti') {
-      assert.notEqual(starts[0][3], first[3], 'rotate the random arena');
-      assert.deepEqual(starts[0].subarray(8), first.subarray(8));
-    } else if (game === 'steelsentinels') {
-      assert.deepEqual(starts[0].subarray(0, 5), first.subarray(0, 5));
-      assert.deepEqual(starts[0].subarray(9), first.subarray(9));
-    } else assert.deepEqual(starts[0], first);
-    request(result === 243 ? 243 : 241);
-    assert.equal(dialogs.length, 2);
-    dialogs[1].leave();
-    dialogs[1].rematch();
-    const lobby = request(0);
-    assert.equal(dismissed, 2);
-    assert.ok(lobby.some(b => b[0] === 14));
-    assert.ok(!lobby.some(b => b[0] === opening));
-    startUnrated(request, game);
-    request(result);
-    request(10);
-    assert.equal(dismissed, 3, 'closing the session removes the dialog');
-    dialogs[2].rematch();
-    assert.deepEqual(request(0), [Buffer.of(0)]);
   });
 }
 

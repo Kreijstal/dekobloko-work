@@ -25,7 +25,7 @@ const GEOBLOX_LOGIN_PRIVATE_EXPONENT =
 const ENCRYPTED_MEMBER_DATA = new Set(["escapevector", "holdtheline", "torquing"]);
 
 export { GEOBLOX_LOGIN_MODULUS as LOGIN_MODULUS, ENCRYPTED_MEMBER_DATA };
-export function createBrowserGameServer({ game, storage = globalThis.localStorage, fetchAsset = globalThis.fetch, showLocalResult,
+export function createBrowserGameServer({ game, storage = globalThis.localStorage, fetchAsset = globalThis.fetch,
   diagnostics = {}, authenticate, maxPendingJs5Requests = Infinity, connectRemote, createAccountService }) {
 if (game.internalName === 'escapevector') diagnostics.accountProtocol = 'escapevector-local-v1';
 const escape = game.internalName === 'escapevector' ? createEscapeAccountService({
@@ -390,6 +390,7 @@ function beginTable(state, rated, watching = false) {
   // Only game traffic from this table can start play. Account replies such
   // as Steel Sentinels mission progress also use opcodes above 50.
   function sendMatchPacket(to, opcode, payload) {
+    if (!connection.localMatch) return;
     if (!connection.playing && opcode >= 50) {
       connection.playing = true;
       notifyRoster();
@@ -398,8 +399,7 @@ function beginTable(state, rated, watching = false) {
   }
   const openSimulation = (options, bots, watch) => openLocalSimulation(game.internalName,
     state.localLobbyPlayer.name, encodeCp1252(bots[0].accountName),
-    (op, bytes) => sendMatchPacket(state, op, bytes), rated, localAiMap, options, bots.length, watch, rotation,
-    showLocalResult, () => handleLocalLobby(state, 9));
+    (op, bytes) => sendMatchPacket(state, op, bytes), rated, localAiMap, options, bots.length, watch, rotation);
   state.computerTable = createComputerTable(game, state, computers, accountService,
     sendMatchPacket, state.localMatch, openSimulation, rotation, watching);
   if (!rated && game.internalName === 'dekobloko') frameAccountPacket(state, 10, [23, ...state.localLobbyPlayer.id]);

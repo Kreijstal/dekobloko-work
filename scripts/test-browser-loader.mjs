@@ -440,15 +440,15 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
     if (LoginMessageTable.field_g == 57 ||
     SpriteState.field_z = new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);`;
   const patched = local.patchSource(opening, 'ArcanistsMulti.java');
-  assert.match(local.sourcePatchAbi, /local-ai-v10/);
+  assert.match(local.sourcePatchAbi, /local-ai-v11/);
   assert.match(patched, /if \(computerMatch\) prepareComputerPlayers\(var5_array, var6\);\s+SpriteState.field_z = new BattleScreen/);
   assert.ok(patched.includes('int seat = spectating ? 0 : 1; seat < localPlayers.length'));
   assert.ok(patched.includes('computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);'));
   assert.ok(patched.includes('new BattleScreen(false, computerMatch ? computerClock : 0, computerMatch ? computerTheme : 3, false'));
   assert.ok(patched.includes('computerSeed = UiContainer.field_z.readInt(-10674);'));
   assert.ok(patched.includes('var7, computerMatch ? computerSeed : 0, 0, false'));
-  assert.ok(patched.includes('if (DecimalCheckHelpers.field_h) return;'));
-  assert.ok(patched.includes('SpriteState.field_z.returnToLobby(-111, false);'));
+  assert.ok(patched.includes('ArchiveIndex.updatePlayerCaptions((byte) 121);'));
+  assert.ok(patched.includes('screen.field_V.beginTurn(winner, (byte) 63, 0);'));
   assert.equal(online.patchSource(opening, 'ArcanistsMulti.java'), opening);
   const tutorial = `WhirlpoolHasher.field_k = 0;
     GradientBarButton.field_O.setSeed(3, true);
@@ -491,7 +491,7 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
 
 test('Only built-in applet simulations report their final scores to the local ladder', () => {
   const results = {
-    arcanistsmulti: ['BattleScreen', 'this.field_V.isGameOver(this.field_J, -93)) {'],
+    arcanistsmulti: ['ArcanistsMulti', 'class ArcanistsMulti extends GameApplet {'],
     bachelorfridge: ['BattleState', 'final void endMatch(boolean param0, int param1) {'],
     pixelate: ['MatchController', 'private final void tickMultiplayer(int param0) {'],
     steelsentinels: ['GameplayController', 'this.field_e = new int[var3];'],

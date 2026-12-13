@@ -56,81 +56,42 @@ function simulationOpening(slug, name, computer, rated, map, options, count, wat
   return bytes;
 }
 
-// These applets have usable multiplayer results screens even when the
-// simulation runs locally. The others finish on a practice screen.
-const nativeRematch = {pixelate: 61, tombracer: 67, kickabout: 75};
-
-export function openLocalSimulation(slug, name, computer, send, rated, map = -1, options, count = 1, watch = false, rotation,
-    showResult, leave) {
+// The client handles both results actions. Wait for its actual rematch
+// request before starting another game, and acknowledge a room exit.
+export function openLocalSimulation(slug, name, computer, send, rated, map = -1, options, count = 1, watch = false, rotation) {
   const opening = localSimulations.get(slug);
   if (!opening) return null;
-  const offer = nativeRematch[slug];
-  let finished = false, closed = false, dismiss;
+  const offer = slug === 'kickabout' ? 75 : slug === 'tombracer' ? 67 : 61;
+  let finished = false, closed = false;
   function start() {
     send(opening, simulationOpening(slug, name, computer, rated, map, options, count, watch, rotation));
-  }
-  function close() {
-    if (closed) return;
-    closed = true;
-    dismiss?.();
-  }
-  function rematch() {
-    if (closed || watch || !finished) return;
-    finished = false;
-    dismiss?.();
-    dismiss = undefined;
-    rated = false;
-    start();
-  }
-  function finish(result) {
-    if (closed || watch || finished) return;
-    finished = true;
-    if (!offer) dismiss = showResult?.(result, rematch, () => {
-      if (closed || !finished) return;
-      close();
-      leave();
-    });
   }
   return {
     serverLengths: {[opening]: -2, 59: 0, 62: 5},
     clientLengths: slug === 'pixelate' ? {57: 0, 58: 3, 59: 0, 60: 0, 61: 0, 64: 0}
-      : slug === 'kickabout' ? {75: 1} : slug === 'tombracer' ? {67: 0} : {},
-    start, close,
+      : slug === 'kickabout' ? {75: 1} : slug === 'tombracer' ? {67: 0} : {61: 0},
+    start,
+    close() {
+      if (!closed && slug === 'arcanistsmulti') send(59, []);
+      closed = true;
+    },
     handle(opcode, body) {
-      if (opcode >= 240 && opcode <= 243) finish(opcode);
-      else if (slug === 'pixelate' && opcode === 60 && !finished && !watch) {
-        finish(241);
+      if (closed || watch) return false;
+      if (opcode >= 240 && opcode <= 243) finished = true;
+      else if (slug === 'pixelate' && opcode === 60 && !finished) {
+        finished = true;
         send(62, [1, 0, 0, 0, 1]);
-      } else if (opcode === offer && (slug !== 'kickabout' || body[0] === 3)) rematch();
-      else return false;
+      } else if (opcode === offer && (slug !== 'kickabout' || body[0] === 3)) {
+        if (!finished) return true;
+        finished = rated = false;
+        start();
+      } else return false;
       return true;
     },
   };
 }
 
 export function patchLocalSimulation(source, path, slug) {
-  if (slug === 'chess') {
-    // Keep the replay controls on their own row (35). The client already
-    // maintains a translated rematch caption (36). Hide it for spectators.
-    if (path.endsWith('/ChessMatchStatsSubmission.java')) return source.replace(
-      'new int[]{32, 35, 11}', 'new int[]{32, 35, 35, 11}');
-    if (path.endsWith('/ChessMatchSession.java')) return source.replace(
-      'final void handleOnlineMatchResult(int param0) {', `$&
-        ChessMatchStatsSubmission.field_q[3][2] = this == MatchingFieldValidator.field_p ? 36 : 35;`);
-    if (path.endsWith('/ChessScreenController.java')) return source
-      // The export has draw and resign wired to each other's captions.
-      .replace(/MatchingFieldValidator\.field_p\.send(DrawOfferAction\(true\)|ResignRequest\(28\));/g,
-        (_, action) => action.startsWith('Draw')
-          ? 'MatchingFieldValidator.field_p.sendResignRequest(28);'
-          : 'MatchingFieldValidator.field_p.sendDrawOfferAction(true);')
-      .replace('var4 = ChessMatchStatsSubmission.field_q[this.field_c][param2];', `$&
-        if (var4 == 36) {
-          if (MatchingFieldValidator.field_p != null && this.field_e.isClickOrConfirmRequested((byte) 91)) {
-            EditableTextField.field_U.writeCipheredByte(61, -87);
-          }
-          return;
-        }`);
-  }
   // The published catalog dropped these three successful connection branches.
   // Restore the corresponding repaired export only for the older local clients.
   if (slug === 'arcanistsmulti' && path.endsWith('/StatusDialog.java')) {
@@ -354,14 +315,21 @@ export function patchLocalSimulation(source, path, slug) {
         }
     }
 
-    static void finishComputerMatch(int result) {
-        // Use the practice exit once, allowing its screen transition to finish.
-        if (DecimalCheckHelpers.field_h) return;
+    static void finishComputerMatch(int winner) {
+        BattleScreen screen = SpriteState.field_z;
+        if (screen.field_ab) return;
         pendingArenaTrack = 0;
-        StatusMessageHelpers.field_e.writeOpcode((byte) -59, result);
-        SpriteState.field_z.returnToLobby(-111, false);
-        DecimalCheckHelpers.field_h = true;
-        MusicCrossfadeStream.field_A = false;
+        StatusMessageHelpers.field_e.writeOpcode((byte) -59, winner < 0 ? 242 : winner == 0 ? 240 : 241);
+        // Rejoin the existing multiplayer session. The local battle already
+        // has the final state that a network client copies from its replay.
+        CachedArchiveProvider.clearBattleReferences(63);
+        PlayerInfoPanel.field_Ob = true;
+        ViewControllerHelpers.field_a = true;
+        screen.field_ab = true;
+        ChatLine.updateTurnCaptions(-3);
+        ArchiveIndex.updatePlayerCaptions((byte) 121);
+        ValidationHelpWidget.openDropTargetsTwice((byte) -53);
+        screen.field_V.beginTurn(winner, (byte) 63, 0);
     }`)
       // The practice reset only tries the soundtrack once. A quick login can
       // start a match before the loader has decoded the map's instruments.
@@ -378,6 +346,7 @@ export function patchLocalSimulation(source, path, slug) {
       .replace('if (LoginMessageTable.field_g == 57 ||', `if (LoginMessageTable.field_g == 57) {
                   ScreenTransitionHelpers.switchToRequestedScreen((byte) 80);
                   PlayerInfoPanel.field_Ob = false;
+                  ViewControllerHelpers.field_a = false;
                   computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);
                   computerSeed = UiContainer.field_z.readInt(-10674);
                   computerClock = UiContainer.field_z.readUnsignedByte((byte) 100);
@@ -401,11 +370,7 @@ export function patchLocalSimulation(source, path, slug) {
     if (path.endsWith('/DelegatingCanvas.java')) return source.replace(
       /if \(StatefulTextPainter.field_p == 6\) \{\s+if \(null == GradientBarButton.field_O.getUnitByOwner\(0, true\)\) \{/,
       `$&
-            if (GradientBarButton.field_O.playerNames == ArcanistsMulti.localPlayers) {
-              if (ArcanistsMulti.spectating) return;
-              ArcanistsMulti.finishComputerMatch(241);
-              return;
-            }`);
+            if (GradientBarButton.field_O.playerNames == ArcanistsMulti.localPlayers) return;`);
     if (path.endsWith('/BattleScreen.java')) return source
       // This tutorial helper casts on unit zero on every frame. In a match
       // players choose their own gate and bots act once on their own turn.
@@ -413,11 +378,11 @@ export function patchLocalSimulation(source, path, slug) {
         'if (this.field_V.playerNames != ArcanistsMulti.localPlayers) $&')
       .replace('this.field_V.isGameOver(this.field_J, -93)) {', `$&
                 if (this.field_V.playerNames == ArcanistsMulti.localPlayers) {
-                  boolean home = this.field_V.getUnitByOwner(0, true) != null;
-                  boolean away = false;
-                  for (int i = 1; i < this.field_V.playerCount; i++) away |= this.field_V.getUnitByOwner(i, true) != null;
-                  // Advancing to the next tutorial would require four seats.
-                  ArcanistsMulti.finishComputerMatch(home == away ? 242 : home ? 240 : 241);
+                  int winner = -1;
+                  for (int i = 0; i < this.field_V.playerCount; i++) {
+                    if (this.field_V.getUnitByOwner(i, true) != null) winner = i;
+                  }
+                  ArcanistsMulti.finishComputerMatch(winner);
                   return;
                 }`)
       .replace('this.field_V.getCurrentPlayer(false) != 0) {',
@@ -432,7 +397,7 @@ export function patchLocalSimulation(source, path, slug) {
             this.currentPlayer = (this.currentPlayer + 1) % this.playerCount;
             if (this.getUnitByOwner(this.currentPlayer, true) != null) return;
           }
-          ArcanistsMulti.finishComputerMatch(242);
+          ArcanistsMulti.finishComputerMatch(-1);
           return;
         }`);
     if (path.endsWith('/ClientIOException.java')) return source
