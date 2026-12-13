@@ -5,13 +5,20 @@ export const localSimulations = new Map([
   ['pixelate', 57], ['vertigo2', 57], ['tombracer', 64],
 ]);
 
-export function openLocalSimulation(slug, name, computer, send, rated) {
+// Indexed by Battle.arenaTheme, which differs from the lobby display order.
+export const arcanistsMaps = Object.freeze([
+  "Giants' Mountains", 'Elven Isles', 'Goblin Caves', 'Grassy Hills', 'Murky Swamp',
+  'Graveyard', 'Sky Castles', "Mos Le'Harmless", 'Arcane Crystals',
+]);
+
+export function openLocalSimulation(slug, name, computer, send, rated, map = -1) {
   const opening = localSimulations.get(slug);
   if (!opening) return null;
   let bytes = [];
   if (slug === 'arcanistsmulti') {
-    // The local opening carries just the original match seed, big-endian.
-    bytes = Array.from(crypto.getRandomValues(new Uint8Array(4)));
+    // Resolve Random per match, including Arcane Crystals. Keep all 32 seed bits independent.
+    const theme = map === -1 ? Math.floor(Math.random() * arcanistsMaps.length) : map;
+    bytes = [theme, ...crypto.getRandomValues(new Uint8Array(4))];
   } else if (slug === 'pixelate') {
     // Rated flag, player count, local seat, names, picture set, speed, skin and random seed.
     const seed = Math.floor(Math.random() * 0x7fffffff);
@@ -199,6 +206,7 @@ export function patchLocalSimulation(source, path, slug) {
     if (path.endsWith('/ArcanistsMulti.java')) return source
       .replace('class ArcanistsMulti extends GameApplet {', `$&
     private static boolean computerMatch;
+    private static int computerTheme;
     private static int computerSeed;
 
     static void finishComputerMatch(int result) {
@@ -212,6 +220,7 @@ export function patchLocalSimulation(source, path, slug) {
       .replace('if (LoginMessageTable.field_g == 57 ||', `if (LoginMessageTable.field_g == 57) {
                   ScreenTransitionHelpers.switchToRequestedScreen((byte) 80);
                   PlayerInfoPanel.field_Ob = false;
+                  computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);
                   computerSeed = UiContainer.field_z.readInt(-10674);
                   computerMatch = true;
                   ScreenSwitchHelpers.switchScreen(false, true, -3, MatchingFieldValidator.field_r);
@@ -221,7 +230,7 @@ export function patchLocalSimulation(source, path, slug) {
       .replace('new String[]{var3, ImageProducerRasterBuffer.field_n, HighscoreEntry.field_l, TextTableInitializer.field_c};',
         'computerMatch ? new String[]{var3, "Computer AI"} : $&\n            computerMatch = false;')
       .replace('new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0,',
-        'new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, var4_ref_String__.length == 2 ? computerSeed : 0, 0,')
+        'new BattleScreen(false, 0, var4_ref_String__.length == 2 ? computerTheme : 3, false, var4_ref_String__, 0, var5_array, var6, var7, var4_ref_String__.length == 2 ? computerSeed : 0, 0,')
       .replace('ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);',
         'ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, var4_ref_String__.length == 2 ? -1 : 14, -1);');
     if (path.endsWith('/DelegatingCanvas.java')) return source.replace(

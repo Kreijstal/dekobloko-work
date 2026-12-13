@@ -343,11 +343,42 @@ test('Arcanists sends one fresh 32-bit map seed per rated or unrated AI match', 
     bytes.set(seeds[index++]);
     return bytes;
   });
+  const themes = [0, 8, 4];
+  t.mock.method(Math, 'random', () => (themes[index] + 0.5) / 9);
   for (const [i, action] of [0, 4, 0].entries()) {
-    assert.deepEqual(request(11, 1, action), [Buffer.of(57, 0, 4, ...seeds[i])]);
+    assert.deepEqual(request(11, 1, action), [Buffer.of(57, 0, 5, themes[i], ...seeds[i])]);
   }
   assert.equal(index, 3);
   request(10);
+});
+
+test('Arcanists accepts all nine map IDs for rated and unrated games and can revert to Random', t => {
+  let server;
+  const request = client('arcanistsmulti', new Map(), 'Alice', local => {
+    server = local;
+    local.setLocalAiPlayer(true);
+  });
+  assert.deepEqual(server.localAiMaps, [
+    "Giants' Mountains", 'Elven Isles', 'Goblin Caves', 'Grassy Hills', 'Murky Swamp',
+    'Graveyard', 'Sky Castles', "Mos Le'Harmless", 'Arcane Crystals',
+  ]);
+  request(9);
+  let seed = 0;
+  t.mock.method(globalThis.crypto, 'getRandomValues', bytes => bytes.fill(++seed));
+  for (const id of server.localAiMaps.keys()) {
+    server.setLocalAiMap(id);
+    for (const invalid of [-2, 9, 1.5, '1', NaN]) server.setLocalAiMap(invalid);
+    for (const action of [0, 4]) {
+      const expected = seed + 1;
+      assert.deepEqual(request(11, 1, action), [Buffer.of(57, 0, 5, id, expected, expected, expected, expected)]);
+    }
+  }
+  server.setLocalAiMap(-1);
+  t.mock.method(Math, 'random', () => 0);
+  assert.deepEqual(request(11, 1, 4), [Buffer.of(57, 0, 5, 0, 19, 19, 19, 19)]);
+  request(10);
+  assert.equal(createBrowserGameServer({game: {internalName: 'arcanistsmulti'}, connectRemote() {}}).localAiMaps, null);
+  assert.equal(createBrowserGameServer({game: {internalName: 'kickabout'}}).localAiMaps, null);
 });
 
 const computerOpenings = {

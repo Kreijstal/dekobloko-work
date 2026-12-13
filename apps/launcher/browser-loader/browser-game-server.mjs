@@ -1,4 +1,4 @@
-import {localSimulations, openLocalSimulation} from './local-computer.mjs';
+import {arcanistsMaps, localSimulations, openLocalSimulation} from './local-computer.mjs';
 // Browser-local FunOrb JS5 and account server. Wire layouts follow
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
 import {accountRecordCrc, createEscapeAccountService, localPlayerId} from './escape-account-service.mjs';
@@ -36,6 +36,12 @@ const localLobby = local && LOBBY_GAMES.has(game.internalName);
 const localKickabout = localLobby && game.internalName === 'kickabout';
 const computerMatch = localLobby && (localKickabout || localSimulations.has(game.internalName) || hasComputerTable(game.internalName));
 const localAiMode = computerMatch ? 'match' : local && game.internalName === 'dungeonassault' ? 'raid' : null;
+const localAiMaps = localLobby && game.internalName === 'arcanistsmulti' ? arcanistsMaps : null;
+let localAiMap = -1;
+function setLocalAiMap(index) {
+  if (!localAiMaps || !Number.isInteger(index) || index < -1 || index >= localAiMaps.length) return;
+  localAiMap = index;
+}
 let aiEnabled = false, aiLobby = null;
 const computer = {playerId: 2n, accountName: 'Computer AI'};
 const nativeResults = localKickabout || (localLobby && game.internalName !== 'voidhunters' && localSimulations.has(game.internalName));
@@ -391,7 +397,7 @@ function handleLocalLobby(state, opcode, payload) {
         return true;
       }
       state.computerTable = openLocalSimulation(game.internalName, state.localLobbyPlayer.name,
-        encodeCp1252(computer.accountName), (op, bytes) => frameAccountPacket(state, op, bytes), state.localMatch.rated)
+        encodeCp1252(computer.accountName), (op, bytes) => frameAccountPacket(state, op, bytes), state.localMatch.rated, localAiMap)
         ?? createComputerTable(game, state, computer, accountService, frameAccountPacket, state.localMatch);
       if (state.computerTable) {
         state.computerTable.start();
@@ -995,7 +1001,7 @@ function install(jvm) {
 }
 
 
-return { install, localAiMode, setLocalAiPlayer, onLocalRating, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
+return { install, localAiMode, setLocalAiPlayer, localAiMaps, setLocalAiMap, onLocalRating, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
   takeSocketChunks, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac,
   handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
 }

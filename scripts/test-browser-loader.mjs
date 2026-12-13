@@ -332,6 +332,8 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
     if (LoginMessageTable.field_g == 57 ||
     new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);`;
   const patched = local.patchSource(opening, 'ArcanistsMulti.java');
+  assert.ok(patched.includes('computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);'));
+  assert.ok(patched.includes('new BattleScreen(false, 0, var4_ref_String__.length == 2 ? computerTheme : 3, false'));
   assert.ok(patched.includes('computerSeed = UiContainer.field_z.readInt(-10674);'));
   assert.ok(patched.includes('var7, var4_ref_String__.length == 2 ? computerSeed : 0, 0, false'));
   assert.ok(patched.includes('if (DecimalCheckHelpers.field_h) return;'));

@@ -35,7 +35,9 @@ raid directory and applies the usual local raid rewards and penalties.
 Each game's normal tutorial requirements still apply. Matches between
 people require a configured gateway and never use this control.
 
-Each Arcanists AI match gets a fresh 32-bit seed. The original client
+Arcanists AI matches default to Random across all nine maps. Pick a specific
+map before starting a rated or unrated game to use that theme. Every match
+gets a fresh 32-bit seed, even on the same map. The original client
 generates the terrain and both starting positions. Tutorial maps stay fixed.
 
 The browser reuses the JavaScript server's board definitions and score
