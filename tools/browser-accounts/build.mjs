@@ -13,22 +13,30 @@ const root = import.meta.dirname;
 const output = path.resolve(root, '../../apps/launcher/browser-loader/catalog-profiles-generated.mjs');
 const assets = process.env.FUNORB_PUBLIC_DIR ?? path.resolve(root, '../../../blank-github-cloner/public');
 const catalog = fridgeCatalog(path.resolve(assets, 'game-assets/bachelorfridge'));
-// Only two-player local scenarios are needed. Reuse the same decoded
-// gameplay data and level ordering as the shipped client cache.
 const data = slug => path.resolve(assets, 'game-assets', slug);
-const armyMap = loadArmiesMaps(data('armiesofgielinor'))[0][0][0];
-const zombieMap = loadZombieDawnMaps(data('zombiedawnmulti')).find(map => map.seats === 2);
+// The Armies client picks a map by seed from the entire ordered size/theme
+// group. Pack the tiles to avoid repeating the same keys in the browser bundle.
+const armyMaps = loadArmiesMaps(data('armiesofgielinor')).map(theme => theme.map(group => group.map(map => ({
+  ...map, tiles: map.tiles.map(({terrain, owner}) => {
+    if (terrain > 15 || owner < -1 || owner > 14) throw Error('Invalid Armies map tile');
+    return (terrain << 4) | (owner + 1);
+  }),
+}))));
+// Zombie Dawn sends a map ID. Include one two-player map for each theme.
+const zombieMaps = loadZombieDawnMaps(data('zombiedawnmulti')).filter(map => map.seats === 2)
+  .filter((map, index, maps) => maps.findIndex(other => other.theme === map.theme) === index);
 const levels = loadBrickABracLevels(data('brickabrac'));
 const names = loadShatteredNameCount(data('shatteredplans'));
 const table = await readFile(path.resolve(root, '../../apps/server-js/src/huffman-codes.csv'), 'utf8');
 const inputs = {
   'bachelor-fridge-catalog': 'export const fridgeCatalog = () => ' + JSON.stringify(catalog),
-  'armies-maps': 'export const loadArmiesMaps = () => [[[' + JSON.stringify(armyMap) + ']]]',
+  'armies-maps': 'export const loadArmiesMaps = () => ' + JSON.stringify(armyMaps) +
+    '.map(theme => theme.map(group => group.map(map => ({...map, tiles: map.tiles.map(tile => ({"terrain": tile >> 4, "owner": (tile & 15) - 1}))}))))',
   'brickabrac-levels': 'export const loadBrickABracLevels = () => ' + JSON.stringify(levels),
   'zombie-dawn-maps': 'export const ZOMBIE_TILE_SIZE = ' + ZOMBIE_TILE_SIZE +
-    '; export const loadZombieDawnMaps = () => [' + JSON.stringify(zombieMap,
+    '; export const loadZombieDawnMaps = () => ' + JSON.stringify(zombieMaps,
       (_, value) => value instanceof Uint8Array ? [...value] : value) +
-    '].map(m => ({...m, openTiles: Uint8Array.from(m.openTiles), immutableTiles: Uint8Array.from(m.immutableTiles)}))',
+    '.map(m => ({...m, openTiles: Uint8Array.from(m.openTiles), immutableTiles: Uint8Array.from(m.immutableTiles)}))',
 };
 const result = await build({
   absWorkingDir: root, entryPoints: ['profiles.mjs'], bundle: true, write: false,

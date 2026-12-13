@@ -247,13 +247,15 @@ test('Zombie Dawn Multiplayer can enter and leave a local lobby without a gatewa
   assert.deepEqual(request(9), entry);
   assert.deepEqual(request(7, 0, 10), [Buffer.from([6, 0, 2, 0, 0])]);
   assert.deepEqual(request(10), [Buffer.of(15)]);
-  for (const action of [0, 4]) {
-    assert.deepEqual(request(9), entry);
-    const [exit, notice] = request(11, 1, action);
-    assert.deepEqual(exit, Buffer.of(15));
-    assert.equal(notice[0], 9);
-    assert.match(notice.toString('ascii', 2), /online server/);
-  }
+  assert.deepEqual(request(9), entry);
+  const [exit, notice] = request(11, 1, 0);
+  assert.deepEqual(exit, Buffer.of(15));
+  assert.equal(notice[0], 9);
+  assert.match(notice.toString('ascii', 2), /online server/);
+  assert.deepEqual(request(9), entry);
+  const hosted = request(11, 4, 4, 2, 132, 4);
+  assert.deepEqual(hosted.map(b => b[2]), [4, 18, 8, 20]);
+  assert.deepEqual(request(10), [Buffer.of(15)]);
 });
 
 test('browser cursor handling skips only the transparent desktop cursor', () => {
@@ -288,7 +290,8 @@ test('Kickabout computer match opening and timed play are isolated to the local 
   const online = createGameLauncher({game, online: {connect() {}, loginModulus: '12345'}});
   const source = 'final boolean handlePacket(int opcode, CipherPacketBuffer body, int guard) { return false; }';
   assert.match(local.sourcePatchAbi, /local-ai/);
-  assert.match(local.patchSource(source, 'Kickabout.java'), /opcode == 64 .*field_b == 0/);
+  assert.match(local.patchSource(source, 'Kickabout.java'), /opcode == 64 .*field_b <= 1/);
+  assert.match(local.patchSource(source, 'Kickabout.java'), /field_b == 0 .+body.readUnsignedByte/);
   assert.match(local.patchSource(source, 'Kickabout.java'), /startComputerMatch\(10, false\)/);
   assert.equal(online.patchSource(source, 'Kickabout.java'), source);
   assert.equal(local.patchSource(source, 'Other.java'), source);
@@ -333,7 +336,7 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
     new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);`;
   const patched = local.patchSource(opening, 'ArcanistsMulti.java');
   assert.ok(patched.includes('computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);'));
-  assert.ok(patched.includes('new BattleScreen(false, 0, var4_ref_String__.length == 2 ? computerTheme : 3, false'));
+  assert.ok(patched.includes('new BattleScreen(false, var4_ref_String__.length == 2 ? computerClock : 0, var4_ref_String__.length == 2 ? computerTheme : 3, false'));
   assert.ok(patched.includes('computerSeed = UiContainer.field_z.readInt(-10674);'));
   assert.ok(patched.includes('var7, var4_ref_String__.length == 2 ? computerSeed : 0, 0, false'));
   assert.ok(patched.includes('if (DecimalCheckHelpers.field_h) return;'));

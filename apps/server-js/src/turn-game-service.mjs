@@ -413,7 +413,13 @@ export function createTurnGameService(context, rules) {
     joinTable(opponent, room);
     startMatch(room);
   }
-  return {handle, disconnect, computerStep, startComputerMatch, clientLengths: {57: 0, 58: rules.moveLength + 1, 59: 0, 60: 0, 61: 0},
+  function setComputerPlayer(human, opponent, present) {
+    const room = memberRooms.get(human);
+    if (!room || room.members[0] !== human || room.rated || room.match) return;
+    if (present) joinTable(opponent, room);
+    else if (memberRooms.get(opponent) === room) leaveTable(opponent);
+  }
+  return {handle, disconnect, computerStep, startComputerMatch, setComputerPlayer, clientLengths: {57: 0, 58: rules.moveLength + 1, 59: 0, 60: 0, 61: 0},
     serverLengths: {57: -2, 58: -2, 59: 0, 60: rules.clockLength, 61: rules.moveReplyLength,
       62: rules.resultLength ?? 1, 63: 1, 65: 1}};
 }

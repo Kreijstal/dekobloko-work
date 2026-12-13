@@ -596,13 +596,14 @@ export function patchSmoothRotationParameters(source, sourcePath) {
   return source;
 }
 
-// Only the browser-local Kickabout launcher uses an empty match opening. The
+// The local opening is empty for rated play or carries the host’s clock setting. The
 // native computer team already supports the player's own squad and controls.
 export function patchKickaboutComputerMatch(source, sourcePath) {
   if (sourcePath.endsWith('Kickabout.java')) {
-    return source.replace(/(boolean handlePacket\(int (\w+), CipherPacketBuffer \w+, int \w+\)\s*\{)/,
+    return source.replace(/(boolean handlePacket\(int (\w+), CipherPacketBuffer (\w+), int \w+\)\s*\{)/,
       `$1
-        if ($2 == 64 && MusicVolumeSupport.field_b == 0) {
+        if ($2 == 64 && MusicVolumeSupport.field_b <= 1) {
+          int clock = MusicVolumeSupport.field_b == 0 ? 0 : $3.readUnsignedByte((byte) -122);
           MeshObject.finishScreenTransition((byte) 72);
           TextButton.field_B = true;
           AuctionsScreen.startComputerMatch(10, false);
@@ -610,7 +611,7 @@ export function patchKickaboutComputerMatch(source, sourcePath) {
           MachineTokenStorageSupport.field_e.localAiMatch = true;
           MachineTokenStorageSupport.field_e.matchState.disableOpponent = false;
           MachineTokenStorageSupport.field_e.matchState.field_S[1] = "Computer AI";
-          MachineTokenStorageSupport.field_e.matchState.timeLimit = SpriteButtonPainter.field_z[0];
+          MachineTokenStorageSupport.field_e.matchState.timeLimit = SpriteButtonPainter.field_z[clock];
           QuickChatPhraseCache.field_d = false;
           return true;
         }`);

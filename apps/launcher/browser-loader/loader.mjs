@@ -27,8 +27,8 @@ export function patchSource(source, sourcePath, loginModulus = LOGIN_MODULUS) {
 export function createGameLauncher({game, storage, fetchAsset, diagnostics = {}, online}) {
   const localKickabout = !online && game.internalName === "kickabout";
   const simulate = !online && localSimulations.has(game.internalName);
-  const aiPatch = game.internalName === 'arcanistsmulti' ? '-local-ai-v4' : '-local-ai-v2';
-  const gamePatchAbi = sourcePatchAbi + (simulate || localKickabout ? aiPatch : '') + (gamePatchSuffix.get(game.internalName) ?? '')
+  const aiPatch = game.internalName === 'arcanistsmulti' ? '-local-ai-v5' : '-local-ai-v3';
+  const gamePatchAbi = sourcePatchAbi + (simulate ? aiPatch : '') + (gamePatchSuffix.get(game.internalName) ?? '')
     + (LOBBY_GAMES.has(game.internalName) ? '-contact-prompt-v2' : '');
   const patchAbi = online ? `${gamePatchAbi}-rsa-${online.loginModulus}` : gamePatchAbi;
   const server = createBrowserGameServer({game, storage, fetchAsset, diagnostics, connectRemote: online?.connect});

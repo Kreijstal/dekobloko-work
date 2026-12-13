@@ -2,7 +2,7 @@
 // sends these openings. Online launches retain their original packet readers.
 export const localSimulations = new Map([
   ['arcanistsmulti', 57], ['steelsentinels', 57], ['voidhunters', 57], ['bachelorfridge', 57],
-  ['pixelate', 57], ['vertigo2', 57], ['tombracer', 64],
+  ['pixelate', 57], ['vertigo2', 57], ['tombracer', 64], ['kickabout', 64],
 ]);
 
 // Indexed by Battle.arenaTheme, which differs from the lobby display order.
@@ -11,22 +11,41 @@ export const arcanistsMaps = Object.freeze([
   'Graveyard', 'Sky Castles', "Mos Le'Harmless", 'Arcane Crystals',
 ]);
 
-export function openLocalSimulation(slug, name, computer, send, rated, map = -1) {
+// The lobby moves Grassy Hills to the front of the arena list.
+export const arcanistsRoomMaps = Object.freeze([3, 0, 1, 2, 4, 5, 6, 7, 8, -1]);
+
+export function openLocalSimulation(slug, name, computer, send, rated, map = -1, options) {
   const opening = localSimulations.get(slug);
   if (!opening) return null;
   let bytes = [];
   if (slug === 'arcanistsmulti') {
     // Resolve Random per match, including Arcane Crystals. Keep all 32 seed bits independent.
-    const theme = map === -1 ? Math.floor(Math.random() * arcanistsMaps.length) : map;
-    bytes = [theme, ...crypto.getRandomValues(new Uint8Array(4))];
+    const selected = options ? arcanistsRoomMaps[options[1]] : map;
+    const theme = selected === -1 ? Math.floor(Math.random() * arcanistsMaps.length) : selected;
+    bytes = [theme, ...crypto.getRandomValues(new Uint8Array(4)), options?.[0] ?? 0];
+  } else if (slug === 'kickabout') {
+    if (options) bytes = [options[0]];
+  } else if (slug === 'bachelorfridge') {
+    // BattleState expects actual roster size and a one-based mode.
+    bytes = options ? [options[0], options[1], options[2] + 3, options[3] + 1, options[4]] : [3, 0, 2, 1, 3];
+  } else if (slug === 'voidhunters') {
+    bytes = [options?.[0] ?? 0];
+  } else if (slug === 'steelsentinels') {
+    bytes = options ? [options[0], options[1]] : [1, 2];
+  } else if (slug === 'tombracer') {
+    bytes = options ? [options[0] + 3, options[1] + 2] : [0, 1];
   } else if (slug === 'pixelate') {
-    // Rated flag, player count, local seat, names, picture set, speed, skin and random seed.
+    // Rated flag, player count, local seat, names, difficulty, race length, skin and random seed.
     const seed = Math.floor(Math.random() * 0x7fffffff);
-    bytes = [Number(rated), 2, 0, 0, ...name, 0, 0, ...computer, 0, 0, 0, 0,
+    bytes = [Number(rated), 2, 0, 0, ...name, 0, 0, ...computer, 0, options?.[0] ?? 0, options?.[1] ?? 0, 0,
       seed >>> 24, seed >>> 16 & 255, seed >>> 8 & 255, seed & 255, 0];
   } else if (slug === 'vertigo2') {
-    // Mode 2 scores a head-to-head game instead of a solo level.
-    bytes = [2, 0, 0, 1, 0, 0, 0, 0, Number(rated), 2, 2, ...name, 0, ...computer, 0, 0];
+    // Level numbers are one-based in the menu. Co-op has 30 maps, Paint-off has 40.
+    const [mode, first, count] = options ?? [1, 0, 0];
+    const total = mode ? 40 : 30;
+    const level = Math.max(0, Math.min(first * 5, total) - 1);
+    const length = Math.min([1, 5, 10, total][count], total - level);
+    bytes = [mode + 1, level, level, length, 0, 0, 0, 0, Number(rated), 2, 2, ...name, 0, ...computer, 0, 0];
   }
   return {
     serverLengths: {[opening]: -2, 59: 0, 62: 5},
@@ -176,14 +195,20 @@ export function patchLocalSimulation(source, path, slug) {
       'final boolean handleGamePacket(int param0, BitPacketBuffer param1, byte param2) {', `$&
         if (param0 == 64) {
           RandomMazeBehaviour.field_n = false;
-          TextBlockLayout.startSinglePlayerMatch(0, (byte) 101, 0, true);
+          int rooms = param1.readUnsignedByte(255);
+          int wins = param1.readUnsignedByte(255);
+          TextBlockLayout.startSinglePlayerMatch(0, (byte) 101, 0, rooms, wins);
           return true;
         }`);
     if (path.endsWith('/TextBlockLayout.java')) return source
       .replace('final static void startSinglePlayerMatch(int param0, byte param1, int param2) {', `$&
-        startSinglePlayerMatch(param0, param1, param2, false);
+        startSinglePlayerMatch(param0, param1, param2, -1, 1);
     }
-    final static void startSinglePlayerMatch(int param0, byte param1, int param2, boolean computer) {`)
+    final static void startSinglePlayerMatch(int param0, byte param1, int param2, int rooms, int wins) {
+        boolean computer = rooms >= 0;`)
+      .replace('SinglePlayerCourseGenerator var6 = new SinglePlayerCourseGenerator(param0, var5);', `$&
+        if (rooms > 0) var6.roomCount = Math.min(rooms, var6.roomCount);`)
+      .replace('ModelVertexAttachment.getCourseRoomCount(26499, param0), 0, 1, param2,', 'var6.roomCount, 0, wins, param2,')
       .replace('String[] var4 = new String[1];', 'String[] var4 = computer ? new String[]{var3, "Computer AI"} : new String[1];')
       .replace('new boolean[]{ReportAbuseDialog.field_ub > 0 ? true : false}', 'computer ? new boolean[]{ReportAbuseDialog.field_ub > 0, false} : $&');
     if (path.endsWith('/CharacterSelectPhase.java')) return source.replace(
@@ -208,6 +233,7 @@ export function patchLocalSimulation(source, path, slug) {
     private static boolean computerMatch;
     private static int computerTheme;
     private static int computerSeed;
+    private static int computerClock;
 
     static void finishComputerMatch(int result) {
         // Use the practice exit once, allowing its screen transition to finish.
@@ -222,6 +248,7 @@ export function patchLocalSimulation(source, path, slug) {
                   PlayerInfoPanel.field_Ob = false;
                   computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);
                   computerSeed = UiContainer.field_z.readInt(-10674);
+                  computerClock = UiContainer.field_z.readUnsignedByte((byte) 100);
                   computerMatch = true;
                   ScreenSwitchHelpers.switchScreen(false, true, -3, MatchingFieldValidator.field_r);
                   continue;
@@ -230,7 +257,7 @@ export function patchLocalSimulation(source, path, slug) {
       .replace('new String[]{var3, ImageProducerRasterBuffer.field_n, HighscoreEntry.field_l, TextTableInitializer.field_c};',
         'computerMatch ? new String[]{var3, "Computer AI"} : $&\n            computerMatch = false;')
       .replace('new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0,',
-        'new BattleScreen(false, 0, var4_ref_String__.length == 2 ? computerTheme : 3, false, var4_ref_String__, 0, var5_array, var6, var7, var4_ref_String__.length == 2 ? computerSeed : 0, 0,')
+        'new BattleScreen(false, var4_ref_String__.length == 2 ? computerClock : 0, var4_ref_String__.length == 2 ? computerTheme : 3, false, var4_ref_String__, 0, var5_array, var6, var7, var4_ref_String__.length == 2 ? computerSeed : 0, 0,')
       .replace('ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);',
         'ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, var4_ref_String__.length == 2 ? -1 : 14, -1);');
     if (path.endsWith('/DelegatingCanvas.java')) return source.replace(
@@ -292,7 +319,7 @@ export function patchLocalSimulation(source, path, slug) {
     }
     final static void startOfflineGame(boolean param0, boolean param1, boolean computer) {`)
       .replace(/(int )?var4 = 2;/, `if (computer) var3 = new String[]{var2, "Computer AI"};
-        $1var4 = computer ? 0 : 2;`);
+        $1var4 = computer ? AccountNameAvailabilityReplies.field_b.readUnsignedByte((byte) -107) : 2;`);
     if (path.endsWith('/World.java')) return source.replace(
       /if \(!var12.connected &&\s+SetMissionResnetResourceTickTime.field_p == 1\) \{/,
       `if ((param2.length == 2 && var11.getOwner((byte) -117) == 1) ||
@@ -304,9 +331,11 @@ export function patchLocalSimulation(source, path, slug) {
                 QuickChatHelpDialog.switchToRequestedScreen(true);
                 WeightedCacheEntry.field_H = false;
                 SettingSearchHelpers.field_c = null;
-                BoundedUrlRequest.field_i = new GameplayController(false, 0, 1,
+                int speed = LoginConnectionStage.field_d.readUnsignedByte((byte) -110);
+                int tier = LoginConnectionStage.field_d.readUnsignedByte((byte) -90);
+                BoundedUrlRequest.field_i = new GameplayController(false, 0, speed,
                   new String[]{GrowableIntList.field_l}, 0, false,
-                  new int[][]{DesignerPageTables.field_b}, 0, 2, false, false);
+                  new int[][]{DesignerPageTables.field_b}, 0, tier, false, false);
                 IterableNodeHashTable.switchScreen(-1, ArticulatedPart.field_B, -1, 0);
                 Sprite.field_k = true;
                 continue;
@@ -340,7 +369,15 @@ export function patchLocalSimulation(source, path, slug) {
     }
     final static void initializeBattleInterface(int param0, boolean computer) {`)
       .replace('String[] var6 = new String[]{CreatureRemovalConfirmationDialog.field_l};',
-        '$&\n        if (computer) var6 = new String[]{var6[0], "Computer AI"};');
+        `$&
+        if (computer) {
+          var1 = BrickPatternOperator.field_m.readUnsignedByte(16711935);
+          var2 = BrickPatternOperator.field_m.readUnsignedByte(16711935);
+          var3 = BrickPatternOperator.field_m.readUnsignedByte(16711935);
+          var4 = BrickPatternOperator.field_m.readUnsignedByte(16711935);
+          var5 = BrickPatternOperator.field_m.readUnsignedByte(16711935);
+          var6 = new String[]{var6[0], "Computer AI"};
+        }`);
     if (path.endsWith('/BattleSessionController.java')) return source
       .replace('this.field_d.initializePlayerRoster(param0 ^ 1, var4, 0);', `$&
           if (this.field_d.playerCount == 2) {

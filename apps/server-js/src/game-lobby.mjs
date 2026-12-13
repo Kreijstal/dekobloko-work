@@ -483,6 +483,15 @@ export function createGameLobby(context, service, {
     enterRoom(opponent, room);
     startBattle(human, room);
   }
-  return {handle, disconnect, computerStep, startComputerMatch, clientLengths: {...service?.clientLengths, ...clientMatchLengths},
+  function setComputerPlayer(human, opponent, present) {
+    const room = memberships.get(human);
+    if (!room || room.owner !== human || room.rated || room.battle) return;
+    if (present && !memberships.has(opponent) && room.members.length < room.settings.capacity) {
+      enterRoom(opponent, room);
+    } else if (!present && memberships.get(opponent) === room) {
+      leaveRoom(opponent);
+    }
+  }
+  return {handle, disconnect, computerStep, startComputerMatch, setComputerPlayer, clientLengths: {...service?.clientLengths, ...clientMatchLengths},
     serverLengths: {...service?.serverLengths, ...serverMatchLengths}};
 }

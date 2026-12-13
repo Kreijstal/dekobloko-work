@@ -264,7 +264,9 @@ test('Kickabout can add and remove a computer in the local lobby without affecti
   assert.equal(roster.length, 2);
   assert.equal(roster[1].toString('ascii', 11, 22), 'Computer AI');
   assert.deepEqual(request(11, 1, 0), [Buffer.of(64, 0, 0)]);
-  assert.deepEqual(request(11, 7, 4, 2, 132, 0, 0, 0, 0), [Buffer.of(64, 0, 0)]);
+  assert.ok(request(11, 7, 4, 2, 132, 0, 0, 0, 0).every(b => b[0] === 10));
+  request(11, 7, 5, 2, 132, 2, 0, 0, 0);
+  assert.deepEqual(request(50).filter(b => b[0] !== 10), [Buffer.of(64, 0, 1, 2)]);
   setAi(false);
   setAi(false);
   assert.deepEqual(request(0), [Buffer.of(10, 10, 6, ...roster[1].subarray(3, 11), 0), Buffer.of(0)]);
@@ -293,7 +295,7 @@ test('Kickabout persists rated results once per game and account, and publishes 
   assert.deepEqual(ratingOf(play(240)), [1516, 1]);
   assert.deepEqual(updates.at(-1), {rating: 1516, games: 1, delta: 16, saved: true});
   assert.deepEqual(play(240), []);
-  play(11, 1, 4);
+  startUnrated(play, 'kickabout');
   assert.deepEqual(play(241), []);
   play(10);
   assert.deepEqual(play(240), []);
@@ -322,7 +324,7 @@ for (const [game, command] of Object.entries(resign)) test(game + ' rates only a
   const play = client(game, saved, 'Alice', server => server.setLocalAiPlayer(true));
   play(9);
   try {
-    play(11, 1, 4);
+    startUnrated(play, game);
     play(...command);
     assert.deepEqual(ratingOf(play(9)), [1500, 0]);
     play(11, 1, 0);
@@ -346,7 +348,8 @@ test('Arcanists sends one fresh 32-bit map seed per rated or unrated AI match', 
   const themes = [0, 8, 4];
   t.mock.method(Math, 'random', () => (themes[index] + 0.5) / 9);
   for (const [i, action] of [0, 4, 0].entries()) {
-    assert.deepEqual(request(11, 1, action), [Buffer.of(57, 0, 5, themes[i], ...seeds[i])]);
+    const frames = action ? startUnrated(request, 'arcanistsmulti') : request(11, 1, 0);
+    assert.deepEqual(frames, [Buffer.of(57, 0, 6, themes[i], ...seeds[i], 0)]);
   }
   assert.equal(index, 3);
   request(10);
@@ -370,12 +373,13 @@ test('Arcanists accepts all nine map IDs for rated and unrated games and can rev
     for (const invalid of [-2, 9, 1.5, '1', NaN]) server.setLocalAiMap(invalid);
     for (const action of [0, 4]) {
       const expected = seed + 1;
-      assert.deepEqual(request(11, 1, action), [Buffer.of(57, 0, 5, id, expected, expected, expected, expected)]);
+      const frames = action ? startUnrated(request, 'arcanistsmulti') : request(11, 1, 0);
+      assert.deepEqual(frames, [Buffer.of(57, 0, 6, id, expected, expected, expected, expected, 0)]);
     }
   }
   server.setLocalAiMap(-1);
   t.mock.method(Math, 'random', () => 0);
-  assert.deepEqual(request(11, 1, 4), [Buffer.of(57, 0, 5, 0, 19, 19, 19, 19)]);
+  assert.deepEqual(startUnrated(request, 'arcanistsmulti'), [Buffer.of(57, 0, 6, 0, 19, 19, 19, 19, 0)]);
   request(10);
   assert.equal(createBrowserGameServer({game: {internalName: 'arcanistsmulti'}, connectRemote() {}}).localAiMaps, null);
   assert.equal(createBrowserGameServer({game: {internalName: 'kickabout'}}).localAiMaps, null);
@@ -388,7 +392,30 @@ const computerOpenings = {
   voidhunters: 57, zombiedawnmulti: 57,
 };
 
-for (const game of lobbies) test(game + ' starts local computer games from both lobby buttons', () => {
+// Start Game opcode and a two-player selection from each native lobby.
+const roomCommands = {
+  arcanistsmulti: [57, 0, 9, 0], armiesofgielinor: [64, 3, 0, 0, 0, 0, 0],
+  bachelorfridge: [57, 0, 0, 0, 0, 0], brickabrac: [64, 0], chess: [57, 3],
+  dekobloko: [58, 0, 0, 0, 0, 0], kickabout: [50, 0, 0, 0, 0], pixelate: [57, 0, 0],
+  pool: [64, 2, 1, 0, 0], shatteredplans: [58, 0, 2, 0, 2, 0], steelsentinels: [57, 0, 0, 0],
+  tetralink: [57, 2], tombracer: [64, 0, 0], vertigo2: [57, 1, 0, 0], virogrid: [57, 2, 0],
+  voidhunters: [57, 0], zombiedawnmulti: [57, 4],
+};
+
+function hostRoom(request, game) {
+  const [, ...options] = roomCommands[game];
+  const frames = request(11, 3 + options.length, 4, 2, 68, ...options);
+  assert.ok(frames.every(b => b[0] === 10), 'creating a room should only return lobby packets');
+  assert.ok(frames.some(b => b[2] === 4 && b.includes('Alice')), 'Alice is the host');
+  return frames;
+}
+
+function startUnrated(request, game) {
+  hostRoom(request, game);
+  return request(roomCommands[game][0]).filter(b => b[0] !== 10);
+}
+
+for (const game of lobbies) test(game + ' lets the host prepare an unrated room before Start Game', () => {
   const saved = new Map();
   let setAi;
   const request = client(game, saved, 'Alice', server => {
@@ -401,17 +428,142 @@ for (const game of lobbies) test(game + ' starts local computer games from both 
   setAi(true);
   assert.equal(computers(request(0)).length, 1);
   try {
-    for (const action of [0, 4]) {
-      const received = request(11, 1, action).map(b => b[0]);
-      assert.ok(received.includes(computerOpenings[game]), game + ' opening ' + received);
-    }
+    assert.ok(request(11, 1, 0).some(b => b[0] === computerOpenings[game]), 'rated play');
+    const [start, ...options] = roomCommands[game];
+    const room = hostRoom(request, game);
+    assert.equal(room.filter(b => b[2] === 18).length, 2);
+    const edit = request(11, 3 + options.length, 5, 2, 128, ...options);
+    assert.ok(edit.every(b => b[0] === 10));
+    assert.ok(edit.some(b => b[2] === 20 && b[4] === 0 && b[5] & 16), 'private with spectators');
+    const received = request(start).map(b => b[0]);
+    assert.ok(received.includes(computerOpenings[game]), game + ' opening ' + received);
   } finally {
     request(10);
   }
   setAi(false);
   assert.equal(computers(request(9)).length, 0);
+  const solo = request(11, 1, 4);
+  assert.ok(solo.some(b => b[0] === 10 && b[2] === 4));
+  assert.equal(solo.filter(b => b[2] === 18).length, 1);
+  request(10);
   assert.equal(saved.has('funorb.local-ratings.' + game), false, 'closing must not award a win');
   assert.equal(saved.has('funorb.turn-game-ratings'), false);
+});
+
+for (const game of ['chess', 'arcanistsmulti', 'pool']) test(game + ' can host alone, invite, kick and leave', () => {
+  let setAi;
+  const request = client(game, new Map(), 'Alice', local => { setAi = local.setLocalAiPlayer; });
+  request(9);
+  const room = hostRoom(request, game);
+  assert.equal(room.filter(b => b[2] === 18).length, 1);
+  const [chat] = request(12, 4, 0, 4, 0xe7, 0xbc);
+  assert.equal(chat[2], 1, 'echo the message on the game channel');
+  assert.ok(chat.includes(Buffer.of(0, 1, ...Buffer.from('Alice'), 0, 4, 0xe7, 0xbc)));
+  assert.equal(request(15, 3, 1, 0, 1)[0][2], 1, 'quick chat stays in the room');
+  assert.ok(!request(roomCommands[game][0]).some(b => b[0] === computerOpenings[game]));
+  const joined = frames => frames.some(b => b[0] === 10 && b[2] === 18 && b.includes('Computer AI'));
+  const removed = frames => frames.some(b => b[0] === 10 && b[2] === 19);
+  setAi(true);
+  assert.ok(joined(request(0)));
+  const bot = [0, 0, 0, 0, 0, 0, 0, 2];
+  assert.ok(removed(request(11, 9, 7, ...bot)));
+  assert.ok(joined(request(11, 9, 6, ...bot)));
+  setAi(false);
+  assert.ok(removed(request(0)));
+  assert.ok(request(11, 3, 9, 0, 1).some(b => b[0] === 10 && b[2] === 0));
+  assert.equal(request(12, 4, 0, 4, 0xe7, 0xbc)[0][2], 0, 'leaving restores lobby chat');
+  setAi(true);
+  request(0);
+  assert.ok(joined(hostRoom(request, game)));
+  request(10);
+});
+
+test('Tomb Racer can request a starter profile before entering the room', () => {
+  const request = client('tombracer');
+  assert.deepEqual(request(75), [Buffer.of(86, 0, 1, 0)]);
+  assert.deepEqual(request(80, 0, 255, 0), []);
+  assert.deepEqual(request(96, 0, 1), []);
+  assert.deepEqual(request(97, 0, 1, 2, 3), []);
+  assert.deepEqual(request(77, 1, 0), []);
+  assert.deepEqual(request(76), []);
+  assert.deepEqual(request(9)[0], Buffer.of(14));
+  hostRoom(request, 'tombracer');
+  request(10);
+});
+
+test('Deko Bloko sets the local host ID only during the room', () => {
+  const request = client('dekobloko', new Map(), 'Alice', local => local.setLocalAiPlayer(true));
+  request(9);
+  const [identity, created] = hostRoom(request, 'dekobloko');
+  assert.equal(identity[2], 23);
+  assert.equal(identity.readBigUInt64BE(3), localPlayerId('Alice'));
+  assert.equal(created[2], 4);
+  const reset = Buffer.of(10, 9, 23, ...Array(8).fill(255));
+  assert.deepEqual(request(11, 3, 9, 0, 1).at(-1), reset);
+  assert.deepEqual(request(10), [Buffer.of(15)]);
+  request(9);
+  hostRoom(request, 'dekobloko');
+  request(11, 8, 5, 2, 128, 1, 3, 2, 1, 1);
+  const start = request(58).find(b => b[0] === 58);
+  assert.equal(start.readUInt16BE(3) & 0x100f, 0x1003, 'large bucket, speed 3');
+  assert.deepEqual(request(10), [reset, Buffer.of(15)]);
+});
+
+test('Arcanists applies room map and timer edits when the host starts', () => {
+  const request = client('arcanistsmulti', new Map(), 'Alice', server => server.setLocalAiPlayer(true));
+  request(9);
+  const created = request(11, 6, 4, 6, 128, 2, 9, 1).find(b => b[2] === 4);
+  assert.deepEqual([...created.subarray(5, 11)], [2, 0, 24, 2, 9, 0], 'two-player free-for-all');
+  const edit = request(11, 6, 5, 2, 68, 4, 1, 0);
+  assert.deepEqual([...edit.find(b => b[2] === 20).subarray(6, 9)], [4, 1, 0]);
+  const start = request(57).find(b => b[0] === 57);
+  assert.equal(start[3], 0, 'Giants Mountains');
+  assert.equal(start.at(-1), 4, '30 seconds per turn');
+  request(10);
+});
+
+test('Local simulations receive the edited options only when the host starts', () => {
+  for (const [game, options, expected] of [
+    ['bachelorfridge', [2, 1, 0, 2, 3], [2, 1, 3, 3, 3]],
+    ['steelsentinels', [1, 2, 0], [1, 2]],
+    ['tombracer', [2, 1], [5, 3]],
+    ['vertigo2', [1, 3, 2], [2, 14, 14, 10]],
+    ['voidhunters', [2], [2]],
+  ]) {
+    const request = client(game, new Map(), 'Alice', local => local.setLocalAiPlayer(true));
+    request(9);
+    hostRoom(request, game);
+    if (game === 'steelsentinels') {
+      request(11, 6, 5, 2, 68, 0, 0, 1);
+      assert.equal(request(57)[0][0], 11, 'explain the map restriction without leaving the room');
+    }
+    const edit = request(11, 3 + options.length, 5, 2, 68, ...options);
+    assert.ok(edit.every(b => b[0] === 10));
+    const start = request(roomCommands[game][0]).find(b => b[0] === computerOpenings[game]);
+    assert.deepEqual([...start.subarray(3, 3 + expected.length)], expected, game);
+    request(10);
+  }
+});
+
+test('Armies and Zombie Dawn can start on each available two-player map style', () => {
+  for (const game of ['armiesofgielinor', 'zombiedawnmulti']) {
+    const request = client(game, new Map(), 'Alice', local => local.setLocalAiPlayer(true));
+    request(9);
+    try {
+      for (let theme = 0; theme < 4; theme++) {
+        const armies = game === 'armiesofgielinor';
+        for (let size = 0; size < (armies ? 3 : 1); size++) {
+          hostRoom(request, game);
+          const options = armies ? [3, size, 0, theme, 0, 0] : [theme];
+          request(11, 3 + options.length, 5, 2, 68, ...options);
+          assert.ok(request(roomCommands[game][0]).some(b => b[0] === computerOpenings[game]),
+            game + ' theme ' + theme + ' size ' + size);
+        }
+      }
+    } finally {
+      request(10);
+    }
+  }
 });
 
 test('Local opponents are unavailable for single-player and remote sessions', () => {
@@ -488,6 +640,6 @@ test('Void Hunters can switch from a logged-in sandbox to a computer match', () 
   request(69, 0);
   request(57);
   assert.ok(request(9).some(b => b.includes('Computer AI')));
-  assert.deepEqual(request(11, 1, 0), [Buffer.of(57, 0, 0)]);
+  assert.deepEqual(request(11, 1, 0), [Buffer.of(57, 0, 1, 0)]);
   request(10);
 });

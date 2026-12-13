@@ -1,4 +1,4 @@
-import {arcanistsMaps, localSimulations, openLocalSimulation} from './local-computer.mjs';
+import {arcanistsMaps, arcanistsRoomMaps, localSimulations, openLocalSimulation} from './local-computer.mjs';
 // Browser-local FunOrb JS5 and account server. Wire layouts follow
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
 import {accountRecordCrc, createEscapeAccountService, localPlayerId} from './escape-account-service.mjs';
@@ -33,8 +33,7 @@ const escape = game.internalName === 'escapevector' ? createEscapeAccountService
 }) : null;
 const local = !connectRemote && !authenticate && !createAccountService;
 const localLobby = local && LOBBY_GAMES.has(game.internalName);
-const localKickabout = localLobby && game.internalName === 'kickabout';
-const computerMatch = localLobby && (localKickabout || localSimulations.has(game.internalName) || hasComputerTable(game.internalName));
+const computerMatch = localLobby && hasComputerTable(game.internalName);
 const localAiMode = computerMatch ? 'match' : null;
 const localAiMaps = localLobby && game.internalName === 'arcanistsmulti' ? arcanistsMaps : null;
 let localAiMap = -1;
@@ -44,7 +43,7 @@ function setLocalAiMap(index) {
 }
 let aiEnabled = false, aiLobby = null;
 const computer = {playerId: 2n, accountName: 'Computer AI'};
-const nativeResults = localKickabout || (localLobby && game.internalName !== 'voidhunters' && localSimulations.has(game.internalName));
+const nativeResults = localLobby && game.internalName !== 'voidhunters' && localSimulations.has(game.internalName);
 let ratingListener;
 function onLocalRating(listener) { ratingListener = listener; }
 const ratings = localLobby && createLocalRatings(game.internalName, storage, computer, result => ratingListener?.(result));
@@ -297,7 +296,7 @@ class GeobloxIsaac {
 
 function frameAccountPacket(state, opcode, payload) {
   const lengths = { 0: 0, 1: 16, 2: -2, 3: -1, 4: -1, 5: -1, 6: -2, 7: -1, 8: -2, 9: -1, 10: -1, 11: -1, 12: -1, 13: -1, 14: 0, 15: 0, 16: -1, 17: -1, 18: 1 };
-  const framing = localKickabout && opcode === 64 ? -2 : state.computerTable?.serverLengths?.[opcode] ?? accountService?.serverLengths?.[opcode] ?? lengths[opcode] ?? (payload.length ? -1 : 0);
+  const framing = state.computerTable?.serverLengths?.[opcode] ?? accountService?.serverLengths?.[opcode] ?? lengths[opcode] ?? (payload.length ? -1 : 0);
   const bytes = [(opcode + state.outboundIsaac.next()) & 255];
   if (framing === -1) bytes.push(payload.length & 255);
   if (framing === -2) bytes.push(payload.length >>> 8, payload.length & 255);
@@ -333,7 +332,11 @@ function updateAiRoster(state) {
 function setLocalAiPlayer(enabled) {
   if (!localAiMode || aiEnabled === enabled) return;
   aiEnabled = enabled;
-  if (aiLobby) updateAiRoster(aiLobby);
+  if (aiLobby) {
+    if (!enabled) aiLobby.computerTable?.setComputer?.(false);
+    updateAiRoster(aiLobby);
+    if (enabled) aiLobby.computerTable?.setComputer?.(true);
+  }
 }
 
 function sendLocalRating(state) {
@@ -343,6 +346,10 @@ function sendLocalRating(state) {
 }
 
 function stopComputerMatch(state) {
+  if (game.internalName === 'dekobloko' && state.localMatch && !state.localMatch.rated) {
+    // Restore the no-player sentinel before the old client exits the lobby.
+    frameAccountPacket(state, 10, [23, ...Array(8).fill(255)]);
+  }
   state.localMatch?.close();
   state.localMatch = null;
   state.computerTable?.close();
@@ -360,7 +367,7 @@ function handleLocalLobby(state, opcode, payload) {
     frameAccountPacket(state, 14, []);
     const {rating, games} = ratings.read().get(state);
     ratingListener?.({rating, games});
-    // Deko Bloko crashes on lobby exit after mode 23, but accepts ratings and roster rows.
+    // Deko Bloko needs its identity only while in a room.
     if (game.internalName !== 'dekobloko') frameAccountPacket(state, 10, [23, ...id]);
     aiLobby = state;
     sendLocalRating(state);
@@ -389,19 +396,22 @@ function handleLocalLobby(state, opcode, payload) {
     state.localLobbyPlayer = null;
     frameAccountPacket(state, 15, []);
   } else if (opcode === 11 && (payload[0] === 0 || payload[0] === 4)) {
-    if (aiEnabled && aiLobby === state) {
-      state.localMatch = ratings.begin(state, payload[0] === 0, () => sendLocalRating(state));
-      if (localKickabout) {
-        frameAccountPacket(state, 64, []);
-        return true;
-      }
-      state.computerTable = openLocalSimulation(game.internalName, state.localLobbyPlayer.name,
-        encodeCp1252(computer.accountName), (op, bytes) => frameAccountPacket(state, op, bytes), state.localMatch.rated, localAiMap)
-        ?? createComputerTable(game, state, computer, accountService, frameAccountPacket, state.localMatch);
-      if (state.computerTable) {
+    const rated = payload[0] === 0;
+    if (aiLobby === state && computerMatch && (!rated || aiEnabled)) {
+      state.localMatch = ratings.begin(state, rated, () => sendLocalRating(state));
+      const send = (op, bytes) => frameAccountPacket(state, op, bytes);
+      const openSimulation = options => openLocalSimulation(game.internalName, state.localLobbyPlayer.name,
+        encodeCp1252(computer.accountName), send, rated, localAiMap, options);
+      state.computerTable = createComputerTable(game, state, computer, accountService,
+        frameAccountPacket, state.localMatch, openSimulation);
+      if (rated) {
         state.computerTable.start();
-        return true;
+      } else {
+        if (game.internalName === 'dekobloko') frameAccountPacket(state, 10, [23, ...state.localLobbyPlayer.id]);
+        const arena = localAiMaps ? arcanistsRoomMaps.indexOf(localAiMap) : undefined;
+        state.computerTable.host(payload, aiEnabled, arena);
       }
+      return true;
     }
     if (aiLobby === state) aiLobby = null;
     state.localLobbyPlayer = null;
@@ -430,7 +440,7 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
     if (opcode === 9 || opcode === 10 || (opcode === 11 && (payload[0] === 0 || payload[0] === 4))) {
       stopComputerMatch(state);
     } else if (state.computerTable?.handle(opcode, payload)) {
-      if (opcode === 11 && payload[0] === 9) stopComputerMatch(state);
+      if (state.computerTable.left) stopComputerMatch(state);
       return;
     }
   }
