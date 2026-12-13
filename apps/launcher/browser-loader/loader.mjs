@@ -23,16 +23,46 @@ export function patchSource(source, sourcePath, loginModulus = LOGIN_MODULUS) {
   return patchGameCompatibility(patchSocketWriter(patchLoginEncryption(source, loginModulus)), sourcePath);
 }
 
+// Practice engines don't have a multiplayer podium. Keep both actions in
+// the browser's top layer so they're available in fullscreen and by keyboard.
+function showLocalResult(result, rematch, leave) {
+  const dialog = document.createElement('dialog');
+  const title = document.createElement('strong');
+  title.textContent = ['You won', 'You lost', 'Draw', 'Match over'][result - 240];
+  dialog.setAttribute('aria-label', title.textContent);
+  dialog.style.cssText = 'background:#112338;color:white;border:1px solid #6c94b8;border-radius:12px;padding:20px;text-align:center;font:18px system-ui;box-shadow:0 12px 40px #0008';
+  const actions = document.createElement('div');
+  actions.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px';
+  for (const [label, action] of [['Return to lobby', leave], ['Offer rematch', rematch]]) {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.style.cssText = 'cursor:pointer;color:white;border:1px solid #84aecf;border-radius:6px;padding:10px 16px;font:600 15px system-ui';
+    button.style.background = action === rematch ? '#1169a5' : '#263e55';
+    button.onclick = action;
+    actions.append(button);
+  }
+  dialog.append(title, actions);
+  dialog.oncancel = leave;
+  (document.fullscreenElement || document.body).append(dialog);
+  dialog.showModal();
+  return () => {
+    dialog.close();
+    dialog.remove();
+  };
+}
+
 // Each launch owns its endpoint and reset hook. Hosts supply storage, assets,
 // filesystem and presentation; this module owns game protocol and policy.
 export function createGameLauncher({game, storage, fetchAsset, diagnostics = {}, online}) {
   const localKickabout = !online && game.internalName === "kickabout";
   const simulate = !online && localSimulations.has(game.internalName);
-  const aiPatch = game.internalName === 'arcanistsmulti' ? '-local-ai-v9' : '-local-ai-v8';
-  const gamePatchAbi = sourcePatchAbi + (simulate ? aiPatch : '') + (gamePatchSuffix.get(game.internalName) ?? '')
+  const localChess = !online && game.internalName === 'chess';
+  const aiPatch = simulate || localChess ? '-local-ai-v10' : '';
+  const gamePatchAbi = sourcePatchAbi + aiPatch + (gamePatchSuffix.get(game.internalName) ?? '')
     + (LOBBY_GAMES.has(game.internalName) ? '-contact-prompt-v2' : '');
   const patchAbi = online ? `${gamePatchAbi}-rsa-${online.loginModulus}` : gamePatchAbi;
-  const server = createBrowserGameServer({game, storage, fetchAsset, diagnostics, connectRemote: online?.connect});
+  const server = createBrowserGameServer({game, storage, fetchAsset, diagnostics, connectRemote: online?.connect,
+    showLocalResult: simulate && typeof document !== 'undefined' ? showLocalResult : undefined});
   let detach = null;
   const configured = new WeakSet();
   return {
@@ -40,7 +70,7 @@ export function createGameLauncher({game, storage, fetchAsset, diagnostics = {},
     sourcePatchAbi: patchAbi,
     patchSource: (source, sourcePath) => patchSource(
       localKickabout ? patchKickaboutComputerMatch(source, sourcePath)
-        : simulate ? patchLocalSimulation(source, '/' + sourcePath, game.internalName) : source, sourcePath, online?.loginModulus),
+        : simulate || localChess ? patchLocalSimulation(source, '/' + sourcePath, game.internalName) : source, sourcePath, online?.loginModulus),
     configure(controller, {fileSystem, codeBase, runtimeManifest, sourceIdentity, decoder = globalThis.pako} = {}) {
       detach?.();
       configureApplet(controller, game, {codeBase, simpleMode: !online});

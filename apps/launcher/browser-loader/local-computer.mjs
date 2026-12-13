@@ -14,9 +14,7 @@ export const arcanistsMaps = Object.freeze([
 // The lobby moves Grassy Hills to the front of the arena list.
 export const arcanistsRoomMaps = Object.freeze([3, 0, 1, 2, 4, 5, 6, 7, 8, -1]);
 
-export function openLocalSimulation(slug, name, computer, send, rated, map = -1, options, count = 1, watch = false, rotation) {
-  const opening = localSimulations.get(slug);
-  if (!opening) return null;
+function simulationOpening(slug, name, computer, rated, map, options, count, watch, rotation) {
   const firstName = watch ? computer : name;
   const secondName = watch ? [...'Computer 2'].map(c => c.charCodeAt(0)) : computer;
   let bytes = [];
@@ -55,20 +53,84 @@ export function openLocalSimulation(slug, name, computer, send, rated, map = -1,
     const length = Math.min([1, 5, 10, total][lengthOption], total - level);
     bytes = [mode + 1, level, level, length, 0, 0, 0, 0, Number(rated), watch ? 0 : 2, 2, ...firstName, 0, ...secondName, 0, 0];
   }
+  return bytes;
+}
+
+// These applets have usable multiplayer results screens even when the
+// simulation runs locally. The others finish on a practice screen.
+const nativeRematch = {pixelate: 61, tombracer: 67, kickabout: 75};
+
+export function openLocalSimulation(slug, name, computer, send, rated, map = -1, options, count = 1, watch = false, rotation,
+    showResult, leave) {
+  const opening = localSimulations.get(slug);
+  if (!opening) return null;
+  const offer = nativeRematch[slug];
+  let finished = false, closed = false, dismiss;
+  function start() {
+    send(opening, simulationOpening(slug, name, computer, rated, map, options, count, watch, rotation));
+  }
+  function close() {
+    if (closed) return;
+    closed = true;
+    dismiss?.();
+  }
+  function rematch() {
+    if (closed || watch || !finished) return;
+    finished = false;
+    dismiss?.();
+    dismiss = undefined;
+    rated = false;
+    start();
+  }
+  function finish(result) {
+    if (closed || watch || finished) return;
+    finished = true;
+    if (!offer) dismiss = showResult?.(result, rematch, () => {
+      if (closed || !finished) return;
+      close();
+      leave();
+    });
+  }
   return {
     serverLengths: {[opening]: -2, 59: 0, 62: 5},
-    clientLengths: slug === 'pixelate' ? {57: 0, 58: 3, 59: 0, 60: 0, 61: 0, 64: 0} : {},
-    start() { send(opening, bytes); },
-    handle(opcode) {
-      if (slug === 'pixelate' && opcode === 60) send(62, [1, 0, 0, 0, 1]);
-      if (slug === 'pixelate' && opcode === 61) send(59, []);
-      return false;
+    clientLengths: slug === 'pixelate' ? {57: 0, 58: 3, 59: 0, 60: 0, 61: 0, 64: 0}
+      : slug === 'kickabout' ? {75: 1} : slug === 'tombracer' ? {67: 0} : {},
+    start, close,
+    handle(opcode, body) {
+      if (opcode >= 240 && opcode <= 243) finish(opcode);
+      else if (slug === 'pixelate' && opcode === 60 && !finished && !watch) {
+        finish(241);
+        send(62, [1, 0, 0, 0, 1]);
+      } else if (opcode === offer && (slug !== 'kickabout' || body[0] === 3)) rematch();
+      else return false;
+      return true;
     },
-    close() {},
   };
 }
 
 export function patchLocalSimulation(source, path, slug) {
+  if (slug === 'chess') {
+    // Keep the replay controls on their own row (35). The client already
+    // maintains a translated rematch caption (36). Hide it for spectators.
+    if (path.endsWith('/ChessMatchStatsSubmission.java')) return source.replace(
+      'new int[]{32, 35, 11}', 'new int[]{32, 35, 35, 11}');
+    if (path.endsWith('/ChessMatchSession.java')) return source.replace(
+      'final void handleOnlineMatchResult(int param0) {', `$&
+        ChessMatchStatsSubmission.field_q[3][2] = this == MatchingFieldValidator.field_p ? 36 : 35;`);
+    if (path.endsWith('/ChessScreenController.java')) return source
+      // The export has draw and resign wired to each other's captions.
+      .replace(/MatchingFieldValidator\.field_p\.send(DrawOfferAction\(true\)|ResignRequest\(28\));/g,
+        (_, action) => action.startsWith('Draw')
+          ? 'MatchingFieldValidator.field_p.sendResignRequest(28);'
+          : 'MatchingFieldValidator.field_p.sendDrawOfferAction(true);')
+      .replace('var4 = ChessMatchStatsSubmission.field_q[this.field_c][param2];', `$&
+        if (var4 == 36) {
+          if (MatchingFieldValidator.field_p != null && this.field_e.isClickOrConfirmRequested((byte) 91)) {
+            EditableTextField.field_U.writeCipheredByte(61, -87);
+          }
+          return;
+        }`);
+  }
   // The published catalog dropped these three successful connection branches.
   // Restore the corresponding repaired export only for the older local clients.
   if (slug === 'arcanistsmulti' && path.endsWith('/StatusDialog.java')) {
@@ -185,7 +247,7 @@ export function patchLocalSimulation(source, path, slug) {
   if (slug === 'vertigo2') {
     if (path.endsWith('/MatchSession.java')) return source.replace(
       'final void finishMatch(byte param0, int param1) {', `$&
-        if (!this.field_a && this.field_j == 2 && this.field_l.length == 2) {
+        if (!this.field_a && (this.field_j == 1 || this.field_j == 2) && this.field_l.length == 2) {
           LobbyRoom.field_Wb.writeCipheredByte(param1 < 0 ? 242 : 240 + param1, 119);
         }`);
     if (path.endsWith('/Vertigo2.java')) return source
@@ -204,6 +266,13 @@ export function patchLocalSimulation(source, path, slug) {
             this.field_D.tickMatch(this.field_L, 20, this.field_F);`);
   }
   if (slug === 'tombracer') {
+    if (path.endsWith('/StandingsPhase.java')) return source
+      .replace('if (this.screen.field_D &&', 'if ((this.screen.field_D || (this.screen.matchState.playerCount > 1 && !TextBlockLayout.watchingAi)) &&')
+      .replace('this.screen.endMatch(false, true, 0);', `if (!this.screen.field_D && this.screen.matchState.playerCount > 1) {
+            CollisionGridEntryNodeBase.field_k.writeCipheredOpcode(9, -2988);
+            return;
+          }
+          $&`);
     if (path.endsWith('/TombRacer.java')) return source.replace(
       'final boolean handleGamePacket(int param0, BitPacketBuffer param1, byte param2) {', `$&
         if (param0 == 64) {
@@ -240,8 +309,8 @@ export function patchLocalSimulation(source, path, slug) {
           }`);
     if (path.endsWith('/MatchScreen.java')) return source
       .replace('this.matchState.declareWinner(param0, (byte) 119);', `$&
-        if (this.protocol == null && this.matchState.playerCount == 2) {
-          CollisionGridEntryNodeBase.field_k.writeCipheredOpcode(param0 < 0 ? 242 : 240 + param0, -2988);
+        if (this.protocol == null && this.matchState.playerCount > 1) {
+          CollisionGridEntryNodeBase.field_k.writeCipheredOpcode(param0 < 0 ? 242 : param0 == 0 ? 240 : 241, -2988);
         }`)
       .replace('this.inputQueues[param1].push(79, var3);', `if (this.protocol == null && this.matchState.playerCount > 1 && param1 == 0) {
           int tick = this.matchState.getSimulationTick((byte) 115, 0);
@@ -261,6 +330,7 @@ export function patchLocalSimulation(source, path, slug) {
     private static int computerTheme;
     private static int computerSeed;
     private static int computerClock;
+    static int pendingArenaTrack;
     static String[] localPlayers;
     static boolean spectating;
 
@@ -287,11 +357,24 @@ export function patchLocalSimulation(source, path, slug) {
     static void finishComputerMatch(int result) {
         // Use the practice exit once, allowing its screen transition to finish.
         if (DecimalCheckHelpers.field_h) return;
+        pendingArenaTrack = 0;
         StatusMessageHelpers.field_e.writeOpcode((byte) -59, result);
         SpriteState.field_z.returnToLobby(-111, false);
         DecimalCheckHelpers.field_h = true;
         MusicCrossfadeStream.field_A = false;
     }`)
+      // The practice reset only tries the soundtrack once. A quick login can
+      // start a match before the loader has decoded the map's instruments.
+      .replace('this.loadResources(obfuscationGuard + 15522);', `$&
+          if (pendingArenaTrack != 0) {
+            if (SpriteState.field_z == null || SpriteState.field_z.field_V.playerNames != localPlayers) {
+              pendingArenaTrack = 0;
+            } else if ((BitHelpers.field_c & 1) != 0 && DelegatingCanvas.field_c[pendingArenaTrack] != null) {
+              // Even loading steps decode a track, the following odd step prepares its patches.
+              SpellProjectile.playMusic(DelegatingCanvas.field_c[pendingArenaTrack], 3);
+              pendingArenaTrack = 0;
+            }
+          }`)
       .replace('if (LoginMessageTable.field_g == 57 ||', `if (LoginMessageTable.field_g == 57) {
                   ScreenTransitionHelpers.switchToRequestedScreen((byte) 80);
                   PlayerInfoPanel.field_Ob = false;
@@ -315,10 +398,6 @@ export function patchLocalSimulation(source, path, slug) {
               SpriteState.field_z = new BattleScreen(false, computerMatch ? computerClock : 0, computerMatch ? computerTheme : 3, false, var4_ref_String__, computerMatch && spectating ? -2 : 0, var5_array, var6, var7, computerMatch ? computerSeed : 0, 0,`)
       .replace('ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);',
         'ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, computerMatch ? -1 : 14, -1); computerMatch = false;');
-    // Let the game cast its emergency teleport, but don't ask a spectator
-    // to confirm the water tutorial on behalf of the first AI player.
-    if (path.endsWith('/WhirlpoolHasher.java')) return source.replace(
-      'field_k = 6;', 'if (GradientBarButton.field_O.playerNames != ArcanistsMulti.localPlayers) $&');
     if (path.endsWith('/DelegatingCanvas.java')) return source.replace(
       /if \(StatefulTextPainter.field_p == 6\) \{\s+if \(null == GradientBarButton.field_O.getUnitByOwner\(0, true\)\) \{/,
       `$&
@@ -328,6 +407,10 @@ export function patchLocalSimulation(source, path, slug) {
               return;
             }`);
     if (path.endsWith('/BattleScreen.java')) return source
+      // This tutorial helper casts on unit zero on every frame. In a match
+      // players choose their own gate and bots act once on their own turn.
+      .replace('WhirlpoolHasher.resetTutorialUnit(var6, true);',
+        'if (this.field_V.playerNames != ArcanistsMulti.localPlayers) $&')
       .replace('this.field_V.isGameOver(this.field_J, -93)) {', `$&
                 if (this.field_V.playerNames == ArcanistsMulti.localPlayers) {
                   boolean home = this.field_V.getUnitByOwner(0, true) != null;
@@ -361,6 +444,23 @@ export function patchLocalSimulation(source, path, slug) {
             Battle game = GradientBarButton.field_O;
             int current = game.getCurrentPlayer(false);
             var2 = game.getUnitByOwner(current, true);
+            BattleUnit wizard = (BattleUnit) var2;
+            if (wizard != null && wizard.y >= game.arenaHeight + 128 && wizard.getLinkedUnit(24501) == null) {
+              // Look outwards from the middle for surviving ground. Reuse
+              // the game's landing check and its normal charge/health cost.
+              for (int i = 0; i < game.arenaWidth / 32; i++) {
+                int x = game.arenaWidth / 2 + ((i & 1) == 0 ? i : -i - 1) * 16;
+                if (x < wizard.size || x >= game.arenaWidth - wizard.size) continue;
+                int y = 0;
+                while (y < game.arenaHeight && game.terrainSprite.field_m[y * game.arenaWidth + x] == 0) y++;
+                if (y == game.arenaHeight || !game.canStandAt(x, wizard, -16, y - 4)) continue;
+                game.queueAction(current, 4, (byte) 77, 0, x, y - 4, y - 4, wizard.unitId, x);
+                break;
+              }
+              // With no safe destination, end the turn and take water damage.
+              game.setAnimating(true);
+              return;
+            }
             var4 = null;
             for (int i = 0, targets = 0; i < game.playerCount; i++) {
               BattleUnit other = game.getUnitByOwner(i, true);
@@ -373,6 +473,8 @@ export function patchLocalSimulation(source, path, slug) {
           }`)
       .replace('GradientBarButton.field_O.setCurrentPlayer(-4207, 3);', 'if (GradientBarButton.field_O.playerNames != ArcanistsMulti.localPlayers) $&');
     if (path.endsWith('/BattleResetHelpers.java')) return source
+      .replace('if (DelegatingCanvas.field_c[GradientBarButton.field_O.getArenaTheme(-31497) + 1] != null) {',
+        'if (computer) ArcanistsMulti.pendingArenaTrack = GradientBarButton.field_O.getArenaTheme(-31497) + 1; else $&')
       .replace('WhirlpoolHasher.field_k = 0;', `boolean computer = GradientBarButton.field_O.playerNames == ArcanistsMulti.localPlayers;
           WhirlpoolHasher.field_k = computer ? 5 : 0;`)
       .replace('GradientBarButton.field_O.setSeed(3, true);', 'if (!computer) { $&')
@@ -386,6 +488,11 @@ export function patchLocalSimulation(source, path, slug) {
         '$& } else if (ArcanistsMulti.spectating) ClientIOException.updateAiTargets(-20602);');
   }
   if (slug === 'voidhunters') {
+    if (path.endsWith('/MissionState.java')) return source.replace(
+      'this.setMissionPhase(6, -7, Particle.field_l * 10);', `$&
+          if (WaterNoiseGpuMaterialEffect.computerSeats > 1 && !this.hasNextRound(24416)) {
+            RequestNewestBlackboxRecording.field_p.writeIsaacByte(24335, 243);
+          }`);
     if (path.endsWith('/VoidHunters.java')) return source
       // The title screen can keep a sandbox running behind the menu. Lobby
       // entry must retire it or the applet treats the roster as in-game chat.
@@ -396,6 +503,13 @@ export function patchLocalSimulation(source, path, slug) {
             GetMessageFadetime.field_o = false;
             SetShipTeamAction.field_f = false;
             IntegerRecordWritePackets.field_a = false;
+          }`)
+      .replace('if (param0 == 14) {', `$&
+          if (WaterNoiseGpuMaterialEffect.computerSeats > 1) {
+            WaterNoiseGpuMaterialEffect.computerSeats = 0;
+            MatchingFieldValidator.field_g = null;
+            GetThrusterSmallForce.field_o = false;
+            GetMessageFadetime.field_o = false;
           }`)
       .replace('private final void handleServerPacket(int param0, int param1) {', `$&
         if (param0 == 57) {
@@ -451,19 +565,21 @@ export function patchLocalSimulation(source, path, slug) {
               }
               $&`);
     if (path.endsWith('/GameplayController.java')) return source
+      .replace('class GameplayController {', '$&\n    private boolean localAiMatch;')
       .replace('this.field_e = new int[var3];', `$&
-          if (this.world.field_j && this.world.playerCount == 1 && this.world.computerPlayerCount == 1 && this.field_W.length == 2) {
+          if (this.localAiMatch && this.world.playerCount == 1 && this.world.computerPlayerCount == 1 && this.field_W.length == 2) {
             Sentinel first = this.field_W[0], second = this.field_W[1];
             int outcome = Integer.compare(first.field_vb, second.field_vb);
             if (first.playerId != 0) outcome = -outcome;
             ClockAndCookieHelpers.field_g.writeCipheredOpcode(outcome == 0 ? 242 : outcome > 0 ? 240 : 241, (byte) -117);
-          }`)
+          } else if (this.localAiMatch) ClockAndCookieHelpers.field_g.writeCipheredOpcode(243, (byte) -117);`)
       // Training uses this constructor too. Only the local match opening
       // supplies extra players. Preserve the original count for every mission.
       .replace(/GameplayController\((boolean param0, int param1, [^)]+)\) \{/, `$&
         this(param0, param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, 0);
     }
-    GameplayController($1, int bots) {`)
+    GameplayController($1, int bots) {
+        this.localAiMatch = bots > 0;`)
       .replace('param7, var12_int, param8, param9, param10);',
         'param7, bots > 0 ? -bots : var12_int, param8, param9, param10);');
     if (path.endsWith('/CombatWorld.java')) return source
@@ -540,8 +656,8 @@ export function patchLocalSimulation(source, path, slug) {
             for (int seat = ReportReasonDialog.watchingAi ? 0 : 1; seat < this.field_d.playerCount; seat++) this.field_d.submitComputerOrders(seat);`);
     if (path.endsWith('/BattleState.java')) return source
       .replace('final void endMatch(boolean param0, int param1) {', `$&
-        if (this.playerCount == 2) {
-          StandardContentDialog.field_fb.writeCipheredByte(param1 < 0 ? 242 : 240 + param1, (byte) 108);
+        if (this.playerCount > 1) {
+          StandardContentDialog.field_fb.writeCipheredByte(param1 < 0 ? 242 : param1 == 0 ? 240 : 241, (byte) 108);
         }`)
       .replace('final void submitPlayerOrders(', `final void submitComputerOrders(int seat) {
         CreatureOrder[] orders = new CreatureOrder[7];

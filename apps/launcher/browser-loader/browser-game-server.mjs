@@ -25,7 +25,7 @@ const GEOBLOX_LOGIN_PRIVATE_EXPONENT =
 const ENCRYPTED_MEMBER_DATA = new Set(["escapevector", "holdtheline", "torquing"]);
 
 export { GEOBLOX_LOGIN_MODULUS as LOGIN_MODULUS, ENCRYPTED_MEMBER_DATA };
-export function createBrowserGameServer({ game, storage = globalThis.localStorage, fetchAsset = globalThis.fetch,
+export function createBrowserGameServer({ game, storage = globalThis.localStorage, fetchAsset = globalThis.fetch, showLocalResult,
   diagnostics = {}, authenticate, maxPendingJs5Requests = Infinity, connectRemote, createAccountService }) {
 if (game.internalName === 'escapevector') diagnostics.accountProtocol = 'escapevector-local-v1';
 const escape = game.internalName === 'escapevector' ? createEscapeAccountService({
@@ -60,7 +60,7 @@ const rotation = {
     return this[key] = value;
   },
 };
-const nativeResults = localLobby && game.internalName !== 'voidhunters' && localSimulations.has(game.internalName);
+const nativeResults = localLobby && localSimulations.has(game.internalName);
 let ratingListener;
 function onLocalRating(listener) { ratingListener = listener; }
 const ratings = localLobby && createLocalRatings(game.internalName, storage, available[0], result => ratingListener?.(result));
@@ -398,7 +398,8 @@ function beginTable(state, rated, watching = false) {
   }
   const openSimulation = (options, bots, watch) => openLocalSimulation(game.internalName,
     state.localLobbyPlayer.name, encodeCp1252(bots[0].accountName),
-    (op, bytes) => sendMatchPacket(state, op, bytes), rated, localAiMap, options, bots.length, watch, rotation);
+    (op, bytes) => sendMatchPacket(state, op, bytes), rated, localAiMap, options, bots.length, watch, rotation,
+    showLocalResult, () => handleLocalLobby(state, 9));
   state.computerTable = createComputerTable(game, state, computers, accountService,
     sendMatchPacket, state.localMatch, openSimulation, rotation, watching);
   if (!rated && game.internalName === 'dekobloko') frameAccountPacket(state, 10, [23, ...state.localLobbyPlayer.id]);
@@ -527,9 +528,13 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
   }
   if (opcode === 2 && payload.length === 3) { answerArchiveKeyRequest(state, payload[0], readU16(payload, 1)); return; }
   if (local && state.accountName && state.playerId == null) state.playerId = localPlayerId(state.accountName);
-  // Local applets report the final seat once the client simulation ends.
-  if (nativeResults && opcode >= 240 && opcode <= 242) {
-    if (state.playing) state.localMatch?.result(opcode === 242 ? -1 : opcode - 240);
+  // 243 is the end of a practice match without a ladder result.
+  if (nativeResults && opcode >= 240 && opcode <= 243) {
+    if (game.internalName === 'voidhunters' && opcode !== 243) return;
+    if (state.playing && !state.watching) {
+      if (opcode !== 243) state.localMatch?.result(opcode === 242 ? -1 : opcode - 240);
+      state.computerTable?.handle(opcode, payload);
+    }
     return;
   }
   if (state.localMatch) {
@@ -700,7 +705,7 @@ function processEmbeddedAccountPackets(state) {
   const fixedLengths = new Map([[0, 0], [1, 0], [7, 2], [9, 0], [10, 0], [17, 0], [58, 0], [59, 1], [61, 0], [62, 0], [63, 0]]);
   // Opcode 2 is the archive key request: archive byte, group short.
   fixedLengths.set(2, 3);
-  if (nativeResults) for (const result of [240, 241, 242]) fixedLengths.set(result, 0);
+  if (nativeResults) for (const result of [240, 241, 242, 243]) fixedLengths.set(result, 0);
   // Void Hunters reports entering and leaving offline play while connected.
   // Its empty status packet can arrive before the first lobby request.
   if (local && game.internalName === 'voidhunters') {

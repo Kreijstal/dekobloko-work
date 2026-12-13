@@ -15,6 +15,7 @@ const rules = {
   moveReplyLength: 5,
   resignOpcode: 59,
   drawOpcode: 60,
+  rematchOpcode: 61,
   createBoard: () => ({chess: new Chess(), moves: []}),
   startPacket({match, options: [timeControl], rated}, seat, replay) {
     const packet = new PacketBuilder().u8(timeControl).u8(rated ? 1 : 0).u8(2).i8(seat);

@@ -230,6 +230,7 @@ export function createShatteredMatch({members, options, send, rated, rateResult,
     start: startRound,
     computerStep(player) {
       const seat = members.indexOf(player);
+      if (winner !== undefined && rematchVotes && !(rematchVotes & (1 << seat))) return this.command(player, 65);
       if (winner !== undefined || submitted.has(seat) || !living().includes(seat)) return;
       const systems = state.map.systems;
       const orders = drafts[seat];

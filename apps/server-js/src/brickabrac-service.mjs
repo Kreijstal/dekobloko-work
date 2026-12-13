@@ -156,6 +156,7 @@ function createBrickABracMatch({members, options, send, rated, rateResult, start
     start: startRound,
     computerStep(player) {
       const seat = members.indexOf(player);
+      if (finished && rematchVotes && !(rematchVotes & (1 << seat))) return this.command(player, 67);
       if (!active.has(seat) || finished || !boards[seat]) return;
       const mask = boards[seat].computerInput();
       const controls = mask * 0x2492;

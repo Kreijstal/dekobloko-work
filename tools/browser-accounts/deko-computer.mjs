@@ -44,7 +44,9 @@ export function createDekoComputer(player, opponents, send, match, settings, wat
     timer = setInterval(() => {
       for (const bot of manager.bots) {
         if (game.state === 'playing') manager._play_turn(bot, game);
-        if (!watching && game.state === 'finished' && !(game.rematch_mask & (1 << bot.player_slot))) game.handle_rematch_action(bot);
+        if (!watching && game.state === 'finished' && game.rematch_mask && !(game.rematch_mask & (1 << bot.player_slot))) {
+          game.handle_rematch_action(bot);
+        }
       }
     }, 80);
     timer.unref?.();

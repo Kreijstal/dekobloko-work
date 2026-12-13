@@ -33,6 +33,38 @@ public final class ArcanistsComputerProbe {
         game.addUnit((byte) -116, ally);
         if (cycle.invoke(screen, 10781) != ally || cycle.invoke(screen, 10781) != wizard)
             throw new AssertionError("C did not cycle between the wizard and its summon");
+
+        // A submerged bot used to trigger the tutorial's seat-zero gate on
+        // every frame. Run the actual queued spell on the reported map.
+        GradientBarButton.field_O = game;
+        game.setCurrentPlayer(-4207, 1);
+        game.resetTurnState(-111);
+        game.runUntilIdle((byte) 72);
+        BattleUnit bot = game.getUnitByOwner(1, true);
+        int x = wizard.x, y = wizard.y;
+        game.eraseUnitMask(bot, 0);
+        bot.y = game.arenaHeight + 128;
+        bot.subpixelY = bot.y << 4;
+        ClientIOException.updateAiTargets(-20602);
+        if (!game.hasPendingActions(-127)) throw new AssertionError("No gate queued for submerged bot");
+        game.runUntilIdle((byte) 72);
+        if (wizard.x != x || wizard.y != y) throw new AssertionError("Gate moved seat zero");
+        if (bot.y >= game.arenaHeight || game.hasPendingActions(-127))
+            throw new AssertionError("Gate did not finish above water");
+        game.updateTurnTimer((byte) 88, 0);
+        game.advanceToNextPlayer(-1);
+        if (game.getCurrentPlayer(false) != 2) throw new AssertionError("Turn did not advance after gate");
+
+        // Destroying all available ground must not cause another attempt.
+        BattleUnit next = game.getUnitByOwner(2, true);
+        game.resetTurnState(-111);
+        game.eraseUnitMask(next, 0);
+        next.y = game.arenaHeight + 128;
+        next.subpixelY = next.y << 4;
+        Arrays.fill(game.terrainSprite.field_m, (byte) 0);
+        ClientIOException.updateAiTargets(-20602);
+        if (!game.isAnimating(true) || game.hasPendingActions(-127))
+            throw new AssertionError("No landing should end the bot's turn without a cast");
     }
 
     private static void run(int theme, int seats, boolean spectating) {

@@ -716,10 +716,11 @@ export function patchKickaboutComputerMatch(source, sourcePath) {
           }`);
   }
   if (sourcePath.endsWith('GameOverView.java')) {
-    // No network peer can accept a rematch or award account rewards.
+    // Use the ordinary rematch control (75, action 3) for a local player.
     return source
       .replace('var3_int = this.field_c[param0].kind;', `var3_int = this.field_c[param0].kind;
-          if (var3_int == 11 && MachineTokenStorageSupport.field_e.localAiMatch) return false;`)
+          if (var3_int == 11 && MachineTokenStorageSupport.field_e.localAiMatch) return !MachineTokenStorageSupport.field_e.watchingAi;`)
+      .replace(/if \(param1 == 11 &&\s+this.field_f &&/, 'if (param1 == 11 && (this.field_f || MachineTokenStorageSupport.field_e.localAiMatch) &&')
       .replace('var5 = IsSixCommand.field_C.paragraphHeight(var4, 380, 16);', `if (MachineTokenStorageSupport.field_e.localAiMatch) {
               var4 = "Local AI match. See the toolbar for your rating.";
             }
@@ -800,6 +801,7 @@ export function patchKickaboutComputerMatch(source, sourcePath) {
           return;
         }`)
     .replace('ServerTextTemplate.setLoadingDestination(0, 115);', `if (this.localAiMatch) {
+            FootballerAiOverlaySupport.field_d.writeIsaacByte(9, (byte) 112);
             FriendsListPanel.field_Db = true;
             TextButton.field_B = true;
             DelayedServerPacket.requestScreenTransition(-3, false, -2);

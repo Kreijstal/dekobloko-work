@@ -1172,8 +1172,9 @@ export function createZombieDawnMatch({members, map: level, send, rated, getRati
   return {
     start,
     computerStep(player) {
-      if (result) return;
       const seat = members.indexOf(player);
+      if (result && votes && !(votes & (1 << seat))) return this.command(player, 61);
+      if (result) return;
       for (const unit of world.units.values()) {
         if (unit.team !== seat || unit.engagement || unit.route.length) continue;
         const targets = world.humans.size ? [...world.humans.values()] :

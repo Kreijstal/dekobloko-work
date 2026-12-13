@@ -759,6 +759,7 @@ export function createArmiesBattle({members, options, maps, send, loadoutFor, aw
     start: startRound,
     computerStep(player) {
       const seat = members.indexOf(player);
+      if (ended && rematchVotes && !(rematchVotes & (1 << seat))) return voteForRematch(seat);
       if (ended || eliminated & (1 << seat)) return;
       if (!opponents[seat].gods) {
         const unlocked = GOD_IDS.filter(id => opponents[seat].unlockMasks[id + 1]);

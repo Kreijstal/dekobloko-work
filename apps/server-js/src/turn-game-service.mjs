@@ -404,6 +404,10 @@ export function createTurnGameService(context, rules) {
   function computerStep(player) {
     const room = memberRooms.get(player);
     const match = room?.match;
+    // Either seat can offer a rematch, regardless of whose turn ended the game.
+    if (match?.rematchOffers && !(match.rematchOffers & (1 << match.seats.indexOf(player)))) {
+      return handle(player, rules.rematchOpcode, []);
+    }
     if (!match || match.seats[match.active] !== player || match.winner !== PLAYING) return;
     const move = context.chooseMove(match.board, match.active);
     if (!move) return false;

@@ -440,7 +440,7 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
     if (LoginMessageTable.field_g == 57 ||
     SpriteState.field_z = new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);`;
   const patched = local.patchSource(opening, 'ArcanistsMulti.java');
-  assert.match(local.sourcePatchAbi, /local-ai-v9/);
+  assert.match(local.sourcePatchAbi, /local-ai-v10/);
   assert.match(patched, /if \(computerMatch\) prepareComputerPlayers\(var5_array, var6\);\s+SpriteState.field_z = new BattleScreen/);
   assert.ok(patched.includes('int seat = spectating ? 0 : 1; seat < localPlayers.length'));
   assert.ok(patched.includes('computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);'));
@@ -468,9 +468,17 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
   const spawn = 'BattleUnit(int unitType, int x, int y, int unitId, Battle battle, int ownerPlayer) {';
   assert.equal(local.patchSource(spawn, 'BattleUnit.java'), spawn);
   assert.equal(online.patchSource(spawn, 'BattleUnit.java'), spawn);
-  const water = 'field_k = 6;';
-  assert.match(local.patchSource(water, 'WhirlpoolHasher.java'), /playerNames != ArcanistsMulti.localPlayers\) field_k = 6;/);
-  assert.equal(online.patchSource(water, 'WhirlpoolHasher.java'), water);
+  const water = 'WhirlpoolHasher.resetTutorialUnit(var6, true);';
+  assert.match(local.patchSource(water, 'BattleScreen.java'),
+    /playerNames != ArcanistsMulti.localPlayers\) WhirlpoolHasher.resetTutorialUnit/);
+  assert.equal(online.patchSource(water, 'BattleScreen.java'), water);
+  const music = 'if (DelegatingCanvas.field_c[GradientBarButton.field_O.getArenaTheme(-31497) + 1] != null) {';
+  assert.ok(local.patchSource(music, 'BattleResetHelpers.java').includes('if (computer) ArcanistsMulti.pendingArenaTrack ='));
+  assert.equal(online.patchSource(music, 'BattleResetHelpers.java'), music);
+  const load = 'this.loadResources(obfuscationGuard + 15522);';
+  assert.match(local.patchSource(load, 'ArcanistsMulti.java'),
+    /DelegatingCanvas.field_c\[pendingArenaTrack\] != null[\s\S]*playMusic\(DelegatingCanvas.field_c\[pendingArenaTrack\], 3\);\s+pendingArenaTrack = 0;/);
+  assert.equal(online.patchSource(load, 'ArcanistsMulti.java'), load);
   for (const prefix of ['', 'BattleUnit ']) {
     const target = prefix + 'var4 = GradientBarButton.field_O.getUnitByOwner(0, true);';
     const ai = local.patchSource(target, 'ClientIOException.java');

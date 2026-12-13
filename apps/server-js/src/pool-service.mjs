@@ -446,6 +446,7 @@ function createPoolMatch({members, options, send, rated, rateResult, startUnrate
   return {
     start, command, leave,
     computerStep(player) {
+      if (phase === 'finished' && votes.size && !votes.has(player)) return command(player, 68, []);
       if (phase === 'intro') return command(player, 73, Buffer.alloc(0));
       if (phase === 'shot') {
         pending.checked.add(player);
