@@ -8,6 +8,36 @@ import {createDungeonAssaultService} from '../../apps/server-js/src/dungeon-assa
 import {createCatalogHighscores} from '../../apps/server-js/src/catalog-highscores.mjs';
 import {createZombieDawnProfile, createZombieDawnMultiplayerProfile} from '../../apps/server-js/src/zombie-dawn-profile.mjs';
 
+// DropTargetWidget and TextAndBitHelpers list the rewards in mission order.
+// The third training mission also opens the first Sentinel in the designer.
+const steelParts = [
+  [53, 29], [56, 24], [54, 18, 55], [59, 21], [60], [58], [23], [1, 30], [2, 37], [3, 26, 17],
+  [], [61], [31], [20], [64], [66, 32], [67, 22, 25], [68, 19], [70], [71, 33],
+  [], [73], [74], [34], [78, 27], [77, 83], [76, 28], [81], [82, 36], [],
+];
+const steelPresets = [
+  [], [], [17], [0], [5], [16], [10], [21], [], [26],
+  [1], [6], [22], [33], [], [11], [18], [], [28], [27, 32, 29],
+  [7], [2], [], [], [12], [], [], [19], [], [30],
+];
+
+function steelInventory(record) {
+  // Two currency counters, four 32-bit part masks and two preset masks.
+  const packet = Buffer.alloc(32);
+  function unlock(base, id) {
+    const offset = base + 4 * (id >>> 5);
+    packet.writeUInt32BE((packet.readUInt32BE(offset) | (1 << (id & 31))) >>> 0, offset);
+  }
+  for (let campaign = 0; campaign < 3; campaign++) {
+    for (let i = 0; i < Math.min(10, record[campaign]); i++) {
+      const mission = campaign * 10 + i;
+      for (const id of steelParts[mission]) unlock(8, id);
+      for (const id of steelPresets[mission]) unlock(24, id);
+    }
+  }
+  return packet;
+}
+
 export function createLocalProfile(context) {
   switch (context.game.internalName) {
     case 'arcanistsmulti': return createArcanistsProfiles(context);
@@ -20,17 +50,19 @@ export function createLocalProfile(context) {
         // After preferences, the client sends 65, 68 and 70 in one write.
         // All three are empty. Treating the next opcode as a length loses sync.
         clientLengths: {57: 0, 59: 0, 60: 0, 61: 0, 63: -1, 64: 18, 65: 0, 66: 2, 68: 0, 69: 36, 70: 0, 71: 19},
-        serverLengths: {78: -1},
+        serverLengths: {60: -1, 78: -1},
         handle(player, opcode, payload) {
-          if (opcode === 63 || opcode === 65 || opcode === 68) return true;
-          if (opcode !== 70 && opcode !== 71) return false;
+          if (opcode === 63 || opcode === 68) return true;
+          if (opcode !== 65 && opcode !== 70 && opcode !== 71) return false;
           const key = 'funorb.steelsentinels.missions.' + player.accountName.toLowerCase();
-          const data = JSON.parse(context.storage.getItem(key));
+          let data;
+          try { data = JSON.parse(context.storage?.getItem(key) ?? 'null'); } catch { /* Start with a blank record. */ }
           // Three campaign progress counters, followed by twenty best times.
           const record = Buffer.alloc(43);
           for (let i = 3; i < record.length; i += 2) record.writeUInt16BE(1200, i);
           if (Array.isArray(data) && data.length === record.length) record.set(data);
-          if (opcode === 70) context.send(player, 78, record);
+          if (opcode === 65) context.send(player, 60, steelInventory(record));
+          else if (opcode === 70) context.send(player, 78, record);
           else if (payload[0] < 30) {
             const mission = payload[0], campaign = Math.floor(mission / 10);
             const first = record[campaign] <= mission % 10;
@@ -40,7 +72,8 @@ export function createLocalProfile(context) {
               const offset = 3 + 2 * (mission - 10);
               if (first || time < record.readUInt16BE(offset)) record.writeUInt16BE(time, offset);
             }
-            context.storage.setItem(key, JSON.stringify([...record]));
+            context.storage?.setItem(key, JSON.stringify([...record]));
+            if (first) context.send(player, 60, steelInventory(record));
           }
           return true;
         },

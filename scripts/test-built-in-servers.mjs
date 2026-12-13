@@ -668,13 +668,22 @@ test('Void Hunters can switch from a logged-in sandbox to a computer match', () 
 test('Steel Sentinels reads all login probes and records the first training mission', () => {
   const saved = new Map();
   const request = client('steelsentinels', saved);
-  assert.deepEqual(request(65), []);
+  assert.deepEqual(request(65), [Buffer.of(60, 32, ...new Uint8Array(32))]);
   assert.deepEqual(request(68), []);
   const [record] = request(70);
   assert.deepEqual([...record.subarray(0, 7)], [78, 43, 0, 0, 0, 4, 176]);
-  assert.deepEqual(request(71, 0, ...new Uint8Array(18)), []);
+  const [inventory] = request(71, 0, ...new Uint8Array(18));
+  assert.equal(inventory.readUInt32BE(10), 1 << 29);
+  assert.equal(inventory.readUInt32BE(14), 1 << (53 - 32));
   assert.equal(client('steelsentinels', saved)(70)[0][2], 1);
   assert.equal(client('steelsentinels', saved, 'Bob')(70)[0][2], 0);
+  const [second] = request(71, 1, ...new Uint8Array(18));
+  assert.equal(second.readUInt32BE(14) & (1 << 23), 0);
+  const [third] = request(71, 2, ...new Uint8Array(18));
+  assert.equal(third.readUInt32BE(14) & (1 << 23), 1 << 23);
+  assert.equal(third.readUInt32BE(26), 1 << 17);
+  assert.deepEqual(client('steelsentinels', saved)(65), [third]);
+  assert.deepEqual(request(71, 2, ...new Uint8Array(18)), []);
   assert.deepEqual(request(63, 3, 2, 55, 1), []);
   assert.equal(request(9)[0][0], 14);
   request(10);
