@@ -121,7 +121,12 @@ export function createComputerTable(game, player, computers, profile, send, matc
     if (opcode === 10 && bytes[0] === 0) left = true;
     if (create && !timer && !left && opcode >= 50) {
       timer = setInterval(() => {
-        for (const bot of known) service.computerStep(bot);
+        for (const bot of known) {
+          // Give each board move its own interval so spectators can see both
+          // sides play. Simultaneous games still advance every seat together.
+          const moved = service.computerStep(bot);
+          if (chooseMove && moved) break;
+        }
       }, slug === 'brickabrac' ? 100 : 650);
       timer.unref?.();
     }

@@ -359,6 +359,17 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
   const spawn = 'BattleUnit(int unitType, int x, int y, int unitId, Battle battle, int ownerPlayer) {';
   assert.ok(local.patchSource(spawn, 'BattleUnit.java').includes('unitId == ownerPlayer'));
   assert.equal(online.patchSource(spawn, 'BattleUnit.java'), spawn);
+  const water = 'field_k = 6;';
+  assert.match(local.patchSource(water, 'WhirlpoolHasher.java'), /playerNames != ArcanistsMulti.localPlayers\) field_k = 6;/);
+  assert.equal(online.patchSource(water, 'WhirlpoolHasher.java'), water);
+  for (const prefix of ['', 'BattleUnit ']) {
+    const target = prefix + 'var4 = GradientBarButton.field_O.getUnitByOwner(0, true);';
+    const ai = local.patchSource(target, 'ClientIOException.java');
+    assert.ok(ai.includes('var2 = game.getUnitByOwner(current, true);'));
+    assert.ok(ai.includes('other != null && i != current'));
+  }
+  const advance = 'final void advanceToNextPlayer(int obfuscationGuard) {';
+  assert.match(local.patchSource(advance, 'Battle.java'), /i < this.playerCount; i\+\+/);
 });
 
 test('Only built-in applet simulations report their final scores to the local ladder', () => {

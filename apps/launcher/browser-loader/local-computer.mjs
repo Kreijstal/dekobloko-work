@@ -294,6 +294,10 @@ export function patchLocalSimulation(source, path, slug) {
         'new BattleScreen(false, computerMatch ? computerClock : 0, computerMatch ? computerTheme : 3, false, var4_ref_String__, computerMatch && spectating ? -2 : 0, var5_array, var6, var7, computerMatch ? computerSeed : 0, 0,')
       .replace('ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);',
         'ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, computerMatch ? -1 : 14, -1); computerMatch = false;');
+    // Let the game cast its emergency teleport, but don't ask a spectator
+    // to confirm the water tutorial on behalf of the first AI player.
+    if (path.endsWith('/WhirlpoolHasher.java')) return source.replace(
+      'field_k = 6;', 'if (GradientBarButton.field_O.playerNames != ArcanistsMulti.localPlayers) $&');
     if (path.endsWith('/DelegatingCanvas.java')) return source.replace(
       /if \(StatefulTextPainter.field_p == 6\) \{\s+if \(null == GradientBarButton.field_O.getUnitByOwner\(0, true\)\) \{/,
       `$&

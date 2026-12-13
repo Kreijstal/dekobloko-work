@@ -632,6 +632,27 @@ test('Local board opponents reply with a legal move on their turn', async () => 
   }
 });
 
+test('a spectator sees both chess computers take separate turns without sending any moves', t => {
+  let step, server;
+  t.mock.method(globalThis, 'setInterval', callback => { step = callback; return 1; });
+  t.mock.method(globalThis, 'clearInterval', () => { step = undefined; });
+  const saved = new Map();
+  const request = client('chess', saved, 'Alice', local => { server = local; });
+  request(9);
+  server.addLocalAiPlayer();
+  server.addLocalAiPlayer();
+  try {
+    assert.ok(server.spectateLocalAi());
+    request(0);
+    for (let turn = 0; turn < 4; turn++) {
+      step();
+      assert.equal(request(0).filter(b => b[0] === 61).length, 1);
+    }
+  } finally { request(10); }
+  assert.equal(step, undefined);
+  assert.ok(!saved.has('funorb.local-ratings.chess'));
+});
+
 test('Void Hunters can switch from a logged-in sandbox to a computer match', () => {
   const request = client('voidhunters', new Map(), 'Alice', server => server.setLocalAiPlayer(true));
   request(71);

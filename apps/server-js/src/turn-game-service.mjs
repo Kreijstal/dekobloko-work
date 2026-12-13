@@ -404,7 +404,9 @@ export function createTurnGameService(context, rules) {
     const match = room?.match;
     if (!match || match.seats[match.active] !== player || match.winner !== PLAYING) return;
     const move = context.chooseMove(match.board, match.active);
-    if (move) playMove(room, match.active, Buffer.of(match.token, ...move));
+    if (!move) return false;
+    playMove(room, match.active, Buffer.of(match.token, ...move));
+    return true;
   }
 
   function startComputerMatch(members, options, rated, watcher) {
