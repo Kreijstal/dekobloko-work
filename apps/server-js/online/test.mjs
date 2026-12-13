@@ -2432,8 +2432,11 @@ test('Dungeon Assault persists bounty claims and pairwise raid risk while applyi
   assert.equal(select(player)[5], 0);
   send(player, 70, 0, 0, 0, 10);
   const rankings = player.received.get(56);
-  assert.equal(rankings.readUIntBE(19, 3), 10880);
-  const firstBounty = rankings.readUIntBE(25, 3);
+  const firstNames = Buffer.from('\0A\0\0A\0\0\0\0\0');
+  assert.deepEqual(rankings.subarray(7, 7 + firstNames.length), firstNames);
+  const renownOffset = 7 + firstNames.length + 3; // Page header, four strings and three title bytes.
+  assert.equal(rankings.readUIntBE(renownOffset, 3), 10880);
+  const firstBounty = rankings.readUIntBE(renownOffset + 6, 3);
   assert.equal(firstBounty, 136);
   assert.equal(enterHoard(other, select(other)), firstBounty);
   assert.equal(records().get('3').treasure, 1000 + firstBounty);

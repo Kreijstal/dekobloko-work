@@ -439,6 +439,30 @@ test('Dungeon Assault lists a temporary computer dungeon only when requested', a
   }
 });
 
+test('Dungeon Assault supplies target and display names in both rankings and search', async () => {
+  const {createLocalProfile} = await import('../apps/launcher/browser-loader/catalog-profiles-generated.mjs');
+  const player = {accountName: 'Alice', playerId: 1n};
+  const pages = new Map();
+  const profile = createLocalProfile({
+    game: {internalName: 'dungeonassault'},
+    storage: {getItem: () => null, setItem() {}},
+    send(to, opcode, data) { pages.set(opcode, Buffer.from(data)); },
+  });
+  profile.onLogin(player);
+  profile.handle(player, 58, Buffer.alloc(0)); // Publish Alice's dungeon.
+  profile.setLocalAiPlayer(true);
+  profile.handle(player, 70, Buffer.of(0, 0, 0, 1));
+  profile.handle(player, 71, Buffer.from('\0Computer AI\0\x01'));
+  for (const [opcode, name] of [[56, 'Alice'], [57, 'Computer AI']]) {
+    const page = pages.get(opcode);
+    assert.equal(page[6], 1);
+    // RenownRankingEntry reads four prefixed strings before the title bytes.
+    const expected = Buffer.from(`\0${name}\0\0${name}\0\0\0\0\0`);
+    assert.deepEqual(page.subarray(7, -12), expected);
+    assert.equal(page.readUIntBE(page.length - 9, 3), 2500);
+  }
+});
+
 test('Local board opponents reply with a legal move on their turn', async () => {
   const games = {
     chess: [0, 0, 12, 0, 28, 0],

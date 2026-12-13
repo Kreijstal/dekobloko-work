@@ -240,7 +240,8 @@ export function createDungeonAssaultService({storage, send, now = Date.now, loot
     const page = rows.slice(offset, offset + Math.min(limit, 10));
     const packet = new PacketBuilder().u24(rows.length).u24(offset).u8(page.length);
     for (const row of page) {
-      packet.jagex_string(row.name).jagex_string('').jagex_string('').jagex_string('')
+      // The client targets raids by the first name and draws the second in the table.
+      packet.jagex_string(row.name).jagex_string(row.name).jagex_string('').jagex_string('')
         .u8(row.title).u8(255).u8(255).u24(Math.min(0xffffff, row.renown)).u24(0).u24(dungeonBounty(row, time));
     }
     send(player, opcode, packet.finish());
