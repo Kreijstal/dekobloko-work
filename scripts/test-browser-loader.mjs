@@ -290,9 +290,10 @@ test('Kickabout computer match opening and timed play are isolated to the local 
   const online = createGameLauncher({game, online: {connect() {}, loginModulus: '12345'}});
   const source = 'final boolean handlePacket(int opcode, CipherPacketBuffer body, int guard) { return false; }';
   assert.match(local.sourcePatchAbi, /local-ai/);
-  assert.match(local.patchSource(source, 'Kickabout.java'), /opcode == 64 .*field_b <= 1/);
+  assert.match(local.patchSource(source, 'Kickabout.java'), /opcode == 64 .*field_b <= 2/);
   assert.match(local.patchSource(source, 'Kickabout.java'), /field_b == 0 .+body.readUnsignedByte/);
-  assert.match(local.patchSource(source, 'Kickabout.java'), /startComputerMatch\(10, false\)/);
+  assert.match(local.patchSource(source, 'Kickabout.java'), /startComputerMatch\(10, false, watching\)/);
+  assert.match(local.patchSource('CommonGame matchState;', 'MatchScreen.java'), /if \(this.watchingAi\) this.updateComputerTeam\(0\)/);
   assert.equal(online.patchSource(source, 'Kickabout.java'), source);
   assert.equal(local.patchSource(source, 'Other.java'), source);
   const clock = 'CommonGame matchState; this.matchState.processEventQueue((byte) -87); this.matchState.tick(4);';
@@ -336,9 +337,9 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
     new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);`;
   const patched = local.patchSource(opening, 'ArcanistsMulti.java');
   assert.ok(patched.includes('computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);'));
-  assert.ok(patched.includes('new BattleScreen(false, var4_ref_String__.length == 2 ? computerClock : 0, var4_ref_String__.length == 2 ? computerTheme : 3, false'));
+  assert.ok(patched.includes('new BattleScreen(false, computerMatch ? computerClock : 0, computerMatch ? computerTheme : 3, false'));
   assert.ok(patched.includes('computerSeed = UiContainer.field_z.readInt(-10674);'));
-  assert.ok(patched.includes('var7, var4_ref_String__.length == 2 ? computerSeed : 0, 0, false'));
+  assert.ok(patched.includes('var7, computerMatch ? computerSeed : 0, 0, false'));
   assert.ok(patched.includes('if (DecimalCheckHelpers.field_h) return;'));
   assert.ok(patched.includes('SpriteState.field_z.returnToLobby(-111, false);'));
   assert.equal(online.patchSource(opening, 'ArcanistsMulti.java'), opening);
@@ -350,13 +351,13 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
     GradientBarButton.field_O.addUnit((byte) -116, new BattleUnit(0, 707, 365, 0, battle, 0));
     GradientBarButton.field_O.setPlayerCount(4, (byte) -105);`;
   const reset = local.patchSource(tutorial, 'BattleResetHelpers.java');
-  assert.ok(reset.includes('boolean computer = GradientBarButton.field_O.playerNames.length == 2;'));
+  assert.ok(reset.includes('boolean computer = GradientBarButton.field_O.playerNames == ArcanistsMulti.localPlayers;'));
   assert.match(reset, /if \(!computer\) \{ .*setSeed.*39, true.*generateTerrain.*?; \}/s);
   assert.ok(reset.includes('if (!computer) GradientBarButton.field_O.clearUnits'));
   assert.ok(reset.includes('if (!computer) { GradientBarButton.field_O.addUnit'));
   assert.equal(online.patchSource(tutorial, 'BattleResetHelpers.java'), tutorial);
   const spawn = 'BattleUnit(int unitType, int x, int y, int unitId, Battle battle, int ownerPlayer) {';
-  assert.ok(local.patchSource(spawn, 'BattleUnit.java').includes('unitId == 1 && ownerPlayer == 1'));
+  assert.ok(local.patchSource(spawn, 'BattleUnit.java').includes('unitId == ownerPlayer'));
   assert.equal(online.patchSource(spawn, 'BattleUnit.java'), spawn);
 });
 

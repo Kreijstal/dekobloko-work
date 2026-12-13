@@ -1,5 +1,5 @@
 export {createLocalRatings} from './ratings.mjs';
-export {createComputerTable, hasComputerTable} from './computer.mjs';
+export {createComputerTable, computerSeats, hasComputerTable} from './computer.mjs';
 export {default as lobbySocial} from '../../apps/server-js/src/lobby-social.js';
 import {createArcanistsProfiles} from '../../apps/server-js/src/arcanists-profile.mjs';
 import {createFridgeProfiles} from '../../apps/server-js/src/bachelor-fridge-profile.mjs';
@@ -15,6 +15,37 @@ export function createLocalProfile(context) {
     case 'dungeonassault': return createDungeonAssaultService({...context, includeComputerDungeon: true});
     case 'kickabout': return createKickaboutProfile(context);
     case 'zombiedawnmulti': return createZombieDawnMultiplayerProfile(context);
+    case 'steelsentinels': {
+      return {
+        // After preferences, the client sends 65, 68 and 70 in one write.
+        // All three are empty. Treating the next opcode as a length loses sync.
+        clientLengths: {57: 0, 59: 0, 60: 0, 61: 0, 63: -1, 64: 18, 65: 0, 66: 2, 68: 0, 69: 36, 70: 0, 71: 19},
+        serverLengths: {78: -1},
+        handle(player, opcode, payload) {
+          if (opcode === 63 || opcode === 65 || opcode === 68) return true;
+          if (opcode !== 70 && opcode !== 71) return false;
+          const key = 'funorb.steelsentinels.missions.' + player.accountName.toLowerCase();
+          const data = JSON.parse(context.storage.getItem(key));
+          // Three campaign progress counters, followed by twenty best times.
+          const record = Buffer.alloc(43);
+          for (let i = 3; i < record.length; i += 2) record.writeUInt16BE(1200, i);
+          if (Array.isArray(data) && data.length === record.length) record.set(data);
+          if (opcode === 70) context.send(player, 78, record);
+          else if (payload[0] < 30) {
+            const mission = payload[0], campaign = Math.floor(mission / 10);
+            const first = record[campaign] <= mission % 10;
+            if (first) record[campaign] = mission % 10 + 1;
+            if (campaign > 0) {
+              const time = Buffer.from(payload).readUInt16BE(1);
+              const offset = 3 + 2 * (mission - 10);
+              if (first || time < record.readUInt16BE(offset)) record.writeUInt16BE(time, offset);
+            }
+            context.storage.setItem(key, JSON.stringify([...record]));
+          }
+          return true;
+        },
+      };
+    }
     case 'tombracer': {
       const scores = createCatalogHighscores(context);
       return {

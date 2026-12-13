@@ -596,25 +596,38 @@ export function patchSmoothRotationParameters(source, sourcePath) {
   return source;
 }
 
-// The local opening is empty for rated play or carries the host’s clock setting. The
-// native computer team already supports the player's own squad and controls.
+// The local opening carries an optional clock and a spectator flag. Keep the
+// player's own club out of a match between two computer teams.
 export function patchKickaboutComputerMatch(source, sourcePath) {
   if (sourcePath.endsWith('Kickabout.java')) {
     return source.replace(/(boolean handlePacket\(int (\w+), CipherPacketBuffer (\w+), int \w+\)\s*\{)/,
       `$1
-        if ($2 == 64 && MusicVolumeSupport.field_b <= 1) {
+        if ($2 == 64 && MusicVolumeSupport.field_b <= 2) {
           int clock = MusicVolumeSupport.field_b == 0 ? 0 : $3.readUnsignedByte((byte) -122);
+          boolean watching = MusicVolumeSupport.field_b == 2 && $3.readUnsignedByte((byte) -122) != 0;
           MeshObject.finishScreenTransition((byte) 72);
           TextButton.field_B = true;
-          AuctionsScreen.startComputerMatch(10, false);
+          AuctionsScreen.startComputerMatch(10, false, watching);
           MusicPatchNode.initializeChatComposerPopup(-76);
           MachineTokenStorageSupport.field_e.localAiMatch = true;
           MachineTokenStorageSupport.field_e.matchState.disableOpponent = false;
-          MachineTokenStorageSupport.field_e.matchState.field_S[1] = "Computer AI";
+          MachineTokenStorageSupport.field_e.watchingAi = watching;
+          if (watching) MachineTokenStorageSupport.field_e.matchState.field_S[0] = "Computer AI";
+          MachineTokenStorageSupport.field_e.matchState.field_S[1] = watching ? "Computer 2" : "Computer AI";
           MachineTokenStorageSupport.field_e.matchState.timeLimit = SpriteButtonPainter.field_z[clock];
           QuickChatPhraseCache.field_d = false;
           return true;
         }`);
+  }
+  if (sourcePath.endsWith('AuctionsScreen.java')) {
+    return source
+      .replace('final static void startComputerMatch(int param0, boolean param1) {', `$&
+        startComputerMatch(param0, param1, false);
+    }
+    final static void startComputerMatch(int param0, boolean param1, boolean watching) {`)
+      .replace(/if \(param1\) \{(?=\s+(?:(?:ClubState )?var10 = ClubStateFactory\.createLocalClub|MachineTokenStorageSupport\.field_e\.matchState\.field_b\[0\]\[0\]))/g, 'if (param1 || watching) {')
+      .replace('MachineTokenStorageSupport.field_e.matchState.disableLocal = true;', 'MachineTokenStorageSupport.field_e.matchState.disableLocal = param1;')
+      .replace('PlayArea.initializeTutorial(MachineTokenStorageSupport.field_e.matchState, 0);', 'if (param1) $&');
   }
   if (sourcePath.endsWith('MenuButton.java')) {
     return source.replace('QuickChatCategoryCache.returnToLobby(param0 + 1);', `if (MachineTokenStorageSupport.field_e != null && MachineTokenStorageSupport.field_e.localAiMatch) {
@@ -643,25 +656,30 @@ export function patchKickaboutComputerMatch(source, sourcePath) {
   return source
     .replace('CommonGame matchState;', `CommonGame matchState;
     boolean localAiMatch;
+    boolean watchingAi;
 
     // Seat 1 attacks the bottom goal. Use normal movement and action inputs
     // for the active player. The game controls teammates and the goalkeeper.
     private void updateComputerTeam() {
+        if (this.watchingAi) this.updateComputerTeam(0);
+        this.updateComputerTeam(1);
+    }
+    private void updateComputerTeam(int seat) {
         CommonGame game = this.matchState;
         if (game.phase != 4 || game.phaseTime <= 0 || game.phaseTime > game.timeLimit ||
-            game.phaseTime % 5 != 0 || game.participantStatus[1].controlledSlot < 1) return;
-        FootballerAgent player = game.getControlledFootballer((byte) -119, 1);
+            game.phaseTime % 5 != 0 || game.participantStatus[seat].controlledSlot < 1) return;
+        FootballerAgent player = game.getControlledFootballer((byte) -119, seat);
         int x = player.pixelX(-100);
         int y = player.pixelY(true);
-        boolean attacking = game.participantHasBall(1, -126);
+        boolean attacking = game.participantHasBall(seat, -126);
         int dx = (attacking ? 448 : game.field_V.pixelX(true)) - x;
-        int dy = (attacking ? 1344 : game.field_V.pixelY(879306160)) - y;
+        int dy = (attacking ? (seat == 1 ? 1344 : 0) : game.field_V.pixelY(879306160)) - y;
         int distance = dx * dx + dy * dy;
         if (!attacking && game.phaseTime % 25 == 0) {
             int best = distance;
-            int slot = game.participantStatus[1].controlledSlot;
+            int slot = game.participantStatus[seat].controlledSlot;
             for (int i = 1; i <= 4; i++) {
-                FootballerAgent other = game.field_P[1][i];
+                FootballerAgent other = game.field_P[seat][i];
                 int ox = game.field_V.pixelX(true) - other.pixelX(-100);
                 int oy = game.field_V.pixelY(879306160) - other.pixelY(true);
                 int d = ox * ox + oy * oy;
@@ -670,27 +688,28 @@ export function patchKickaboutComputerMatch(source, sourcePath) {
                     best = d;
                 }
             }
-            if (slot != game.participantStatus[1].controlledSlot) {
-                game.enqueueEvent(WelcomeDialog.createKeypressEvent(1, 1, slot + 1), -127);
+            if (slot != game.participantStatus[seat].controlledSlot) {
+                game.enqueueEvent(WelcomeDialog.createKeypressEvent(1, seat, slot + 1), -127);
                 return;
             }
         }
         int move = (dx < -12 ? 2 : dx > 12 ? 8 : 0) | (dy < -12 ? 4 : dy > 12 ? 1 : 0);
-        game.enqueueEvent(PlayerInputFactory.createKeyheldEvent(false, move, 1), -127);
+        game.enqueueEvent(PlayerInputFactory.createKeyheldEvent(false, move, seat), -127);
         if (attacking && distance < 310 * 310) {
             if (player.action == 0) {
-                game.enqueueEvent(WelcomeDialog.createKeypressEvent(1, 1, 6), -127);
+                game.enqueueEvent(WelcomeDialog.createKeypressEvent(1, seat, 6), -127);
             } else if (player.action == 1 && player.actionTime < player.chargeKickDuration((byte) -99) / 2) {
-                int side = game.field_P[0][0].pixelX(-100) < 448 ? 42 : -42;
+                int side = game.field_P[1 - seat][0].pixelX(-100) < 448 ? 42 : -42;
                 int scale = Math.max(1, Math.max(Math.abs(dx + side), Math.abs(dy)));
-                game.enqueueEvent(InstrumentNoteMask.createMouseEvent(1, player.actionTime, 85,
+                game.enqueueEvent(InstrumentNoteMask.createMouseEvent(seat, player.actionTime, 85,
                     (byte) (dy * 120 / scale), (byte) ((dx + side) * 120 / scale)), -127);
             }
-        } else if (!attacking && distance < 80 * 80 && game.field_V.possessorTeam == 0) {
-            game.enqueueEvent(InstrumentNoteMask.createMouseEvent(1, 0, 85, (byte) dy, (byte) dx), -127);
+        } else if (!attacking && distance < 80 * 80 && game.field_V.possessorTeam == 1 - seat) {
+            game.enqueueEvent(InstrumentNoteMask.createMouseEvent(seat, 0, 85, (byte) dy, (byte) dx), -127);
         }
     }
 `)
+    .replace('this.phaseController.update(-117, param1);', 'this.phaseController.update(-117, param1 && !this.watchingAi);')
     .replace('this.matchState.processEventQueue((byte) -87);', `if (this.localAiMatch) this.updateComputerTeam();
         this.matchState.processEventQueue((byte) -87);`)
     // Practice normally runs forever. Keep the four-minute game clock for AI matches.

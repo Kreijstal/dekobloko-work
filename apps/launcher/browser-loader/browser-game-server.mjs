@@ -3,7 +3,7 @@ import {arcanistsMaps, arcanistsRoomMaps, localSimulations, openLocalSimulation}
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
 import {accountRecordCrc, createEscapeAccountService, localPlayerId} from './escape-account-service.mjs';
 import {createArmiesAccountService} from './armies-account-service.mjs';
-import {createComputerTable, createLocalProfile, createLocalRatings, hasComputerTable, lobbySocial} from './catalog-profiles-generated.mjs';
+import {computerSeats, createComputerTable, createLocalProfile, createLocalRatings, hasComputerTable, lobbySocial} from './catalog-profiles-generated.mjs';
 
 // Clients with the common FunOrb lobby protocol. Dungeon Assault has its own
 // asynchronous player directory. Deko Bloko uses the older lobby handshake.
@@ -41,12 +41,26 @@ function setLocalAiMap(index) {
   if (!localAiMaps || !Number.isInteger(index) || index < -1 || index >= localAiMaps.length) return;
   localAiMap = index;
 }
-let aiEnabled = false, aiLobby = null;
-const computer = {playerId: 2n, accountName: 'Computer AI'};
+let aiLobby = null, rosterListener;
+const maxAi = computerMatch ? computerSeats(game.internalName) : 0;
+const available = Array.from({length: maxAi}, (_, i) => ({
+  playerId: BigInt(i + 2), accountName: i ? 'Computer ' + (i + 1) : 'Computer AI',
+}));
+const computers = [];
+// Keep the last draw across room changes and rematches. Explicit host
+// selections are never rerolled. No game state is written to the ladder.
+const rotation = {
+  pick(key, count) {
+    const last = this[key];
+    let value = Math.floor(Math.random() * (count - (last < count && count > 1 ? 1 : 0)));
+    if (count > 1 && value >= last) value++;
+    return this[key] = value;
+  },
+};
 const nativeResults = localLobby && game.internalName !== 'voidhunters' && localSimulations.has(game.internalName);
 let ratingListener;
 function onLocalRating(listener) { ratingListener = listener; }
-const ratings = localLobby && createLocalRatings(game.internalName, storage, computer, result => ratingListener?.(result));
+const ratings = localLobby && createLocalRatings(game.internalName, storage, available[0], result => ratingListener?.(result));
 const accountService = createAccountService?.({game, storage, send: frameAccountPacket, close}) ?? defaultAccountService();
 
 function defaultAccountService() {
@@ -322,30 +336,91 @@ function saveEmbeddedAccountData(state, data) {
   );
 }
 
-function updateAiRoster(state) {
-  const id = [0, 0, 0, 0, 0, 0, 0, 2];
-  frameAccountPacket(state, 10, aiEnabled
-    ? ratings.roster(computer)
-    : [6, ...id, 0]);
+function notifyRoster() {
+  rosterListener?.({count: computers.length, limit: maxAi, inLobby: !!aiLobby,
+    watching: !!aiLobby?.watching, playing: !!aiLobby?.playing});
 }
 
-function setLocalAiPlayer(enabled) {
-  if (!localAiMode || aiEnabled === enabled) return;
-  aiEnabled = enabled;
+function onLocalAiChange(listener) {
+  rosterListener = listener;
+  notifyRoster();
+}
+
+function addLocalAiPlayer() {
+  if (aiLobby?.playing || computers.length >= maxAi) return false;
+  const bot = available[computers.length];
+  computers.push(bot);
   if (aiLobby) {
-    if (!enabled) aiLobby.computerTable?.setComputer?.(false);
-    updateAiRoster(aiLobby);
-    if (enabled) aiLobby.computerTable?.setComputer?.(true);
+    frameAccountPacket(aiLobby, 10, ratings.roster(bot));
+    if (!aiLobby.playing) aiLobby.computerTable?.setComputer?.(bot, true);
   }
+  notifyRoster();
+  return true;
+}
+
+function removeLocalAiPlayer() {
+  if (aiLobby?.playing || !computers.length) return false;
+  const bot = computers.pop();
+  if (aiLobby) {
+    if (!aiLobby.playing) aiLobby.computerTable?.setComputer?.(bot, false);
+    frameAccountPacket(aiLobby, 10, [6, 0, 0, 0, 0, 0, 0, 0, Number(bot.playerId), 0]);
+  }
+  notifyRoster();
+  return true;
+}
+
+// Compatibility for older launchers with a checkbox.
+function setLocalAiPlayer(enabled) {
+  if (enabled && !computers.length) addLocalAiPlayer();
+  if (!enabled) while (removeLocalAiPlayer()) {}
+}
+
+function beginTable(state, rated, watching = false) {
+  state.watching = watching;
+  state.localMatch = ratings.begin(state, rated, () => sendLocalRating(state));
+  // Only game traffic from this table can start play. Account replies such
+  // as Steel Sentinels mission progress also use opcodes above 50.
+  function sendMatchPacket(to, opcode, payload) {
+    if (!state.playing && opcode >= 50) {
+      state.playing = true;
+      notifyRoster();
+    }
+    frameAccountPacket(to, opcode, payload);
+  }
+  const openSimulation = (options, bots, watch) => openLocalSimulation(game.internalName,
+    state.localLobbyPlayer.name, encodeCp1252(bots[0].accountName),
+    (op, bytes) => sendMatchPacket(state, op, bytes), rated, localAiMap, options, bots.length, watch, rotation);
+  state.computerTable = createComputerTable(game, state, computers, accountService,
+    sendMatchPacket, state.localMatch, openSimulation, rotation, watching);
+  if (!rated && game.internalName === 'dekobloko') frameAccountPacket(state, 10, [23, ...state.localLobbyPlayer.id]);
+  return localAiMaps ? arcanistsRoomMaps.indexOf(localAiMap) : undefined;
+}
+
+function spectateLocalAi() {
+  const state = aiLobby;
+  if (!state || state.playing || computers.length < 2) return false;
+  if (game.internalName === 'zombiedawnmulti' && computers.length === 3) return false;
+  const selected = state.computerTable?.options;
+  if (selected) {
+    // Leave the host seat before accepting the separate spectator opening.
+    state.computerTable.handle(11, Uint8Array.of(9, 0, 1));
+    stopComputerMatch(state);
+  }
+  const arena = beginTable(state, false, true);
+  const started = state.computerTable.spectate(arena, selected);
+  if (!started) stopComputerMatch(state);
+  notifyRoster();
+  return started;
 }
 
 function sendLocalRating(state) {
   frameAccountPacket(state, 10, ratings.personal(state));
   frameAccountPacket(state, 10, ratings.roster(state));
-  if (aiEnabled) updateAiRoster(state);
+  for (const bot of computers) frameAccountPacket(state, 10, ratings.roster(bot));
 }
 
 function stopComputerMatch(state) {
+  if (state.watching) frameAccountPacket(state, 10, [9, 0, 1, 0]);
   if (game.internalName === 'dekobloko' && state.localMatch && !state.localMatch.rated) {
     // Restore the no-player sentinel before the old client exits the lobby.
     frameAccountPacket(state, 10, [23, ...Array(8).fill(255)]);
@@ -354,6 +429,8 @@ function stopComputerMatch(state) {
   state.localMatch = null;
   state.computerTable?.close();
   state.computerTable = null;
+  state.playing = state.watching = false;
+  notifyRoster();
 }
 
 function handleLocalLobby(state, opcode, payload) {
@@ -370,6 +447,7 @@ function handleLocalLobby(state, opcode, payload) {
     // Deko Bloko needs its identity only while in a room.
     if (game.internalName !== 'dekobloko') frameAccountPacket(state, 10, [23, ...id]);
     aiLobby = state;
+    notifyRoster();
     sendLocalRating(state);
     state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts);
     const world = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
@@ -394,27 +472,19 @@ function handleLocalLobby(state, opcode, payload) {
   } else if (opcode === 10) {
     if (aiLobby === state) aiLobby = null;
     state.localLobbyPlayer = null;
+    notifyRoster();
     frameAccountPacket(state, 15, []);
   } else if (opcode === 11 && (payload[0] === 0 || payload[0] === 4)) {
     const rated = payload[0] === 0;
-    if (aiLobby === state && computerMatch && (!rated || aiEnabled)) {
-      state.localMatch = ratings.begin(state, rated, () => sendLocalRating(state));
-      const send = (op, bytes) => frameAccountPacket(state, op, bytes);
-      const openSimulation = options => openLocalSimulation(game.internalName, state.localLobbyPlayer.name,
-        encodeCp1252(computer.accountName), send, rated, localAiMap, options);
-      state.computerTable = createComputerTable(game, state, computer, accountService,
-        frameAccountPacket, state.localMatch, openSimulation);
-      if (rated) {
-        state.computerTable.start();
-      } else {
-        if (game.internalName === 'dekobloko') frameAccountPacket(state, 10, [23, ...state.localLobbyPlayer.id]);
-        const arena = localAiMaps ? arcanistsRoomMaps.indexOf(localAiMap) : undefined;
-        state.computerTable.host(payload, aiEnabled, arena);
-      }
+    if (aiLobby === state && computerMatch && (!rated || computers.length)) {
+      const arena = beginTable(state, rated);
+      if (rated) state.computerTable.start();
+      else state.computerTable.host(payload, arena);
       return true;
     }
     if (aiLobby === state) aiLobby = null;
     state.localLobbyPlayer = null;
+    notifyRoster();
     frameAccountPacket(state, 15, []);
     frameAccountPacket(state, 9, [...encodeCp1252('Multiplayer games require an online server. This lobby is local to your browser.'), 0]);
   } else {
@@ -1010,7 +1080,7 @@ function install(jvm) {
 }
 
 
-return { install, localAiMode, setLocalAiPlayer, localAiMaps, setLocalAiMap, onLocalRating, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
+return { install, localAiMode, setLocalAiPlayer, addLocalAiPlayer, removeLocalAiPlayer, onLocalAiChange, spectateLocalAi, localAiMaps, setLocalAiMap, onLocalRating, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
   takeSocketChunks, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac,
   handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
 }

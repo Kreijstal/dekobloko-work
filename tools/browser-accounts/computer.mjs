@@ -61,7 +61,7 @@ function viroMove(board, seat) {
   return best;
 }
 
-// Each simulation owns a private two-seat table. Only its ratings persist.
+// Each simulation owns a private table. Only rated results affect the ladder.
 const tables = {
   chess: [createChessService, [3], chessMove],
   tetralink: [createTetraLinkService, [2], tetraMove],
@@ -91,23 +91,38 @@ export function hasComputerTable(slug) {
   return Object.hasOwn(tables, slug) || Object.hasOwn(localRooms, slug);
 }
 
-export function createComputerTable(game, player, opponent, profile, send, match, openSimulation) {
+// Lobby capacities are the total number of players, including the user
+// when playing. A full roster is useful for watching a computer-only game.
+export function computerSeats(slug) {
+  return ({armiesofgielinor: 6, brickabrac: 5, pool: 8, shatteredplans: 6, zombiedawnmulti: 4,
+    kickabout: 2})[slug] ?? localRooms[slug]?.[1].at(-1) ?? 2;
+}
+
+export function createComputerTable(game, player, computers, profile, send, match, openSimulation, rotation, watching = false) {
   const slug = game.internalName;
   const [create, defaults, chooseMove] = tables[slug] ?? [];
   const {storage, rated} = match;
-  const simulate = options => slug === 'dekobloko'
-    ? createDekoComputer(player, opponent, send, match, options) : openSimulation(options);
-  if (rated && !create) return simulate();
-
   const human = {playerId: player.playerId, accountName: player.accountName};
-  let active = false, left = false, enabled = false, simulation, timer;
-  const context = {game, storage, chooseMove, send(to, opcode, bytes) {
-    // The browser account service already sent the roster and contact list.
+  const known = new Set();
+  const simulate = (options, bots) => slug === 'dekobloko'
+    ? createDekoComputer(player, bots, send, match, options, watching)
+    : openSimulation(options, bots, watching);
+  if (rated && !create) return simulate(undefined, [computers[0]]);
+
+  // The original clients restrict some game types to small tables.
+  function resizeComputerRoom({options}, count) {
+    if (slug === 'armiesofgielinor') options[1] = Math.max(options[1], Math.ceil(count / 2) - 1);
+    if (slug === 'pool' && count > 2 && (options[1] === 1 || count % 2)) options[1] = 2;
+  }
+  let active = false, left = false, simulation, timer;
+  const context = {game, storage, chooseMove, rotation, resizeComputerRoom, send(to, opcode, bytes) {
+    // The browser account service owns the roster and contact list.
     if (!active || to !== human || opcode === 13) return;
     if (opcode === 10 && bytes[0] === 0) left = true;
-    // Wait for the first actual game packet. Start can fail if a seat is empty.
     if (create && !timer && !left && opcode >= 50) {
-      timer = setInterval(() => service.computerStep(opponent), slug === 'brickabrac' ? 100 : 650);
+      timer = setInterval(() => {
+        for (const bot of known) service.computerStep(bot);
+      }, slug === 'brickabrac' ? 100 : 650);
       timer.unref?.();
     }
     send(player, opcode, bytes);
@@ -118,16 +133,15 @@ export function createComputerTable(game, player, opponent, profile, send, match
     return createGameLobby(context, null, {
       gameName: slug, capacities, optionCounts, startOpcode,
       clientMatchLengths: {[startOpcode]: 0}, ratings: openTurnGameRatings(storage),
-      setupMessage: slug === 'steelsentinels' ? 'Choose Zone to play against the computer.'
+      setupMessage: slug === 'steelsentinels' ? 'Co-op requires exactly two players.'
         : 'Choose a normal two-player friendly to play against the computer.',
-      startMatch({options}) {
-        // The applet only creates a computer Sentinel on Zone. Kickabout's
-        // local squad can play a friendly, without leagues or tournaments.
-        if (slug === 'steelsentinels' && options[2] !== 0) return null;
+      startMatch({members, options}) {
+        if (slug === 'steelsentinels' && options[2] === 5 && members.length !== 2) return null;
         if (slug === 'kickabout' && (options[1] || options[2] || options[3])) return null;
-        simulation = simulate(options);
+        simulation = simulate(options, members.filter(p => p !== human));
         simulation.clientLengths = {...service.clientLengths, ...simulation.clientLengths};
-        return {start: simulation.start, close: simulation.close, leave: () => true};
+        return {start: simulation.start, close: simulation.close, leave: () => true,
+          watch: () => watching, unwatch: () => simulation.close()};
       },
     });
   }
@@ -136,53 +150,73 @@ export function createComputerTable(game, player, opponent, profile, send, match
     ? create(context, {loadoutFor: profile?.loadoutFor, awardRunes() {}, consumeSpell: () => false})
     : simulationLobby();
 
+  function register(bot) {
+    if (known.has(bot)) return;
+    known.add(bot);
+    const previous = active;
+    active = false;
+    service.handle(bot, 9, []);
+    active = previous;
+  }
   function enterLobby() {
     service.handle(human, 9, []);
-    service.handle(opponent, 9, []);
+    for (const bot of computers) register(bot);
     active = true;
   }
-
-  function setComputer(present) {
-    enabled = present;
-    if (!rated) service.setComputerPlayer(human, opponent, present);
+  function setComputer(bot, present) {
+    if (rated || watching) return;
+    if (present) register(bot);
+    service.setComputerPlayer(human, bot, present);
+  }
+  function defaultOptions(arena) {
+    const options = defaults?.slice() ?? localRooms[slug][2].map(() => 0);
+    if (slug === 'arcanistsmulti') options.splice(0, 3, 2, arena ?? 9, 0);
+    if (slug === 'armiesofgielinor') options[3] = rotation.pick('theme', 4);
+    if (slug === 'steelsentinels') options.splice(0, 3, 1, 2, rotation.pick('theme', 5));
+    return options;
   }
 
   return {
     get clientLengths() { return simulation?.clientLengths ?? service.clientLengths; },
     get serverLengths() { return simulation?.serverLengths ?? service.serverLengths; },
     get left() { return left; },
+    get options() { return service.computerOptions(human); },
     setComputer,
     start() {
       enterLobby();
-      service.startComputerMatch(human, opponent, defaults, true);
+      service.startComputerMatch([human, computers[0]], defaultOptions(), true);
     },
-    host(payload, withComputer, arena) {
+    spectate(arena, selected) {
       enterLobby();
-      // Accept the original short local request as well as native settings.
-      const settings = payload.length === 1
-        ? Buffer.of(4, 2, 68, ...(defaults ?? localRooms[slug][2].map(() => 0)))
-        : Buffer.from(payload);
-      // The applets often default to full team games. Start with two seats
-      // and leave all subsequent edits to the host.
+      const options = selected ?? defaultOptions(arena);
+      resizeComputerRoom({options}, computers.length);
+      return service.startComputerMatch(computers, options, false, human);
+    },
+    host(payload, arena) {
+      enterLobby();
+      const settings = payload.length === 1 ? Buffer.of(4, 2, 68, ...defaultOptions(arena)) : Buffer.from(payload);
       settings[1] = 2;
       if (slug === 'arcanistsmulti') {
         settings[4] = arena;
         settings[5] = 0;
       }
       service.handle(human, 11, settings);
-      setComputer(withComputer);
+      for (const bot of computers) setComputer(bot, true);
     },
     handle(opcode, payload) {
       if (opcode === 11) {
-        if (!enabled && (payload[0] === 6 || payload[0] === 7)) return true;
-        service.handle(human, opcode, payload);
-        // Accept an explicit invitation after the host has kicked the AI.
-        if (payload[0] === 6 && payload.length === 9 && Buffer.from(payload).readBigUInt64BE(1) === opponent.playerId) {
-          setComputer(true);
+        if (payload[0] === 6 || payload[0] === 7) {
+          const id = payload.length === 9 && Buffer.from(payload).readBigUInt64BE(1);
+          const target = computers.find(bot => bot.playerId === id);
+          if (!target) return true;
+          service.handle(human, opcode, payload);
+          if (payload[0] === 6) setComputer(target, true);
+        } else {
+          service.handle(human, opcode, payload);
+          if (watching && payload[0] === 10 && !payload[1] && !payload[2]) left = true;
         }
         return true;
       }
-      // Some applets still send channel zero from their in-room composer.
       if ((opcode === 12 || opcode === 15) && payload[0] <= 1) return service.handle(human, opcode, payload);
       if (opcode < 50) return false;
       if (simulation) return simulation.handle(opcode, payload);
@@ -193,7 +227,7 @@ export function createComputerTable(game, player, opponent, profile, send, match
       active = false;
       clearInterval(timer);
       service.disconnect(human);
-      service.disconnect(opponent);
+      for (const bot of known) service.disconnect(bot);
     },
   };
 }

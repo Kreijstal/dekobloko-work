@@ -1,7 +1,7 @@
 import {randomInt} from 'node:crypto';
 import packets from './packets.js';
 import {loadBrickABracLevels} from './brickabrac-levels.mjs';
-import {createBrickABracBoards} from './brickabrac-board.mjs';
+import {brickOpening, createBrickABracBoards} from './brickabrac-board.mjs';
 import {createGameLobby} from './game-lobby.mjs';
 import {openTurnGameRatings} from './turn-game-ratings.mjs';
 
@@ -17,7 +17,7 @@ const SELF_TARGETED_POWERS = new Set([4, 5, 10, 12, 14, 17, 18]);
 const POSITION_SPACING = 30;
 const OVERTAKEN_TICKS = 500;
 
-function createBrickABracMatch({members, options, send, rated, rateResult, startUnratedRematch}, levels) {
+function createBrickABracMatch({members, options, send, rated, rateResult, startUnratedRematch}, levels, rotation) {
   const period = LEVEL_COUNTS[options[0]];
   const positions = members.map(() => 0);
   const overtaken = members.map(() => 0);
@@ -42,6 +42,17 @@ function createBrickABracMatch({members, options, send, rated, rateResult, start
 
   function startRound() {
     seed = randomInt(0x7fffffff);
+    if (rotation && levels) {
+      let next = brickOpening(seed, members.length, levels.length);
+      // Selector zero rolls a second, client-only background. Pick an
+      // explicit background so two consecutive starts visibly differ.
+      for (let tries = 0; tries < 64 && (!next.background || next.level === rotation.level ||
+        next.background === rotation.background); tries++) {
+        seed = randomInt(0x7fffffff);
+        next = brickOpening(seed, members.length, levels.length);
+      }
+      Object.assign(rotation, next);
+    }
     boards = levels ? createBrickABracBoards(levels, seed, members.length, period === 255 ? 0 : period) : [];
     inputBudgets = members.map(() => ({tokens: MAX_BURST, at: performance.now()}));
     positions.fill(0);
@@ -225,6 +236,6 @@ export function createBrickABracService(context, accounts, assetDirectory) {
     clientMatchLengths: CLIENT_LENGTHS,
     serverMatchLengths: SERVER_LENGTHS,
     ratings,
-    startMatch: match => createBrickABracMatch(match, levels),
+    startMatch: match => createBrickABracMatch(match, levels, context.rotation),
   });
 }

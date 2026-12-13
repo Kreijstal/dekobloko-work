@@ -4,9 +4,8 @@ import packets from '../../apps/server-js/src/packets.js';
 
 const {PacketBuilder} = packets;
 
-export function createDekoComputer(player, opponent, send, match, settings) {
-  const manager = new bots.BotManager(null, [opponent.accountName]);
-  const [bot] = manager.bots;
+export function createDekoComputer(player, opponents, send, match, settings, watching) {
+  const manager = new bots.BotManager(null, opponents.map(p => p.accountName));
   let timer;
   const deliver = (opcode, body = []) => send(player, opcode, body);
   const human = {
@@ -15,7 +14,7 @@ export function createDekoComputer(player, opponent, send, match, settings) {
       const row = new PacketBuilder().u16(game.options.settings_word()).u16(game.game_id)
         .u8(game._selected_theme).u8(game.players.length).i8(slot);
       for (const name of game.names) row.jagex_string(name);
-      deliver(58, row.u8(game.active_mask()).finish());
+      deliver(slot < 0 ? 59 : 58, row.u8(game.active_mask()).finish());
     },
     send_piece_event(slot, piece, speed, x = 0, y = 0, rotation = 0, argument = 0) {
       deliver(64, new PacketBuilder().u8(slot).i8(x).i8(y).u8((speed << 2) | rotation).u8(argument)
@@ -35,20 +34,26 @@ export function createDekoComputer(player, opponent, send, match, settings) {
     send_rematch_state: mask => deliver(73, [mask]),
     send_game_over: () => deliver(60),
   };
-  const options = settings && lobby.Lobby.parse_game_specific_options(Buffer.of(2, 68, ...settings));
-  const game = new lobby.HostedGame({game_id: 1, host: human, options});
-  game.add_player(bot);
+  const members = watching ? manager.bots : [human, ...manager.bots];
+  const size = [2, 3, 4, 6, 8].find(n => n >= members.length);
+  const options = settings && lobby.Lobby.parse_game_specific_options(Buffer.of(size, watching ? 132 : 68, ...settings));
+  const game = new lobby.HostedGame({game_id: 1, host: members[0], options});
+  for (const member of members.slice(1)) game.add_player(member);
   return {
     clientLengths: packets.CLIENT_PACKET_LENGTHS, serverLengths: packets.SERVER_PACKET_LENGTHS,
     start() {
       game.start();
+      if (watching) game.add_spectator(human);
       timer = setInterval(() => {
-        if (game.state === 'playing') manager._play_turn(bot, game);
-        if (game.state === 'finished' && !(game.rematch_mask & 2)) game.handle_rematch_action(bot);
+        for (const bot of manager.bots) {
+          if (game.state === 'playing') manager._play_turn(bot, game);
+          if (!watching && game.state === 'finished' && !(game.rematch_mask & (1 << bot.player_slot))) game.handle_rematch_action(bot);
+        }
       }, 80);
       timer.unref?.();
     },
     handle(opcode, body) {
+      if (watching) return false;
       if (opcode === 59) game.handle_transition_ack(human, body[0]);
       else if (opcode === 60) game.handle_controls(human, Buffer.from(body));
       else if (opcode === 62) {
@@ -60,7 +65,8 @@ export function createDekoComputer(player, opponent, send, match, settings) {
     close() {
       clearInterval(timer);
       game.state = 'closed';
-      human.current_game = bot.current_game = null;
+      human.current_game = null;
+      for (const bot of manager.bots) bot.current_game = null;
     },
   };
 }

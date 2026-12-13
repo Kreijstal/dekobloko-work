@@ -32,7 +32,14 @@ function matchOrder(seed, seats, levelCount) {
       [order[index], order[target]] = [order[target], order[index]];
     }
   }
-  return {seeds, order};
+  return {seeds, order, background: nextBounded(random, 11)};
+}
+
+// The applet consumes one ISAAC word per seat, shuffles the whole pack
+// five times, then draws a background. Keep that draw order intact.
+export function brickOpening(seed, seats, levelCount) {
+  const {order, background} = matchOrder(seed, seats, levelCount);
+  return {level: order[0], background};
 }
 
 function bodyChecksum({x, y, vx, vy, state, type}) {

@@ -22,9 +22,13 @@ const armyMaps = loadArmiesMaps(data('armiesofgielinor')).map(theme => theme.map
     return (terrain << 4) | (owner + 1);
   }),
 }))));
-// Zombie Dawn sends a map ID. Include one two-player map for each theme.
-const zombieMaps = loadZombieDawnMaps(data('zombiedawnmulti')).filter(map => map.seats === 2)
-  .filter((map, index, maps) => maps.findIndex(other => other.theme === map.theme) === index);
+// Preserve the original IDs for every two- and four-player map. Store both
+// tile flags in two bits so the full set stays small in the shared bundle.
+const zombieMaps = loadZombieDawnMaps(data('zombiedawnmulti')).map(({openTiles, immutableTiles, ...map}) => {
+  const bits = Buffer.alloc(Math.ceil(openTiles.length / 4));
+  openTiles.forEach((value, i) => { bits[i >> 2] |= (value | immutableTiles[i] << 1) << (2 * (i & 3)); });
+  return {...map, bits: bits.toString('base64')};
+});
 const levels = loadBrickABracLevels(data('brickabrac'));
 const names = loadShatteredNameCount(data('shatteredplans'));
 const table = await readFile(path.resolve(root, '../../apps/server-js/src/huffman-codes.csv'), 'utf8');
@@ -34,9 +38,12 @@ const inputs = {
     '.map(theme => theme.map(group => group.map(map => ({...map, tiles: map.tiles.map(tile => ({"terrain": tile >> 4, "owner": (tile & 15) - 1}))}))))',
   'brickabrac-levels': 'export const loadBrickABracLevels = () => ' + JSON.stringify(levels),
   'zombie-dawn-maps': 'export const ZOMBIE_TILE_SIZE = ' + ZOMBIE_TILE_SIZE +
-    '; export const loadZombieDawnMaps = () => ' + JSON.stringify(zombieMaps,
-      (_, value) => value instanceof Uint8Array ? [...value] : value) +
-    '.map(m => ({...m, openTiles: Uint8Array.from(m.openTiles), immutableTiles: Uint8Array.from(m.immutableTiles)}))',
+    '; export const loadZombieDawnMaps = () => ' + JSON.stringify(zombieMaps) + `.map(({bits, ...map}) => {
+      const packed = atob(bits);
+      const tiles = bit => Uint8Array.from({length: map.columns * map.rows},
+        (_, i) => packed.charCodeAt(i >> 2) >> (2 * (i & 3) + bit) & 1);
+      return {...map, openTiles: tiles(0), immutableTiles: tiles(1)};
+    })`,
 };
 const result = await build({
   absWorkingDir: root, entryPoints: ['profiles.mjs'], bundle: true, write: false,

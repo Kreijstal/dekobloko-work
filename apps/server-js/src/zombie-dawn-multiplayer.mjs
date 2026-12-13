@@ -23,11 +23,16 @@ export function createZombieDawnMultiplayer(context, assetDirectory) {
       if (setup.members.length !== setup.capacity) return null;
       maps ??= loadZombieDawnMaps(assetDirectory);
       const [theme] = setup.options;
-      const candidates = maps.filter(map => map.seats === setup.capacity && (theme === 4 || theme === map.theme));
+      let candidates = maps.filter(map => map.seats === setup.capacity && (theme === 4 || theme === map.theme));
       if (!candidates.length) return null;
+      if (context.rotation && candidates.length > 1) {
+        candidates = candidates.filter(map => map.id !== context.rotation.zombie);
+      }
+      const map = candidates[randomInt(candidates.length)];
+      if (context.rotation) context.rotation.zombie = map.id;
       return createZombieDawnMatch({...setup, getRating: ratings.get, getLoadout: profile.matchLoadout,
         awardResearch: profile.awardResearch,
-        map: candidates[randomInt(candidates.length)]});
+        map});
     },
   });
 }

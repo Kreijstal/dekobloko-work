@@ -476,22 +476,36 @@ export function createGameLobby(context, service, {
   function computerStep(player) {
     memberships.get(player)?.battle?.computerStep?.(player);
   }
-  function startComputerMatch(human, opponent, options, rated) {
-    const settings = parseSettings(Buffer.of(4, 2, 68, ...options), capacities, optionCounts, acceptsRoom);
-    const room = createRoom(human, settings, rated);
-    enterRoom(human, room);
-    enterRoom(opponent, room);
-    startBattle(human, room);
+  function startComputerMatch(members, options, rated, watcher) {
+    const capacity = capacities.find(size => size >= members.length);
+    const settings = parseSettings(Buffer.of(4, capacity, watcher ? 132 : 68, ...options), capacities, optionCounts, acceptsRoom);
+    if (!settings) return false;
+    const room = createRoom(members[0], settings, rated);
+    for (const member of members) enterRoom(member, room);
+    startBattle(room.owner, room);
+    if (!room.battle) return false;
+    if (watcher) handleRoomCommand(watcher, Buffer.of(10, room.id >> 8, room.id));
+    return !watcher || watchedRooms.has(watcher);
   }
   function setComputerPlayer(human, opponent, present) {
     const room = memberships.get(human);
     if (!room || room.owner !== human || room.rated || room.battle) return;
-    if (present && !memberships.has(opponent) && room.members.length < room.settings.capacity) {
+    if (present && !memberships.has(opponent)) {
+      if (room.members.length >= room.settings.capacity) {
+        const capacity = capacities.find(size => size > room.settings.capacity);
+        if (!capacity) return;
+        room.settings.capacity = capacity;
+        // Grow the default map/table before publishing the larger roster.
+        context.resizeComputerRoom?.(room.settings, room.members.length + 1);
+        publishRoom(room);
+      }
       enterRoom(opponent, room);
     } else if (!present && memberships.get(opponent) === room) {
       leaveRoom(opponent);
     }
   }
-  return {handle, disconnect, computerStep, startComputerMatch, setComputerPlayer, clientLengths: {...service?.clientLengths, ...clientMatchLengths},
+  return {handle, disconnect, computerStep, startComputerMatch, setComputerPlayer,
+    computerOptions: player => memberships.get(player)?.settings.options.slice(),
+    clientLengths: {...service?.clientLengths, ...clientMatchLengths},
     serverLengths: {...service?.serverLengths, ...serverMatchLengths}};
 }
