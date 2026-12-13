@@ -12,7 +12,7 @@ export function createLocalProfile(context) {
   switch (context.game.internalName) {
     case 'arcanistsmulti': return createArcanistsProfiles(context);
     case 'bachelorfridge': return createFridgeProfiles(context);
-    case 'dungeonassault': return createDungeonAssaultService(context);
+    case 'dungeonassault': return createDungeonAssaultService({...context, includeComputerDungeon: true});
     case 'kickabout': return createKickaboutProfile(context);
     case 'zombiedawnmulti': return createZombieDawnMultiplayerProfile(context);
     case 'zombiedawn': {

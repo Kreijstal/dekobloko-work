@@ -30,10 +30,13 @@ settings. Where available, **Play Rated Game** updates local Elo, starting
 at 1500, and the win, draw and loss counts for this game and player.
 Computer AI also has a rating. The lobby and rankings read this browser's
 records. Unrated games and gateway ratings stay separate. Void Hunters
-uses New Game for practice. Dungeon Assault adds Computer AI to its
-raid directory and applies the usual local raid rewards and penalties.
-Each game's normal tutorial requirements still apply. Matches between
-people require a configured gateway and never use this control.
+uses New Game for practice. Each game's normal tutorial requirements still
+apply. Matches between people require a configured gateway and never use
+this control.
+
+Dungeon Assault raids happen asynchronously. In local play, Computer AI's
+dungeon appears automatically in the raid directory after the tutorial.
+Local raid rewards and penalties apply. The computer dungeon is temporary.
 
 Arcanists AI matches default to Random across all nine maps. Pick a specific
 map before starting a rated or unrated game to use that theme. Every match

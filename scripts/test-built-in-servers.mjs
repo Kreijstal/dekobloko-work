@@ -421,10 +421,10 @@ test('Local opponents are unavailable for single-player and remote sessions', ()
   }
 });
 
-test('Dungeon Assault lists a temporary computer dungeon only when requested', async () => {
+test('Dungeon Assault offers a temporary local raid target without a match toggle', async () => {
   const {createLocalProfile} = await import('../apps/launcher/browser-loader/catalog-profiles-generated.mjs');
   const game = {internalName: 'dungeonassault'};
-  assert.equal(createBrowserGameServer({game}).localAiMode, 'raid');
+  assert.equal(createBrowserGameServer({game}).localAiMode, null);
   const player = {accountName: 'Alice', playerId: 1n};
   let page;
   const storage = {getItem: () => null, setItem(key, value) { assert.ok(!value.includes('Computer AI')); }};
@@ -432,11 +432,9 @@ test('Dungeon Assault lists a temporary computer dungeon only when requested', a
     if (opcode === 56) page = Buffer.from(data);
   }});
   profile.onLogin(player);
-  for (const enabled of [true, false]) {
-    profile.setLocalAiPlayer(enabled);
-    profile.handle(player, 70, Buffer.of(0, 0, 0, 10));
-    assert.equal(page.includes('Computer AI'), enabled);
-  }
+  profile.handle(player, 70, Buffer.of(0, 0, 0, 10));
+  assert.equal(page[6], 1);
+  assert.ok(page.includes('Computer AI'));
 });
 
 test('Dungeon Assault supplies target and display names in both rankings and search', async () => {
@@ -450,7 +448,6 @@ test('Dungeon Assault supplies target and display names in both rankings and sea
   });
   profile.onLogin(player);
   profile.handle(player, 58, Buffer.alloc(0)); // Publish Alice's dungeon.
-  profile.setLocalAiPlayer(true);
   profile.handle(player, 70, Buffer.of(0, 0, 0, 1));
   profile.handle(player, 71, Buffer.from('\0Computer AI\0\x01'));
   for (const [opcode, name] of [[56, 'Alice'], [57, 'Computer AI']]) {

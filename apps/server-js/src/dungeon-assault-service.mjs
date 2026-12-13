@@ -11,6 +11,7 @@ import packets from './packets.js';
 
 const {PacketBuilder} = packets;
 const PROFILE_KEY = 'funorb.dungeon-assault.profiles';
+const COMPUTER_DUNGEON_ID = 'local-computer';
 const RAIDER_SLOTS = 8;
 const INITIAL_RENOWN = 2500;
 const INITIAL_TREASURE = 2500;
@@ -132,7 +133,8 @@ function markedName(bytes) {
 
 const normalize = name => name.toLowerCase().replaceAll('_', ' ');
 
-export function createDungeonAssaultService({storage, send, now = Date.now, lootRoll = randomInt}) {
+export function createDungeonAssaultService({storage, send, now = Date.now, lootRoll = randomInt,
+  includeComputerDungeon = false}) {
   const profiles = new Map(JSON.parse(storage.getItem(PROFILE_KEY) ?? '[]'));
   const startup = now();
   const connections = new Map();
@@ -146,10 +148,18 @@ export function createDungeonAssaultService({storage, send, now = Date.now, loot
   }
   if (migrated) storage.setItem(PROFILE_KEY, JSON.stringify([...profiles]));
 
+  // A local raid needs a published dungeon, even when only one person plays.
+  if (includeComputerDungeon) {
+    const dungeon = newProfile('Computer AI', startup);
+    dungeon.published = true;
+    dungeon.rooms = dungeon.rooms.map((_, slot) => [4, 5, 15, 16, 0][slot % 5]);
+    profiles.set(COMPUTER_DUNGEON_ID, dungeon);
+  }
+
   function saveProfiles(...updates) {
     const next = new Map(profiles);
     for (const [key, profile] of updates) next.set(key, profile);
-    storage.setItem(PROFILE_KEY, JSON.stringify([...next].filter(([id]) => id !== 'local-computer')));
+    storage.setItem(PROFILE_KEY, JSON.stringify([...next].filter(([id]) => id !== COMPUTER_DUNGEON_ID)));
     for (const [key, profile] of updates) profiles.set(key, profile);
   }
 
@@ -248,17 +258,6 @@ export function createDungeonAssaultService({storage, send, now = Date.now, loot
   }
 
   return {
-    setLocalAiPlayer(enabled) {
-      const key = 'local-computer';
-      if (enabled && !profiles.has(key)) {
-        const dungeon = newProfile('Computer AI', now());
-        dungeon.published = true;
-        dungeon.rooms = dungeon.rooms.map((_, slot) => [4, 5, 15, 16, 0][slot % 5]);
-        profiles.set(key, dungeon);
-      }
-      const computer = profiles.get(key);
-      if (computer) computer.published = enabled;
-    },
     clientLengths: {56: 8, 57: 44, 58: 0, 59: 1, 60: -1, 61: 3, 62: 0, 63: 2, 64: -1, 65: 0, 66: 0,
       67: 0, 68: 0, 69: 2, 70: 4, 71: -1, 72: 1, 73: 1},
     serverLengths: {54: -1, 55: 704, 56: -2, 57: -2, 58: 0, 59: 8, 61: -1, 62: -2, 65: -1,

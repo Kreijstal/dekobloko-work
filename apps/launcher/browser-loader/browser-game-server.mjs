@@ -35,7 +35,7 @@ const local = !connectRemote && !authenticate && !createAccountService;
 const localLobby = local && LOBBY_GAMES.has(game.internalName);
 const localKickabout = localLobby && game.internalName === 'kickabout';
 const computerMatch = localLobby && (localKickabout || localSimulations.has(game.internalName) || hasComputerTable(game.internalName));
-const localAiMode = computerMatch ? 'match' : local && game.internalName === 'dungeonassault' ? 'raid' : null;
+const localAiMode = computerMatch ? 'match' : null;
 const localAiMaps = localLobby && game.internalName === 'arcanistsmulti' ? arcanistsMaps : null;
 let localAiMap = -1;
 function setLocalAiMap(index) {
@@ -332,7 +332,6 @@ function updateAiRoster(state) {
 
 function setLocalAiPlayer(enabled) {
   if (!localAiMode || aiEnabled === enabled) return;
-  accountService?.setLocalAiPlayer?.(enabled);
   aiEnabled = enabled;
   if (aiLobby) updateAiRoster(aiLobby);
 }
