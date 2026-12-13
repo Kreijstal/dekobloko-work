@@ -929,10 +929,10 @@ that slot (`client.i` case 347 → `lk.a(boolean, wl, byte)`, `lk.java:4890`).
 No S2C 61 for a remote slot means that opponent's bucket is invisible for the
 whole match.
 
-So the server broadcasts one S2C 61 **per slot at match start** (after the
-initial S2C 64 spawns), **owner-skipped**. Owner-skip matters: applying an
-S2C 61 to a board overwrites its live physics, including the gravity counter
-`field_Ab`, so a player must never receive a snapshot of its own board.
+The JavaScript server sends S2C 58 to a player or S2C 59 to a spectator,
+then one S2C 61 per live slot, including the owner's board. The client
+acknowledges its own snapshot with C2S 59. Each later S2C 64 advances the
+counter modulo 256.
 
 **Do not push snapshots into a LIVE remote board.** A remote replica runs its
 own deterministic simulation from S2C 63 + S2C 64, and it does run the
@@ -952,8 +952,23 @@ mid clear-animation on, so the next active piece overflows and the client sets
 a random mid-match disconnect with no game-over screen, the surviving side
 awarded the win, and the player never losing a life.
 
-**Rule: S2C 61 is for initial state only** — the match-start seed and spectator
-join.
+The JavaScript server handles recovery in two ways.
+
+- A wrong acknowledgement, missing acknowledgement or rejected control batch
+  triggers a correction for the owner alone. The server ignores further
+  controls until C2S 59 matches the current counter. It retries a missing
+  transition acknowledgement after 2.5 seconds and again after 5 seconds.
+  A partial batch does not imply that the piece landed.
+- A reconnect, late spectator or `::resync` request creates a fresh scene for
+  that viewer. This discards the old control queues before S2C 61 restores
+  the live boards. Pending S2C 67 warnings follow in their original order so
+  the next S2C 66 releases exactly the shapes the viewer has seen. S2C 76
+  restores elimination order. Other clients stay in the same scene.
+
+An unexpected disconnect holds the slot for 30 seconds. An authenticated
+reconnect can restore the original player or spectator. Explicit resignations
+and menu exits take effect immediately. The client sends no board checksum,
+so silent visual differences may require a manual `::resync`.
 
 ### 6.10 Reset, defeat and match termination
 

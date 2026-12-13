@@ -1,6 +1,7 @@
 import packets from './packets.js';
 import huffman from './huffman.js';
-import {chatPacket, createLobbyChat} from './lobby-chat.mjs';
+import {chatPacket, createLobbyChat, isResyncRequest} from './lobby-chat.mjs';
+import MatchRecovery from './match-recovery.js';
 
 const {PacketBuilder} = packets;
 const OPEN = 4;
@@ -33,6 +34,7 @@ export function createGameLobby(context, service, {
   });
   const rosterViews = new Map();
   const watchedRooms = new Map();
+  const recovery = new MatchRecovery();
   const ratedSetup = new Set();
   const ratedQueue = new Map();
   const capacityMask = (1 << capacities.length) - 1;
@@ -112,6 +114,13 @@ export function createGameLobby(context, service, {
     publishRoom(room);
   }
 
+  function restoreRoom(player) {
+    const room = memberships.get(player);
+    if (!room) return;
+    lobby(player, roomDetails(room, new PacketBuilder().u8(4).u16(room.id), false));
+    for (const member of room.members) lobby(player, playerRow(member, true));
+  }
+
   function leaveRoom(player, reply = packets.build_leave_room_reply()) {
     const room = memberships.get(player);
     if (!room) return;
@@ -140,15 +149,43 @@ export function createGameLobby(context, service, {
     publishRoom(room);
   }
 
-  function disconnect(player) {
+  function holdSeat(player) {
+    const room = memberships.get(player) ?? watchedRooms.get(player);
+    const battle = room?.battle;
+    if (!battle?.canResume?.(player)) return false;
+    const watching = watchedRooms.has(player);
+    return recovery.hold(player, replacement => {
+      if (room.battle !== battle || !battle.canResume(player, watching)) {
+        leaveRoom(player);
+        return false;
+      }
+      if (watching) {
+        if (!battle.watch(replacement, true)) return false;
+        watchedRooms.set(replacement, room);
+        return true;
+      }
+      const index = room.members.indexOf(player);
+      if (index < 0) return false;
+      memberships.delete(player);
+      memberships.set(replacement, room);
+      room.members[index] = replacement;
+      if (room.owner === player) room.owner = replacement;
+      restoreRoom(replacement);
+      battle.resume(player, replacement);
+      return true;
+    }, () => leaveRoom(player));
+  }
+
+  function disconnect(player, unexpected = true) {
     if (players.get(player.playerId) !== player) return;
     players.delete(player.playerId);
     chat.leave(player);
     ratedSetup.delete(player);
     ratedQueue.delete(player);
     rosterViews.delete(player);
+    const held = unexpected && holdSeat(player);
     stopWatching(player);
-    leaveRoom(player);
+    if (!held) leaveRoom(player);
     for (const room of rooms.values()) clearAdmission(room, player);
     for (const peer of players.values()) lobby(peer, packets.build_lobby_player_left(player.playerId));
   }
@@ -169,6 +206,7 @@ export function createGameLobby(context, service, {
     lobby(player, row);
     chat.enter(player);
     for (const room of rooms.values()) sendRoomRow(player, room);
+    recovery.resume(player);
   }
 
   function createRoom(owner, settings, rated = false) {
@@ -440,7 +478,7 @@ export function createGameLobby(context, service, {
         enterLobby(player);
         return true;
       case 10:
-        disconnect(player);
+        disconnect(player, false);
         send(player, 15, []);
         return true;
       case 11:
@@ -456,6 +494,13 @@ export function createGameLobby(context, service, {
       case 12:
       case 13:
       case 15:
+        if (isResyncRequest(opcode, payload)) {
+          const room = memberships.get(player) ?? watchedRooms.get(player);
+          if (room?.battle?.resync) {
+            room.battle.resync(player);
+            return true;
+          }
+        }
         chat.handle(player, opcode, payload);
         return true;
       default:
@@ -504,7 +549,10 @@ export function createGameLobby(context, service, {
       leaveRoom(opponent);
     }
   }
-  return {handle, disconnect, computerStep, startComputerMatch, setComputerPlayer,
+  return {handle, disconnect, computerStep, startComputerMatch, setComputerPlayer, restoreRoom,
+    onLogin(player, opcode) {
+      if (opcode === 18 && recovery.has(player)) enterLobby(player);
+    },
     computerOptions: player => memberships.get(player)?.settings.options.slice(),
     clientLengths: {...service?.clientLengths, ...clientMatchLengths},
     serverLengths: {...service?.serverLengths, ...serverMatchLengths}};

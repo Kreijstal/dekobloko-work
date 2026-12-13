@@ -192,6 +192,60 @@ Set `KICKABOUT_GAMEPACK` to override `.work/gamepacks/kickabout.jar` and
 dependencies and generated JRE index. A JDK is only needed for native tests.
 `KICKABOUT_MAX_MATCHES` defaults to two concurrent matches per process.
 
+Arcanists supports unrated rooms, rated matchmaking, invitations and chat
+across TCP and WebSockets. Battles use the original gamepack's deterministic
+simulation in the JavaScript JVM. The server chooses a seed and starting player,
+checks unit ownership, movement and spell requests, enforces turn timers and
+sends the client checksum after each turn. Spectators replay the battle from
+its seed before receiving live actions. Players can resign, agree to a draw or
+vote for an unrated rematch. Ratings use the shared Elo service with a shared
+first place for a winning team. This is a local scoring policy. Rated matches
+pass the table's mean Elo (rounded down) and each player's prestige to the
+gamepack for wand awards. Resigning players receive no wands. Ratings and
+wand awards are saved separately.
+
+Character preferences, earned wands, all 58 purchases and prestige persist
+per account. The shop checks prerequisites and unspent wands. Exchanging
+153 earned wands clears the balance and purchases, raises prestige up to
+level 10 and grants access to the Book of Cogs. Each battle rechecks equipped
+spells against purchases, prestige and spell prerequisites. An empty selection
+uses the starter spells. The server does not offer temporary sample spells.
+
+Battles need the catalog's original `arcanistsmulti.jar` at
+`.work/gamepacks/arcanistsmulti.jar` and a sibling `../java-tools` checkout
+with its Node dependencies and generated JRE index. Override these paths with
+`ARCANISTS_GAMEPACK` and `JAVA_TOOLS_DIR`. The server verifies the gamepack
+SHA-256 before loading it. The JavaScript compiler builds the small gamepack
+binding at runtime. Only the optional native replay test needs a JDK.
+
+Each battle runs in an isolated Node worker. The default limit is two workers
+per process, configurable with `ARCANISTS_MAX_BATTLES`. A worker stays warm
+for up to 30 seconds after the result for a rematch. A cold start can take tens
+of seconds and use over 1 GiB. If the gamepack or runtime is absent, players
+can still enter the lobby and create unrated rooms.
+
+## Recovering a match
+
+Arcanists and Deko Bloko hold the player's seat for 30 seconds after a
+dropped connection. Reconnect with the same account while the match is
+running. Spectators can also resume. Resigning, leaving a room or logging out
+ends participation immediately. An expired seat follows the ordinary
+departure rules. Recovery is in memory and ends when the server restarts.
+
+Type `::resync` in public or room chat to refresh your own view. In
+Arcanists the server replays the original seed, moves and turn checksums,
+then sends the time left on the current turn. It handles a client's
+checksum mismatch report the same way. The turn clock keeps running.
+Once a match exceeds the 16,000-event replay limit it can only continue
+on its existing connections. Local AI battles run in one Arcanists client.
+
+Deko Bloko checks each player's piece counter and repairs missing or
+incorrect acknowledgements with a board snapshot. Full recovery recreates
+the scene, restores every live board and requeues incoming shapes. The
+browser's local AI table can also resume in the same running tab.
+
+## Running the server
+
 Use the catalog and its signed JS5 assets from the same `blank-github-cloner`
 checkout. Create a private login key once from the `dekobloko-work` root.
 

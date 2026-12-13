@@ -1,6 +1,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 import {brickOpening} from '../apps/server-js/src/brickabrac-board.mjs';
+import huffman from '../apps/server-js/src/huffman.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createBrowserGameServer} from '../apps/launcher/browser-loader/browser-game-server.mjs';
@@ -29,20 +30,26 @@ function client(internalName, records = new Map(), name = 'Alice', configure) {
   const storage = {getItem: key => records.get(key) ?? null, setItem: (key, value) => records.set(key, value)};
   const server = createBrowserGameServer({game: {internalName}, storage});
   configure?.(server);
+  return connectClient(server, internalName, name);
+}
+
+function connectClient(server, internalName, name) {
   const player = server.createSocket();
   player.accountName = name;
   player.playerId = localPlayerId(name);
   player.inboundIsaac = new server.Isaac([1, 2, 3, 4]);
   const cipher = new server.Isaac([1, 2, 3, 4]);
   player.outboundIsaac = {next: () => 0};
-  return (opcode, ...body) => {
+  function request(opcode, ...body) {
     for (const byte of [(opcode + cipher.next()) & 255, ...body]) {
       player.outgoing.push(byte);
       server.processAccountPackets(player);
     }
     assert.equal(player.outgoing.length, 0, internalName + ' client framing');
     return server.takeSocketChunks(player).map(chunk => Buffer.from(chunk));
-  };
+  }
+  request.disconnect = () => server.close(player);
+  return request;
 }
 
 for (const [game, ids] of Object.entries(boards)) {
@@ -509,6 +516,74 @@ test('Deko Bloko sets the local host ID only during the room', () => {
   const start = request(58).find(b => b[0] === 58);
   assert.equal(start.readUInt16BE(3) & 0x100f, 0x1003, 'large bucket, speed 3');
   assert.deepEqual(request(10), [reset, Buffer.of(15)]);
+});
+
+for (const mode of ['unrated', 'rated', 'spectator']) test('Deko Bloko repairs and resumes a local ' + mode + ' match', () => {
+  let server;
+  const saved = new Map();
+  const first = client('dekobloko', saved, 'Alice', local => {
+    server = local;
+    local.addLocalAiPlayer();
+    if (mode === 'spectator') local.addLocalAiPlayer();
+  });
+  first(9);
+  const watching = mode === 'spectator';
+  if (watching) assert.ok(server.spectateLocalAi());
+  const gamePackets = frames => frames.filter(b => b[0] >= 58);
+  const initial = gamePackets(watching ? first(0) : mode === 'rated' ? first(11, 1, 0) : startUnrated(first, 'dekobloko'));
+  assert.deepEqual(initial.map(b => b[0]), [watching ? 59 : 58, 61, 61]);
+  const cmd = huffman.encode(Buffer.from('::resync'));
+  assert.deepEqual(gamePackets(first(12, cmd.length + 2, 0, 8, ...cmd)), initial);
+  if (!watching) {
+    assert.deepEqual(first(59, 99), [initial[1]]);
+    assert.deepEqual(first(59, 99), [], 'coalesce duplicate corrections');
+    assert.deepEqual(first(59, 0), []);
+  }
+  first.disconnect();
+  const again = connectClient(server, 'dekobloko', 'Alice');
+  try {
+    assert.deepEqual(gamePackets(again(9)), initial);
+    if (!watching) {
+      again(59, 0);
+      assert.ok(again(62).some(b => b[0] === 70));
+    }
+    assert.deepEqual(ratingOf(again(9)), mode === 'rated' ? [1484, 1] : [1500, 0]);
+  } finally { again(10); }
+});
+
+test('Deko Bloko automatic reconnect keeps the original local seat across a lobby refresh', {
+  skip: !existsSync(fixture) && 'Requires the browser host login vectors',
+}, () => {
+  const vector = JSON.parse(readFileSync(fixture))[1];
+  const body = Buffer.from(vector.body, 'hex');
+  const records = new Map([['funorb.account.name', vector.username]]);
+  let server;
+  const play = client('dekobloko', records, vector.username, local => {
+    server = local;
+    server.addLocalAiPlayer();
+  });
+  play(9);
+  const opening = play(11, 1, 0).filter(packet => packet[0] >= 58);
+  assert.deepEqual(opening.map(packet => packet[0]), [58, 61, 61]);
+  play.disconnect();
+  const socket = server.createSocket();
+  const outbound = new server.Isaac(vector.seed);
+  const inbound = new server.Isaac(vector.seed.map(value => (value + 50) >>> 0));
+  function decode(packet) {
+    return Buffer.of((packet[0] - inbound.next()) & 255, ...packet.subarray(1));
+  }
+  try {
+    socket.outgoing.push(14, 0, 18, body.length >>> 8, body.length & 255, ...body);
+    server.processWrites(socket);
+    const [, login, ...frames] = server.takeSocketChunks(socket);
+    assert.equal(login[0], 0);
+    const restored = frames.map(decode);
+    assert.deepEqual(restored.filter(packet => packet[0] >= 58), opening);
+    socket.outgoing.push((9 + outbound.next()) & 255, (59 + outbound.next()) & 255, 0, (62 + outbound.next()) & 255);
+    server.processWrites(socket);
+    assert.ok(server.takeSocketChunks(socket).map(decode).some(packet => packet[0] === 70),
+      'the player can still resign after recovery');
+  } finally { server.close(socket); }
 });
 
 test('Arcanists applies room map and timer edits when the host starts', () => {

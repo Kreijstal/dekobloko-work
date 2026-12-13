@@ -1,6 +1,7 @@
 import lobby from '../../apps/server-js/src/lobby.js';
 import bots from '../../apps/server-js/src/bots.js';
 import packets from '../../apps/server-js/src/packets.js';
+import {isResyncRequest} from '../../apps/server-js/src/lobby-chat.mjs';
 
 const {PacketBuilder} = packets;
 
@@ -39,20 +40,40 @@ export function createDekoComputer(player, opponents, send, match, settings, wat
   const options = settings && lobby.Lobby.parse_game_specific_options(Buffer.of(size, watching ? 132 : 68, ...settings));
   const game = new lobby.HostedGame({game_id: 1, host: members[0], options});
   for (const member of members.slice(1)) game.add_player(member);
+  function runBots() {
+    timer = setInterval(() => {
+      for (const bot of manager.bots) {
+        if (game.state === 'playing') manager._play_turn(bot, game);
+        if (!watching && game.state === 'finished' && !(game.rematch_mask & (1 << bot.player_slot))) game.handle_rematch_action(bot);
+      }
+    }, 80);
+    timer.unref?.();
+  }
   return {
     clientLengths: packets.CLIENT_PACKET_LENGTHS, serverLengths: packets.SERVER_PACKET_LENGTHS,
     start() {
       game.start();
       if (watching) game.add_spectator(human);
-      timer = setInterval(() => {
-        for (const bot of manager.bots) {
-          if (game.state === 'playing') manager._play_turn(bot, game);
-          if (!watching && game.state === 'finished' && !(game.rematch_mask & (1 << bot.player_slot))) game.handle_rematch_action(bot);
-        }
-      }, 80);
-      timer.unref?.();
+      runBots();
+    },
+    suspend() {
+      if (game.state !== 'playing' || game.inactive_slots.has(human.player_slot)) return false;
+      clearInterval(timer);
+      game.clear_ack_timers();
+      if (!watching) game.control_idle_generation[human.player_slot]++;
+      human.current_game = null;
+      return true;
+    },
+    resume() {
+      human.current_game = game;
+      game.resync(human);
+      runBots();
     },
     handle(opcode, body) {
+      if (isResyncRequest(opcode, body)) {
+        game.resync(human);
+        return true;
+      }
       if (watching) return false;
       if (opcode === 59) game.handle_transition_ack(human, body[0]);
       else if (opcode === 60) game.handle_controls(human, Buffer.from(body));
@@ -64,6 +85,7 @@ export function createDekoComputer(player, opponents, send, match, settings, wat
     },
     close() {
       clearInterval(timer);
+      game.clear_ack_timers();
       game.state = 'closed';
       human.current_game = null;
       for (const bot of manager.bots) bot.current_game = null;

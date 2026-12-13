@@ -1,4 +1,5 @@
 export {createLocalRatings} from './ratings.mjs';
+export {default as MatchRecovery} from '../../apps/server-js/src/match-recovery.js';
 export {createComputerTable, computerSeats, hasComputerTable} from './computer.mjs';
 export {default as lobbySocial} from '../../apps/server-js/src/lobby-social.js';
 import {createArcanistsProfiles} from '../../apps/server-js/src/arcanists-profile.mjs';

@@ -3,6 +3,11 @@ import social from './lobby-social.js';
 import presence from './lobby-presence.js';
 import huffman from './huffman.js';
 
+export function isResyncRequest(opcode, payload) {
+  return opcode === 12 && payload[0] <= 1 && payload[1] === 8 &&
+    huffman.decode(payload.subarray(2), 8).toLowerCase() === '::resync';
+}
+
 export function chatPacket(room, sender, body) {
   const channel = room ? 1 : 0;
   const packet = new packets.PacketBuilder().u8(sender ? channel : channel | 128)

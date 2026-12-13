@@ -189,6 +189,11 @@ export function createComputerTable(game, player, computers, profile, send, matc
     get serverLengths() { return simulation?.serverLengths ?? service.serverLengths; },
     get left() { return left; },
     get options() { return service.computerOptions(human); },
+    suspend() { return simulation?.suspend?.() ?? false; },
+    resume() {
+      service.restoreRoom(human);
+      simulation.resume();
+    },
     setComputer,
     start() {
       enterLobby();
@@ -225,6 +230,7 @@ export function createComputerTable(game, player, computers, profile, send, matc
         }
         return true;
       }
+      if (opcode === 12 && slug === 'dekobloko' && simulation?.handle(opcode, payload)) return true;
       if ((opcode === 12 || opcode === 15) && payload[0] <= 1) return service.handle(human, opcode, payload);
       if (opcode < 50) return false;
       if (simulation) return simulation.handle(opcode, payload);

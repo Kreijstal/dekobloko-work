@@ -3,7 +3,7 @@ import {arcanistsMaps, arcanistsRoomMaps, localSimulations, openLocalSimulation}
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
 import {accountRecordCrc, createEscapeAccountService, localPlayerId} from './escape-account-service.mjs';
 import {createArmiesAccountService} from './armies-account-service.mjs';
-import {computerSeats, createComputerTable, createLocalProfile, createLocalRatings, hasComputerTable, lobbySocial} from './catalog-profiles-generated.mjs';
+import {computerSeats, createComputerTable, createLocalProfile, createLocalRatings, hasComputerTable, lobbySocial, MatchRecovery} from './catalog-profiles-generated.mjs';
 
 // Clients with the common FunOrb lobby protocol. Dungeon Assault has its own
 // asynchronous player directory. Deko Bloko uses the older lobby handshake.
@@ -33,6 +33,7 @@ const escape = game.internalName === 'escapevector' ? createEscapeAccountService
 }) : null;
 const local = !connectRemote && !authenticate && !createAccountService;
 const localLobby = local && LOBBY_GAMES.has(game.internalName);
+const localRecovery = localLobby && game.internalName === 'dekobloko' ? new MatchRecovery() : null;
 const computerMatch = localLobby && hasComputerTable(game.internalName);
 const localAiMode = computerMatch ? 'match' : null;
 const localAiMaps = localLobby && game.internalName === 'arcanistsmulti' ? arcanistsMaps : null;
@@ -93,10 +94,13 @@ function wakeSocketReaders(state) {
 function close(state) {
   if (state.closed) return;
   if (aiLobby === state) aiLobby = null;
-  stopComputerMatch(state);
+  if (!state.loggedOut && localRecovery && state.computerTable?.suspend?.() &&
+      localRecovery.hold(state, next => resumeComputerMatch(state, next), () => stopComputerMatch(state))) {
+    notifyRoster();
+  } else stopComputerMatch(state);
   state.closed = true;
   clearInterval(state.keepalive);
-  accountService?.disconnect?.(state);
+  accountService?.disconnect?.(state, !state.loggedOut);
   state.remote?.close();
   wakeSocketReaders(state);
 }
@@ -309,6 +313,7 @@ class GeobloxIsaac {
 }
 
 function frameAccountPacket(state, opcode, payload) {
+  if (state.closed) return;
   const lengths = { 0: 0, 1: 16, 2: -2, 3: -1, 4: -1, 5: -1, 6: -2, 7: -1, 8: -2, 9: -1, 10: -1, 11: -1, 12: -1, 13: -1, 14: 0, 15: 0, 16: -1, 17: -1, 18: 1 };
   const framing = state.computerTable?.serverLengths?.[opcode] ?? accountService?.serverLengths?.[opcode] ?? lengths[opcode] ?? (payload.length ? -1 : 0);
   const bytes = [(opcode + state.outboundIsaac.next()) & 255];
@@ -377,15 +382,17 @@ function setLocalAiPlayer(enabled) {
 
 function beginTable(state, rated, watching = false) {
   state.watching = watching;
-  state.localMatch = ratings.begin(state, rated, () => sendLocalRating(state));
+  let connection = state;
+  if (localRecovery) state.bindConnection = next => { connection = next; };
+  state.localMatch = ratings.begin(state, rated, () => sendLocalRating(connection));
   // Only game traffic from this table can start play. Account replies such
   // as Steel Sentinels mission progress also use opcodes above 50.
   function sendMatchPacket(to, opcode, payload) {
-    if (!state.playing && opcode >= 50) {
-      state.playing = true;
+    if (!connection.playing && opcode >= 50) {
+      connection.playing = true;
       notifyRoster();
     }
-    frameAccountPacket(to, opcode, payload);
+    frameAccountPacket(to === state ? connection : to, opcode, payload);
   }
   const openSimulation = (options, bots, watch) => openLocalSimulation(game.internalName,
     state.localLobbyPlayer.name, encodeCp1252(bots[0].accountName),
@@ -394,6 +401,18 @@ function beginTable(state, rated, watching = false) {
     sendMatchPacket, state.localMatch, openSimulation, rotation, watching);
   if (!rated && game.internalName === 'dekobloko') frameAccountPacket(state, 10, [23, ...state.localLobbyPlayer.id]);
   return localAiMaps ? arcanistsRoomMaps.indexOf(localAiMap) : undefined;
+}
+
+function resumeComputerMatch(previous, state) {
+  state.localMatch = previous.localMatch;
+  state.computerTable = previous.computerTable;
+  state.watching = previous.watching;
+  state.bindConnection = previous.bindConnection;
+  state.bindConnection(state);
+  previous.computerTable = previous.localMatch = previous.bindConnection = null;
+  if (!state.localMatch.rated) frameAccountPacket(state, 10, [23, ...state.localLobbyPlayer.id]);
+  state.computerTable.resume();
+  return true;
 }
 
 function spectateLocalAi() {
@@ -429,6 +448,7 @@ function stopComputerMatch(state) {
   state.localMatch = null;
   state.computerTable?.close();
   state.computerTable = null;
+  state.bindConnection = null;
   state.playing = state.watching = false;
   notifyRoster();
 }
@@ -452,6 +472,7 @@ function handleLocalLobby(state, opcode, payload) {
     state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts);
     const world = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
     lobbySocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), world, () => '');
+    localRecovery?.resume(state);
   } else if (opcode === 13 && state.localLobbyPlayer && state.contacts) {
     if (lobbySocial.update(state.contacts, state.accountName, payload,
         body => frameAccountPacket(state, 13, body), () => '')) {
@@ -496,7 +517,11 @@ function handleLocalLobby(state, opcode, payload) {
 function handleEmbeddedAccountPacket(state, opcode, payload) {
   if (escape) return escape.handle(state, opcode, payload);
   if (opcode === 0) { frameAccountPacket(state, 0, []); return; }
-  if ((local || authenticate) && (opcode === 1 || opcode === 17)) { close(state); return; }
+  if ((local || authenticate) && (opcode === 1 || opcode === 17)) {
+    state.loggedOut = true;
+    close(state);
+    return;
+  }
   if (opcode === 2 && payload.length === 3) { answerArchiveKeyRequest(state, payload[0], readU16(payload, 1)); return; }
   if (local && state.accountName && state.playerId == null) state.playerId = localPlayerId(state.accountName);
   // Local applets report the final seat once the client simulation ends.
@@ -505,6 +530,13 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
     return;
   }
   if (state.localMatch) {
+    // An automatic reconnect may be followed by the normal request for the
+    // room list. It must not dispose of the table we just reattached.
+    if (state.resumedOnLogin && opcode === 9) {
+      state.resumedOnLogin = false;
+      return;
+    }
+    if (opcode >= 58) state.resumedOnLogin = false;
     if (game.internalName === 'pixelate' && opcode === 60) state.localMatch.result(1);
     // A new room can be requested directly from the results screen.
     if (opcode === 9 || opcode === 10 || (opcode === 11 && (payload[0] === 0 || payload[0] === 4))) {
@@ -879,7 +911,11 @@ function processBrowserJs5Writes(state) {
         0,
       ]);
       queueSocketBytes(state, Uint8Array.from([0, payload.length, ...payload]));
-      accountService?.onLogin?.(state);
+      accountService?.onLogin?.(state, opcode);
+      if (opcode === 18 && localRecovery?.has(state)) {
+        handleLocalLobby(state, 9, []);
+        state.resumedOnLogin = true;
+      }
       diagnostics.account = { name, connected: true, game: game.internalName };
       state.keepalive = setInterval(() => {
         if (!state.closed && !state.error) frameAccountPacket(state, 0, []);

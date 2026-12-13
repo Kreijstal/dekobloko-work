@@ -246,12 +246,15 @@ class GameSession {
     this.lobby.join(this);
     this._start_keepalive();
     try {
+      if (login_opcode === 18 && this.lobby.recovery?.has(this)) {
+        this._ensure_lobby_bootstrap("match reconnect");
+      }
       // Welcome text is deferred with the bootstrap; anything sent before the
       // client finishes loading crashes it. See Lobby.join().
       await this._run_packet_loop();
     } finally {
       this._stop_keepalive();
-      this.lobby.leave(this);
+      this.lobby.leave(this, !this.loggedOut);
     }
   }
 
@@ -740,6 +743,10 @@ class GameSession {
 
     for (;;) {
       const packet = await this._read_client_packet_async();
+      if (packet.opcode === 1 || packet.opcode === 17) {
+        this.loggedOut = true;
+        return;
+      }
       // Route private traffic before public chat parsing and packet logging.
       if (packet.opcode === 13) {
         this.lobby.change_contacts(this, packet.payload);
@@ -1085,6 +1092,10 @@ class GameSession {
           "  (raw=" + hex_spaced(packet.payload) + ")"
         );
         if (text) {
+          if (channel <= 1 && text.toLowerCase() === "::resync") {
+            this.lobby.handle_chat_or_command(this, text);
+            continue;
+          }
           // Relay the client's own compressed bytes rather than recompressing:
           // receivers decompress with the same table.
           this.lobby.relay_chat_payload(

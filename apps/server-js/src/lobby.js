@@ -34,6 +34,7 @@ const { ValueError } = require("./crypto.js");
 const { PacketBuilder, _build_room_state, build_add_room, build_chat_broadcast, build_create_room_reply, build_host_invitation_added, build_host_invitation_removed, build_kicked_room_reply, build_lobby_player_left, build_player_joined_room, build_player_left_room, build_quickchat_broadcast, build_remove_room, build_room_invitation, decode_control_batch, pack_5bit } = require("./packets.js");
 const { has } = require("./lobby-social.js");
 const { LobbyPresence, accepts } = require("./lobby-presence.js");
+const MatchRecovery = require("./match-recovery.js");
 const { PyRandom } = require("./py-random.js");
 const path = require("node:path");
 
@@ -55,6 +56,7 @@ const INITIAL_RATING = 1500;
 
 const LOGIC_TICKS_PER_SECOND = 50.0;
 const CONTROL_BURST_TICKS = 40.0;
+const ACK_RETRY_MS = 2500;
 const PROACTIVE_SNAPSHOT_TICKS = 500;
 const REMATCH_START_DELAY_TICKS = 50;
 // The client normally flushes 20 controls every 0.4 seconds. If it lands on
@@ -320,6 +322,8 @@ class HostedGame {
     this.engine = null;
     this.transition_counters = [];
     this.awaiting_transition_ack = new Map();
+    this.ack_timers = new Map();
+    this.pending_warnings = new Map();
     this.feedback_cursor = [];
     this.control_credit = [];
     this.control_refill_at = [];
@@ -428,8 +432,7 @@ class HostedGame {
     }
     // Initialization and subscription are one synchronous block so no
     // control/transition can arrive before S2C 59 or after the last snapshot.
-    session.send_match_start(this, -1);
-    this.send_all_authoritative_snapshots(session);
+    this.restore_view(session, -1);
     this.spectators.push(session);
     session.current_game = this;
     session.player_slot = null;
@@ -437,6 +440,30 @@ class HostedGame {
 
   is_spectator(session) {
     return this.spectators.includes(session);
+  }
+
+  // S2C 61 replaces the cells, but leaves queued 63/64 inputs and the shape
+  // cache intact. A new scene clears both before installing a complete view.
+  restore_view(session, slot) {
+    if (this.state !== "playing") return;
+    if (slot >= 0) {
+      if (this.players[slot] !== session || this.inactive_slots.has(slot)) return;
+      this._await_ack(slot);
+    }
+    session.send_match_start(this, slot);
+    this.send_all_authoritative_snapshots(session);
+    for (const [target, shapes] of this.pending_warnings) {
+      if (!this.inactive_slots.has(target)) {
+        for (const shape of shapes) session.send_cooked_shape(target, shape);
+      }
+    }
+    for (const eliminated of this.elimination_order) session.send_elimination_order(eliminated);
+  }
+
+  resync(session) {
+    if (session.current_game !== this || this.state !== "playing") return;
+    if (this.is_spectator(session)) this.restore_view(session, -1);
+    else if (session.player_slot != null) this.restore_view(session, session.player_slot);
   }
 
   /** Detach a session; returns whether it occupied a player slot. */
@@ -458,6 +485,7 @@ class HostedGame {
       // departing session is still active, then tombstone that slot;
       // compacting/reindexing would redirect every later packet.
       this._broadcast_player_removed(slot, 0);
+      this._clear_ack(slot);
       if (this.engine !== null) this.engine.eliminate(slot);
       this.inactive_slots.add(slot);
       session.current_game = null;
@@ -515,7 +543,9 @@ class HostedGame {
       { allow_single_player: this.debug_single_player }
     );
     this.transition_counters = this.players.map(() => -1);
+    this.clear_ack_timers();
     this.awaiting_transition_ack.clear();
+    this.pending_warnings.clear();
     this.feedback_cursor = [];
     for (let i = 0; i < this.players.length; i += 1) this.feedback_cursor.push(i);
     // Cooked shapes queued on a board (S2C 67) waiting to become that board's
@@ -665,6 +695,10 @@ class HostedGame {
   }
 
   broadcast_cooked_shape(player_slot, shape) {
+    // Keep wire order. The engine's reward and garbage queues have different
+    // priorities, but clients consume warning icons in arrival order.
+    if (!this.pending_warnings.has(player_slot)) this.pending_warnings.set(player_slot, []);
+    this.pending_warnings.get(player_slot).push(shape);
     const recipients = this.replication_recipients();
     for (const player of recipients) {
       _safe_call(() => player.send_cooked_shape(player_slot, shape));
@@ -673,6 +707,7 @@ class HostedGame {
 
   /** S2C 66 to every replica: release queued cooked shapes on a board. */
   broadcast_cooked_release(player_slot, count) {
+    this.pending_warnings.get(player_slot)?.splice(0, count);
     const recipients = this.replication_recipients();
     for (const player of recipients) {
       _safe_call(() => player.send_cooked_release(player_slot, count));
@@ -682,7 +717,7 @@ class HostedGame {
   /** Ingest the client's only live world contribution: per-tick actions. */
   handle_controls(sender, payload) {
     const slot = sender.player_slot;
-    if (slot === null || slot === undefined) return;
+    if (slot == null || sender.current_game !== this || this.players[slot] !== sender || this.inactive_slots.has(slot)) return;
     let controls;
     try {
       controls = decode_control_batch(payload);
@@ -728,7 +763,7 @@ class HostedGame {
           "[game] rate-limited all " + controls.length +
           " controls from slot=" + slot
         );
-        this.send_authoritative_snapshot(sender, slot);
+        this._correct_owner(slot);
         return;
       }
       if (allowed < controls.length) {
@@ -785,7 +820,8 @@ class HostedGame {
         // piece settles, then waits for S2C 64. If small positional drift
         // leaves the authoritative piece airborne, waiting for another client
         // batch deadlocks both sides. Advance only vertical timing here.
-        if (client_landing_boundary && !landed) {
+        // A truncated batch never reached the client's landing boundary.
+        if (client_landing_boundary && !needs_sender_resync && !landed) {
           const catchup_control =
             accepted_controls.length > 0
               ? accepted_controls[accepted_controls.length - 1] & eng.FAST_DROP
@@ -907,14 +943,17 @@ class HostedGame {
     if (needs_sender_resync) {
       const can_resync =
         this.state === "playing" && !this.inactive_slots.has(slot);
-      if (can_resync) this.send_authoritative_snapshot(sender, slot);
+      // A landing already queued a correcting 64. Sending 61 in front of
+      // that queued transition would advance the client's counter twice.
+      if (can_resync && !landed) this._correct_owner(slot);
     }
   }
 
-  /** Accept C2S 59 only when it acknowledges this slot's last S2C 64. */
+  /** C2S 59 acknowledges the owner's S2C 64 transition or S2C 61 snapshot. */
   handle_transition_ack(sender, counter) {
     const slot = sender.player_slot;
-    if (slot === null || slot === undefined) return;
+    if (slot == null || sender.current_game !== this || this.players[slot] !== sender || this.inactive_slots.has(slot) ||
+        this.state !== "playing" || !this.engine) return;
     counter &= 0xff;
     const expected = this.awaiting_transition_ack.get(slot);
     if (expected === undefined) {
@@ -931,6 +970,7 @@ class HostedGame {
           "[game] duplicate/unexpected transition ack slot=" + slot +
           " value=" + counter
         );
+        this._correct_owner(slot);
       }
       return;
     }
@@ -939,18 +979,53 @@ class HostedGame {
         "[game] rejected transition ack slot=" + slot +
         " expected=" + expected + " got=" + counter
       );
-      this.send_authoritative_snapshot(sender, slot);
+      if (!this.ack_timers.get(slot)?.correcting) this._correct_owner(slot);
       return;
     }
-    this.awaiting_transition_ack.delete(slot);
+    this._clear_ack(slot);
     console.log("[game] accepted transition ack slot=" + slot + " value=" + counter);
   }
 
   _mark_transition_pending(slot) {
     const counter = (this.transition_counters[slot] + 1) & 0xff;
     this.transition_counters[slot] = counter;
-    this.awaiting_transition_ack.set(slot, counter);
+    this._await_ack(slot);
     return counter;
+  }
+
+  _clear_ack(slot) {
+    clearTimeout(this.ack_timers.get(slot)?.timer);
+    this.ack_timers.delete(slot);
+    this.awaiting_transition_ack.delete(slot);
+  }
+
+  clear_ack_timers() {
+    for (const slot of this.ack_timers.keys()) this._clear_ack(slot);
+  }
+
+  _await_ack(slot, attempts = 0) {
+    this._clear_ack(slot);
+    this.control_idle_generation[slot]++;
+    this.awaiting_transition_ack.set(slot, this.transition_counters[slot]);
+    const owner = this.players[slot];
+    if (owner.is_bot || owner.current_game !== this) return;
+    const entry = {correcting: attempts > 0};
+    this.ack_timers.set(slot, entry);
+    // Retry a missing acknowledgement twice. Never spawn another piece or
+    // feed speculative masks into a board waiting for its counter.
+    if (attempts >= 2) return;
+    entry.timer = setTimeout(() => {
+      if (this.ack_timers.get(slot) !== entry || this.state !== "playing" ||
+          owner.current_game !== this || this.players[slot] !== owner) return;
+      this._correct_owner(slot, attempts + 1);
+    }, ACK_RETRY_MS);
+    entry.timer.unref?.();
+  }
+
+  _correct_owner(slot, attempts = 1) {
+    if (process.env.DEKOBLOKO_AUTHORITATIVE_SNAPSHOTS === "0") return;
+    this._await_ack(slot, attempts);
+    this.send_authoritative_snapshot(this.players[slot], slot);
   }
 
   /** Token-bucket refill from elapsed wall clock, capped at the burst size. */
@@ -1432,6 +1507,7 @@ class HostedGame {
     if (engine === null || engine === undefined) return;
     // Record the placement while the slot is still addressable, then remove
     // its live bucket. Opcode 62 alone leaves no row on the result table.
+    this._clear_ack(slot);
     this._broadcast_elimination_order(slot);
     this._broadcast_player_removed(slot, 0);
     this.inactive_slots.add(slot);
@@ -1567,6 +1643,7 @@ class HostedGame {
     // current_game and must not be called.
     const recipients = this.attached_sessions();
     this.state = "finished";
+    this.clear_ack_timers();
     this.rematch_mask = 0;
     this.rematch_required_mask = 0;
     for (const player of recipients) {
@@ -1574,7 +1651,7 @@ class HostedGame {
         this.rematch_required_mask |= 1 << player.player_slot;
       }
     }
-    this._rematch_cancelled = false;
+    this._rematch_cancelled = this.players.some(player => player.current_game !== this);
 
     for (const player of active_players) {
       if (player === winner) continue;
@@ -1676,6 +1753,7 @@ const MAX_SCORES_PER_BOARD = 10;
 class Lobby {
   constructor(stateDirectory = ".", {announceLobby = true} = {}) {
     this.sessions = new Set();
+    this.recovery = new MatchRecovery();
     this.announceLobby = announceLobby;
     this.games = new Map();
     this._game_ids_next = 1;
@@ -2117,6 +2195,7 @@ class Lobby {
       session.send_lobby_roster(this.roster_rows());
     }
     this.send_room_list(session);
+    this.recovery.resume(session);
     if (this.announceLobby) {
       session.send_server_message("Lobby ready. Type ::help for server commands.");
       this.send_games(session);
@@ -2163,9 +2242,57 @@ class Lobby {
     return session.playerId ?? Lobby.uid_for(session.display_name);
   }
 
-  leave(session) {
+  // A dropped transport is distinct from a leave-room or resignation packet.
+  // Preserve the original index, engine and incoming queue while offline.
+  _hold_seat(session) {
+    const game = session.current_game;
+    if (game?.state !== "playing" || !game.engine ||
+        process.env.DEKOBLOKO_AUTHORITATIVE_SNAPSHOTS === "0") return false;
+    const slot = session.player_slot;
+    const watching = game.is_spectator(session);
+    if (!watching && (game.players[slot] !== session || game.inactive_slots.has(slot))) return false;
+    const engine = game.engine;
+    const active = () => game.state === "playing" && game.engine === engine &&
+      this.games.get(game.game_id) === game;
+    const held = this.recovery.hold(session, replacement => {
+      if (!active()) return false;
+      if (watching) {
+        game.add_spectator(replacement);
+        return true;
+      }
+      if (game.players[slot] !== session || game.inactive_slots.has(slot)) return false;
+      game.players[slot] = replacement;
+      if (game.host === session) game.host = replacement;
+      session.player_slot = null;
+      replacement.player_slot = slot;
+      replacement.current_game = game;
+      replacement._send_local_player_id?.(replacement.playerId);
+      this._send_room_membership(replacement, game);
+      for (const player of game.players) Lobby._send_lobby_event(replacement, Lobby.roomPlayer(player));
+      game.restore_view(replacement, slot);
+      return true;
+    }, () => {
+      if (!active() || watching || game.players[slot] !== session) return;
+      game.resign_player(session);
+      if (game.host === session && game.state === "playing") {
+        game.host = game.active_players()[0];
+        this._broadcast_room_update(game);
+      }
+      if (game.state === "finished" && !game.awaiting_dismissal?.length) game.dismiss(session);
+    });
+    if (!held) return false;
+    if (watching) game.spectators.splice(game.spectators.indexOf(session), 1);
+    else {
+      game._clear_ack(slot);
+      game.control_idle_generation[slot]++;
+    }
+    session.current_game = null;
+    return true;
+  }
+
+  leave(session, unexpected = false) {
     this.presence.leave(session);
-    this.leave_game(session, false);
+    if (!unexpected || !this._hold_seat(session)) this.leave_game(session, false);
     const existed = this.sessions.has(session);
     this.sessions.delete(session);
     if (existed) {
@@ -2386,22 +2513,25 @@ class Lobby {
       on_finished: (finished) => this._on_game_finished(finished),
     });
     this.games.set(game_id, game);
-    const owner_id = Lobby.session_uid(host);
-    Lobby._send_lobby_event(
-      host,
-      build_create_room_reply(game.game_id, owner_id, host.display_name, {
-        options: game.options.room_bytes(),
-        allow_spectators: game.options.allow_spectators,
-        max_players: game.options.max_players,
-        who_can_join: game.options.who_can_join,
-      })
-    );
+    this._send_room_membership(host, game);
     Lobby._send_lobby_event(host, Lobby.roomPlayer(host));
     this._broadcast_room_update(game);
     this._broadcast_lobby_status(
       host.display_name + " created game " + game_id + ".", host
     );
     return game;
+  }
+
+  _send_room_membership(session, game) {
+    Lobby._send_lobby_event(
+      session,
+      build_create_room_reply(game.game_id, Lobby.session_uid(game.host), game.host.display_name, {
+        options: game.options.room_bytes(),
+        allow_spectators: game.options.allow_spectators,
+        max_players: game.options.max_players,
+        who_can_join: game.options.who_can_join,
+      })
+    );
   }
 
   invite_player(host, invited_uid) {
@@ -2495,20 +2625,7 @@ class Lobby {
     }
     void slot;
     session._send_local_player_id?.(session.playerId);
-    Lobby._send_lobby_event(
-      session,
-      build_create_room_reply(
-        game.game_id,
-        Lobby.session_uid(game.host),
-        game.host.display_name,
-        {
-          options: game.options.room_bytes(),
-          allow_spectators: game.options.allow_spectators,
-          max_players: game.options.max_players,
-          who_can_join: game.options.who_can_join,
-        }
-      )
-    );
+    this._send_room_membership(session, game);
     for (const player of existing) {
       Lobby._send_lobby_event(session, Lobby.roomPlayer(player));
     }
@@ -2542,7 +2659,7 @@ class Lobby {
     }
     if (session.current_game === game) {
       if (game.is_spectator(session)) {
-        game.send_all_authoritative_snapshots(session);
+        game.resync(session);
         session.send_server_message(
           "Already spectating game " + game_id + "; snapshots refreshed."
         );
@@ -2835,7 +2952,7 @@ class Lobby {
         sender.send_server_message("You are not in a running game.");
         return;
       }
-      game.send_all_authoritative_snapshots(sender);
+      game.resync(sender);
       sender.send_server_message("Authoritative board snapshots sent.");
       return;
     }

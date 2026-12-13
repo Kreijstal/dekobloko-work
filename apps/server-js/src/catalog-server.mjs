@@ -10,6 +10,7 @@ import {createGameLobby} from './game-lobby.mjs';
 import {createCatalogHighscores} from './catalog-highscores.mjs';
 import {createArmiesAccountService} from '../../launcher/browser-loader/armies-account-service.mjs';
 import {createArmiesLobby} from './armies-lobby.mjs';
+import {createArcanistsService} from './arcanists-service.mjs';
 import {createChessService} from './chess-service.mjs';
 import {openCatalogState} from './catalog-state.mjs';
 import {createDekoBlokoConnector} from './dekobloko-stream.mjs';
@@ -63,6 +64,7 @@ export function createCatalogEndpoint({game, assetDirectory, stateFile, rsaKey, 
   }) : null;
   const core = createBrowserGameServer({game, storage, maxPendingJs5Requests: 128,
     createAccountService(context) {
+      if (game.internalName === 'arcanistsmulti') return createArcanistsService({...context, storage, accountNameForId}, assetDirectory);
       if (game.internalName === 'chess') return createChessService({...context, storage, accountNameForId});
       if (game.internalName === 'tetralink') return createTetraLinkService({...context, storage, accountNameForId});
       if (game.internalName === 'virogrid') return createVirogridService({...context, storage, accountNameForId});
