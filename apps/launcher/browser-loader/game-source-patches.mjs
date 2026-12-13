@@ -634,7 +634,7 @@ export function patchKickaboutComputerMatch(source, sourcePath) {
       .replace('var3_int = this.field_c[param0].kind;', `var3_int = this.field_c[param0].kind;
           if (var3_int == 11 && MachineTokenStorageSupport.field_e.localAiMatch) return false;`)
       .replace('var5 = IsSixCommand.field_C.paragraphHeight(var4, 380, 16);', `if (MachineTokenStorageSupport.field_e.localAiMatch) {
-              var4 = "Local AI match. No rating changes or rewards.";
+              var4 = "Local AI match. See the toolbar for your rating.";
             }
             var5 = IsSixCommand.field_C.paragraphHeight(var4, 380, 16);`);
   }
@@ -700,6 +700,7 @@ export function patchKickaboutComputerMatch(source, sourcePath) {
           int homeGoals = this.matchState.field_X.score[0];
           int awayGoals = this.matchState.field_X.score[1];
           this.matchState.winner = homeGoals == awayGoals ? -1 : homeGoals > awayGoals ? 0 : 1;
+          FootballerAiOverlaySupport.field_d.writeIsaacByte(this.matchState.winner < 0 ? 242 : 240 + this.matchState.winner, (byte) 112);
           this.matchState.field_g[0].field_l = homeGoals >= awayGoals;
           this.matchState.field_g[1].field_l = awayGoals >= homeGoals;
           this.beginPhase(26415, 5);

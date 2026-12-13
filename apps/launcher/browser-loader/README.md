@@ -25,9 +25,12 @@ server's login key and connects JVM sockets over binary WebSockets. The
 ## Built-in servers
 
 Local play keeps game and player records in this browser. In all 17 lobby
-games, enable **Add AI player** and choose Play Rated Game or Create Unrated
-Game to simulate a two-player match with default settings. Both choices
-leave online ratings unchanged. Dungeon Assault adds Computer AI to its
+games, enable **Add AI player** to simulate a two-player match with default
+settings. Where available, **Play Rated Game** updates local Elo, starting
+at 1500, and the win, draw and loss counts for this game and player.
+Computer AI also has a rating. The lobby and rankings read this browser's
+records. Unrated games and gateway ratings stay separate. Void Hunters
+uses New Game for practice. Dungeon Assault adds Computer AI to its
 raid directory and applies the usual local raid rewards and penalties.
 Each game's normal tutorial requirements still apply. Matches between
 people require a configured gateway and never use this control.

@@ -1,7 +1,7 @@
 import packets from './packets.js';
 
 const {PacketBuilder} = packets;
-const RATING_KEY = 'funorb.turn-game-ratings';
+export const RATING_KEY = 'funorb.turn-game-ratings';
 const INITIAL_RATING = 1500;
 const K_FACTOR = 32;
 const MAX_RATING = 65535;

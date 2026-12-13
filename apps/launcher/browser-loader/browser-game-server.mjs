@@ -3,7 +3,7 @@ import {localSimulations, openLocalSimulation} from './local-computer.mjs';
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
 import {accountRecordCrc, createEscapeAccountService, localPlayerId} from './escape-account-service.mjs';
 import {createArmiesAccountService} from './armies-account-service.mjs';
-import {createComputerTable, createLocalProfile, hasComputerTable, lobbySocial} from './catalog-profiles-generated.mjs';
+import {createComputerTable, createLocalProfile, createLocalRatings, hasComputerTable, lobbySocial} from './catalog-profiles-generated.mjs';
 
 // Clients with the common FunOrb lobby protocol. Dungeon Assault has its own
 // asynchronous player directory. Deko Bloko uses the older lobby handshake.
@@ -38,6 +38,10 @@ const computerMatch = localLobby && (localKickabout || localSimulations.has(game
 const localAiMode = computerMatch ? 'match' : local && game.internalName === 'dungeonassault' ? 'raid' : null;
 let aiEnabled = false, aiLobby = null;
 const computer = {playerId: 2n, accountName: 'Computer AI'};
+const nativeResults = localKickabout || (localLobby && game.internalName !== 'voidhunters' && localSimulations.has(game.internalName));
+let ratingListener;
+function onLocalRating(listener) { ratingListener = listener; }
+const ratings = localLobby && createLocalRatings(game.internalName, storage, computer, result => ratingListener?.(result));
 const accountService = createAccountService?.({game, storage, send: frameAccountPacket, close}) ?? defaultAccountService();
 
 function defaultAccountService() {
@@ -315,9 +319,8 @@ function saveEmbeddedAccountData(state, data) {
 
 function updateAiRoster(state) {
   const id = [0, 0, 0, 0, 0, 0, 0, 2];
-  const name = encodeCp1252(computer.accountName);
   frameAccountPacket(state, 10, aiEnabled
-    ? [5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, 5, 220, 0, 0, 0]
+    ? ratings.roster(computer)
     : [6, ...id, 0]);
 }
 
@@ -328,7 +331,15 @@ function setLocalAiPlayer(enabled) {
   if (aiLobby) updateAiRoster(aiLobby);
 }
 
+function sendLocalRating(state) {
+  frameAccountPacket(state, 10, ratings.personal(state));
+  frameAccountPacket(state, 10, ratings.roster(state));
+  if (aiEnabled) updateAiRoster(state);
+}
+
 function stopComputerMatch(state) {
+  state.localMatch?.close();
+  state.localMatch = null;
   state.computerTable?.close();
   state.computerTable = null;
 }
@@ -339,20 +350,15 @@ function handleLocalLobby(state, opcode, payload) {
     // Mirror the online lobby's entry sequence, with the computer opt-in.
     const id = new Uint8Array(8);
     new DataView(id.buffer).setBigUint64(0, state.playerId);
-    // The 255-byte roster payload has 21 fixed bytes and two copies of the name.
     const name = encodeCp1252(state.accountName.slice(0, 117));
     state.localLobbyPlayer = {id, name};
     frameAccountPacket(state, 14, []);
-    const rating = [1500 >> 8, 1500 & 255];
+    const {rating, games} = ratings.read().get(state);
+    ratingListener?.({rating, games});
     // Deko Bloko crashes on lobby exit after mode 23, but accepts ratings and roster rows.
     if (game.internalName !== 'dekobloko') frameAccountPacket(state, 10, [23, ...id]);
-    frameAccountPacket(state, 10, [22, ...rating, 0]);
-    // Name, previous name, display name, then age, rating, games, icon and flags.
-    frameAccountPacket(state, 10, [5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, ...rating, 0, 0, 0]);
-    if (localLobby) {
-      aiLobby = state;
-      if (aiEnabled) updateAiRoster(state);
-    }
+    aiLobby = state;
+    sendLocalRating(state);
     state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts);
     const world = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
     lobbySocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), world, () => '');
@@ -379,13 +385,14 @@ function handleLocalLobby(state, opcode, payload) {
     frameAccountPacket(state, 15, []);
   } else if (opcode === 11 && (payload[0] === 0 || payload[0] === 4)) {
     if (aiEnabled && aiLobby === state) {
+      state.localMatch = ratings.begin(state, payload[0] === 0, () => sendLocalRating(state));
       if (localKickabout) {
         frameAccountPacket(state, 64, []);
         return true;
       }
       state.computerTable = openLocalSimulation(game.internalName, state.localLobbyPlayer.name,
-        encodeCp1252(computer.accountName), (op, bytes) => frameAccountPacket(state, op, bytes))
-        ?? createComputerTable(game, state, computer, accountService, frameAccountPacket);
+        encodeCp1252(computer.accountName), (op, bytes) => frameAccountPacket(state, op, bytes), state.localMatch.rated)
+        ?? createComputerTable(game, state, computer, accountService, frameAccountPacket, state.localMatch);
       if (state.computerTable) {
         state.computerTable.start();
         return true;
@@ -407,11 +414,17 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
   if ((local || authenticate) && (opcode === 1 || opcode === 17)) { close(state); return; }
   if (opcode === 2 && payload.length === 3) { answerArchiveKeyRequest(state, payload[0], readU16(payload, 1)); return; }
   if (local && state.accountName && state.playerId == null) state.playerId = localPlayerId(state.accountName);
-  if (state.computerTable) {
+  // Local applets report the final seat once the client simulation ends.
+  if (nativeResults && opcode >= 240 && opcode <= 242) {
+    state.localMatch?.result(opcode === 242 ? -1 : opcode - 240);
+    return;
+  }
+  if (state.localMatch) {
+    if (game.internalName === 'pixelate' && opcode === 60) state.localMatch.result(1);
     // A new room can be requested directly from the results screen.
     if (opcode === 9 || opcode === 10 || (opcode === 11 && (payload[0] === 0 || payload[0] === 4))) {
       stopComputerMatch(state);
-    } else if (state.computerTable.handle(opcode, payload)) {
+    } else if (state.computerTable?.handle(opcode, payload)) {
       if (opcode === 11 && payload[0] === 9) stopComputerMatch(state);
       return;
     }
@@ -419,7 +432,8 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
   if (accountService?.handle(state, opcode, payload)) return;
   if (local && opcode === 7) {
     // Rankings are a blocking request even for clients without a lobby.
-    frameAccountPacket(state, 6, [payload[0], 0]);
+    frameAccountPacket(state, 6, ratings && payload[0] === 0
+      ? ratings.read().leaderboard(state, payload[1]) : [payload[0], 0]);
     return;
   }
   if (localLobby && handleLocalLobby(state, opcode, payload)) return;
@@ -566,6 +580,7 @@ function processEmbeddedAccountPackets(state) {
   const fixedLengths = new Map([[0, 0], [1, 0], [7, 2], [9, 0], [10, 0], [17, 0], [58, 0], [59, 1], [61, 0], [62, 0], [63, 0]]);
   // Opcode 2 is the archive key request: archive byte, group short.
   fixedLengths.set(2, 3);
+  if (nativeResults) for (const result of [240, 241, 242]) fixedLengths.set(result, 0);
   // Void Hunters reports entering and leaving offline play while connected.
   // Its empty status packet can arrive before the first lobby request.
   if (local && game.internalName === 'voidhunters') {
@@ -980,7 +995,7 @@ function install(jvm) {
 }
 
 
-return { install, localAiMode, setLocalAiPlayer, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
+return { install, localAiMode, setLocalAiPlayer, onLocalRating, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
   takeSocketChunks, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac,
   handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
 }

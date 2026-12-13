@@ -277,6 +277,62 @@ test('Kickabout can add and remove a computer in the local lobby without affecti
   assert.equal(saved.has('funorb.turn-game-ratings'), false);
 });
 
+function ratingOf(frames) {
+  const personal = frames.find(b => b[0] === 10 && b[2] === 22);
+  return personal && [personal.readUInt16BE(3), personal[5]];
+}
+
+test('Kickabout persists rated results once per game and account, and publishes local rankings', () => {
+  const saved = new Map(), updates = [];
+  const play = client('kickabout', saved, 'Alice', server => {
+    server.onLocalRating(result => updates.push(result));
+    server.setLocalAiPlayer(true);
+  });
+  assert.deepEqual(ratingOf(play(9)), [1500, 0]);
+  play(11, 1, 0);
+  assert.deepEqual(ratingOf(play(240)), [1516, 1]);
+  assert.deepEqual(updates.at(-1), {rating: 1516, games: 1, delta: 16, saved: true});
+  assert.deepEqual(play(240), []);
+  play(11, 1, 4);
+  assert.deepEqual(play(241), []);
+  play(10);
+  assert.deepEqual(play(240), []);
+  const reload = client('kickabout', saved, 'ALICE', server => server.setLocalAiPlayer(true));
+  const lobby = reload(9);
+  assert.deepEqual(ratingOf(lobby), [1516, 1]);
+  const roster = lobby.filter(b => b[0] === 10 && b[2] === 5);
+  assert.deepEqual(roster.map(row => [row.readUInt16BE(row.length - 5), row.at(-3)]), [[1516, 2], [1484, 2]]);
+  const [rankings] = reload(7, 0, 10);
+  assert.ok(rankings.includes('Computer AI'));
+  assert.equal(rankings[4], 2);
+  assert.equal(rankings.readUInt16BE(rankings.length - 12), 1516);
+  assert.deepEqual(ratingOf(client('kickabout', saved, 'Bob')(9)), [1500, 0]);
+  assert.deepEqual(ratingOf(client('chess', saved, 'Alice')(9)), [1500, 0]);
+  reload(11, 1, 0);
+  assert.deepEqual(ratingOf(reload(242)), [1515, 2]);
+  assert.equal(saved.has('funorb.turn-game-ratings'), false);
+});
+
+const resign = {
+  chess: [59], virogrid: [60], tetralink: [60], pool: [67], armiesofgielinor: [66],
+  shatteredplans: [64], brickabrac: [66], dekobloko: [62], zombiedawnmulti: [11, 3, 9, 0, 1], pixelate: [60],
+};
+for (const [game, command] of Object.entries(resign)) test(game + ' rates only a rated resignation', () => {
+  const saved = new Map();
+  const play = client(game, saved, 'Alice', server => server.setLocalAiPlayer(true));
+  play(9);
+  try {
+    play(11, 1, 4);
+    play(...command);
+    assert.deepEqual(ratingOf(play(9)), [1500, 0]);
+    play(11, 1, 0);
+    play(...command);
+    assert.deepEqual(ratingOf(client(game, saved)(9)), [1484, 1]);
+  } finally {
+    play(10);
+  }
+});
+
 const computerOpenings = {
   arcanistsmulti: 57, armiesofgielinor: 64, bachelorfridge: 57, brickabrac: 64,
   chess: 57, dekobloko: 58, kickabout: 64, pixelate: 57, pool: 65, shatteredplans: 58,
@@ -306,6 +362,7 @@ for (const game of lobbies) test(game + ' starts local computer games from both 
   }
   setAi(false);
   assert.equal(computers(request(9)).length, 0);
+  assert.equal(saved.has('funorb.local-ratings.' + game), false, 'closing must not award a win');
   assert.equal(saved.has('funorb.turn-game-ratings'), false);
 });
 

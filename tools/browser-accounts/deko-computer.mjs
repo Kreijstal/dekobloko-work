@@ -4,7 +4,7 @@ import packets from '../../apps/server-js/src/packets.js';
 
 const {PacketBuilder} = packets;
 
-export function createDekoComputer(player, opponent, send) {
+export function createDekoComputer(player, opponent, send, match) {
   const manager = new bots.BotManager(null, [opponent.accountName]);
   const [bot] = manager.bots;
   let timer;
@@ -28,7 +28,10 @@ export function createDekoComputer(player, opponent, send) {
     send_player_removed: (seat, result) => deliver(62, [seat, result]),
     send_elimination_order: seat => deliver(76, [seat]),
     send_panic_banner: level => deliver(69, [level]),
-    send_match_result: winner => deliver(70, [winner]),
+    send_match_result(winner) {
+      deliver(70, [winner]);
+      match.result(winner === 255 ? -1 : winner);
+    },
     send_rematch_state: mask => deliver(73, [mask]),
     send_game_over: () => deliver(60),
   };

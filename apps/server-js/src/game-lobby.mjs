@@ -476,6 +476,13 @@ export function createGameLobby(context, service, {
   function computerStep(player) {
     memberships.get(player)?.battle?.computerStep?.(player);
   }
-  return {handle, disconnect, computerStep, clientLengths: {...service?.clientLengths, ...clientMatchLengths},
+  function startComputerMatch(human, opponent, options, rated) {
+    const settings = parseSettings(Buffer.of(4, 2, 68, ...options), capacities, optionCounts, acceptsRoom);
+    const room = createRoom(human, settings, rated);
+    enterRoom(human, room);
+    enterRoom(opponent, room);
+    startBattle(human, room);
+  }
+  return {handle, disconnect, computerStep, startComputerMatch, clientLengths: {...service?.clientLengths, ...clientMatchLengths},
     serverLengths: {...service?.serverLengths, ...serverMatchLengths}};
 }

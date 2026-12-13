@@ -298,6 +298,7 @@ test('Kickabout computer match opening and timed play are isolated to the local 
   assert.match(local.patchSource(buttons, 'GameOverView.java'), /var3_int == 11 && .*localAiMatch/);
   assert.equal(online.patchSource(buttons, 'GameOverView.java'), buttons);
   assert.match(local.patchSource(clock, 'MatchScreen.java'), /localAiMatch .*phaseTime == 0/);
+  assert.match(local.patchSource(clock, 'MatchScreen.java'), /writeIsaacByte.*242 : 240/);
   assert.equal(online.patchSource(clock, 'MatchScreen.java'), clock);
 });
 
@@ -320,6 +321,25 @@ test('Local applet simulations leave the online packet handlers intact', () => {
     assert.equal(online.patchSource(original, path), original);
     assert.match(local.sourcePatchAbi, /local-ai/);
     assert.doesNotMatch(online.sourcePatchAbi, /local-ai/);
+  }
+});
+
+test('Only built-in applet simulations report their final scores to the local ladder', () => {
+  const results = {
+    arcanistsmulti: ['BattleScreen', 'this.field_V.isGameOver(this.field_J, -93)) {'],
+    bachelorfridge: ['BattleState', 'final void endMatch(boolean param0, int param1) {'],
+    pixelate: ['MatchController', 'private final void tickMultiplayer(int param0) {'],
+    steelsentinels: ['GameplayController', 'this.field_e = new int[var3];'],
+    tombracer: ['MatchScreen', 'this.matchState.declareWinner(param0, (byte) 119);'],
+    vertigo2: ['MatchSession', 'final void finishMatch(byte param0, int param1) {'],
+  };
+  for (const [internalName, [file, source]] of Object.entries(results)) {
+    const game = {internalName};
+    const path = 'games/' + internalName + '/' + file + '.java';
+    const local = createGameLauncher({game});
+    const online = createGameLauncher({game, online: {connect() {}, loginModulus: '12345'}});
+    assert.match(local.patchSource(source, path), /242 : .*240/, internalName);
+    assert.equal(online.patchSource(source, path), source);
   }
 });
 

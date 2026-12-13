@@ -5,17 +5,18 @@ export const localSimulations = new Map([
   ['pixelate', 57], ['vertigo2', 57], ['tombracer', 64],
 ]);
 
-export function openLocalSimulation(slug, name, computer, send) {
+export function openLocalSimulation(slug, name, computer, send, rated) {
   const opening = localSimulations.get(slug);
   if (!opening) return null;
   let bytes = [];
   if (slug === 'pixelate') {
-    // Unrated, names, local seat, picture set, speed, skin and random seed.
+    // Rated flag, player count, local seat, names, picture set, speed, skin and random seed.
     const seed = Math.floor(Math.random() * 0x7fffffff);
-    bytes = [0, 2, 0, 0, ...name, 0, 0, ...computer, 0, 0, 0, 0,
+    bytes = [Number(rated), 2, 0, 0, ...name, 0, 0, ...computer, 0, 0, 0, 0,
       seed >>> 24, seed >>> 16 & 255, seed >>> 8 & 255, seed & 255, 0];
   } else if (slug === 'vertigo2') {
-    bytes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, ...name, 0, ...computer, 0, 0];
+    // Mode 2 scores a head-to-head game instead of a solo level.
+    bytes = [2, 0, 0, 1, 0, 0, 0, 0, Number(rated), 2, 2, ...name, 0, ...computer, 0, 0];
   }
   return {
     serverLengths: {[opening]: -2, 59: 0, 62: 5},
@@ -137,12 +138,18 @@ export function patchLocalSimulation(source, path, slug) {
           if (this.computerTicks % 9 == 0) this.playComputerPiece();
           if (this.computerTicks >= 3000 || this.field_d[0].field_l || this.field_d[1].field_l) {
             int a = this.field_a.scores[0], b = this.field_a.scores[1];
+            ChatMessage.field_f.writeOpcode(a == b ? 242 : a > b ? 240 : 241, 15514);
             this.receiveMatchResult(a, a == b ? -1 : a > b ? 0 : 1, b, false);
           }
         }`);
     }
   }
   if (slug === 'vertigo2') {
+    if (path.endsWith('/MatchSession.java')) return source.replace(
+      'final void finishMatch(byte param0, int param1) {', `$&
+        if (!this.field_a && this.field_j == 2 && this.field_l.length == 2) {
+          LobbyRoom.field_Wb.writeCipheredByte(param1 < 0 ? 242 : 240 + param1, 119);
+        }`);
     if (path.endsWith('/Vertigo2.java')) return source.replace(
       'new GameplayScreen(true, var11, var10,', 'new GameplayScreen(false, var11, var10,');
     if (path.endsWith('/GameplayScreen.java')) return source.replace(
@@ -172,8 +179,12 @@ export function patchLocalSimulation(source, path, slug) {
     if (path.endsWith('/CharacterSelectPhase.java')) return source.replace(
       'this.onCharacterChosen(this.screen.localPlayerIndex, 0, param1);', `$&
           if (this.screen.matchState.playerCount == 2) this.onCharacterChosen(1, 0, param1 == 0 ? 1 : 0);`);
-    if (path.endsWith('/MatchScreen.java')) return source.replace(
-      'this.inputQueues[param1].push(79, var3);', `$&
+    if (path.endsWith('/MatchScreen.java')) return source
+      .replace('this.matchState.declareWinner(param0, (byte) 119);', `$&
+        if (this.protocol == null && this.matchState.playerCount == 2) {
+          CollisionGridEntryNodeBase.field_k.writeCipheredOpcode(param0 < 0 ? 242 : 240 + param0, -2988);
+        }`)
+      .replace('this.inputQueues[param1].push(79, var3);', `$&
         if (this.protocol == null && this.matchState.playerCount == 2 && param1 == 0) {
           int tick = this.matchState.getSimulationTick((byte) 115, 0);
           int direction = (var3 & 15) == 0 ? 2 : var3 & 15;
@@ -196,8 +207,18 @@ export function patchLocalSimulation(source, path, slug) {
         'computerMatch ? new String[]{var3, "Computer AI"} : $&\n            computerMatch = false;')
       .replace('ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);',
         'ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, var4_ref_String__.length == 2 ? -1 : 14, -1);');
-    if (path.endsWith('/BattleScreen.java')) return source.replace(
-      'UiContainer.selectMenuPage((byte) 83, 0);', 'UiContainer.selectMenuPage((byte) 83, param4.length == 2 ? 6 : 0);');
+    if (path.endsWith('/DelegatingCanvas.java')) return source.replace(
+      /if \(StatefulTextPainter.field_p == 6\) \{\s+if \(null == GradientBarButton.field_O.getUnitByOwner\(0, true\)\) \{/,
+      `$&
+            if (GradientBarButton.field_O.playerNames.length == 2) StatusMessageHelpers.field_e.writeOpcode((byte) -59, 241);`);
+    if (path.endsWith('/BattleScreen.java')) return source
+      .replace('this.field_V.isGameOver(this.field_J, -93)) {', `$&
+                if (this.field_V.playerNames.length == 2) {
+                  boolean home = this.field_V.getUnitByOwner(0, true) != null;
+                  boolean away = this.field_V.getUnitByOwner(1, true) != null;
+                  StatusMessageHelpers.field_e.writeOpcode((byte) -59, home == away ? 242 : home ? 240 : 241);
+                }`)
+      .replace('UiContainer.selectMenuPage((byte) 83, 0);', 'UiContainer.selectMenuPage((byte) 83, param4.length == 2 ? 6 : 0);');
     // Practice scenario six normally spawns three opponents.
     if (path.endsWith('/BattleResetHelpers.java')) return source
       .replace('WhirlpoolHasher.field_k = 0;',
@@ -252,8 +273,15 @@ export function patchLocalSimulation(source, path, slug) {
                 continue;
               }
               $&`);
-    if (path.endsWith('/GameplayController.java')) return source.replace(
-      'param7, var12_int, param8, param9, param10);',
+    if (path.endsWith('/GameplayController.java')) return source
+      .replace('this.field_e = new int[var3];', `$&
+          if (this.world.field_j && this.world.playerCount == 1 && this.world.computerPlayerCount == 1 && this.field_W.length == 2) {
+            Sentinel first = this.field_W[0], second = this.field_W[1];
+            int outcome = Integer.compare(first.field_vb, second.field_vb);
+            if (first.playerId != 0) outcome = -outcome;
+            ClockAndCookieHelpers.field_g.writeCipheredOpcode(outcome == 0 ? 242 : outcome > 0 ? 240 : 241, (byte) -117);
+          }`)
+      .replace('param7, var12_int, param8, param9, param10);',
       'param7, !param0 && param7 == 0 && param3.length == 1 ? 1 : var12_int, param8, param9, param10);');
     if (path.endsWith('/CombatWorld.java')) return source.replace(
       'var15 = var14 * 2 / this.playerCount;', 'var15 = var14 * 2 / (this.playerCount + param6);');
@@ -285,8 +313,12 @@ export function patchLocalSimulation(source, path, slug) {
           }`)
       .replace('this.field_d.submitPlayerOrders(param1, 0, (byte) -31);',
         '$&\n            if (this.field_d.playerCount == 2) this.field_d.submitComputerOrders();');
-    if (path.endsWith('/BattleState.java')) return source.replace(
-      'final void submitPlayerOrders(', `final void submitComputerOrders() {
+    if (path.endsWith('/BattleState.java')) return source
+      .replace('final void endMatch(boolean param0, int param1) {', `$&
+        if (this.playerCount == 2) {
+          StandardContentDialog.field_fb.writeCipheredByte(param1 < 0 ? 242 : 240 + param1, (byte) 108);
+        }`)
+      .replace('final void submitPlayerOrders(', `final void submitComputerOrders() {
         CreatureOrder[] orders = new CreatureOrder[7];
         for (BattleCreature c : this.rosters[1].field_b) {
           if (c == null || c.isDown(115)) continue;

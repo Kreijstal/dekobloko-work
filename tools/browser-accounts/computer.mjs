@@ -59,30 +59,29 @@ function viroMove(board, seat) {
   return best;
 }
 
-// Each simulation owns an isolated, unrated two-seat table. Never persist
-// simulated results or send the computer's private packets to the applet.
+// Each simulation owns a private two-seat table. Only its ratings persist.
 const tables = {
-  chess: [createChessService, 57, [3], chessMove],
-  tetralink: [createTetraLinkService, 57, [2], tetraMove],
-  virogrid: [createVirogridService, 57, [2, 0], viroMove],
-  brickabrac: [createBrickABracService, 64, [0]],
-  pool: [createPoolService, 64, [2, 1, 0, 0]],
-  shatteredplans: [createShatteredPlansService, 58, [0, 2, 0, 2, 0]],
-  armiesofgielinor: [createArmiesLobby, 64, [3, 0, 0, 0, 0, 0]],
-  zombiedawnmulti: [createZombieDawnMultiplayer, 57, [4]],
+  chess: [createChessService, [3], chessMove],
+  tetralink: [createTetraLinkService, [2], tetraMove],
+  virogrid: [createVirogridService, [2, 0], viroMove],
+  brickabrac: [createBrickABracService, [0]],
+  pool: [createPoolService, [2, 1, 0, 0]],
+  shatteredplans: [createShatteredPlansService, [0, 2, 0, 2, 0]],
+  armiesofgielinor: [createArmiesLobby, [3, 0, 0, 0, 0, 0]],
+  zombiedawnmulti: [createZombieDawnMultiplayer, [4]],
 };
 
 export function hasComputerTable(slug) {
   return slug === 'dekobloko' || Object.hasOwn(tables, slug);
 }
 
-export function createComputerTable(game, player, opponent, profile, send) {
-  if (game.internalName === 'dekobloko') return createDekoComputer(player, opponent, send);
+export function createComputerTable(game, player, opponent, profile, send, match) {
+  if (game.internalName === 'dekobloko') return createDekoComputer(player, opponent, send, match);
   const config = tables[game.internalName];
   if (!config) return null;
-  const [create, startOpcode, options, chooseMove] = config;
+  const [create, options, chooseMove] = config;
   const human = {playerId: player.playerId, accountName: player.accountName};
-  const storage = {getItem: () => null, setItem() {}};
+  const {storage, rated} = match;
   let active = false;
   const context = {game, storage, chooseMove, send(to, opcode, bytes) {
     if (active && to === human && opcode !== 13) send(player, opcode, bytes);
@@ -95,9 +94,7 @@ export function createComputerTable(game, player, opponent, profile, send) {
       service.handle(human, 9, []);
       service.handle(opponent, 9, []);
       active = true;
-      service.handle(human, 11, Buffer.of(4, 2, 68, ...options));
-      service.handle(opponent, 11, Buffer.of(8, 0, 1));
-      service.handle(human, startOpcode, Buffer.alloc(0));
+      service.startComputerMatch(human, opponent, options, rated);
       timer = setInterval(() => service.computerStep(opponent), game.internalName === 'brickabrac' ? 100 : 650);
       timer.unref?.();
     },
