@@ -22,6 +22,37 @@ const steelPresets = [
   [7], [2], [], [], [12], [], [], [19], [], [30],
 ];
 
+// LoginEncryptionHelpers.computeLoadoutFlags uses the exact three starter
+// designs for Basic and FullscreenFocusCanvas.computeDesignPoints for Standard.
+// The final eight bytes index a separate table. Empty slots are sent as 255.
+const basicDesigns = [
+  [0, 37, 96, 29, 1, 17, 3, 26, 26, 26, 2, 30, 0, 21, 10, 26, 255, 255, 255, 255],
+  [55, 53, 18, 24, 24, 24, 54, 29, 56, 29, 29, 97, 17, 255, 255, 255, 255, 255, 255, 255],
+  [57, 98, 21, 23, 23, 60, 58, 21, 23, 23, 59, 0, 5, 16, 10, 255, 255, 255, 255],
+];
+const partPoints = [
+  500, 200, 400, 300, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25,
+  25, 75, 75, 75, 100, 25, 25, 25, 25, 75, 75, 100, 100, 150, 100, 200, 200, 250,
+  200, 100, 200, 0, 0, 0, 0, 500, 750, 750, 750, 750, 1000, 1000, 1000, 200, 1337, 300,
+  400, 750, 400, 400, 250, 200, 400, 200, 750, 200, 500, 750, 500, 400, 500, 1000, 500, 500,
+  1000, 600, 500, 2000, 600, 600, 500, 2000, 800, 800, 600, 600, 2000, 800, 800, 1000, 3000, 1000,
+  1000, 800, 5000, 2000, 0, 1000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0,
+];
+const modulePoints = [
+  100, 200, 350, 600, 1000, 100, 200, 350, 600, 1000, 50, 100, 250, 400, 750, 500, 250, 250,
+  250, 1000, 2000, 100, 500, 1000, 1000, 500, 100, 100, 200, 400, 1000, 1000, 500, 500, -5000,
+];
+function steelLoadoutFlags(design) {
+  const basic = basicDesigns.some(preset => preset.length === design.length &&
+    preset.every((id, i) => id === design[i]));
+  const parts = design.subarray(0, -8), modules = design.subarray(-8);
+  const points = parts.reduce((sum, id) => sum + (partPoints[id] ?? 0), 0)
+    + modules.reduce((sum, id) => sum + (modulePoints[id] ?? 0), 0);
+  const standard = modules.includes(34) || points <= 6100;
+  return (basic ? 1 : 0) | (standard ? 2 : 0) | 4;
+}
+
 function steelInventory(record) {
   // Two currency counters, four 32-bit part masks and two preset masks.
   const packet = Buffer.alloc(32);
@@ -53,7 +84,13 @@ export function createLocalProfile(context) {
         clientLengths: {57: 0, 59: 0, 60: 0, 61: 0, 63: -1, 64: 18, 65: 0, 66: 2, 68: 0, 69: 36, 70: 0, 71: 19},
         serverLengths: {60: -1, 78: -1},
         handle(player, opcode, payload) {
-          if (opcode === 63 || opcode === 68) return true;
+          if (opcode === 63) {
+            if (payload[0] === payload.length - 1 && payload[0] >= 8) {
+              player.lobbyOptions = steelLoadoutFlags(payload.subarray(1));
+            }
+            return true;
+          }
+          if (opcode === 68) return true;
           if (opcode !== 65 && opcode !== 70 && opcode !== 71) return false;
           const key = 'funorb.steelsentinels.missions.' + player.accountName.toLowerCase();
           let data;

@@ -1,6 +1,7 @@
 import packets from './packets.js';
 import {createLobbyChat} from './lobby-chat.mjs';
 import {openTurnGameRatings} from './turn-game-ratings.mjs';
+import {readRatedFilters} from './rated-filters.mjs';
 
 const {PacketBuilder} = packets;
 export const DRAW = -1;
@@ -21,7 +22,6 @@ export function createTurnGameService(context, rules) {
   const ratings = openTurnGameRatings(storage, accountNameForId);
   const optionCounts = [rules.clockTicks.length, ...(rules.extraOptionCounts ?? [])];
   const defaultOptions = [rules.defaultTimeControl, ...(rules.defaultExtraOptions ?? [])];
-  const optionMasks = optionCounts.map(count => (1 << count) - 1);
   let roomId = 0;
 
   function createRoom(options, policy, allowSpectators, rated = false) {
@@ -271,12 +271,14 @@ export function createTurnGameService(context, rules) {
   }
 
   function searchRatedMatch(player, payload) {
-    // A zero mask accepts any value. Each client advertises two-player tables.
-    if (payload.length !== 4 + optionMasks.length || payload[1] > 1 || payload[2] !== 0 ||
-        payload[3] > 3 || optionMasks.some((mask, index) => payload[4 + index] > mask)) return;
-    const filters = {spectators: payload[3] || 3, options: optionMasks.map((mask, index) => payload[4 + index] || mask)};
+    const filters = readRatedFilters(payload, 1, optionCounts);
+    if (!filters) return;
     ratedQueue.set(player, filters);
     send(player, 10, Buffer.concat([Buffer.of(3), payload.subarray(1)]));
+    matchRated(player, filters);
+  }
+
+  function matchRated(player, filters) {
     for (const [peer, peerFilters] of ratedQueue) {
       if (peer === player) continue;
       const overlap = filters.options.map((mask, index) => mask & peerFilters.options[index]);
@@ -423,6 +425,10 @@ export function createTurnGameService(context, rules) {
     else if (memberRooms.get(opponent) === room) leaveTable(opponent);
   }
   return {handle, disconnect, computerStep, startComputerMatch, setComputerPlayer,
+    matchComputer(host, bot) {
+      const filters = ratedQueue.get(host);
+      if (filters) matchRated(bot, filters);
+    },
     computerOptions: player => memberRooms.get(player)?.options.slice(),
     clientLengths: {57: 0, 58: rules.moveLength + 1, 59: 0, 60: 0, 61: 0},
     serverLengths: {57: -2, 58: -2, 59: 0, 60: rules.clockLength, 61: rules.moveReplyLength,

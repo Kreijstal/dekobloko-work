@@ -2307,11 +2307,11 @@ test('Virogrid validates jumps and captures and shares board snapshots and resul
       player.send(11, Buffer.of(0));
       await player.expect(10, mode(2));
     }
-    host.send(11, Buffer.of(2, 1, 0, 2, 4, 4)); // 60 seconds and 11×11 only.
+    host.send(11, Buffer.of(2, 1, 0, 2, 4, 2)); // 60 seconds and 11×11 only.
     await host.expect(10, mode(3));
-    guest.send(11, Buffer.of(2, 1, 0, 2, 4, 2)); // 9×9 does not match.
+    guest.send(11, Buffer.of(2, 1, 0, 2, 4, 1)); // 9×9 does not match.
     await guest.expect(10, mode(3));
-    guest.send(11, Buffer.of(2, 1, 0, 2, 4, 6));
+    guest.send(11, Buffer.of(2, 1, 0, 2, 4, 3));
     const ratedId = (await host.expect(10, mode(4))).readUInt16BE(1);
     for (const player of [host, guest]) {
       assert.deepEqual((await player.expect(57)).subarray(0, 3), Buffer.of(2, 2, 1));

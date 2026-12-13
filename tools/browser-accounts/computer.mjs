@@ -102,12 +102,11 @@ export function createComputerTable(game, player, computers, profile, send, matc
   const slug = game.internalName;
   const [create, defaults, chooseMove] = tables[slug] ?? [];
   const {storage, rated} = match;
-  const human = {playerId: player.playerId, accountName: player.accountName};
+  const human = {playerId: player.playerId, accountName: player.accountName, lobbyOptions: player.lobbyOptions};
   const known = new Set();
-  const simulate = (options, bots) => slug === 'dekobloko'
-    ? createDekoComputer(player, bots, send, match, options, watching)
+  const simulate = (options, bots, spectators) => slug === 'dekobloko'
+    ? createDekoComputer(player, bots, send, match, options, watching, spectators)
     : openSimulation(options, bots, watching);
-  if (rated && !create) return simulate(undefined, [computers[0]]);
 
   // The original clients restrict some game types to small tables.
   function resizeComputerRoom({options}, count) {
@@ -115,7 +114,7 @@ export function createComputerTable(game, player, computers, profile, send, matc
     if (slug === 'pool' && count > 2 && (options[1] === 1 || count % 2)) options[1] = 2;
   }
   let active = false, left = false, simulation, timer;
-  const context = {game, storage, chooseMove, rotation, resizeComputerRoom, send(to, opcode, bytes) {
+  const context = {game, storage, chooseMove, rotation, resizeComputerRoom, computerHost: human, send(to, opcode, bytes) {
     // The browser account service owns the roster and contact list.
     if (!active || to !== human || opcode === 13) return;
     if (opcode === 10 && bytes[0] === 0) left = true;
@@ -138,12 +137,21 @@ export function createComputerTable(game, player, computers, profile, send, matc
     return createGameLobby(context, null, {
       gameName: slug, capacities, optionCounts, startOpcode,
       clientMatchLengths: {[startOpcode]: 0}, ratings: openTurnGameRatings(storage),
+      // Kickabout offers three ranking criteria. The local queue only has
+      // one possible opponent, so there's no tie to break.
+      ratedCriterionCount: slug === 'kickabout' ? 3 : 0,
+      acceptsRatedTable(capacity, options) {
+        if (slug === 'kickabout') return !options[1] && !options[2] && !options[3];
+        if (slug === 'arcanistsmulti') return !options[2];
+        if (slug === 'steelsentinels') return !!(human.lobbyOptions & (1 << options[1])) && options[2] !== 5;
+        return true;
+      },
       setupMessage: slug === 'steelsentinels' ? 'Co-op requires exactly two players.'
         : 'Choose a normal two-player friendly to play against the computer.',
-      startMatch({members, options}) {
+      startMatch({members, options, spectators}) {
         if (slug === 'steelsentinels' && options[2] === 5 && members.length !== 2) return null;
         if (slug === 'kickabout' && (options[1] || options[2] || options[3])) return null;
-        simulation = simulate(options, members.filter(p => p !== human));
+        simulation = simulate(options, members.filter(p => p !== human), spectators);
         simulation.clientLengths = {...service.clientLengths, ...simulation.clientLengths};
         return {start: simulation.start, close: simulation.close, leave: () => true,
           watch: () => watching, unwatch: () => simulation.close()};
@@ -168,20 +176,22 @@ export function createComputerTable(game, player, computers, profile, send, matc
     for (const bot of computers) register(bot);
     active = true;
   }
-  function setComputer(bot, present) {
-    if (rated || watching) return;
-    if (present) register(bot);
-    service.setComputerPlayer(human, bot, present);
-  }
   function defaultOptions(arena) {
     const options = defaults?.slice() ?? localRooms[slug][2].map(() => 0);
-    if (slug === 'arcanistsmulti') options.splice(0, 3, 2, arena ?? 9, 0);
+    if (slug === 'arcanistsmulti') options.splice(0, 3, rated ? 0 : 2, arena ?? 9, 0);
     if (slug === 'armiesofgielinor') options[3] = rotation.pick('theme', 4);
     if (slug === 'steelsentinels') options.splice(0, 3, 1, 2, rotation.pick('theme', 5));
     if (slug === 'voidhunters') options[0] = rotation.pick('theme', 3);
     // The co-op lobby offers starting levels 1, 5, 10, 15, 20, 25 and 30.
     if (slug === 'vertigo2') options[1] = rotation.pick('course', 7);
     return options;
+  }
+
+  let ratedArena;
+  function matchComputer() {
+    if (rated && computers.length && !service.computerOptions(human)) {
+      service.matchComputer(human, computers[0], defaultOptions(ratedArena));
+    }
   }
 
   return {
@@ -194,10 +204,17 @@ export function createComputerTable(game, player, computers, profile, send, matc
       service.restoreRoom(human);
       simulation.resume();
     },
-    setComputer,
-    start() {
+    setComputer(bot, present) {
+      if (watching) return;
+      if (present) {
+        register(bot);
+        matchComputer();
+      } else if (!rated) service.setComputerPlayer(human, bot, false);
+    },
+    prepareRated(arena) {
       enterLobby();
-      service.startComputerMatch([human, computers[0]], defaultOptions(), true);
+      ratedArena = arena;
+      service.handle(human, 11, Buffer.of(0));
     },
     spectate(arena, selected) {
       enterLobby();
@@ -213,8 +230,9 @@ export function createComputerTable(game, player, computers, profile, send, matc
         settings[4] = arena;
         settings[5] = 0;
       }
+      // Adding a computer puts it on the lobby roster. Only an invitation
+      // from the owner (action 6) seats it in an unrated room.
       service.handle(human, 11, settings);
-      for (const bot of computers) setComputer(bot, true);
     },
     handle(opcode, payload) {
       if (opcode === 11) {
@@ -223,9 +241,10 @@ export function createComputerTable(game, player, computers, profile, send, matc
           const target = computers.find(bot => bot.playerId === id);
           if (!target) return true;
           service.handle(human, opcode, payload);
-          if (payload[0] === 6) setComputer(target, true);
+          if (payload[0] === 6) service.setComputerPlayer(human, target, true);
         } else {
           service.handle(human, opcode, payload);
+          if (payload[0] === 2) matchComputer();
           if (watching && payload[0] === 10 && !payload[1] && !payload[2]) left = true;
         }
         return true;

@@ -22,7 +22,8 @@ export function createLocalRatings(slug, storage, computer, notify) {
 
   function roster(player) {
     const {rating, games} = read().get(player);
-    return packets.build_lobby_player(player.playerId, player.accountName.slice(0, 115), rating, {rated_games: games});
+    return packets.build_lobby_player(player.playerId, player.accountName.slice(0, 115), rating,
+      {rated_games: games, options: player.lobbyOptions});
   }
 
   function personal(player) {

@@ -105,8 +105,9 @@ for (const game of lobbies) {
     assert.deepEqual(request(10), [Buffer.of(15)]);
     assert.deepEqual(chat(), []);
     assert.deepEqual(request(9), packets);
-    assert.deepEqual(request(11, 1, 0).map(frame => frame[0]), [15, 9]);
-    assert.deepEqual(chat(), []);
+    assert.deepEqual(request(11, 1, 0), [Buffer.of(10, 1, 2)], 'rated settings without an opponent');
+    assert.deepEqual(request(11, 1, 1), [Buffer.of(10, 1, 0)]);
+    assert.deepEqual(chat(), [Buffer.of(11, sender.length + text.length, ...sender, ...text)]);
     assert.deepEqual(request(0), [Buffer.of(0)]);
   });
 }
@@ -271,8 +272,9 @@ test('Kickabout can add and remove a computer in the local lobby without affecti
   const roster = request(9).filter(row => row[0] === 10 && row[2] === 5);
   assert.equal(roster.length, 2);
   assert.equal(roster[1].toString('ascii', 11, 22), 'Computer AI');
-  assert.deepEqual(request(11, 1, 0), [Buffer.of(64, 0, 0)]);
+  assert.deepEqual(startRated(request, 'kickabout'), [Buffer.of(64, 0, 1, 0)]);
   assert.ok(request(11, 7, 4, 2, 132, 0, 0, 0, 0).every(b => b[0] === 10));
+  invite(request);
   request(11, 7, 5, 2, 132, 2, 0, 0, 0);
   assert.deepEqual(request(50).filter(b => b[0] !== 10), [Buffer.of(64, 0, 1, 2)]);
   request(9); // Return from the active game before editing the lobby roster.
@@ -284,7 +286,8 @@ test('Kickabout can add and remove a computer in the local lobby without affecti
   assert.deepEqual(request(10), [Buffer.of(15)]);
   setAi(false);
   assert.deepEqual(request(9).filter(row => row[0] === 10 && row[2] === 5), [roster[0]]);
-  assert.deepEqual(request(11, 1, 0).map(frame => frame[0]), [15, 9]);
+  assert.deepEqual(request(11, 1, 0), [Buffer.of(10, 1, 2)]);
+  assert.deepEqual(request(11, 1, 1), [Buffer.of(10, 1, 0)]);
   assert.equal(saved.has('funorb.turn-game-ratings'), false);
 });
 
@@ -300,7 +303,7 @@ test('Kickabout persists rated results once per game and account, and publishes 
     server.setLocalAiPlayer(true);
   });
   assert.deepEqual(ratingOf(play(9)), [1500, 0]);
-  play(11, 1, 0);
+  startRated(play, 'kickabout');
   assert.deepEqual(ratingOf(play(240)), [1516, 1]);
   assert.deepEqual(updates.at(-1), {rating: 1516, games: 1, delta: 16, saved: true});
   assert.deepEqual(play(240), []);
@@ -319,7 +322,7 @@ test('Kickabout persists rated results once per game and account, and publishes 
   assert.equal(rankings.readUInt16BE(rankings.length - 12), 1516);
   assert.deepEqual(ratingOf(client('kickabout', saved, 'Bob')(9)), [1500, 0]);
   assert.deepEqual(ratingOf(client('chess', saved, 'Alice')(9)), [1500, 0]);
-  reload(11, 1, 0);
+  startRated(reload, 'kickabout');
   assert.deepEqual(ratingOf(reload(242)), [1515, 2]);
   assert.equal(saved.has('funorb.turn-game-ratings'), false);
 });
@@ -336,7 +339,7 @@ for (const [game, command] of Object.entries(resign)) test(game + ' rates only a
     startUnrated(play, game);
     play(...command);
     assert.deepEqual(ratingOf(play(9)), [1500, 0]);
-    play(11, 1, 0);
+    startRated(play, game);
     play(...command);
     assert.deepEqual(ratingOf(client(game, saved)(9)), [1484, 1]);
   } finally {
@@ -357,7 +360,7 @@ test('Arcanists sends one fresh 32-bit map seed per rated or unrated AI match', 
   const themes = [0, 8, 4];
   t.mock.method(Math, 'random', () => (themes[index] + 0.5) / 9);
   for (const [i, action] of [0, 4, 0].entries()) {
-    const frames = action ? startUnrated(request, 'arcanistsmulti') : request(11, 1, 0);
+    const frames = action ? startUnrated(request, 'arcanistsmulti') : startRated(request, 'arcanistsmulti');
     assert.deepEqual(frames, [Buffer.of(57, 0, 8, themes[i], ...seeds[i], 0, 1, 0)]);
   }
   assert.equal(index, 3);
@@ -382,7 +385,7 @@ test('Arcanists accepts all nine map IDs for rated and unrated games and can rev
     for (const invalid of [-2, 9, 1.5, '1', NaN]) server.setLocalAiMap(invalid);
     for (const action of [0, 4]) {
       const expected = seed + 1;
-      const frames = action ? startUnrated(request, 'arcanistsmulti') : request(11, 1, 0);
+      const frames = action ? startUnrated(request, 'arcanistsmulti') : startRated(request, 'arcanistsmulti');
       assert.deepEqual(frames, [Buffer.of(57, 0, 8, id, expected, expected, expected, expected, 0, 1, 0)]);
     }
   }
@@ -419,10 +422,66 @@ function hostRoom(request, game) {
   return frames;
 }
 
-function startUnrated(request, game) {
+function invite(request, id = 2) {
+  const frames = request(11, 9, 6, 0, 0, 0, 0, 0, 0, 0, id);
+  const joined = frames.filter(b => b[0] === 10 && b[2] === 18);
+  assert.deepEqual(joined.map(b => b.readBigUInt64BE(3)), [BigInt(id)], 'only the invited computer joins');
+  return joined[0];
+}
+
+function startUnrated(request, game, seats = 2) {
   hostRoom(request, game);
+  for (let id = 2; id <= seats; id++) invite(request, id);
   return request(roomCommands[game][0]).filter(b => b[0] !== 10);
 }
+
+// Size of the packed game-specific option masks after count, criterion and spectators.
+const searchBytes = {
+  arcanistsmulti: 3, armiesofgielinor: 4, bachelorfridge: 3, brickabrac: 1, chess: 1,
+  dekobloko: 3, kickabout: 2, pixelate: 1, pool: 3, shatteredplans: 3, steelsentinels: 2,
+  tetralink: 1, tombracer: 1, vertigo2: 2, virogrid: 2, voidhunters: 1, zombiedawnmulti: 1,
+};
+function searchRated(request, game, masks = new Uint8Array(searchBytes[game]), criterion = 0) {
+  const filters = [1, ...(game === 'steelsentinels' ? [0] : []), criterion, 2, ...masks];
+  const frames = request(11, filters.length + 1, 2, ...filters);
+  assert.deepEqual(frames[0], Buffer.of(10, filters.length + 1, 3, ...filters), game + ' search confirmation');
+  return frames.slice(1);
+}
+function startRated(request, game) {
+  assert.deepEqual(request(11, 1, 0), [Buffer.of(10, 1, 2)], game + ' rated setup');
+  return searchRated(request, game).filter(b => b[0] !== 10);
+}
+
+test('Kickabout waits for Find Opponent, honors Cancel and removes the rated room on exit', () => {
+  const saved = new Map();
+  let server;
+  const request = client('kickabout', saved, 'Alice', local => { server = local; });
+  request(9);
+  assert.deepEqual(request(11, 1, 0), [Buffer.of(10, 1, 2)]);
+  assert.deepEqual(searchRated(request, 'kickabout'), []);
+  assert.deepEqual(request(11, 1, 3), [Buffer.of(10, 1, 2)]);
+  server.addLocalAiPlayer();
+  assert.deepEqual(request(240).map(b => [b[0], b[2]]), [[10, 5]], 'only the lobby roster changes');
+  assert.equal(saved.has('funorb.local-ratings.kickabout'), false);
+  const start = searchRated(request, 'kickabout', [2, 0], 1).filter(b => b[0] !== 10);
+  assert.deepEqual(start, [Buffer.of(64, 0, 1, 1)], 'eight minutes');
+  const exit = request(11, 3, 9, 0, 1);
+  assert.ok(exit.some(b => b.equals(Buffer.of(10, 4, 9, 0, 1, 0))));
+  assert.ok(!exit.some(b => b[0] === 10 && b[2] === 8 && b.includes('Computer AI')));
+  request(10);
+});
+
+test('Virogrid pairs a queued search with a later AI and preserves the packed grid and clock choices', () => {
+  let server;
+  const request = client('virogrid', new Map(), 'Alice', local => { server = local; });
+  request(9);
+  request(11, 1, 0);
+  assert.deepEqual(searchRated(request, 'virogrid', [128 | 8, 0]), []);
+  server.addLocalAiPlayer();
+  const start = request(0).find(b => b[0] === 57);
+  assert.deepEqual([...start.slice(3, 6)], [3, 0, 1], '45 seconds, 7×7, rated');
+  request(10);
+});
 
 for (const game of lobbies) test(game + ' lets the host prepare an unrated room before Start Game', () => {
   const saved = new Map();
@@ -437,13 +496,15 @@ for (const game of lobbies) test(game + ' lets the host prepare an unrated room 
   setAi(true);
   assert.equal(computers(request(0)).length, 1);
   try {
-    assert.ok(request(11, 1, 0).some(b => b[0] === computerOpenings[game]), 'rated play');
+    assert.ok(startRated(request, game).some(b => b[0] === computerOpenings[game]), 'rated play');
     const [start, ...options] = roomCommands[game];
     const room = hostRoom(request, game);
-    assert.equal(room.filter(b => b[2] === 18).length, 2);
+    assert.equal(room.filter(b => b[2] === 18).length, 1);
+    assert.ok(!room.some(b => b.includes('Computer AI')));
     const edit = request(11, 3 + options.length, 5, 2, 128, ...options);
     assert.ok(edit.every(b => b[0] === 10));
     assert.ok(edit.some(b => b[2] === 20 && b[4] === 0 && b[5] & 16), 'private with spectators');
+    invite(request);
     const received = request(start).map(b => b[0]);
     assert.ok(received.includes(computerOpenings[game]), game + ' opening ' + received);
   } finally {
@@ -473,7 +534,8 @@ for (const game of ['chess', 'arcanistsmulti', 'pool']) test(game + ' can host a
   const joined = frames => frames.some(b => b[0] === 10 && b[2] === 18 && b.includes('Computer AI'));
   const removed = frames => frames.some(b => b[0] === 10 && b[2] === 19);
   setAi(true);
-  assert.ok(joined(request(0)));
+  assert.ok(!joined(request(0)), 'adding to the lobby is not an invitation');
+  invite(request);
   const bot = [0, 0, 0, 0, 0, 0, 0, 2];
   assert.ok(removed(request(11, 9, 7, ...bot)));
   assert.ok(joined(request(11, 9, 6, ...bot)));
@@ -483,7 +545,8 @@ for (const game of ['chess', 'arcanistsmulti', 'pool']) test(game + ' can host a
   assert.equal(request(12, 4, 0, 4, 0xe7, 0xbc)[0][2], 0, 'leaving restores lobby chat');
   setAi(true);
   request(0);
-  assert.ok(joined(hostRoom(request, game)));
+  assert.ok(!joined(hostRoom(request, game)));
+  invite(request);
   request(10);
 });
 
@@ -512,6 +575,7 @@ test('Deko Bloko sets the local host ID only during the room', () => {
   assert.deepEqual(request(10), [Buffer.of(15)]);
   request(9);
   hostRoom(request, 'dekobloko');
+  invite(request);
   request(11, 8, 5, 2, 128, 1, 3, 2, 1, 1);
   const start = request(58).find(b => b[0] === 58);
   assert.equal(start.readUInt16BE(3) & 0x100f, 0x1003, 'large bucket, speed 3');
@@ -530,8 +594,9 @@ for (const mode of ['unrated', 'rated', 'spectator']) test('Deko Bloko repairs a
   const watching = mode === 'spectator';
   if (watching) assert.ok(server.spectateLocalAi());
   const gamePackets = frames => frames.filter(b => b[0] >= 58);
-  const initial = gamePackets(watching ? first(0) : mode === 'rated' ? first(11, 1, 0) : startUnrated(first, 'dekobloko'));
+  const initial = gamePackets(watching ? first(0) : mode === 'rated' ? startRated(first, 'dekobloko') : startUnrated(first, 'dekobloko'));
   assert.deepEqual(initial.map(b => b[0]), [watching ? 59 : 58, 61, 61]);
+  assert.equal(initial[0].readUInt16BE(3) & 0xa000, mode === 'rated' ? 0xa000 : watching ? 0x2000 : 0);
   const cmd = huffman.encode(Buffer.from('::resync'));
   assert.deepEqual(gamePackets(first(12, cmd.length + 2, 0, 8, ...cmd)), initial);
   if (!watching) {
@@ -563,7 +628,7 @@ test('Deko Bloko automatic reconnect keeps the original local seat across a lobb
     server.addLocalAiPlayer();
   });
   play(9);
-  const opening = play(11, 1, 0).filter(packet => packet[0] >= 58);
+  const opening = startRated(play, 'dekobloko').filter(packet => packet[0] >= 58);
   assert.deepEqual(opening.map(packet => packet[0]), [58, 61, 61]);
   play.disconnect();
   const socket = server.createSocket();
@@ -591,6 +656,7 @@ test('Arcanists applies room map and timer edits when the host starts', () => {
   request(9);
   const created = request(11, 6, 4, 6, 128, 2, 9, 1).find(b => b[2] === 4);
   assert.deepEqual([...created.subarray(5, 11)], [2, 0, 24, 2, 9, 0], 'two-player free-for-all');
+  invite(request);
   const edit = request(11, 6, 5, 2, 68, 4, 1, 0);
   assert.deepEqual([...edit.find(b => b[2] === 20).subarray(6, 9)], [4, 1, 0]);
   const start = request(57).find(b => b[0] === 57);
@@ -610,6 +676,7 @@ test('Local simulations receive the edited options only when the host starts', (
     const request = client(game, new Map(), 'Alice', local => local.setLocalAiPlayer(true));
     request(9);
     hostRoom(request, game);
+    invite(request);
     const edit = request(11, 3 + options.length, 5, 2, 68, ...options);
     assert.ok(edit.every(b => b[0] === 10));
     const start = request(roomCommands[game][0]).find(b => b[0] === computerOpenings[game]);
@@ -627,6 +694,7 @@ test('Armies and Zombie Dawn can start on each available two-player map style', 
         const armies = game === 'armiesofgielinor';
         for (let size = 0; size < (armies ? 3 : 1); size++) {
           hostRoom(request, game);
+          invite(request);
           const options = armies ? [3, size, 0, theme, 0, 0] : [theme];
           request(11, 3 + options.length, 5, 2, 68, ...options);
           assert.ok(request(roomCommands[game][0]).some(b => b[0] === computerOpenings[game]),
@@ -695,7 +763,7 @@ test('Local board opponents reply with a legal move on their turn', async () => 
   try {
     for (const [game, request] of clients) {
       request(9);
-      request(11, 1, 0);
+      startRated(request, game);
       assert.equal(request(58, ...games[game]).filter(b => b[0] === 61).length, 1, game);
     }
     await new Promise(resolve => setTimeout(resolve, 750));
@@ -734,7 +802,7 @@ test('Void Hunters can switch from a logged-in sandbox to a computer match', () 
   request(69, 0);
   request(57);
   assert.ok(request(9).some(b => b.includes('Computer AI')));
-  const [start] = request(11, 1, 0);
+  const [start] = startRated(request, 'voidhunters');
   assert.ok(start[3] < 3);
   assert.deepEqual(start, Buffer.of(57, 0, 3, start[3], 1, 0));
   request(10);
@@ -764,11 +832,47 @@ test('Steel Sentinels reads all login probes and records the first training miss
   request(10);
 });
 
+test('Steel Sentinels advertises the host design and all computer tiers in the lobby and room', () => {
+  const request = client('steelsentinels', new Map(), 'Alice', local => {
+    local.addLocalAiPlayer();
+    local.addLocalAiPlayer();
+  });
+  const empty = Array(8).fill(255);
+  for (const [design, flags] of [
+    [[55, 53, 18, 24, 24, 24, 54, 29, 56, 29, 29, 97, 17, ...empty.slice(1)], 7],
+    [[55, 92, 53, 17, 18, ...empty], 6], // 6100 points
+    [[55, 92, 53, 17, 18, 17, ...empty], 4],
+    [[55, 92, 92, 92, 34, ...empty.slice(1)], 6],
+  ]) {
+    request(63, design.length + 1, design.length, ...design);
+    const roster = request(9).filter(b => b[0] === 10 && b[2] === 5);
+    assert.deepEqual(roster.map(b => b.at(-1)), [flags, 7, 7]);
+    const room = hostRoom(request, 'steelsentinels').filter(b => b[2] === 18);
+    assert.deepEqual(room.map(b => b.at(-1)), [flags]);
+    assert.equal(invite(request, 3).at(-1), 7);
+    request(10);
+  }
+});
+
+test('Steel Sentinels rated setup passes the chosen mode, technology level and map into battle', () => {
+  const request = client('steelsentinels', new Map(), 'Alice', local => local.addLocalAiPlayer());
+  request(9);
+  for (let tier = 0; tier < 3; tier++) {
+    assert.deepEqual(request(11, 1, 0), [Buffer.of(10, 1, 2)]);
+    const mask = 1 | (4 << tier) | (32 << 3);
+    const start = searchRated(request, 'steelsentinels', [mask & 255, mask >> 8]).find(b => b[0] === 57);
+    assert.deepEqual([...start.slice(3, 5)], [0, tier]);
+    assert.equal(start.readUInt32BE(5) & 15, 3);
+  }
+  request(10);
+});
+
 test('Steel Sentinels uses fresh non-training terrain seeds for every host map', () => {
   const request = client('steelsentinels', new Map(), 'Alice', local => local.addLocalAiPlayer());
   request(9);
   for (let map = 0; map < 6; map++) {
     hostRoom(request, 'steelsentinels');
+    invite(request);
     request(11, 6, 5, 2, 68, 1, 2, map);
     const start = request(57).find(b => b[0] === 57);
     assert.deepEqual([...start.slice(3, 5)], [1, 2]);
@@ -807,7 +911,7 @@ test('all 24 multiplayer Zombie Dawn maps are reachable from the browser bundle'
       for (let i = 0; i < count; i++) {
         // The previous map is excluded from subsequent draws.
         draw = Math.max(0, i - 1);
-        const [start] = startUnrated(request, 'zombiedawnmulti');
+        const [start] = startUnrated(request, 'zombiedawnmulti', seats);
         assert.equal(start[4], seats);
         let offset = 6;
         for (let seat = 0; seat < seats; seat++) offset = start.indexOf(0, offset + 1) + 1;
@@ -874,7 +978,8 @@ for (const game of lobbies) test(game + ' adds distinct AI players and runs unra
     assert.equal(info.count, info.limit - 1);
     request(0);
     const room = hostRoom(request, game);
-    assert.equal(room.filter(b => b[2] === 18).length, info.limit);
+    assert.equal(room.filter(b => b[2] === 18).length, 1);
+    for (let id = 2; id <= info.limit; id++) invite(request, id);
     const opening = request(roomCommands[game][0]);
     assert.ok(opening.some(b => b[0] === computerOpenings[game]), 'full table starts');
   } finally { request(10); }

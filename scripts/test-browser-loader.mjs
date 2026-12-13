@@ -248,11 +248,8 @@ test('Zombie Dawn Multiplayer can enter and leave a local lobby without a gatewa
   assert.deepEqual(request(7, 0, 10), [Buffer.from([6, 0, 2, 0, 0])]);
   assert.deepEqual(request(10), [Buffer.of(15)]);
   assert.deepEqual(request(9), entry);
-  const [exit, notice] = request(11, 1, 0);
-  assert.deepEqual(exit, Buffer.of(15));
-  assert.equal(notice[0], 9);
-  assert.match(notice.toString('ascii', 2), /online server/);
-  assert.deepEqual(request(9), entry);
+  assert.deepEqual(request(11, 1, 0), [Buffer.of(10, 1, 2)]);
+  assert.deepEqual(request(11, 1, 1), [Buffer.of(10, 1, 0)]);
   const hosted = request(11, 4, 4, 2, 132, 4);
   assert.deepEqual(hosted.map(b => b[2]), [4, 18, 8, 20]);
   assert.deepEqual(request(10), [Buffer.of(15)]);
@@ -282,6 +279,18 @@ test('name prompts validate a snapshot of the typed name in the browser VM', () 
     const unrelated = line.replace('StringBuilder', 'String');
     assert.equal(patchGameCompatibility(unrelated, path), unrelated);
   }
+});
+
+test('Steel Sentinels advances the invitation list cursor when the room fills', () => {
+  const launcher = createGameLauncher({game: {internalName: 'steelsentinels'}});
+  const path = 'games/steelsentinels/LoginHandshakeHelpers.java';
+  const next = '(SceneWidget) (param1.field_M.next((byte) -34))';
+  const source = `while (var4 != null) { var5 = ${next};\n    var5 = var5; }`;
+  const fixed = `while (var4 != null) { var4 = ${next}; }`;
+  assert.match(launcher.sourcePatchAbi, /invites-v1/);
+  assert.equal(launcher.patchSource(source, path), fixed);
+  assert.equal(launcher.patchSource(fixed, path), fixed);
+  assert.equal(launcher.patchSource(source, 'games/other/LoginHandshakeHelpers.java'), source);
 });
 
 test('Steel Sentinels restores the missing template name once before Mission 1 copies it', () => {

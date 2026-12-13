@@ -2,6 +2,7 @@ import packets from './packets.js';
 import huffman from './huffman.js';
 import {chatPacket, createLobbyChat, isResyncRequest} from './lobby-chat.mjs';
 import MatchRecovery from './match-recovery.js';
+import {readRatedFilters} from './rated-filters.mjs';
 
 const {PacketBuilder} = packets;
 const OPEN = 4;
@@ -22,6 +23,7 @@ export function createGameLobby(context, service, {
   gameName, capacities, optionCounts, startMatch, setupMessage = 'The current room settings cannot start a game.',
   unavailableMessage = 'The match could not be started.',
   clientMatchLengths, serverMatchLengths, ratings, acceptsRoom, acceptsRatedTable, ratedCriteria = [],
+  ratedCriterionCount = ratedCriteria.length,
   keepMatchOnHostLeave = false, startOpcode = 64,
 }) {
   const {send, close} = context;
@@ -37,9 +39,6 @@ export function createGameLobby(context, service, {
   const recovery = new MatchRecovery();
   const ratedSetup = new Set();
   const ratedQueue = new Map();
-  const capacityMask = (1 << capacities.length) - 1;
-  const optionMasks = optionCounts.map(count => (1 << count) - 1);
-  const optionBits = optionCounts.reduce((total, count) => total + count, 0);
   let roomId = 0;
 
   function lobby(player, payload) {
@@ -48,8 +47,9 @@ export function createGameLobby(context, service, {
 
   function playerRow(player, inRoom = false) {
     const {rating, games} = ratings?.get(player) ?? {rating: 0, games: 0};
-    return inRoom ? packets.build_player_joined_room(player.playerId, player.accountName, {rating, rated_games: games})
-      : packets.build_lobby_player(player.playerId, player.accountName, rating, {rated_games: games});
+    const details = {rating, rated_games: games, options: player.lobbyOptions};
+    return inRoom ? packets.build_player_joined_room(player.playerId, player.accountName, details)
+      : packets.build_lobby_player(player.playerId, player.accountName, rating, details);
   }
 
   function sendRating(player) {
@@ -127,10 +127,12 @@ export function createGameLobby(context, service, {
     memberships.delete(player);
     const removeRoom = room.members.length === 1 ||
       (room.owner === player && !room.rated && !(keepMatchOnHostLeave && room.battle));
-    if (removeRoom) clearMatch(room);
-    else if (room.battle?.leave(player)) clearMatch(room);
+    // Let rated matches record the departure before closing the local room.
+    // There is no other browser to take ownership after the human leaves.
+    const localExit = player === context.computerHost;
+    if (removeRoom || room.battle?.leave(player) || localExit) clearMatch(room);
     lobby(player, reply);
-    if (removeRoom) {
+    if (removeRoom || localExit) {
       rooms.delete(room.id);
       for (const peer of room.members) {
         if (peer === player) continue;
@@ -229,12 +231,13 @@ export function createGameLobby(context, service, {
     }
   }
 
-  function matchRated(player, filters) {
+  function matchRated(player, filters, preferred) {
     // Match-by is a single choice. Zero accepts any criterion. Preserve FIFO for ties.
-    const queue = [...ratedQueue].filter(([, peer]) =>
-      !filters.criterion || !peer.criterion || filters.criterion === peer.criterion);
-    if (filters.criterion) {
-      const score = ratedCriteria[filters.criterion - 1];
+    const queue = [...ratedQueue].filter(([peer, prefs]) => peer !== player &&
+      (!filters.criterion || !prefs.criterion || filters.criterion === prefs.criterion));
+    if (!queue.length) return;
+    const score = ratedCriteria[filters.criterion - 1];
+    if (score && queue.length > 1) {
       const target = score(player);
       const distance = new Map(queue.map(([peer]) => [peer, Math.abs(score(peer) - target)]));
       queue.sort(([a], [b]) => distance.get(a) - distance.get(b));
@@ -250,7 +253,7 @@ export function createGameLobby(context, service, {
       const members = [];
       let first;
       for (const [index, [peer, preferences]] of queue.entries()) {
-        if (peer === player || !accepts(preferences)) continue;
+        if (!accepts(preferences)) continue;
         first ??= index;
         members.push(peer);
         if (members.length === capacity - 1) break;
@@ -261,13 +264,17 @@ export function createGameLobby(context, service, {
     }
 
     function chooseOptions(index, choices) {
+      if (best?.first === 0) return;
       if (index === optionCounts.length) {
         for (const capacityIndex of capacities.keys()) {
           for (const spectatorBit of [2, 1]) consider(capacityIndex, spectatorBit, choices);
         }
         return;
       }
+      const first = preferred?.[index];
+      if (first != null && filters.options[index] & (1 << first)) chooseOptions(index + 1, [...choices, first]);
       for (let option = 0; option < optionCounts[index]; option++) {
+        if (option === first) continue;
         if (filters.options[index] & (1 << option)) chooseOptions(index + 1, [...choices, option]);
       }
     }
@@ -278,22 +285,6 @@ export function createGameLobby(context, service, {
     if (!room) return;
     for (const member of best.members) enterRoom(member, room);
     startBattle(room.owner, room);
-  }
-
-  function readRatedFilters(packet) {
-    if (packet.length !== 4 + Math.ceil(optionBits / 8) || packet[1] > capacityMask ||
-        packet[2] > ratedCriteria.length || packet[3] > 3) return null;
-    if (optionBits % 8 && packet.at(-1) >>> (optionBits % 8)) return null;
-    // The client packs every option's bits consecutively, low bit first.
-    let bit = 0;
-    const options = optionCounts.map((count, index) => {
-      let mask = 0;
-      for (let option = 0; option < count; option++, bit++) {
-        mask |= ((packet[4 + (bit >> 3)] >> (bit & 7)) & 1) << option;
-      }
-      return mask || optionMasks[index];
-    });
-    return {capacity: packet[1] || capacityMask, criterion: packet[2], spectators: packet[3] || 3, options};
   }
 
   function handleRatedAction(player, packet) {
@@ -310,7 +301,7 @@ export function createGameLobby(context, service, {
         if (action === 1) ratedSetup.delete(player);
         lobby(player, Buffer.of(action === 1 ? 0 : 2));
       } else if (action === 2) {
-        const filters = readRatedFilters(packet);
+        const filters = readRatedFilters(packet, capacities.length, optionCounts, ratedCriterionCount);
         if (!filters) return;
         ratedQueue.set(player, filters);
         lobby(player, Buffer.concat([Buffer.of(3), packet.subarray(1)]));
@@ -423,7 +414,7 @@ export function createGameLobby(context, service, {
     } else {
       try {
         room.battle = startMatch?.({members: room.members.slice(), capacity: room.settings.capacity,
-          options: room.settings.options, send, rated: room.rated,
+          options: room.settings.options, spectators: room.settings.spectators, send, rated: room.rated,
           rateResult: room.rated ? (players, places, drawn) => recordRatedResult(room, players, places, drawn) : undefined,
           abortMatch(reason = unavailableMessage) {
             clearMatch(room);
@@ -550,6 +541,13 @@ export function createGameLobby(context, service, {
     }
   }
   return {handle, disconnect, computerStep, startComputerMatch, setComputerPlayer, restoreRoom,
+    matchComputer(host, bot, preferred) {
+      const filters = ratedQueue.get(host);
+      if (!filters || !(filters.capacity & 1)) return;
+      // Local ratings are head-to-head. Match the queued host first and
+      // leave all other computers in the lobby.
+      matchRated(bot, {...filters, capacity: 1}, preferred);
+    },
     onLogin(player, opcode) {
       if (opcode === 18 && recovery.has(player)) enterLobby(player);
     },

@@ -46,6 +46,8 @@ let aiLobby = null, rosterListener;
 const maxAi = computerMatch ? computerSeats(game.internalName) : 0;
 const available = Array.from({length: maxAi}, (_, i) => ({
   playerId: BigInt(i + 2), accountName: i ? 'Computer ' + (i + 1) : 'Computer AI',
+  // Steel Sentinels chooses computer designs for the selected technology tier.
+  lobbyOptions: game.internalName === 'steelsentinels' ? 7 : 0,
 }));
 const computers = [];
 // Keep the last draw across room changes and rematches. Explicit host
@@ -456,6 +458,7 @@ function stopComputerMatch(state) {
 function handleLocalLobby(state, opcode, payload) {
   if (opcode === 9) {
     stopComputerMatch(state);
+    if (game.internalName === 'steelsentinels') state.lobbyOptions ??= 7;
     // Mirror the online lobby's entry sequence, with the computer opt-in.
     const id = new Uint8Array(8);
     new DataView(id.buffer).setBigUint64(0, state.playerId);
@@ -497,9 +500,9 @@ function handleLocalLobby(state, opcode, payload) {
     frameAccountPacket(state, 15, []);
   } else if (opcode === 11 && (payload[0] === 0 || payload[0] === 4)) {
     const rated = payload[0] === 0;
-    if (aiLobby === state && computerMatch && (!rated || computers.length)) {
+    if (aiLobby === state && computerMatch) {
       const arena = beginTable(state, rated);
-      if (rated) state.computerTable.start();
+      if (rated) state.computerTable.prepareRated(arena);
       else state.computerTable.host(payload, arena);
       return true;
     }
@@ -526,7 +529,7 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
   if (local && state.accountName && state.playerId == null) state.playerId = localPlayerId(state.accountName);
   // Local applets report the final seat once the client simulation ends.
   if (nativeResults && opcode >= 240 && opcode <= 242) {
-    state.localMatch?.result(opcode === 242 ? -1 : opcode - 240);
+    if (state.playing) state.localMatch?.result(opcode === 242 ? -1 : opcode - 240);
     return;
   }
   if (state.localMatch) {
@@ -537,7 +540,7 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
       return;
     }
     if (opcode >= 58) state.resumedOnLogin = false;
-    if (game.internalName === 'pixelate' && opcode === 60) state.localMatch.result(1);
+    if (state.playing && game.internalName === 'pixelate' && opcode === 60) state.localMatch.result(1);
     // A new room can be requested directly from the results screen.
     if (opcode === 9 || opcode === 10 || (opcode === 11 && (payload[0] === 0 || payload[0] === 4))) {
       stopComputerMatch(state);

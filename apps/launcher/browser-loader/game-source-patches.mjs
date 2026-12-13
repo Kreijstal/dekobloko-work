@@ -143,6 +143,12 @@ export function patchGameCompatibility(source, sourcePath) {
     return source.replace(/        try \{\r?\n          var2 = Class\.forName\("java\.lang\.ref\.SoftReference"\);[\s\S]*?catch \(NoSuchMethodException noSuchMethodException\) \{\r?\n          field_h = null;\r?\n        \}/,
       '        field_h = null;');
   }
+  if (sourcePath === 'games/steelsentinels/LoginHandshakeHelpers.java') {
+    // When the room fills, resetChildLayouts hides the invitation list. The
+    // older export stores next() in a different local from the loop test.
+    return source.replace(/var5 = (\(SceneWidget\) \(param1\.field_M\.next\(\(byte\) -34\)\));\s*var5 = var5;/,
+      'var4 = $1;');
+  }
   if (sourcePath === 'games/steelsentinels/BattleTerrain.java') {
     // Older exports dropped the name instruction from the two-entry template.
     // The following branch fills slot 1. ArticulatedPart copies both slots.
