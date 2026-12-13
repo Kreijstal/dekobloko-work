@@ -333,6 +333,23 @@ for (const [game, command] of Object.entries(resign)) test(game + ' rates only a
   }
 });
 
+test('Arcanists sends one fresh 32-bit map seed per rated or unrated AI match', t => {
+  const request = client('arcanistsmulti', new Map(), 'Alice', server => server.setLocalAiPlayer(true));
+  request(9);
+  const seeds = [[0x83, 0x11, 0xab, 0xff], [0, 0, 0, 0], [0x12, 0x34, 0x56, 0x78]];
+  let index = 0;
+  t.mock.method(globalThis.crypto, 'getRandomValues', bytes => {
+    assert.equal(bytes.length, 4);
+    bytes.set(seeds[index++]);
+    return bytes;
+  });
+  for (const [i, action] of [0, 4, 0].entries()) {
+    assert.deepEqual(request(11, 1, action), [Buffer.of(57, 0, 4, ...seeds[i])]);
+  }
+  assert.equal(index, 3);
+  request(10);
+});
+
 const computerOpenings = {
   arcanistsmulti: 57, armiesofgielinor: 64, bachelorfridge: 57, brickabrac: 64,
   chess: 57, dekobloko: 58, kickabout: 64, pixelate: 57, pool: 65, shatteredplans: 58,

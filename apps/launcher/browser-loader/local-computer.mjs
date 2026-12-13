@@ -9,7 +9,10 @@ export function openLocalSimulation(slug, name, computer, send, rated) {
   const opening = localSimulations.get(slug);
   if (!opening) return null;
   let bytes = [];
-  if (slug === 'pixelate') {
+  if (slug === 'arcanistsmulti') {
+    // The local opening carries just the original match seed, big-endian.
+    bytes = Array.from(crypto.getRandomValues(new Uint8Array(4)));
+  } else if (slug === 'pixelate') {
     // Rated flag, player count, local seat, names, picture set, speed, skin and random seed.
     const seed = Math.floor(Math.random() * 0x7fffffff);
     bytes = [Number(rated), 2, 0, 0, ...name, 0, 0, ...computer, 0, 0, 0, 0,
@@ -194,10 +197,22 @@ export function patchLocalSimulation(source, path, slug) {
   if (slug === 'arcanistsmulti') {
     // Let the usual practice transition prepare the arena, spells and sprites.
     if (path.endsWith('/ArcanistsMulti.java')) return source
-      .replace('class ArcanistsMulti extends GameApplet {', '$&\n    private static boolean computerMatch;')
+      .replace('class ArcanistsMulti extends GameApplet {', `$&
+    private static boolean computerMatch;
+    private static int computerSeed;
+
+    static void finishComputerMatch(int result) {
+        // Use the practice exit once, allowing its screen transition to finish.
+        if (DecimalCheckHelpers.field_h) return;
+        StatusMessageHelpers.field_e.writeOpcode((byte) -59, result);
+        SpriteState.field_z.returnToLobby(-111, false);
+        DecimalCheckHelpers.field_h = true;
+        MusicCrossfadeStream.field_A = false;
+    }`)
       .replace('if (LoginMessageTable.field_g == 57 ||', `if (LoginMessageTable.field_g == 57) {
                   ScreenTransitionHelpers.switchToRequestedScreen((byte) 80);
                   PlayerInfoPanel.field_Ob = false;
+                  computerSeed = UiContainer.field_z.readInt(-10674);
                   computerMatch = true;
                   ScreenSwitchHelpers.switchScreen(false, true, -3, MatchingFieldValidator.field_r);
                   continue;
@@ -205,28 +220,43 @@ export function patchLocalSimulation(source, path, slug) {
                 $&`)
       .replace('new String[]{var3, ImageProducerRasterBuffer.field_n, HighscoreEntry.field_l, TextTableInitializer.field_c};',
         'computerMatch ? new String[]{var3, "Computer AI"} : $&\n            computerMatch = false;')
+      .replace('new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0,',
+        'new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, var4_ref_String__.length == 2 ? computerSeed : 0, 0,')
       .replace('ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);',
         'ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, var4_ref_String__.length == 2 ? -1 : 14, -1);');
     if (path.endsWith('/DelegatingCanvas.java')) return source.replace(
       /if \(StatefulTextPainter.field_p == 6\) \{\s+if \(null == GradientBarButton.field_O.getUnitByOwner\(0, true\)\) \{/,
       `$&
-            if (GradientBarButton.field_O.playerNames.length == 2) StatusMessageHelpers.field_e.writeOpcode((byte) -59, 241);`);
+            if (GradientBarButton.field_O.playerNames.length == 2) {
+              ArcanistsMulti.finishComputerMatch(241);
+              return;
+            }`);
     if (path.endsWith('/BattleScreen.java')) return source
       .replace('this.field_V.isGameOver(this.field_J, -93)) {', `$&
                 if (this.field_V.playerNames.length == 2) {
                   boolean home = this.field_V.getUnitByOwner(0, true) != null;
                   boolean away = this.field_V.getUnitByOwner(1, true) != null;
-                  StatusMessageHelpers.field_e.writeOpcode((byte) -59, home == away ? 242 : home ? 240 : 241);
+                  // Advancing to the next tutorial would require four seats.
+                  ArcanistsMulti.finishComputerMatch(home == away ? 242 : home ? 240 : 241);
+                  return;
                 }`)
       .replace('UiContainer.selectMenuPage((byte) 83, 0);', 'UiContainer.selectMenuPage((byte) 83, param4.length == 2 ? 6 : 0);');
-    // Practice scenario six normally spawns three opponents.
+    // BattleScreen has already called regenerateTerrain and renderTerrainSprite.
+    // Keep the original collision-tested spawns, including the AI's unit type.
+    if (path.endsWith('/BattleUnit.java')) return source.replace(
+      'BattleUnit(int unitType, int x, int y, int unitId, Battle battle, int ownerPlayer) {', `$&
+        if (battle.playerNames.length == 2 && unitId == 1 && ownerPlayer == 1 && unitType == 0) unitType = 3;`);
+    if (path.endsWith('/ClientIOException.java')) return source.replace(
+      'GradientBarButton.field_O.setCurrentPlayer(-4207, 3);',
+      'GradientBarButton.field_O.setCurrentPlayer(-4207, GradientBarButton.field_O.playerCount - 1);');
     if (path.endsWith('/BattleResetHelpers.java')) return source
-      .replace('WhirlpoolHasher.field_k = 0;',
-        'WhirlpoolHasher.field_k = GradientBarButton.field_O.playerNames.length == 2 ? 5 : 0;')
-      .replace('GradientBarButton.field_O.addUnit((byte) -117, new BattleUnit(3, 1152,',
-        'if (GradientBarButton.field_O.playerNames.length > 2) {\n              $&')
-      .replace('GradientBarButton.field_O.setPlayerCount(4, (byte) -105);',
-        '}\n            GradientBarButton.field_O.setPlayerCount(GradientBarButton.field_O.playerNames.length, (byte) -105);');
+      .replace('WhirlpoolHasher.field_k = 0;', `boolean computer = GradientBarButton.field_O.playerNames.length == 2;
+          WhirlpoolHasher.field_k = computer ? 5 : 0;`)
+      .replace('GradientBarButton.field_O.setSeed(3, true);', 'if (!computer) { $&')
+      .replace('GradientBarButton.field_O.generateTerrain(649860712, true);', '$& }')
+      .replace('GradientBarButton.field_O.clearUnits((byte) -96);', 'if (!computer) $&')
+      .replace('GradientBarButton.field_O.addUnit((byte) -116, new BattleUnit(0, 707, 365,', 'if (!computer) { $&')
+      .replace('GradientBarButton.field_O.setPlayerCount(4, (byte) -105);', '$& }');
   }
   if (slug === 'voidhunters') {
     if (path.endsWith('/VoidHunters.java')) return source
