@@ -317,6 +317,30 @@ test('Vertigo 2 keeps the spectator flag with either exported variable declarati
   }
 });
 
+test('Kickabout uses absolute pitch coordinates in local and online matches', () => {
+  const game = {internalName: 'kickabout'};
+  const file = 'games/kickabout/AvailabilityCheckRequest.java';
+  const source = `final static void updateCapturedPointer(boolean param0, byte param1) {
+    if (param0) {
+      RankingsScreen.captureMouse(false);
+      PlatformTaskState.field_c.requestMouseMove((byte) 68, 240, 320, canvas);
+    }
+  }
+  AvailabilityCheckRequest(String param0) {}`;
+  for (const online of [undefined, {connect() {}, loginModulus: '12345'}]) {
+    const launcher = createGameLauncher({game, online});
+    const patched = launcher.patchSource(source, file);
+    assert.match(launcher.sourcePatchAbi, /pitch-pointer/);
+    assert.doesNotMatch(patched, /captureMouse|requestMouseMove/);
+    assert.ok(patched.includes('ArrayWidgetContainer.field_x = BytePlusOneCommand.field_A;'));
+    assert.ok(patched.includes('TutorialCaptionSupport.field_j = ArchiveManager.field_m;'));
+    assert.ok(patched.includes('AccountNameCheckState.field_c = RasterGammaSupport.field_a;'));
+    assert.ok(patched.endsWith('AvailabilityCheckRequest(String param0) {}'));
+    assert.equal(launcher.patchSource(patched, file), patched);
+    assert.equal(launcher.patchSource(source, 'games/other/AvailabilityCheckRequest.java'), source);
+  }
+});
+
 test('Kickabout computer match opening and timed play are isolated to the local client', () => {
   const game = {internalName: 'kickabout'};
   const local = createGameLauncher({game});
@@ -358,6 +382,38 @@ test('Local applet simulations leave the online packet handlers intact', () => {
     assert.equal(online.patchSource(original, path), original);
     assert.match(local.sourcePatchAbi, /local-ai/);
     assert.doesNotMatch(online.sourcePatchAbi, /local-ai/);
+  }
+});
+
+test('Arcanists retains the next terrain sprite and advances exactly once per checksum', () => {
+  const game = {internalName: 'arcanistsmulti'};
+  const launcher = createGameLauncher({game, online: {connect() {}, loginModulus: '12345'}});
+  const file = 'games/arcanistsmulti/Battle.java';
+  const scan = (id, stride) => `scanLoop${id}: while (true) {
+    this.round = this.round + 1;
+    this.currentPlayer = (this.currentPlayer + ${stride}) % this.playerCount;
+    if (this.getUnitByOwner(this.currentPlayer, true) == null) continue scanLoop${id};
+    break;
+  }`;
+  const advance = `final void advanceToNextPlayer(int obfuscationGuard) {
+    regionExit1: {
+      if (!this.teamMode) { ${scan(2, 1)} }
+      else { ${scan(3, 2)} break regionExit1; }
+      ${scan(4, 1)}
+    }
+  }`;
+  assert.match(launcher.sourcePatchAbi, /battle-checksums/);
+  const patched = launcher.patchSource(advance, file);
+  assert.ok(patched.includes(scan(2, 1)));
+  assert.ok(patched.includes(scan(3, 2)));
+  assert.ok(!patched.includes('scanLoop4'));
+  assert.equal(launcher.patchSource(patched, file), patched);
+  assert.equal(launcher.patchSource(advance, 'games/other/Battle.java'), advance);
+  for (const prefix of ['', 'IndexedSprite ']) {
+    const sprite = `${prefix}var20 = SocketConnector.field_j[var4_int];
+    var8 = var8 + var20.field_h / 2;`;
+    assert.equal(launcher.patchSource(sprite, file), `var5 = SocketConnector.field_j[var4_int];
+    var8 = var8 + var5.field_h / 2;`);
   }
 });
 

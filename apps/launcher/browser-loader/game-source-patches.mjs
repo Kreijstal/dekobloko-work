@@ -94,10 +94,64 @@ export function selectGameSources(files, gameId) {
   ));
 }
 
+function patchArcanistsBattle(source) {
+  // nf.a([ILjd;B)V stores the next decoration in slot 5 at offset 1337.
+  // Splitting that local leaves the previous sprite in use on the next pass,
+  // changing terrain collisions, spawn positions and the very first checksum.
+  source = source.replace(/(?:IndexedSprite )?var20 = SocketConnector\.field_j\[var4_int\];(\s+)var8 = var8 \+ var20\.field_h \/ 2;/,
+    'var5 = SocketConnector.field_j[var4_int];$1var8 = var8 + var5.field_h / 2;');
+
+  // nf.c(I)V has one free-for-all scan at offsets 115–160. Some exports
+  // emit it both inside the non-team branch and again after the branches.
+  const start = source.indexOf('final void advanceToNextPlayer(');
+  if (start < 0) return source;
+  const body = source.slice(start, closingBrace(source, source.indexOf('{', start)));
+  const scans = [...body.matchAll(/(scanLoop\d+): while \(true\) \{/g)].map(match => {
+    const end = closingBrace(body, match.index + match[0].length - 1) + 1;
+    const loop = body.slice(match.index, end).replaceAll(match[1], 'scan').replace(/\s+/g, ' ');
+    return {index: match.index, end, loop};
+  }).filter(({loop}) => loop.includes('(this.currentPlayer + 1) % this.playerCount'));
+  if (scans.length !== 2 || scans[0].loop !== scans[1].loop) return source;
+  return source.slice(0, start + scans[1].index).trimEnd() + source.slice(start + scans[1].end);
+}
+
 // Void Hunters trims transparent PNG borders before uploading sprites. Its
 // software-renderer conversion uses the logical canvas size against the smaller
 // cropped buffer. Upload the cropped rectangle and retain its four margins.
 export function patchGameCompatibility(source, sourcePath) {
+  if (sourcePath === 'games/arcanistsmulti/Battle.java') return patchArcanistsBattle(source);
+  if (sourcePath === 'games/kickabout/AvailabilityCheckRequest.java') {
+    // Kickabout's desktop capture loop adds the distance from (320, 240)
+    // every tick and warps the OS pointer back there. Browser Robot can only
+    // synthesize an event. AWT already supplies absolute canvas coordinates.
+    const signature = 'final static void updateCapturedPointer(boolean param0, byte param1) {';
+    const start = source.indexOf(signature);
+    if (start < 0) return source;
+    const body = start + signature.length;
+    const end = closingBrace(source, body - 1);
+    if (end < 0 || !source.slice(body, end).includes('.requestMouseMove(')) return source;
+    return source.slice(0, body) + `
+        ClassNameSupport.field_a = param0;
+        ArrayWidgetContainer.field_x = BytePlusOneCommand.field_A;
+        TutorialCaptionSupport.field_j = ArchiveManager.field_m;
+        AccountNameCheckState.field_c = FootballerAgent.field_p;
+        RasterGammaSupport.field_a = WidgetContainer.field_A;
+        TrinketIcon.field_yb = HighScoreSubmission.field_q;
+        TabStrip.field_Eb = ReceivedAuctionItem.field_y;
+        // A quick click can start and finish between two pitch updates.
+        // Aim at its press location for that tick, then resume live tracking.
+        if (param0 && RasterGammaSupport.field_a != 0) {
+          ArrayWidgetContainer.field_x = TrinketIcon.field_yb;
+          TutorialCaptionSupport.field_j = TabStrip.field_Eb;
+          AccountNameCheckState.field_c = RasterGammaSupport.field_a;
+        }
+        if (param0 && AccountNameCheckState.field_c == 1) {
+          if (TutorialCaptionSupport.field_k < 6) TutorialCaptionSupport.field_k += 2;
+        } else if (TutorialCaptionSupport.field_k > 0) {
+          TutorialCaptionSupport.field_k -= 2;
+        }
+    ` + source.slice(end);
+  }
   // The browser VM lacks StringBuilder's CharSequence metadata. Lobby
   // prompts only read the name when validating the next typed character.
   if (source.includes('canAppend') && source.includes('StringBuilder')) {

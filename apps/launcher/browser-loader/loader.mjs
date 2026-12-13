@@ -13,7 +13,7 @@ import {patchEscapeCustomLevel} from './escape-levels.mjs';
 export const sourcePatchAbi = 'catalog-account-server-v15-canvas-cursor';
 const gamePatchSuffix = new Map([['armiesofgielinor', '-campaign-v3'], ['dungeonassault', '-sprite-cache-v1-name-prompt-v1'],
   ['bachelorfridge', '-sprite-cache-v1'], ['voidhunters', '-sprite-padding-v2'], ['steelsentinels', '-template-v1-invites-v1'],
-  ['vertigo2', '-spectator-v1'],
+  ['vertigo2', '-spectator-v1'], ['arcanistsmulti', '-battle-checksums-v1'], ['kickabout', '-pitch-pointer-v1'],
   ['orbdefence', '-wave-labels-v1'], ['shatteredplans', '-isaac-v1'], ['zombiedawnmulti', '-lobby-login-v1']]);
 export {selectGameSources, configureApplet};
 export {resolveOnlineGame} from './online-game-endpoint.mjs';

@@ -1,14 +1,43 @@
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {execFileSync, spawnSync} from 'node:child_process';
+import {existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {test} from 'node:test';
 import {createArcanistsEngine} from '../src/arcanists-engine.mjs';
 import {arcanistsLoadout, createArcanistsProfiles, wandCosts} from '../src/arcanists-profile.mjs';
+import packets from '../src/packets.js';
 
 const gamepack = process.env.ARCANISTS_GAMEPACK ||
   path.join(import.meta.dirname, '../../../.work/gamepacks/arcanistsmulti.jar');
 const toolsDirectory = path.resolve(process.env.JAVA_TOOLS_DIR || path.join(import.meta.dirname, '../../../../java-tools'));
+const sources = path.resolve(process.env.FUNORB_DECOMPILED_DIR || path.join(import.meta.dirname, '../../../../funorb-decompiled'),
+  'games/arcanistsmulti');
 const spells = [0, 2, 4, 6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+
+async function openBattle(step, theme) {
+  const seats = 2 + theme % 5;
+  const teams = Number(seats === 4 || seats === 6);
+  const names = Array.from({length: seats}, (_, i) => 'Test' + i);
+  const outfits = names.flatMap(() => [...Array(18).fill(0), ...spells]);
+  const prestige = Array(seats).fill(0);
+  if (seats === 2) prestige[0] = theme === 0 ? 6 : 7;
+  const input = [5, theme, teams, -67282901 + theme, 1, 1500, ...outfits, ...prestige];
+  await step({opcode: 57, names, input});
+  return {seats, names, input, prestige};
+}
+
+async function playTurn(step, turn, seats) {
+  const {current, round} = await step({opcode: 61, input: [0]});
+  assert.equal(current, (turn + 1) % seats);
+  const move = [current, turn + 1, 0, 1, 0, 158, 1, 0];
+  assert.equal((await step({opcode: 63, input: move})).accepted, 1);
+  await step({opcode: 64, input: []});
+  assert.equal((await step({opcode: 65, input: [0]})).over, 0);
+  const result = await step({opcode: 66, input: []});
+  assert.equal(result.round, turn + 1);
+  return {round, move, result};
+}
 
 test('Arcanists preserves colors, bounds sprite indices and supplies the starter spells', () => {
   const appearance = Buffer.of(...Buffer.alloc(12, 255), 63, 64, 12, 64, 71, 0);
@@ -39,22 +68,9 @@ test('Arcanists matches the native engine for all ten arena options and two to s
     [604376244, 604472420, 605109212, 605292428],
   ];
   for (const [theme, expected] of checksums.entries()) {
-    const seats = 2 + theme % 5;
-    const teams = Number(seats === 4 || seats === 6);
-    const names = Array.from({length: seats}, (_, i) => 'Test' + i);
-    const outfits = names.flatMap(() => [...Array(18).fill(0), ...spells]);
-    const prestige = Array(seats).fill(0);
-    if (seats === 2) prestige[0] = theme === 0 ? 6 : 7;
-    await step({opcode: 57, names, input: [5, theme, teams, -67282901 + theme, 1, 1500, ...outfits, ...prestige]});
+    const {seats, prestige} = await openBattle(step, theme);
     for (const [turn, checksum] of expected.entries()) {
-      const {current} = await step({opcode: 61, input: [0]});
-      assert.equal(current, (turn + 1) % seats);
-      const move = [current, turn + 1, 0, 1, 0, 158, 1, 0];
-      assert.equal((await step({opcode: 63, input: move})).accepted, 1);
-      await step({opcode: 64, input: []});
-      assert.equal((await step({opcode: 65, input: [0]})).over, 0);
-      const result = await step({opcode: 66, input: []});
-      assert.equal(result.round, turn + 1);
+      const {result} = await playTurn(step, turn, seats);
       assert.equal(result.checksum, checksum, 'arena ' + theme + ', turn ' + turn);
     }
     if (seats === 2) {
@@ -66,6 +82,46 @@ test('Arcanists matches the native engine for all ten arena options and two to s
       assert.equal(result.current, 0);
       assert.deepEqual(result.awards, [prestige[0] === 6 ? 1 : 0, 0]);
     }
+  }
+});
+
+test('Arcanists launcher agrees with the server past the late-game threshold in duels and teams', {
+  timeout: 240000,
+  skip: !process.env.FUNORB_PUBLIC_DIR || !existsSync(gamepack) || !existsSync(sources) ||
+    spawnSync('javac', ['-version']).status !== 0,
+}, async t => {
+  const {createGameLauncher} = await import('../../launcher/browser-loader/loader.mjs');
+  const launcher = createGameLauncher({game: {internalName: 'arcanistsmulti'}, online: {connect() {}, loginModulus: '12345'}});
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'arcanists-client-'));
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
+  const files = readdirSync(sources).filter(file => file.endsWith('.java')).map(file => {
+    const source = readFileSync(path.join(sources, file), 'utf8');
+    const output = path.join(dir, file);
+    writeFileSync(output, launcher.patchSource(source, 'games/arcanistsmulti/' + file));
+    return output;
+  });
+  const classpath = [dir, path.join(import.meta.dirname, '../../../lib/dekobloko-stubs.jar')].join(path.delimiter);
+  execFileSync('javac', ['--release', '8', '-cp', classpath, '-d', dir, ...files,
+    path.join(import.meta.dirname, 'ArcanistsClientProbe.java')], {timeout: 60000});
+  const assetDirectory = path.join(process.env.FUNORB_PUBLIC_DIR, 'game-assets/arcanistsmulti');
+  const step = await createArcanistsEngine({assetDirectory, gamepack, toolsDirectory});
+  // Late-game terrain effects begin at ten turns per player on these maps.
+  for (const [theme, turns] of [[0, 32], [2, 46]]) {
+    const {seats, names, input} = await openBattle(step, theme);
+    const replay = [], expected = [];
+    for (let turn = 0; turn < turns; turn++) {
+      const {round, move, result} = await playTurn(step, turn, seats);
+      const action = new packets.PacketBuilder().u32(round);
+      for (const value of move.slice(0, 5)) action.u16(value);
+      const bytes = action.u8(move[5]).u8(move[6]).finish();
+      const checksum = new packets.PacketBuilder().u32(result.checksum).finish();
+      replay.push('61', '', '63', bytes.toString('base64'), '64', '', '65', Buffer.of(0).toString('base64'),
+        '66', checksum.toString('base64'));
+      expected.push([result.round, result.current, result.checksum].join(' '));
+    }
+    const output = execFileSync('java', ['-Djava.awt.headless=true', '-cp', classpath, 'ArcanistsClientProbe',
+      assetDirectory, names.join(','), input.join(' '), ...replay], {encoding: 'utf8', timeout: 30000});
+    assert.deepEqual(output.trim().split(/\r?\n/), expected, 'arena ' + theme);
   }
 });
 
