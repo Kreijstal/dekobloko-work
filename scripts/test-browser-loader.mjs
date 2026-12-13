@@ -298,6 +298,16 @@ test('Steel Sentinels restores the missing template name once before Mission 1 c
   }
 });
 
+test('Vertigo 2 keeps the spectator flag with either exported variable declaration', () => {
+  const launcher = createGameLauncher({game: {internalName: 'vertigo2'}});
+  for (const prefix of ['', 'GameplayScreen ']) {
+    const opening = prefix + 'var12 = new GameplayScreen(true, var11, var10, var9 != 0, mode, first, level, length);';
+    const patched = launcher.patchSource(opening, 'games/vertigo2/Vertigo2.java');
+    assert.ok(patched.startsWith(prefix + 'var12 = new GameplayScreen(false, var11, 0,'));
+    assert.ok(patched.endsWith('var12.watchingAi = var10 == -2;'));
+  }
+});
+
 test('Kickabout computer match opening and timed play are isolated to the local client', () => {
   const game = {internalName: 'kickabout'};
   const local = createGameLauncher({game});

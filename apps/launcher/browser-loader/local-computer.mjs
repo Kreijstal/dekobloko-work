@@ -190,7 +190,7 @@ export function patchLocalSimulation(source, path, slug) {
         }`);
     if (path.endsWith('/Vertigo2.java')) return source
       .replace('new GameplayScreen(true, var11, var10,', 'new GameplayScreen(false, var11, 0,')
-      .replace(/GameplayScreen var12 = new GameplayScreen\(false, var11, 0, [^;]+;/, '$& var12.watchingAi = var10 == -2;');
+      .replace(/var12 = new GameplayScreen\(false, var11, 0, [^;]+;/, '$& var12.watchingAi = var10 == -2;');
     if (path.endsWith('/GameplayScreen.java')) return source
       .replace(/class GameplayScreen [^{]*\{/, '$&\n    boolean watchingAi;')
       .replace(
