@@ -39,6 +39,7 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
   if (!canSimulateArcanists(engine)) return null;
   const players = new Set(members);
   const watchers = new Set();
+  const playbacks = new Map();
   const names = members.map(player => player.accountName);
   let outfits, prestige, averageRating, drawRequested;
   const [clock, theme, teams] = options;
@@ -60,17 +61,44 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
   }
 
   function broadcast(opcode, payload = empty) {
-    if (history?.length === maxReplay) history = null;
-    if (opcode !== 62) history?.push([opcode, payload]);
+    // End the recording at the result. Later room departures and rematch
+    // votes belong to the lobby, not to the battle being watched.
+    if (!finished || opcode === 67) {
+      if (history?.length === maxReplay) history = null;
+      history?.push([opcode, payload, performance.now()]);
+    }
     for (const player of players) send(player, opcode, payload);
-    for (const watcher of watchers) send(watcher, opcode, payload);
+    for (const watcher of watchers) if (!playbacks.has(watcher)) send(watcher, opcode, payload);
+  }
+
+  function playFinishedBattle(player) {
+    // A spectator joining a concluded room needs the original clocks to
+    // leave fast-forward and see each turn. Use a single timer per viewer,
+    // relative to the first event so worker startup isn't part of the wait.
+    send(player, 58, startPacket(255));
+    const offset = performance.now() - history[0][2];
+    let index = 0;
+    function advance() {
+      while (index < history.length && watchers.has(player)) {
+        const [opcode, payload, time] = history[index];
+        const delay = time + offset - performance.now();
+        if (delay > 0) {
+          playbacks.set(player, setTimeout(advance, Math.ceil(delay)).unref());
+          return;
+        }
+        index++;
+        send(player, opcode, payload);
+      }
+      playbacks.delete(player);
+    }
+    advance();
   }
 
   function replay(player, seat, resuming = false) {
     send(player, seat === 255 ? 58 : 57, startPacket(seat, resuming));
     // Packet 62 ends fast-forward in BattleScreen. Only send the live clock,
     // after all accepted moves and end-of-turn checksums, never old timers.
-    for (const [opcode, payload] of history) send(player, opcode, payload);
+    for (const [opcode, payload] of history) if (opcode !== 62) send(player, opcode, payload);
     if (started) {
       if (seat === state.current) {
         // A new BattleScreen restarts its movement sequence. Keep elapsed
@@ -364,16 +392,22 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
     },
     watch(player, resuming = false) {
       if (!history || closed) return false;
+      if (watchers.has(player)) return true;
       watchers.add(player);
-      replay(player, 255, resuming);
+      if (finished) playFinishedBattle(player);
+      else replay(player, 255, resuming);
       return true;
     },
     unwatch(player) {
+      clearTimeout(playbacks.get(player));
+      playbacks.delete(player);
       if (watchers.delete(player)) send(player, 59, empty);
     },
     close() {
       closed = true;
       stopWorker();
+      for (const timer of playbacks.values()) clearTimeout(timer);
+      playbacks.clear();
       for (const player of [...players, ...watchers]) send(player, 59, empty);
       watchers.clear();
       players.clear();

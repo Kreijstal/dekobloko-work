@@ -438,9 +438,10 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
   const online = createGameLauncher({game, online: {connect() {}, loginModulus: '12345'}});
   const opening = `class ArcanistsMulti extends GameApplet {
     if (LoginMessageTable.field_g == 57 ||
-    SpriteState.field_z = new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);`;
+    SpriteState.field_z = new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);
+    ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);`;
   const patched = local.patchSource(opening, 'ArcanistsMulti.java');
-  assert.match(local.sourcePatchAbi, /local-ai-v11/);
+  assert.match(local.sourcePatchAbi, /local-ai-v12/);
   assert.match(patched, /if \(computerMatch\) prepareComputerPlayers\(var5_array, var6\);\s+SpriteState.field_z = new BattleScreen/);
   assert.ok(patched.includes('int seat = spectating ? 0 : 1; seat < localPlayers.length'));
   assert.ok(patched.includes('computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);'));
@@ -448,7 +449,11 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
   assert.ok(patched.includes('computerSeed = UiContainer.field_z.readInt(-10674);'));
   assert.ok(patched.includes('var7, computerMatch ? computerSeed : 0, 0, false'));
   assert.ok(patched.includes('ArchiveIndex.updatePlayerCaptions((byte) 121);'));
-  assert.ok(patched.includes('screen.field_V.beginTurn(winner, (byte) 63, 0);'));
+  assert.ok(patched.includes('if (!screen.field_V.isTurnActive(4)) screen.field_V.beginTurn(winner, (byte) 63, screen.field_J);'));
+  assert.ok(patched.includes('ViewControllerHelpers.field_a = !spectating;'));
+  assert.ok(patched.includes('StatefulTextPainter.field_w = spectating;'));
+  assert.ok(patched.includes('OverlayHelpers.field_b = SpriteState.field_z;'));
+  assert.ok(patched.includes('SpriteState.field_z = null;'));
   assert.equal(online.patchSource(opening, 'ArcanistsMulti.java'), opening);
   const tutorial = `WhirlpoolHasher.field_k = 0;
     GradientBarButton.field_O.setSeed(3, true);

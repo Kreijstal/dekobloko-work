@@ -10,6 +10,47 @@ public final class ArcanistsComputerProbe {
             run(theme, theme % 5 + 2, theme % 2 == 0);
         }
         cycleUnits();
+        resignAndRematch();
+    }
+
+    private static void resignAndRematch() {
+        String[] names = {"Player", "Computer AI"};
+        int[][] outfits = new int[2][18], spells = new int[2][16];
+        ArcanistsMulti.localPlayers = names;
+        ArcanistsMulti.spectating = false;
+        ArcanistsMulti.prepareComputerPlayers(outfits, spells);
+        // Load the scene without the tutorial's UI assets, then use the
+        // locally simulated turn and the original menu command handlers.
+        BattleScreen screen = new BattleScreen(true, 0, 3, false, names, 0, outfits, spells,
+            new int[2], 812345, 0, false, 0, new boolean[2]);
+        SpriteState.field_z = screen;
+        screen.field_ab = false;
+        Battle game = screen.field_V;
+        game.resetTurnState(-111);
+        game.runUntilIdle((byte) 72);
+        CipherPacketBuffer output = new CipherPacketBuffer(new byte[8]);
+        output.installCipher(100, new int[4]);
+        StatusMessageHelpers.field_e = output;
+        screen.sendTurnCommand59(true);
+        screen.sendTurnCommand60(26873);
+        LoginMessageTable.field_g = 69;
+        UiContainer.field_z = new CipherPacketBuffer(new byte[]{1});
+        if (!screen.handleCurrentMessage((byte) -78) || screen.field_J != 1 || !game.isAnimating(true))
+            throw new AssertionError("Resignation did not end the player's turn");
+        game.updateTurnTimer((byte) 88, screen.field_J);
+        game.runUntilIdle((byte) 72);
+        if (!game.isGameOver(screen.field_J, -93) || game.getCurrentPlayer(false) != 1)
+            throw new AssertionError("Resignation did not award the surviving wizard");
+        ArcanistsMulti.finishComputerMatch(1);
+        ArcanistsMulti.finishComputerMatch(1);
+        if (!screen.field_ab || !game.hasStats(1)) throw new AssertionError("Missing multiplayer results");
+        screen.sendTurnCommand61((byte) -61);
+        if (output.position != 4) throw new AssertionError("Unexpected number of result commands");
+        output.position = 0;
+        output.installCipher(100, new int[4]);
+        for (int opcode : new int[]{59, 60, 241, 61}) {
+            if (output.readOpcode((byte) 64) != opcode) throw new AssertionError("Expected command " + opcode);
+        }
     }
 
     // Reproduce pressing C in a four-player Graveyard battle. The other

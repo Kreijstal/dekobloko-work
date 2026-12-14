@@ -524,6 +524,25 @@ for (const [game, [offer, mask]] of Object.entries(rematches)) test(game + ' AI 
   }
 });
 
+test('Arcanists AI resignation settles once and waits for the original rematch command', () => {
+  const request = client('arcanistsmulti', new Map(), 'Alice', local => local.addLocalAiPlayer());
+  request(9);
+  startRated(request, 'arcanistsmulti');
+  assert.deepEqual(request(59), [Buffer.of(68, 1)]);
+  assert.deepEqual(request(59), [Buffer.of(68, 0)]);
+  assert.deepEqual(request(60), [Buffer.of(69, 1)]);
+  assert.deepEqual(request(60), []);
+  assert.deepEqual(request(61), [], 'wait for the surviving wizards to finish');
+  assert.deepEqual(ratingOf(request(241)), [1484, 1]);
+  assert.deepEqual(request(241), []);
+  assert.deepEqual(request(59), []);
+  assert.deepEqual(request(60), []);
+  expectRematchRoom(request(61), 'arcanistsmulti');
+  assert.deepEqual(request(0), [Buffer.of(0)]);
+  assert.equal(request(57).filter(b => b[0] === 57).length, 1);
+  request(10);
+});
+
 test('Arcanists rated rematch keeps the updated ratings in the room and accepts revised settings', () => {
   const request = client('arcanistsmulti', new Map(), 'Alice', local => local.addLocalAiPlayer());
   request(9);

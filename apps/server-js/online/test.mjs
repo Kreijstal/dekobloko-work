@@ -737,6 +737,7 @@ test('Arcanists simulates turns across TCP and WebSockets with spectator replay'
     other = players[seat] = await loginClient(streams[seat], [14, 0], id, serverLengths, clientLengths, true);
     assert.equal(other.playerId, id);
     await verifyRecovery(other, seat);
+    await new Promise(resolve => setTimeout(resolve, 200));
     movement[4] = 0; // the new client starts its sequence at zero
     other.send(58, movement);
     for (const peer of [...players, spectator]) assert.deepEqual((await peer.expect(63)).subarray(4), movement.subarray(1));
@@ -755,6 +756,25 @@ test('Arcanists simulates turns across TCP and WebSockets with spectator replay'
     assert.deepEqual(await current.expect(74), earned);
     current.send(68);
     assert.deepEqual(await current.expect(74), earned);
+    spectator.send(11, Buffer.of(10, 0, 0));
+    await spectator.expect(59);
+    // A spectator entering the concluded room watches the battle from
+    // turn one. Recovery above must still skip every historical clock.
+    spectator.send(11, Buffer.of(10, ...room));
+    assert.deepEqual(await spectator.expect(58), replayOpening);
+    assert.deepEqual(await spectator.expect(60), Buffer.of(50));
+    for (let i = 1; i < replay.length; i += 2) {
+      const opcode = Number(replay[i]);
+      assert.deepEqual(await spectator.expect(opcode), Buffer.from(replay[i + 1], 'base64'));
+      if (opcode === 61) assert.equal((await spectator.expect(62)).readUInt16BE(), 4500);
+    }
+    await spectator.expect(61);
+    assert.equal((await spectator.expect(62)).readUInt16BE(), 4500);
+    const beforeMoves = performance.now();
+    assert.equal((await spectator.expect(63)).readUInt16BE(6), 4);
+    assert.equal((await spectator.expect(63)).readUInt16BE(6), 0);
+    assert.ok(performance.now() - beforeMoves >= 100, 'playback preserves the pause between moves');
+    assert.deepEqual(await spectator.expect(67), Buffer.of(first, 1 << (1 - first)));
     spectator.send(11, Buffer.of(10, 0, 0));
     await spectator.expect(59);
     const rankings = await requestRankings(current, 10);

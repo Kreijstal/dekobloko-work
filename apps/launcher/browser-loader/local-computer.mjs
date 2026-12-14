@@ -63,13 +63,15 @@ export function openLocalSimulation(slug, name, computer, send, rated, map = -1,
   if (!opening) return null;
   const offer = slug === 'kickabout' ? 75 : slug === 'tombracer' ? 67 : 61;
   const teardown = opening === 64 ? 66 : 59;
-  let finished = false, closed = false;
+  let finished = false, closed = false, resigned = false, drawOffered = false;
   function start() {
     send(opening, simulationOpening(slug, name, computer, rated, map, options, count, watch, rotation));
   }
   return {
-    serverLengths: {[opening]: -2, [teardown]: 0, 62: 5},
-    clientLengths: slug === 'pixelate' ? {57: 0, 58: 3, 59: 0, 60: 0, 61: 0, 64: 0}
+    serverLengths: slug === 'arcanistsmulti' ? {57: -2, 59: 0, 68: 1, 69: 1}
+      : {[opening]: -2, [teardown]: 0, 62: 5},
+    clientLengths: slug === 'arcanistsmulti' ? {59: 0, 60: 0, 61: 0}
+      : slug === 'pixelate' ? {57: 0, 58: 3, 59: 0, 60: 0, 61: 0, 64: 0}
       : slug === 'kickabout' ? {75: 1} : slug === 'tombracer' ? {67: 0} : {61: 0},
     start,
     close() {
@@ -79,7 +81,18 @@ export function openLocalSimulation(slug, name, computer, send, rated, map = -1,
     handle(opcode, body) {
       if (closed || watch) return false;
       if (opcode >= 240 && opcode <= 243) finished = true;
-      else if (slug === 'pixelate' && opcode === 60 && !finished) {
+      else if (slug === 'arcanistsmulti' && (opcode === 59 || opcode === 60)) {
+        // The local player occupies seat zero. Let the client resolve the
+        // resignation at turn end, including battles with other survivors.
+        if (finished || resigned) return true;
+        if (opcode === 60) {
+          resigned = true;
+          send(69, [1]);
+        } else {
+          drawOffered = !drawOffered;
+          send(68, [Number(drawOffered)]);
+        }
+      } else if (slug === 'pixelate' && opcode === 60 && !finished) {
         finished = true;
         send(62, [1, 0, 0, 0, 1]);
       } else if (opcode === offer && (slug !== 'kickabout' || body[0] === 3)) {
@@ -315,27 +328,25 @@ export function patchLocalSimulation(source, path, slug) {
         }
     }
 
+    private static BattleScreen computerScreen() {
+        return spectating ? OverlayHelpers.field_b : SpriteState.field_z;
+    }
+
     static void finishComputerMatch(int winner) {
-        BattleScreen screen = SpriteState.field_z;
+        BattleScreen screen = computerScreen();
         if (screen.field_ab) return;
         pendingArenaTrack = 0;
-        StatusMessageHelpers.field_e.writeOpcode((byte) -59, winner < 0 ? 242 : winner == 0 ? 240 : 241);
-        // Rejoin the existing multiplayer session. The local battle already
-        // has the final state that a network client copies from its replay.
+        if (!spectating) StatusMessageHelpers.field_e.writeOpcode((byte) -59, winner < 0 ? 242 : winner == 0 ? 240 : 241);
         CachedArchiveProvider.clearBattleReferences(63);
-        PlayerInfoPanel.field_Ob = true;
-        ViewControllerHelpers.field_a = true;
         screen.field_ab = true;
-        ChatLine.updateTurnCaptions(-3);
-        ArchiveIndex.updatePlayerCaptions((byte) 121);
-        ValidationHelpWidget.openDropTargetsTwice((byte) -53);
-        screen.field_V.beginTurn(winner, (byte) 63, 0);
+        // isGameOver already recorded the winner and generated the stats.
+        if (!screen.field_V.isTurnActive(4)) screen.field_V.beginTurn(winner, (byte) 63, screen.field_J);
     }`)
       // The practice reset only tries the soundtrack once. A quick login can
       // start a match before the loader has decoded the map's instruments.
       .replace('this.loadResources(obfuscationGuard + 15522);', `$&
           if (pendingArenaTrack != 0) {
-            if (SpriteState.field_z == null || SpriteState.field_z.field_V.playerNames != localPlayers) {
+            if (computerScreen() == null || computerScreen().field_V.playerNames != localPlayers) {
               pendingArenaTrack = 0;
             } else if ((BitHelpers.field_c & 1) != 0 && DelegatingCanvas.field_c[pendingArenaTrack] != null) {
               // Even loading steps decode a track, the following odd step prepares its patches.
@@ -343,6 +354,13 @@ export function patchLocalSimulation(source, path, slug) {
               pendingArenaTrack = 0;
             }
           }`)
+      .replace('if (LoginMessageTable.field_g == 59) {', `$&
+                  BattleScreen local = computerScreen();
+                  if (local != null && local.field_V.playerNames == localPlayers) {
+                    CachedArchiveProvider.clearBattleReferences(63);
+                    local.field_ab = true;
+                    pendingArenaTrack = 0;
+                  }`)
       .replace('if (LoginMessageTable.field_g == 57 ||', `if (LoginMessageTable.field_g == 57) {
                   ScreenTransitionHelpers.switchToRequestedScreen((byte) 80);
                   PlayerInfoPanel.field_Ob = false;
@@ -366,23 +384,44 @@ export function patchLocalSimulation(source, path, slug) {
         `if (computerMatch) prepareComputerPlayers(var5_array, var6);
               SpriteState.field_z = new BattleScreen(false, computerMatch ? computerClock : 0, computerMatch ? computerTheme : 3, false, var4_ref_String__, computerMatch && spectating ? -2 : 0, var5_array, var6, var7, computerMatch ? computerSeed : 0, 0,`)
       .replace('ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);',
-        'ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, computerMatch ? -1 : 14, -1); computerMatch = false;');
+        `ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, computerMatch ? -1 : 14, -1);
+              if (computerMatch) {
+                computerMatch = false;
+                // Keep the original multiplayer session active while the
+                // practice engine runs the battle locally.
+                PlayerInfoPanel.field_Ob = true;
+                ViewControllerHelpers.field_a = !spectating;
+                StatefulTextPainter.field_w = spectating;
+                if (spectating) {
+                  OverlayHelpers.field_b = SpriteState.field_z;
+                  SpriteState.field_z = null;
+                } else {
+                  ChatLine.updateTurnCaptions(-3);
+                  ArchiveIndex.updatePlayerCaptions((byte) 121);
+                  ValidationHelpWidget.openDropTargetsTwice((byte) -53);
+                }
+              }`);
     if (path.endsWith('/DelegatingCanvas.java')) return source.replace(
       /if \(StatefulTextPainter.field_p == 6\) \{\s+if \(null == GradientBarButton.field_O.getUnitByOwner\(0, true\)\) \{/,
       `$&
             if (GradientBarButton.field_O.playerNames == ArcanistsMulti.localPlayers) return;`);
     if (path.endsWith('/BattleScreen.java')) return source
+      // Escape must offer Resign to players and Return to Lobby to
+      // observers. The tutorial's End Game abandons the entire session.
+      .replace(/var3Lifetime1 = 1;\s+if \(this\.field_ab\) \{/,
+        'var3Lifetime1 = 1; if (this.field_ab || this.field_V.playerNames == ArcanistsMulti.localPlayers) {')
+      .replace(/(final void sendTurnCommand(?:59|60)\([^{}]+\) \{[^{}]+try \{\s+)if \(!this\.field_ab\)/g,
+        '$1if (!this.field_ab && this.field_V.playerNames != ArcanistsMulti.localPlayers)')
+      .replace('this.field_J = param0.readUnsignedByte((byte) 80);', `$&
+            if (!this.field_ab && this.field_V.playerNames == ArcanistsMulti.localPlayers &&
+                this.field_V.getCurrentPlayer(false) == this.field_I) this.field_V.setAnimating(true);`)
       // This tutorial helper casts on unit zero on every frame. In a match
       // players choose their own gate and bots act once on their own turn.
       .replace('WhirlpoolHasher.resetTutorialUnit(var6, true);',
         'if (this.field_V.playerNames != ArcanistsMulti.localPlayers) $&')
       .replace('this.field_V.isGameOver(this.field_J, -93)) {', `$&
                 if (this.field_V.playerNames == ArcanistsMulti.localPlayers) {
-                  int winner = -1;
-                  for (int i = 0; i < this.field_V.playerCount; i++) {
-                    if (this.field_V.getUnitByOwner(i, true) != null) winner = i;
-                  }
-                  ArcanistsMulti.finishComputerMatch(winner);
+                  ArcanistsMulti.finishComputerMatch(this.field_V.getCurrentPlayer(false));
                   return;
                 }`)
       .replace('this.field_V.getCurrentPlayer(false) != 0) {',
