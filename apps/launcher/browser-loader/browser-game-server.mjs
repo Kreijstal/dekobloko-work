@@ -50,6 +50,7 @@ const available = Array.from({length: maxAi}, (_, i) => ({
   lobbyOptions: game.internalName === 'steelsentinels' ? 7 : 0,
 }));
 const computers = [];
+const lobbyWorld = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
 // Keep the last draw across room changes and rematches. Explicit host
 // selections are never rerolled. No game state is written to the ladder.
 const rotation = {
@@ -353,12 +354,25 @@ function onLocalAiChange(listener) {
   notifyRoster();
 }
 
+// Seated computers leave the available-player list but stay online in Friends.
+function friendLocation(name) {
+  const key = lobbySocial.key(name);
+  return computers.some(bot => lobbySocial.key(bot.accountName) === key) ? lobbyWorld : '';
+}
+
+function updateComputerFriend(state, bot) {
+  const key = lobbySocial.key(bot.accountName);
+  const friend = state.contacts?.friends.find(name => lobbySocial.key(name) === key);
+  if (friend) frameAccountPacket(state, 13, lobbySocial.friend(friend, friendLocation(friend)));
+}
+
 function addLocalAiPlayer() {
   if (aiLobby?.playing || computers.length >= maxAi) return false;
   const bot = available[computers.length];
   computers.push(bot);
   if (aiLobby) {
     frameAccountPacket(aiLobby, 10, ratings.roster(bot));
+    updateComputerFriend(aiLobby, bot);
     if (!aiLobby.playing) aiLobby.computerTable?.setComputer?.(bot, true);
   }
   notifyRoster();
@@ -369,6 +383,7 @@ function removeLocalAiPlayer() {
   if (aiLobby?.playing || !computers.length) return false;
   const bot = computers.pop();
   if (aiLobby) {
+    updateComputerFriend(aiLobby, bot);
     const seated = aiLobby.seated?.has(bot.playerId);
     if (!aiLobby.playing) aiLobby.computerTable?.setComputer?.(bot, false);
     if (!seated) frameAccountPacket(aiLobby, 10, [6, 0, 0, 0, 0, 0, 0, 0, Number(bot.playerId), 0]);
@@ -514,15 +529,14 @@ function handleLocalLobby(state, opcode, payload) {
     const resuming = localRecovery?.has(state);
     if (!resuming) sendLocalRating(state);
     state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts);
-    const world = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
-    lobbySocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), world, () => '');
+    lobbySocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), lobbyWorld, friendLocation);
     if (resuming) {
       localRecovery.resume(state);
       sendLocalRating(state);
     }
   } else if (opcode === 13 && state.localLobbyPlayer && state.contacts) {
     if (lobbySocial.update(state.contacts, state.accountName, payload,
-        body => frameAccountPacket(state, 13, body), () => '')) {
+        body => frameAccountPacket(state, 13, body), friendLocation)) {
       saveEmbeddedAccountData(state, {...embeddedAccountData(state), contacts: state.contacts});
     }
   } else if (opcode === 12 || opcode === 15) {

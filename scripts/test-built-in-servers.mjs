@@ -264,6 +264,49 @@ for (const game of lobbies) test(game + ' loads and saves contacts and chat sett
   assert.deepEqual(client(game, records)(9).filter(frame => frame[0] === 13), [init(1), done]);
 });
 
+for (const game of lobbies) test(game + ' shows active computers online in Friends across roster changes', () => {
+  const saved = new Map();
+  let server;
+  const request = client(game, saved, 'Alice', local => { server = local; });
+  const world = game === 'dekobloko' ? 'Deko Bloko' : game;
+  const status = (name, location = '') => {
+    const body = Buffer.from([1, ...Buffer.from(location), 0, ...Buffer.from(name), 0, 0]);
+    return Buffer.of(13, body.length, ...body);
+  };
+  const friends = frames => frames.filter(b => b[0] === 13 && b[2] === 1);
+  const contact = (action, name) => request(13, name.length + 2, action, ...Buffer.from(name), 0);
+  server.addLocalAiPlayer();
+  request(9);
+  assert.deepEqual(contact(0, 'Computer AI'), [status('Computer Ai', world)]);
+  assert.deepEqual(contact(0, 'Computer 2'), [status('Computer 2')]);
+  assert.deepEqual(contact(0, 'Bob'), [status('Bob')]);
+  server.addLocalAiPlayer();
+  assert.deepEqual(friends(request(0)), [status('Computer 2', world)]);
+  server.removeLocalAiPlayer();
+  assert.deepEqual(friends(request(0)), [status('Computer 2')]);
+  request(10);
+  assert.deepEqual(friends(request(9)), [status('Computer Ai', world), status('Computer 2'), status('Bob')]);
+  server.removeLocalAiPlayer();
+  assert.deepEqual(friends(request(0)), [status('Computer Ai')]);
+  server.addLocalAiPlayer();
+  assert.deepEqual(friends(request(0)), [status('Computer Ai', world)]);
+  try {
+    hostRoom(request, game);
+    invite(request);
+    const opening = request(roomCommands[game][0]);
+    assert.ok(opening.some(frame => frame[0] === computerOpenings[game]));
+    assert.deepEqual(friends(opening), []);
+    contact(1, 'Computer AI');
+    assert.deepEqual(friends(contact(0, 'Computer AI')), [status('Computer Ai', world)]);
+    contact(1, 'Computer AI');
+  } finally {
+    request(9);
+  }
+  assert.ok(server.removeLocalAiPlayer());
+  assert.deepEqual(friends(request(0)), []);
+  assert.deepEqual(friends(client(game, saved)(9)), [status('Computer 2'), status('Bob')]);
+});
+
 test('Kickabout can add and remove a computer in the local lobby without affecting online ratings', () => {
   const saved = new Map();
   let setAi;
