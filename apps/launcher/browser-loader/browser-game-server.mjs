@@ -399,6 +399,12 @@ function setLocalAiPlayer(enabled) {
   if (!enabled) while (removeLocalAiPlayer()) {}
 }
 
+function observeWizard(seat, action) {
+  const match = aiLobby?.chatBattle;
+  if (!match || !aiLobby.playing || !Number.isInteger(seat) || seat < 0 || seat >= match.ids.length) return;
+  match.actions.set(match.ids[seat], action);
+}
+
 function beginTable(state, rated, watching = false) {
   state.watching = watching;
   state.seated = new Set();
@@ -439,13 +445,20 @@ function beginTable(state, rated, watching = false) {
     }
     match.close();
     match.rated = false;
+    connection.chatBattle = null;
     connection.playing = false;
     notifyRoster();
   }
-  const openSimulation = (options, bots, watch, returnToRoom) => openLocalSimulation(game.internalName,
-    state.localLobbyPlayer.name, encodeCp1252(bots[0].accountName),
-    (op, bytes) => sendMatchPacket(state, op, bytes), connection.localMatch.rated,
-    localAiMap, options, bots.length, watch, rotation, returnToRoom);
+  const openSimulation = (options, bots, watch, returnToRoom) => {
+    if (localAiMaps) {
+      const seats = watch ? bots : [connection, ...bots];
+      connection.chatBattle = {ids: seats.map(peer => peer.playerId), actions: new Map()};
+    }
+    return openLocalSimulation(game.internalName,
+      state.localLobbyPlayer.name, encodeCp1252(bots[0].accountName),
+      (op, bytes) => sendMatchPacket(state, op, bytes), connection.localMatch.rated,
+      localAiMap, options, bots.length, watch, rotation, returnToRoom);
+  };
   state.computerTable = createComputerTable(game, state, computers, accountService,
     sendMatchPacket, state.localMatch, openSimulation, rotation, watching, onRematch);
   if (!rated && game.internalName === 'dekobloko') frameAccountPacket(state, 10, [23, ...state.localLobbyPlayer.id]);
@@ -506,6 +519,7 @@ function stopComputerMatch(state, restore = true) {
       if (state.seated.has(peer.playerId)) frameAccountPacket(state, 10, ratings.roster(peer));
     }
   }
+  state.chatBattle = null;
   state.seated = null;
   state.bindConnection = null;
   state.playing = state.watching = false;
@@ -1185,7 +1199,7 @@ function install(jvm) {
 }
 
 
-return { install, localAiMode, setLocalAiPlayer, addLocalAiPlayer, removeLocalAiPlayer, onLocalAiChange, spectateLocalAi, localAiMaps, setLocalAiMap, onLocalRating, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
+return { install, observeWizard, localAiMode, setLocalAiPlayer, addLocalAiPlayer, removeLocalAiPlayer, onLocalAiChange, spectateLocalAi, localAiMaps, setLocalAiMap, onLocalRating, createSocket: createBrowserJs5Socket, processWrites: processBrowserJs5Writes, close,
   takeSocketChunks, frameJs5Response, parseLogin: parseEmbeddedLogin, Isaac: GeobloxIsaac,
   handleAccountPacket: handleEmbeddedAccountPacket, processAccountPackets: processEmbeddedAccountPackets };
 }

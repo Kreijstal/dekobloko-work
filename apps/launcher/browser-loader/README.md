@@ -200,7 +200,9 @@ Inference uses CPU WebAssembly, with no PM text sent to an inference service.
 Each bot remembers two recent exchanges, a requested nickname and a suggested
 arena in memory for one lobby visit. Removing the bot or leaving clears the
 conversation. Prompts include the game, room status and, in Arcanists, the
-actual match arena. Nickname recall, rematch invitations and some rule
+actual match arena and the last wizard spell attempt for each participant.
+The snapshot includes health and water status at the time of the attempt.
+It cannot establish hits or damage. Nickname recall, rematch invitations and some rule
 questions use local replies. Responses are
 plain chat text and cannot trigger actions. The worker exits after two idle
 minutes. On load failure, outgoing PMs and instant replies still work.

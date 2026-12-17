@@ -1379,3 +1379,39 @@ test('Arcanists PM nicknames and map suggestions are scoped to a bot and lobby v
   request(9);
   assert.doesNotMatch(pm('my name?'), /Krei/);
 });
+
+test('Arcanists private chat distinguishes mocked wizard actions, outcomes and match boundaries', async () => {
+  const {installArcanistsPlanner} = await import('../apps/launcher/browser-loader/catalog-profiles-generated.mjs');
+  let server;
+  const request = client('arcanistsmulti', new Map(), 'Alice', local => { server = local; });
+  const jvm = {jre: {}};
+  installArcanistsPlanner(jvm, server.observeWizard);
+  const observe = (...args) => jvm.jre.LocalArcPlanner.methods['observe(IIII)V'](jvm, null, args);
+  const pm = text => {
+    const body = [2, ...Buffer.from('Computer Ai'), 0, text.length, ...huffman.encode(Buffer.from(text))];
+    const reply = request(12, body.length, ...body).filter(frame => frame[0] === 11)[1];
+    return huffman.decode(reply.subarray(31), reply[30]);
+  };
+  server.addLocalAiPlayer();
+  request(9);
+  observe(1, 4, 22, 1);
+  assert.match(pm('what did you cast?'), /not sure/);
+  hostRoom(request, 'arcanistsmulti');
+  invite(request);
+  request(57);
+  observe(0, 15, 95, 0);
+  observe(1, 4, 22, 1);
+  assert.match(pm('what did I cast?'), /You tried Magma Bomb/);
+  assert.match(pm('how much hp did you have then?'), /I had 22 HP/);
+  assert.match(pm('how much hp did I have?'), /You had 95 HP/);
+  assert.match(pm('what did you cast?'), /I tried Gate/);
+  assert.match(pm('why Gate when you could walk?'), /underwater/);
+  assert.match(pm('did my bomb hit?'), /can.t see/);
+  observe(1, 4, 22, 0);
+  assert.doesNotMatch(pm('why Gate?'), /underwater/);
+  observe(1, 12, 22, 0);
+  assert.match(pm('why Gate?'), /Fireball/);
+  request(10);
+  request(9);
+  assert.match(pm('what did you cast?'), /not sure/);
+});

@@ -47,8 +47,10 @@ function plan(state, mask, out) {
   return 2;
 }
 
-export function installArcanistsPlanner(jvm) {
+export function installArcanistsPlanner(jvm, observeWizard) {
   jvm.jre.LocalArcPlanner = {methods: {
+    'observe(IIII)V': (_jvm, _self, [seat, spell, hp, water]) =>
+      observeWizard?.(seat, {spell, hp, underwater: !!water}),
     'plan([I[B[I)I': (_jvm, _self, args) => plan(...args.map(a => a.array ?? a)),
   }};
 }

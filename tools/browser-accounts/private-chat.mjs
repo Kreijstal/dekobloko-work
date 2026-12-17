@@ -56,7 +56,10 @@ export function createLocalPrivateChat(computers, send, game, maps = []) {
       const playing = seated && state.playing;
       const status = !seated ? 'In the lobby.' : !playing ? 'In the game room.' :
         state.watching ? 'They are spectating.' : 'Playing a match together.';
-      return {status, map: playing ? state.chatArena : null};
+      const actions = playing ? state.chatBattle?.actions : null;
+      return {status, map: playing ? state.chatArena : null,
+        own: actions?.get(computer.playerId), opponent: actions?.get(state.playerId)};
+
     }
     const reply = thread.prepare(text, room(), maps);
     function answer(line) {

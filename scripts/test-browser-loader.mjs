@@ -441,7 +441,7 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
     SpriteState.field_z = new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);
     ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);`;
   const patched = local.patchSource(opening, 'ArcanistsMulti.java');
-  assert.match(local.sourcePatchAbi, /local-ai-v15/);
+  assert.match(local.sourcePatchAbi, /local-ai-v16/);
   assert.match(patched, /if \(computerMatch\) prepareComputerPlayers\(var5_array, var6\);\s+SpriteState.field_z = new BattleScreen/);
   assert.ok(patched.includes('int seat = spectating ? 0 : 1; seat < localPlayers.length'));
   assert.ok(patched.includes('computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);'));

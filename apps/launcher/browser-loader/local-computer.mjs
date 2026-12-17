@@ -301,6 +301,7 @@ export function patchLocalSimulation(source, path, slug) {
     if (path.endsWith('/ArcanistsMulti.java')) return source
       .replace(/(?:public final )?class ArcanistsMulti extends GameApplet [{]/, `final class LocalArcPlanner {
         static native int plan(int[] state, byte[] terrain, int[] actions);
+        static native void observe(int seat, int spell, int hp, int underwater);
     }
     $&
     private static boolean computerMatch;
@@ -438,6 +439,14 @@ export function patchLocalSimulation(source, path, slug) {
         '(this.field_V.getCurrentPlayer(false) != 0 || (this.field_V.playerNames == ArcanistsMulti.localPlayers && ArcanistsMulti.spectating))) {')
       .replace('UiContainer.selectMenuPage((byte) 83, 0);', 'UiContainer.selectMenuPage((byte) 83, param4 == ArcanistsMulti.localPlayers ? 6 : 0);');
     if (path.endsWith('/Battle.java')) return source
+      // Observe a wizard's action after movement/selection processing. A
+      // spell attempt says nothing about damage or the resulting position.
+      .replace('int var15Lifetime1 = ConnectionState.greatestCommonDivisor(var14, var13, false);', `$&
+          if (this.playerNames == ArcanistsMulti.localPlayers && var12.unitId == var4) {
+            try {
+              LocalArcPlanner.observe(var4, var10, var12.health, var12.y > arenaHeight ? 1 : 0);
+            } catch (UnsatisfiedLinkError noBrowserHost) {}
+          }`)
       // A local multiplayer battle runs on the practice screen (6).
       // Spend and refund the original per-slot charges as in online play.
       .replaceAll('-1 == StatefulTextPainter.field_p',
