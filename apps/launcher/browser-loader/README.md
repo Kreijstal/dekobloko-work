@@ -185,3 +185,22 @@ node --test scripts/test-armies-browser-login.mjs
 npm run test:games
 npm run test:browser-natives
 ```
+
+### Local AI private chat
+
+Eligible free-text private messages to active computer players start one
+dedicated worker per local server. Greetings and "gg" have instant replies.
+Quick Chat, room chat, blocked replies and match actions never start inference.
+The worker fetches LiteRT.js 2.6.0 from jsDelivr and the
+[KLM 1.6-Chat tokenizer](https://huggingface.co/MinimaLabs/KLM-1.6-Chat)
+and [111 MB int8 model](https://huggingface.co/litert-community/KLM-1.6-Chat)
+from Hugging Face. The model and tokenizer are pinned by revision and SHA-256
+and cached in Cache Storage when available. Clearing site data removes them.
+Inference uses CPU WebAssembly, with no PM text sent to an inference service.
+Only the current message and game name go into each request. Responses are
+plain chat text and cannot trigger actions. The worker exits after two idle
+minutes. On load failure, outgoing PMs and instant replies still work.
+
+The worker uses the pinned container's exact FlatBuffer layout. When upgrading,
+verify the tensor and weight offsets, tokenizer IDs, prompt and hashes before
+rebuilding with `node tools/browser-accounts/build.mjs`.

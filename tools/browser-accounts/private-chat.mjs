@@ -1,10 +1,12 @@
+import {createChatModel} from './klm-chat.mjs';
 import presence from '../../apps/server-js/src/lobby-presence.js';
 import social from '../../apps/server-js/src/lobby-social.js';
 import huffman from '../../apps/server-js/src/huffman.js';
 
 // Use the gateway's contact checks, message numbers and native To/From
 // packets. Rebuild the recipients on send so removed bots go offline at once.
-export function createLocalPrivateChat(computers, send) {
+export function createLocalPrivateChat(computers, send, game) {
+  const ask = createChatModel(game);
   const directory = new presence.LobbyPresence({});
   return (state, opcode, payload) => {
     const human = {
@@ -28,20 +30,30 @@ export function createLocalPrivateChat(computers, send) {
           const text = huffman.decode(packet.subarray(start + 1), packet[start]).trim();
           const reply = /^(hi|hello|hey)[!. ]*$/i.test(text) ? 'Hello!' :
             /^(gg|good game)[!. ]*$/i.test(text) ? 'Good game!' : null;
-          if (reply) response = {bot, reply};
+          if (text) response = {bot, computer, text, reply};
         },
         send_server_message() {},
       };
       directory.active.set(key, bot);
     }
     directory.privateChat(human, opcode, payload);
-    // Answer only after the sender's echo. Respect the player's PM setting.
-    if (response) {
-      const {bot, reply} = response;
-      const body = Buffer.from([2, ...state.localLobbyPlayer.name, 0, reply.length,
-        ...huffman.encode(Buffer.from(reply))]);
-      directory.privateChat(bot, 12, body);
-    }
     directory.active.clear();
+    if (!response) return;
+    const {bot, computer, text, reply} = response;
+    const player = state.localLobbyPlayer;
+    const active = () => !state.closed && player === state.localLobbyPlayer &&
+      computers.includes(computer) && presence.accepts(human, bot, 2);
+    if (!active()) return;
+    function answer(line) {
+      // Membership, privacy or the signed-in player can change during inference.
+      if (!active()) return;
+      const body = Buffer.from([2, ...player.name, 0, line.length, ...huffman.encode(Buffer.from(line))]);
+      directory.active.set(social.key(human.display_name), human);
+      directory.active.set(social.key(bot.display_name), bot);
+      directory.privateChat(bot, 12, body);
+      directory.active.clear();
+    }
+    if (reply) answer(reply);
+    else ask(text, answer);
   };
 }

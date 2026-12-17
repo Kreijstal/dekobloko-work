@@ -54,6 +54,7 @@ const result = await build({
   plugins: [{
     name: 'browser-account-inputs',
     setup(builder) {
+      builder.onLoad({filter: /klm\.worker\.js$/}, async ({path}) => ({contents: await readFile(path, "utf8"), loader: "text"}));
       builder.onResolve({filter: /^\.\/.+\.mjs$/}, ({path}) => {
         const key = path.slice(2, -4);
         if (Object.hasOwn(inputs, key)) return {path: key, namespace: 'assets'};

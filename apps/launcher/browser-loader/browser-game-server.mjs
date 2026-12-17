@@ -50,7 +50,7 @@ const available = Array.from({length: maxAi}, (_, i) => ({
   lobbyOptions: game.internalName === 'steelsentinels' ? 7 : 0,
 }));
 const computers = [];
-const privateChat = createLocalPrivateChat(computers, frameAccountPacket);
+const privateChat = createLocalPrivateChat(computers, frameAccountPacket, game.name || game.internalName);
 const lobbyWorld = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
 // Keep the last draw across room changes and rematches. Explicit host
 // selections are never rerolled. No game state is written to the ladder.

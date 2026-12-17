@@ -1281,3 +1281,62 @@ for (const game of lobbies) test(game + ' local private messages use active AI r
   request(0);
   assert.equal(message(12, text('test'))[0][0], 9);
 });
+
+test('Arcanists loads KLM only for eligible free-text PMs and rechecks recipients before delivery', t => {
+  const workers = [];
+  class FakeWorker {
+    messages = [];
+    constructor() { workers.push(this); }
+    postMessage(data) { this.messages.push(data); }
+    terminate() { this.closed = true; }
+  }
+  const previous = globalThis.Worker;
+  globalThis.Worker = FakeWorker;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.Worker;
+    else globalThis.Worker = previous;
+    for (const worker of workers) if (!worker.closed) worker.onerror();
+  });
+  let server;
+  const request = client('arcanistsmulti', new Map(), 'Alice', local => { server = local; });
+  server.addLocalAiPlayer();
+  request(9);
+  const target = [...Buffer.from('Computer Ai'), 0];
+  const pm = text => {
+    const body = [2, ...target, text.length, ...huffman.encode(Buffer.from(text))];
+    return request(12, body.length, ...body);
+  };
+  request(15, target.length + 3, 2, ...target, 0, 7);
+  pm('hello');
+  request(13, 2, 4, 2);
+  pm('Do you play?');
+  assert.equal(workers.length, 0);
+  request(13, 2, 4, 0);
+  assert.equal(pm('Do you play?').length, 1);
+  const [worker] = workers;
+  assert.deepEqual(worker.messages, [{game: 'arcanistsmulti', text: 'Do you play?'}]);
+  pm('Which map?');
+  assert.equal(worker.messages.length, 1);
+  worker.onmessage({data: {reply: 'Yes!'}});
+  const [reply] = request(0);
+  assert.equal(reply[2], 2);
+  assert.equal(huffman.decode(reply.subarray(31), reply[30]), 'Yes!');
+  assert.equal(worker.messages.length, 2);
+  request(13, 2, 4, 2);
+  worker.onmessage({data: {reply: 'Hills!'}});
+  assert.deepEqual(request(0), [Buffer.of(0)]);
+  request(13, 2, 4, 0);
+  pm('Play again?');
+  server.removeLocalAiPlayer();
+  request(0);
+  worker.onmessage({data: {reply: 'Sure!'}});
+  assert.deepEqual(request(0), [Buffer.of(0)]);
+  server.addLocalAiPlayer();
+  request(0);
+  pm('Where?');
+  worker.onerror();
+  assert.ok(worker.closed);
+  assert.equal(pm('Where?').length, 1);
+  assert.equal(pm('hello').length, 2);
+  assert.equal(workers.length, 1);
+});
