@@ -146,3 +146,4 @@ export function createLocalProfile(context) {
   }
 }
 export {installArcanistsPlanner} from './arcanists-ai.mjs';
+export {createLocalPrivateChat} from './private-chat.mjs';

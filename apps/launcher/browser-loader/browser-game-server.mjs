@@ -3,7 +3,7 @@ import {arcanistsMaps, arcanistsRoomMaps, localSimulations, openLocalSimulation}
 // dekobloko-work/docs/protocol.md; no external game socket is opened.
 import {accountRecordCrc, createEscapeAccountService, localPlayerId} from './escape-account-service.mjs';
 import {createArmiesAccountService} from './armies-account-service.mjs';
-import {computerSeats, createComputerTable, createLocalProfile, createLocalRatings, hasComputerTable, lobbySocial, MatchRecovery} from './catalog-profiles-generated.mjs';
+import {createLocalPrivateChat, computerSeats, createComputerTable, createLocalProfile, createLocalRatings, hasComputerTable, lobbySocial, MatchRecovery} from './catalog-profiles-generated.mjs';
 
 // Clients with the common FunOrb lobby protocol. Dungeon Assault has its own
 // asynchronous player directory. Deko Bloko uses the older lobby handshake.
@@ -50,6 +50,7 @@ const available = Array.from({length: maxAi}, (_, i) => ({
   lobbyOptions: game.internalName === 'steelsentinels' ? 7 : 0,
 }));
 const computers = [];
+const privateChat = createLocalPrivateChat(computers, frameAccountPacket);
 const lobbyWorld = game.name || (game.internalName === 'dekobloko' ? 'Deko Bloko' : game.internalName);
 // Keep the last draw across room changes and rematches. Explicit host
 // selections are never rerolled. No game state is written to the ladder.
@@ -542,10 +543,6 @@ function handleLocalLobby(state, opcode, payload) {
     }
   } else if (opcode === 12 || opcode === 15) {
     // Clients wait for a broadcast even for their own text and quick chat.
-    if (state.localLobbyPlayer && state.contacts && payload[0] === 2) {
-      frameAccountPacket(state, 9, [...encodeCp1252('Private messages require an online server.'), 0]);
-      return true;
-    }
     if (!state.localLobbyPlayer || payload[0] !== 0) return true;
     const quick = opcode === 15;
     if (quick ? payload.length !== 3 : payload.length < 3 || !payload[1] || payload[1] > 80) return true;
@@ -593,6 +590,11 @@ function handleEmbeddedAccountPacket(state, opcode, payload) {
       if (opcode !== 243) state.localMatch?.result(opcode === 242 ? -1 : opcode - 240);
       state.computerTable?.handle(opcode, payload);
     }
+    return;
+  }
+  // Private chat belongs to the account even while a table handles room chat.
+  if (localLobby && (opcode === 12 || opcode === 15) && payload[0] === 2) {
+    if (state.localLobbyPlayer && state.contacts) privateChat(state, opcode, payload);
     return;
   }
   if (state.localMatch) {

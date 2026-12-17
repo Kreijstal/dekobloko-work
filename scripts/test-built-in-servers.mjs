@@ -297,6 +297,11 @@ for (const game of lobbies) test(game + ' shows active computers online in Frien
     const opening = request(roomCommands[game][0]);
     assert.ok(opening.some(frame => frame[0] === computerOpenings[game]));
     assert.deepEqual(friends(opening), []);
+    const pm = [2, ...Buffer.from('Computer Ai'), 0, 4, 0xe7, 0xbc];
+    const messages = request(12, pm.length, ...pm).filter(frame => [9, 11, 12].includes(frame[0]));
+    assert.equal(messages.length, 1);
+    assert.deepEqual(messages[0].subarray(0, 4), Buffer.of(11, 31, 2, 0));
+    assert.deepEqual(messages[0].subarray(30), Buffer.of(4, 0xe7, 0xbc));
     contact(1, 'Computer AI');
     assert.deepEqual(friends(contact(0, 'Computer AI')), [status('Computer Ai', world)]);
     contact(1, 'Computer AI');
@@ -1236,4 +1241,43 @@ for (const game of lobbies) test(game + ' adds distinct AI players and runs unra
     assert.ok(opening.some(b => b[0] === computerOpenings[game]), 'full table starts');
   } finally { request(10); }
   assert.ok(!saved.has('funorb.local-ratings.' + game));
+});
+
+for (const game of lobbies) test(game + ' local private messages use active AI recipients and respect privacy', () => {
+  let server;
+  const request = client(game, new Map(), 'Alice', local => { server = local; });
+  server.addLocalAiPlayer();
+  request(9);
+  const target = Buffer.from('Computer Ai');
+  const message = (op, body, name = target) => request(op, name.length + body.length + 2, 2, ...name, 0, ...body);
+  const text = value => [value.length, ...huffman.encode(Buffer.from(value))];
+  const echo = (op, body) => Buffer.of(op, 28 + body.length, 2, 0, ...Buffer.alloc(7), 2,
+    ...Buffer.alloc(6), ...Buffer.from('Computer AI'), 0, ...body);
+  assert.deepEqual(message(12, text('test')), [echo(11, text('test'))]);
+  assert.deepEqual(message(15, [0, 7]), [echo(12, [0, 7])]);
+  assert.deepEqual(message(12, [80, 1]), []);
+  assert.deepEqual(message(15, [1]), []);
+  assert.equal(message(12, text('test'), Buffer.from('Bob'))[0][0], 9);
+  request(13, 2, 4, 2);
+  assert.deepEqual(message(12, text('hello')), [echo(11, text('hello'))]);
+  request(13, 2, 4, 1);
+  request(13, target.length + 2, 0, ...target, 0);
+  const greet = () => {
+    const [sent, received] = message(12, text('hello'));
+    assert.deepEqual(sent, echo(11, text('hello')));
+    assert.equal(received[0], 11);
+    assert.equal(received[2], 2);
+    assert.equal(received.readBigUInt64BE(4), 2n);
+    assert.deepEqual(received.subarray(30), Buffer.from(text('Hello!')));
+    return received.readUIntBE(12, 5);
+  };
+  const id = greet();
+  assert.ok(id > 0 && greet() > id);
+  request(13, target.length + 2, 1, ...target, 0);
+  request(13, target.length + 2, 2, ...target, 0);
+  assert.equal(message(12, text('test'))[0][0], 9);
+  request(13, target.length + 2, 3, ...target, 0);
+  server.removeLocalAiPlayer();
+  request(0);
+  assert.equal(message(12, text('test'))[0][0], 9);
 });
