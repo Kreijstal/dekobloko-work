@@ -1,9 +1,10 @@
-import {openTurnGameRatings, RATING_KEY} from '../../apps/server-js/src/turn-game-ratings.mjs';
+import {ARCANISTS_RATING, openTurnGameRatings, RATING_KEY} from '../../apps/server-js/src/turn-game-ratings.mjs';
 import packets from '../../apps/server-js/src/packets.js';
 
 // The built-in server shares a browser with every other game. Give each
 // game's players and Computer AI their own ladder, separate from the gateway.
 export function createLocalRatings(slug, storage, computer, notify) {
+  const initial = slug === 'arcanistsmulti' ? ARCANISTS_RATING : undefined;
   const key = 'funorb.local-ratings.' + slug;
   function load() {
     try {
@@ -17,7 +18,7 @@ export function createLocalRatings(slug, storage, computer, notify) {
   }
 
   function read(rows = load()) {
-    return openTurnGameRatings({getItem: () => JSON.stringify([...rows])}, id => rows.get(id)?.name);
+    return openTurnGameRatings({getItem: () => JSON.stringify([...rows])}, id => rows.get(id)?.name, initial);
   }
 
   function roster(player, inRoom = false) {
@@ -64,7 +65,7 @@ export function createLocalRatings(slug, storage, computer, notify) {
       result(winner) {
         if (!pending || ![-1, 0, 1].includes(winner)) return;
         try {
-          openTurnGameRatings(table).record([player, computer], winner);
+          openTurnGameRatings(table, undefined, initial).record([player, computer], winner);
           refresh();
         } catch (error) {
           console.error('Unable to save local game ratings', error.message);

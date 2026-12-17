@@ -95,7 +95,8 @@ for (const game of lobbies) {
     const identity = game === 'dekobloko' ? [] : [Buffer.of(10, 9, 23, ...id)];
     assert.deepEqual(entry.slice(1, -2), identity);
     const [personal, row] = entry.slice(-2);
-    assert.deepEqual(personal, Buffer.of(10, 4, 22, 5, 220, 0));
+    assert.deepEqual(personal, game === 'arcanistsmulti'
+      ? Buffer.of(10, 4, 22, 3, 232, 0) : Buffer.of(10, 4, 22, 5, 220, 0));
     assert.deepEqual(row.subarray(0, 11), Buffer.of(10, 31, 5, ...id));
     assert.equal(row.toString('ascii', 11, 16), 'Alice');
     assert.equal(row.readUInt16BE(row.length - 5), personal.readUInt16BE(3));
@@ -250,13 +251,13 @@ for (const game of lobbies) test(game + ' loads and saves contacts and chat sett
   const done = Buffer.of(13, 1, 2);
   const friend = Buffer.of(13, 7, 1, 0, 66, 111, 98, 0, 0);
   const ignore = Buffer.of(13, 7, 0, 0, 69, 118, 101, 0, 0);
-  assert.deepEqual(request(9).filter(frame => frame[0] === 13), [init(2), done]);
+  assert.deepEqual(request(9).filter(frame => frame[0] === 13), [init(game === 'arcanistsmulti' ? 0 : 2), done]);
   assert.deepEqual(request(13, 5, 0, 66, 111, 98, 0), [friend]);
   assert.deepEqual(request(13, 5, 2, 66, 111, 98, 0), []);
   assert.deepEqual(request(13, 5, 2, 69, 118, 101, 0), [ignore]);
   assert.deepEqual(request(13, 2, 4, 1), []);
   assert.deepEqual(request(15, 7, 2, 66, 111, 98, 0, 128, 1).map(b => b[0]), [9]);
-  assert.deepEqual(client(game, records, 'Bob')(9).filter(frame => frame[0] === 13), [init(2), done]);
+  assert.deepEqual(client(game, records, 'Bob')(9).filter(frame => frame[0] === 13), [init(game === 'arcanistsmulti' ? 0 : 2), done]);
   const restored = client(game, records);
   assert.deepEqual(restored(9).filter(frame => frame[0] === 13), [init(1), friend, ignore, done]);
   assert.deepEqual(restored(13, 5, 1, 66, 111, 98, 0), []);
@@ -518,8 +519,16 @@ function finishForRematch(t, request, game) {
 
 function expectRematchRoom(frames, game, seats = 2) {
   assert.ok(!frames.some(b => b[0] === computerOpenings[game]), 'no automatic opening');
-  assert.ok(!frames.some(b => b[0] === 10 && [0, 5, 9].includes(b[2])), 'no room exit or available players');
-  const row = frames.find(b => b[0] === 10 && b[2] === 8 && (b[8] & 8));
+  if (game === 'arcanistsmulti') {
+    const removed = frames.find(b => b[0] === 10 && b[2] === 9);
+    const joined = frames.find(b => b[0] === 10 && b[2] === 4);
+    assert.ok(removed && joined);
+    assert.notEqual(removed.readUInt16BE(3), joined.readUInt16BE(3));
+    assert.equal(frames.at(-1)[0], 59);
+  } else {
+    assert.ok(!frames.some(b => b[0] === 10 && [0, 5, 9].includes(b[2])), 'no room exit or available players');
+  }
+  const row = frames.findLast(b => b[0] === 10 && b[2] === 8 && (b[8] & 8));
   assert.equal(row?.[5], seats, 'all seats remain in the room');
   const options = frames.find(b => b[0] === 10 && b[2] === 20 && (b[5] & 8));
   assert.equal(options?.[5] & (4 | 32 | 64), 0, 'unrated room with no active or completed match');
@@ -576,7 +585,7 @@ test('Arcanists AI resignation settles once and waits for the original rematch c
   assert.deepEqual(request(60), [Buffer.of(69, 1)]);
   assert.deepEqual(request(60), []);
   assert.deepEqual(request(61), [], 'wait for the surviving wizards to finish');
-  assert.deepEqual(ratingOf(request(241)), [1484, 1]);
+  assert.deepEqual(ratingOf(request(241)), [984, 1]);
   assert.deepEqual(request(241), []);
   assert.deepEqual(request(59), []);
   assert.deepEqual(request(60), []);
@@ -592,7 +601,7 @@ test('Arcanists rated rematch keeps the updated ratings in the room and accepts 
   startRated(request, 'arcanistsmulti');
   const result = request(240);
   const ratings = (frames, mode) => frames.filter(b => b[0] === 10 && b[2] === mode).map(b => b.readUInt16BE(b.length - 5));
-  assert.deepEqual(ratings(result, 18), [1516, 1484]);
+  assert.deepEqual(ratings(result, 18), [1016, 984]);
   assert.deepEqual(ratings(result, 5), []);
   expectRematchRoom(request(61), 'arcanistsmulti');
   const settings = request(11, 6, 5, 2, 128, 1, 6, 0); // 90 seconds, Sky Castles.
@@ -602,8 +611,8 @@ test('Arcanists rated rematch keeps the updated ratings in the room and accepts 
   assert.deepEqual([...next.subarray(8)], [1, 1, 0]);
   assert.deepEqual(request(241), [], 'unrated rematch leaves the ladder alone');
   expectRematchRoom(request(61), 'arcanistsmulti');
-  const leaving = request(11, 3, 9, 0, 1);
-  assert.deepEqual(ratings(leaving, 5), [1516, 1484]);
+  const leaving = request(11, 3, 9, 0, 3);
+  assert.deepEqual(ratings(leaving, 5), [1016, 984]);
   request(10);
 });
 
@@ -667,7 +676,7 @@ for (const [game, offer] of Object.entries({
     } else assert.deepEqual(again, first);
     assert.deepEqual(request(...offer), []);
     request(result);
-    const exit = request(11, 3, 9, 0, 1);
+    const exit = request(11, 3, 9, 0, game === 'arcanistsmulti' ? 2 : 1);
     assert.ok(exit.some(b => b[0] === 10 && b[2] === 0));
     assert.ok(!exit.some(b => b[0] === opening));
     request(10);

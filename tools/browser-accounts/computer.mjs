@@ -1,5 +1,5 @@
 import {createGameLobby} from '../../apps/server-js/src/game-lobby.mjs';
-import {openTurnGameRatings} from '../../apps/server-js/src/turn-game-ratings.mjs';
+import {ARCANISTS_RATING, openTurnGameRatings} from '../../apps/server-js/src/turn-game-ratings.mjs';
 import {createDekoComputer} from './deko-computer.mjs';
 import {createChessService} from '../../apps/server-js/src/chess-service.mjs';
 import {createTetraLinkService} from '../../apps/server-js/src/tetralink-service.mjs';
@@ -143,7 +143,8 @@ export function createComputerTable(game, player, computers, profile, send, matc
     const [startOpcode, capacities, optionCounts] = localRooms[slug];
     return createGameLobby(context, null, {
       gameName: slug, capacities, optionCounts, startOpcode,
-      clientMatchLengths: {[startOpcode]: 0}, ratings: openTurnGameRatings(storage),
+      clientMatchLengths: {[startOpcode]: 0}, arcanistsRooms: slug === 'arcanistsmulti',
+      ratings: openTurnGameRatings(storage, undefined, slug === 'arcanistsmulti' ? ARCANISTS_RATING : undefined),
       // Kickabout offers three ranking criteria. The local queue only has
       // one possible opponent, so there's no tie to break.
       ratedCriterionCount: slug === 'kickabout' ? 3 : 0,

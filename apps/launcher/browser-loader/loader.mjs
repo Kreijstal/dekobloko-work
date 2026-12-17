@@ -1,3 +1,4 @@
+import {installArcanistsPlanner} from './catalog-profiles-generated.mjs';
 import {localSimulations, patchLocalSimulation} from './local-computer.mjs';
 import {selectGamePreparationProfile} from './preparation-profile.mjs';
 import {createBrowserGameServer, LOBBY_GAMES, LOGIN_MODULUS} from './browser-game-server.mjs';
@@ -28,7 +29,7 @@ export function patchSource(source, sourcePath, loginModulus = LOGIN_MODULUS) {
 export function createGameLauncher({game, storage, fetchAsset, diagnostics = {}, online}) {
   const localKickabout = !online && game.internalName === "kickabout";
   const simulate = !online && localSimulations.has(game.internalName);
-  const aiPatch = !simulate ? '' : game.internalName === 'arcanistsmulti' ? '-local-ai-v12' : '-local-ai-v11';
+  const aiPatch = !simulate ? '' : game.internalName === 'arcanistsmulti' ? '-local-ai-v15' : '-local-ai-v11';
   const gamePatchAbi = sourcePatchAbi + aiPatch + (gamePatchSuffix.get(game.internalName) ?? '')
     + (LOBBY_GAMES.has(game.internalName) ? '-contact-prompt-v2' : '');
   const patchAbi = online ? `${gamePatchAbi}-rsa-${online.loginModulus}` : gamePatchAbi;
@@ -64,6 +65,7 @@ export function createGameLauncher({game, storage, fetchAsset, diagnostics = {},
           wasmPreparedUpgradesOnly: options.wasmPreparedUpgradesOnly ?? controller.options.prepareWasmPreparedUpgradesOnly,
         });
         server.install(jvm);
+        if (simulate && game.internalName === 'arcanistsmulti') installArcanistsPlanner(jvm);
         installBrowserInflater(jvm, decoder);
         installBrowserImageDecoder(jvm);
         installBrowserRuntimeMemory(jvm);

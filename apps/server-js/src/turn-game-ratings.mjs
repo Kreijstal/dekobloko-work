@@ -5,7 +5,7 @@ export const RATING_KEY = 'funorb.turn-game-ratings';
 const INITIAL_RATING = 1500;
 const K_FACTOR = 32;
 const MAX_RATING = 65535;
-const UNRATED = Object.freeze({rating: INITIAL_RATING, games: 0});
+export const ARCANISTS_RATING = 1000;
 
 function outcomes({wins = 0, draws = 0, losses = 0}) {
   return {wins, draws, losses};
@@ -20,9 +20,10 @@ function packRankingRow(packet, {rating, wins, draws, losses}) {
   packet.u64(counts | BigInt(rating >>> 16)).u16(rating & 0xffff);
 }
 
-export function openTurnGameRatings(storage, accountNameForId) {
+export function openTurnGameRatings(storage, accountNameForId, initial = INITIAL_RATING) {
+  const unrated = Object.freeze({rating: initial, games: 0});
   let ratings = new Map(JSON.parse(storage.getItem(RATING_KEY)) ?? []);
-  const get = player => ratings.get(String(player.playerId)) ?? UNRATED;
+  const get = player => ratings.get(String(player.playerId)) ?? unrated;
 
   function persist(players, previous, changes, results) {
     const next = new Map(ratings);

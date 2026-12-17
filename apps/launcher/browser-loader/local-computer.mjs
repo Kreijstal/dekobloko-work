@@ -299,7 +299,10 @@ export function patchLocalSimulation(source, path, slug) {
   if (slug === 'arcanistsmulti') {
     // Let the usual practice transition prepare the arena, spells and sprites.
     if (path.endsWith('/ArcanistsMulti.java')) return source
-      .replace('class ArcanistsMulti extends GameApplet {', `$&
+      .replace(/(?:public final )?class ArcanistsMulti extends GameApplet [{]/, `final class LocalArcPlanner {
+        static native int plan(int[] state, byte[] terrain, int[] actions);
+    }
+    $&
     private static boolean computerMatch;
     private static int computerTheme;
     private static int computerSeed;
@@ -307,10 +310,19 @@ export function patchLocalSimulation(source, path, slug) {
     static int pendingArenaTrack;
     static String[] localPlayers;
     static boolean spectating;
+    static boolean[] tactical;
+
+    static void setStrategy(int[][] spells, int seat, boolean planner) {
+        tactical[seat] = planner;
+        spells[seat] = planner
+            ? new int[]{0, 1, 2, 4, 6, 8, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20}
+            : new int[]{0, 4, 6, 45, 8, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 47};
+    }
 
     // Match the character creator's Randomize button without changing the
     // player's menu selections or drawing from the arena's seeded generator.
     static void prepareComputerPlayers(int[][] outfits, int[][] spells) {
+        tactical = new boolean[localPlayers.length];
         int[][][] palettes = {AlternateUsernameCredentials.field_n, GameApplet.field_z,
                               IsaacCipher.field_d, ViewControllerHelpers.field_b};
         int[] parts = {12, 54, 12, 12, 42, 42};
@@ -322,9 +334,7 @@ export function patchLocalSimulation(source, path, slug) {
                 for (int j = 0; j < 3; j++) outfit[3 * i + j] = rgb[j];
             }
             for (int i = 0; i < parts.length; i++) outfit[12 + i] = (int) (Math.random() * parts[i]);
-            // The AI casts 36 and 37. Give it the corresponding wizard
-            // spellbook from Battle instead of inheriting the human's spells.
-            spells[seat] = new int[]{0, 4, 6, 45, 8, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 47};
+            setStrategy(spells, seat, Math.random() < 0.5);
         }
     }
 
@@ -427,8 +437,74 @@ export function patchLocalSimulation(source, path, slug) {
       .replace('this.field_V.getCurrentPlayer(false) != 0) {',
         '(this.field_V.getCurrentPlayer(false) != 0 || (this.field_V.playerNames == ArcanistsMulti.localPlayers && ArcanistsMulti.spectating))) {')
       .replace('UiContainer.selectMenuPage((byte) 83, 0);', 'UiContainer.selectMenuPage((byte) 83, param4 == ArcanistsMulti.localPlayers ? 6 : 0);');
-    if (path.endsWith('/Battle.java')) return source.replace(
-      'final void advanceToNextPlayer(int obfuscationGuard) {', `$&
+    if (path.endsWith('/Battle.java')) return source
+      // A local multiplayer battle runs on the practice screen (6).
+      // Spend and refund the original per-slot charges as in online play.
+      .replaceAll('-1 == StatefulTextPainter.field_p',
+        '(-1 == StatefulTextPainter.field_p || this.playerNames == ArcanistsMulti.localPlayers)')
+      .replace('StatefulTextPainter.field_p == -1) {',
+        '(StatefulTextPainter.field_p == -1 || this.playerNames == ArcanistsMulti.localPlayers)) {')
+      .replace('StatefulTextPainter.field_p == 7) {',
+        '(StatefulTextPainter.field_p == 7 || this.playerNames == ArcanistsMulti.localPlayers)) {')
+      .replace(
+      'final void advanceToNextPlayer(int obfuscationGuard) {', `
+    // Snapshot for tools/browser-accounts/arcanists-ai.mjs. Pass the
+    // half-resolution mask directly to avoid interpreting a pixel loop.
+    final void playTacticalTurn(BattleUnit wizard) {
+        int seat = currentPlayer;
+        int count = 0;
+        for (IntrusiveNode n = units.first(12623); n != null; n = units.next(0)) count++;
+        int[] state = new int[6 + 16 * 4 + count * 8];
+        state[0] = seat;
+        state[1] = round;
+        state[2] = playerCount;
+        state[3] = arenaWidth;
+        state[4] = arenaHeight;
+        state[5] = playerSpellbook[seat] == 0 ? field_X[seat] / 20 : 0;
+        int k = 6;
+        for (int i = 0; i < 16; i++) {
+            int id = spellSlots[seat][i];
+            state[k++] = id;
+            state[k++] = spellCharges[seat][i];
+            state[k++] = spellRecharge[seat][i];
+            state[k++] = id < 0 ? 0 : BattleScreen.field_d[id];
+        }
+        for (IntrusiveNode n = units.first(12623); n != null; n = units.next(0)) {
+            BattleUnit u = (BattleUnit)n;
+            state[k++] = u.unitId;
+            state[k++] = u.ownerPlayer;
+            state[k++] = u.unitType;
+            state[k++] = u.health;
+            state[k++] = u.field_q;
+            state[k++] = u.size;
+            state[k++] = u.x;
+            state[k++] = u.y;
+        }
+        int[] actions = new int[14];
+        int moves = 0;
+        try {
+            moves = LocalArcPlanner.plan(state, terrainMask.field_m, actions);
+        } catch (UnsatisfiedLinkError unavailable) {
+            // Standalone Java has no browser host.
+            for (int i = 0; i < playerCount; i++) {
+                BattleUnit other = getUnitByOwner(i, true);
+                if (i != seat && other != null) {
+                    actions = new int[]{seat, other.x, other.y, -1000, 0, 12, 45};
+                    moves = 1;
+                    break;
+                }
+            }
+        }
+        for (int i = 0; i < moves * 7; i += 7) {
+            int spell = actions[i + 5];
+            if (spell != 158 && !canOwnerCast(spell, true, seat)) break;
+            queueAction(seat, spell, (byte) 77, actions[i + 6], actions[i + 1], actions[i + 2],
+                        actions[i + 4], wizard.unitId, actions[i + 3]);
+        }
+        setAnimating(true);
+    }
+
+    $&
         if (this.playerNames == ArcanistsMulti.localPlayers) {
           this.previousPlayer = this.currentPlayer;
           for (int i = 0; i < this.playerCount; i++) {
@@ -463,6 +539,19 @@ export function patchLocalSimulation(source, path, slug) {
               }
               // With no safe destination, end the turn and take water damage.
               game.setAnimating(true);
+              return;
+            }
+            // The tutorial directly queues offensive spells without
+            // consulting the book restriction. Open with Wind Shield.
+            if (wizard != null && game.field_f) {
+              int defence = ArcanistsMulti.tactical[current] ? 2 : 38;
+              if (game.canOwnerCast(defence, true, current))
+                game.queueAction(current, defence, (byte) 77, 1, wizard.x, wizard.y, wizard.y, wizard.unitId, wizard.x);
+              game.setAnimating(true);
+              return;
+            }
+            if (wizard != null && ArcanistsMulti.tactical[current]) {
+              game.playTacticalTurn(wizard);
               return;
             }
             var4 = null;

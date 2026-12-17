@@ -9,8 +9,53 @@ public final class ArcanistsComputerProbe {
         for (int theme = 0; theme < 9; theme++) {
             run(theme, theme % 5 + 2, theme % 2 == 0);
         }
+        spellCounters();
         cycleUnits();
         resignAndRematch();
+    }
+
+    private static void spellCounters() {
+        String[] names = {"First", "Second"};
+        ArcanistsMulti.localPlayers = names;
+        ArcanistsMulti.spectating = false;
+        int[] book = {0, 2, 4, 6, 8, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, -1};
+        Battle game = new Battle(false, false, 0, 3, false, names, 501528339, 0,
+            new int[2][18], new int[][]{book, book}, new int[2], 1000, new boolean[2]);
+        GradientBarButton.field_O = game;
+        game.regenerateTerrain(88);
+        game.renderTerrainSprite(true);
+        for (int turn = 0; turn <= 10; turn++) {
+            game.resetTurnState(-111);
+            game.runUntilIdle((byte) 72);
+            game.refreshUnits((byte) -20);
+            int seat = game.getCurrentPlayer(false);
+            if (seat == 0) {
+                int remaining = 5 - turn / 2;
+                if (turn > 0 && (game.getSpellRecharge(16, -102, 0) != remaining ||
+                    game.canOwnerCast(16, true, 0) != (remaining == 0)))
+                    throw new AssertionError("Shield cooldown on turn " + turn);
+                if (game.getSpellCharges(15, 0, -770226943) != Math.min(4, remaining)
+                    || game.canOwnerCast(15, true, 0) != (remaining > 0))
+                    throw new AssertionError("Magma Bomb count on turn " + turn);
+                if (!game.canOwnerCast(14, true, 0)) throw new AssertionError("Lava Bomb should stay unlimited");
+                if (turn < 10) {
+                    BattleUnit wizard = game.getUnitByOwner(0, true);
+                    int id = turn == 0 ? 16 : 15;
+                    game.queueAction(0, id, (byte) -107, 45, wizard.x + 180, wizard.y - 100, 0, 0, -1000);
+                    game.runUntilIdle((byte) 72);
+                    if (turn == 0 && game.getSpellRecharge(16, -102, 0) != 5)
+                        throw new AssertionError("Shield did not enter cooldown");
+                    if (turn > 0 && game.getSpellCharges(15, 0, -770226943) != remaining - 1)
+                        throw new AssertionError("Magma Bomb charge not spent");
+                }
+            } else if (game.getSpellRecharge(16, -102, 0) != 5 - turn / 2 ||
+                game.getSpellCharges(15, 1, -770226943) != 4) {
+                throw new AssertionError("Other seat changed counters");
+            }
+            game.updateTurnTimer((byte) 88, 0);
+            game.runUntilIdle((byte) 72);
+            game.advanceToNextPlayer(-1);
+        }
     }
 
     private static void resignAndRematch() {
@@ -127,7 +172,10 @@ public final class ArcanistsComputerProbe {
                 int part = outfits[i][12 + j];
                 if (part < 0 || part >= limits[j]) throw new AssertionError("Invalid outfit part");
             }
-            if (spells[i][5] != 36 || spells[i][6] != 37) throw new AssertionError("Missing AI spells");
+            if (ArcanistsMulti.tactical[i] ? spells[i][7] != 12 : spells[i][5] != 36 || spells[i][6] != 37)
+                throw new AssertionError("Strategy and spellbook disagree");
+            // Exercise both strategies deterministically across maps and seats.
+            ArcanistsMulti.setStrategy(spells, i, (i + theme) % 2 == 0);
         }
         Battle battle = new Battle(false, false, 5, theme, false, names, -67282901 + theme, 0,
             outfits, spells, new int[seats], 0, new boolean[seats]);
@@ -145,6 +193,8 @@ public final class ArcanistsComputerProbe {
             battle.refreshUnits((byte) -20);
             if (battle.isGameOver(0, -93)) break;
             int current = battle.getCurrentPlayer(false);
+            if (battle.field_f != (!spectating && turn < seats))
+                throw new AssertionError("Opening restriction on theme " + theme + " turn " + turn);
             if (spectating || current != 0) {
                 ClientIOException.updateAiTargets(-20602);
                 if (!battle.isAnimating(true)) throw new AssertionError("Computer did not act");

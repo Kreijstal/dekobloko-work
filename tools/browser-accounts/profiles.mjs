@@ -145,3 +145,4 @@ export function createLocalProfile(context) {
     default: return createCatalogHighscores(context);
   }
 }
+export {installArcanistsPlanner} from './arcanists-ai.mjs';

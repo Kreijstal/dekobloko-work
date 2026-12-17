@@ -441,7 +441,7 @@ test('Arcanists AI passes the server seed to BattleScreen and keeps its native t
     SpriteState.field_z = new BattleScreen(false, 0, 3, false, var4_ref_String__, 0, var5_array, var6, var7, 0, 0, false, 0, var8);
     ScreenSwitchHelpers.switchScreen(LoadingTask.field_d, true, 14, -1);`;
   const patched = local.patchSource(opening, 'ArcanistsMulti.java');
-  assert.match(local.sourcePatchAbi, /local-ai-v12/);
+  assert.match(local.sourcePatchAbi, /local-ai-v15/);
   assert.match(patched, /if \(computerMatch\) prepareComputerPlayers\(var5_array, var6\);\s+SpriteState.field_z = new BattleScreen/);
   assert.ok(patched.includes('int seat = spectating ? 0 : 1; seat < localPlayers.length'));
   assert.ok(patched.includes('computerTheme = UiContainer.field_z.readUnsignedByte((byte) 100);'));
@@ -527,4 +527,30 @@ test('Void Hunters clears background sandbox play before entering the local lobb
   assert.match(patched, /!MatchingFieldValidator.field_g.networked/);
   assert.match(patched, /MatchingFieldValidator.field_g = null/);
   assert.match(patched, /GetMessageFadetime.field_o = false/);
+});
+
+test('Arcanists browser planner queues a direct shot or a walk followed by a shot', async () => {
+  const {installArcanistsPlanner} = await import('../apps/launcher/browser-loader/catalog-profiles-generated.mjs');
+  const jvm = {jre: {}};
+  installArcanistsPlanner(jvm);
+  const state = new Int32Array(86).fill(-1);
+  state.set([0, 4, 2, 960, 480, 0, 12, -1, 0, 0]);
+  state.set([0, 0, 0, 250, 0, 32, 250, 341, 1, 1, 0, 250, 0, 32, 550, 341], 70);
+  const mask = new Int8Array(480 * 240).fill(1, 480 * 170);
+  const actions = new Int32Array(14);
+  const plan = () => jvm.jre.LocalArcPlanner.methods['plan([I[B[I)I'](jvm, null, [state, mask, actions]);
+  assert.equal(plan(), 1);
+  assert.equal(actions[5], 12);
+  assert.ok(actions[6] > 0);
+  state[8] = 2;
+  assert.equal(plan(), 0, 'fireball still on cooldown');
+  state[8] = 0;
+  state.set([710, 181], 84);
+  for (let y = 100; y < 151; y++) mask.fill(1, y * 480, y * 480 + 148);
+  for (let y = 90; y < 170; y++) mask.fill(1, y * 480 + 290, (y + 1) * 480);
+  assert.equal(plan(), 2);
+  assert.equal(actions[5], 158);
+  assert.equal(actions[3], 1);
+  assert.ok(actions[6] > 0 && actions[6] <= 51);
+  assert.equal(actions[12], 12);
 });

@@ -528,7 +528,8 @@ function handleLocalLobby(state, opcode, payload) {
     notifyRoster();
     const resuming = localRecovery?.has(state);
     if (!resuming) sendLocalRating(state);
-    state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts);
+    state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts ??
+      (game.internalName === 'arcanistsmulti' ? {visibility: 0} : null));
     lobbySocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), lobbyWorld, friendLocation);
     if (resuming) {
       localRecovery.resume(state);

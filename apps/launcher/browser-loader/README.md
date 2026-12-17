@@ -27,7 +27,8 @@ server's login key and connects JVM sockets over binary WebSockets. The
 Local play keeps game and player records in this browser. In all 17 lobby
 games, enable **Add AI player** to simulate a two-player match with default
 settings. Where available, **Play Rated Game** updates local Elo, starting
-at 1500, and the win, draw and loss counts for this game and player.
+at 1000 for Arcanists and 1500 elsewhere, and the win, draw and loss counts
+for this game and player.
 Computer AI also has a rating. The lobby and rankings read this browser's
 records. Unrated games and gateway ratings stay separate. Void Hunters
 uses New Game for practice. Each game's normal tutorial requirements still

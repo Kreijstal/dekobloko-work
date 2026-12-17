@@ -9,8 +9,8 @@ export function createLobbyRoster(send, players, memberships, playerRow) {
   function available(player) {
     if (players.get(player.playerId) === player && !memberships.has(player)) broadcast(playerRow(player));
   }
-  function hide(player) {
-    broadcast(packets.build_lobby_player_left(player.playerId));
+  function hide(player, reason = 0) {
+    broadcast(packets.build_lobby_player_left(player.playerId, reason));
   }
   function connect(player, resuming = false) {
     for (const peer of players.values()) {

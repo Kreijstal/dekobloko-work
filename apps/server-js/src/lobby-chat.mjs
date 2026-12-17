@@ -23,7 +23,10 @@ export function createLobbyChat({game, send, storage}, players, memberships, ref
   const key = id => 'funorb.contacts.' + (game?.internalName ?? world) + '.' + id;
   const directory = new presence.LobbyPresence({
     world,
-    load(id) { return JSON.parse(storage?.getItem(key(id)) ?? 'null'); },
+    load(id) {
+      const saved = JSON.parse(storage?.getItem(key(id)) ?? 'null');
+      return saved ?? (game?.internalName === 'arcanistsmulti' ? {visibility: 0} : null);
+    },
     save(id, profile) { storage?.setItem(key(id), JSON.stringify(profile)); },
   });
   const sessions = new WeakMap();

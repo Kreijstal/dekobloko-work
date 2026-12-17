@@ -25,7 +25,7 @@ export function createGameLobby(context, service, {
   unavailableMessage = 'The match could not be started.',
   clientMatchLengths, serverMatchLengths, ratings, acceptsRoom, acceptsRatedTable, ratedCriteria = [],
   ratedCriterionCount = ratedCriteria.length,
-  keepMatchOnHostLeave = false, startOpcode = 64,
+  keepMatchOnHostLeave = false, arcanistsRooms = false, startOpcode = 64,
 }) {
   const {send, close} = context;
   const players = new Map();
@@ -69,7 +69,7 @@ export function createGameLobby(context, service, {
     const admission = room.battle ? 64 : 8 | (!room.rated && canJoin(room, viewer) ? 128 : 0);
     const flags = admission | (spectators ? 16 : 0) | (includeNames ? 2 : 0)
       | (room.rated ? 32 : 0) | (room.concludedAt === undefined ? 0 : 4);
-    const rating = room.rated ? Math.round(room.members.reduce((sum, player) => sum + ratings.get(player).rating, 0) / room.members.length) : 0;
+    const rating = (room.rated || arcanistsRooms) && ratings && room.members.length ? Math.round(room.members.reduce((sum, player) => sum + ratings.get(player).rating, 0) / room.members.length) : 0;
     const elapsed = Math.min(0x7fffffff, Math.floor(performance.now() - room.createdAt));
     packet.u8(capacity).u8(privacy).u8(flags).raw(options).u16(rating).u32(elapsed);
     if (room.concludedAt !== undefined) packet.u32(Math.min(0x7fffffff, Math.floor(room.concludedAt - room.createdAt)));
@@ -102,11 +102,12 @@ export function createGameLobby(context, service, {
     stopWatching(player);
     ratedSetup.delete(player);
     ratedQueue.delete(player);
+    if (arcanistsRooms) roster.hide(player, 1);
     for (const pending of rooms.values()) clearAdmission(pending, player);
     const members = room.members.slice();
     room.members.push(player);
     memberships.set(player, room);
-    roster.hide(player);
+    if (!arcanistsRooms) roster.hide(player);
     lobby(player, roomDetails(room, new PacketBuilder().u8(4).u16(room.id), false));
     const row = playerRow(player, true);
     for (const peer of members) {
@@ -128,7 +129,7 @@ export function createGameLobby(context, service, {
     const room = memberships.get(player);
     if (!room) return;
     const removeRoom = room.members.length === 1 ||
-      (room.owner === player && !room.rated && !(keepMatchOnHostLeave && room.battle));
+      (room.owner === player && !room.rated && !arcanistsRooms && !(keepMatchOnHostLeave && room.battle));
     // Let rated matches record the departure before closing the local room.
     // There is no other browser to take ownership after the human leaves.
     const localExit = player === context.computerHost;
@@ -151,8 +152,13 @@ export function createGameLobby(context, service, {
       return;
     }
     room.members.splice(room.members.indexOf(player), 1);
-    if (room.owner === player) room.owner = room.members[0];
-    for (const peer of room.members) lobby(peer, packets.build_player_left_room(player.playerId));
+    if (room.owner === player) {
+      // Invitations and pending approvals belonged to the departing host.
+      for (const other of new Set([...room.invites, ...room.requests])) clearAdmission(room, other);
+      room.owner = room.members[0];
+    }
+    const reason = arcanistsRooms && !players.has(player.playerId) ? 4 : 0;
+    for (const peer of room.members) lobby(peer, packets.build_player_left_room(player.playerId, reason));
     publishRoom(room);
   }
 
@@ -201,8 +207,9 @@ export function createGameLobby(context, service, {
     if (previous === player) return;
     if (previous) close(previous);
     send(player, 14, []);
+    if (arcanistsRooms && ratings) sendRating(player);
     lobby(player, packets.build_local_player_id(player.playerId));
-    if (ratings) sendRating(player);
+    if (!arcanistsRooms && ratings) sendRating(player);
     const resuming = recovery.has(player);
     roster.connect(player, resuming);
     chat.enter(player);
@@ -415,6 +422,32 @@ export function createGameLobby(context, service, {
     send(player, 11, chatPacket(room, null, compressed));
   }
 
+  // The recorded Arcanists rematch removes the concluded room, seats the
+  // host and invited guests in a new room, then dismisses the results (59).
+  function reopenArcanistsRoom(room) {
+    const battle = room.battle;
+    const members = room.members.slice();
+    rooms.delete(room.id);
+    clearWatchers(room);
+    for (const peer of players.values()) {
+      if (rosterViews.get(peer) === room) rosterViews.delete(peer);
+      lobby(peer, packets.build_remove_room(room.id));
+    }
+    for (const member of members) memberships.delete(member);
+    const next = createRoom(room.owner, {...room.settings, privacy: room.rated ? OPEN : room.settings.privacy});
+    next.rematchNumber = (room.rematchNumber ?? 0) + 1;
+    enterRoom(room.owner, next);
+    for (const guest of members) {
+      if (guest === room.owner) continue;
+      next.invites.add(guest);
+      lobby(room.owner, packets.build_host_invitation_added(guest.playerId));
+      lobby(guest, packets.build_room_invitation(next.id));
+      enterRoom(guest, next);
+    }
+    battle.close();
+    context.onRematch?.();
+  }
+
   function startBattle(player, room) {
     if (room?.owner !== player || room.battle) return;
     let message;
@@ -437,6 +470,7 @@ export function createGameLobby(context, service, {
             publishRoom(room);
           },
           startUnratedRematch() {
+            if (arcanistsRooms) return reopenArcanistsRoom(room);
             // The clients keep their room while the results screen is open.
             // Close the battle only. The host can edit options and start again.
             clearMatch(room, true);
