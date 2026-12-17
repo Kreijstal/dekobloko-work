@@ -197,7 +197,11 @@ and [111 MB int8 model](https://huggingface.co/litert-community/KLM-1.6-Chat)
 from Hugging Face. The model and tokenizer are pinned by revision and SHA-256
 and cached in Cache Storage when available. Clearing site data removes them.
 Inference uses CPU WebAssembly, with no PM text sent to an inference service.
-Only the current message and game name go into each request. Responses are
+Each bot remembers two recent exchanges, a requested nickname and a suggested
+arena in memory for one lobby visit. Removing the bot or leaving clears the
+conversation. Prompts include the game, room status and, in Arcanists, the
+actual match arena. Nickname recall, rematch invitations and some rule
+questions use local replies. Responses are
 plain chat text and cannot trigger actions. The worker exits after two idle
 minutes. On load failure, outgoing PMs and instant replies still work.
 

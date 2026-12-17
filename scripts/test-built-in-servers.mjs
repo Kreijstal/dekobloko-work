@@ -915,6 +915,10 @@ test('Arcanists applies room map and timer edits when the host starts', () => {
   const start = request(57).find(b => b[0] === 57);
   assert.equal(start[3], 0, 'Giants Mountains');
   assert.equal(start.at(-3), 4, '30 seconds per turn');
+  const question = 'what map are we on?';
+  const pm = [2, ...Buffer.from('Computer Ai'), 0, question.length, ...huffman.encode(Buffer.from(question))];
+  const reply = request(12, pm.length, ...pm).filter(frame => frame[0] === 11)[1];
+  assert.match(huffman.decode(reply.subarray(31), reply[30]), /Giants' Mountains/);
   request(10);
 });
 
@@ -1314,7 +1318,9 @@ test('Arcanists loads KLM only for eligible free-text PMs and rechecks recipient
   request(13, 2, 4, 0);
   assert.equal(pm('Do you play?').length, 1);
   const [worker] = workers;
-  assert.deepEqual(worker.messages, [{game: 'arcanistsmulti', text: 'Do you play?'}]);
+  assert.equal(worker.messages[0].text, 'Do you play?');
+  assert.match(worker.messages[0].context, /Arcanists.*lobby/);
+  assert.deepEqual(worker.messages[0].history, [{text: 'hello', reply: 'Hello!'}]);
   pm('Which map?');
   assert.equal(worker.messages.length, 1);
   worker.onmessage({data: {reply: 'Yes!'}});
@@ -1322,6 +1328,8 @@ test('Arcanists loads KLM only for eligible free-text PMs and rechecks recipient
   assert.equal(reply[2], 2);
   assert.equal(huffman.decode(reply.subarray(31), reply[30]), 'Yes!');
   assert.equal(worker.messages.length, 2);
+  assert.deepEqual(worker.messages[1].history.at(-1), {text: 'Do you play?', reply: 'Yes!'});
+  assert.match(worker.messages[1].context, /Grassy Hills/);
   request(13, 2, 4, 2);
   worker.onmessage({data: {reply: 'Hills!'}});
   assert.deepEqual(request(0), [Buffer.of(0)]);
@@ -1339,4 +1347,35 @@ test('Arcanists loads KLM only for eligible free-text PMs and rechecks recipient
   assert.equal(pm('Where?').length, 1);
   assert.equal(pm('hello').length, 2);
   assert.equal(workers.length, 1);
+});
+
+test('Arcanists PM nicknames and map suggestions are scoped to a bot and lobby visit', () => {
+  let server;
+  const request = client('arcanistsmulti', new Map(), 'Alice', local => { server = local; });
+  server.addLocalAiPlayer();
+  server.addLocalAiPlayer();
+  request(9);
+  const pm = (text, name = 'Computer AI') => {
+    const body = [2, ...Buffer.from(name), 0, text.length, ...huffman.encode(Buffer.from(text))];
+    const frames = request(12, body.length, ...body).filter(frame => frame[0] === 11);
+    assert.equal(frames.length, 2, text);
+    const reply = frames[1];
+    const offset = reply.indexOf(0, 18) + 1;
+    return huffman.decode(reply.subarray(offset + 1), reply[offset]);
+  };
+  assert.match(pm('lets do Graveyard. call me Krei btw'), /Graveyard.*Krei/);
+  assert.match(pm('what did I ask you to call me?'), /Krei/);
+  assert.match(pm('what map did I suggest?'), /Graveyard/);
+  assert.match(pm('what map are we on?'), /No match/);
+  assert.doesNotMatch(pm('my name?', 'Computer 2'), /Krei/);
+  pm('call me Blue', 'Computer 2');
+  server.removeLocalAiPlayer();
+  server.addLocalAiPlayer();
+  assert.doesNotMatch(pm('my name?', 'Computer 2'), /Blue/);
+  assert.match(pm('my name?'), /Krei/);
+  assert.match(pm('why Gate when you could walk?'), /Walking is free/);
+  assert.match(pm('rematch?'), /another round/);
+  request(10);
+  request(9);
+  assert.doesNotMatch(pm('my name?'), /Krei/);
 });

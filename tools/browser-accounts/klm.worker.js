@@ -1,5 +1,5 @@
 // Serialized as a classic worker. Only public, immutable artifacts are fetched.
-// The PM, game name and generated answer stay inside this worker and its owner.
+// The conversation and generated answer stay inside this worker and its owner.
 const cdn = 'https://cdn.jsdelivr.net/npm/@litertjs/core@2.6.0/';
 async function asset(url, hash) {
   const cache = await self.caches?.open('funorb-klm-v1').catch(() => null);
@@ -31,10 +31,10 @@ async function load() {
   return { rt, model, codec: tokenizer(JSON.parse(new TextDecoder().decode(tok))) };
 }
 let engine;
-self.onmessage = async ({ data: { text, game } }) => {
+self.onmessage = async ({ data: { text, context, history } }) => {
   try {
     const { rt, model, codec } = await (engine ??= load());
-    self.postMessage({ reply: await generate(rt, model.signatures.decode, codec, text, game) });
+    self.postMessage({ reply: await generate(rt, model.signatures.decode, codec, text, context, history) });
   } catch (error) {
     self.postMessage({ error: String(error) });
   }
@@ -132,26 +132,14 @@ function tokenizer({ model: { vocab, merges } }) {
     },
   };
 }
-async function generate(rt, runner, codec, text, game) {
+async function generate(rt, runner, codec, text, context, history) {
   const encode = codec.encode;
   // KLM ChatML template with thinking disabled. Only the template supplies special IDs.
-  let context = 'You play ' + game + '.';
-  if (/arcanists/i.test(game)) {
-    context = 'You play Arcanists.';
-    if (/spell|cast|magic|bomb/i.test(text)) context += ' Your favorite spells are Fireball and Magma Bomb.';
-    if (/map|arena|level/i.test(text)) context += ' You love the Grassy Hills and Sky Castles maps.';
-  }
+  const message = (role, body) => [4096, ...encode(role + '\n' + body), 4097, ...encode('\n')];
   const ids = [
-    4096,
-    ...encode(
-      'system\n' + context + ' Answer in one short sentence.\n\n/no_think',
-    ),
-    4097,
-    ...encode('\n'),
-    4096,
-    ...encode('user\n' + text),
-    4097,
-    ...encode('\n'),
+    ...message('system', context + ' Chat in one short line under 70 characters.\n\n/no_think'),
+    ...history.flatMap(turn => [...message('user', turn.text), ...message('assistant', turn.reply)]),
+    ...message('user', text),
     4096,
     ...encode('assistant\n'),
     4098,
