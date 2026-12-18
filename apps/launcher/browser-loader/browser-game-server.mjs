@@ -436,6 +436,7 @@ function beginTable(state, rated, watching = false) {
       notifyRoster();
     }
     frameAccountPacket(to === state ? connection : to, opcode, payload);
+    if (opcode === 11 && to === state) privateChat.broadcast(connection, payload);
   }
   function onRematch() {
     const match = connection.localMatch;
@@ -545,7 +546,7 @@ function handleLocalLobby(state, opcode, payload) {
     const resuming = localRecovery?.has(state);
     if (!resuming) sendLocalRating(state);
     state.contacts = lobbySocial.profile(embeddedAccountData(state).contacts ??
-      (game.internalName === 'arcanistsmulti' ? {visibility: 0} : null));
+      {visibility: 0});
     lobbySocial.initialize(state.contacts, body => frameAccountPacket(state, 13, body), lobbyWorld, friendLocation);
     if (resuming) {
       localRecovery.resume(state);
@@ -563,7 +564,10 @@ function handleLocalLobby(state, opcode, payload) {
     if (quick ? payload.length !== 3 : payload.length < 3 || !payload[1] || payload[1] > 80) return true;
     const {id, name} = state.localLobbyPlayer;
     const message = [0, 0, ...id, 0, ...name, 0, ...payload.subarray(1)];
-    if (message.length <= 255) frameAccountPacket(state, quick ? 12 : 11, message);
+    if (message.length <= 255) {
+      frameAccountPacket(state, quick ? 12 : 11, message);
+      if (!quick) privateChat.broadcast(state, message);
+    }
   } else if (opcode === 10) {
     if (aiLobby === state) aiLobby = null;
     state.localLobbyPlayer = null;

@@ -251,13 +251,13 @@ for (const game of lobbies) test(game + ' loads and saves contacts and chat sett
   const done = Buffer.of(13, 1, 2);
   const friend = Buffer.of(13, 7, 1, 0, 66, 111, 98, 0, 0);
   const ignore = Buffer.of(13, 7, 0, 0, 69, 118, 101, 0, 0);
-  assert.deepEqual(request(9).filter(frame => frame[0] === 13), [init(game === 'arcanistsmulti' ? 0 : 2), done]);
+  assert.deepEqual(request(9).filter(frame => frame[0] === 13), [init(0), done]);
   assert.deepEqual(request(13, 5, 0, 66, 111, 98, 0), [friend]);
   assert.deepEqual(request(13, 5, 2, 66, 111, 98, 0), []);
   assert.deepEqual(request(13, 5, 2, 69, 118, 101, 0), [ignore]);
   assert.deepEqual(request(13, 2, 4, 1), []);
   assert.deepEqual(request(15, 7, 2, 66, 111, 98, 0, 128, 1).map(b => b[0]), [9]);
-  assert.deepEqual(client(game, records, 'Bob')(9).filter(frame => frame[0] === 13), [init(game === 'arcanistsmulti' ? 0 : 2), done]);
+  assert.deepEqual(client(game, records, 'Bob')(9).filter(frame => frame[0] === 13), [init(0), done]);
   const restored = client(game, records);
   assert.deepEqual(restored(9).filter(frame => frame[0] === 13), [init(1), friend, ignore, done]);
   assert.deepEqual(restored(13, 5, 1, 66, 111, 98, 0), []);
@@ -299,7 +299,10 @@ for (const game of lobbies) test(game + ' shows active computers online in Frien
     assert.deepEqual(friends(opening), []);
     const pm = [2, ...Buffer.from('Computer Ai'), 0, 4, 0xe7, 0xbc];
     const messages = request(12, pm.length, ...pm).filter(frame => [9, 11, 12].includes(frame[0]));
-    assert.equal(messages.length, 1);
+    assert.equal(messages.length, 2);
+    assert.equal(messages[1][2], 2);
+    assert.ok(messages[1].readUIntBE(12, 5) > 0);
+    assert.equal(huffman.decode(messages[1].subarray(31), messages[1][30]), 'I got your message!');
     assert.deepEqual(messages[0].subarray(0, 4), Buffer.of(11, 31, 2, 0));
     assert.deepEqual(messages[0].subarray(30), Buffer.of(4, 0xe7, 0xbc));
     contact(1, 'Computer AI');
@@ -1257,13 +1260,18 @@ for (const game of lobbies) test(game + ' local private messages use active AI r
   const text = value => [value.length, ...huffman.encode(Buffer.from(value))];
   const echo = (op, body) => Buffer.of(op, 28 + body.length, 2, 0, ...Buffer.alloc(7), 2,
     ...Buffer.alloc(6), ...Buffer.from('Computer AI'), 0, ...body);
-  assert.deepEqual(message(12, text('test')), [echo(11, text('test'))]);
+  const [outgoing, fallback] = message(12, text('test'));
+  assert.deepEqual(outgoing, echo(11, text('test')));
+  assert.equal(huffman.decode(fallback.subarray(31), fallback[30]), 'I got your message!');
   assert.deepEqual(message(15, [0, 7]), [echo(12, [0, 7])]);
   assert.deepEqual(message(12, [80, 1]), []);
   assert.deepEqual(message(15, [1]), []);
   assert.equal(message(12, text('test'), Buffer.from('Bob'))[0][0], 9);
   request(13, 2, 4, 2);
-  assert.deepEqual(message(12, text('hello')), [echo(11, text('hello'))]);
+  const [sent, hidden] = message(12, text('hello'));
+  assert.deepEqual(sent, echo(11, text('hello')));
+  assert.equal(hidden[0], 9);
+  assert.match(hidden.toString(), /settings/);
   request(13, 2, 4, 1);
   request(13, target.length + 2, 0, ...target, 0);
   const greet = () => {
@@ -1344,7 +1352,8 @@ test('Arcanists loads KLM only for eligible free-text PMs and rechecks recipient
   pm('Where?');
   worker.onerror();
   assert.ok(worker.closed);
-  assert.equal(pm('Where?').length, 1);
+  assert.equal(request(0)[0][0], 11, 'worker failure answers pending message');
+  assert.equal(pm('Where?').length, 2);
   assert.equal(pm('hello').length, 2);
   assert.equal(workers.length, 1);
 });
@@ -1414,4 +1423,92 @@ test('Arcanists private chat distinguishes mocked wizard actions, outcomes and m
   request(10);
   request(9);
   assert.match(pm('what did you cast?'), /not sure/);
+});
+
+for (const game of lobbies) test(game + ' AI answers on the native lobby, room and match channels', () => {
+  let server;
+  const request = client(game, new Map(), 'Alice', local => { server = local; });
+  server.addLocalAiPlayer();
+  request(9);
+  const greet = (channel, expected) => {
+    const body = [channel, 5, ...huffman.encode(Buffer.from('hello'))];
+    const frames = request(12, body.length, ...body).filter(frame => frame[0] === 11);
+    assert.equal(frames.length, 2, 'expected one echo and one reply on channel ' + expected);
+    const [echo, reply] = frames;
+    assert.equal(reply[2], expected);
+    assert.equal(reply.readBigUInt64BE(4), 2n);
+    assert.equal(reply.toString('ascii', 13, 24), 'Computer AI');
+    if (expected) assert.deepEqual(reply.subarray(25, -1 - huffman.encode(Buffer.from('Hello!')).length),
+      echo.subarray(19, -1 - huffman.encode(Buffer.from('hello')).length));
+    assert.ok(reply.includes(Buffer.from([6, ...huffman.encode(Buffer.from('Hello!'))])));
+  };
+  try {
+    greet(0, 0);
+    hostRoom(request, game);
+    invite(request);
+    greet(0, 1);
+    request(roomCommands[game][0]);
+    greet(1, 1);
+  } finally { request(10); }
+});
+
+test('Arcanists AI keeps PM details private, respects ignored bots and sends only one public answer', () => {
+  let server;
+  const request = client('arcanistsmulti', new Map(), 'Alice', local => { server = local; });
+  server.addLocalAiPlayer();
+  server.addLocalAiPlayer();
+  request(9);
+  const target = [...Buffer.from('Computer Ai'), 0];
+  const say = (text, channel = 0) => {
+    const body = [channel, ...(channel === 2 ? target : []), text.length, ...huffman.encode(Buffer.from(text))];
+    return request(12, body.length, ...body).filter(frame => frame[0] === 11);
+  };
+  say('call me Secret', 2);
+  assert.ok(say('hey', 2)[1].includes(huffman.encode(Buffer.from('Hey Secret!'))));
+  const lobby = say('hey');
+  assert.equal(lobby.length, 2);
+  assert.ok(lobby[1].includes(huffman.encode(Buffer.from('Hello!'))));
+  assert.equal(say('hello Computer 2')[1].readBigUInt64BE(4), 3n);
+  request(13, target.length + 1, 2, ...target);
+  assert.equal(say('hello Computer AI').length, 1);
+  assert.equal(say('hey')[1].readBigUInt64BE(4), 3n);
+  request(13, 2, 4, 32);
+  assert.equal(say('hey').length, 1);
+});
+
+test('Arcanists AI handles slow workers, rejects late duplicates and retries after a load error', t => {
+  t.mock.timers.enable({apis: ['setTimeout', 'Date']});
+  const workers = [];
+  const previous = globalThis.Worker;
+  globalThis.Worker = class {
+    constructor() { workers.push(this); }
+    postMessage() {}
+    terminate() {}
+  };
+  t.after(() => {
+    if (previous === undefined) delete globalThis.Worker;
+    else globalThis.Worker = previous;
+  });
+  const request = client('arcanistsmulti', new Map(), 'Alice', s => s.addLocalAiPlayer());
+  request(9);
+  const say = () => request(12, 4, 0, 4, 0xe7, 0xbc);
+  const answers = () => request(0).filter(frame => frame[0] === 11);
+  assert.equal(say().length, 1);
+  t.mock.timers.tick(12000);
+  assert.equal(answers().length, 1);
+  workers[0].onmessage({data: {reply: 'Late'}});
+  assert.equal(answers().length, 0);
+  say();
+  say();
+  workers[0].onerror();
+  assert.equal(answers().length, 2);
+  assert.equal(say().length, 2);
+  t.mock.timers.tick(30001);
+  say();
+  assert.equal(workers.length, 2);
+  workers[1].onmessage({data: {reply: 'Back!'}});
+  assert.ok(answers()[0].includes(huffman.encode(Buffer.from('Back!'))));
+  say();
+  workers[1].onmessage({data: {reply: ''}});
+  assert.equal(answers().length, 1);
 });

@@ -186,11 +186,14 @@ npm run test:games
 npm run test:browser-natives
 ```
 
-### Local AI private chat
+### Local AI chat
 
-Eligible free-text private messages to active computer players start one
-dedicated worker per local server. Greetings and "gg" have instant replies.
-Quick Chat, room chat, blocked replies and match actions never start inference.
+Active computer players answer text in the lobby, room, match and private chat.
+One eligible bot replies per message. Address a specific bot by name to select it.
+The lobby, each room and private conversations have separate histories.
+New local profiles allow replies. Saved chat preferences still apply.
+Free text starts one dedicated worker per local server on demand. Greetings
+and "gg" have instant replies. Quick Chat and blocked messages skip inference.
 The worker fetches LiteRT.js 2.6.0 from jsDelivr and the
 [KLM 1.6-Chat tokenizer](https://huggingface.co/MinimaLabs/KLM-1.6-Chat)
 and [111 MB int8 model](https://huggingface.co/litert-community/KLM-1.6-Chat)
@@ -205,7 +208,9 @@ The snapshot includes health and water status at the time of the attempt.
 It cannot establish hits or damage. Nickname recall, rematch invitations and some rule
 questions use local replies. Responses are
 plain chat text and cannot trigger actions. The worker exits after two idle
-minutes. On load failure, outgoing PMs and instant replies still work.
+minutes. A local reply takes over after 12 seconds or if the worker fails.
+Late answers are discarded. After a worker failure the next eligible message
+can retry loading once 30 seconds have passed.
 
 The worker uses the pinned container's exact FlatBuffer layout. When upgrading,
 verify the tensor and weight offsets, tokenizer IDs, prompt and hashes before

@@ -19,7 +19,7 @@ export function createConversation(game, seat) {
     if (name) return proposed && suggestion === proposed ? proposed + ' sounds good, ' + nickname + '!' : 'Got it, ' + nickname + '!';
     if (/\b(my name|my nickname|call me|who am i)\b/i.test(text))
       return nickname ? 'You asked me to call you ' + nickname + '.' : 'What should I call you?';
-    if (/^(hi|hello|hey)[!. ]*$/i.test(text)) return nickname ? 'Hey ' + nickname + '!' : 'Hello!';
+    if (/^(hi+|hello+|hey+|yo|hiya|sup)(?:[, ]+(?:computer(?: ai| \d+)?|ai|bot|everyone|all))?[!?. ]*$/i.test(text)) return nickname ? 'Hey ' + nickname + '!' : 'Hello!';
     if (/^(gg|good game)[!. ]*$/i.test(text)) return 'Good game!';
     if (/^(?:up for (?:a )?|want (?:a )?)?rematch[?!. ]*$/i.test(text))
       return 'Yeah, I\'m up for another round!';
@@ -51,7 +51,15 @@ export function createConversation(game, seat) {
     }
     return {text, context: facts.join(' '), history: recent.slice()};
   }
-  return {prepare, prompt, remember};
+  function fallback(text, room) {
+    if (arc && /\b(map|arena)\b/i.test(text)) return room.map ? 'We are on ' + room.map + '.' : 'I like ' + favorite + '!';
+    if (arc && /\b(spell|magic|bomb)\b/i.test(text)) return 'I like ' + spell + '!';
+    if (/\b(play|game|round|ready|start)\b/i.test(text)) return 'Ready when you are!';
+    if (/\b(test|there|hear|see|working|ping)\b/i.test(text)) return 'I got your message!';
+    if (/\b(how are you|how are u|sup)\b/i.test(text)) return 'Doing good, thanks!';
+    return 'I got your message, but my chat model is unavailable right now.';
+  }
+  return {prepare, prompt, remember, fallback};
 }
 
 const spellNames = new Map([
