@@ -242,7 +242,7 @@ test('Zombie Dawn Multiplayer can enter and leave a local lobby without a gatewa
   const entry = [
     [14], [10, 9, 23, ...id], [10, 4, 22, 5, 220, 0],
     [10, 29, 5, ...id, ...name, 0, 0, ...name, 0, 0, 0, 0, 0, 5, 220, 0, 0, 0],
-    [13, 18, 4, ...Buffer.from('zombiedawnmulti'), 0, 2], [13, 1, 2],
+    [13, 18, 4, ...Buffer.from('zombiedawnmulti'), 0, 0], [13, 1, 2],
   ].map(bytes => Buffer.from(bytes));
   assert.deepEqual(request(9), entry);
   assert.deepEqual(request(7, 0, 10), [Buffer.from([6, 0, 2, 0, 0])]);
@@ -553,4 +553,89 @@ test('Arcanists browser planner queues a direct shot or a walk followed by a sho
   assert.equal(actions[3], 1);
   assert.ok(actions[6] > 0 && actions[6] <= 51);
   assert.equal(actions[12], 12);
+});
+
+test('browser raster patches keep the original paths for clipped or overlapping draws', () => {
+  const wizard = createGameLauncher({game: {internalName: 'wizardrun'}});
+  const file = 'games/wizardrun/Sprite.java';
+  const original = 'void copyOpaqueRows(int[] param0, int[] param1, int param2, int param3, int param4, int param5, int param6, int param7) { original(); }';
+  const patched = wizard.patchSource(original, file);
+  assert.match(patched, /param6 == 0 && param7 == 0 && param0 != param1/);
+  assert.match(patched, /System.arraycopy\(param1, param2, param0, param3, browserCopyCount\)/);
+  assert.ok(patched.endsWith(' original(); }'));
+  assert.equal(wizard.patchSource(patched, file), patched);
+  assert.equal(wizard.patchSource(original, 'games/other/Sprite.java'), original);
+});
+
+test('Arcanists resets the cached sky on regeneration and preserves later scene layers', () => {
+  const launcher = createGameLauncher({game: {internalName: 'arcanistsmulti'}});
+  const file = 'games/arcanistsmulti/BattleScreen.java';
+  const scene = `final void renderBackgroundImage(int param0) {}
+    private final void drawScene(int param0, byte param1, int param2, int param3) {
+      SoftwareRasterizer.clear();
+      if (960 < EmailLoginCredentials.field_j) {
+        SceneTabbedPanel.field_Tb.drawScaled(var5_intLifetime1, 0, 1280, EmailLoginCredentials.field_j);
+      } else {
+        SceneTabbedPanel.field_Tb.drawScaled(var5_intLifetime1, var6, 1280, 960);
+      }
+      drawWater();
+    }`;
+  const result = launcher.patchSource(scene, file);
+  assert.match(result, /renderBackgroundImage\(int param0\) \{\s+skyPixels = null;/);
+  assert.match(result, /drawBrowserSky\(var5_intLifetime1, var6\);\s+drawWater/);
+  assert.equal(launcher.patchSource(result, file), result);
+  const unknown = scene.replace('1280', '1290');
+  assert.equal(launcher.patchSource(unknown, file), unknown);
+});
+
+test('Arcanists warms only known exports and never passes the live heap to a worker', async t => {
+  const {prepareBattle} = await import('../apps/launcher/browser-loader/battle-warmup.mjs');
+  const workers = [];
+  const previous = globalThis.Worker;
+  globalThis.Worker = class {
+    constructor() { workers.push(this); }
+    postMessage(data) { this.message = data; }
+    terminate() { this.closed = true; }
+  };
+  t.after(() => {
+    if (previous === undefined) delete globalThis.Worker;
+    else globalThis.Worker = previous;
+  });
+  const jvm = {};
+  const dispose = prepareBattle(jvm);
+  t.after(dispose);
+  const module = new WebAssembly.Module(Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0));
+  const world = {entries: new Map(), runtime: {heap: {memory: new WebAssembly.Memory({initial: 3})}}};
+  jvm.onClosedWorldModule(module, world);
+  assert.equal(workers.length, 0);
+  world.entries.set('BattleUnit.draw(III)V', {exportName: 'm101'});
+  world.entries.set('Other.draw(III)V', {exportName: 'm102'});
+  jvm.onClosedWorldModule(module, world);
+  assert.deepEqual(workers[0].message, {module, pages: 3, names: ['m101']});
+  workers[0].onmessage();
+  assert.ok(workers[0].closed);
+  jvm.onClosedWorldModule(module, world);
+  dispose();
+  assert.ok(workers[1].closed);
+  assert.equal(jvm.onClosedWorldModule, undefined);
+});
+
+test('Arcanists full-map scans poll the scheduler at row boundaries only', () => {
+  const {patchSource} = createGameLauncher({game: {internalName: 'arcanistsmulti'}});
+  const file = 'games/arcanistsmulti/Battle.java';
+  const src = `private final void drawThemeBackground(byte param0) {
+        int var7 = stackIn_49_0;
+        int var7Lifetime2 = stackIn_72_0;
+        int var8Lifetime1 = 0;
+    }
+    private final void copyMaskRegion(int y, IndexedSprite mask, IndexedSprite shape, int x, int obfuscationGuard) {
+        int var18 = var12;
+    }
+    private final void other() {
+        int var18 = var12;
+    }`;
+  const result = patchSource(src, file);
+  assert.equal(result.match(/Thread.currentThread\(\)/g)?.length, 4);
+  assert.equal(result.replace(/if \(\(var\w+ & (?:31|63)\) == 0\) Thread.currentThread\(\);\s+/g, ''), src);
+  assert.equal(patchSource(result, file), result);
 });

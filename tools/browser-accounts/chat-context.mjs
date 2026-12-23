@@ -24,6 +24,8 @@ export function createConversation(game, seat) {
     if (/^(?:up for (?:a )?|want (?:a )?)?rematch[?!. ]*$/i.test(text))
       return 'Yeah, I\'m up for another round!';
     if (arc) {
+      if (/\b(?:your|ur) fav(?:ou?rite)? spell\b/i.test(text)) return 'I like ' + spell + '!';
+      if (/\b(?:your|ur) fav(?:ou?rite)? (?:map|arena)\b/i.test(text)) return 'I like ' + favorite + '!';
       const answer = battleAnswer(text, room);
       if (answer) return answer;
     }

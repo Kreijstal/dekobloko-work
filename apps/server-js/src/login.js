@@ -218,6 +218,15 @@ class ParsedLogin {
 
 // --- name/password codecs -----------------------------------------------------
 
+function encode_base37(name) {
+  let encoded = 0n;
+  for (const char of name.toLowerCase().slice(0, 12)) {
+    encoded = encoded * 37n + BigInt(Math.max(0, _BASE37.indexOf(char)));
+  }
+  while (encoded && encoded % 37n === 0n) encoded /= 37n;
+  return encoded;
+}
+
 function decode_base37(value) {
   // BigInt throughout: inputs reach 2**64 and the divmod chain must stay
   // exact (an 11-char name already packs past 2**53).
@@ -414,6 +423,7 @@ module.exports = {
   LoginPrefix,
   LoginCredentials,
   ParsedLogin,
+  encode_base37,
   decode_base37,
   decode_base38_pair,
   _parse_credentials,

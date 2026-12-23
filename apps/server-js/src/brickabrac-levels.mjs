@@ -1,26 +1,10 @@
-import {readFileSync, statSync} from 'node:fs';
+import {statSync} from 'node:fs';
 import path from 'node:path';
-import js5 from './js5.js';
+import {ArchiveReader, openNamedArchive} from './named-archive.mjs';
 
 const ARCHIVE = 11;
 
-class LevelReader {
-  constructor(bytes) {
-    this.bytes = bytes;
-    this.offset = 0;
-  }
-
-  u8() { return this.bytes.readUInt8(this.offset++); }
-  i8() { return this.bytes.readInt8(this.offset++); }
-  u16() { const n = this.bytes.readUInt16BE(this.offset); this.offset += 2; return n; }
-  i16() { const n = this.bytes.readInt16BE(this.offset); this.offset += 2; return n; }
-  i32() { const n = this.bytes.readInt32BE(this.offset); this.offset += 4; return n; }
-
-  skip(length) {
-    if (length < 0 || this.offset + length > this.bytes.length) throw new Error('Truncated Brick-a-Brac level data');
-    this.offset += length;
-  }
-
+class LevelReader extends ArchiveReader {
   skipText() {
     if (this.u8() !== 0) throw new Error('Bad Brick-a-Brac text prefix');
     let length = 0;
@@ -34,59 +18,6 @@ class LevelReader {
     }
     throw new Error('Invalid Brick-a-Brac text length');
   }
-
-  ids(count) {
-    let previous = 0;
-    return Array.from({length: count}, () => previous += this.u16());
-  }
-
-  end() {
-    if (this.offset !== this.bytes.length) throw new Error('Unexpected trailing Brick-a-Brac data');
-  }
-}
-
-function nameHash(name) {
-  let hash = 0;
-  for (const char of name) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) | 0;
-  return hash;
-}
-
-function readArchiveIndex(bytes) {
-  const file = new LevelReader(bytes);
-  if (file.u8() !== 6) throw new Error('Unsupported Brick-a-Brac archive version');
-  file.skip(4); // Archive revision.
-  if (file.u8() !== 1) throw new Error('Expected named Brick-a-Brac archive');
-  const count = file.u16();
-  const groups = file.ids(count);
-  const names = groups.map(() => file.i32());
-  file.skip(count * 8); // Group CRCs and versions.
-  const counts = groups.map(() => file.u16());
-  const ids = counts.map(size => file.ids(size));
-  file.skip(counts.reduce((sum, size) => sum + size, 0) * 4); // File-name hashes.
-  file.end();
-  return new Map(groups.map((id, i) => [names[i], {id, files: ids[i]}]));
-}
-
-function splitGroup(bytes, ids) {
-  if (ids.length === 1) return new Map([[ids[0], bytes]]);
-  const parts = ids.map(() => []);
-  const stripes = bytes.at(-1);
-  let table = bytes.length - 1 - stripes * ids.length * 4;
-  if (!stripes || table < 0) throw new Error('Invalid Brick-a-Brac archive stripes');
-  const payloadEnd = table;
-  let offset = 0;
-  for (let stripe = 0; stripe < stripes; stripe++) {
-    let length = 0;
-    for (const file of parts) {
-      length += bytes.readInt32BE(table);
-      table += 4;
-      if (length < 0 || offset + length > payloadEnd) throw new Error('Invalid Brick-a-Brac archive length');
-      file.push(bytes.subarray(offset, offset + length));
-      offset += length;
-    }
-  }
-  if (offset !== payloadEnd) throw new Error('Invalid Brick-a-Brac archive payload');
-  return new Map(ids.map((id, i) => [id, Buffer.concat(parts[i])]));
 }
 
 function readPack(bytes, files) {
@@ -162,13 +93,7 @@ function decodeLevel(bytes) {
 export function loadBrickABracLevels(directory) {
   const indexFile = path.join(directory, `255-${ARCHIVE}.bin`);
   if (!statSync(indexFile, {throwIfNoEntry: false})) return null;
-  const index = readArchiveIndex(js5._decompress(readFileSync(indexFile)));
-  function readGroup(name) {
-    const group = index.get(nameHash(name));
-    if (!group || !group.files.length) throw new Error('Missing Brick-a-Brac group: ' + name);
-    const bytes = js5._decompress(readFileSync(path.join(directory, `${ARCHIVE}-${group.id}.bin`)));
-    return splitGroup(bytes, group.files);
-  }
+  const readGroup = openNamedArchive(directory, ARCHIVE);
   const files = readGroup('');
   return ['multiplayer', 'hotseat'].flatMap(name => readPack(readGroup(name).get(0), files));
 }

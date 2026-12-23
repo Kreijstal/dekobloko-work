@@ -39,6 +39,58 @@ async function playTurn(step, turn, seats) {
   return {round, move, result};
 }
 
+// Five two-player sessions, stripped to seeds, action bodies, checksums and
+// results. No account IDs, player names, chat or transport headers.
+test('recorded Arcanists turns match all five games including timed bombs', {
+  timeout: 420000, skip: !process.env.FUNORB_PUBLIC_DIR || !existsSync(gamepack),
+}, async t => {
+  const games = JSON.parse(readFileSync(new URL('./arcanists-turns.json', import.meta.url)));
+  const assetDirectory = path.join(process.env.FUNORB_PUBLIC_DIR, 'game-assets/arcanistsmulti');
+  const step = await createArcanistsEngine({assetDirectory, gamepack, toolsDirectory});
+  const gear = [0,102,153,0,102,153,255,153,0,255,253,253,9,1,4,4,0,35,
+    0,1,2,4,6,7,10,11,12,13,14,15,18,19,20,21,
+    0,102,153,255,0,0,0,204,204,198,138,72,0,28,7,1,5,24, ...spells];
+  let checks = 0;
+  const bombs = [];
+  for (const {map, seed, turns} of games) {
+    await step({opcode: 57, names: ['A', 'B'], input: [0, map, 0, seed, 1, 1000, ...gear, 0, 0]});
+    for (const [round, turn] of turns.entries()) {
+      const label = 'seed ' + seed + ', round ' + round;
+      let state = await step({opcode: 61, input: [0]});
+      if (round < 3) {
+        const pos = step.observe({seat: state.current, ticksRemaining: 6000});
+        assert.equal(pos.openingRestricted, round < 2, label);
+        if (round < 2) {
+          const attack = [state.current, 650, 400, -1000, 0, 12, 20, 0];
+          assert.equal((await step({opcode: 63, input: attack})).accepted, 0, label);
+        }
+      }
+      for (const hex of turn.actions) {
+        const b = Buffer.from(hex, 'hex');
+        const input = [b.readUInt16BE(), ...[2,4,6,8].map(i => b.readInt16BE(i)), b[10], b[11], 0];
+        state = await step({opcode: 63, input});
+        assert.equal(state.accepted, 1, label + ' ' + hex);
+        if ([15, 19].includes(b[10])) bombs.push(state.animationTicks);
+      }
+      if (!state.over) {
+        await step({opcode: 64, input: []});
+        state = await step({opcode: 65, input: [0]});
+      }
+      if (turn.winner != null) {
+        assert.equal(state.over, 1, label);
+        assert.equal(state.current, turn.winner, label);
+      } else {
+        const result = await step({opcode: 66, input: []});
+        assert.equal(result.checksum, turn.checksum, label);
+        checks++;
+      }
+    }
+  }
+  t.diagnostic('Matched ' + checks + ' checksums. Bomb ticks ' + bombs.join(', '));
+  assert.equal(checks, 74);
+  assert.deepEqual(bombs, [343, 310, 295, 294]);
+});
+
 test('Arcanists preserves colors, bounds sprite indices and supplies the starter spells', () => {
   const appearance = Buffer.of(...Buffer.alloc(12, 255), 63, 64, 12, 64, 71, 0);
   const outfit = arcanistsLoadout(Buffer.of(...appearance, ...Buffer.alloc(16, 255)));

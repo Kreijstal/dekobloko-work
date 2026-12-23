@@ -6,19 +6,22 @@ import {randomBytes} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import {createBrowserGameServer, LOBBY_GAMES} from '../../launcher/browser-loader/browser-game-server.mjs';
-import {createGameLobby} from './game-lobby.mjs';
 import {createCatalogHighscores} from './catalog-highscores.mjs';
+import {createSteelService} from './steel-sentinels-service.mjs';
+import {createBachelorFridgeService} from './bachelor-fridge-service.mjs';
+import {createVoidHuntersMatch} from './void-hunters-match.mjs';
+import {createKickaboutService} from './kickabout-service.mjs';
+import {createArcanistsService} from './arcanists-service.mjs';
 import {createArmiesAccountService} from '../../launcher/browser-loader/armies-account-service.mjs';
 import {createArmiesLobby} from './armies-lobby.mjs';
-import {createArcanistsService} from './arcanists-service.mjs';
 import {createChessService} from './chess-service.mjs';
 import {openCatalogState} from './catalog-state.mjs';
 import {createDekoBlokoConnector} from './dekobloko-stream.mjs';
 import {createDungeonAssaultService} from './dungeon-assault-service.mjs';
+import {createGameLobby} from './game-lobby.mjs';
 import {createTetraLinkService} from './tetralink-service.mjs';
 import {createVirogridService} from './virogrid-service.mjs';
 import {createBrickABracService} from './brickabrac-service.mjs';
-import {createKickaboutService} from './kickabout-service.mjs';
 import {createPoolService} from './pool-service.mjs';
 import {createShatteredPlansService} from './shattered-plans-service.mjs';
 import {createZombieDawnMultiplayer} from './zombie-dawn-multiplayer.mjs';
@@ -70,6 +73,18 @@ export function createCatalogEndpoint({game, assetDirectory, stateFile, rsaKey, 
       if (game.internalName === 'virogrid') return createVirogridService({...context, storage, accountNameForId});
       if (game.internalName === 'shatteredplans') return createShatteredPlansService({...context, storage, accountNameForId}, assetDirectory);
       if (game.internalName === 'kickabout') return createKickaboutService({...context, storage, accountNameForId});
+      if (game.internalName === 'voidhunters') return createGameLobby(context, null, {
+        gameName: 'Void Hunters',
+        capacities: [2, 3, 4, 6, 8],
+        optionCounts: [3],
+        // The game type selector limits War, Blueprints and Sandbox to 8, 6 and 4 players.
+        acceptsRoom: (capacity, [type]) => capacity <= [8, 6, 4][type],
+        startOpcode: 57, keepMatchOnHostLeave: true, startMatch: createVoidHuntersMatch,
+        clientMatchLengths: {57: 0, 59: 0, 60: 0, 61: 0, 62: -1, 64: 8, 65: -2, 66: -1, 69: 1, 70: -1, 71: 0},
+        serverMatchLengths: {57: -2, 58: -2, 59: 0, 62: 1, 63: 1, 64: 1, 65: 1, 66: 1, 68: -1, 69: -1, 70: 4, 71: -1},
+      });
+      if (game.internalName === 'steelsentinels') return createSteelService(context, assetDirectory);
+      if (game.internalName === 'bachelorfridge') return createBachelorFridgeService({...context, storage, accountNameForId}, assetDirectory);
       if (game.internalName === 'dungeonassault') return createDungeonAssaultService({...context, storage});
       if (game.internalName === 'zombiedawnmulti') return createZombieDawnMultiplayer({...context, storage, accountNameForId}, assetDirectory);
       if (game.internalName === 'armiesofgielinor') {

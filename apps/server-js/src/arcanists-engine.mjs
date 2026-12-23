@@ -1,5 +1,7 @@
 import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import {openGamepackBridge} from './gamepack-bridge.mjs';
+import {arcanistsPosition, replyArcanistsPosition} from './arcanists-position.mjs';
 import path from 'node:path';
 import {isMainThread, parentPort, workerData} from 'node:worker_threads';
 import js5 from './js5.js';
@@ -15,13 +17,16 @@ class ArcBridge extends tl {
   static byte[] index, group;
   static nf battle;
   static int[] input, awards;
-  static int opcode, accepted, current, round, checksum, ended, over, live;
+  static int opcode, accepted, animationTicks, current, round, checksum, ended, over, live;
   int a(int id, byte guard) { return 100; }
   jk d(byte guard) { return new jk(index, mj.a(index.length, (byte)-104, index), null); }
   byte[] a(int id, boolean guard) { return id == 0 ? group : null; }
 
   static void load(String[] names) {
     if (battle == null) dh.a(new eg(new ArcBridge(), false, 0), (byte)-66);
+    // Online Battle checks the multiplayer page sentinel before applying
+    // Arcane Zero Shield's first-round restriction to all wizards.
+    mj.p = -1;
     int size = names.length;
     int[][] colors = new int[size][18];
     int[][] spells = new int[size][16];
@@ -54,6 +59,7 @@ class ArcBridge extends tl {
   public static void main(String[] names) {
     if (input == null) return;
     accepted = 1;
+    animationTicks = 0;
     if (opcode == 57) load(names);
     if (opcode == 61) {
       battle.t(-111);
@@ -66,7 +72,7 @@ class ArcBridge extends tl {
         return;
       }
       battle.a(current, input[5], (byte)-107, input[6], input[1], input[2], input[4], input[0], input[3]);
-      battle.e((byte)72);
+      animationTicks = battle.e((byte)72);
     }
     if (opcode == 64) battle.e(true);
     if (opcode == 65) {
@@ -111,19 +117,33 @@ export async function createArcanistsEngine({assetDirectory, gamepack, toolsDire
   const fields = jvm.classes.ArcBridge.staticFields;
   fields.set('index:[B', container(path.join(assetDirectory, '255-1.bin')));
   fields.set('group:[B', container(path.join(assetDirectory, '1-0.bin')));
-  return async ({opcode, input, names}) => {
+  let canObserve = false, readField;
+  const step = async ({opcode, input, names}) => {
+    canObserve = false;
     fields.set('opcode:I', opcode);
     fields.set('input:[I', Int32Array.from(input));
     await jvm.run('ArcBridge', {args: names});
-    const result = Object.fromEntries(['accepted', 'current', 'round', 'checksum', 'ended', 'over', 'live']
+    const result = Object.fromEntries(['accepted', 'animationTicks', 'current', 'round', 'checksum', 'ended', 'over', 'live']
       .map(key => [key, fields.get(key + ':I')]));
     if (result.over) result.awards = Array.from(fields.get('awards:[I'));
+    canObserve = (opcode === 61 || opcode === 63) && !result.over && !result.ended;
     return result;
   };
+  // Only a local caller can request a snapshot. There is no new network
+  // command and normal matches incur no terrain-copy or planning cost.
+  step.observe = options => {
+    if (!canObserve) return null;
+    readField ??= createRequire(path.join(toolsDirectory, 'package.json'))('./src/core/objectModel').readField;
+    return arcanistsPosition(jvm, readField, options);
+  };
+  return step;
 }
 
 if (!isMainThread && workerData?.arcanists) {
   const step = await createArcanistsEngine(workerData.arcanists);
   // Only one step is in flight per room. A reply is required before the next request.
-  parentPort.on('message', async request => parentPort.postMessage(await step(request)));
+  parentPort.on('message', async request => {
+    if (request.observe) return replyArcanistsPosition(step, request);
+    parentPort.postMessage(await step(request));
+  });
 }

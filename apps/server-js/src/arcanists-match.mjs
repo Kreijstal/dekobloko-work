@@ -2,7 +2,9 @@ import {randomInt} from 'node:crypto';
 import {existsSync} from 'node:fs';
 import path from 'node:path';
 import {Worker} from 'node:worker_threads';
+import {createArcanistsRoomObserver} from './arcanists-position.mjs';
 import packets from './packets.js';
+import {arcanistsRoomMaps} from '../../launcher/browser-loader/local-computer.mjs';
 
 const {PacketBuilder} = packets;
 const durations = [6000, 4500, 3000, 2250, 1500, 1000, 500];
@@ -42,10 +44,11 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
   const playbacks = new Map();
   const names = members.map(player => player.accountName);
   let outfits, prestige, averageRating, drawRequested;
-  const [clock, theme, teams] = options;
+  const [clock, map, teams] = options;
+  const theme = arcanistsRoomMaps[map] === -1 ? randomInt(9) : arcanistsRoomMaps[map];
   const teamGame = teams === 1 && [4, 6].includes(members.length);
   const full = (1 << members.length) - 1;
-  let worker, pending, timeout, timer, deadline, history, seed, first, state;
+  let worker, pending, timeout, timer, settling, deadline, history, seed, first, state;
   let closed = false, finished, started, resignations, left, draws, rematches;
   let inputQueue, endRequested, lastMove, lastCast, movementTicks;
   let lastChecksum, moveGeneration;
@@ -139,6 +142,7 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
   }
 
   function stopWorker() {
+    clearTimeout(settling);
     clearTimeout(timer);
     clearTimeout(timeout);
     pending = null;
@@ -194,7 +198,7 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
     started = finished = drawRequested = false;
     outfits = members.map(profiles.loadout);
     prestige = members.map(player => profiles.get(player).prestige);
-    averageRating = rated ? Math.floor(members.reduce((sum, player) => sum + ratings.get(player).rating, 0) / members.length) : 0;
+    averageRating = Math.floor(members.reduce((sum, player) => sum + ratings.get(player).rating, 0) / members.length);
     draws = resignations = left = rematches = 0;
     seed = randomInt(0x100000000);
     first = randomInt(members.length);
@@ -271,7 +275,7 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
   }
 
   function pump() {
-    if (pending || !started || finished || closed) return;
+    if (pending || settling || !started || finished || closed) return;
     if (drawRequested) {
       started = false;
       clearTimeout(timer);
@@ -309,10 +313,28 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
           lastCast = action.bytes;
         }
         broadcast(63, new PacketBuilder().u32(state.round).raw(action.bytes.subarray(1)).finish());
-        if (state.over) return finish(state.current);
+        // The worker fast-forwards to rest. Give clients that many live
+        // ticks for the projectile, fuse, explosions and falling units.
+        if (action.fields[5] < 158 && state.animationTicks > 0) {
+          settling = setTimeout(() => {
+            settling = null;
+            afterAction();
+          }, state.animationTicks * tickMs);
+          return;
+        }
       }
-      pump();
+      afterAction();
     });
+  }
+
+  function afterAction() {
+    if (closed || finished) return;
+    if (!state.over) return pump();
+    // A fatal cast already finalized the engine. The client still needs
+    // both turn delimiters before results. Do not run game-over twice.
+    broadcast(64);
+    broadcast(65, Buffer.of(resignations));
+    finish(state.current);
   }
 
   function lastOpponent() {
@@ -373,6 +395,13 @@ export function createArcanistsMatch({members, options, send, finishMatch, start
 
   return {
     start, command, canResume, resync, spectatorCommand: reportMismatch,
+    // Available to a trusted local caller only. There is no client opcode.
+    observe: createArcanistsRoomObserver(seat => {
+      if (!worker || !started || pending || closed || finished || drawRequested || endRequested ||
+          inputQueue.length || state.current !== seat || state.over || state.ended ||
+          (resignations & (1 << seat))) return null;
+      return {worker, state, ticksRemaining: Math.ceil((deadline - performance.now()) / tickMs)};
+    }),
     resume(previous, player) {
       const seat = members.indexOf(previous);
       players.delete(previous);

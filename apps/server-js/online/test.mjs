@@ -4,16 +4,17 @@ import {once} from 'node:events';
 import fs from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
-import {kickaboutClub} from '../src/kickabout-club.mjs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import {test} from 'node:test';
+import {crc32, gunzipSync} from 'node:zlib';
 import {WebSocket, createWebSocketStream} from 'ws';
 import {createOnlineServer} from './server.mjs';
 import {loadCatalogGames} from '../src/catalog-server.mjs';
 import {loadArmiesMaps} from '../src/armies-maps.mjs';
 import {openCatalogState} from '../src/catalog-state.mjs';
+import {kickaboutClub} from '../src/kickabout-club.mjs';
 import {createArcanistsProfiles, wandCosts} from '../src/arcanists-profile.mjs';
 import {openTurnGameRatings} from '../src/turn-game-ratings.mjs';
 import {DUNGEON_RAIDERS} from '../src/dungeon-assault-data.mjs';
@@ -562,6 +563,15 @@ test('Arcanists shares rooms, chat and account preferences over TCP and WebSocke
     assert.equal((await nativePlayer.expect(10, atMode(6))).readBigUInt64BE(1), guestPlayer.playerId);
     assert.equal((await guestPlayer.expect(10, atMode(4))).readUInt16BE(1), roomId);
     await nativePlayer.expect(10, packet => packet[0] === 18 && packet.readBigUInt64BE(1) === guestPlayer.playerId);
+    const direct = Buffer.from('Private test');
+    guestPlayer.send(12, Buffer.concat([Buffer.of(2, 65, 0, direct.length), huffman.encode(direct)]));
+    for (const [peer, from, echo] of [[nativePlayer, guestPlayer, false], [guestPlayer, nativePlayer, true]]) {
+      const pm = await peer.expect(11, atMode(2));
+      assert.equal(pm.readBigUInt64BE(2), from.playerId);
+      assert.equal(pm.readUIntBE(10, 5) === 0, echo);
+      const offset = pm.indexOf(0, 16) + 1;
+      assert.equal(huffman.decode(pm.subarray(offset + 1), pm[offset]), direct.toString());
+    }
     const message = Buffer.from('Hello Arcanists');
     guestPlayer.send(12, Buffer.concat([Buffer.of(0, message.length), huffman.encode(message)]));
     const chat = await nativePlayer.expect(11);
@@ -574,8 +584,16 @@ test('Arcanists shares rooms, chat and account preferences over TCP and WebSocke
 
     nativePlayer.send(57);
     assert.equal((await nativePlayer.expect(11))[0], 129);
+    nativePlayer.send(10);
+    const left = await guestPlayer.expect(10, atMode(19));
+    assert.equal(left.readBigUInt64BE(1), nativePlayer.playerId);
+    assert.equal(left[9], 4);
+    const inherited = await guestPlayer.expect(10, atMode(20));
+    assert.equal(inherited.readBigUInt64BE(13), guestPlayer.playerId);
+    guestPlayer.send(11, Buffer.of(5, 3, 132, 0, 3, 0));
+    assert.equal((await guestPlayer.expect(10, atMode(20)))[1], 3);
+    await nativePlayer.expect(15);
     guestPlayer.send(10);
-    assert.equal((await nativePlayer.expect(10, atMode(19))).readBigUInt64BE(1), guestPlayer.playerId);
     assert.deepEqual(await guestPlayer.expect(15), Buffer.alloc(0));
   } finally {
     web.destroy();
@@ -629,7 +647,7 @@ test('Arcanists simulates turns across TCP and WebSockets with spectator replay'
     }
     const room = (await host.expect(10, packet => packet[0] === 4)).subarray(1, 3);
     const opening = await host.expect(57);
-    assert.deepEqual(opening.subarray(0, 8), Buffer.of(1, 3, 0, 1, 5, 220, 2, 0));
+    assert.deepEqual(opening.subarray(0, 8), Buffer.of(1, 2, 0, 1, 3, 232, 2, 0));
     assert.deepEqual(await guest.expect(57), Buffer.of(...opening.subarray(0, 7), 1, ...opening.subarray(8)));
     const first = opening.at(-1);
     const players = [host, guest];
@@ -778,19 +796,43 @@ test('Arcanists simulates turns across TCP and WebSockets with spectator replay'
     spectator.send(11, Buffer.of(10, 0, 0));
     await spectator.expect(59);
     const rankings = await requestRankings(current, 10);
-    assert.deepEqual(rankings[0], {name: null, wins: 1, draws: 0, losses: 0, rating: 1516});
+    assert.deepEqual(rankings[0], {name: null, wins: 1, draws: 0, losses: 0, rating: 1016});
     assert.equal(rankings[1].losses, 1);
-    assert.equal(rankings[1].rating, 1484);
+    assert.equal(rankings[1].rating, 984);
     const saved = openCatalogState(path.join(stateDirectory, game.internalName + '.json'));
     const profiles = createArcanistsProfiles(saved);
     assert.deepEqual(profiles.get(current), {earned: 1, purchases: 0n, prestige: 0});
     assert.equal(profiles.get(other).earned, 0);
     const ratings = openTurnGameRatings(saved.storage, saved.accountNameForId);
-    assert.deepEqual(ratings.get(current), {rating: 1516, games: 1, wins: 1, losses: 0, draws: 0});
+    assert.deepEqual(ratings.get(current), {rating: 1016, games: 1, wins: 1, losses: 0, draws: 0});
     current.send(61);
     assert.deepEqual(await other.expect(70), Buffer.of(1 << first));
     other.send(61);
-    await startFromRematchRoom(players[0], 59, 57);
+    const [rematchHost, rematchGuest] = players;
+    for (const peer of players) {
+      assert.deepEqual(await peer.expect(70, p => p[0] === 3), Buffer.of(3));
+      assert.deepEqual(await peer.expect(10, p => p[0] === 9), Buffer.of(9, ...room, 0));
+    }
+    const nextRoom = await rematchHost.expect(10, packet => packet[0] === 4);
+    assert.notDeepEqual(nextRoom.subarray(1, 3), room);
+    assert.deepEqual(nextRoom.subarray(3, 9), Buffer.of(2, 4, 152, 1, 3, 0));
+    const idBytes = nextRoom.subarray(1, 3);
+    assert.deepEqual(await rematchGuest.expect(10, p => p[0] === 11), Buffer.of(11, ...idBytes));
+    const hidden = await rematchGuest.expect(10, p => p[0] === 6);
+    assert.equal(hidden.readBigUInt64BE(1), rematchGuest.playerId);
+    assert.equal(hidden[9], 1);
+    assert.deepEqual(await rematchGuest.expect(10, p => p[0] === 13), Buffer.of(13, ...idBytes, 0));
+    assert.deepEqual((await rematchGuest.expect(10, p => p[0] === 4)).subarray(1, 3), idBytes);
+    for (const peer of players) {
+      for (const member of players) {
+        const row = await peer.expect(10, p => p[0] === 18);
+        assert.equal(row.readBigUInt64BE(1), member.playerId);
+      }
+      await peer.expect(10, p => p[0] === 8 && p[3] === 2);
+      await peer.expect(10, p => p[0] === 20);
+      await peer.expect(59);
+    }
+    rematchHost.send(57);
     for (const peer of players) {
       assert.equal((await peer.expect(57))[3], 0);
       await peer.expect(62);
@@ -1085,6 +1127,78 @@ test('Kickabout rated filters, cancellation, result, unrated rematch and standin
   const returning = await connect(stream, 1n);
   assert.deepEqual(await returning.expect(10, mode(22)), Buffer.of(22, 5, 236, 1));
   assert.deepEqual(await requestRankings(returning, 10), standings);
+});
+
+test('Void Hunters shares its three room types between TCP and WebSockets', {timeout: 10000}, async t => {
+  const {web, tcpPlayer, game} = await lobbyTransportPair(t, 'voidhunters', 92);
+  const enter = async (stream, preamble, id) => {
+    const client = await loginClient(stream, preamble, id, {10: -1, 11: -1, 13: -1, 14: 0, 15: 0},
+      {9: 0, 10: 0, 11: -1, 12: -1, 57: 0, 69: 1, 71: 0});
+    client.send(71);
+    client.send(69, Buffer.of(1), [1]);
+    client.send(9);
+    await client.expect(14);
+    assert.equal((await client.expect(10, packet => packet[0] === 23)).readBigUInt64BE(1), client.playerId);
+    return client;
+  };
+  try {
+    const host = await enter(web, [14, 0], 1n);
+    const guest = await enter(tcpPlayer, [12, 0, 0, 0, game.js5GameId, 0, 0, 0, 14, 0], 2n);
+    for (const [capacity, type] of [[5, 0], [8, 1], [6, 2], [2, 3], [8, 0]]) {
+      host.send(11, Buffer.of(4, capacity, 132, type));
+    }
+    const opening = await host.expect(10, packet => packet[0] === 4);
+    const room = opening.subarray(1, 3);
+    assert.deepEqual(opening.subarray(3, 7), Buffer.of(8, 4, 152, 0));
+    const nextRow = () => guest.expect(10, packet => packet[0] === 8 && packet.subarray(1, 3).equals(room));
+    assert.deepEqual((await nextRow()).subarray(3, 8), Buffer.of(1, 8, 4, 152, 0));
+    for (const [capacity, type, expected] of [[6, 1, 1], [6, 2, 1], [4, 2, 2]]) {
+      host.send(11, Buffer.of(5, capacity, 132, type));
+      assert.deepEqual((await nextRow()).subarray(4, 8), Buffer.of(capacity, 4, 152, expected));
+    }
+    guest.send(11, Buffer.of(8, ...room));
+    assert.deepEqual((await guest.expect(10, packet => packet[0] === 4)).subarray(1, 3), room);
+    await host.expect(10, packet => packet[0] === 18 && packet.readBigUInt64BE(1) === guest.playerId);
+    const message = Buffer.from('Hello pilots');
+    guest.send(12, Buffer.concat([Buffer.of(1, message.length), huffman.encode(message)]));
+    const chat = await host.expect(11);
+    assert.equal(chat[0], 1);
+    assert.equal(chat.readBigUInt64BE(2), guest.playerId);
+    guest.send(10);
+    await guest.expect(15);
+    assert.equal((await host.expect(10, packet => packet[0] === 19)).readBigUInt64BE(1), guest.playerId);
+  } finally {
+    web.destroy();
+    tcpPlayer.destroy();
+  }
+});
+
+test('Steel Sentinels accepts its design packet and enters an unrated room', {timeout: 10000}, async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'funorb-steelsentinels-online-'));
+  t.after(() => fs.rm(directory, {recursive: true, force: true}));
+  const game = {internalName: 'steelsentinels', js5GameId: 71, gamecrc: 1, assetRoot: '/assets/steelsentinels'};
+  const assetDirectory = path.join(directory, game.assetRoot);
+  await fs.mkdir(assetDirectory, {recursive: true});
+  await fs.writeFile(path.join(assetDirectory, '255-255.bin'), Buffer.alloc(5));
+  const url = await start(t, new Map([[game.internalName, game]]), directory, path.join(directory, 'state'));
+  const stream = createWebSocketStream(await open(url, game.internalName));
+  try {
+    const player = await loginClient(stream, [14, 0], 1n, {0: 0, 10: -1, 14: 0}, {11: -1, 63: -1});
+    for (const opcode of [65, 68, 70]) player.send(opcode);
+    player.send(63, Buffer.of(4, 1, 2, 3, 4), [1, 3]);
+    player.send(9);
+    await player.expect(14);
+    const mode = value => packet => packet[0] === value;
+    assert.equal((await player.expect(10, mode(23))).readBigUInt64BE(1), player.playerId);
+    player.send(11, Buffer.of(4, 12, 132, 1, 2, 5));
+    const room = await player.expect(10, mode(4));
+    assert.deepEqual(room.subarray(3, 9), Buffer.of(12, 4, 152, 1, 2, 5));
+    assert.equal(room.readBigUInt64BE(15), player.playerId);
+    player.send(0);
+    await player.expect(0);
+  } finally {
+    stream.destroy();
+  }
 });
 
 test('Chess players share moves, clocks and spectator replay across TCP and WebSockets', {timeout: 10000}, async t => {
@@ -6396,7 +6510,7 @@ test('catalog games share per-board rankings across TCP, WebSockets and restart'
   }
 });
 
-test('all 44 catalog WebSocket routes serve the signed master index and accept a seeded login', {
+test('all 44 catalog games serve their signed indexes and share logins across WebSockets and TCP', {
   timeout: 30000,
   skip: !process.env.FUNORB_PUBLIC_DIR && 'Set FUNORB_PUBLIC_DIR to the catalog assets',
 }, async t => {
@@ -6405,7 +6519,11 @@ test('all 44 catalog WebSocket routes serve the signed master index and accept a
   assert.equal(catalog.size, 44);
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'funorb-online-catalog-'));
   t.after(() => fs.rm(directory, {recursive: true, force: true}));
-  const url = await start(t, catalog, assets, directory);
+  const runtime = createOnlineServer({catalog, assets, stateDirectory: directory, origins: [origin], rsaKey});
+  runtime.server.listen(0, '127.0.0.1');
+  t.after(() => runtime.close());
+  await once(runtime.server, 'listening');
+  const url = 'http://127.0.0.1:' + runtime.server.address().port;
   const ids = new Set();
   for (const [slug, game] of catalog) {
     const master = await fs.readFile(path.join(assets, game.assetRoot, '255-255.bin'));
@@ -6418,6 +6536,7 @@ test('all 44 catalog WebSocket routes serve the signed master index and accept a
       assert.deepEqual(ack, Buffer.of(0), slug);
       assert.deepEqual(frame, Buffer.from(frameJs5Response(255, 255, master, false)), slug);
     } finally { client.terminate(); }
+    let webId;
     const account = await open(url, slug);
     try {
       let response = receive(account, 1);
@@ -6425,11 +6544,13 @@ test('all 44 catalog WebSocket routes serve the signed master index and accept a
       const [challenge] = await response;
       const login = loginPacket(challenge.subarray(1));
       const dungeonAssault = slug === 'dungeonassault';
-      response = receive(account, dungeonAssault ? 4 : 2);
+      const kickabout = slug === 'kickabout';
+      response = receive(account, dungeonAssault ? 4 : kickabout ? 3 : 2);
       account.send(Buffer.concat([login.wire, Buffer.of(login.keepalive)]));
       const [accepted, ...frames] = await response;
       assert.equal(accepted[0], 0, slug);
-      ids.add(accepted.readBigUInt64BE(2));
+      webId = accepted.readBigUInt64BE(2);
+      ids.add(webId);
       if (dungeonAssault) {
         const cipher = new crypto.IsaacCipher(login.seed.map(word => (word + 50) >>> 0));
         const [achievements, profile, reply] = frames;
@@ -6437,8 +6558,328 @@ test('all 44 catalog WebSocket routes serve the signed master index and accept a
         assert.equal(profile[0], (55 + cipher.next()) & 255);
         assert.equal(profile.length, 705);
         assert.deepEqual(reply, Buffer.of(cipher.next()));
+      } else if (kickabout) {
+        const cipher = new crypto.IsaacCipher(login.seed.map(word => (word + 50) >>> 0));
+        assert.deepEqual(frames[0], Buffer.concat([Buffer.of(70 + cipher.next(), 0, 200), kickaboutClub('A')]));
+        assert.deepEqual(frames[1], Buffer.of(cipher.next()));
       } else assert.deepEqual(frames[0], Buffer.of(login.outgoing), slug);
     } finally { account.terminate(); }
+    const listener = runtime.createTcpListener(slug);
+    listener.listen(0, '127.0.0.1');
+    await once(listener, 'listening');
+    const connect = () => net.createConnection(listener.address().port, '127.0.0.1');
+    const cache = connect();
+    try {
+      const expected = Buffer.concat([Buffer.of(0), Buffer.from(frameJs5Response(255, 255, master, false))]);
+      cache.write(js5Request(game));
+      const reader = tcp.makeSocketReader(cache);
+      const actual = Buffer.alloc(expected.length);
+      for (let offset = 0; offset < actual.length;) {
+        const chunk = await reader.recv(actual.length - offset);
+        assert.ok(chunk.length, slug);
+        offset += chunk.copy(actual, offset);
+      }
+      assert.deepEqual(actual, expected, slug);
+    } finally { cache.destroy(); }
+    const socket = connect();
+    try {
+      const preamble = Buffer.concat([js5Request(game).subarray(0, 8), Buffer.of(14, 0)]);
+      const player = await loginClient(socket, preamble, 1n, {0: 0, 54: -1, 55: 704, 70: -2});
+      assert.equal(player.playerId, webId, slug);
+      player.send(0);
+      assert.equal((await player.expect(0)).length, 0, slug);
+    } finally { socket.destroy(); }
   }
   assert.equal(ids.size, catalog.size);
+});
+
+test('Void Hunters runs Sandbox across TCP and WebSockets with live spectator catch-up', {
+  timeout: 90000,
+  skip: !existsSync(process.env.VOID_HUNTERS_GAMEPACK || path.join(import.meta.dirname, '../../../.work/gamepacks/voidhunters.jar')) ||
+    !existsSync(path.join(process.env.JAVA_TOOLS_DIR || path.join(import.meta.dirname, '../../../../java-tools'), 'src/core/jvm.js')),
+}, async t => {
+  const {web, tcpPlayer, game, url} = await lobbyTransportPair(t, 'voidhunters', 92);
+  const spectator = createWebSocketStream(await open(url, game.internalName));
+  const enter = async (socket, preamble, id) => {
+    const client = await loginClient(socket, preamble, id, {0: 0, 10: -1, 11: -1, 13: -1, 14: 0, 15: 0, 57: -2, 58: -2, 59: 0,
+      62: 1, 63: 1, 64: 1, 65: 1, 66: 1, 68: -1, 69: -1, 70: 4, 71: -1},
+      {9: 0, 10: 0, 11: -1, 57: 0, 59: 0, 61: 0, 62: -1, 64: 8});
+    client.send(9);
+    await client.expect(14);
+    return client;
+  };
+  async function opening(client, opcode) {
+    const parts = [];
+    let offset = 0, total;
+    do {
+      const chunk = await client.expect(opcode);
+      total ??= chunk.readUInt32BE();
+      assert.equal(chunk.readUInt32BE(), total);
+      assert.equal(chunk.readUInt32BE(4), offset);
+      assert.equal(chunk.readUInt16BE(8), chunk.length - 10);
+      parts.push(chunk.subarray(10));
+      offset += chunk.length - 10;
+    } while (offset < total);
+    assert.equal(offset, total);
+    return gunzipSync(Buffer.concat(parts));
+  }
+  try {
+    const host = await enter(web, [14, 0], 1n);
+    const guest = await enter(tcpPlayer, [12, 0, 0, 0, game.js5GameId, 0, 0, 0, 14, 0], 2n);
+    const viewer = await enter(spectator, [14, 0], 3n);
+    host.send(11, Buffer.of(4, 4, 132, 2));
+    const room = (await host.expect(10, packet => packet[0] === 4)).subarray(1, 3);
+    guest.send(11, Buffer.of(8, ...room));
+    await host.expect(10, packet => packet[0] === 18 && packet.readBigUInt64BE(1) === guest.playerId);
+    host.send(57);
+    const first = await opening(host, 57);
+    assert.equal(first[0], 2);
+    assert.deepEqual(first.subarray(5), Buffer.of(0, 2, 1, 0, 65, 0, 1, 0, 66, 0, 0, 0));
+    const second = await opening(guest, 57);
+    assert.deepEqual(first.subarray(0, -2), second.subarray(0, -2));
+    assert.deepEqual(second.subarray(-2), Buffer.of(1, 0));
+    const initial = await host.expect(69);
+    assert.equal(initial.readUInt32BE(), 0);
+    assert.equal(initial[8], 128);
+    assert.deepEqual(await guest.expect(69), initial);
+    const ping = await guest.expect(70);
+    guest.send(64, Buffer.concat([ping, Buffer.of(0, 0, 0, 100)]));
+    assert.equal((await guest.expect(71))[8], 2);
+    // Native serialization of PlayerReady(1) and a vote at tick 101.
+    guest.send(62, Buffer.from('AABkkAAAABAAAAAAAAAAAAAA', 'base64'));
+    guest.send(62, Buffer.from('AABlAASAAADIf///g0AAAAAIAAAAGA==', 'base64'), [2, 7]);
+    const action = await host.expect(68);
+    assert.equal(action.toString('base64'), 'AABlCABIAAAMh///+DQAAAAAgAAAAYA=');
+    assert.deepEqual(await guest.expect(68), action);
+    await host.expect(69, packet => packet.readUInt32BE() > 0);
+    viewer.send(11, Buffer.of(10, ...room));
+    const snapshot = await opening(viewer, 58);
+    assert.deepEqual(snapshot.subarray(0, 15), first.subarray(0, 15));
+    assert.deepEqual(snapshot.subarray(15, 17), Buffer.of(255, 1));
+    assert.equal(crc32(snapshot.subarray(17, -4)), snapshot.readUInt32BE(snapshot.length - 4));
+    assert.deepEqual(await viewer.expect(68), action);
+    const catchUp = await viewer.expect(69);
+    assert.ok(catchUp.readUInt32BE() > 0);
+    assert.equal(catchUp[8], 128);
+    const live = await viewer.expect(69);
+    assert.ok(live.readUInt32BE() > catchUp.readUInt32BE());
+    assert.equal(live[8], 0);
+    const applied = await viewer.expect(69, packet => packet.readUInt32BE() > 101);
+    assert.deepEqual(await guest.expect(69, packet => packet.readUInt32BE() === applied.readUInt32BE()), applied);
+    host.send(59);
+    assert.deepEqual(await guest.expect(63), Buffer.of(1));
+    guest.send(59);
+    assert.deepEqual(await host.expect(63, p => p[0] === 3), Buffer.of(3));
+    await viewer.expect(62);
+    guest.send(10);
+    await host.expect(59);
+    await guest.expect(15);
+  } finally {
+    spectator.destroy();
+    tcpPlayer.destroy();
+    web.destroy();
+  }
+});
+
+test('Void Hunters saved blueprint and hints survive a WebSocket to TCP reconnect', {timeout: 10000}, async t => {
+  const {web, tcpPlayer, game} = await lobbyTransportPair(t, 'voidhunters', 92);
+  const connect = (socket, preamble) => loginClient(socket, preamble, 1n, {5: -1}, {6: -1});
+  function checked(bytes) {
+    return new packets.PacketBuilder().raw(bytes).u32(crc32(bytes)).finish();
+  }
+  try {
+    const host = await connect(web, [14, 0]);
+    host.send(6, Buffer.of(0));
+    assert.deepEqual(await host.expect(5), checked(Buffer.of(0, 0)));
+    // PlayerGameData.writeState, four hints and component words [3,0,13,1,13].
+    const data = Buffer.from('AQSoKIAAAAAGGjo=', 'base64');
+    const write = checked(Buffer.of(1, data.length, ...data));
+    host.send(6, write, [2, 4]);
+    assert.deepEqual(await host.expect(5), Buffer.of(1, ...write.subarray(-4)));
+    web.destroy();
+    const guest = await connect(tcpPlayer, [12, 0, 0, 0, game.js5GameId, 0, 0, 0, 14, 0]);
+    guest.send(6, Buffer.of(0));
+    assert.deepEqual(await guest.expect(5), checked(Buffer.of(0, data.length, ...data)));
+  } finally {
+    web.destroy();
+    tcpPlayer.destroy();
+  }
+});
+
+test('Steel Sentinels synchronizes commands, spectator replay, forfeits and rematches across TCP and WebSockets', {
+  timeout: 90000,
+  skip: !existsSync(process.env.STEEL_SENTINELS_GAMEPACK || path.join(import.meta.dirname, '../../../.work/gamepacks/steelsentinels.jar')) ||
+    !existsSync(path.join(process.env.JAVA_TOOLS_DIR || path.join(import.meta.dirname, '../../../../java-tools'), 'src/core/jvm.js')),
+}, async t => {
+  const {web, tcpPlayer, game, url} = await lobbyTransportPair(t, 'steelsentinels', 71);
+  const viewerSocket = createWebSocketStream(await open(url, game.internalName));
+  const enter = async (socket, preamble, id) => {
+    const client = await loginClient(socket, preamble, id, {0: 0, 10: -1, 11: -1, 13: -1, 14: 0, 15: 0, 57: -2, 58: -2, 59: 0,
+      62: 4, 63: 1, 64: 1, 65: 1, 66: 1, 69: 19, 71: 12, 76: 5}, {11: -1, 63: -1});
+    client.send(63, Buffer.of(4, 7, 2, 3, 4));
+    client.send(9);
+    await client.expect(14);
+    return client;
+  };
+  try {
+    const host = await enter(web, [14, 0], 1n);
+    const guest = await enter(tcpPlayer, [12, 0, 0, 0, game.js5GameId, 0, 0, 0, 14, 0], 2n);
+    const viewer = await enter(viewerSocket, [14, 0], 3n);
+    // Moon terrain is generated without the foreground archives.
+    host.send(11, Buffer.of(4, 2, 132, 1, 0, 3));
+    const room = (await host.expect(10, packet => packet[0] === 4)).subarray(1, 3);
+    guest.send(11, Buffer.of(8, ...room));
+    await host.expect(10, packet => packet[0] === 18 && packet.readBigUInt64BE(1) === guest.playerId);
+    host.send(57);
+    const first = await host.expect(57);
+    const second = await guest.expect(57);
+    assert.equal(first.readUInt32BE() % 8, 3);
+    assert.deepEqual(first.subarray(4, 15), Buffer.of(1, 0, 0, 0, 0, 2, 0, 65, 0, 20, 55));
+    assert.deepEqual(first.subarray(0, -5), second.subarray(0, -5));
+    assert.equal(first.at(-5), 0);
+    assert.equal(second.at(-5), 1);
+    assert.deepEqual(await host.expect(71), await guest.expect(71));
+    const move = Buffer.alloc(18);
+    move[0] = 6;
+    move[1] = 255;
+    move.writeInt32BE(25, 2);
+    guest.send(64, Buffer.of(10, ...move.subarray(1)));
+    guest.send(64, move, [2, 9]);
+    const action = Buffer.of(1, ...move);
+    assert.deepEqual(await guest.expect(69), action);
+    assert.deepEqual(await host.expect(69), action);
+    const live = await host.expect(71, p => p.readInt32BE() >= 25);
+    assert.equal(live.readInt32BE(), live.readInt32BE(8));
+    viewer.send(11, Buffer.of(10, ...room));
+    const opening = await viewer.expect(58);
+    assert.deepEqual(opening.subarray(0, -5), first.subarray(0, -5));
+    assert.equal(opening.at(-5), 255);
+    assert.ok(opening.readInt32BE(opening.length - 4) >= 25);
+    assert.deepEqual(await viewer.expect(69), action);
+    const clock = await viewer.expect(71);
+    assert.deepEqual(await guest.expect(71, p => p.readInt32BE() === clock.readInt32BE()), clock);
+    guest.send(60);
+    assert.deepEqual(await viewer.expect(64), Buffer.of(2));
+    const cancel = await host.expect(76);
+    assert.equal(cancel[0], 1);
+    assert.equal((await viewer.expect(62)).readInt32BE(), cancel.readInt32BE(1));
+    host.send(61);
+    assert.deepEqual(await guest.expect(65), Buffer.of(1));
+    guest.send(61);
+    await startFromRematchRoom(host, 59, 57);
+    await host.expect(57);
+    await viewer.expect(58);
+    host.send(59);
+    assert.deepEqual(await guest.expect(63), Buffer.of(1));
+    guest.send(59);
+    await viewer.expect(62);
+    guest.send(10);
+    await host.expect(59);
+    await guest.expect(15);
+  } finally {
+    viewerSocket.destroy();
+    tcpPlayer.destroy();
+    web.destroy();
+  }
+});
+
+test('Bachelor Fridge shares profiles, arena selection, turns, spectators and results over TCP and WebSockets', {
+  timeout: 75000, skip: !process.env.FUNORB_PUBLIC_DIR ||
+    !existsSync(process.env.BACHELOR_FRIDGE_GAMEPACK || path.join(import.meta.dirname, '../../../.work/gamepacks/bachelorfridge.jar')) ||
+    !existsSync(path.join(process.env.JAVA_TOOLS_DIR || path.join(import.meta.dirname, '../../../../java-tools'), 'src/core/jvm.js')),
+}, async t => {
+  const {web, tcpPlayer, game, url, directory} = await lobbyTransportPair(t, 'bachelorfridge', 70);
+  const viewerSocket = createWebSocketStream(await open(url, game.internalName));
+  const enter = async (socket, preamble, id) => {
+    const client = await loginClient(socket, preamble, id, {0: 0, 6: -2, 10: -1, 11: -1, 13: -1, 14: 0, 15: 0, 57: -2, 58: -2, 59: 0,
+      60: 7, 62: -1, 63: 1, 64: 1, 65: 1, 66: 1, 67: 1, 69: -2, 73: -2, 74: -2, 75: 2, 78: -2, 79: -2},
+    {11: -1, 58: -1, 80: -2});
+    client.send(64);
+    assert.equal((await client.expect(69)).readInt32BE(17), 500);
+    client.send(9);
+    await client.expect(14);
+    return client;
+  };
+  try {
+    for (const file of ['255-15.bin', '255-16.bin', '15-0.bin', '15-1.bin', '16-0.bin']) {
+      await fs.copyFile(path.join(process.env.FUNORB_PUBLIC_DIR, 'game-assets/bachelorfridge', file),
+        path.join(directory, game.assetRoot, file));
+    }
+    const host = await enter(web, [14, 0], 1n);
+    const guest = await enter(tcpPlayer, [12, 0, 0, 0, game.js5GameId, 0, 0, 0, 14, 0], 2n);
+    const viewer = await enter(viewerSocket, [14, 0], 3n);
+    host.send(78);
+    assert.equal((await host.expect(78))[71], 0);
+    host.send(80, Buffer.of(1, 0, 2), [2, 4]);
+    assert.deepEqual((await host.expect(79)).subarray(0, 4), Buffer.of(1, 14, 0, 3));
+    host.send(79);
+    host.send(64);
+    assert.equal((await host.expect(69)).readInt32BE(17), 100);
+    host.send(11, Buffer.of(4, 2, 132, 0, 0, 0, 0, 0));
+    const room = (await host.expect(10, packet => packet[0] === 4)).subarray(1, 3);
+    guest.send(11, Buffer.of(8, ...room));
+    await host.expect(10, packet => packet[0] === 18 && packet.readBigUInt64BE(1) === guest.playerId);
+    host.send(57);
+    const first = await host.expect(57);
+    assert.deepEqual(first.subarray(0, 7), Buffer.of(0, 0, 3, 1, 0, 2, 0));
+    assert.deepEqual((await guest.expect(57)).subarray(7), first.subarray(7));
+    assert.equal(first.at(-65), 3);
+    host.send(68, Buffer.of(7));
+    guest.send(68, Buffer.of(7));
+    const initial = await host.expect(73);
+    assert.deepEqual(await guest.expect(73), initial);
+    assert.equal(initial.readUInt16BE(), 1);
+    assert.deepEqual(await guest.expect(75), await host.expect(75));
+    const pass = Buffer.of(1, 255, 255, 255, 255, 255, 255, 255);
+    const move = Buffer.of(1, 2, 0, 0, 0, 11, 255, 255, 255, 255, 255, 255);
+    guest.send(58, move); // Wrong seat, followed by its actual order.
+    host.send(58, move);
+    guest.send(58, pass);
+    assert.equal((await guest.expect(60)).readUInt16BE(), 2);
+    const update = await guest.expect(74);
+    assert.deepEqual(await host.expect(74), update);
+    host.send(96);
+    guest.send(96);
+    await host.expect(75);
+    viewer.send(11, Buffer.of(10, ...room));
+    const snapshot = await viewer.expect(58);
+    assert.equal(snapshot[6], 255);
+    assert.equal(snapshot.readUInt16BE(15), 2);
+    guest.send(60);
+    assert.deepEqual(await viewer.expect(64), Buffer.of(2));
+    const result = await viewer.expect(62);
+    assert.equal(result.length, 65);
+    assert.equal(result[0], 0);
+    assert.deepEqual(await host.expect(62), result);
+    host.send(61);
+    await guest.expect(66);
+    guest.send(61);
+    await startFromRematchRoom(host, 59, 57);
+    await host.expect(57);
+    await guest.expect(57);
+    host.send(59);
+    await guest.expect(63);
+    guest.send(59);
+    assert.equal((await host.expect(62))[0], 255);
+    guest.send(10);
+    await host.expect(59);
+    await guest.expect(15);
+    host.send(11, Buffer.of(9, ...room));
+    for (const client of [host, viewer]) {
+      client.send(11, Buffer.of(0));
+      await client.expect(10, p => p[0] === 2);
+      client.send(11, Buffer.of(2, 1, 0, 2, 33, 17, 1));
+      await client.expect(10, p => p[0] === 3);
+    }
+    await host.expect(57);
+    await viewer.expect(57);
+    viewer.send(60);
+    assert.equal((await host.expect(62))[0], 0);
+    assert.deepEqual((await requestRankings(host, 10))[0], {name: null, wins: 1, draws: 0, losses: 0, rating: 1516});
+    assert.deepEqual((await requestRankings(viewer, 10))[0], {name: null, wins: 0, draws: 0, losses: 1, rating: 1484});
+  } finally {
+    viewerSocket.destroy();
+    tcpPlayer.destroy();
+    web.destroy();
+  }
 });

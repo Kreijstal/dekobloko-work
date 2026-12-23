@@ -22,13 +22,13 @@ export function createChatModel() {
       const prompt = !job.done && job.prompt();
       if (prompt) {
         timer = setTimeout(failed, 120000);
-        try { worker.postMessage(prompt); } catch { failed(); }
+        try { worker.postMessage({...prompt, expires: job.expires}); } catch { failed(); }
         return;
       }
       queue.shift();
       job.cancel();
     }
-    timer = setTimeout(release, 120000);
+    timer = setTimeout(release, 60000);
   }
   return (prompt, deliver, fallback) => {
     if (Date.now() < retryAfter || queue.length >= 4 || typeof Worker !== 'function') {
@@ -36,7 +36,7 @@ export function createChatModel() {
       return;
     }
     const job = {
-      prompt, done: false,
+      prompt, done: false, expires: Date.now() + 12000,
       cancel() { job.done = true; clearTimeout(job.deadline); },
       finish(reply) {
         if (job.done) return;

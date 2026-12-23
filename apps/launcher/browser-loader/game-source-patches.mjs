@@ -1,3 +1,6 @@
+import {patchMenuBackgrounds, patchSpriteRows} from './sprite-rows.mjs';
+import {patchColourBuckets, patchTerrain} from './terrain-rows.mjs';
+
 // Select the byte-buffer RSA operation by its typed parameters and serialization
 // shape. Parameter spellings change as readable exports improve. JS5 signature
 // verification uses retained keys and must keep the original modulus.
@@ -809,4 +812,97 @@ export function patchKickaboutComputerMatch(source, sourcePath) {
             return;
           }
           ServerTextTemplate.setLoadingDestination(0, 115);`);
+}
+
+export function patchRaster(source, path) {
+  const [, slug, file] = path.split('/');
+  if (!['wizardrun', 'arcanistsmulti'].includes(slug) || source.includes('int browserClearCount')) return source;
+  if (file === 'SoftwareRasterizer.java') {
+    const [pixels, size] = slug === 'wizardrun' ? ['pixels', 'width * height'] : ['field_l', 'field_e * field_j'];
+    return source.replace('final static void clear() {', `$&
+        int browserClearCount = ${size};
+        if (${pixels} != null && browserClearCount > 0 && browserClearCount <= ${pixels}.length) {
+          java.util.Arrays.fill(${pixels}, 0, browserClearCount, 0);
+          return;
+        }`);
+  }
+  if (slug === 'wizardrun' && file === 'Sprite.java' && !source.includes('int browserCopyCount')) {
+    // Preserve the forward loop for aliased, clipped or strided copies.
+    return source.replace(/void copyOpaqueRows\(int\[\] param0, int\[\] param1, int param2, int param3, int param4, int param5, int param6, int param7\) \{/, `$&
+        if (param6 == 0 && param7 == 0 && param0 != param1 && param4 > 0 && param5 > 0 &&
+            param4 <= Integer.MAX_VALUE / param5) {
+          int browserCopyCount = param4 * param5;
+          System.arraycopy(param1, param2, param0, param3, browserCopyCount);
+          return;
+        }`);
+  }
+  if (slug === 'arcanistsmulti' && file === 'ArcanistsMulti.java') return patchMenuBackgrounds(source);
+  if (slug === 'arcanistsmulti' && (file === 'Sprite.java' || file === 'IndexedSprite.java')) {
+    return patchSpriteRows(source, file);
+  }
+  if (slug === 'arcanistsmulti' && file === 'ColourBucketTable.java') return patchColourBuckets(source);
+  if (slug === 'arcanistsmulti' && file === 'Battle.java') return patchTerrain(source);
+  if (slug !== 'arcanistsmulti' || file !== 'BattleScreen.java') return source;
+  // Every wave subtracts a nonnegative displacement from a base of
+  // at most 22 + 32 + 8 pixels. Below the clip, keep advancing the wave
+  // phase and resetting the clip, but skip the per-column trig and draws.
+  source = source.replace(/private final void (drawScene|drawWater)\([^]*?\n    \}/g, (method, name) => {
+    if (method.includes('browserWaveWidth')) return method;
+    const scene = name === 'drawScene';
+    const first = scene ? 'for (int var9 = 0;' : 'for (int var7 = 0;';
+    const loops = scene ? /for \(int var9(?:Lifetime[12])? = 0; [^;]+;/g : /for \(int var7(?:Lifetime1)? = 0; [^;]+;/g;
+    const headers = method.match(loops);
+    if (headers?.length !== (scene ? 3 : 2) ||
+        !headers.every(header => header.includes('EmailLoginCredentials.field_f'))) return method;
+    const hidden = scene
+      ? 'param1 <= -82 && this.field_V.arenaHeight - param3 + (var7Lifetime1 >> 1) >= SoftwareRasterizer.field_k + 64'
+      : 'var6 >= SoftwareRasterizer.field_k + 64 && var6 >= EmailLoginCredentials.field_j + 64';
+    return method.replace(loops, header => header.replace('EmailLoginCredentials.field_f', 'browserWaveWidth'))
+      .replace(first, `int browserWaveWidth = ${hidden} ? 0 : EmailLoginCredentials.field_f;
+          $&`);
+  });
+  // Cache only the cleared, scaled sky. The camera, clip and raster size
+  // determine its visible pixels. Water and destructible terrain draw later.
+  const start = 'private final void drawScene(int param0, byte param1, int param2, int param3) {';
+  const reset = 'final void renderBackgroundImage(int param0) {';
+  const clear = 'SoftwareRasterizer.clear();';
+  const scale = /if \(960 < EmailLoginCredentials.field_j\) \{\s+SceneTabbedPanel.field_Tb.drawScaled\(var5_intLifetime1, 0, 1280, EmailLoginCredentials.field_j\);\s+\} else \{\s+SceneTabbedPanel.field_Tb.drawScaled\(var5_intLifetime1, var6, 1280, 960\);\s+\}/;
+  const index = source.indexOf(start);
+  const scene = source.slice(index);
+  if (index < 0 || !source.includes(reset) || !scene.includes(clear) || !scale.test(scene)) return source;
+  return (source.slice(0, index) + scene.replace(clear, '').replace(scale, `drawBrowserSky(var5_intLifetime1, var6);`))
+    .replace(reset, `$&
+        skyPixels = null;`)
+    .replace(start, `private int[] skyPixels;
+    private int skyX, skyY, skyWidth, skyHeight, skyScale;
+
+    private void drawBrowserSky(int x, int y) {
+        int w = SoftwareRasterizer.field_e, h = SoftwareRasterizer.field_j;
+        int scale = EmailLoginCredentials.field_j;
+        boolean full = SoftwareRasterizer.field_i == 0 && SoftwareRasterizer.field_c == 0 &&
+            SoftwareRasterizer.field_h == w && SoftwareRasterizer.field_k == h &&
+            w > 0 && h > 0 && w <= 1048576 / h;
+        Sprite sky = SceneTabbedPanel.field_Tb;
+        if (full && scale <= 960 && sky != null && sky.field_x == 0 && sky.field_o == 0 &&
+            sky.field_q == 640 && sky.field_n == 640 && sky.field_y == 480 && sky.field_w == 480 &&
+            BrowserSpriteRows.sky(SoftwareRasterizer.field_l, sky.field_A, -x, -y, w, h)) return;
+        if (full && skyPixels != null && x == skyX && y == skyY &&
+            w == skyWidth && h == skyHeight && scale == skyScale) {
+          System.arraycopy(skyPixels, 0, SoftwareRasterizer.field_l, 0, w * h);
+          return;
+        }
+        SoftwareRasterizer.clear();
+        SceneTabbedPanel.field_Tb.drawScaled(x, scale > 960 ? 0 : y, 1280, scale > 960 ? scale : 960);
+        if (full) {
+          if (skyPixels == null || skyPixels.length != w * h) skyPixels = new int[w * h];
+          System.arraycopy(SoftwareRasterizer.field_l, 0, skyPixels, 0, w * h);
+          skyX = x;
+          skyY = y;
+          skyWidth = w;
+          skyHeight = h;
+          skyScale = scale;
+        }
+    }
+
+    $&`);
 }

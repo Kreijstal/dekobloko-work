@@ -31,10 +31,10 @@ async function load() {
   return { rt, model, codec: tokenizer(JSON.parse(new TextDecoder().decode(tok))) };
 }
 let engine;
-self.onmessage = async ({ data: { text, context, history } }) => {
+self.onmessage = async ({ data: { text, context, history, expires } }) => {
   try {
     const { rt, model, codec } = await (engine ??= load());
-    self.postMessage({ reply: await generate(rt, model.signatures.decode, codec, text, context, history) });
+    self.postMessage({ reply: await generate(rt, model.signatures.decode, codec, text, context, history, expires) });
   } catch (error) {
     self.postMessage({ error: String(error) });
   }
@@ -132,13 +132,22 @@ function tokenizer({ model: { vocab, merges } }) {
     },
   };
 }
-async function generate(rt, runner, codec, text, context, history) {
+async function generate(rt, runner, codec, text, context, history, expires) {
+  // The host may have delivered the fallback while the model was loading.
+  if (Date.now() >= expires) return '';
   const encode = codec.encode;
   // KLM ChatML template with thinking disabled. Only the template supplies special IDs.
   const message = (role, body) => [4096, ...encode(role + '\n' + body), 4097, ...encode('\n')];
+  // Each prompt token costs a full decode. Keep complete recent exchanges.
+  const prior = [];
+  for (let i = history.length - 1; i >= 0; i--) {
+    const turn = [...message('user', history[i].text), ...message('assistant', history[i].reply)];
+    if (prior.length + turn.length > 48) break;
+    prior.unshift(...turn);
+  }
   const ids = [
     ...message('system', context + ' Chat in one short line under 70 characters.\n\n/no_think'),
-    ...history.flatMap(turn => [...message('user', turn.text), ...message('assistant', turn.reply)]),
+    ...prior,
     ...message('user', text),
     4096,
     ...encode('assistant\n'),
@@ -150,7 +159,12 @@ async function generate(rt, runner, codec, text, context, history) {
   const tokens = [];
   let cache = {};
   const inputs = runner.getInputDetails();
+  const outputs = runner.getOutputDetails();
   for (let pos = 0; pos < ids.length; pos++) {
+    if (Date.now() >= expires) {
+      tokens.length = 0;
+      break;
+    }
     const mask = new Float32Array(4096).fill(-1e9, pos + 1);
     const args = inputs.map(({ name, shape }) => {
       if (cache[name]) return cache[name];
@@ -166,7 +180,7 @@ async function generate(rt, runner, codec, text, context, history) {
     });
     const results = await runner.run(args);
     args.forEach((a) => a.delete());
-    cache = Object.fromEntries(runner.getOutputDetails().map((d, i) => [d.name, results[i]]));
+    cache = Object.fromEntries(outputs.map((d, i) => [d.name, results[i]]));
     const logits = cache.logits;
     delete cache.logits;
     if (pos === ids.length - 1) {

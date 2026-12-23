@@ -10,8 +10,8 @@ its authoritative lobby and match engine on both transports.
 
 In multiplayer games, creating or joining a room removes a player from the
 available list until they leave the room. They stay connected for chat and
-friends. When all players accept a rematch, the client returns to the same
-room with the same players and settings. The host can edit the options and
+friends. When all players accept a rematch, Arcanists opens a new room
+with the returning players and settings. Other games generally reuse the room. The host can edit the options and
 press **Start Game**. The next match is unrated, even after a rated game.
 
 Chess supports tables, invitations, server-controlled moves and clocks, spectator replay,
@@ -199,13 +199,30 @@ Set `KICKABOUT_GAMEPACK` to override `.work/gamepacks/kickabout.jar` and
 dependencies and generated JRE index. A JDK is only needed for native tests.
 `KICKABOUT_MAX_MATCHES` defaults to two concurrent matches per process.
 
+Void Hunters supports unrated War rooms for up to eight players, Blueprints
+for six and Sandbox for four over TCP and WebSockets. The server runs the
+gamepack's Carousel simulation in the JavaScript JVM at a target of 50 ticks
+per second. It assigns seats, validates timed player actions and ship designs,
+sends checksums and handles votes, departures, draws and rematches. Spectators
+join from a compressed snapshot and receive outstanding actions. The account
+service saves the client's blueprint and tutorial hints. Rated play is pending.
+
+Set `VOID_HUNTERS_GAMEPACK` to override `.work/gamepacks/voidhunters.jar`.
+The JavaScript JVM uses the same `JAVA_TOOLS_DIR` as Kickabout. A cold start
+can take tens of seconds, and a match can use over 1 GiB. The default limit
+is one concurrent simulation per process, configurable with
+`VOID_HUNTERS_MAX_MATCHES`.
+
 Arcanists supports unrated rooms, rated matchmaking, invitations and chat
 across TCP and WebSockets. Battles use the original gamepack's deterministic
 simulation in the JavaScript JVM. The server chooses a seed and starting player,
 checks unit ownership, movement and spell requests, enforces turn timers and
 sends the client checksum after each turn. Spectators replay the battle from
 its seed before receiving live actions. Players can resign, agree to a draw or
-vote for an unrated rematch. Ratings use the shared Elo service with a shared
+vote for an unrated rematch. New Arcanists players start at 1000. The host
+seat passes to the next player when the host leaves a waiting room.
+The server uses the gamepack's simulation ticks to delay turn completion
+until the cast resolves, including timed bombs. Ratings use the shared Elo service with a shared
 first place for a winning team. This is a local scoring policy. Rated matches
 pass the table's mean Elo (rounded down) and each player's prestige to the
 gamepack for wand awards. Resigning players receive no wands. Ratings and
@@ -230,6 +247,42 @@ per process, configurable with `ARCANISTS_MAX_BATTLES`. The server releases
 the worker when the battle ends. Starting a new battle, including a rematch,
 can take tens of seconds and use over 1 GiB. If the gamepack or runtime is
 absent, players can still enter the lobby and create unrated rooms.
+
+Bachelor Fridge saves each account's food purchases, placements, hatches,
+feeding unlocks, equipped moves, freezer slots and tutorial progress. The server
+loads food prices and unlocks from JS5 archive 16. Food spoilage runs in the
+client. Partly aged food starts fresh on re-entry. Dirt, currency rewards and
+achievements are pending.
+
+The arena supports two to four players, three to six creatures per team and
+all three game modes. Rated matchmaking uses the shared Elo service. A winner
+places first and the other players tie for second. Rematches are unrated.
+Players select from their live creatures. Accounts with too few creatures
+receive temporary starters for that battle. The server tracks order deadlines,
+resolves each turn in the JavaScript JVM, sends checksums and statistics, and
+provides a board snapshot to spectators joining mid-match. Arena maps and
+creature definitions come from archives 15 and 16 of the catalog cache.
+Set `BACHELOR_FRIDGE_GAMEPACK` to override
+`.work/gamepacks/bachelorfridge.jar` and `BACHELOR_FRIDGE_MAX_MATCHES` to
+change the default of one arena per process. The worker uses `JAVA_TOOLS_DIR`
+as described above.
+
+Steel Sentinels supports unrated matches over TCP and WebSockets on War
+Zone, Lost World, City, Moon, Star Fleet and the two-player co-op campaign.
+The server runs the original simulation in a JavaScript JVM worker, loads
+terrain from JS5 archives 5 and 13, assigns seats and schedules commands.
+Clients receive the game clock and checksums. Spectators replay the opening
+and command history. Players can offer a draw, forfeit or vote for a rematch.
+The gamepack's preset designs are supported. Unknown designs use the default
+Slave. Custom designs, designer purchases and rated play remain pending.
+The client uses one-byte vote masks, so it only displays the first eight
+seats' votes in larger rooms.
+
+Set `STEEL_SENTINELS_GAMEPACK` to override
+`.work/gamepacks/steelsentinels.jar`. The simulation uses the same
+`JAVA_TOOLS_DIR` as Kickabout and runs one match per process by default.
+Set `STEEL_SENTINELS_MAX_MATCHES` to change this limit. Co-op can run
+below the target of 50 ticks per second on busy hosts.
 
 ## Recovering a match
 

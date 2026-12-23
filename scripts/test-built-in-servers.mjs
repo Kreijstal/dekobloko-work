@@ -1327,6 +1327,7 @@ test('Arcanists loads KLM only for eligible free-text PMs and rechecks recipient
   assert.equal(pm('Do you play?').length, 1);
   const [worker] = workers;
   assert.equal(worker.messages[0].text, 'Do you play?');
+  assert.ok(worker.messages[0].expires > Date.now());
   assert.match(worker.messages[0].context, /Arcanists.*lobby/);
   assert.deepEqual(worker.messages[0].history, [{text: 'hello', reply: 'Hello!'}]);
   pm('Which map?');
@@ -1511,4 +1512,30 @@ test('Arcanists AI handles slow workers, rejects late duplicates and retries aft
   say();
   workers[1].onmessage({data: {reply: ''}});
   assert.equal(answers().length, 1);
+});
+
+test('Arcanists answers favourite spell and map questions without inference', async () => {
+  const {createConversation} = await import('../tools/browser-accounts/chat-context.mjs');
+  const chat = createConversation('Arcanists', 0);
+  assert.equal(chat.prepare('What is your favorite spell?', {}, []), 'I like Magma Bomb!');
+  assert.equal(chat.prepare('Your favourite arena?', {}, []), 'I like Grassy Hills!');
+});
+
+test('KLM skips expired prompts and frees cached tensors when a decode times out', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const source = readFileSync(new URL('../tools/browser-accounts/klm.worker.js', import.meta.url), 'utf8');
+  let now = 100, runs = 0, freed = 0;
+  const generate = runInNewContext(source + '\ngenerate', {self: {}, Date: {now: () => now}});
+  const tensor = () => ({delete() { freed++; }});
+  const runner = {
+    getInputDetails: () => [],
+    getOutputDetails: () => [{name: 'logits'}, {name: 'state'}],
+    run() { runs++; now += 10; return [tensor(), tensor()]; },
+  };
+  const ask = expires => generate({}, runner, {encode: () => [1], decode: () => ''}, 'test', '', [], expires);
+  assert.equal(await ask(100), '');
+  assert.equal(runs, 0);
+  assert.equal(await ask(105), '');
+  assert.equal(runs, 1);
+  assert.equal(freed, 2);
 });

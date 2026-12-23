@@ -1,8 +1,14 @@
+import {patchCacheWrites} from './cache-writes.mjs';
+import {patchVorbisTransform, installVorbisTransform} from './vorbis-transform.mjs';
+import {installBrowserBzip2, patchBrowserBzip2} from './browser-bzip2.mjs';
+import {patchAudioLoading, patchAudioOutput, patchAudioTick, patchVorbisWindows} from './audio-loading.mjs';
+import {installSpriteRows} from './sprite-rows.mjs';
+import {patchProjectileHandlers, prepareBattle} from './battle-warmup.mjs';
 import {installArcanistsPlanner} from './catalog-profiles-generated.mjs';
 import {localSimulations, patchLocalSimulation} from './local-computer.mjs';
 import {selectGamePreparationProfile} from './preparation-profile.mjs';
 import {createBrowserGameServer, LOBBY_GAMES, LOGIN_MODULUS} from './browser-game-server.mjs';
-import {patchKickaboutComputerMatch, patchLoginEncryption, patchSocketWriter, selectGameSources, patchGameCompatibility, patchGeobloxSource} from './game-source-patches.mjs';
+import {patchRaster, patchKickaboutComputerMatch, patchLoginEncryption, patchSocketWriter, selectGameSources, patchGameCompatibility, patchGeobloxSource} from './game-source-patches.mjs';
 import {installBrowserInflater} from './browser-inflater.mjs';
 import {installBrowserImageDecoder} from './browser-image-decoder.mjs';
 import {installBrowserRuntimeMemory} from './browser-runtime-memory.mjs';
@@ -14,11 +20,19 @@ import {patchEscapeCustomLevel} from './escape-levels.mjs';
 export const sourcePatchAbi = 'catalog-account-server-v15-canvas-cursor';
 const gamePatchSuffix = new Map([['armiesofgielinor', '-campaign-v3'], ['dungeonassault', '-sprite-cache-v1-name-prompt-v1'],
   ['bachelorfridge', '-sprite-cache-v1'], ['voidhunters', '-sprite-padding-v2'], ['steelsentinels', '-template-v1-invites-v1'],
-  ['vertigo2', '-spectator-v1'], ['arcanistsmulti', '-battle-checksums-v1-cycle-v1'], ['kickabout', '-pitch-pointer-v1'],
+  ['vertigo2', '-spectator-v1'], ['wizardrun', '-raster-v2'], ['arcanistsmulti', '-battle-checksums-v1-cycle-v1-raster-v8-projectiles-v2-audio-v2-bzip2-v1-cache-v1'], ['kickabout', '-pitch-pointer-v1'],
   ['orbdefence', '-wave-labels-v1'], ['shatteredplans', '-isaac-v1'], ['zombiedawnmulti', '-lobby-login-v1']]);
 export {selectGameSources, configureApplet};
 export {resolveOnlineGame} from './online-game-endpoint.mjs';
 export function patchSource(source, sourcePath, loginModulus = LOGIN_MODULUS) {
+  if (sourcePath.startsWith('games/arcanistsmulti/')) source = patchCacheWrites(source, sourcePath.slice('games/arcanistsmulti/'.length));
+  if (sourcePath === 'games/arcanistsmulti/AudioOutput.java') source = patchAudioOutput(source);
+  if (sourcePath === 'games/arcanistsmulti/IntrusiveNodeHashTable.java') source = patchAudioTick(source);
+  if (sourcePath === 'games/arcanistsmulti/Bzip2Decoder.java') source = patchBrowserBzip2(source);
+  if (sourcePath === 'games/arcanistsmulti/ArcanistsMulti.java') source = patchAudioLoading(source);
+  if (sourcePath === 'games/arcanistsmulti/VorbisSample.java') source = patchVorbisTransform(patchVorbisWindows(source));
+  if (sourcePath === 'games/arcanistsmulti/SpellProjectile.java') source = patchProjectileHandlers(source);
+  source = patchRaster(source, sourcePath);
   source = patchEscapeCustomLevel(source, sourcePath);
   source = patchGeobloxSource(source, sourcePath, loginModulus);
   return patchGameCompatibility(patchSocketWriter(patchLoginEncryption(source, loginModulus)), sourcePath);
@@ -52,9 +66,19 @@ export function createGameLauncher({game, storage, fetchAsset, diagnostics = {},
       if (game.compileWorker !== undefined) {
         controller.options.jit = {...(controller.options.jit || {}), compileWorker: game.compileWorker};
       }
+      let stopWarmup;
       const install = () => {
         const jvm = controller.jvm;
         if (configured.has(jvm)) return;
+        stopWarmup?.();
+        if (game.internalName === "arcanistsmulti") {
+          installSpriteRows(jvm);
+          installBrowserBzip2(jvm);
+          installVorbisTransform(jvm);
+          jvm.awtLowLatency = true;
+          jvm.eventLoopYieldMs = Math.min(6, jvm.eventLoopYieldMs ?? 6);
+          stopWarmup = prepareBattle(jvm);
+        }
         jvm.fs = fileSystem;
         installInterpreterOverrides(jvm, game.interpretMethods);
         const prepare = jvm.precompileInitializedClasses?.bind(jvm);
@@ -79,7 +103,7 @@ export function createGameLauncher({game, storage, fetchAsset, diagnostics = {},
         return result;
       };
       controller.reset = wrapped;
-      detach = () => {if (controller.reset === wrapped) controller.reset = reset;};
+      detach = () => {stopWarmup?.(); if (controller.reset === wrapped) controller.reset = reset;};
       install();
     },
     dispose() {detach?.(); detach = null;},
