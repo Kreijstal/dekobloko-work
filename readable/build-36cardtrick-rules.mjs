@@ -42,7 +42,7 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
 }
 
 export const cardConfig = {
-  game: '36cardtrick', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: '36cardtrick', version: 1, sourceCommit: '7a7d7a0eb63463ffa8b7d8418c872f72cb273cfb', classes, members,
   workflowFiles: ['build-36cardtrick-rules.mjs', '36cardtrick-names.json', 'reproduce-36cardtrick.mjs', 'reviewed-game.mjs',
     'game-export.mjs', 'compilation-stubs.mjs'],
   verifyCore: async () => ({status: 'not-applicable', reason: 'No game-specific reconstructions or tests in this naming wave.'}),

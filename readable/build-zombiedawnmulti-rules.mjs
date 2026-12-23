@@ -141,7 +141,7 @@ for (const [original, to, evidence] of [
 ]) members[`M:h$1$CfrPartitionedBody.${original}()V`] = {to, evidence};
 
 export const config = {
-  game: 'zombiedawnmulti', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'zombiedawnmulti', version: 1, sourceCommit: '32777868c90c465ff01fe14e0abcb732d35562e2', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-zombiedawnmulti-rules.mjs', 'zombiedawnmulti-names.mjs', 'zombiedawnmulti-names.json', 'reproduce-zombiedawnmulti.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],

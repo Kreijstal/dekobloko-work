@@ -41,7 +41,7 @@ for (const [owner, original, descriptor, to, evidence] of reviewedNames.fields) 
 }
 
 export const crazyConfig = {
-  game: 'crazycrystals', version: 1, sourceCommit: '67141d635b7060c02e01505325a82243446974c0', classes, members,
+  game: 'crazycrystals', version: 1, sourceCommit: 'f2411035936a837a93e2d7d38b3c8d6a062fe599', classes, members,
   workflowFiles: ['build-crazycrystals-rules.mjs', 'crazycrystals-names.json', 'reproduce-crazycrystals.mjs', 'reviewed-game.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures in this wave.'}),
   readingGuide(rules, mapping) {

@@ -8,7 +8,7 @@ import {buildCompilationStubs} from './compilation-stubs.mjs';
 import {archivedInput, digest, funorbRepository, verifyToolPin, workflowRoot} from './game-export.mjs';
 import {namingCoverage} from './naming-coverage.mjs';
 
-const SOURCE_COMMIT = '56c18e5fa3eda13b7324b0df50a3746fc39e3242';
+const SOURCE_COMMIT = 'c30b0f2cfd261b9e0949c4c505aa26c739b2488f';
 // Evidence below refers to this immutable Java input, not to another game's map.
 const classes = {
   jl:['ArchiveIndex','Versions 5–7 decode group/file IDs, revisions, CRCs, optional names and 64-byte digests.'],

@@ -864,7 +864,7 @@ for (const [owner, original, descriptor, to, evidence] of reviewedNames.fields) 
 }
 
 export const aceConfig = {
-  game: 'aceofskies', version: 16, sourceCommit: 'b168d7edeb104599156b5f908df62dfdc9f3b250', classes, members,
+  game: 'aceofskies', version: 16, sourceCommit: 'f79ab2bda4294f83b768bbccc34c0d54d5a999b7', classes, members,
   workflowFiles: ['build-aceofskies-rules.mjs', 'aceofskies-names.json', 'reproduce-aceofskies.mjs', 'reviewed-game.mjs',
     'tests/test-aceofskies-core.mjs', 'tests/test-aceofskies-highscores.mjs', 'tests/test-aceofskies-hud.mjs', 'reconstruct-aceofskies.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs',

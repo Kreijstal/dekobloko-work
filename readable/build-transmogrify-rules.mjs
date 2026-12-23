@@ -132,7 +132,7 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
 }
 
 export const config = {
-  game: 'transmogrify', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'transmogrify', version: 1, sourceCommit: 'df9002f061295b7572880f0d841b9d6850ff3f02', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-transmogrify-rules.mjs', 'transmogrify-names.json', 'reproduce-transmogrify.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],

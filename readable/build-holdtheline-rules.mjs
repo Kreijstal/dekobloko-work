@@ -27,7 +27,7 @@ for (const [owner, original, descriptor, to, evidence] of names.methods)
 for (const [owner, original, descriptor, to, evidence] of names.fields)
   members[`F:${owner}.${original}:${descriptor}`] = {to, evidence};
 export const holdTheLineConfig = {
-  game: 'holdtheline', version: 2, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'holdtheline', version: 2, sourceCommit: '0fce6f37916b5a2a460a09e3258d3b122e840573', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-holdtheline-rules.mjs', 'holdtheline-names.json', 'reproduce-holdtheline.mjs', 'reviewed-game.mjs',
     'game-export.mjs', 'compilation-stubs.mjs', 'naming-coverage.mjs'],

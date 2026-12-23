@@ -203,7 +203,7 @@ for (const [owner, original, descriptor, to, evidence] of reviewedNames.fields) 
 }
 
 export const config = {
-  game: 'torchallenge', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'torchallenge', version: 1, sourceCommit: 'eebd4f2be2324529938ba0e8d2fd7dbff7931086', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-torchallenge-rules.mjs', 'torchallenge-names.json', 'reproduce-torchallenge.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],

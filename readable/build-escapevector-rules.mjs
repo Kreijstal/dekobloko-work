@@ -3975,7 +3975,7 @@ for (const [owner, original, descriptor, to, evidence] of [
 }
 
 export const escapeConfig = {
-  game:'escapevector',version:1,sourceCommit:'5bf6bf34923dd6ca1094e2e2c652ac9f1e608d35',classes,members,
+  game:'escapevector',version:1,sourceCommit:'6aaa02d7400678937d06204770bfffdd86a15b36',classes,members,
   workflowFiles:['build-escapevector-rules.mjs','reproduce-escapevector.mjs','prepare-escapevector.mjs',
     'tests/test-escapevector-core.mjs','naming-coverage.mjs','reviewed-game.mjs','pinned-compiler.mjs','game-export.mjs','compilation-stubs.mjs'],
   prepareInput:prepareEscapeVector,verifyCore:verifyEscapeCore,

@@ -7,7 +7,7 @@ import {sourceInventory} from './tools/readable-java.mjs';
 import {archivedInput,digest,funorbRepository,verifyToolPin,workflowRoot} from './game-export.mjs';
 import {buildCompilationStubs} from './compilation-stubs.mjs';
 import {namingCoverage} from './naming-coverage.mjs';
-const SOURCE_COMMIT='9159750b0604b9082db8b91fe73a0a0b119c7f22';
+const SOURCE_COMMIT='04ff3f2a42bf79956d68e387eb99b97d2ad792e4';
 const classes={
  gf:['GameScreen','Abstract screen identity, render/update and key-input contract.'],
  qj:['GameplayScreen','Coordinates multiplayer match, selected board, game input, updates and rendering.'],

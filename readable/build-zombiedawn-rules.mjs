@@ -253,7 +253,7 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
 }
 
 export const config = {
-  game: 'zombiedawn', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'zombiedawn', version: 1, sourceCommit: '8522c1e3e566fe07fb527ea3e1970676b81d9098', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-zombiedawn-rules.mjs', 'zombiedawn-names.json', 'reproduce-zombiedawn.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],

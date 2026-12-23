@@ -61,7 +61,7 @@ for (const [owner, original, descriptor, to, evidence] of reviewedNames.fields) 
 }
 
 export const config = {
-  game: 'drphlogistonsavestheearth', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'drphlogistonsavestheearth', version: 1, sourceCommit: '7e591fdb44ccf70e79257d6fba7fcdbad6c65423', classes, members,
   workflowFiles: ['build-drphlogistonsavestheearth-rules.mjs', 'drphlogistonsavestheearth-names.json', 'reproduce-drphlogistonsavestheearth.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],
   verifyCore: async () => ({policy: 'naming-only', gameplayTests: 'none'}),

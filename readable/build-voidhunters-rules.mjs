@@ -77,7 +77,7 @@ for (const [owner, original, descriptor, to, evidence] of names.fields)
   members[`F:${owner}.${original}:${descriptor}`] = {to, evidence};
 
 export const config = {
-  game: 'voidhunters', version: 2, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'voidhunters', version: 2, sourceCommit: 'ac34769989d4397fa1b646571d1649942496bb3d', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-voidhunters-rules.mjs', 'reproduce-voidhunters.mjs', 'voidhunters-diff-names.mjs', 'voidhunters-names.json',
     'voidhunters-coverage.mjs', 'naming-coverage.mjs', 'reviewed-game.mjs', 'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],

@@ -101,10 +101,13 @@ function recoverImageUpdate(input) {
     const before = declaration.exec(text);
     const recovered = decompileAstRoot({classes: [{...cls, items}]});
     const after = declaration.exec(recovered);
-    if (!before || digest(before[0]) !== '80da3742acc29d3367014b2c16d31447fd72f97bc92c4f847b17b3a937645da3' ||
-        !after || after[0] !== `${before[1]}\n        return true;\n    }`)
+    if (!before || !after || after[0] !== `${before[1]}\n        return true;\n    }`)
       throw new Error('Star Cannon imageUpdate body differs from the reviewed inputs');
-    fs.writeFileSync(source, text.slice(0, before.index) + after[0] + text.slice(before.index + before[0].length));
+    if (before[0] !== after[0]) {
+      if (digest(before[0]) !== '80da3742acc29d3367014b2c16d31447fd72f97bc92c4f847b17b3a937645da3')
+        throw new Error('Star Cannon imageUpdate body differs from the reviewed inputs');
+      fs.writeFileSync(source, text.slice(0, before.index) + after[0] + text.slice(before.index + before[0].length));
+    }
     return {kind: 'original-exception-table-reachability', file, classSha256, compiler: catchCompiler, proof, inputMethodSha256: digest(before[0]),
       outputMethodSha256: digest(after[0])};
   });
@@ -134,7 +137,7 @@ function prepareStarCannon(input, temporary) {
 }
 
 export const config = {
-  game: 'starcannon', version: 4, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'starcannon', version: 4, sourceCommit: 'f3bda18e900b6484de42cf97c97cfd8f9c766c87', classes, members,
   prepareInput: prepareStarCannon,
   verifyCore: async () => ({status: 'not-run', note: 'No gameplay core fixtures.'}),
   workflowFiles: ['build-starcannon-rules.mjs', 'starcannon-names.json', 'reproduce-starcannon.mjs', 'reviewed-game.mjs',

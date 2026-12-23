@@ -167,7 +167,7 @@ for (const [owner, original, descriptor, to, evidence] of reviewedNames.fields) 
 }
 
 export const config = {
-  game: 'vertigo2', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'vertigo2', version: 1, sourceCommit: '03265f20142467f4d944cf1ac63654c2258a6d32', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-vertigo2-rules.mjs', 'vertigo2-names.json', 'reproduce-vertigo2.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],

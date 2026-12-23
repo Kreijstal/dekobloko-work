@@ -8,7 +8,7 @@ import {buildCompilationStubs} from './compilation-stubs.mjs';
 import {archivedInput, digest, funorbRepository, verifyToolPin, workflowRoot} from './game-export.mjs';
 import {gameNamingCoverage} from './catalog-naming-coverage.mjs';
 
-const SOURCE_COMMIT = '1655ca853d0d4027018f3efcdc37be76ab7895f4';
+const SOURCE_COMMIT = '3b74ba8acb4fac6b9e3ea2e9f0cfd18470f605c3';
 // Reviewing one declaration must not renumber unrelated provisional aliases.
 // The original-ID table retains existing labels until each role is reviewed.
 const provisional = JSON.parse(fs.readFileSync(new URL('./dekobloko-provisional-names.json', import.meta.url), 'utf8'));

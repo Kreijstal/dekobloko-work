@@ -53,7 +53,7 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
 }
 
 export const lexicominosConfig = {
-  game: 'lexicominos', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'lexicominos', version: 1, sourceCommit: '3fd119745beb8346f45530b103c389d2c757de03', classes, members,
   workflowFiles: ['build-lexicominos-rules.mjs', 'lexicominos-names.json', 'reproduce-lexicominos.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],
   verifyCore: async () => ({policy: 'no-game-specific-core-verification'}),

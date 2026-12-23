@@ -173,7 +173,7 @@ for (const [owner, original, descriptor, to, evidence] of reviewedNames.fields) 
 }
 
 export const config = {
-  game: 'terraphoenix', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'terraphoenix', version: 1, sourceCommit: 'f0a255dc6d6495e94a86dfb5e03f09442cefda87', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-terraphoenix-rules.mjs', 'terraphoenix-names.json', 'reproduce-terraphoenix.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],

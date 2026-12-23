@@ -133,7 +133,7 @@ for (const [owner, original, descriptor, to, evidence] of reviewedNames.fields) 
 }
 
 export const config = {
-  game: 'torquing', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'torquing', version: 1, sourceCommit: '07e76f0272df91f9253797aa2a13cd303ec63aae', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-torquing-rules.mjs', 'torquing-names.json', 'reproduce-torquing.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],

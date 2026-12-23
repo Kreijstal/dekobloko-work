@@ -16,6 +16,9 @@ export const manifestFile = path.join(workflowRoot, 'geoblox-rules.json');
 // Historical probes need a pinned raw/named pair, only in temporary storage.
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'funorb-probe-view-'));
 process.on('exit', () => fs.rmSync(temporary, {recursive: true, force: true}));
+const provenanceDirectory = path.join(funorbRepository, 'decompilation');
+if (fs.existsSync(provenanceDirectory))
+  fs.symlinkSync(provenanceDirectory, path.join(temporary, 'decompilation'), 'dir');
 export const publishedReadableRoot = path.join(temporary, 'named');
 fs.mkdirSync(path.join(publishedReadableRoot, 'geoblox'), {recursive: true});
 const legacy = path.join(funorbRepository, 'readable/geoblox');

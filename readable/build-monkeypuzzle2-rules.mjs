@@ -80,7 +80,7 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
 }
 
 export const config = {
-  game: 'monkeypuzzle2', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'monkeypuzzle2', version: 1, sourceCommit: '3c28bdcc24ce2df626a443744c85a49ee363f87e', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-monkeypuzzle2-rules.mjs', 'monkeypuzzle2-names.json', 'reproduce-monkeypuzzle2.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],

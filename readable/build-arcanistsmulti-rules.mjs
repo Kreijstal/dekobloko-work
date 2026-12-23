@@ -108,7 +108,7 @@ for (const [owner, original, descriptor, names, evidence] of reviewedNames.param
 }
 
 export const arcanistsConfig = {
-  game: 'arcanistsmulti', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'arcanistsmulti', version: 1, sourceCommit: '5c63c0cfc1eedfb3c6fe2b71c54a0f0a7a3d2aa6', classes, members,
   workflowFiles: ['build-arcanistsmulti-rules.mjs', 'arcanistsmulti-names.json', 'reproduce-arcanistsmulti.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs', 'naming-coverage.mjs'],
   verifyCore: async () => ({status: 'not-applicable', reason: 'naming-only pass without game-specific reconstructions'}),

@@ -39,7 +39,7 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
 }
 
 export const bouncedownConfig = {
-  game: 'bouncedown', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'bouncedown', version: 1, sourceCommit: '12c5f3b6fbbc15563e920af41636e51da3f280ca', classes, members,
   workflowFiles: ['build-bouncedown-rules.mjs', 'bouncedown-names.json', 'reproduce-bouncedown.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],
   verifyCore: async () => ({status: 'not-run', reason: 'No game-specific reconstruction or test in this naming wave.'}),

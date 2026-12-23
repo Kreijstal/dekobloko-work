@@ -59,7 +59,7 @@ for (const [owner, original, descriptor, to, evidence] of reviewedNames.fields) 
 }
 
 export const chessConfig = {
-  game: 'chess', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'chess', version: 1, sourceCommit: '49fbce9a4343543b6d39339f0ff91416ae94033a', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-chess-rules.mjs', 'chess-names.json', 'reproduce-chess.mjs', 'reviewed-game.mjs', 'game-export.mjs', 'compilation-stubs.mjs'],
   readingGuide(rules, mapping) {

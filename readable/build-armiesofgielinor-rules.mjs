@@ -7,7 +7,7 @@ import {sourceInventory} from './tools/readable-java.mjs';
 import {buildCompilationStubs} from './compilation-stubs.mjs';
 import {archivedInput, digest, funorbRepository, verifyToolPin, workflowRoot} from './game-export.mjs';
 
-const SOURCE_COMMIT = 'f9a6dd401349b0d2b3a426a62d2ee09c32514c63';
+const SOURCE_COMMIT = '1e3620289c1159574ea4ba746f0ce272a3add193';
 // Evidence below refers to this immutable Java input, not to another game's map.
 const classes = {
   vf:['TileableNoiseGenerator','Seeded diagonal-gradient noise grid with repeat counts, fixed12 fade/interpolation, octave callback contract and short frequency/permutation tables; unrelated room-option/sprite/context helpers remain separate.'],

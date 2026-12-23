@@ -44,7 +44,7 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
 }
 
 export const hostileConfig = {
-  game: 'hostilespawn_vengeance', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'hostilespawn_vengeance', version: 1, sourceCommit: '70abf190076e7bbf1850bc7569e759a2a11c7fb1', classes, members,
   workflowFiles: ['build-hostilespawn_vengeance-rules.mjs', 'hostilespawn_vengeance-names.json', 'reproduce-hostilespawn_vengeance.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs', 'coverage-hostilespawn_vengeance.mjs'],
   // The shared workflow always calls verifyCore; this wave has no game-specific executable fixtures.

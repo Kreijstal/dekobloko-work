@@ -4266,7 +4266,7 @@ for (const [owner, original, descriptor, to, evidence] of [
 }
 
 export const kickConfig = {
-  game: 'kickabout', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'kickabout', version: 1, sourceCommit: '07cfda6a62b25b2842efe59bde51285d5b9c518e', classes, members,
   workflowFiles: ['build-kickabout-rules.mjs', 'reproduce-kickabout.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs', 'naming-coverage.mjs', 'tests/test-kickabout-core.mjs'],
   verifyCore: verifyKickaboutCore,

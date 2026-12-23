@@ -35,7 +35,7 @@ for (const [owner, original, descriptor, to, evidence] of reviewedNames.fields) 
 }
 
 export const config = {
-  game: 'bachelorfridge', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'bachelorfridge', version: 1, sourceCommit: '7d8e51eaa4c4b5bf3a32b6d68d6815025b739cbb', classes, members,
   workflowFiles: ['build-bachelorfridge-rules.mjs', 'bachelorfridge-names.json', 'reproduce-bachelorfridge.mjs', 'bachelorfridge-name-api.mjs',
     'bachelorfridge-names.mjs', 'bachelorfridge-names-engine.mjs', 'bachelorfridge-names-engine-members.mjs',
     'bachelorfridge-names-specials.mjs', 'bachelorfridge-names-game.mjs', 'bachelorfridge-names-statics.mjs', 'reviewed-game.mjs',

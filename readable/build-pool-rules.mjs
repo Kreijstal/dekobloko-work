@@ -80,7 +80,7 @@ for (const [owner, names, counts] of [
   'Reviewed complete ordered inventory of ' + counts[index] + ' resource keys and non-resource/control statements. Preserve null gates, multidimensional array slots, decode/byte-key helpers, discarded results, guard arithmetic/recursion, archive assignment and cleanup.');
 
 export const config = {
-  game: 'pool', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'pool', version: 1, sourceCommit: 'b0c53604ee3bc87b7908cfd3147b35a209a46fc9', classes, members,
   verifyCore: async () => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.'}),
   workflowFiles: ['build-pool-rules.mjs', 'pool-names-data.mjs', 'pool-names-game.mjs', 'reproduce-pool.mjs', 'reviewed-game.mjs',
     'pinned-compiler.mjs', 'game-export.mjs', 'compilation-stubs.mjs', 'naming-coverage.mjs'],

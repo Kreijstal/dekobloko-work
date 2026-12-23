@@ -143,7 +143,7 @@ for (const [owner, original, descriptor, to, evidence] of names.fields) {
 }
 
 export const config = {
-  game: 'tombracer', version: 1, sourceCommit: '32e4691aae4850122db80d30c2db96a06b6b4029', classes, members,
+  game: 'tombracer', version: 1, sourceCommit: '4c0edc8a5695c2133f83448f2d50f59840abac67', classes, members,
   verifyCore: async (...args) => ({status: 'not-run', note: 'Naming-only pass; no gameplay core fixtures.',
     nativeNamespace: verifyTombNativeNamespace(...args)}),
   workflowFiles: ['build-tombracer-rules.mjs', 'tombracer-names.json', 'reproduce-tombracer.mjs', 'reviewed-game.mjs',
